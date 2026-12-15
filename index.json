@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5.2 agreement-graph Ramsey dichotomy: C(s+t-2,s-1) codewords force s pairwise high-agreement or t pairwise low-agreement, C5 sharp at (3,3)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1434-321b03a7acb2-111628ee991f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49595352855",
-      "updatedAt": "2026-12-15T17:53:02.621Z",
+      "updatedAt": "2026-12-15T17:53:06.751Z",
       "commentId": 7718497791,
       "githubAuthorId": 220071716,
       "prCreatedAt": "2026-12-14T23:32:14Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T17:53:06.751Z"
     },
     {
       "id": "pr-1388-a1e0cccd4c46-b82ab8f68323",
