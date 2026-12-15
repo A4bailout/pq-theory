@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2.5: pinned EthLib Keccak-256 streaming hasher chunking is exact - absorb is associative over chunk splits, pending size is the exact residue (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1562-6f53723fc6c9-eee7b9133cb9.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49643548696",
-      "updatedAt": "2026-12-15T21:58:16.825Z",
+      "updatedAt": "2026-12-15T21:58:21.541Z",
       "commentId": 7724911771,
       "githubAuthorId": 280330226,
       "prCreatedAt": "2026-12-15T05:31:27Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T21:58:21.541Z"
     },
     {
       "id": "pr-1430-b895eba36671-c116c7ac0011",
