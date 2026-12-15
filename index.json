@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T5: exact streaming Reed-Solomon state frontier q^min(k,n-k), extremal state is message or completing suffix",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1304-1fe0b80ad71b-5f4042869c3f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542775241",
-      "updatedAt": "2026-12-15T14:54:03.608Z",
+      "updatedAt": "2026-12-15T14:54:07.473Z",
       "commentId": 7723722642,
       "githubAuthorId": 280231989,
       "prCreatedAt": "2026-12-14T16:45:03Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T14:54:07.473Z"
     },
     {
       "id": "pr-1305-878a4d8ac607-add8e8017f67",
