@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Keccak chi row affine automorphism group is exactly C5: no translation, reflection or complement symmetry (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1231-ba393a5e7265-19582dea1d4c.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49505683971",
-      "updatedAt": "2026-12-15T12:10:38.560Z",
+      "updatedAt": "2026-12-15T12:10:43.217Z",
       "commentId": 7704833223,
       "githubAuthorId": 282216003,
       "prCreatedAt": "2026-12-14T15:44:15Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T12:10:43.217Z"
     },
     {
       "id": "pr-1229-b4e78f5ef001-5a960cd32f21",
