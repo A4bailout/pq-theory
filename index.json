@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: exact cube-attack superpoly frontier of the Keccak chi row: adjacent-pair constants, affine singletons, dimension budget",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1209-5619f1063841-25a1ec843a16.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49505683971",
-      "updatedAt": "2026-12-15T12:01:17.782Z",
+      "updatedAt": "2026-12-15T12:01:21.934Z",
       "commentId": 7724519366,
       "githubAuthorId": 280390123,
       "prCreatedAt": "2026-12-14T15:35:02Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T12:01:21.934Z"
     },
     {
       "id": "pr-1229-b4e78f5ef001-5a960cd32f21",
