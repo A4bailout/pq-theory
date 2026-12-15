@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: exact bilinear implicit-equation frontier of the Keccak chi row: 10-dimensional, no affine implicit equation",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1608-c41dbc4f969f-0132163a0ee8.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49643548696",
-      "updatedAt": "2026-12-15T22:39:00.919Z",
+      "updatedAt": "2026-12-15T22:39:05.195Z",
       "commentId": 7726351061,
       "githubAuthorId": 280567708,
       "prCreatedAt": "2026-12-15T06:45:40Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T22:39:05.195Z"
     },
     {
       "id": "pr-1607-c1b7b6ed3921-3c95441fa968",
