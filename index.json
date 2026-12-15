@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: exact Reed-Solomon symbol-pair distance frontier n-k+2 over CompPoly Domain, sharpness",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1100-8fad11e734f4-10b7473232f5.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49496895777",
-      "updatedAt": "2026-12-15T10:26:25.602Z",
+      "updatedAt": "2026-12-15T10:26:30.645Z",
       "commentId": 7731066257,
       "githubAuthorId": 280239093,
       "prCreatedAt": "2026-12-14T15:02:31Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T10:26:30.645Z"
     },
     {
       "id": "pr-1083-3fbce057511a-96a7aa36755f",
