@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1.1: exact Pollard-rho shape law, cycle-entry position uniform, collision share t/(t+1) at first repeat",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1452-32bd9812d246-7eb80a00d6ee.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49595352855",
-      "updatedAt": "2026-12-15T18:09:12.727Z",
+      "updatedAt": "2026-12-15T18:09:18.284Z",
       "commentId": 7742753430,
       "githubAuthorId": 155161534,
       "prCreatedAt": "2026-12-15T00:12:12Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T18:09:18.284Z"
     },
     {
       "id": "pr-1360-a89d69aa3baf-80f791a58ea7",
