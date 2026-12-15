@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5.4: Exact 2-to-1 FRI coset folding bad-seed dichotomy (0 vs 1) and sharp multi-coset bound (char != 2)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1369-91a61d6942d8-4f59c6c82918.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542792562",
-      "updatedAt": "2026-12-15T16:38:57.039Z",
+      "updatedAt": "2026-12-15T16:39:01.420Z",
       "commentId": 7711815006,
       "githubAuthorId": 16746691,
       "prCreatedAt": "2026-12-14T19:48:27Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T16:39:01.420Z"
     },
     {
       "id": "pr-1367-36cef100bfe1-dc3eb967adac",
