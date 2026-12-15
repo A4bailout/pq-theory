@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: quantum Reed-Solomon list-decoding query frontier, success at most (2q+1)^2 L C(a,s)/C(n,s), s=k optimal",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1606-4330276f017f-6a450370d9fb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49643548696",
-      "updatedAt": "2026-12-15T22:35:52.405Z",
+      "updatedAt": "2026-12-15T22:35:56.163Z",
       "commentId": 7725984671,
       "githubAuthorId": 280560877,
       "prCreatedAt": "2026-12-15T06:30:25Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T22:35:56.163Z"
     },
     {
       "id": "pr-1601-64b98346f3fc-d416dbbd9e6b",
