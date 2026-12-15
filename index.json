@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: inner-product (collision) RS(q,2) proximity frontier exact: nonconstant lines score q, list above q is repeated-symbol constants (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1540-77eeaee7fea9-90c000825fc7.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49631487361",
-      "updatedAt": "2026-12-15T20:23:29.378Z",
+      "updatedAt": "2026-12-15T20:23:33.807Z",
       "commentId": 7724223424,
       "githubAuthorId": 283515511,
       "prCreatedAt": "2026-12-15T05:05:58Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T20:23:33.807Z"
     },
     {
       "id": "pr-1496-a58f8d1d46e8-34a845a66baf",
