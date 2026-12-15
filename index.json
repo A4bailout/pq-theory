@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: exact LDPC erasure-peeling frontier: certificate iff no stopping set, residual maximal, peeling weaker than ML (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1341-30ba54961f86-ca3c20d5d290.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542792562",
-      "updatedAt": "2026-12-15T15:45:31.148Z",
+      "updatedAt": "2026-12-15T15:45:35.323Z",
       "commentId": 7716537124,
       "githubAuthorId": 279906407,
       "prCreatedAt": "2026-12-14T18:02:55Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T15:45:35.323Z"
     },
     {
       "id": "pr-1326-5ac3d6bc7056-51941084f9b2",
