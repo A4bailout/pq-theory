@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T1 claw-finding recording frontier exact: multiplicity in [p+q-m, min(p,q)], claw-free count C(m-p,q), certainty iff p+q>m",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1283-7fe9354949c1-62a6fb5c5560.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542775241",
-      "updatedAt": "2026-12-15T14:07:15.705Z",
+      "updatedAt": "2026-12-15T14:07:19.928Z",
       "commentId": 7724647032,
       "githubAuthorId": 280338079,
       "prCreatedAt": "2026-12-14T16:24:51Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T14:07:19.928Z"
     },
     {
       "id": "pr-1277-054ff587369d-1e4038ee4061",
