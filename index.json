@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T5 RS(p,2) Z-channel exact threshold: asymmetric errors gain nothing, equality classified",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1213-c970abca03fa-001b60a62d92.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49496805199",
-      "updatedAt": "2026-12-15T10:01:42.204Z",
+      "updatedAt": "2026-12-15T10:01:46.676Z",
       "commentId": 7704480872,
       "githubAuthorId": 282216953,
       "prCreatedAt": "2026-12-14T15:37:31Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T10:01:46.676Z"
     },
     {
       "id": "pr-1210-3ed8ea265a57-497a3e042eea",
