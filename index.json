@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2.5: HMAC key-equivalence and pad-separation exact frontier, trailing-zero fibers, long key equals digest key (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1508-861f1782cad3-82caafee851e.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49595352855",
-      "updatedAt": "2026-12-15T18:43:57.253Z",
+      "updatedAt": "2026-12-15T18:44:02.064Z",
       "commentId": 7721635919,
       "githubAuthorId": 280332885,
       "prCreatedAt": "2026-12-15T02:50:40Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T18:44:02.064Z"
     },
     {
       "id": "pr-1510-5d2886a55d21-bc26f57b705a",
