@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T5: exact constant-weight Johnson frontier m(w^2-n*lam) <= n(w-lam), equality iff regular equi-intersecting, with Johnson-regime RS list bound",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1404-8b8608bc9669-86e1d1704609.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49595352855",
-      "updatedAt": "2026-12-15T17:23:10.247Z",
+      "updatedAt": "2026-12-15T17:23:14.826Z",
       "commentId": 7726878024,
       "githubAuthorId": 280414461,
       "prCreatedAt": "2026-12-14T22:08:27Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T17:23:14.826Z"
     },
     {
       "id": "pr-1428-2b7c51125b1b-898719f69739",
