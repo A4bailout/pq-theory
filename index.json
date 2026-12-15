@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2.5: multi-instance related-IV sponge exact rate-collision count fall(R,s)*C^s of fall(R*C,s), frontier s<=R",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1635-1a029c7d8067-acb7241dd81f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49644248614",
-      "updatedAt": "2026-12-15T23:40:09.184Z",
+      "updatedAt": "2026-12-15T23:40:13.790Z",
       "commentId": 7727513786,
       "githubAuthorId": 284278770,
       "prCreatedAt": "2026-12-15T07:39:57Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T23:40:13.790Z"
     },
     {
       "id": "pr-1458-faae8f7e4100-23d1adecfee2",
