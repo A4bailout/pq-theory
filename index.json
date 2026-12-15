@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Keccak chi signed coordinate-permutation symmetry classification: translations only, no reflection or complementation",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1284-218116dcf011-1b9d4f121537.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542775241",
-      "updatedAt": "2026-12-15T14:11:23.200Z",
+      "updatedAt": "2026-12-15T14:11:28.809Z",
       "commentId": 7725582546,
       "githubAuthorId": 280564648,
       "prCreatedAt": "2026-12-14T16:25:02Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T14:11:28.809Z"
     },
     {
       "id": "pr-1280-2627024021b5-3bf7ea78db53",
