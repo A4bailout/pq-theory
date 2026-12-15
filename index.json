@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: Gabidulin agreement-dimension list frontier exact: packing sum G_q(a_i,k) <= G_q(n,k), Gaussian at a=k, cliff at a=k+1",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1543-5551e06b0942-3715c67088be.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49643548696",
-      "updatedAt": "2026-12-15T20:58:59.291Z",
+      "updatedAt": "2026-12-15T20:59:03.207Z",
       "commentId": 7724346210,
       "githubAuthorId": 280397649,
       "prCreatedAt": "2026-12-15T05:11:47Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T20:59:03.207Z"
     },
     {
       "id": "pr-1401-20416fd370b6-2eb32b2f9f98",
