@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1/T2: Boolean masking probing exact frontier: d-th order perfect privacy iff at least d+1 shares, extremal share rigidity",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1193-ad6c18461f4e-57e61326e42d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49505683971",
-      "updatedAt": "2026-12-15T11:45:33.272Z",
+      "updatedAt": "2026-12-15T11:45:37.351Z",
       "commentId": 7707454527,
       "githubAuthorId": 282586957,
       "prCreatedAt": "2026-12-14T15:29:26Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T11:45:37.351Z"
     },
     {
       "id": "pr-1199-ad444eccbe18-23a4279c103f",
