@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Bent existence exact dichotomy anchored to EthLib Keccak chi: bent iff even dimension, chi coordinate Walsh peak exactly 256",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1583-948dce616d7e-6f081704b993.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49643548696",
-      "updatedAt": "2026-12-15T22:28:07.736Z",
+      "updatedAt": "2026-12-15T22:28:12.807Z",
       "commentId": 7725703572,
       "githubAuthorId": 280394133,
       "prCreatedAt": "2026-12-15T06:17:07Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T22:28:12.807Z"
     },
     {
       "id": "pr-1611-44ba67063f95-df5166759b49",
