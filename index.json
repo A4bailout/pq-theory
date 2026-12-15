@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1/T2.5: polynomial universal-hash MAC exact forgery frontier D/p, sharp, collision keys at most D",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1331-0a11c7554ccf-2b181fd02c93.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542792562",
-      "updatedAt": "2026-12-15T15:27:34.895Z",
+      "updatedAt": "2026-12-15T15:27:38.859Z",
       "commentId": 7720825941,
       "githubAuthorId": 279905927,
       "prCreatedAt": "2026-12-14T17:38:30Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T15:27:38.859Z"
     },
     {
       "id": "pr-1326-5ac3d6bc7056-51941084f9b2",
