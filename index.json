@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1.2/T1.3: exact Grover iteration law sin^2((2t+1)theta), peak/overshoot and 1/2 threshold (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1268-39ff33695979-75c6831ee702.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542775241",
-      "updatedAt": "2026-12-15T13:42:25.206Z",
+      "updatedAt": "2026-12-15T13:42:29.903Z",
       "commentId": 7705400826,
       "githubAuthorId": 32433952,
       "prCreatedAt": "2026-12-14T16:07:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T13:42:29.903Z"
     },
     {
       "id": "pr-1273-97017e323856-d5fd1d47512c",
