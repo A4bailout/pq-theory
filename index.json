@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "ARX modular-addition differential exact frontier: carry-difference admissibility iff realised, pinned bits a=b=delta",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1569-b1c77e6b6d99-97df7aeb45b9.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49643548696",
-      "updatedAt": "2026-12-15T22:10:41.143Z",
+      "updatedAt": "2026-12-15T22:10:46.378Z",
       "commentId": 7725076894,
       "githubAuthorId": 280342180,
       "prCreatedAt": "2026-12-15T05:49:49Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T22:10:46.378Z"
     },
     {
       "id": "pr-1572-f3bd62d45b75-06b182f97b8c",
