@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: Berlekamp-Massey/LFSR reversibility exact frontier: oldest tap iff bijective, else fibers exactly 2",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1607-c1b7b6ed3921-3c95441fa968.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49643548696",
-      "updatedAt": "2026-12-15T22:37:28.210Z",
+      "updatedAt": "2026-12-15T22:37:32.126Z",
       "commentId": 7726801648,
       "githubAuthorId": 283519863,
       "prCreatedAt": "2026-12-15T06:39:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T22:37:32.126Z"
     },
     {
       "id": "pr-1606-4330276f017f-6a450370d9fb",
