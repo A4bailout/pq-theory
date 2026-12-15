@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Three-round Keccak-f[1600]: exact algebraic degree 8 for every output coordinate",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1297-7ed842435aeb-554c28602787.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542775241",
-      "updatedAt": "2026-12-15T14:44:15.618Z",
+      "updatedAt": "2026-12-15T14:44:20.731Z",
       "commentId": 7706471958,
       "githubAuthorId": 280237823,
       "prCreatedAt": "2026-12-14T16:35:31Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T14:44:20.731Z"
     },
     {
       "id": "pr-1299-8e7575561f9f-211a6f6f66ed",
