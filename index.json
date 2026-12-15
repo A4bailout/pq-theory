@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Duplex AEAD nonce-reuse exact frontier: prefix xor leakage, rate-offset merge iff, capacity non-merge",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1199-ad444eccbe18-23a4279c103f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49505683971",
-      "updatedAt": "2026-12-15T11:47:19.956Z",
+      "updatedAt": "2026-12-15T11:47:24.070Z",
       "commentId": 7707992667,
       "githubAuthorId": 280403592,
       "prCreatedAt": "2026-12-14T15:32:20Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T11:47:24.070Z"
     },
     {
       "id": "pr-1193-ad6c18461f4e-57e61326e42d",
