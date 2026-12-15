@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1.4: exact Hadamard-oracle query separation - Bernstein-Vazirani delta, Deutsch-Jozsa readout, classical n-query threshold (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1428-2b7c51125b1b-898719f69739.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49595352855",
-      "updatedAt": "2026-12-15T17:32:33.624Z",
+      "updatedAt": "2026-12-15T17:32:38.862Z",
       "commentId": 7717195697,
       "githubAuthorId": 32433952,
       "prCreatedAt": "2026-12-14T23:17:56Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T17:32:38.862Z"
     },
     {
       "id": "pr-1399-dafa52a83926-ecd584451c21",
