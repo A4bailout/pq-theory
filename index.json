@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1: exact XMSS revocation frontier - worst-case dyadic cover of the non-revoked leaves is min(t(h-log2 t-2)+2^(log2 t+1), 2^h-t), extremal iff recur",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1544-54215fe02fba-587972e3611a.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49643548696",
-      "updatedAt": "2026-12-15T21:22:11.316Z",
+      "updatedAt": "2026-12-15T21:22:16.299Z",
       "commentId": 7749291148,
       "githubAuthorId": 280397898,
       "prCreatedAt": "2026-12-15T05:13:16Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T21:22:16.299Z"
     },
     {
       "id": "pr-1238-77109c185b62-eb0baed8f35d",
