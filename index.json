@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact complementary puncture law for binary cubic Reed–Solomon lists",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1354-19b470eb62f0-67de09ef0a5d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542792562",
-      "updatedAt": "2026-12-15T16:18:50.160Z",
+      "updatedAt": "2026-12-15T16:18:54.591Z",
       "commentId": 7710271385,
       "githubAuthorId": 115680880,
       "prCreatedAt": "2026-12-14T18:40:31Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T16:18:54.591Z"
     },
     {
       "id": "pr-1365-158bbd6c021d-633c56643a24",
