@@ -20,13 +20,30 @@
       "impactReserve": "130",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-1326-5ac3d6bc7056-51941084f9b2",
+        "status": "provisional",
+        "budget": 130,
+        "band_points": 43,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-576-7178b9053949-fe2603bb8aac",
+            "points": "86",
+            "reason_excerpt": "Verified proof-body reuse supplies the adaptive chosen-leaf/chosen-message game, history-tagged runtime and pullback helpers, upstream Keccak bridge equalities, and honest completeness. The downstream proof re-instantiates this adaptive reduction structure over the sponge's internal random function rather than rebuilding the game and simulation machinery. This is substantive, scheme-specific reuse beyond routine infrastructure. Credit excludes inherited transitive results as separate contributions and does not extend to the downstream's new sponge algebra, seed/leaf overlap analysis, or capaci",
+            "reason_hash": "7d21075a8b2ae721c5067239159239c6129c471f1ce50d93ac8fb3eb0c7d2e8d"
+          }
+        ],
+        "reason": "Award two bands, totaling 86 points from the existing 130-point reserve; return the remaining 44 points to the downstream contributor without changing the upfront payout or fixed result budget. The concrete reused interfaces and reduction structure support band2, but do not demonstrate the unusually strong impact required for band3. The downstream addresses a distinct sponge-level obstacle, so this is not merely artificial splitting or duplicate attribution of the earlier abstract-oracle result. No recursive propagation or separate award for transitive dependencies is made."
+      },
       "dependencies": [
         "pr-576-7178b9053949-fe2603bb8aac"
       ],
       "report": "reports/pr-1326-5ac3d6bc7056-51941084f9b2.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542792562",
-      "updatedAt": "2026-12-15T15:32:48.464Z",
+      "updatedAt": "2026-12-15T15:32:53.441Z",
       "commentId": 7708000406,
       "githubAuthorId": 94739453,
       "prCreatedAt": "2026-12-14T17:32:16Z",
