@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: centre x^8 vs RS(113,2) exact spectrum [0, 1, 2, 3, 8], list 30 at 8 (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1177-a14efbef0928-c62bb1213e1f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49505643785",
-      "updatedAt": "2026-12-15T11:32:41.396Z",
+      "updatedAt": "2026-12-15T11:32:45.740Z",
       "commentId": 7706378597,
       "githubAuthorId": 279849387,
       "prCreatedAt": "2026-12-14T15:25:39Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T11:32:45.740Z"
     },
     {
       "id": "pr-1669-4e20e168c2d0-b5027fdfe7ce",
