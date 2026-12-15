@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5.3: binary Goppa [16,8,5] exact radius-3 list census (max list 4) and coset-leader census, covering radius 4",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1442-f6118e5a0dd0-7480014d675b.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49595352855",
-      "updatedAt": "2026-12-15T18:04:16.269Z",
+      "updatedAt": "2026-12-15T18:04:21.276Z",
       "commentId": 7725316565,
       "githubAuthorId": 298905323,
       "prCreatedAt": "2026-12-14T23:48:07Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T18:04:21.276Z"
     },
     {
       "id": "pr-1477-ca84c5d9e4f0-6fe063d20d43",
