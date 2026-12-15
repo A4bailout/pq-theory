@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact Feistel differential attainability frontier: impossible differentials iff at most three rounds",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1312-be917e32647d-e7c447bb51d5.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542792562",
-      "updatedAt": "2026-12-15T15:05:52.564Z",
+      "updatedAt": "2026-12-15T15:05:57.180Z",
       "commentId": 7719682848,
       "githubAuthorId": 211718400,
       "prCreatedAt": "2026-12-14T17:02:22Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T15:05:57.180Z"
     },
     {
       "id": "pr-1317-686c4190635e-6b84682675e2",
