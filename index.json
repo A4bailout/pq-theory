@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: exact Keccak round Jacobian frontier - derivative singular iff a chi row is constant, kernel exactly constant-row directions",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1191-b2a411de7664-17db291406eb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49496805199",
-      "updatedAt": "2026-12-15T09:47:22.543Z",
+      "updatedAt": "2026-12-15T09:47:27.292Z",
       "commentId": 7728452291,
       "githubAuthorId": 282216830,
       "prCreatedAt": "2026-12-14T15:29:17Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T09:47:27.292Z"
     },
     {
       "id": "pr-1077-069420cfaad6-985903524c1e",
