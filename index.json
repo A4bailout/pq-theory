@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "PGV feed-forward preimage frontier: Davies-Meyer strictly beats MMO/MP at every q>=2, exact counts",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1590-264d39a6675e-bf1b7dbaa853.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49643548696",
-      "updatedAt": "2026-12-15T22:29:49.554Z",
+      "updatedAt": "2026-12-15T22:29:53.752Z",
       "commentId": 7725890172,
       "githubAuthorId": 279931588,
       "prCreatedAt": "2026-12-15T06:20:38Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T22:29:53.752Z"
     },
     {
       "id": "pr-1583-948dce616d7e-6f081704b993",
