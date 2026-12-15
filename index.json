@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T1 exact WOTS/leanXMSS leaf-reuse frontier: forgeable box above the componentwise meet, exact count, target-sum dominance rigidity",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1295-8587b98dcfbc-b4e1b64da37f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542775241",
-      "updatedAt": "2026-12-15T14:32:19.007Z",
+      "updatedAt": "2026-12-15T14:32:25.325Z",
       "commentId": 7706265614,
       "githubAuthorId": 282591569,
       "prCreatedAt": "2026-12-14T16:34:13Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T14:32:25.325Z"
     },
     {
       "id": "pr-1281-356cde83c282-78dca3ac0369",
