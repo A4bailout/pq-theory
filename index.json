@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: Keccak theta-chi differential-linear correlation is exactly 0 or ±1, with 154^320 perfect layer pairs and 154^5 perfect slice pairs (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1367-36cef100bfe1-dc3eb967adac.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542792562",
-      "updatedAt": "2026-12-15T16:37:10.872Z",
+      "updatedAt": "2026-12-15T16:37:15.694Z",
       "commentId": 7723091864,
       "githubAuthorId": 280340998,
       "prCreatedAt": "2026-12-14T19:33:15Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T16:37:15.694Z"
     },
     {
       "id": "pr-1384-aa02e8635edf-00a8585e5afd",
