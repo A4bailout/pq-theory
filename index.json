@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Keccak chi orbit classification: period-2 rows are exactly consecutive triples and weight-4 rows, 12 orbits",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1554-f54a8fe2b8e5-e2068414d325.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49643548696",
-      "updatedAt": "2026-12-15T21:08:07.042Z",
+      "updatedAt": "2026-12-15T21:08:12.772Z",
       "commentId": 7724594657,
       "githubAuthorId": 280339071,
       "prCreatedAt": "2026-12-15T05:24:36Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T21:08:12.772Z"
     },
     {
       "id": "pr-1458-faae8f7e4100-23d1adecfee2",
