@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: dictatorship noise-stability exact frontier: balanced Boolean words have Stab_t at most t, equality iff dictator or anti-dictator (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1395-8ade3d534f34-8a08fe36b4b0.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49497034514",
-      "updatedAt": "2026-12-15T11:08:49.199Z",
+      "updatedAt": "2026-12-15T11:08:53.126Z",
       "commentId": 7728485197,
       "githubAuthorId": 279615881,
       "prCreatedAt": "2026-12-14T21:42:33Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T11:08:53.126Z"
     },
     {
       "id": "pr-1134-f64928d0f740-a58ea66f210b",
