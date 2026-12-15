@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: Keccak theta layer exact order 192, theta^64 closed form, parity operator T^64=U and U^3=id",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1255-bc551866068d-3baa15f5e591.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542775241",
-      "updatedAt": "2026-12-15T13:20:44.209Z",
+      "updatedAt": "2026-12-15T13:20:48.918Z",
       "commentId": 7705056301,
       "githubAuthorId": 282213139,
       "prCreatedAt": "2026-12-14T15:56:29Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T13:20:48.918Z"
     },
     {
       "id": "pr-1250-61006fc0c4cf-231917aaeff2",
