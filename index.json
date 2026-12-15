@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1: stateful XMSS index-exhaustion and signer-state exact frontier min B (2^h), clone/rollback periodicity",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1236-b4558adeaee9-096c71b409bb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49510037930",
-      "updatedAt": "2026-12-15T12:52:25.119Z",
+      "updatedAt": "2026-12-15T12:52:28.850Z",
       "commentId": 7705046838,
       "githubAuthorId": 280344240,
       "prCreatedAt": "2026-12-14T15:47:46Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T12:52:28.850Z"
     },
     {
       "id": "pr-1233-8d09a1da0295-4dadac2a855e",
