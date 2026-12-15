@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact biconstacyclic multiplier rigidity for RS/MDS codes: two distinct multipliers force coordinate decomposition, zero-or-full dichotomy, one sharp",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1555-f7634650650a-c8980f632991.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49643548696",
-      "updatedAt": "2026-12-15T21:09:52.775Z",
+      "updatedAt": "2026-12-15T21:09:56.584Z",
       "commentId": 7724660251,
       "githubAuthorId": 283380729,
       "prCreatedAt": "2026-12-15T05:24:43Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T21:09:56.584Z"
     },
     {
       "id": "pr-1554-f54a8fe2b8e5-e2068414d325",
