@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: expander-code exact distance frontier - expansion gamma and local distance delta force empty support iff delta*gamma >= degree (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1263-6a3fde9c2daf-de493f47ad6c.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542775241",
-      "updatedAt": "2026-12-15T13:22:40.440Z",
+      "updatedAt": "2026-12-15T13:22:45.655Z",
       "commentId": 7705329603,
       "githubAuthorId": 280398212,
       "prCreatedAt": "2026-12-14T16:05:15Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T13:22:45.655Z"
     },
     {
       "id": "pr-1255-bc551866068d-3baa15f5e591",
