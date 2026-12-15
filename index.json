@@ -13,8 +13,13 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T5 | Reed-Solomon correlated agreement at distance 3t, two-sided domain counts with sharp exponent (t-1)(m-2)",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-113-0bdcb39ea0f9-c09105ada2a6",
@@ -22,11 +27,12 @@
       ],
       "report": "reports/pr-1419-835815f007e6-6429975bed9c.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49595352855",
-      "updatedAt": "2026-12-15T17:34:48.480Z",
+      "updatedAt": "2026-12-15T17:34:53.189Z",
       "commentId": 7716973229,
       "githubAuthorId": 55169789,
       "prCreatedAt": "2026-12-14T22:58:01Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-15T17:34:53.189Z"
     },
     {
       "id": "pr-1358-fe0cb1cf5c2d-c4f04152f20e",
