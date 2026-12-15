@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2.5: exact sponge parity-test frontier - odd query counts blind, even signed count (-1)^m D, zero iff m>a",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1505-8366c2d1d635-af79ff4424e7.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49595352855",
-      "updatedAt": "2026-12-15T18:38:31.395Z",
+      "updatedAt": "2026-12-15T18:38:36.068Z",
       "commentId": 7721471668,
       "githubAuthorId": 280231445,
       "prCreatedAt": "2026-12-15T02:42:48Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T18:38:36.068Z"
     },
     {
       "id": "pr-1503-ee2232cc28d3-f1a6c1880e1e",
