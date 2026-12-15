@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1.1: Wagner generalized-birthday merging frontier exact: balanced schedule unique optimum at n=(a+2)s, tuple target counts exact",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1317-686c4190635e-6b84682675e2.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542792562",
-      "updatedAt": "2026-12-15T15:12:29.172Z",
+      "updatedAt": "2026-12-15T15:12:33.276Z",
       "commentId": 7722994682,
       "githubAuthorId": 280255806,
       "prCreatedAt": "2026-12-14T17:09:46Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T15:12:33.276Z"
     },
     {
       "id": "pr-1314-e3da2fec861a-c698aea57225",
