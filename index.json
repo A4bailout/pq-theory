@@ -20,14 +20,38 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-1419-835815f007e6-6429975bed9c",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-113-0bdcb39ea0f9-c09105ada2a6",
+            "points": "62",
+            "reason_excerpt": "The credited record characterizes realizability of disjoint supports by collinearity of their locator polynomials and constructs the received line in the reverse direction. The downstream proof uses this correspondence both to extract the objects counted in the upper bound and to realize genuine exceptional-domain witnesses in the lower bound. This is substantive reuse of a specialized mathematical bridge, not merely routine unique-decoding infrastructure; replacing it would require rebuilding that correspondence.",
+            "reason_hash": "f9d7112a983eb521b3ee40cf83ab6d6d3043782cec8c55a2ea003080829f9425"
+          },
+          {
+            "band": 1,
+            "id": "pr-184-12c087671f93-1e3ab0135408",
+            "points": "31",
+            "reason_excerpt": "The bounded record supplies the boundary-distance seed bound, and the downstream evidence identifies the concrete use of disjoint_of_many to force full-size, pairwise disjoint error supports, together with result to exclude exceptional domains when mt exceeds n. These facts justify the support size and ordered-pair charging in the upper count. This is meaningful structural reuse distinct from the locator-realization correspondence. One band recognizes its narrower contribution within the shared three-band ceiling; the truncated dependency excerpt does not support a stronger standalone impact a",
+            "reason_hash": "f58ba21b4d20691fc1c846c614ed4432a2b562a4a322a6728f686b1db460b1a3"
+          }
+        ],
+        "reason": "Allocate three bands total: 62 points to the locator correspondence and 31 points to the seed/disjointness reduction, all from the existing 95-point reserve. Return the remaining 2 points to the downstream contributor; the upfront payout remains unchanged. The allocations recognize complementary mathematical roles, not citations, imports, identities, or multiple formulations of the same step. The supplied evidence shows no artificial splitting or circular attribution, and the downstream incidence counts and sharp-exponent comparison remain its own contribution. No discovery credit is assigned "
+      },
       "dependencies": [
         "pr-113-0bdcb39ea0f9-c09105ada2a6",
         "pr-184-12c087671f93-1e3ab0135408"
       ],
       "report": "reports/pr-1419-835815f007e6-6429975bed9c.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49595352855",
-      "updatedAt": "2026-12-15T17:37:46.510Z",
+      "updatedAt": "2026-12-15T17:37:50.811Z",
       "commentId": 7716973229,
       "githubAuthorId": 55169789,
       "prCreatedAt": "2026-12-14T22:58:01Z",
