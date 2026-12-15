@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact capacity-leakage sponge distinguishing frontier: two-query TV (N^2-r*sum m_z^2)/(N^2(N-1)), one-query zero, leakage-profile extremals",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1296-f92e1ebcb463-fc4bad006294.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49542775241",
-      "updatedAt": "2026-12-15T14:34:05.974Z",
+      "updatedAt": "2026-12-15T14:34:10.335Z",
       "commentId": 7717418114,
       "githubAuthorId": 282602780,
       "prCreatedAt": "2026-12-14T16:34:52Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T14:34:10.335Z"
     },
     {
       "id": "pr-1295-8587b98dcfbc-b4e1b64da37f",
