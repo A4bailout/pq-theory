@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: exact Walsh spectrum of two iterated Keccak chi layers, maximum correlation 3/4 exactly at equal single-bit masks",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1399-dafa52a83926-ecd584451c21.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49595352855",
-      "updatedAt": "2026-12-15T17:30:43.884Z",
+      "updatedAt": "2026-12-15T17:30:49.640Z",
       "commentId": 7724942799,
       "githubAuthorId": 280394871,
       "prCreatedAt": "2026-12-14T21:51:13Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T17:30:49.640Z"
     },
     {
       "id": "pr-1405-f5b5565cb605-873a4e1c95ef",
