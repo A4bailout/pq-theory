@@ -13,17 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: exact full chi-layer restriction-weight spectrum, gap at 1, minimizers and 1280 maximum",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "statement or artifact already reserved credited or historical",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1373-4ba5100ac445-4bb91ae3306d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/49595352855",
-      "updatedAt": "2026-12-15T17:10:24.759Z",
+      "updatedAt": "2026-12-15T17:10:28.580Z",
       "commentId": 7717861709,
       "githubAuthorId": 155161534,
       "prCreatedAt": "2026-12-14T19:59:12Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-15T17:10:28.580Z"
     },
     {
       "id": "pr-1398-c9033bce7854-3080a36147d0",
