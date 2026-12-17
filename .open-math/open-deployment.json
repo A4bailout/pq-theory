@@ -12,7 +12,10 @@
   "minimumGitHubAccountAgeDays": 30,
   "appId": 15368,
   "verifierAppId": 15368,
-  "policyHash": "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675",
+  "policyHash": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+  "priorPolicyHashes": [
+    "92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675"
+  ],
   "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
   "codeHash": "ec167785a2121827871821ae0aaec3e4719d9e577e797faeeceb7a5c93843205",
   "initialCodeHash": "e13e82ed2c6fa08b2d47f64ba0a8fc8a31a227e13943d1925727033cc68b962d",

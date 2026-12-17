@@ -3,7 +3,7 @@
   "problem": "pq-theory",
   "repository": "MuncleUscles/pq-theory",
   "branch": "research",
-  "objective": "Establish machine-checked mathematical proofs, explicit security reductions, and concrete lower bounds or counterexamples EXCLUSIVELY along the defined theory summit ladders on pq-theory over Lean 4.36.0, Mathlib, and the pinned Policy v7 stack (VCVio, QuantumFoundations, EthLib, PolyFun, CompPoly, LeanVM, OptimalOTS, RiscvZkvm). In-scope territory: (1) Summit T1 — quantum strong unforgeability of leanXMSS in the quantum random-oracle model (QROM) with an explicit concrete bound, including its compressed-oracle QROM collision, preimage, and target second-preimage rungs, reusable compressed-oracle library theorems, and WOTS+C unforgeability; (2) Summit T2 — machine-checked 6-round Keccak-f[1600] differential trail weight bounds (>= 74), accepted trail-weight definitions, 2-to-5-round bounds, and sponge distinguishers (B3); and (3) Summit T5 — Reed-Solomon proximity gaps and correlated agreement bounds (Johnson-regime, beyond-Johnson list-size, small-field thresholds, and finite counterexamples). Honest framing: no assumption-free proof of hash or signature security is claimed; security proofs hold in idealised models such as the QROM, and open-problem summits such as T5 may remain unproved indefinitely. OUT OF SCOPE (must be rejected with accept: false): off-ladder side lemmas, textbook restatements, splitting one result across sequential PRs, unverified parameter sweeps, vacuous hypotheses, and work belonging to sibling tracks (pq-evm-blueprints EthLib/EL/CL/EVM refinement; verified-ethereum leanVM/leanPCS/WHIR/STARK aggregation; keccak-proving circuit AND-gate bounds and RMFE; post-quantum-signatures OTS/SPHINCS-/XMSS signature floors and encodings; pq-ratchets EVM/circuit ratchets).",
+  "objective": "Establish machine-checked mathematical proofs, explicit security reductions, and concrete lower bounds or counterexamples EXCLUSIVELY along the defined theory summit ladders on pq-theory over Lean 4.36.0, Mathlib (fc4f59e5), and the pinned Wave 2 Policy v7 stack (ArkLib@08dd9464, VCVio@27feb655 incl. VCVio#1547, QuantumFoundations@5ecbeec2, PolyFun@ecbda703, CompPoly@ab99722d). In-scope territory: (1) Summit T1 — quantum strong unforgeability of leanXMSS in QROM/QRPM with explicit concrete bounds, including compressed-oracle QROM collision, preimage, and target second-preimage rungs, reusable compressed-oracle library theorems, WOTS+C unforgeability, and Wave 2 VCVio#1547 QROM/QRPM duplex-sponge concentration, permutation commutator, extractable-binding, multi-extractable Merkle, and state-restoration bounds; (2) Summit T2 — machine-checked 6-round Keccak-f[1600] differential trail weight bounds (>= 74), accepted trail-weight definitions, 2-to-5-round bounds, and sponge distinguishers (B3); and (3) Summit T5 — Reed-Solomon proximity gaps and correlated agreement bounds, including Wave 2 ArkLib@08dd9464 folding, subspace-design, folded Reed-Solomon (FRS), and univariate-multiplicity mutual correlated agreement (MCA) bounds, Johnson-regime and beyond-Johnson list-size bounds, small-field thresholds, and finite counterexamples. Honest framing: no assumption-free proof of hash or signature security is claimed; security proofs hold in idealised models such as QROM/QRPM, and open-problem summits such as T5 may remain unproved indefinitely. OUT OF SCOPE (must be rejected with accept: false): off-ladder side lemmas, textbook restatements, splitting one result across sequential PRs, unverified parameter sweeps, vacuous hypotheses, and work belonging to sibling tracks (pq-evm-blueprints; verified-ethereum; keccak-proving; post-quantum-signatures; pq-ratchets).",
   "toolchain": "lean4:4.36.0",
   "allowed_axioms": [
     "propext",
@@ -11,21 +11,21 @@
     "Quot.sound"
   ],
   "admission": "open",
-  "notes": "The isolated Lean 4.36.0, Mathlib, and reviewed 8-library Policy v7 verifier checks each submitted theorem, its definitions, and its proof dependencies across six independent proof checkers (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron). GenLayer adjudicates ladder relevance, mathematical contribution, attribution, and nontransferable research credit under the track objective, with deterministic statement_hash milestone bonuses on ResearchV6. Diagnostic research-note submissions are restricted to counterexamples or impossibility findings proving a rung or conjecture false or unprovable (at most one credited note per GitHub account, capped at 30 points).",
+  "notes": "The isolated Lean 4.36.0, Mathlib, and reviewed 5-library Wave 2 Policy v7 verifier (ArkLib, VCVio, QuantumFoundations, PolyFun, CompPoly) checks each submitted theorem, its definitions, and its proof dependencies across six independent proof checkers (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron). GenLayer adjudicates ladder relevance, mathematical contribution, attribution, and nontransferable research credit under the track objective, with deterministic statement_hash milestone bonuses on ResearchV6. Diagnostic research-note submissions are restricted to counterexamples or impossibility findings proving a rung or conjecture false or unprovable (at most one credited note per GitHub account, capped at 30 points).",
   "mathlib": {
     "repository": "leanprover-community/mathlib4",
     "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
   },
   "libraries": [
     {
-      "prefix": "EthLib",
-      "repository": "ethereum/EthLib",
-      "commit": "7e6e4b9152463e04e21d1597bcfcd17cd3ca823c"
+      "prefix": "ArkLib",
+      "repository": "Verified-zkEVM/ArkLib",
+      "commit": "08dd9464aa25b80202f3877103676d59f24aa013"
     },
     {
       "prefix": "VCVio",
       "repository": "Verified-zkEVM/VCVio",
-      "commit": "de1c84d6a948a3f7f6b379d94dd4358904188b34"
+      "commit": "27feb655b193341c6405d05ec4b0028284b44779"
     },
     {
       "prefix": "QuantumFoundations",
@@ -35,29 +35,17 @@
     {
       "prefix": "PolyFun",
       "repository": "Verified-zkEVM/PolyFun",
-      "commit": "7f64d8b21a0e52d5f84b1a9477e9e65e44edf429"
+      "commit": "ecbda703308f84f08f5c3532abe8d136f025a652"
     },
     {
       "prefix": "CompPoly",
       "repository": "Verified-zkEVM/CompPoly",
-      "commit": "afb9b1363984a70f10e24bd597f6ff40ebc8afbb"
-    },
-    {
-      "prefix": "LeanVM",
-      "repository": "leanEthereum/leanVM",
-      "commit": "b813e6792f81be77b6b6bef8baae539a0426fe48"
-    },
-    {
-      "prefix": "OptimalOTS",
-      "repository": "leanEthereum/ots.golf-dev",
-      "commit": "8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c"
-    },
-    {
-      "prefix": "RiscvZkvm",
-      "repository": "Verified-zkEVM/riscv-zkvm",
-      "commit": "b878729f3e58629819283635240d021b5f6c21ac"
+      "commit": "ab99722d732540d50314d07589c202266ed0b845"
     }
   ],
+  "image": "ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c",
+  "noSelfDefsInStatement": true,
+  "baselineOnlyStatement": true,
   "checker": "serialized-kernels-v1",
   "milestones": [
     {
@@ -65,6 +53,83 @@
       "title": "T1.1 Quantum collision bound in the compressed-oracle model (C <= 64)",
       "statement_hash": "20d40d0284c0590e2369d4669613d940116087cb607ada2e77ea87c3d4deadd4",
       "bonus_points": 1500,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "qrom-duplex-lemma-c-concentration",
+      "title": "T1 Wave 2: QROM duplex-sponge Lemma C concentration (Quantum.lemmaC_concentration)",
+      "statement_hash": "c0d8fda966d069f66d1885f2f50b0351a37d046472248c1a59c11e029f72a139",
+      "bonus_points": 1500,
+      "reserve_bps": 3500
+    },
+    {
+      "id": "qrpm-perm-commutator-bound",
+      "title": "T1 Wave 2: QRPM permutation commutator bound (Quantum.perm_commutator_bound_target)",
+      "statement_hash": "32402bd55e9322b933a99eb883b87e24ff033794af8136a172cdaa6c0b2406fb",
+      "bonus_points": 3500,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "qrom-shared-merkle-multi-extractable",
+      "title": "T1 Wave 2: QROM shared-oracle Merkle multi-extractability (SharedMerkle.shared_isMultiExtractableWith)",
+      "statement_hash": "e97f91f726bf2a05151a0cad57da35b01b86a82f373ce4b4b7e6a4db319fa2c6",
+      "bonus_points": 3500,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "qrom-duplex-state-restoration",
+      "title": "T1 Wave 2: QROM duplex-sponge state-restoration bound (Quantum.q2_duplex_state_restoration_qrom_target)",
+      "statement_hash": "42eef4e70cf63abe8ee07036e93bdde98cb12ce446d1a321b5bb2cac5bad093d",
+      "bonus_points": 4000,
+      "reserve_bps": 4500
+    },
+    {
+      "id": "qrpm-perm-sponge-extract-binding",
+      "title": "T1 Wave 2: QRPM permutation-sponge extractable binding (PermMerkle.perm_sponge_extract_binding_target)",
+      "statement_hash": "df9a15c37a7f6c560a12485c53820b542c98b547b8c86b1c11817d70c60ad087",
+      "bonus_points": 4000,
+      "reserve_bps": 4500
+    },
+    {
+      "id": "qrpm-perm-merkle-multi-extractable",
+      "title": "T1 Wave 2: QRPM permutation-sponge Merkle multi-extractability (PermMerkle.perm_merkle_multiExtractable_target)",
+      "statement_hash": "91f1e7c6f8beddd3beddeef1b66fbb51bd1f3f643058601e0fa8eb3a322b5ed9",
+      "bonus_points": 4500,
+      "reserve_bps": 4500
+    },
+    {
+      "id": "qrpm-duplex-state-restoration",
+      "title": "T1 Wave 2: QRPM duplex-sponge state-restoration bound (Quantum.q2_duplex_state_restoration_target)",
+      "statement_hash": "1b3a9f146df74006c95b90091e63564834cd68268c609b9be42c54c216331643",
+      "bonus_points": 5000,
+      "reserve_bps": 5000
+    },
+    {
+      "id": "cwyz26-folding-mca-bound",
+      "title": "T5 Wave 2: CWYZ26 Reed-Solomon folding MCA bound (ReedSolomon.foldingMcaError_le)",
+      "statement_hash": "a3f867afe59f50c2ac9ec4c6ca5c3866bf1ebbde8beb2646304acec8a942bb9d",
+      "bonus_points": 1800,
+      "reserve_bps": 3500
+    },
+    {
+      "id": "gg25-subspace-design-curve-mca",
+      "title": "T5 Wave 2: GG25 subspace-design curve MCA bound (CodingTheory.subspace_design_curve_mcaError_le)",
+      "statement_hash": "0e553a0d8b3c8e35d378491c8baa2d1827ea8c5bacf590d6dfbae497f84211c4",
+      "bonus_points": 2500,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "lxyyz26-frs-curve-mca",
+      "title": "T5 Wave 2: LXYYZ26 folded Reed-Solomon curve MCA bound (ReedSolomon.Folded.frs_curve_mcaError_le)",
+      "statement_hash": "50c48038c2421f4e0e245abe9bf99b3bd24a2df1c8efb346b5c711d34af26f25",
+      "bonus_points": 2500,
+      "reserve_bps": 4000
+    },
+    {
+      "id": "lxyyz26-um-curve-mca",
+      "title": "T5 Wave 2: LXYYZ26 univariate multiplicity curve MCA bound (ReedSolomon.Multiplicity.um_curve_mcaError_le)",
+      "statement_hash": "9264c33b307bbf3e20430824860f63c8c97ecf3f8bb5dde9fd6d5fe38ce3ada2",
+      "bonus_points": 2800,
       "reserve_bps": 4000
     }
   ]
