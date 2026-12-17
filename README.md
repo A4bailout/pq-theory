@@ -8,7 +8,7 @@
 
 **Submit a Lean proof.** Run `pnp check research/submissions/my-result.json` for static diagnostics or add `--lean` for local verification with Docker. The optional hosted `pnp preflight PR_NUMBER --wait` runs static checks. Sign the exact PR revision, post the signed claim as the PR author, and send `pnp submit COMMENT_ID --send` from the signing wallet. Hosted Lean can start once the queued check sees the finalized request. If the check stopped waiting before finality, an automatic sweep can pick up the claim, or you can use the optional wake comment described in the [contributor guide](AGENTS.md). While `pnp status PR_NUMBER` shows a valid queued claim, keep the same PR head through unrelated merges.
 
-`pq-theory` runs on an independent [`ResearchV6` ledger](https://studio.genlayer.com/contracts?import-contract=0x745225aF04b8e1C48c108e08D1d903e08c6fc664) (`0x745225aF04b8e1C48c108e08D1d903e08c6fc664`) and [`WalletIntake`](https://studio.genlayer.com/contracts?import-contract=0x8278381Cded85bF800c04EF30cf412B94760f79f) (`0x8278381Cded85bF800c04EF30cf412B94760f79f`) under **8-library `Policy v7`** (`92c7cb7f6d4a11a52128ba14e170d1c0bd4e890fd4cc8c449d64ef56602cf675`, the verifier pin in [`protocol.commit`](.open-math/open.json)), checked in Lean `4.36.0` (`--trust=0`; `propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`) across six independent proof checkers (`leanchecker`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`).
+`pq-theory` runs on an independent [`ResearchV6` ledger](https://studio.genlayer.com/contracts?import-contract=0x745225aF04b8e1C48c108e08D1d903e08c6fc664) (`0x745225aF04b8e1C48c108e08D1d903e08c6fc664`) and [`WalletIntake`](https://studio.genlayer.com/contracts?import-contract=0x8278381Cded85bF800c04EF30cf412B94760f79f) (`0x8278381Cded85bF800c04EF30cf412B94760f79f`) under **Wave 2 5-library `Policy v7`** (`45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795`, the verifier pin in [`protocol.commit`](.open-math/open.json)), with `noSelfDefsInStatement: true` and `baselineOnlyStatement: true`, checked in Lean `4.36.0` (`--trust=0`; `propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`) across six independent proof checkers (`leanchecker`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`).
 
 ---
 
@@ -34,30 +34,32 @@ Bound-step goals (**T3** Keccak-f[1600] AND-gate count and **T4** hash-based sig
 
 ---
 
-## Active Enrolled Milestone: Rung `T1.1` (`a1-qrom-collision-bound-capped`)
+## Active Enrolled Milestones (Wave 2 — 11 New Targets across T1 & T5)
 
-Only **Rung `T1.1`** is enrolled on `ResearchV6` at launch (`1,500` bonus points, leaving `10,500` inside Summit `T1`'s `<= 12,000` parity budget for `T1.2`–`T1.5` and the `T1` summit milestone):
+Wave 2 enrolls **11 new verified `self_defs = 0` milestones** across Summit `T1` (`VCVio#1547` QROM/QRPM security bounds) and Summit `T5` (`ArkLib@08dd9464` Reed-Solomon & mutual correlated agreement bounds). All statements must satisfy `noSelfDefsInStatement: true` and `baselineOnlyStatement: true` (avoid `match` / `if let` in theorem statements; credited dependency lemmas remain usable inside proof bodies).
 
-- **Milestone ID:** `a1-qrom-collision-bound-capped`
-- **Title:** `T1.1 Quantum collision bound in the compressed-oracle model (C <= 64)`
-- **Bonus / DAG Reserve:** `+1,500` points (`reserve_bps: 4000` — `60%` closer / `40%` verified proof-body dependency DAG reserve)
-- **Verified `statement_hash`:** `20d40d0284c0590e2369d4669613d940116087cb607ada2e77ea87c3d4deadd4` (`6/6` checkers verified; requires `V7_MAX_NODES = 6,000,000`)
-- **Pinned Imports (`Policy v7`):** `["VCVio.Quantum.Oracle.Model", "VCVio.Quantum.Oracle.Compressed.Equivalence"]`
-- **Exact Lean 4.36.0 Statement:**
+### Summit `T1` — `VCVio#1547` QROM/QRPM Targets
 
-```lean
-open Quantum
-open scoped ENNReal
+| Milestone ID | Target Constant | `statement_hash` | Bonus | Reserve |
+|---|---|---|---:|---|
+| `qrom-duplex-lemma-c-concentration` | `Quantum.lemmaC_concentration` | `c0d8fda966d069f66d1885f2f50b0351a37d046472248c1a59c11e029f72a139` | `+1,500` | `35%` |
+| `qrpm-perm-commutator-bound` | `Quantum.perm_commutator_bound_target` | `32402bd55e9322b933a99eb883b87e24ff033794af8136a172cdaa6c0b2406fb` | `+3,500` | `40%` |
+| `qrom-shared-merkle-multi-extractable` | `SharedMerkle.shared_isMultiExtractableWith` | `e97f91f726bf2a05151a0cad57da35b01b86a82f373ce4b4b7e6a4db319fa2c6` | `+3,500` | `40%` |
+| `qrom-duplex-state-restoration` | `Quantum.q2_duplex_state_restoration_qrom_target` | `42eef4e70cf63abe8ee07036e93bdde98cb12ce446d1a321b5bb2cac5bad093d` | `+4,000` | `45%` |
+| `qrpm-perm-sponge-extract-binding` | `PermMerkle.perm_sponge_extract_binding_target` | `df9a15c37a7f6c560a12485c53820b542c98b547b8c86b1c11817d70c60ad087` | `+4,000` | `45%` |
+| `qrpm-perm-merkle-multi-extractable` | `PermMerkle.perm_merkle_multiExtractable_target` | `91f1e7c6f8beddd3beddeef1b66fbb51bd1f3f643058601e0fa8eb3a322b5ed9` | `+4,500` | `45%` |
+| `qrpm-duplex-state-restoration` | `Quantum.q2_duplex_state_restoration_target` | `1b3a9f146df74006c95b90091e63564834cd68268c609b9be42c54c216331643` | `+5,000` | `50%` |
 
-theorem qrom_collision_bound_capped :
-    ∃ C : ℕ, C ≤ 64 ∧
-      ∀ {X Y : Type} [Fintype X] [DecidableEq X] [Fintype Y] [DecidableEq Y] [AddCommGroup Y]
-        {L : LocalSig} (I : L.Interp) {A B : QReg}
-        (x : QuantumComp₂ L (qromSpec X Y) A B (X × X)) (q : ℕ)
-        (_ : x.IsQueryBound (fun _ ↦ q)) (ρ : SubState A),
-        qromEvalDistMap₂ I x ρ (fun H a ↦ a.1 ≠ a.2 ∧ H a.1 = H a.2) {True} ≤
-          (C : ℝ≥0∞) * ((q : ℝ≥0∞) + 2) ^ 3 / (Fintype.card Y : ℝ≥0∞)
-```
+### Summit `T5` — `ArkLib@08dd9464` Reed-Solomon & MCA Targets
+
+| Milestone ID | Target Constant | `statement_hash` | Bonus | Reserve |
+|---|---|---|---:|---|
+| `cwyz26-folding-mca-bound` | `ReedSolomon.foldingMcaError_le` | `a3f867afe59f50c2ac9ec4c6ca5c3866bf1ebbde8beb2646304acec8a942bb9d` | `+1,800` | `35%` |
+| `gg25-subspace-design-curve-mca` | `CodingTheory.subspace_design_curve_mcaError_le` | `0e553a0d8b3c8e35d378491c8baa2d1827ea8c5bacf590d6dfbae497f84211c4` | `+2,500` | `40%` |
+| `lxyyz26-frs-curve-mca` | `ReedSolomon.Folded.frs_curve_mcaError_le` | `50c48038c2421f4e0e245abe9bf99b3bd24a2df1c8efb346b5c711d34af26f25` | `+2,500` | `40%` |
+| `lxyyz26-um-curve-mca` | `ReedSolomon.Multiplicity.um_curve_mcaError_le` | `9264c33b307bbf3e20430824860f63c8c97ecf3f8bb5dde9fd6d5fe38ce3ada2` | `+2,800` | `40%` |
+
+*(Original `T1.1` milestone `a1-qrom-collision-bound-capped` remains recorded in `.open-math/open-policy.json`.)*
 
 ---
 
@@ -90,16 +92,17 @@ theorem qrom_collision_bound_capped :
 ### Summit `T5`: Proximity gaps for Reed-Solomon codes *(Open Problem)*
 
 - **Summit statement:** A tight proximity radius for one parameter instance of Reed-Solomon correlated agreement.
-- **Blockers / Scope:** The underlying definitions live in `ArkLib`, which is not yet pinned in the current verifier image. As an open mathematical problem, **T5** may have no proof and remain unclaimed indefinitely. External peer-reviewed competitions are completely separate from this ledger.
+- **Scope:** `ArkLib@08dd9464` is now pinned in the Wave 2 `pq-theory` verifier image with 4 enrolled MCA milestones (`cwyz26-folding-mca-bound`, `gg25-subspace-design-curve-mca`, `lxyyz26-frs-curve-mca`, `lxyyz26-um-curve-mca`). As an open mathematical problem, the full **T5** summit may have no proof and remain unclaimed indefinitely. External peer-reviewed competitions are completely separate from this ledger.
 - **Ladder (planned; not yet enrolled):** `T5.1` Johnson-regime correlated agreement with explicit constants (`1,500`), `T5.2` beyond-Johnson list-size bound (`1,500`), `T5.3` below-Johnson small-field thresholds (`1,500`), `T5.4` finite counterexample certificate (`1,500`), and `T5` Summit (`6,000`).
 
 ---
 
-## Pinned Policy v7 Stack
+## Pinned Wave 2 Policy v7 Stack
 
 - **Toolchain:** `lean4:4.36.0` (`allowed_axioms`: `propext`, `Classical.choice`, `Quot.sound`)
+- **Image:** `ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c`
 - **Mathlib:** `leanprover-community/mathlib4@fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
-- **Libraries:** `EthLib@7e6e4b91`, `VCVio@de1c84d6`, `QuantumFoundations@5ecbeec2`, `PolyFun@7f64d8b2`, `CompPoly@afb9b136`, `LeanVM@b813e679`, `OptimalOTS@8b140a99`, `RiscvZkvm@b878729f`
+- **Libraries:** `ArkLib@08dd9464`, `VCVio@27feb655` (incl. `VCVio#1547`), `QuantumFoundations@5ecbeec2`, `PolyFun@ecbda703`, `CompPoly@ab99722d`
 - **Protocol Pin:** [`protocol.commit`](.open-math/open.json)
 
 ## License
