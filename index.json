@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: char-p RS translation difference nilpotency index exactly min(k,p), fixed codewords q^ceil(k/p), first failure at k=p+1",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1901-55b1babf4877-e0d1ac9d66eb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50386948715",
-      "updatedAt": "2026-12-18T21:47:37.871Z",
+      "updatedAt": "2026-12-18T21:47:42.039Z",
       "commentId": 7754621737,
       "githubAuthorId": 280560877,
       "prCreatedAt": "2026-12-16T00:29:41Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-18T21:47:42.039Z"
     },
     {
       "id": "pr-1504-cf55155d54d8-8d375d7cc670",
