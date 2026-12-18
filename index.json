@@ -1,6 +1,81 @@
 {
   "entries": [
     {
+      "id": "pr-1818-9a2f324d2e23-cd68be6c8796",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 1818,
+      "head": "9a2f324d2e2352adf52747d0513caf909473a80d",
+      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "49f86ababf7b9a7beaca768d4cc9f63e6472de6a",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T5.1: Johnson-regime correlated agreement for Circle STARK circle codes through (-1,0), as GRS codes with a point at infinity; MDS on every domain",
+      "status": "credited",
+      "points": "180",
+      "walletTotalPoints": {
+        "impact_points": "1035",
+        "initial_points": "8903",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "9938",
+        "problem": "pq-theory",
+        "returned_points": "1223",
+        "total_award_budgets": "213625",
+        "total_awarded": "212830",
+        "total_impact_points": "6691",
+        "total_initial_points": "206139",
+        "total_note_points": "0",
+        "total_reserved_points": "795",
+        "total_returned_points": "35539",
+        "transferable": false
+      },
+      "awardBudget": "225",
+      "initialPaid": "180",
+      "impactReserve": "45",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-1818-9a2f324d2e23-cd68be6c8796",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-1277-054ff587369d-1e4038ee4061",
+            "points": "15",
+            "reason_excerpt": "Useful but replaceable known infrastructure. The downstream forward and backward word correspondences genuinely reuse the Bernstein expansion, polynomial degree bounds and finite-point identity; its zero-count and coordinate-injectivity proofs also reuse stereographic injectivity. These are substantive proof steps, not merely the audit-marking wrapper. The underlying circle-to-Reed–Solomon identification is known mathematics, so this earns modest infrastructure impact, not discovery credit.",
+            "reason_hash": "176bbd7ec2f9a706e345443f78af370cd90029caaab1859d206a234f1ab6ed27"
+          },
+          {
+            "band": 2,
+            "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+            "points": "30",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure. After constructing injective Möbius coordinates and nonzero column multipliers, the downstream proof applies the earlier Johnson correlated-agreement theorem on the transformed evaluation domain with dimension 2m+1, then transports its common agreement set and polynomial witnesses back to circle-code words. The explicit error bound is inherited unchanged. Replacing this dependency would require another full correlated-agreement theorem with suitable quantitative guarantees, not a routine algebraic lemma. This awards demonstrated theorem reuse, n",
+            "reason_hash": "209df1bc4861891e093efb4bca7a798eb2d1395d3f8da26083b5861775e2daf9"
+          }
+        ],
+        "reason": "The bounded dependency excerpts and concrete downstream proof support two distinct mathematical roles. Audit-only uses, citations and imports receive no separate credit. The finite-point infrastructure and the quantitative correlated-agreement theorem are not duplicated awards for the same step; the downstream pole extension and Möbius transport remain its own contribution. No circular attribution or artificial splitting is demonstrated. Three bands total allocate 45 points from the existing 45-point reserve, leaving no reserve to return; the 180-point upfront payout and fixed 225-point result"
+      },
+      "dependencies": [
+        "pr-1277-054ff587369d-1e4038ee4061",
+        "pr-17-1526e4d7ba07-2cb23d08f780"
+      ],
+      "report": "reports/pr-1818-9a2f324d2e23-cd68be6c8796.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50360081295",
+      "updatedAt": "2026-12-18T18:59:36.397Z",
+      "commentId": 7835359090,
+      "githubAuthorId": 56756534,
+      "prCreatedAt": "2026-12-15T19:21:36Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-18T17:53:01.898Z"
+    },
+    {
       "id": "pr-1839-3c5fff679cad-86326f0c9179",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -375,81 +450,6 @@
       "failureKind": "proof-invalid",
       "needsResume": false,
       "decidedAt": "2026-12-18T18:00:50.018Z"
-    },
-    {
-      "id": "pr-1818-9a2f324d2e23-cd68be6c8796",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 1818,
-      "head": "9a2f324d2e2352adf52747d0513caf909473a80d",
-      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "49f86ababf7b9a7beaca768d4cc9f63e6472de6a",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T5.1: Johnson-regime correlated agreement for Circle STARK circle codes through (-1,0), as GRS codes with a point at infinity; MDS on every domain",
-      "status": "credited",
-      "points": "180",
-      "walletTotalPoints": {
-        "impact_points": "1035",
-        "initial_points": "8903",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "9938",
-        "problem": "pq-theory",
-        "returned_points": "1223",
-        "total_award_budgets": "213625",
-        "total_awarded": "212830",
-        "total_impact_points": "6691",
-        "total_initial_points": "206139",
-        "total_note_points": "0",
-        "total_reserved_points": "795",
-        "total_returned_points": "35539",
-        "transferable": false
-      },
-      "awardBudget": "225",
-      "initialPaid": "180",
-      "impactReserve": "45",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-1818-9a2f324d2e23-cd68be6c8796",
-        "status": "provisional",
-        "budget": 45,
-        "band_points": 15,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 1,
-            "id": "pr-1277-054ff587369d-1e4038ee4061",
-            "points": "15",
-            "reason_excerpt": "Useful but replaceable known infrastructure. The downstream forward and backward word correspondences genuinely reuse the Bernstein expansion, polynomial degree bounds and finite-point identity; its zero-count and coordinate-injectivity proofs also reuse stereographic injectivity. These are substantive proof steps, not merely the audit-marking wrapper. The underlying circle-to-Reed–Solomon identification is known mathematics, so this earns modest infrastructure impact, not discovery credit.",
-            "reason_hash": "176bbd7ec2f9a706e345443f78af370cd90029caaab1859d206a234f1ab6ed27"
-          },
-          {
-            "band": 2,
-            "id": "pr-17-1526e4d7ba07-2cb23d08f780",
-            "points": "30",
-            "reason_excerpt": "Substantive reuse beyond routine infrastructure. After constructing injective Möbius coordinates and nonzero column multipliers, the downstream proof applies the earlier Johnson correlated-agreement theorem on the transformed evaluation domain with dimension 2m+1, then transports its common agreement set and polynomial witnesses back to circle-code words. The explicit error bound is inherited unchanged. Replacing this dependency would require another full correlated-agreement theorem with suitable quantitative guarantees, not a routine algebraic lemma. This awards demonstrated theorem reuse, n",
-            "reason_hash": "209df1bc4861891e093efb4bca7a798eb2d1395d3f8da26083b5861775e2daf9"
-          }
-        ],
-        "reason": "The bounded dependency excerpts and concrete downstream proof support two distinct mathematical roles. Audit-only uses, citations and imports receive no separate credit. The finite-point infrastructure and the quantitative correlated-agreement theorem are not duplicated awards for the same step; the downstream pole extension and Möbius transport remain its own contribution. No circular attribution or artificial splitting is demonstrated. Three bands total allocate 45 points from the existing 45-point reserve, leaving no reserve to return; the 180-point upfront payout and fixed 225-point result"
-      },
-      "dependencies": [
-        "pr-1277-054ff587369d-1e4038ee4061",
-        "pr-17-1526e4d7ba07-2cb23d08f780"
-      ],
-      "report": "reports/pr-1818-9a2f324d2e23-cd68be6c8796.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50343620145",
-      "updatedAt": "2026-12-18T17:54:23.856Z",
-      "commentId": 7835359090,
-      "githubAuthorId": 56756534,
-      "prCreatedAt": "2026-12-15T19:21:36Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-18T17:53:01.898Z"
     },
     {
       "id": "pr-1836-6f416a414500-2ad3b0780198",
