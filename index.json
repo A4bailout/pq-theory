@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "pr-1815-54f763f8844e-ea1bf9abce91",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 1815,
+      "head": "54f763f8844eb2b834470a8958be40cafc43d301",
+      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "49f86ababf7b9a7beaca768d4cc9f63e6472de6a",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T5: Polishchuk-Spielman bivariate low-degree test over every field, and robust proximity for tensor Reed-Solomon codes (formal, on #1357)",
+      "status": "provisional",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-1357-6d2b86d80477-a092341503d0"
+      ],
+      "report": "reports/pr-1815-54f763f8844e-ea1bf9abce91.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50343620145",
+      "updatedAt": "2026-12-18T17:41:51.444Z",
+      "commentId": 7835300018,
+      "creditDueAt": 1797615699038,
+      "githubAuthorId": 56756534,
+      "prCreatedAt": "2026-12-15T19:02:31Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-1835-c061f63ded8a-bec2b4a026f7",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -24,34 +52,6 @@
       "failureKind": "proof-invalid",
       "needsResume": false,
       "decidedAt": "2026-12-18T17:41:41.777Z"
-    },
-    {
-      "id": "pr-1815-54f763f8844e-ea1bf9abce91",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 1815,
-      "head": "54f763f8844eb2b834470a8958be40cafc43d301",
-      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "49f86ababf7b9a7beaca768d4cc9f63e6472de6a",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T5: Polishchuk-Spielman bivariate low-degree test over every field, and robust proximity for tensor Reed-Solomon codes (formal, on #1357)",
-      "status": "provisional",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-1357-6d2b86d80477-a092341503d0"
-      ],
-      "report": "reports/pr-1815-54f763f8844e-ea1bf9abce91.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50343620145",
-      "updatedAt": "2026-12-18T17:41:11.272Z",
-      "commentId": 7835300018,
-      "creditDueAt": 1797615699038,
-      "githubAuthorId": 56756534,
-      "prCreatedAt": "2026-12-15T19:02:31Z",
-      "needsResume": true
     },
     {
       "id": "pr-1773-17c5d725e488-642e73e17fe6",
