@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "pr-1809-9e294e0c338c-c6338e57d8c4",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 1809,
+      "head": "9e294e0c338cc5ae9bded724196af38973b53edd",
+      "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T5: Reed-Solomon folding correlated agreement along any rational map u/v, covering the Joukowski fold x+1/x and the circle-group doubling fold 2t/(1-t^2)",
+      "status": "provisional",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-17-1526e4d7ba07-2cb23d08f780",
+        "pr-26-ce8ee34c90b1-164289b88ebe"
+      ],
+      "report": "reports/pr-1809-9e294e0c338c-c6338e57d8c4.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50395429334",
+      "updatedAt": "2026-12-18T22:56:56.820Z",
+      "commentId": 7855136725,
+      "githubAuthorId": 141886037,
+      "prCreatedAt": "2026-12-15T18:43:06Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-1961-3d522e7af147-285190e04ad8",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -70,34 +98,6 @@
       "failureKind": "jury-rejection",
       "needsResume": false,
       "decidedAt": "2026-12-18T22:54:29.782Z"
-    },
-    {
-      "id": "pr-1809-9e294e0c338c-c6338e57d8c4",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 1809,
-      "head": "9e294e0c338cc5ae9bded724196af38973b53edd",
-      "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T5: Reed-Solomon folding correlated agreement along any rational map u/v, covering the Joukowski fold x+1/x and the circle-group doubling fold 2t/(1-t^2)",
-      "status": "provisional",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-17-1526e4d7ba07-2cb23d08f780",
-        "pr-26-ce8ee34c90b1-164289b88ebe"
-      ],
-      "report": "reports/pr-1809-9e294e0c338c-c6338e57d8c4.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50395429334",
-      "updatedAt": "2026-12-18T22:52:42.217Z",
-      "commentId": 7855136725,
-      "githubAuthorId": 141886037,
-      "prCreatedAt": "2026-12-15T18:43:06Z",
-      "needsResume": true
     },
     {
       "id": "pr-2242-534faad43554-5e98ef9c41d6",
