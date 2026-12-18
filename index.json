@@ -24,11 +24,11 @@
         "problem": "pq-theory",
         "returned_points": "1223",
         "total_award_budgets": "213625",
-        "total_awarded": "212830",
-        "total_impact_points": "6691",
+        "total_awarded": "212875",
+        "total_impact_points": "6736",
         "total_initial_points": "206139",
         "total_note_points": "0",
-        "total_reserved_points": "795",
+        "total_reserved_points": "750",
         "total_returned_points": "35539",
         "transferable": false
       },
@@ -68,11 +68,11 @@
       ],
       "report": "reports/pr-1818-9a2f324d2e23-cd68be6c8796.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50360081295",
-      "updatedAt": "2026-12-18T19:00:33.387Z",
+      "updatedAt": "2026-12-18T19:00:39.086Z",
       "commentId": 7835359090,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-15T19:21:36Z",
-      "needsResume": true,
+      "needsResume": false,
       "decidedAt": "2026-12-18T17:53:01.898Z"
     },
     {
