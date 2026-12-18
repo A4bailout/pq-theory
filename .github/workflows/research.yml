@@ -49,7 +49,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: MuncleUscles/pnp.fun
-          ref: 8b63ae3cb7c67cb932c0fab5cf02ba0529b1ba77
+          ref: 49f86ababf7b9a7beaca768d4cc9f63e6472de6a
           path: protocol
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -125,7 +125,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: MuncleUscles/pnp.fun
-          ref: 8b63ae3cb7c67cb932c0fab5cf02ba0529b1ba77
+          ref: 49f86ababf7b9a7beaca768d4cc9f63e6472de6a
           path: protocol
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -149,7 +149,7 @@ jobs:
         timeout-minutes: 90
         run: bash github/hosted-build-full-lean-v7.sh
         env:
-          FULL_LEAN_V7_IMAGE: ${{ vars.FULL_LEAN_V7_IMAGE || '' }}
+          FULL_LEAN_V7_IMAGE: ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c
       - name: Verify and implement GenLayer's final decision
         id: primary
         if: steps.claim.outputs.comment_id != ''
