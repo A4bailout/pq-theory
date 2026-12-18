@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5.3: binary BCH exact dimension frontier — size 2^(n−|Z|), designed size iff t ≤ 2^{(m−1)/2}, first-drop dichotomy, coset classification",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1846-c7412b9e2f39-d1da227951c5.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50368606591",
-      "updatedAt": "2026-12-18T19:48:59.116Z",
+      "updatedAt": "2026-12-18T19:49:04.414Z",
       "commentId": 7825094527,
       "githubAuthorId": 280226582,
       "prCreatedAt": "2026-12-15T21:38:27Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-18T19:49:04.414Z"
     },
     {
       "id": "pr-1902-4a7dab781545-0cc9c0bdad04",
