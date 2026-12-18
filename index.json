@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T5 GRAND noise-guessing decoding query frontier exact: Hamming-ball volume queries necessary and sufficient inside the unique-decoding radius, sharp at d = 2e",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1757-108e9c38608d-74d56e7577c6.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50327674553",
-      "updatedAt": "2026-12-18T16:04:15.793Z",
+      "updatedAt": "2026-12-18T16:04:20.309Z",
       "commentId": 7835942421,
       "githubAuthorId": 282210815,
       "prCreatedAt": "2026-12-15T15:13:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-18T16:04:20.309Z"
     },
     {
       "id": "pr-1504-cf55155d54d8-8d375d7cc670",
