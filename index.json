@@ -15,18 +15,35 @@
       "title": "Summit T5.2: the exact Reed-Solomon list at the top agreement level for a codeword with s arbitrary edits, every s and every domain (formal, on #1091)",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "1035",
+        "initial_points": "9378",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "10413",
+        "problem": "pq-theory",
+        "returned_points": "1318",
+        "total_award_budgets": "215425",
+        "total_awarded": "214675",
+        "total_impact_points": "6736",
+        "total_initial_points": "207939",
+        "total_note_points": "0",
+        "total_reserved_points": "750",
+        "total_returned_points": "35899",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [
         "pr-1091-ce8fe6b7ded6-b582fedb15f3"
       ],
       "report": "reports/pr-1911-195a1f165e8f-03ecd4e9b49b.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50395429334",
-      "updatedAt": "2026-12-18T22:54:29.782Z",
+      "updatedAt": "2026-12-18T22:54:34.806Z",
       "commentId": 7835484478,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-16T01:33:16Z",
       "failureKind": "jury-rejection",
-      "needsResume": true,
+      "needsResume": false,
       "decidedAt": "2026-12-18T22:54:29.782Z"
     },
     {
