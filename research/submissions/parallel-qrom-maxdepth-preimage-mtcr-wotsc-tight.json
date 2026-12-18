@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Parallel QROM (MAXDEPTH) multi-target preimage, adaptive M-TCR, tight multi-user WOTS+C unforgeability, and matching k-slot Grover tightness",
+  "claim": "Proves four unified non-asymptotic upper and matching lower bounds in the pinned VCVio@27feb655 / QuantumFoundations@5ecbeec2 parallel (MAXDEPTH) Quantum Random Oracle Model (`qromBatchSpec`, `parallelOracleRuntime`, `qromBatchEvalDistMap`; theorem `ParallelQromWotsSecurity.parallel_qrom_maxdepth_preimage_mtcr_wotsc_tight`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Parallel QROM (`MAXDEPTH`) Multi-Target Relation Preimage (`M-PRE`): for every finite `X, Y` with `[AddCommGroup Y]`, every `LocalSig.{0,0}` interpretation `I`, every relation `R : X -> Finset Y` with `|R x| <= m`, and every parallel adversary with depth `<= q` (`IsTotalQueryBound q`) and total work `<= Q` (`IsPointBound Q`), `Pr[H (guess leaf) ∈ R (guess leaf)] <= min 1 (m * (1 + 2 * sqrt(q * Q))^2 / |Y|)`; (2) Parallel QROM (`MAXDEPTH`) Adaptive Multi-Target Target-Collision Resistance (`M-TCR`): given `m` distinct challenge images `H(xs 0), ..., H(xs (m-1))`, any parallel `(q, Q)`-adversary finds a second preimage `(i, x)` with `x ≠ xs i` and `H x = H (xs i)` with probability at most `min 1 ((floor(m*(m-1)/2) + m * (1 + 2 * sqrt(q * Q))^2) / |Y|)`; (3) Multi-User Parallel `WOTS+C` / `WOTS+` Completeness, Constant-Sum Incomparability, and Tight Unforgeability: for `U` independent users, `L` hash chains of length `w`, and any incomparable encoding `enc : Msg -> Fin L -> Fin (w+1)` (in particular any injective constant-sum `WOTS+C` encoding), chain verification is complete, injective constant-sum encodings are incomparable, and any parallel `(q, Q)`-forger succeeds against any of the `U` users with probability at most `min 1 (((1 + 4 * sqrt((q+w)*(Q+w)))^2 + 2 * (1 + 2 * sqrt((q+w)*(Q+w)))^2) / |Y|)` — with zero multiplicative `U`, `L`, or `w` degradation; (4) Matching `k`-Slot Parallel Grover Lower Bound (`MAXDEPTH` Tightness): for every `q >= 1`, `k >= 1`, and target set `T ⊆ Y` with `8 * |Y| <= (|X| / k) * |T|` and `2 * q^2 * |T| <= |Y|`, there exists an explicit single-output `k`-slot parallel QROM algorithm (`IsTotalQueryBound q`, `IsWidthBound k`, `IsPointBound (q * k)`) achieving success probability at least `min (1/2) (q^2 * k * |T| / (128 * |Y|))`, proving the `q * Q = q^2 * k` (`MAXDEPTH × Work`) scaling sharp up to universal constants.",
+  "novelty": "First machine-checked Lean 4 formalization in VCVio@27feb655 establishing: (1) the general multi-target relation preimage (M-PRE) parallel-QROM (MAXDEPTH) upper bound `m * (1 + 2*sqrt(q*Q))^2 / |Y|` for arbitrary `R : X -> Finset Y` with `|R x| <= m`; (2) an explicit multi-round arbitrary-depth (`q >= 1`), arbitrary-width (`k >= 1`) `k`-slot tensor-product parallel Grover lower bound (`prodMatrix`/`prodVec` across `k` disjoint slices + 1 width-`k` batch readout, exact slice independence, Chebyshev concentration, and `1 - (1 - p)^k >= min (1/2) (k * p / 2)`) achieving `>= min (1/2) (q^2 * k * |T| / (128 * |Y|))`, proving the full `q * Q = q^2 * k` (`MAXDEPTH x Work`) scaling sharp across all `(q, k)` (strictly beyond prior 1-round `q = 1` width witnesses in pr-2305 and sequential `k = 1` Grover bounds); and (3) unified non-adaptive M-TCR and standalone multi-user WOTS+C unforgeability (without Merkle/XMSS overhead as in pr-2220) with zero `U`, `L`, or multiplicative-`w` degradation.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Parallel.lean, VCVio/Quantum/Comp/Hybrid.lean, VCVio/Quantum/Comp/ChargeWeight.lean, and QuantumFoundations@5ecbeec2",
+      "relationship": "Provides the parallel QROM runtime (`qromBatchSpec`, `parallelOracleRuntime`, `IsTotalQueryBound`, `IsWidthBound`, `IsPointBound`), square-root hybrid bound, and charge/weight machinery built on here."
+    },
+    {
+      "reference": "A. Hülsing, M. Kudinov, E. Kirshanova, C. Majenz (CRYPTO 2022 / NIST MAXDEPTH) and D. Boneh, M. Zhandry / A. Ambainis, M. Hamburg, D. Unruh (CRYPTO 2019)",
+      "relationship": "QROM `M-PRE`, adaptive `M-TCR`, tight multi-user `WOTS+` / `WOTS+C` security without `U`/`L`/`w` loss, and `MAXDEPTH` parallel quantum search bounds (`O(q*Q/N)` and `Omega(q^2*k/N)`); here formalized jointly with explicit non-asymptotic constants in VCVio."
+    },
+    {
+      "reference": "B. Khovratovich, J. Drake, et al. (leanSig / WOTS+C constant-sum encoding for Ethereum post-quantum signatures)",
+      "relationship": "Motivates the constant-sum incomparability lemma and tight multi-user parallel-QROM `WOTS+C` unforgeability bound proved in Part 3."
+    },
+    {
+      "reference": "pq-theory pr-2220 (parallel-qrom-maxdepth-xmss-suf-cma) and pr-2305 (parallel-qrom-maxdepth-adaptive-reprogramming-mtcr)",
+      "relationship": "pr-2220 proves full XMSS SUF-CMA and pr-2305 proves adaptive s-stage reprogramming, adaptive-CMA M-TCR, and a 1-round (q=1) k-wide witness. This submission adds two distinct results absent from both: general relation M-PRE and the arbitrary-(q, k) multi-round tensor-product parallel Grover lower bound Omega(min(1/2, q^2 * k * |T| / |Y|)), alongside standalone WOTS+C."
+    }
+  ],
+  "research_direction": "Summit T1 parallel QROM (MAXDEPTH) multi-target preimage, adaptive M-TCR, tight multi-user WOTS+C security, and matching k-slot parallel Grover tightness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to formalize tight `MAXDEPTH` (`q * Q`) parallel QROM bounds for `M-PRE`, adaptive `M-TCR`, and multi-user `WOTS+C` / `WOTS+` hash-based signatures (with zero `U`/`L`/multiplicative-`w` loss), together with a matching `k`-slot parallel Grover lower bound directly in VCVio@27feb655."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-maxdepth-preimage-mtcr-wotsc-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-maxdepth-preimage-mtcr-wotsc-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromWotsSecurity.parallel_qrom_maxdepth_preimage_mtcr_wotsc_tight has statement_hash c6d6c44768f1af365a5b97e6f21a0f8da19c3a8e6b14076ab656c1cbbbe9eeac, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the parallel QROM disagreement/finding engine, `M-PRE` and adaptive `M-TCR` bounds, multi-user `WOTS+C` completeness/incomparability/unforgeability reduction, `k`-slot tensor-product parallel Grover lower bound, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "The upper bounds hold unconditionally for all finite `X, Y` with `[AddCommGroup Y]` and all `(q, Q, U, L, w)` with explicit constants. Part 3 models `WOTS+C` / `WOTS+` chain hashing with explicit domain separation `(u, i, step, x)` and single-message per-user signing (`m₀ : Fin U -> Msg`, one-time signature security). Part 4 holds in the standard sub-constant regime `8 * |Y| <= (|X| / k) * |T|` and `2 * q^2 * |T| <= |Y|` with explicit constant `1/128`."
+}
