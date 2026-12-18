@@ -20,13 +20,30 @@
       "impactReserve": "240",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-1815-54f763f8844e-ea1bf9abce91",
+        "status": "provisional",
+        "budget": 240,
+        "band_points": 80,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-1357-6d2b86d80477-a092341503d0",
+            "points": "80",
+            "reason_excerpt": "The downstream bivariate_test proof substantively applies the dependency's divisibility result to the constructed error locator E and interpolant N, obtaining E | N and hence the quotient Q. It also uses lossX/lossY to bound exceptional columns and rows, and degree/swap lemmas to control Q. This is actual mathematical reuse, not merely the inert uses wrapper or a citation. However, the divisibility mathematics is established and an alternative formalization exists in ArkLib, so the evidence supports modest, replaceable infrastructure impact rather than discovery credit or a higher band.",
+            "reason_hash": "fcfff00b3f57e8569b8579f8a570369d4fcc09c153bacdc95f37ff4f82379130"
+          }
+        ],
+        "reason": "Award one band, transferring 80 points from the downstream result's existing 240-point reserve. The dependency supplies a meaningful intermediate step; the downstream work separately constructs the locator and interpolant, proves the degree cuts, and derives the test and robust proximity bounds. There is no demonstrated circular attribution or duplicate allocation, and separating the reusable divisibility lemma from the full test is mathematically meaningful. The evidence does not justify additional bands. The remaining 160 points return to the downstream contributor; the upfront payout remain"
+      },
       "dependencies": [
         "pr-1357-6d2b86d80477-a092341503d0"
       ],
       "report": "reports/pr-1815-54f763f8844e-ea1bf9abce91.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50343620145",
-      "updatedAt": "2026-12-18T17:43:54.072Z",
+      "updatedAt": "2026-12-18T17:43:57.912Z",
       "commentId": 7835300018,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-15T19:02:31Z",
