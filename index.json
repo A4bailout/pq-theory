@@ -1,6 +1,81 @@
 {
   "entries": [
     {
+      "id": "pr-1809-9e294e0c338c-c6338e57d8c4",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 1809,
+      "head": "9e294e0c338cc5ae9bded724196af38973b53edd",
+      "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T5: Reed-Solomon folding correlated agreement along any rational map u/v, covering the Joukowski fold x+1/x and the circle-group doubling fold 2t/(1-t^2)",
+      "status": "credited",
+      "points": "960",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1810",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1810",
+        "problem": "pq-theory",
+        "returned_points": "170",
+        "total_award_budgets": "216625",
+        "total_awarded": "215635",
+        "total_impact_points": "6736",
+        "total_initial_points": "208899",
+        "total_note_points": "0",
+        "total_reserved_points": "990",
+        "total_returned_points": "35899",
+        "transferable": false
+      },
+      "awardBudget": "1200",
+      "initialPaid": "960",
+      "impactReserve": "240",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-1809-9e294e0c338c-c6338e57d8c4",
+        "status": "provisional",
+        "budget": 240,
+        "band_points": 80,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-17-1526e4d7ba07-2cb23d08f780",
+            "points": "80",
+            "reason_excerpt": "Part 5 applies this record's Johnson-regime correlated-agreement theorem to the fibre-interpolation components of the rescaled word, using its explicit error bound to obtain agreement of the original word with a lift on m t points. This avoids re-proving the list-decoding argument and is meaningful mathematical reuse, not citation-only use. It merits modest infrastructure credit for known mathematics, not discovery credit.",
+            "reason_hash": "0fa49c41fccce0d94d26beaa3d36dd741a1aad4820f1e87a3a20158383a160ed"
+          },
+          {
+            "band": 1,
+            "id": "pr-26-ce8ee34c90b1-164289b88ebe",
+            "points": "80",
+            "reason_excerpt": "Part 4 applies this record's unique-decoding curve theorem to the rescaled components, obtaining the l(n'+e) challenge threshold, common component agreement, and strong-form identification of every sufficiently close folded polynomial. This supplies a distinct decoding regime rather than duplicating the Johnson award. It is useful, replaceable known infrastructure and merits modest impact credit.",
+            "reason_hash": "01e0e99e5a49e8fc00b847fa84fbe1ccf9ca3d459f8f39440a3e7d40042194bb"
+          }
+        ],
+        "reason": "The verified applications supply distinct correlated-agreement steps, while the downstream result supplies the rational-map rescaling, lift, fibre analysis, and decomposition. Neither application is merely an import or citation. The evidence does not establish artificial splitting or circular attribution; the Johnson branch mentioned within the second record is not separately rewarded. Two bands allocate 160 points from the existing 240-point reserve; the remaining 80 returns to the downstream contributor. The 960-point upfront payout remains unchanged, with no additional issuance or recursive"
+      },
+      "dependencies": [
+        "pr-17-1526e4d7ba07-2cb23d08f780",
+        "pr-26-ce8ee34c90b1-164289b88ebe"
+      ],
+      "report": "reports/pr-1809-9e294e0c338c-c6338e57d8c4.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50395469268",
+      "updatedAt": "2026-12-18T23:15:02.988Z",
+      "commentId": 7855136725,
+      "githubAuthorId": 141886037,
+      "prCreatedAt": "2026-12-15T18:43:06Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-18T22:58:35.587Z"
+    },
+    {
       "id": "pr-1919-27d503a20e6f-826bdda30eaf",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -131,81 +206,6 @@
       "failureKind": "proof-invalid",
       "needsResume": false,
       "decidedAt": "2026-12-18T23:05:45.606Z"
-    },
-    {
-      "id": "pr-1809-9e294e0c338c-c6338e57d8c4",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 1809,
-      "head": "9e294e0c338cc5ae9bded724196af38973b53edd",
-      "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T5: Reed-Solomon folding correlated agreement along any rational map u/v, covering the Joukowski fold x+1/x and the circle-group doubling fold 2t/(1-t^2)",
-      "status": "credited",
-      "points": "960",
-      "walletTotalPoints": {
-        "impact_points": "0",
-        "initial_points": "1810",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "1810",
-        "problem": "pq-theory",
-        "returned_points": "170",
-        "total_award_budgets": "216625",
-        "total_awarded": "215635",
-        "total_impact_points": "6736",
-        "total_initial_points": "208899",
-        "total_note_points": "0",
-        "total_reserved_points": "990",
-        "total_returned_points": "35899",
-        "transferable": false
-      },
-      "awardBudget": "1200",
-      "initialPaid": "960",
-      "impactReserve": "240",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-1809-9e294e0c338c-c6338e57d8c4",
-        "status": "provisional",
-        "budget": 240,
-        "band_points": 80,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 1,
-            "id": "pr-17-1526e4d7ba07-2cb23d08f780",
-            "points": "80",
-            "reason_excerpt": "Part 5 applies this record's Johnson-regime correlated-agreement theorem to the fibre-interpolation components of the rescaled word, using its explicit error bound to obtain agreement of the original word with a lift on m t points. This avoids re-proving the list-decoding argument and is meaningful mathematical reuse, not citation-only use. It merits modest infrastructure credit for known mathematics, not discovery credit.",
-            "reason_hash": "0fa49c41fccce0d94d26beaa3d36dd741a1aad4820f1e87a3a20158383a160ed"
-          },
-          {
-            "band": 1,
-            "id": "pr-26-ce8ee34c90b1-164289b88ebe",
-            "points": "80",
-            "reason_excerpt": "Part 4 applies this record's unique-decoding curve theorem to the rescaled components, obtaining the l(n'+e) challenge threshold, common component agreement, and strong-form identification of every sufficiently close folded polynomial. This supplies a distinct decoding regime rather than duplicating the Johnson award. It is useful, replaceable known infrastructure and merits modest impact credit.",
-            "reason_hash": "01e0e99e5a49e8fc00b847fa84fbe1ccf9ca3d459f8f39440a3e7d40042194bb"
-          }
-        ],
-        "reason": "The verified applications supply distinct correlated-agreement steps, while the downstream result supplies the rational-map rescaling, lift, fibre analysis, and decomposition. Neither application is merely an import or citation. The evidence does not establish artificial splitting or circular attribution; the Johnson branch mentioned within the second record is not separately rewarded. Two bands allocate 160 points from the existing 240-point reserve; the remaining 80 returns to the downstream contributor. The 960-point upfront payout remains unchanged, with no additional issuance or recursive"
-      },
-      "dependencies": [
-        "pr-17-1526e4d7ba07-2cb23d08f780",
-        "pr-26-ce8ee34c90b1-164289b88ebe"
-      ],
-      "report": "reports/pr-1809-9e294e0c338c-c6338e57d8c4.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50395429334",
-      "updatedAt": "2026-12-18T23:00:00.703Z",
-      "commentId": 7855136725,
-      "githubAuthorId": 141886037,
-      "prCreatedAt": "2026-12-15T18:43:06Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-18T22:58:35.587Z"
     },
     {
       "id": "pr-1963-aaa09fd0334f-1f64ec229548",
