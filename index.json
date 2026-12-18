@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5.2: the exact Reed-Solomon list at the top agreement level for a codeword with s arbitrary edits, every s and every domain (formal, on #1091)",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-1091-ce8fe6b7ded6-b582fedb15f3"
+      ],
       "report": "reports/pr-1911-195a1f165e8f-03ecd4e9b49b.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50395429334",
-      "updatedAt": "2026-12-18T22:47:54.920Z",
+      "updatedAt": "2026-12-18T22:47:58.813Z",
       "commentId": 7835484478,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-16T01:33:16Z",
