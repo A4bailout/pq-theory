@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "pr-1818-9a2f324d2e23-cd68be6c8796",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 1818,
+      "head": "9a2f324d2e2352adf52747d0513caf909473a80d",
+      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "49f86ababf7b9a7beaca768d4cc9f63e6472de6a",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T5.1: Johnson-regime correlated agreement for Circle STARK circle codes through (-1,0), as GRS codes with a point at infinity; MDS on every domain",
+      "status": "submitted",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-1277-054ff587369d-1e4038ee4061",
+        "pr-17-1526e4d7ba07-2cb23d08f780"
+      ],
+      "report": "reports/pr-1818-9a2f324d2e23-cd68be6c8796.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50343620145",
+      "updatedAt": "2026-12-18T17:46:07.750Z",
+      "commentId": 7835359090,
+      "githubAuthorId": 56756534,
+      "prCreatedAt": "2026-12-15T19:21:36Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-1504-cf55155d54d8-8d375d7cc670",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -24,34 +52,6 @@
       "mergeFailedAt": "2026-12-18T17:38:07.179Z",
       "githubAuthorId": 87998530,
       "prCreatedAt": "2026-12-15T02:39:41Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-1818-9a2f324d2e23-cd68be6c8796",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 1818,
-      "head": "9a2f324d2e2352adf52747d0513caf909473a80d",
-      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "49f86ababf7b9a7beaca768d4cc9f63e6472de6a",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T5.1: Johnson-regime correlated agreement for Circle STARK circle codes through (-1,0), as GRS codes with a point at infinity; MDS on every domain",
-      "status": "submitted",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-1277-054ff587369d-1e4038ee4061",
-        "pr-17-1526e4d7ba07-2cb23d08f780"
-      ],
-      "report": "reports/pr-1818-9a2f324d2e23-cd68be6c8796.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50343620145",
-      "updatedAt": "2026-12-18T17:45:58.622Z",
-      "commentId": 7835359090,
-      "githubAuthorId": 56756534,
-      "prCreatedAt": "2026-12-15T19:21:36Z",
       "needsResume": true
     },
     {
