@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: CompPoly Guruswami-Sudan decoder contract has no list-size bound: exact replication frontier (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1709-7d947ebd2389-0fa47e11ccb8.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50308652033",
-      "updatedAt": "2026-12-18T14:13:42.552Z",
+      "updatedAt": "2026-12-18T14:13:46.826Z",
       "commentId": 7735329337,
       "githubAuthorId": 279844748,
       "prCreatedAt": "2026-12-15T12:43:09Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-18T14:13:46.826Z"
     },
     {
       "id": "pr-1504-cf55155d54d8-8d375d7cc670",
