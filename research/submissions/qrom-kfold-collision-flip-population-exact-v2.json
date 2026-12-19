@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: exact k-fold collision flip population in the compressed QROM, (k-1)|flip| <= database size, equality at k=2 iff collision-free (formal)",
+  "claim": "Reusable compressed-oracle library theorem (T1.4) over the pinned VCVio database register. For a Quantum.Database D over finite key/answer types, an empty cell x (D x = none), any k >= 1 and any fixed side-event bit bad, let mult D y be the number of filled cells storing answer y and let the k-fold collision event be 'some answer is stored at least k times'. Contribution.result classifies exactly which filled answers flip this event when the empty cell is recorded: (1) Exact flip population: Quantum.binaryFlipSet of the event label (bad || k-fold collision after filling x) is empty iff the side event already holds or a k-fold collision is already recorded; otherwise it is exactly the set of answers stored precisely k-1 times - no other answer can create the event, and every such answer does. (2) Sharp population bound: (k-1) * |flip| <= D.size, so the charged population of a k-fold collision recording step is at most size/(k-1), improving the collision-only population bound by the factor k-1 for every k >= 3. (3) Equality frontier at the collision rung: for k = 2 and bad = false, |flip| = D.size iff D is Quantum.Database.CollisionFree, so the upstream bound card_collisionFlipSet_le is attained exactly on collision-free databases and is strict otherwise. This is the exact population that compressed-oracle potential arguments charge for collision and multicollision recording (the flip set whose proportion beta = |flip|/|Y| drives the local potential leak bound): the classification is two-sided with zero extra hypotheses beyond the empty cell, for every k simultaneously.",
+  "novelty": "New exact classification, not a restatement of upstream VCVio: upstream proves only the one-sided inclusion collisionFlipSet_subset_values and the bound card_collisionFlipSet_le (|flip| <= size) for the plain collision event k = 2, with no equality case and no k-fold generalisation. Here the flip set is computed exactly for every k >= 1 (empty iff side event or k-fold collision already recorded; otherwise exactly the answers of multiplicity k-1), the population bound is sharpened to (k-1)|flip| <= size, and equality at k = 2 is characterised iff CollisionFree. Prior credited multicollision work bounds recording probabilities/instability of phase-oracle batches; none computes the exact flip population of the database k-fold collision event or its equality frontier. The statement is anchored in pinned declarations Quantum.Database, Database.size, Database.CollisionFree and Quantum.binaryFlipSet; only mult/kEvent are new definitions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Upstream pinned VCVio Compressed/Collision.lean: collisionFlipSet_subset_values and card_collisionFlipSet_le give only |flip| <= D.size for k = 2, one-sided, no equality condition, no k-fold event. This submission computes the flip set exactly for all k, sharpens the bound by k-1, and characterises equality at k = 2 iff CollisionFree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/331",
+      "relationship": "Credited exact adaptive r-way collision recording optimum for binary compressed phase oracles: a probability/instability optimum for phase batches. Different object: no database flip-population classification, no multiplicity-(k-1) exact set, no equality frontier for the charged population."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1792",
+      "relationship": "Open PR: QROM multicollision probability on an unqueried finset is exactly |Y|^{-(|T|-1)}. A probability value for unqueried inputs; this is the exact recorded-database flip population for arbitrary recorded databases and every k, with the (k-1)|flip| <= size bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/813",
+      "relationship": "Open PR: exact decompression bound for joint multicollision recording masks. Mask readout bound, not the flip set of the k-fold collision event on a recorded database nor its equality case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2018",
+      "relationship": "Our own closed PR, same theorem: invalid before merit because the root statement referenced candidate-defined mult/kEvent (noSelfDefsInStatement). This resubmission inlines those definitions in the root statement over pinned Quantum.Database/binaryFlipSet only; proof unchanged in substance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2023",
+      "relationship": "Open PR: exact multi-target preimage flip population (target set T). Different event: k-fold collision population with (k-1)|flip| <= database size and k=2 equality iff CollisionFree, not a target-set preimage event."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library theorems for leanXMSS QROM unforgeability.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-16: (1) credited/research slugs in dedup base (352 submissions): no flip-population slug; keyword flip has zero hits in the whole base map (slugs, bricks, PR titles). (2) bricks index (336): closest are PR#331 r-way recording optimum, PR#308 hypergraph multicollision recording, PR#473 multicollision instability - probability bounds, distinguished in prior_art. (3) GitHub open PRs: base gate3 (510 open) plus incremental rescan of the 400 most recent open PR titles/head refs to #2014 (keywords flip/k-fold/multicollision/population/collision): closest open are #1792 and #813, distinguished in prior_art; no flip-population competitor. Upstream VCVio Collision.lean checked directly: only subset/bound lemmas, no exact flip set, no equality case, no k-fold event. Rescan 2026-12-19: k-fold collision flip only our closed #2018 and open multi-target #2023 (different event)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-kfold-collision-flip-population-exact-v2.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/qrom-kfold-collision-flip-population-exact-v2.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8D48C6E0025341cf3efbC29A7126738dA53f0f08",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design (exact k-fold flip population, (k-1)|flip| <= size sharpening, k=2 equality iff CollisionFree), three-gate collision analysis, and the Lean 4.36 formalization over pinned VCVio declarations, with AI assistance. Verified locally with lean --trust=0 exit 0; axioms exactly propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide/decide."
+  },
+  "limitations": "Scope is the recorded-database flip population of the k-fold collision event at one empty cell; it does not itself bound a quantum adversary's success probability - it supplies the exact charged population beta = |flip|/|Y| that compressed-oracle potential arguments consume. Family (multi-database) events and checked-read/validity events are not classified here."
+}
