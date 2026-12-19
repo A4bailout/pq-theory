@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: centre x^7 vs RS(61,2) exact spectrum [0,1,2,3,4,7], gaps 5-6, list 10 maximizers classified (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2346-b686b677ae8b-4afdf0fcc69d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50455821667",
-      "updatedAt": "2026-12-19T15:13:21.290Z",
+      "updatedAt": "2026-12-19T15:13:25.607Z",
       "commentId": 7863570956,
       "githubAuthorId": 343934440,
       "prCreatedAt": "2026-12-19T08:02:55Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T15:13:25.607Z"
     },
     {
       "id": "pr-2351-4c206f1ce987-83f417ea5fd6",
