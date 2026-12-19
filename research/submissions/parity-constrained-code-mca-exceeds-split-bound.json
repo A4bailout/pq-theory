@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: for the ABF26 toy reduction over the parity code, the constrained-code MCA bound reaches n/|F| while the split bound stays ≤ 2/|F|",
+  "claim": "Proves `ConstrainedGap.parity_constrainedCode_mca_vs_split` over ArkLib `CoreDefinitions.mcaError`, `AffineLineGenerator`, `ToyProblem.constrainedCode`, `Code.Lambda` and the interleaved code `C^⋈(Fin 2)` (pin ArkLib@08dd9464). ArkLib bounds the γ-round soundness of the [ABF26] §6 toy reduction by the split bound `ε_mca(C, δ) + Λ(C^⋈2, δ)/|F|` (`gamma_transition_prob_le`, for `δ < δ_min` and an injective encoder) and by the constrained-code error `ε_mca(C_v, δ)` (`gamma_transition_prob_le_constrained`), and `ConstrainedCode.lean` leaves open whether `ε_mca(C_v, δ) ≤ ε_mca(C, δ) + Λ(C^⋈2, δ)/|F|`. For every finite field `F`, every `n ≥ 1`, every linear `enc : F^k → F^n` whose range is the parity code `P_n = {x | Σ_i x_i = 0}` (an `[n, n−1]` MDS code, `δ_min = 2/n`), every `v` with `⟨m, v⟩ = Σ_i a_i (enc m)_i` for pairwise distinct `a_i`, and every `δ` with `1 ≤ δ(n+1)` and `δn < 1`, the conjunction:\n(a) `ε_mca(P_n, δ) + Λ(P_n^⋈2, δ)/|F| ≤ 2/|F|`;\n(b) `n/|F| ≤ ε_mca(constrainedCode enc v, δ)`.\nHence the inequality fails for every `n ≥ 3`, by the factor `n/2`; at `n = |F|` the constrained-code bound equals 1 while the split bound is at most `2/|F|`. The hypotheses are satisfiable for every `n ≤ |F|` (e.g. `enc m = (m_0, …, m_{n−2}, −Σ m_j)`, `v_j = a_j − a_{n−1}`), and `δ < 1/n < 2/n = δ_min` is inside the hypothesis range of `gamma_transition_prob_le`.\nProof: (a) `|T| ≥ n(1−δ) > n−1` forces `T` to be all coordinates; two firing challenges `γ ≠ γ'` give `(γ−γ')u₁ ∈ P_n`, hence `u₁, u₀ ∈ P_n`, so at most one challenge fires for every pair (this holds for every code of length n), and `Λ ≤ 1` since `δn < 1`. (b) Take `u₀ = (e_0, 0)`, `u₁ = (0, 1)` on `F^n × F`. The challenge `γ_i = a_0 − a_i` fires on `T_i` = all coordinates except data coordinate `i` (size `n ≥ (n+1)(1−δ)`): the codeword with data `e_0 − e_i` and constraint value `a_0 − a_i` matches `u₀ + γ_i u₁` on `T_i`, and a codeword matching `u₁` on `T_i` would have data supported on `{i}` with zero sum, hence zero data and constraint value 0 ≠ 1. The `n` challenges are distinct because `a` is injective. Axiom-clean (propext, Classical.choice, Quot.sound).",
+  "novelty": "First resolution of the comparison that ArkLib's `ConstrainedCode.lean` states as open (\"Whether ε_mca(C_v, δ) ≤ ε_mca(C, δ) + |Λ|/|F| … is not proved here … Treat the relationship to the paper bound as open\"): the single constrained-code quantity can exceed the paper's split bound by an unbounded factor `n/2`, for an MDS family of every length, in the paper's own regime `δ < δ_min` with an injective encoder; at `n = |F|` the constrained-code bound is vacuous (1) while the split bound is `≤ 2/|F|`. Mechanism made explicit: `IsMCA` for `C_v` measures the size budget `(1−δ)(n+1)` over `n+1` coordinates, so for `δ ∈ [1/(n+1), 1/n)` it admits agreement sets that drop one data coordinate, while the base code must use all `n`; each dropped coordinate carries its own firing challenge. Part (a) is new as stated (no upstream bound of `ε_mca` or `Λ` in this window for the parity code). Brute force over all codes and all `v` (`F_2`, `n ≤ 4`; `F_3`, `n ≤ 3`; `F_5`, `n = 2`) found the first violations (e.g. the `[3,2]` MDS code over `F_3`: 1 > 2/3), which led to the family. Search 2026-12-18 of pq-theory PRs (constrained, toy problem, toy reduction, split bound, MCA, mutual correlated agreement, ABF26, Fenzi), lane records and decisions: #1461 (WHIR-constrained Reed–Solomon batching seeds at agreement k) and #60 (weighted MCA repetition spectrum on rational curves) are different objects; nothing on the constrained-code versus split-bound comparison.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/ConstrainedCode.lean",
+      "relationship": "Defines `constrainedEncoder`/`constrainedCode`, proves `gamma_transition_prob_le_constrained` (toy γ-event ≤ ε_mca(C_v, δ)) and states the comparison with the split bound as open; this record settles it negatively."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/SoundnessBounds.lean",
+      "relationship": "Proves the split bound `gamma_transition_prob_le` (toy γ-event ≤ ε_mca(C, δ) + Λ(C^⋈2, δ)/|F|, for δ < δ_min, injective encoder); this record shows the constrained-code bound can be strictly weaker than it."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+      "relationship": "Defines `IsMCA`, `mcaError` and `AffineLineGenerator`, the objects compared here."
+    },
+    {
+      "reference": "G. Arnon, D. Boneh, G. Fenzi, Open Problems in List Decoding and Correlated Agreement (ABF26), §6 toy problem",
+      "relationship": "Source of the toy reduction and of the split MCA-plus-list soundness bound."
+    }
+  ],
+  "research_direction": "Reed–Solomon proximity gaps / mutual correlated agreement: comparing constrained-code and split soundness bounds for constrained proximity tests",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found while scouting ArkLib ProofSystem/ToyProblem/ConstrainedCode.lean, whose caveat leaves the comparison with the split bound open. A brute-force search over small codes located the first violations ([3,2] MDS code over F_3); the parity-code family and its witness were derived from them and formalized for this record.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/ConstrainedCode.lean",
+        "title": "The toy-protocol soundness experiment is the MCA experiment of the constrained code",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "States the open comparison settled here.",
+        "priority_evidence": "Module docstring, caveat: \"Whether ε_mca(C_v, δ) ≤ ε_mca(C, δ) + |Λ|/|F| (i.e. whether this single quantity is tighter than / equal to the paper's split bound, rather than looser) is not proved here, and is non-trivial … Treat the relationship to the paper bound as open.\""
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parity-constrained-code-mca-exceeds-split-bound.json",
+    "reproduce": "Run `pnp check research/submissions/parity-constrained-code-mca-exceeds-split-bound.json` (Policy v7, Lean 4.36.0; imports ArkLib.ProofSystem.ToyProblem.ConstrainedCode at ArkLib@08dd9464; no accepted-record dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent located the open comparison, found small violations by exhaustive search, derived the parity-code family and formalized the result."
+  },
+  "limitations": "The separation concerns the two upper bounds, not the toy soundness itself, which both bound. The family is the parity code with a distinct-weight constraint in the window `1/(n+1) ≤ δ < 1/n`; Reed–Solomon codes of other dimensions and radii beyond `1/n` are not addressed. Only the bounds needed for the separation are proved (`ε_mca(C_v) ≥ n/|F|`, split `≤ 2/|F|`), not exact values. Scalar alphabet A = F only, as in ConstrainedCode.lean."
+}
