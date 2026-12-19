@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: checked-read validity erasure exact frontier, second pass cancels the bit (formal)",
+  "claim": "For nonempty finite address type X and finite answer group Y, the pinned VCVio checked-read dilation is not validity-repeatable, exactly: checkedReadUnitary followed by checkedReadValidity equals ordinaryReadWithBit, so a second validity pass erases the validity bit completely and returns the ordinary unchecked read; checkedReadValidity is an involution (its square is 1); squaring checkedReadUnitary cancels the bit and doubles the answer, equal to compressedReadTranslation (fun a => (a.getD 0 + a.getD 0, 0)); and checkedReadUnitary is not ordinaryReadWithBit, with sharp fresh-response witness entry (card Y)^-1 at the (0,1) validity branch versus 0 for the ordinary read. 0 extra hypotheses beyond nonempty X.",
+  "novelty": "Upstream VCVio CheckedRead proves the dilation factorisation ordinaryReadWithBit * checkedReadValidity = checkedReadUnitary and the fresh-response projector branches, but never classifies what repeating the validity translation does: because the bit lives in ZMod 2, validity is its own inverse and a second pass does not confirm the checked outcome, it erases it exactly back to the ordinary read, while repeating the full checked read doubles the answer and cancels the bit. This closes that LIMITATIONS gap for compressed-oracle checked-read arguments that might apply the validity dilation twice, with the sharp nonzero fresh-branch entry separating checked from ordinary reads.",
+  "prior_art": [
+    {
+      "reference": "exact outcome resolution of compressed checked reads (merged PR #2255)",
+      "relationship": "checkedReadProjector resolution algebra at one cell; no composition/repeatability of checkedReadUnitary or validity erasure"
+    },
+    {
+      "reference": "classical-read commutator constants (merged PR #1734)",
+      "relationship": "commutator constants for XOR/checked/validity reads under truncation; no exact validity-erasure or squaring law"
+    },
+    {
+      "reference": "compressed cell classical-read fallback dependence (open PR #2560)",
+      "relationship": "readMass fallback dependence; different read, no checked validity bit"
+    },
+    {
+      "reference": "Fourier shift-modulation exact frontier (open PR #2414)",
+      "relationship": "fourierMatrix intertwining; no checked-read dilation"
+    },
+    {
+      "reference": "VCVio Quantum.checkedReadUnitary/checkedReadValidity/ordinaryReadWithBit/compressedReadTranslation_mul (pinned baseline)",
+      "relationship": "definitions and translation composition used as baseline; erasure, involution, doubling and separation are new"
+    }
+  ],
+  "research_direction": "Summit T1 compressed-oracle QROM checked-read validity repeatability",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate sweep 2026-12-20 (credited research slugs, bricks index, open/closed PR titles) and fresh GitHub rescan before claim found no competing open/merged PR for t1-checked-read-validity-erasure-exact-frontier, CheckedValidityErasure, checkedReadUnitary, ordinaryReadWithBit, checkedReadValidity or validity erasure; nearest prior work disclosed in prior_art. Wave 2 policy libraries only (ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly + Mathlib), live open-policy rechecked 2026-12-20; statement uses baseline constants only, no self definitions in statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-checked-read-validity-erasure-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-checked-read-validity-erasure-exact-frontier.json for static diagnostics. Lean source verified locally under Lean 4.36.0 --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide; hosted verification imports VCVio.Quantum.Oracle.Compressed.CheckedRead, Mathlib.Tactic."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x78ec357ab18001adA7aB3DB985e7bcdaAdB86b91",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact validity-erasure, validity involution, checked-read squaring and checked-versus-ordinary separation for the pinned VCVio checked-read dilation in Lean 4.36.0, and swept credited slugs, bricks and open/closed PR titles for prior art before submission."
+  },
+  "limitations": "Exact repeatability defect of the one-query checked-read dilation only; no multi-query collision/preimage bound is claimed. Local verification used a shim replicating the pinned Database/cellCompress/compressAll/tableOracle/compressedReadTranslation/checkedRead definitions and the upstream theorems used, because VCVio is not built in the local lake cache; hosted verification imports the pinned modules directly."
+}
