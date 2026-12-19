@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact two-query law of the compressed oracle: square is the doubled-cell table oracle, involution iff exponent two (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2410-c75486bb597b-8a87ca7af204.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50460472660",
-      "updatedAt": "2026-12-19T21:45:45.822Z",
+      "updatedAt": "2026-12-19T21:45:50.002Z",
       "commentId": 7865687021,
       "githubAuthorId": 281311359,
       "prCreatedAt": "2026-12-19T10:51:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T21:45:50.002Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
