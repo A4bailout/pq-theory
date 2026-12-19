@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Parallel QROM (MAXDEPTH) collision resistance (Liu-Zhandry O(d Q^2 / |Y|)), arbitrary-(d, k) parallel-BHT lower bound, and birthday tightness",
+  "claim": "Proves a complete, non-asymptotic characterization of parallel-QROM (MAXDEPTH) collision finding directly in the pinned VCVio@27feb655 / QuantumFoundations@5ecbeec2 parallel batch oracle model (`qromBatchSpec`, `parallelOracleRuntime`; theorem `ParallelQromCollisionTight.parallel_qrom_maxdepth_collision_bht_tight`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`) for every finite `X, Y` with `[AddCommGroup Y]`: (1) Liu-Zhandry (CRYPTO 2019) Parallel-QROM Collision Resistance Upper Bound: for every `LocalSig.{0,0}` interpretation `I`, every adaptive parallel algorithm of depth `<= d` (`IsTotalQueryBound d`) and total query work `<= Q` (`IsPointBound Q`), every initial state `ρ : SubState A`, and every output extractor `guess`, the uniform-oracle collision probability satisfies `avg_H Pr[(guess leaf).1 ≠ (guess leaf).2 ∧ H (guess leaf).1 = H (guess leaf).2] <= min 1 ((sqrt(12 * d) * Q + 3)^2 / |Y|)` (in particular `O(d^3 * k^2 / |Y|)` for width-`k` depth-`d` algorithms, and `O(d^3 / |Y|)` at `k = 1`, matching sequential BHT); (2) Matching Arbitrary-`(d, k)` Parallel-BHT Collision Lower Bound: for every `d >= 1`, `k >= 1` with `8 * |Y| <= ((|X| - d * k) / k) * (d * k)` and `2 * d^3 * k <= |Y|`, there exists an explicit `QComp (qromBatchSpec X Y) (QReg.of Unit) (QReg.of Unit) (X × X)` making `<= 2 * d` parallel rounds of width `<= k` (`<= 2 * d * k` total oracle points) whose average collision probability is at least `min (1/2) (d^3 * k^2 / (128 * |Y|))`, proving Part (1) tight simultaneously in both depth `d` and width `k`; (3) Exact Depth-1 Width-`k` Birthday Tightness: for every `2 <= k <= |X|`, there exists a 1-round width-`k` (`k`-point) parallel algorithm with exact collision probability `1 - |Y|.descFactorial k / |Y|^k` and explicit lower bound `>= min (1/2) (k * (k - 1) / (4 * |Y|))`; (4) Zero-Query Exact Floor: for every `2 <= |X|`, a 0-query algorithm achieves exact collision probability `|Y|⁻¹`.",
+  "novelty": "First machine-checked Lean 4 formalization of both the Liu-Zhandry (CRYPTO 2019) parallel-QROM (`MAXDEPTH`) `O(d Q^2 / |Y|)` collision resistance upper bound and its matching arbitrary-`(d, k)` parallel-BHT `Omega(d^3 k^2 / |Y|)` lower bound inside a single unified VCVio theorem. For the upper bound, we diagonalize the width-`w` parallel compressed-oracle unitary (`parCompUnitary`) in the query-register Fourier basis (`parQueryFourier`), factor it into a product of single-cell compressed phase cells (`phaseCell`), prove a sharp one-round collision-weight increment `(6 w s + 12 w (w - 1)) / |Y|` (explicitly accounting for both cross-collisions with the size-`s` database and intra-batch collisions among the `w` simultaneous query slots), run a Minkowski `L^2` density-matrix induction across arbitrary adaptive width schedules (`∑ w_t <= Q`, `d` rounds) yielding `12 d Q^2 / |Y|`, and apply a zero-extra-query 2-cell decompression bound (`twoCell_compress_diag_le`, constant `7 / |Y| <= 9 / |Y|`). For the matching lower bound, we construct an explicit two-phase parallel-BHT quantum program on `qromBatchSpec X Y`: Phase 1 executes `d` deterministic width-`k` batch queries (`parReadTable`) populating a `d * k` table `S` and checks for intra-table collisions; when the table is injective (`|T| = d * k`), Phase 2 runs `(d - 1) / 2` iterations of `k`-slot tensor-product parallel Grover search over `k` disjoint slices `S₀ 0, ..., S₀ (k - 1)` disjoint from `S`, proved tight by exact `(S, S₀, Rem)` oracle factorization, Chebyshev concentration, and `1 - (1 - p)^k >= min (1/2) (k * p / 2)`.",
+  "prior_art": [
+    {
+      "reference": "Q. Liu and M. Zhandry (CRYPTO 2019), 'Revisiting Post-Quantum Fiat-Shamir' / 'On Finding Quantum Multi-Collisions' (and M. Zhandry, CRYPTO 2019, 'How to Record Quantum Queries, and Applications to Quantum Indifferentiability')",
+      "relationship": "Established the compressed-oracle technique and the tight `O(d Q^2 / |Y|)` parallel-QROM (`MAXDEPTH`) collision bound; here formalized non-asymptotically with explicit constants and arbitrary adaptive width schedules directly in VCVio."
+    },
+    {
+      "reference": "G. Brassard, P. Høyer, and A. Tapp (LATIN 1998), 'Quantum Cryptanalysis of Hash and Claw-Free Functions'",
+      "relationship": "Introduced the BHT `O(|Y|^{1/3})` quantum collision algorithm; here generalized to an arbitrary-`(d, k)` parallel-BHT construction in `qromBatchSpec` matching Liu-Zhandry simultaneously in both depth `d` and width `k`."
+    },
+    {
+      "reference": "VCVio@27feb655 (`VCVio/Quantum/Oracle/Compressed/Parallel.lean`, `Collision.lean`, `CommutatorSharp.lean`, `Size.lean`) and prior pq-theory PRs #2387 and #2566",
+      "relationship": "VCVio provides the compressed-oracle runtime and sequential collision infrastructure; PR #2387 formalized sequential QROM bounds and PR #2566 formalized parallel-QROM `M-PRE`/`M-TCR`/`WOTS+C` and `k`-slot Grover search (`O(q Q / |Y|)`). Here we prove the genuinely quadratic-in-work, depth-coupled `O(d Q^2 / |Y|)` collision resistance bound and matching parallel-BHT `Omega(d^3 k^2 / |Y|)` lower bound."
+    }
+  ],
+  "research_direction": "Summit T1 parallel QROM (MAXDEPTH) collision resistance (Liu-Zhandry O(d Q^2 / |Y|)), parallel-BHT optimality, and birthday tightness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to establish the sharp parallel-QROM (`MAXDEPTH`) collision resistance bound `O(d Q^2 / |Y|)` and its matching arbitrary-`(d, k)` parallel-BHT `Omega(d^3 k^2 / |Y|)` and depth-1 birthday lower bounds directly in VCVio@27feb655 with zero self-definitions in the public theorem statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-maxdepth-collision-bht-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-maxdepth-collision-bht-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromCollisionTight.parallel_qrom_maxdepth_collision_bht_tight has statement_hash 0066de0d46c06f34c7b0e12ab4007dd087bed0dbeeed96dc0e036b598341baf2, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the parallel compressed-oracle Fourier diagonalization, one-round collision-weight increment, Minkowski density-matrix induction, 2-cell decompression bound, arbitrary-(d, k) parallel-BHT construction and averaging proof, depth-1 birthday tightness, zero-query floor, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Part (1) holds unconditionally for all finite `X, Y` with `[AddCommGroup Y]` and all adaptive parallel `(d, Q)`-algorithms with explicit constants `sqrt(12 d) Q + 3` (which equals `9 / |Y|` at `Q = 0`, matching the exact `1 / |Y|` floor in Part (4) up to a factor of 9). Part (2) holds in the standard sub-constant regime `8 * |Y| <= ((|X| - d * k) / k) * (d * k)` and `2 * d^3 * k <= |Y|` with explicit constant `1 / 128`, using `<= 2 d` rounds of width `<= k` (`<= 2 d k` points). Part (3) holds unconditionally for all `2 <= k <= |X|`."
+}
