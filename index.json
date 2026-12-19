@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: exact three- and four-differential joint kernel spectra of the Keccak chi row: 4325/160/10 and 31290/175",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2272-b52f7c193b86-0e9934b64355.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50451632708",
-      "updatedAt": "2026-12-19T10:42:43.765Z",
+      "updatedAt": "2026-12-19T10:42:48.115Z",
       "commentId": 7858494416,
       "githubAuthorId": 115151052,
       "prCreatedAt": "2026-12-19T01:26:08Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T10:42:48.115Z"
     },
     {
       "id": "pr-2269-b4b2ec0cb2eb-a5802534a2c1",
