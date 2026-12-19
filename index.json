@@ -20,13 +20,30 @@
       "impactReserve": "130",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-2069-f78077cdce56-54ee8a0f66c3",
+        "status": "provisional",
+        "budget": 130,
+        "band_points": 43,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-1538-0c07a278d2fd-d3e9bfaf360b",
+            "points": "86",
+            "reason_excerpt": "Substantive reuse of the field-generic decoder equivalence, not merely the two numerical tables. The downstream size_top proof applies list_card and normalized_card to convert decoding into counting omitted triples with prescribed moments; reduce_top also uses target_coeff to extend that reduction to arbitrary leading coefficients and lower terms. This supplies a central mathematical reduction that would require a meaningful replacement proof. It merits band2, but not band3: the downstream contribution supplies the new all-field conic counts, degeneracy analysis and sharp maxima.",
+            "reason_hash": "e0328d4c75be252d2d3ca7ebb8c80745a1d2a411b10e56db8b63e7e8315063c1"
+          }
+        ],
+        "reason": "Award two bands, totaling 86 points, from the existing 130-point reserve; return the remaining 44 points to the downstream contributor. The bounded dependency evidence supports the generic omitted-triple equivalence, and the downstream proof demonstrates its substantive use. The imported reduction is credited once, without separately rewarding its component lemmas, numerical special cases, or the logically redundant uses wrapper. There is no demonstrated circular attribution or artificial splitting. The upfront payout remains unchanged; no new points or recursive attribution are created."
+      },
       "dependencies": [
         "pr-1538-0c07a278d2fd-d3e9bfaf360b"
       ],
       "report": "reports/pr-2069-f78077cdce56-54ee8a0f66c3.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50438773753",
-      "updatedAt": "2026-12-19T04:07:54.749Z",
+      "updatedAt": "2026-12-19T04:07:58.627Z",
       "commentId": 7835777228,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-16T17:45:33Z",
