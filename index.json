@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T1: exact leanXMSS chain-payload identity frontier: one suffix byte separates all 64 chains sharing one tweak address, and it is sharp",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2296-1b857d0119ca-0f7b437d06c6.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50455730456",
-      "updatedAt": "2026-12-19T12:36:04.603Z",
+      "updatedAt": "2026-12-19T12:36:08.964Z",
       "commentId": 7866437119,
       "githubAuthorId": 280414461,
       "prCreatedAt": "2026-12-19T04:53:48Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T12:36:08.964Z"
     },
     {
       "id": "pr-2187-eb243d9da12b-57d515e5134d",
