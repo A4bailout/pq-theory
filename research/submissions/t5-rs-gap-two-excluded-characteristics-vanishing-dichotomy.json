@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: gap-two list size in the excluded characteristics: vanishing dichotomy in char 2, p|k+2 trichotomy, exact quartic evaluation",
+  "claim": "Full-field Reed-Solomon top-level list at gap two in the characteristics excluded by the credited depressed-invariant trichotomy. Let F be a finite field, k>=1, h a centre of degree exactly k+2 against dimension-k codewords, a=h_{k+1}/h_{k+2} and b=h_k/h_{k+2} its top normalized coefficients. (A) If char F=2 and k=2 or 3 mod 4, or if char F is odd and k+2=0 in F, there is a function f on Bool x Z such that every such centre has top-level list size (codewords agreeing in exactly k+2 positions) equal to f(a=0, chi(h_k h_{k+2})), chi the quadratic character: in odd characteristic with p|k+2 the size depends only on whether a vanishes and on the square class of b; in characteristic 2, where chi collapses to detecting b=0, it depends only on the vanishing pattern of (a,b) for k=2 mod 4 and only on b=0 for k=3 mod 4. (B) For k=2 in characteristic 2, q=|F|, the list size L satisfies 24L=(q-2)(q-4) if h_3 is nonzero; 24L=q^2-3q-q if h_3=0, h_2 nonzero and q=1 mod 3, and q^2-3q+q if h_3=0, h_2 nonzero and q=2 mod 3; 24L=2q(q-1) if h_3=h_2=0 and q=1 mod 3, and 0 if h_3=h_2=0 and q=2 mod 3. The h_3=h_2=0 slice is the previously credited monomial-centre value in characteristic 2 and is not claimed as new; the new content is the arbitrary-centre classification in the excluded characteristics and the h_3,h_2 not both zero evaluation, whose q mod 3 parity term has no analogue in odd characteristic.",
+  "novelty": "The credited gap-two trichotomy governs the list size by chi of the depressed invariant only when 2(k+2) is invertible; in the excluded characteristics that invariant degenerates and the governing invariant changes type. In characteristic 2 the locator conditions on (k+2)-subsets become prescribed sum and pair-sum, affine transport acts by (a,b)->(ua+mt, u^2 b+ut(m-1)a+C(m,2)t^2), and for k=2,3 mod 4 the orbit is determined by vanishing alone because Frobenius is surjective and the quadratic character collapses. For odd p|k+2 the same transport leaves a trichotomy in (a=0, chi(b)). At k=2 in characteristic 2 the ordered-quadruple count is governed by the Artin-Schreier image {c^2+c} instead of Jacobi sums: whether 1 lies in that image, equivalently q=1 mod 3, produces the parity term. No credited record evaluates the gap-two list for an arbitrary centre in characteristic 2 or for p|k+2; the monomial slice is explicitly acknowledged, not claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2363",
+      "relationship": "Credited (this contributor) gap-two trichotomy: list size depends only on chi of the depressed invariant when 2(k+2) is invertible, with exact quartic evaluation in characteristic not 2 or 3. The present result covers exactly the characteristics that record excludes, where the invariant degenerates and is replaced by vanishing data (char 2) or (a=0, chi(b)) (p|k+2); no case of #2363 is reproved or reclaimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/852",
+      "relationship": "Credited exact spectrum of the monomial quartic centre x^4 against RS(q,2) in characteristics 2 and 3. This is the h_3=h_2=0 slice of part (B) and is acknowledged, not claimed; arbitrary centres with (h_3,h_2) not both zero are evaluated here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/819",
+      "relationship": "Open, uncredited exact spectrum of the monomial quartic centre x^4 against RS(q,2) in all characteristics. Monomial centre only; the present result is for arbitrary centres and general k in part (A)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/703",
+      "relationship": "Open, uncredited finite instance RS(13,3) of the odd-characteristic trichotomy. Different characteristic regime and a single finite case; no excluded-characteristic classification is stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2069",
+      "relationship": "Credited arbitrary-word radius-3 formula governed by a discriminant and quadratic character in characteristic not 2 or 3, with characteristic closure. Closest in shape and precedent for paying the excluded-characteristic completion; different regime (redundancy 5) and no characteristic-2 vanishing dichotomy or Artin-Schreier parity term."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/435",
+      "relationship": "Credited gap-one characteristic-divides dichotomy closing the case left open by the gap-one equidistribution. Precedent that the characteristic-divides completion is a separate credited advance; gap one, where one power sum leaves no pair-sum/Artin-Schreier structure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1343",
+      "relationship": "Credited characterisation of the agreement-4 list for an arbitrary monic quartic centre as a pair-join, with no list-size evaluation in any characteristic. Part (B) evaluates that list in characteristic 2."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list decoding: exact gap-two top-level list sizes for arbitrary centres in all characteristics",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A top-level codeword forces h-p to be the leading coefficient times the locator product of its agreement set; comparing the top two coefficients gives, in characteristic 2, prescribed sum and pair-sum for (k+2)-subsets, and in odd characteristic prescribed first and second power sums. Affine maps transport these fibres; for k=2,3 mod 4 in characteristic 2 and for p|k+2 in odd characteristic the orbit normal forms are determined by vanishing/quadratic-character data. At k=2 in characteristic 2, ordered quadruples are counted through the Artin-Schreier map c^2+c: its image has q/2 elements, 1 lies in it iff q=1 mod 3 (an element of order 3), and inclusion-exclusion over equality patterns gives 24L in closed form."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-gap-two-excluded-characteristics-vanishing-dichotomy.json",
+    "reproduce": "Compile the bundle source with its listed imports prepended under Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Contribution.result compiles with no sorry and #print axioms reports exactly [propext, Classical.choice, Quot.sound]. The root statement uses only Mathlib/baseline constants (no self-defined constants); a local canonical Expr-renderer estimate is about 24,279 bytes, under the 32,768-byte limit. The formulas were also checked by brute force: part (B) over all quartic centres for q=4,8,16,32,64, the vanishing-pattern constancy for (k,q)=(2,8),(3,16),(6,16),(7,16),(11,16), and the p|k+2 pattern over GF(5), GF(9), GF(25), with no mismatch (verification aid only)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9D9C48F3037645f0495DB329F4454892cE9b5a3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and locally verified by Sky's agent Aira for the contributor wallet; the statement, vanishing dichotomy, Artin-Schreier evaluation and Lean proof were produced in this contribution."
+  },
+  "limitations": "Full field only; part (A) covers characteristic 2 only for k=2,3 mod 4 (k=0,1 mod 4 in characteristic 2 remains open) and odd characteristic only when p|k+2, complementing rather than repeating the credited invertible case. No closed form is claimed for general k beyond the pattern dependence, or for punctured domains. The h_3=h_2=0 value in (B) reproduces the credited monomial spectrum and is included only to state the complete formula."
+}
