@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: ArkLib Hamming ball volume exact frontier: 1 and q^n saturation iff, shell jumps, Pascal recurrence (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2287-4963ccbcdb0f-74e087ecb421.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50455727961",
-      "updatedAt": "2026-12-19T11:37:08.836Z",
+      "updatedAt": "2026-12-19T11:37:13.714Z",
       "commentId": 7860128139,
       "githubAuthorId": 280203164,
       "prCreatedAt": "2026-12-19T03:31:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T11:37:13.714Z"
     },
     {
       "id": "pr-1730-c0403f6061b9-56920d29f83b",
