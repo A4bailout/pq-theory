@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1.4/T1.2: polynomial-method exact-query frontier for preimage existence: acceptance degree at most 2q, exact OR iff m<=2q (baseline formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2203-cdf2550415b1-ff4b9116a457.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50450047255",
-      "updatedAt": "2026-12-19T08:09:24.088Z",
+      "updatedAt": "2026-12-19T08:09:27.908Z",
       "commentId": 7844889337,
       "githubAuthorId": 280399015,
       "prCreatedAt": "2026-12-18T15:25:09Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T08:09:27.908Z"
     },
     {
       "id": "pr-2208-cd4fdfdc77c1-18873c73b7d2",
