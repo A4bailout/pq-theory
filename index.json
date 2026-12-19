@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T5 RS multiplicative-error exact frontier over a field: zero-pattern dichotomy, unique decoding iff 2t < n-k+1",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2173-d49f8ee167ba-ccd089839e7b.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50450047255",
-      "updatedAt": "2026-12-19T07:06:26.907Z",
+      "updatedAt": "2026-12-19T07:06:30.931Z",
       "commentId": 7839314066,
       "githubAuthorId": 283516992,
       "prCreatedAt": "2026-12-18T11:40:22Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T07:06:30.931Z"
     },
     {
       "id": "pr-2155-c6d31198770c-cf0b320e3d0e",
