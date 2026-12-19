@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: exponential centre vs Reed-Solomon exact consecutive-agreement frontier k",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2237-c2e1e257a0a5-9effed9cfa59.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50451632708",
-      "updatedAt": "2026-12-19T09:14:18.830Z",
+      "updatedAt": "2026-12-19T09:14:22.732Z",
       "commentId": 7852420090,
       "githubAuthorId": 280567708,
       "prCreatedAt": "2026-12-18T20:25:58Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T09:14:22.732Z"
     },
     {
       "id": "pr-2233-43c678e249b3-e63d9e248858",
