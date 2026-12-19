@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 VCVio Keccak-f[1600] permutation exact frontier: every round, rounds8 block and keccakF bijective (formal)",
+  "claim": "KeccakPermVcv.result proves, anchored to the pinned upstream VCVio declarations State.round, State.rounds8 and State.keccakF in the root statement (import VCVio.Algorithms.Keccak.Lanes, VCVio commit 27feb655), the exact permutation frontier of the Keccak-f[1600] model as formalized in VCVio: (1) for every round constant rc, State.round rc is bijective on the 25-lane state; (2) for every starting index i, the eight-round block State.rounds8 i is bijective, with no hypothesis on i or on the round-constant table; (3) the full 24-round State.keccakF is bijective; (4) every output state has exactly one keccakF preimage, Nat.card of the fiber equals 1. The theta step is the nontrivial part: its column-parity operator has trivial kernel, proved via the adjugate identity (T+T^2+T^5) for T = rotl by 1 and the period-15 bit recurrence of 1+T+T^4, coprime to the 64-bit lane width. Chi is inverted by the exact row formula y_i xor (~y_{i+1} & y_{i+2}) xor (~y_{i+1} & ~y_{i+3} & y_{i+4}). Together these pin the T2 differential-trail and sponge-distinguisher foundation for the VCVio model: no nonzero state difference is annihilated by any round, eight-round block, or the full permutation, and no output has a second preimage.",
+  "novelty": "Three-gate duplicate check 2026-12-19: (1) credited/research-branch submission slugs (537 refreshed, untruncated) for permut/biject/keccakperm return only two Reed-Solomon permutation records and sponge-permutation-derangement-distinguisher-frontier, none stating bijectivity of the VCVio round/rounds8/keccakF maps; (2) bricks index (1136 indexed) KeccakPermVcv, 'keccakF bijective' and 'rounds8 bijective' all zero; (3) GitHub PR search in pq-theory for 'KeccakPermVcv', 'rounds8 bijective', 'keccak-f1600 permutation bijective' and 'State.round bijective' returns zero, and 'keccakF bijective' returns only two closed unrelated records (capacity guessing, algebraic degree/zero-sum). The 11 pq milestone targets are all occupied or stated false and are not pursued; this is a small exact-spec T2 result anchored to the new-stack VCVio Keccak State after the 2026-12-18 pin rotation removed EthLib from the pq stack, in a different structural family from the adjacent-repetition runs frontier. No local definitions occur in the root statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2316",
+      "relationship": "Own open adjacent-repetition runs-mean claim over the same VCVio Keccak State. Different statement: rate/capacity fiber cardinalities and the runs mean-deficit kernel, not bijectivity of round/rounds8/keccakF or unique preimages."
+    },
+    {
+      "reference": "https://keccak.team/keccak.html",
+      "relationship": "Keccak-f[1600] is designed as a permutation (FIPS 202 step mappings theta/rho/pi/chi/iota); the exact bijectivity of every round, every eight-round block at any start index, and the full permutation for the VCVio formal State, with fiber cardinality exactly 1, is proved here."
+    }
+  ],
+  "research_direction": "T2 VCVio Keccak-f[1600]: exact permutation frontier, bijectivity of every round and eight-round block and unique keccakF preimages",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned VCVio.Algorithms.Keccak.Lanes module (VCVio commit 27feb655b193341c6405d05ec4b0028284b44779): State is a 25-lane structure with theta/rho/pi/chi/iota step mappings, State.round, State.rounds8 and State.keccakF. Three-gate duplicate check 2026-12-19 as in novelty: refreshed research slugs, bricks index, and GitHub PR search. Anchoring: the root statement directly uses upstream State.round, State.rounds8 and State.keccakF (non-standard-library VCVio declarations) with no self-written definitions in the root statement; inverse maps and the parity-operator kernel argument occur only inside the proof. Formalized from scratch."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-vcvio-keccak-f1600-permutation-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/t2-vcvio-keccak-f1600-permutation-exact-frontier.json; locally the artifact source with its imports compiles under Lean 4.36.0 --trust=0 -DwarningAsError=true exit 0 against the pinned VCVio Lanes module, no sorry/native_decide/bv_decide, and #print axioms KeccakPermVcv.result reports exactly propext, Classical.choice and Quot.sound. The theorem is KeccakPermVcv.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7D1A8F6d88F83E46AFd42fFfE9b44C6cDb04958a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: duplicate check against pq-theory records and VCVio-anchored formalization of the Keccak-f[1600] permutation exact frontier."
+  },
+  "limitations": "Bijectivity and unique preimages are for the VCVio State model and its round/rounds8/keccakF maps only; no differential trail weight bound, sponge distinguishing advantage, or statement about padding/absorb/squeeze phases is claimed. Rounds8 bijectivity holds for every start index i, including indices whose round constants read outside the table, because every individual round is bijective for every constant."
+}
