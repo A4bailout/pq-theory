@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1 duplex sponge: related-key duplex tag collision frontier, exact pair count, balanced/concentrated extremal fibres (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1578-dc951ff77c89-f1c11579f412.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50450047255",
-      "updatedAt": "2026-12-19T06:08:55.266Z",
+      "updatedAt": "2026-12-19T06:08:59.397Z",
       "commentId": 7861895998,
       "githubAuthorId": 279674179,
       "prCreatedAt": "2026-12-15T06:13:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T06:08:59.397Z"
     },
     {
       "id": "pr-2141-de56f5f7e028-74b3f037e6eb",
