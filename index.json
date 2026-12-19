@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: divergence of sets exact frontier: zero iff subset, one iff everywhere-disagreeing, union law (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2402-0e437a31b868-9a2e7b3d8acb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50456423586",
-      "updatedAt": "2026-12-19T20:16:04.580Z",
+      "updatedAt": "2026-12-19T20:16:09.504Z",
       "commentId": 7865444267,
       "githubAuthorId": 103346279,
       "prCreatedAt": "2026-12-19T10:30:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T20:16:09.504Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
