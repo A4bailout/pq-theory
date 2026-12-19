@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: finite additive-subgroup polynomial exact law, translation invariant, separable, roots exactly the set (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2243-7dbddcadcb2d-67da0c92cd51.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50451632708",
-      "updatedAt": "2026-12-19T10:38:34.970Z",
+      "updatedAt": "2026-12-19T10:38:39.511Z",
       "commentId": 7865052186,
       "githubAuthorId": 283517659,
       "prCreatedAt": "2026-12-18T20:44:19Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T10:38:39.511Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
