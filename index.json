@@ -13,17 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T1 Lemma C: QROM duplex-sponge concentration (formal)",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "statement or artifact already reserved credited or historical",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2147-b41ac88bd0bb-b7a3c0145bef.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50450047255",
-      "updatedAt": "2026-12-19T06:38:21.622Z",
+      "updatedAt": "2026-12-19T06:38:24.592Z",
       "commentId": 7826760781,
       "githubAuthorId": 168439351,
       "prCreatedAt": "2026-12-18T01:20:52Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-19T06:38:24.592Z"
     },
     {
       "id": "pr-2144-712045fcce2e-bc7d576d2c6a",
