@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1: exact frontier for pinned VCVio ordered Merkle resolvers - least selection iff, failure, same-response insertion",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2422-cf9691af7e0f-5830166279a5.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50461085731",
-      "updatedAt": "2026-12-19T23:11:35.097Z",
+      "updatedAt": "2026-12-19T23:11:39.630Z",
       "commentId": 7866153402,
       "githubAuthorId": 280393514,
       "prCreatedAt": "2026-12-19T11:27:22Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T23:11:39.630Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
