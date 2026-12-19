@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1.4: standard-oracle exact order and trace frontier, k-fold query adds k times the cell, identity iff exponent divides k (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2398-72ca1295f695-029c7064f012.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50456408032",
-      "updatedAt": "2026-12-19T19:40:07.489Z",
+      "updatedAt": "2026-12-19T19:40:11.857Z",
       "commentId": 7865380050,
       "githubAuthorId": 283517659,
       "prCreatedAt": "2026-12-19T10:25:53Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T19:40:11.857Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
