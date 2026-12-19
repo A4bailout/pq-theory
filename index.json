@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5.1: exact medoid-centre cluster frontier for RS lists: codeword centre extracted from list, score floor/cap and cluster bound sharp",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2233-43c678e249b3-e63d9e248858.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50451632708",
-      "updatedAt": "2026-12-19T09:12:49.278Z",
+      "updatedAt": "2026-12-19T09:12:53.509Z",
       "commentId": 7851794320,
       "githubAuthorId": 280397649,
       "prCreatedAt": "2026-12-18T19:56:49Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T09:12:53.509Z"
     },
     {
       "id": "pr-2230-6aa6e7b2a452-719e4ddb1684",
