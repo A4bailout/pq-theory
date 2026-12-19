@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T5 double-pole centre x^-2 vs RS(q,k): distance q-k-2 frontier, nearest list exactly reciprocal-zero-sum (k+1)-sets, vanishing (k-1)-subset symmetric sum",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2409-4cfc7cf0bafc-557a4071a3f4.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50456609475",
-      "updatedAt": "2026-12-19T21:11:57.609Z",
+      "updatedAt": "2026-12-19T21:12:01.780Z",
       "commentId": 7865765784,
       "githubAuthorId": 346147193,
       "prCreatedAt": "2026-12-19T10:47:29Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T21:12:01.780Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
