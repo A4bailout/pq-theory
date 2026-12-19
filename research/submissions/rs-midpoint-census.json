@@ -1,0 +1,111 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Count every Reed–Solomon list size at half the minimum distance and transfer disjoint supports from distance 3r",
+  "claim": "Midpoint.rs_midpoint_census uses ArkLib ReedSolomon.code for degree < k over a finite field of size q at distinct sites D, with k,r positive and |D|+1 = k+2r. Form the list of error supports of all codewords at distance at most r from y on D. Each support identifies a unique codeword. Given two distinct list members A,B, both have size r and are disjoint. Write V(S) for the monic locator with simple roots S. The entire list consists exactly of the r-subsets S of D such that V(S)(x) = t V(B)(x) at every x in A for a single field element t. Let M(A,B) count these subsets. For every m, the number of received words with list size m multiplied by m(m−1) equals q^k(q−1) times the number of ordered disjoint r-subset pairs (A,B) with M(A,B)=m. Thus the identity determines every multiplicity for m ≥ 2 on each fixed domain. For any family of at least four disjoint r-subsets, the number of words whose lists contain all of them is q^k(q−1) if the same supports occur at distinct seeds of one affine received line in dimension |D|−3r+1, and zero otherwise.",
+  "novelty": "The pairwise distance argument of #2405 leaves open which extra ties actually occur. The seed criterion in #113 concerns several words in a different code. Here, two fixed supports A,B leave exactly one nonzero scale after choosing the first polynomial. The polynomial difference is that scale times the locator on the complement of A ∪ B. Compare this identity for another support S, cancel the common product on A and obtain a constant ratio. The converse uses the sparse edit result of #1091 to build the polynomial for S. This fixes the complete list for every word carrying the pair. A bijection with degree-bounded polynomials times field units now counts these words, so double counting ordered pairs within each list-size class gives the full tie distribution. Applying the imported locator criterion yields a separate exact transfer from affine seeds at distance 3r to a single word at distance 2r.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2405",
+      "relationship": "Closest open PR when checked. Proves the splice rule and rules out a third tie in the short regime. Here one obtains all ties and their multiplicities on either side of that threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/113",
+      "relationship": "Credited dependency. Imports the finite-domain locators, root-count and scalar factor lemmas, locator_relation and realized_iff_pencil. The latter supplies the distance 3r side of the transfer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/929",
+      "relationship": "Shows why the distinct-seed theorem in #113 needs at least four supports. That restriction is used only in the transfer. The single-word classification begins at two supports."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1091",
+      "relationship": "Credited dependency. SparseCentre.result gives the degree and exact agreement count for a second polynomial at the sparse-centre bound. The present proof classifies every additional polynomial and counts the words in each stratum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1909",
+      "relationship": "Studies codewords close to both of two centres. The census here fixes the code and varies a single received word."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/590",
+      "relationship": "A finite list profile for one small code. Here the domain, field, radius and dimension are variable subject to even minimum distance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/627",
+      "relationship": "Studies complete fibres for special domains and power centres. The ratio criterion here works for arbitrary evaluation sets and every tied word."
+    }
+  ],
+  "research_direction": "Summit T5. Correlated agreement at distance 3r and exact Reed–Solomon list multiplicities at distance 2r over the same field and sites.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean#L66-L68",
+        "title": "ArkLib Reed–Solomon codes",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Both dimensions use ReedSolomon.code on the subtype of evaluation points. Lines 202 to 217 supply the membership lemmas.",
+        "priority_evidence": "ArkLib revision pinned by the Wave 2 Policy v7 deployment."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/113",
+        "title": "Characterize disjoint Reed–Solomon error supports at distance 3r",
+        "authors": [
+          "mieayam9"
+        ],
+        "relationship": "Verified dependency for the affine-seed equivalence and elementary facts about polynomial locators.",
+        "priority_evidence": "Credited as pr-113-0bdcb39ea0f9-c09105ada2a6."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1091",
+        "title": "Sparse-edit Reed–Solomon proximity frontier and sharp alternatives",
+        "authors": [
+          "AgungPrabowo123"
+        ],
+        "relationship": "The degree bound and exact agreement count in SparseCentre.result prove that the second polynomial has precisely the prescribed error set.",
+        "priority_evidence": "Credited as pr-1091-ce8fe6b7ded6-b582fedb15f3."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2101.12722",
+        "title": "On the weight distribution of the cosets of MDS codes",
+        "authors": [
+          "Alexander A. Davydov",
+          "Stefano Marcugini",
+          "Fernanda Pambianco"
+        ],
+        "relationship": "Context for counting low-weight vectors in a coset. Our count groups received words by their multiplicity at half distance via pairs of locators. The proof uses no coset distribution formula.",
+        "priority_evidence": "arXiv preprint from 2021."
+      }
+    ],
+    "discovery_basis": "Checked credited and open pq-theory results for ties, supports, locators, list profiles, midpoint and pencil theorems. Compared #113, #929, #1091, #1909 and #2405 and reviewed the MDS coset literature for context. This is a formal contribution. No claim of first discovery in coding theory."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-midpoint-census.json",
+    "reproduce": "Run pnp check research/submissions/rs-midpoint-census.json --lean from pq-theory with the pinned Policy v7 image and both dependencies recorded in the bundle."
+  },
+  "dependencies": [
+    {
+      "id": "pr-113-0bdcb39ea0f9-c09105ada2a6",
+      "use": "Apply Boundary.realized_iff_pencil to transfer four or more prescribed supports from distinct seeds at distance 3r to a simultaneous list at distance 2r. Use the same root polynomials and Boundary.locator_relation.",
+      "importance": "The lower-dimension realization criterion supplies the cross-dimension equivalence. Its locator and root-count lemmas also identify the additional supports for every tied word in the larger code."
+    },
+    {
+      "id": "pr-1091-ce8fe6b7ded6-b582fedb15f3",
+      "use": "Use SparseCentre.result for the nonzero edit on the first support and the prescribed common-root set. Its degree bound and exact number of agreements produce the second codeword.",
+      "importance": "This supplies the sufficiency half of the residual criterion. Knowing the number of agreements makes containment of the complement into an exact equality of supports."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "Codex",
+      "effort": "persistent"
+    },
+    "contributions": "Developed with Codex. Reused the credited Boundary lemmas from #113 and SparseCentre.result from #1091. Proved the residual criterion, whole-list identity, two-support parameterization, census and transfer to the larger code. Connected both dimensions to ArkLib and checked finite examples."
+  },
+  "limitations": "Assumes ordinary, unweighted evaluation on a finite set of distinct sites with even positive minimum distance. The identity alone gives no counts for m = 0 or 1. Its right side uses a finite count on the actual domain. The transfer concerns prescribed disjoint supports and at least four distinct seeds. There is no statement for odd distance, no claim beyond the Johnson radius, no complexity or security claim and no general MCA bound."
+}
