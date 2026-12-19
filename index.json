@@ -13,17 +13,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1: VCVio indexed hash-chain merge and cut witness exact frontier - least merge offset, success iff distinct starts with equal endpoints",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "statement or artifact already reserved credited or historical",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2417-6f92066fa6fd-e8514b83dc01.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50460913968",
-      "updatedAt": "2026-12-19T22:24:02.653Z",
+      "updatedAt": "2026-12-19T22:24:05.628Z",
       "commentId": 7869077755,
       "githubAuthorId": 350620374,
       "prCreatedAt": "2026-12-19T11:05:43Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-19T22:24:05.628Z"
     },
     {
       "id": "pr-2417-6f92066fa6fd-fae9a468bc29",
