@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: Stern ISD zero-window exact frontier, count C(w,p)C(n-w,k-p)C(n-k-w+p,z), window costs iff p<w (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2178-08c7ceba962d-2a633911ad8f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50450047255",
-      "updatedAt": "2026-12-19T07:16:03.665Z",
+      "updatedAt": "2026-12-19T07:16:07.611Z",
       "commentId": 7839829941,
       "githubAuthorId": 283393299,
       "prCreatedAt": "2026-12-18T12:01:59Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T07:16:07.611Z"
     },
     {
       "id": "pr-2174-c17c68ddc282-10bc6fb3a0f7",
