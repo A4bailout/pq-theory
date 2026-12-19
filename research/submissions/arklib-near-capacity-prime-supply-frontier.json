@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact frontier of the ArkLib near-capacity prime supply - infinitude reformulation, forced exponent 1 <= beta, integer window, failure at rate 1",
+  "research_direction": "Summit T5 sharpness: the unproved prime-supply hypothesis behind the ArkLib near-capacity lower bound, what it is equivalent to and what it forces",
+  "claim": "NearCapacityExactFrontier.nearCapacity_exact_frontier bundles twelve exact laws for the two pinned predicates CodingTheory.NearCapacityPrimeSupply and CodingTheory.NearCapacityCaLowerBound (ArkLib@08dd9464), stated only in pinned constants. Both are antitone in the exponent c. The prime supply is equivalent to the good-modulus set {K | exists a prime p with 2^K | p - 1 and (2^K)^beta <= p <= 2(2^K)^beta} being infinite, For every c1, c2 <= 2/5 the two supply statements are equivalent, since the 12/5 branch of max (c + 2) (12/5) binds there. Any window prime with 1 <= K forces 1 - 1/K < beta, and an unbounded supply of such primes forces 1 <= beta. For every K and every beta >= 1 the real window [(2^K)^beta, 2(2^K)^beta] already contains a natural number congruent to 1 mod 2^K, so the whole content of the hypothesis is primality, not the arithmetic progression. For fixed K and p the admissible exponents are exactly the interval [(log2 p - 1)/K, (log2 p)/K], an interval of length 1/K. The supply transfers to NearCapacityCaLowerBound c rho simultaneously for every rho in (0, 1/2). Unconditionally, NearCapacityCaLowerBound c rho fails for 0 < c with 1 <= rho, and fails for every c with 1 < rho. Finally the lower bound forces infinitely many block lengths carrying prime fields with two-sided growth Kq_lo * n^beta <= p <= Kq_hi * n^beta.",
+  "novelty": "The near-capacity correlated-agreement lower bound is the sharpness side of the T5 open problem: ArkLib derives the entire family statement from NearCapacityPrimeSupply in exists_rs_epsCa_large_near_capacity_of_primes, and states outright that it does not prove the supply, which needs a prime number theorem in arithmetic progressions to prime-power moduli. No merged or open pq-theory PR touches either predicate. This gives their frontier without claiming the supply. Three parts are of independent interest. First, the integer-window law isolates exactly where the difficulty lies: the congruence class 1 mod 2^K always meets the window once beta >= 1, so the hypothesis is purely about primality in that window and not about the progression. Second, the forced inequality 1 - 1/K < beta, and 1 <= beta in the limit, shows the exponent in the hypothesis cannot be taken below 1 however the window is chosen, which bounds how weak a supply assumption could ever suffice. Third, the failure laws at 1 <= rho are unconditional and are proved from the pinned definition rather than assumed, so they delimit the rate range in which the near-capacity bound can hold at all, where the library only ever supplies the positive direction on (0, 1/2).",
+  "limitations": "NearCapacityPrimeSupply itself is not proved, and is not claimed: it remains an open analytic-number-theory hypothesis. The degenerate rates rho = 0 and rho in [1/2, 1) are left open: they fall outside the (0, 1/2) hypothesis of the library transfer, and neither the epsCa(0,0) obstruction nor the full-space Reed-Solomon collapse rules them out, so this result states no verdict there. The admissible-exponent law is stated for a fixed prime and a fixed modulus; it is the exact obstruction to reusing one prime for two distant exponents, not a claim that the predicate itself fails to be monotone in beta. The two-sided growth law records the constants the predicate supplies and does not sharpen them.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Source of NearCapacityPrimeSupply, NearCapacityCaLowerBound, epsCa, ReedSolomon.Smooth and exists_rs_epsCa_large_near_capacity_of_primes; the statement uses only these pinned definitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2486",
+      "relationship": "Our own earlier frontier for CodingTheory.IsCurveDecodable: a different predicate in the same pinned layer, not imported or extended here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened the pinned ArkLib proximity-gap layer for definitions no merged or open pq-theory PR had characterised, found both near-capacity predicates untouched, then derived each law and proved it against the pinned commit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, derived the laws and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-near-capacity-prime-supply-frontier.json",
+    "reproduce": "pnp check research/submissions/arklib-near-capacity-prime-supply-frontier.json --lean"
+  }
+}
