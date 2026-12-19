@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: every linear code with d > e + 2j: more than (j+1) C(n,e-j)/C(e,j) close seeds on a line force correlated agreement (d/3 to unique decoding)",
+  "claim": "Theorem LinUD.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). Setting: any field F, a linear code C (a submodule of F^n), a radius e and an integer j with 0 <= j <= e. The statement uses Mathlib declarations only and spells out: w is near C (w agrees with a word of C off a set of at most e coordinates); u, v are jointly near C (off one set of at most e coordinates both u and v agree with words of C: correlated agreement); minimum weight > w (a codeword vanishing off w coordinates is zero, i.e. minimum distance > w).\n\nStatement: if C has minimum weight > e + 2j, and S is a finite set of seeds z such that u + z v is near C for every z in S, and (j + 1) C(n, e - j) < C(e, j) |S|, then u and v are jointly near C.\n\nSo a line with no correlated agreement has at most (j + 1) C(n, e - j) / C(e, j) close seeds, for every j <= e with d > e + 2j. Special cases:\n- j = e (d > 3e): at most e + 1 close seeds, the classical line lemma below a third of the distance.\n- j = e - 1 (d >= 3e - 1): at most n.\n- e = 2, j = 1 (d >= 5): at most n, for every linear code.\n- any e >= 2, j = floor(e/2) (d >= 2e + 1, the whole unique-decoding regime): at most (j + 1) C(n, e - j) / C(e, j), of order n^ceil(e/2); for e = 3 this is n(n - 1)/3.\n\nProof idea: pad each seed's error set to size e. Fix a set A of e - j coordinates and the seeds whose error set contains A. Two of them determine codewords c, c' with u - c, v - c' supported on the union of their error sets; for a third such seed the difference of its decoder and c + z c' is a codeword on at most e + 2j coordinates, hence zero. Let T be the joint error set outside A. If |T| <= j there is correlated agreement. Otherwise the sets of coordinates of T that vanish at a seed are pairwise disjoint and each has at least |T| - j elements, so at most j + 1 seeds contain A. Double counting pairs (seed, A) gives the bound.",
+  "novelty": "For arbitrary linear codes the credited record #415 bounds the close seeds of a line with no joint fit by C(n, e), with no distance hypothesis (its j = 0 case here). This record lowers it to (j + 1) C(n, e - j) / C(e, j) whenever d > e + 2j. At d >= 2e + 1 (j = floor(e/2)) the exponent drops from e to ceil(e/2): order n^ceil(e/2) instead of C(n, e) in the whole unique-decoding regime. For e >= 3 and 2e < d <= 3e - 2 it is the first bound below C(n, e) for general linear codes; j = e is the classical d > 3e lemma (e + 1 seeds; Ligero, Ben-Sasson-Kopparty-Saraf, Diamond-Posen), and e = 2 gives n by a uniform argument. For Reed-Solomon codes the unique-decoding bound is n (BCIKS20 Theorem 4.1; credited #358, #388), proved with polynomial structure. Diamond-Gruen (ePrint 2024/1351, Conjecture 1) conjecture the bound n for every linear code; #2092 refutes it at e = 3 with n log_3(n)/3 close seeds, and this record is the upper side (n(n - 1)/3 at e = 3); it improves the C(n, e) bound of #415 that #2092 cites. ePrint 2026/1894 (a constant fraction of close seeds at constant relative radius) is consistent with it: the bound is polynomial only for fixed e and superpolynomial when e grows. #2091, #2092 and #2096 (another author; closed 2026-12-19 by the worker's bundle check before any merit verdict) treated e = 2 and d = 3e, 3e - 1; this record covers every d > 2e.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2092 (closed 2026-12-19 before merit, uncredited; linear codes with D*3^(D-1) > n = 3^D close seeds without joint fit at e = 3, d >= 7)",
+      "relationship": "Lower-bound family showing the Reed-Solomon constant n fails for general linear codes. Its limitations say no upper bound for general linear codes at d = 2e + 1 is proved. This record proves one for every e (n(n-1)/3 at e = 3); the gap to n log_3(n)/3 stays open."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2096 (closed 2026-12-19 before merit, uncredited; every linear code with d >= 5 has at most n close seeds at e = 2, n - 1 unless 3 | n)",
+      "relationship": "The case e = 2, j = 1 of this record gives its bound n by the uniform argument; its refinement n - 1 when 3 does not divide n and its extremal codes are not reproved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2091 (closed 2026-12-19 before merit, uncredited; line close seeds for every linear code at d = 3e and d = 3e - 1: max(e+1, floor(2n/(2e-1))))",
+      "relationship": "Exact counts one and two steps past d > 3e. Here j = e - 1 gives only n at d >= 3e - 1, so #2091 is sharper there; this record covers every d > 2e instead."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #358 and PR #388 (credited; Reed-Solomon unique-decoding correlated agreement: more than n close seeds force a joint fit, sharp)",
+      "relationship": "The Reed-Solomon bound n in the same regime, proved with Berlekamp-Welch structure. For general linear codes n is false (#2092), and this record gives the polynomial replacement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #76 and PR #18 (credited; exact threshold t + 1 for Reed-Solomon lines and affine spaces when k + 3t <= n)",
+      "relationship": "The regime d > 3e, which is the case j = e here, stated for every linear code."
+    },
+    {
+      "reference": "Ames, Hazay, Ishai, Venkitasubramaniam, Ligero (CCS 2017); Ben-Sasson, Kopparty, Saraf, Worst-case to average-case reductions for the distance to a code (CCC 2018); Diamond, Posen, Proximity testing with logarithmic randomness (2023)",
+      "relationship": "The line lemma for general linear codes below d/4 and d/3. The argument here extends the d/3 counting step by fixing e - j error coordinates first."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, Proximity Gaps for Reed-Solomon Codes (J. ACM 2023), Theorem 4.1",
+      "relationship": "The n/q unique-decoding bound for Reed-Solomon codes. This record is the corresponding statement for arbitrary linear codes, with a larger polynomial count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #415 (credited; Evernode1, interleaved Reed-Solomon lines: for every linear code a line with no joint t-fit has at most C(n, t) close seeds)",
+      "relationship": "The j = 0 case: every linear code, no distance hypothesis, C(n, e) close seeds without joint fit. This record lowers it to (j + 1) C(n, e - j) / C(e, j) when d > e + 2j, of order n^ceil(e/2) in unique decoding."
+    }
+  ],
+  "research_direction": "Summit T5: proximity gaps for lines of arbitrary linear codes between a third and a half of the minimum distance",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived independently from the syndrome picture (seeds are points of a line on e-secant spans of the parity-check columns) before finding the open PRs #2091, #2092, #2096 by a gh title search; their submissions were then read and are cited. Search: titles of 448 open pq-theory PRs and claims of 494 merged records for linear code, MDS, general code, unique decoding. I did not find the parametrized bound in the ledger. I did not do a full literature search beyond the works cited; a bound of this shape for general linear codes may exist elsewhere."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/linear-codes-universal-line-correlated-agreement-bound.json",
+    "reproduce": "Run pnp check research/submissions/linear-codes-universal-line-correlated-agreement-bound.json --lean (Policy v7, Lean 4.36.0, Mathlib); the checked root is LinUD.result. No dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent derived the parametrized counting argument, checked the special cases against the cited records, and wrote and verified the Lean 4 proof."
+  },
+  "limitations": "Upper bound only, and not sharp in general. At d = 3e - 1 it gives n while open #2091 proves max(e + 1, floor(2n/(2e - 1))). At e = 3, d = 7 it gives n(n - 1)/3 while the largest known count is n log_3(n)/3 (#2092); the true order for e >= 3 is open. For Reed-Solomon codes the true bound is n (#358), which this argument does not recover for e >= 3. At e = 2 the refinement n - 1 when 3 does not divide n (#2096) is not included. Affine lines u + z v only; curves, affine spaces, interleaved codes and mutual correlated agreement are not stated. Nothing beyond unique decoding (d <= 2e). The count is polynomial in n only for fixed e; for e growing with n it is superpolynomial, so this does not give the n/q error of Reed-Solomon codes. Hamming metric over Mathlib submodules of F^n, not ArkLib definitions. The cited PRs #2091, #2092, #2096 were closed uncredited on 2026-12-19 (worker bundle check, no merit verdict); they are cited as earlier statements, not as ledger records."
+}
