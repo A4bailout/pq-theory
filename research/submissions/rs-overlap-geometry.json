@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2 — Sharp joint list bound for two RS slopes on a weak Sidon core with arbitrary extra sites",
+  "claim": "How large can two slope classes of the same RS(n,2) list be simultaneously? Subtract the first slope times x from the received word and divide by the difference of slopes. The two classes now test y(x)=a and y(x)−x=b. Let A,B be sets of intercepts of sizes m,l with at least h,k agreements respectively. Assume the n sites contain a weak Sidon core D with r sites outside it. Weak Sidon means that no four distinct sites have equal pair sums. Then for every natural t,\n2t(mh+lk) + l ≤ 2t(n+r) + l² + mt(t+1).\nIn particular on a weak Sidon domain of six sites, three lines of each slope cannot all have three hits. On nine sites, getting three hits each forces at least three deletions to reach any weak Sidon subset (take t=1). Both bounds are sharp for one word over F19. The theorem certifies two hits each on a six-site core and three each after adding three sites. Use D=[0,17,18,8,11,4], X=[7,1,2], A=[0,1,4], B=[0,2,12], and y=[0,0,1,1,4,4,0,1,4] in D++X order.\nLean proves the normalized inequality from the subtraction identities a−(a−x)=x and (a−b)−(a−c)=c−b, both valid in every field. Its exceptional list X can even contain repetitions. The finite witness is a separate conjunct using Fin 19 with modular subtraction.",
+  "novelty": "Separate slope budgets only give mh,lk ≤ n. Jointly, every site counted twice fixes an intercept pair and a coordinate x=a−b. On the core, two distinct rows sharing two columns would give four distinct points with equal directed differences, even in characteristic two. Thus the overlap matrix is a simple rectangle-free graph. Counting ordered neighbor pairs and using (d−t)(d−t−1) ≥ 0 for integral degrees gives the bound. Each exceptional site restores at most one extra double count. The F19 example attains this cost while moving from a six-cycle to a complete 3 by 3 graph.\nThe graph inequality is classical. The contribution is the two-slope RS restriction, its sharp deletion cost and simultaneous attainment. For larger examples take the incidence graph of a plane of order q, with m=l=q²+q+1 vertices per side. Label both sides by distinct powers of 3 with exponents 0 through 2m−1 over a prime field p>3^(2m). Take x=a−b and y=a on each edge. Distinct sums of two edge differences can coincide only by matching both endpoint multisets (base 3, disjoint digit ranges), hence by a rectangle. Add any s disjoint perfect matchings from the regular complement. Then h=k=q+1+s and r=ms give equality at t=q. This family argument is supplementary, outside the Lean claim.",
+  "prior_art": [
+    {
+      "reference": "Kővári, Sós and Turán, On a problem of K. Zarankiewicz (1954)",
+      "relationship": "The common-neighbor counting method is classical. Here the graph is forced by the agreement sets of two slopes and a deletion parameter enters through the evaluation domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f146ab3f1882cb8a61666e27abcefb7a867cd3c5/research/submissions/rs-sidon-puncture.json",
+      "relationship": "Studies a single restored point for a quartic centre against quadratics in characteristic two. Here the centre is arbitrary, the decoders are affine and any number of points may be restored."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f146ab3f1882cb8a61666e27abcefb7a867cd3c5/research/submissions/rs-anchor-trade.json",
+      "relationship": "Bounds several tails around one high-agreement decoder. Here both slope families are variable and the site differences control shared agreements."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f146ab3f1882cb8a61666e27abcefb7a867cd3c5/research/submissions/rs-ratio-stability.json",
+      "relationship": "Our earlier three-hit identity treats one specific rational centre. This bound handles arbitrary centres and conditions on two slopes instead."
+    }
+  ],
+  "research_direction": "T5.2. Bound simultaneous affine RS list tails below Johnson using the additive structure of the evaluation domain.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched merged pq-theory records and open PR titles for Sidon conditions, parallel lines, slope classes, grids and list bounds. Compared the cited records and used classical rectangle-free graph counting. Developed the normalized reduction and searched prime fields for the sharp six-cycle extension. This search cannot establish literature-wide priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-overlap-geometry.json",
+    "reproduce": "Run pnp check research/submissions/rs-overlap-geometry.json --lean. The selected theorem is TwoDirections.result. It needs Init only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xff6f52997390911a1c387da2782593e6fe29e2ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed the bound and examples, wrote the Lean artifact and record, and ran Lean 4.36 and six local checker binaries for pavan20006. Hosted isolation and review remain independent."
+  },
+  "limitations": "Controls two chosen slopes, not the total list over every slope. The field normalization is explained in prose. Lean proves the normalized statement and F19 witness. The projective-plane extension is illustrative. No general solution of T5 is claimed."
+}
