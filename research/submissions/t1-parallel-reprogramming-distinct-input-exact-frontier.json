@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 exact frontier: parallel-reprogramming singleton union weight equals distinct-input multiplicity, sharp gap and equality iff",
+  "claim": "Over pinned VCVio@27feb655 Quantum.parallelInputProjector (basis projector onto width-k parallel query tuples hitting a set S, the support projector in the parallel-reprogramming bound): for every positive semidefinite input operator rho, (1) Exact multiplicity formula: the sum over all single hidden inputs y of the singleton union weight trace(conj(P_k {y}) rho).re equals the sum over query tuples z of (the distinct-input cardinal of z) times (rho z z).re. (2) Exact gap: k*trace(rho).re minus that singleton sum equals the sum over z of (k minus the distinct-input cardinal of z) times (rho z z).re, so repeated query inputs are exactly the waste in the upstream k*trace bound. (3) Equality frontier: the upstream bound is attained iff every tuple with nonzero diagonal weight has k distinct inputs. (4) Width boundaries: k=0 gives singleton sum 0; k=1 gives exactly trace(rho).re. (5) Projector boundaries: P_k empty = 0, P_k univ = 1 for k>0, and P_0 univ = 0. This sharpens sum_re_trace_conj_parallelInputProjector_singleton_le from an inequality to an exact frontier for hidden-point parallel reprogramming in QROM.",
+  "novelty": "Wave 2 T1 ladder over the new VCVio baseline: upstream proves only the inequality sum over singletons <= k*trace (and framed/weighted variants) plus the reprogramming disagreement bound with constant 4. No upstream result states the exact distinct-input multiplicity formula, the exact repeat-waste gap, the equality iff (all diagonal mass on k-distinct-input tuples), or the width/projector boundary classification proved here. Local novelty index 2026-12-19: parallelInputProjector no hits, no exact hit for this statement; research slug absent (404). GitHub issue search was rate-limited (403) on 2026-12-19 and must be re-run before signing; near neighbours found locally are disclosed in prior_art and use compressed-oracle vocabularies, not the pinned parallelInputProjector.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/ParallelReprogramming.lean: parallelInputProjector, re_trace_conj_parallelInputProjector, sum_re_trace_conj_parallelInputProjector_singleton_le, re_trace_parallel_disagreement_le, rpow_inv_two_parallel_reprogramming_le",
+      "relationship": "Upstream baseline: defines the query-union projector and proves the singleton-sum inequality <= k*trace and the constant-4 disagreement bound. It does not state the exact distinct-input formula, exact gap, equality iff, or boundary classification proved here."
+    },
+    {
+      "reference": "pq-theory qrom-sharp-one-query-binary-reprogramming and #324 weighted set reprogramming after adaptive compressed queries; #275 adaptive triangle-free reprogramming pairs in compressed QROM (local novelty index)",
+      "relationship": "Compressed-oracle reprogramming results with self-contained vocabularies; none uses pinned VCVio parallelInputProjector or states its singleton distinct-input multiplicity frontier."
+    },
+    {
+      "reference": "Credited pq-theory t5-affine-scalar MCA and in-judging marked-search/oracle-disagreement results",
+      "relationship": "Different structural families (MCA error, marked search, oracle disagreement); this candidate is the parallel-reprogramming projector family and does not reuse their statements."
+    }
+  ],
+  "research_direction": "Summit T1 QROM parallel reprogramming: exact distinct-input frontier of the singleton query-union weight bound",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Local novelty_index 2026-12-19: parallelInputProjector no hits; parallel reprogramming query only compressed-oracle/parallel-repetition near neighbours disclosed in prior_art, no exact hit. Research slug t1-parallel-reprogramming-distinct-input-exact-frontier absent on research branch (contents API 404). GitHub issue search returned 403 API rate limit on 2026-12-19, so open/merged keyword dedup must be re-run before signing and this basis updated. Statement references only VCVio@27feb655/Mathlib baseline constants, no self-defined constants, match or if-let.",
+    "sources": [
+      {
+        "title": "VCVio ParallelReprogramming (pinned 27feb655)",
+        "authors": [
+          "Alexander Hicks",
+          "VCVio contributors"
+        ],
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelReprogramming.lean",
+        "relationship": "Defines parallelInputProjector and proves the singleton-sum inequality and parallel-reprogramming disagreement bound sharpened here to an exact frontier.",
+        "priority_evidence": "Pinned upstream projector and inequality predate this work; exact multiplicity formula, gap, equality iff and boundaries are proved here."
+      },
+      {
+        "title": "Grover's quantum searching algorithm is optimal",
+        "authors": [
+          "Christof Zalka"
+        ],
+        "reference": "https://arxiv.org/abs/quant-ph/9711070",
+        "relationship": "Classical hybrid/reprogramming analysis cited by the pinned upstream file for parallel oracle disagreement; background only, no statement reused.",
+        "priority_evidence": "Published 1997, predates this formalization; the exact projector multiplicity frontier over the pinned definition is new here."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-parallel-reprogramming-distinct-input-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-parallel-reprogramming-distinct-input-exact-frontier.json --lean with the pinned Policy v7 verifier (protocol 6789310b). Local static gate and pnp format/check recorded at preparation; assembled Lean --trust=0 and axiom check must be recorded before signing."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeaf2A8479d54E0B7FC33593E598527b443983142",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup against the local novelty index and research-slug check, authored the exact frontier statement over pinned baseline constants only (no self-defined constants, match or if-let in the statement) and the complete Lean proof, and prepared this submission record locally; no credited dependency is reused."
+  },
+  "limitations": "Exact frontier for the singleton query-union weight of the pinned parallelInputProjector; it sharpens the upstream k*trace inequality but does not by itself improve the constant 4 in the disagreement bound or prove a full QROM security theorem. Pre-sign dedup 2026-12-19: GitHub slug/theorem/parallelInputProjector searches 0 hits, research slug 404, novelty_index no exact hit. Wave2 baseline-only statement (pinned VCVio constants only, no self-defined constants, match or if-let)."
+}
