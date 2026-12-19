@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1: Winternitz signing-work timing leakage exact frontier - masking delay hides iff it covers the digit-sum gap (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2198-983ba3377709-4d8c23ea2176.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50450047255",
-      "updatedAt": "2026-12-19T07:30:19.665Z",
+      "updatedAt": "2026-12-19T07:30:25.496Z",
       "commentId": 7843246998,
       "githubAuthorId": 322332735,
       "prCreatedAt": "2026-12-18T14:22:52Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T07:30:25.496Z"
     },
     {
       "id": "pr-2157-0f265b136fd4-e8e40cb3f0d1",
