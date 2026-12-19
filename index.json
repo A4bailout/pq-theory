@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: quadratic-reciprocal centre x^2+1/x vs RS(q,2) exact frontier, agreement 3 iff resonant triple uvw=-1",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2179-25ca2957445a-757fa10fe8df.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50455730456",
-      "updatedAt": "2026-12-19T12:33:04.481Z",
+      "updatedAt": "2026-12-19T12:33:09.899Z",
       "commentId": 7866769096,
       "githubAuthorId": 282217503,
       "prCreatedAt": "2026-12-18T12:06:51Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T12:33:09.899Z"
     },
     {
       "id": "pr-2301-31e900d0d7c8-202bc59aadaf",
