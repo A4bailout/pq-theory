@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1: pinned VCVio FirstSuccess.indexed exact budget frontier - success iff first accepted draw in budget, exhaustion iff all reject (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2340-9f861a2b4e7b-fc58dc27ff9e.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50455821667",
-      "updatedAt": "2026-12-19T14:57:40.761Z",
+      "updatedAt": "2026-12-19T14:57:45.009Z",
       "commentId": 7863455131,
       "githubAuthorId": 280337780,
       "prCreatedAt": "2026-12-19T07:54:00Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T14:57:45.009Z"
     },
     {
       "id": "pr-2338-c1c15c537643-eff6ae9f4c21",
