@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: query-mass exact frontier - port partition, zero classification, finite budget support, sharp total bound (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.QuantumRuntime.queryMassAt, Quantum.QuantumRuntime.queryMass, Quantum.QuantumRuntime.queryWeight and QuantumComp.IsQueryBound (Summit T1 square-root hybrid bookkeeping, ePrint 2025/2166 section 4.2 and Lemma 5.7), for a signature spec : QuantumOracleSpec.{0,0}, local signature L, interpretation I, runtime R, program x and positive semidefinite input rho. Contribution.t1_query_mass_exact_frontier proves: (1) the port masses of the j-th call partition its trace weight exactly and sum to at most the trace of rho; (2) total mass on a port (resp. over all ports) vanishes iff every per-call mass on that port (resp. every port and call) vanishes; (3) the total mass over all ports equals the sum over calls of the trace weights; (4) under a query budget b supported on a finite set s with total N, there is no mass at any call j >= N, the total mass on each port is the finite sum of its first N per-call masses, and the total mass over all ports is at most N times the trace of rho; (5) the one-query probe attains the frontier exactly: its first-call and total mass on the queried port and its total mass over all ports all equal the trace of rho, with zero mass on every other port. This is the exact support, partition and sharp total bound for the query masses consumed by the T1 hybrid arguments.",
+  "novelty": "New structural axis: exact frontier of query mass itself. Upstream proves recursion lemmas, the per-call bound sum_i mass(i,j) <= trace, the per-port budget bound queryMass i <= b_i * trace, and sequencing additivity, but not the partition identity sum_i mass(i,j) = trace weight of call j, the zero classification of total mass, the finite-support formula queryMass i = sum_{j<N} mass(i,j) under a total budget N, the all-ports total bound sum_i queryMass i <= N * trace, or that the one-query probe attains these bounds with zero mass off the queried port. The finite-support and all-ports forms are the reusable bookkeeping needed to truncate the square-root hybrid sum over calls.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.QuantumRuntime.queryMassAt/queryMass/queryWeight, tsum_queryMassAt_le, queryWeight_eq_zero_of_isQueryBound, queryMass_le_of_isQueryBoundAt, queryMass_bind, queryMassAt_queryBind_self_zero/of_ne_zero, queryMass_queryBind_self/of_ne (Quantum/Comp/QueryMass module, Wave 2 pin VCVio@27feb655).",
+      "relationship": "Upstream gives the definitions, recursion, per-call and per-port bounds and sequencing. It does not prove the partition identity, zero classification, finite-support formula, all-ports total bound, or probe sharpness proved here."
+    },
+    {
+      "reference": "ePrint 2025/2166 section 4.2 and Lemma 5.7; Zhandry, How to record quantum queries, CRYPTO 2019 (query mass in the square-root hybrid argument).",
+      "relationship": "Source of the mass bookkeeping; the exact frontier statements here are formalised over the pinned VCVio declarations, not restatements of the paper."
+    }
+  ],
+  "research_direction": "Summit T1 compressed-oracle / emulated-oracle hybrid arguments: exact frontier of query mass (ePrint 2025/2166 section 4.2).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate duplicate search on MuncleUscles/pq-theory: research-branch tree 1206 entries (querymass/query-mass/queryweight/query-weight/callinput slug hits 0), 373 open PR titles (query mass/query weight hits 0), and GitHub PR search for queryMass (0), queryMassAt (0), queryWeight (0), IsQueryBound (12, all generic budget usage in QROM bound cards, none about query mass). Pinned VCVio@27feb655 QueryMass.lean declarations verified identical to the local checkout used for compilation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-query-mass-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Comp.QueryMass] (Wave 2 pin VCVio@27feb655; local checkout de1c84d6, module compiled against the already-built pinned dependency oleans, pinned file declarations checked identical): timeout 180 lean --trust=0 on the artifact source with the import prepended exits 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate duplicate search, proved the exact query-mass frontier over the pinned Quantum.QuantumRuntime.queryMassAt/queryMass/queryWeight and QuantumComp.IsQueryBound declarations (port partition, zero classification, total-mass identity, finite budget support, sharp all-ports bound, one-query probe attainment), and verified it with lean --trust=0 and pnp check."
+  },
+  "limitations": "Signature and local signature are at universe {0,0}, covering the QROM and emulated unitary-port signatures used on this ladder; leaf families are Type-valued. The result classifies query-mass bookkeeping itself; it does not prove a hybrid error bound, a collision/preimage bound, or an unforgeability bound, and it does not improve constants beyond showing the stated total bound is attained at one query."
+}
