@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T5 Johnson small-field frontier: J q delta beats capacity Jcap iff delta > 0, exact quadratic characterisation",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2162-30879ebf576a-eee0007fbbab.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50450047255",
-      "updatedAt": "2026-12-19T06:32:42.813Z",
+      "updatedAt": "2026-12-19T06:32:46.798Z",
       "commentId": 7830778449,
       "githubAuthorId": 279931588,
       "prCreatedAt": "2026-12-18T05:00:06Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T06:32:46.798Z"
     },
     {
       "id": "pr-2153-dad703ee8cd9-34d0085ad899",
