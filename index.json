@@ -15,18 +15,35 @@
       "title": "Summit T5: Ben-Sasson-Sudan proof of proximity for Reed-Solomon codes by bivariate embedding, one level: completeness and robust soundness (formal, on #1815)",
       "status": "rejected",
       "points": "0",
+      "walletTotalPoints": {
+        "impact_points": "1035",
+        "initial_points": "12167",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "13202",
+        "problem": "pq-theory",
+        "returned_points": "1807",
+        "total_award_budgets": "248100",
+        "total_awarded": "247350",
+        "total_impact_points": "6982",
+        "total_initial_points": "240368",
+        "total_note_points": "0",
+        "total_reserved_points": "750",
+        "total_returned_points": "43943",
+        "transferable": false
+      },
       "impact": null,
       "dependencies": [
         "pr-1815-54f763f8844e-ea1bf9abce91"
       ],
       "report": "reports/pr-2261-a9d676e87176-cab45be37c9c.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50451632708",
-      "updatedAt": "2026-12-19T10:07:49.446Z",
+      "updatedAt": "2026-12-19T10:07:54.814Z",
       "commentId": 7856984980,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-19T00:02:30Z",
       "failureKind": "jury-rejection",
-      "needsResume": true,
+      "needsResume": false,
       "decidedAt": "2026-12-19T10:07:49.446Z"
     },
     {
