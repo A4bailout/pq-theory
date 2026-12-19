@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: local-potential leak-rate exact frontier - least feasible rate and sharp normalized window (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.LeakBound, Quantum.cellDiag, Quantum.flipCell, Quantum.phaseCell and Quantum.posSemidef_smul_cellDiag_sub_flip (Summit T1 collision-potential refinement, ePrint 2025/2166 section 9.3 Lemma 9.6), Contribution.t1_local_potential_leak_rate_exact_frontier proves the exact feasible-rate frontier of the one-cell local potential inequality: (1) for a positive flipped proportion beta and positive empty/filled weights a0,a1, LeakBound lam a0 a1 beta holds iff max (beta*(a0^-1+5*a1^-1)) (6*beta/a1) <= lam, and that maximum is itself admissible, so it is the least feasible leak rate; (2) the normalized two-weight rate b with weights alpha and 5*alpha/(alpha-1) is feasible for every b>0 iff 1<alpha<=6, so both endpoints of the normalized window are sharp; (3) at the least feasible rate for beta=|fl|/|Y|, the operator inequality lam*cellDiag a0 a1 - [flipCell fl, phaseCell Y chi]^H [flipCell fl, phaseCell Y chi] is positive semidefinite for every character chi and flipped set fl.",
+  "novelty": "New structural axis: the exact feasible region of the leak-rate condition itself. Upstream proves monotonicity in beta, that the two-weight rate beta*(1/a+5/b) is admissible when a<=b, that the normalized weights alpha, 5*alpha/(alpha-1) admit rate b for 1<alpha<=6, and the operator inequality under LeakBound, but not that max(beta*(a0^-1+5*a1^-1), 6*beta/a1) is the least feasible rate with an iff classification, or that 1<alpha<=6 is also necessary for the normalized rate. The least-rate form is what the potential certificate charges per call in the section 9.3 collision argument.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.LeakBound, LeakBound.mono, leakBound_of_pos_of_le, leakBound_alpha, posSemidef_smul_cellDiag_sub_flip, cellDiag/flipCell/phaseCell (Quantum/Oracle/Compressed/LocalPotential module, Wave 2 pin VCVio@27feb655).",
+      "relationship": "Upstream gives the definition, sufficient admissible rates and the operator inequality under the condition. It does not prove the least-rate iff classification or necessity of the normalized window proved here."
+    },
+    {
+      "reference": "ePrint 2025/2166 section 9.3, Lemma 9.6 (potential refinement of the compressed-oracle collision argument).",
+      "relationship": "Source of the local potential inequalities; the exact feasible-rate frontier here is formalised over the pinned VCVio declarations, not a restatement of the paper."
+    }
+  ],
+  "research_direction": "Summit T1 compressed-oracle collision potential: exact frontier of the one-cell leak rate (ePrint 2025/2166 section 9.3).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate duplicate search on MuncleUscles/pq-theory: research-branch tree 1210 entries (local-potential/leak-rate/leakbound/phase-leak/celldiag/flip-cell slug hits 0; potential only the credited t1-collision-potential card), 375 open PR titles (leak-rate/local potential/LeakBound hits 0), and GitHub PR search for LeakBound (0), PhaseLeakBound (0), posSemidef_smul_cellDiag (0), cellDiag (1, generic preimage card #4), flipCell (2, phase-cell card #2180 and #4, neither about leak rates). Pinned VCVio@27feb655 LocalPotential.lean verified byte-identical to the local checkout used for compilation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-local-potential-leak-rate-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.LocalPotential] (Wave 2 pin VCVio@27feb655; pinned file byte-identical to local checkout de1c84d6, compiled against the already-built pinned dependency oleans): timeout 180 lean --trust=0 on the artifact source with the import prepended exits 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate duplicate search, proved the exact local-potential leak-rate frontier over the pinned Quantum.LeakBound/cellDiag/flipCell/phaseCell declarations (least feasible rate iff and attainment, sharp normalized window, operator inequality at the least rate), and verified it with lean --trust=0 and pnp check."
+  },
+  "limitations": "The classification is for positive flipped proportion and positive weights (the beta=0 case is the upstream degenerate disjunct); the least rate is least for the LeakBound/PhaseLeakBound conditions, and necessity of those conditions for the operator inequality itself is not claimed. It does not prove a collision, preimage or unforgeability bound, and does not improve the constants 5 and 6 in the condition."
+}
