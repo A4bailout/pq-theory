@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T2 foundation: VCVio Keccak rho rotation-offset table exact, Algorithm 2 walk, distinct offsets, sole fixed lane",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2223-34d149861aad-37ae46d7c71d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50450047255",
-      "updatedAt": "2026-12-19T08:35:42.058Z",
+      "updatedAt": "2026-12-19T08:35:46.558Z",
       "commentId": 7849666459,
       "githubAuthorId": 208847254,
       "prCreatedAt": "2026-12-18T18:26:25Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T08:35:46.558Z"
     },
     {
       "id": "pr-2222-46c876fe90d6-505feece3903",
