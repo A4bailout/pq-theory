@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Duplex-sponge capacity (ArkLib SpongeSize.C) meet-in-the-middle: exact table-probe product frontier",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2389-99b56fd2c2de-6444654c0547.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50456009240",
-      "updatedAt": "2026-12-19T18:36:06.569Z",
+      "updatedAt": "2026-12-19T18:36:10.705Z",
       "commentId": 7865159653,
       "githubAuthorId": 280562920,
       "prCreatedAt": "2026-12-19T09:59:15Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T18:36:10.705Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
