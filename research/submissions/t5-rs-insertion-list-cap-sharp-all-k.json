@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon one-insertion list cap n/(n+1-k)+1 (#2357) is attained for every k >= 2 at e = 0, fails at k = 1, and is sharp at every e when it equals 2",
+  "claim": "InsSharp.result settles the sharpness question left open by the credited one-insertion list frontier #2357 (cap floor(n/(n-k+1-2e))+1, sharp there only at k = 2, e = 0). Codewords are words c : Fin n -> F with c i = P.eval (dom i) for a polynomial P of degree < k; c is explained by y : N -> F when, for some deletion position p <= n, c i = y (i if i < p, else i + 1) (part 3: on all but at most e coordinates). (1) For all 2 <= k <= n there are an embedding dom : Fin n -> Q, a word y and n/(n+1-k)+1 pairwise distinct codewords each explained with no substitution; with #2357's bound this is the exact maximum list size at e = 0 for every k >= 2. Construction: dom i = i, D = n+1-k, m = n/D; for m = 1 the lines -i and 1-i of y j = 1-j; for m >= 2 deletion positions sD (s = 0..m), consecutive codewords differ by H_s = c_s prod over j in [0,n) outside [sD, sD+D) of (X - j) (degree k-1) with c_s = 1 for s < m-1 and c_{m-1} = 1-m, so sum c_s = 0 and h = sum c_s H_s has degree <= k-2; the base codeword G is an antidifference, G(x+1) - G(x) = -h(x+1) (proved in-file for every degree over Q), and the chain identity G(x) = P_m(x+1) makes y j = P_m(j) for j < mD, P_0(j-1) otherwise, explain every P_l = G + sum_{s<l} H_s. Distinctness: P_l and P_l' differ at the point lD, where only H_l is nonzero. (2) For k = 1, any field, any dom and any y with n >= 2, at most one codeword is explained (two constants share a value of y at an index avoiding both deletion positions), so the cap 2 is not attained: the k >= 2 hypothesis in (1) is necessary. (3) For every e and 2 <= k with k + 2e <= n, two distinct codewords -i and 1-i are explained with at most e substitutions each (y j = 1-j for j <= n-e, 2-j beyond; positions 0 and n-2e), so the cap is attained for all e whenever n < 2(n-k+1-2e). Lean 4.36.0, Mathlib only, no dependencies; statement uses only Mathlib constants (pp.all 13.4 KB); axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "#2357 proves the cap and attains it only at k = 2, e = 0 (two lines); its limitations list sharpness for general k, e as open. This record gives the general-k attaining family at e = 0 (new: block products whose leading coefficients cancel plus an antidifference base codeword, valid for every n and 2 <= k <= n), shows the cap is not attained at k = 1, and gives attainment for every e in the cap-2 regime. Dedup checked 2026-12-19 against the research branch and open PRs: no other record or PR addresses attainment of the insertion list cap; nearest open PRs (#2558 affine calibration, #2422 Merkle resolvers) are different channels.",
+  "limitations": "For e >= 1 and cap >= 3 sharpness is not settled. Exhaustive search over Q with the arithmetic domain (all deletion positions and error sets, e = 1, n <= 6) attains the cap only in some cases (e.g. n = 5, k = 2) and falls one short in others (n = 4, k = 2: 4 of 5; n = 6, k = 3: 3 of 4), so the true e >= 1 frontier differs from the cap and other domains or fields may still do better; these probes are not formal. Part (1) is over Q (any field of characteristic 0 or larger than n works by the same proof, not formalized).",
+  "research_direction": "T5 Reed-Solomon proximity gaps and list decoding under combined channels: exact list caps from separation budgets for insertions, deletions and substitutions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2357",
+      "relationship": "Credited one-insertion plus e-substitution list cap floor(n/(n-k+1-2e))+1, sharp only at k = 2, e = 0; this record supplies attainment for every k >= 2 at e = 0, the k = 1 failure, and the cap-2 regime for every e. Its bound is not re-proved here and is not a formal dependency (its statement is anchored to ArkLib ReedSolomon.code; ours writes codewords out as polynomial evaluations)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1509",
+      "relationship": "Indel proximity collapse (unique decoding iff no unknown indel); different question (no list census)."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2357",
+        "title": "Reed-Solomon one-insertion plus e-substitution list frontier (PR #2357)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the cap and of the open sharpness question settled here for e = 0.",
+        "priority_evidence": "Merged into the research branch on 2026-12-19 before this record."
+      }
+    ],
+    "discovery_basis": "At each domain point the explained codewords split into those whose deletion position lies above it and those below; consecutive differences must vanish off their block, which forces the block products H_s, and the remaining chain condition reduces, on the arithmetic domain, to one linear condition (the X^(k-1) coefficients of sum c_s H_s cancel) plus an antidifference."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-insertion-list-cap-sharp-all-k.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-insertion-list-cap-sharp-all-k.json --lean, or submit a claim for hosted Lean. Selected theorem: InsSharp.result (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the block-product construction with cancelling leading coefficients and the antidifference base codeword, the k = 1 obstruction and the e-substitution pair, ran the small-case searches, and proved everything in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
