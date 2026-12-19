@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1.4: Fourier shift-modulation exact frontier, translation becomes character phase (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2414-a67532c74ada-0daf6f6d2d7b.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50460503436",
-      "updatedAt": "2026-12-19T22:03:57.492Z",
+      "updatedAt": "2026-12-19T22:04:01.232Z",
       "commentId": 7865759513,
       "githubAuthorId": 283517659,
       "prCreatedAt": "2026-12-19T10:54:49Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T22:04:01.232Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
