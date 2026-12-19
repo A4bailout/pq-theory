@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: quadratic-relation common agreement at k, exact bad-seed budget 2(n-k+1), n-k+1 in characteristic 2, every seed set within it realized",
+  "research_direction": "Summit T5 Reed-Solomon correlated agreement: exact seed budget for quadratic-relation common agreement over pinned ArkLib.",
+  "claim": "Over pinned Verified-zkEVM/ArkLib@08dd9464 (ReedSolomon.commonPolynomialAgreementSet), for every field F, finite coordinate type with n coordinates, evaluation domain d and k, call a seed c bad for words u v a b when some P with degree < k has P and P*P common-agreeing with (u + c*v, a + c^2*b) on at least k coordinates. Let e = 1 if ringChar F = 2 and e = 2 otherwise. (1) For every finset T of bad seeds, either some k-support is universally bad (a degree < k explanation on it for every seed), or #T <= e*(n+1-k) and, for the set Z of universal coordinates (those where (u_i + c*v_i)^2 = a_i + c^2*b_i for every seed c), #T*(k-|Z|) <= e*(n-|Z|). (2) For k >= 1 the budget is exact: a finset T of seeds is the exact bad-seed set of some instance (u, v, a, b) with no universally bad k-support if and only if #T <= e*(n+1-k). So the credited cap 2*C(n,k) of #2257 drops to 2(n-k+1) in odd characteristic and to n-k+1 in characteristic 2, and both values are attained whenever F has that many elements. Proof: a seed is bad iff the coordinate relation holds on k coordinates (Lagrange interpolation on the pinned domain); off Z the relation is a nonzero quadratic in the seed with at most two roots, and at most one in characteristic 2 (the linear term 2uv vanishes and two roots force the leading coefficient v^2 - b to vanish); a double count over coordinates gives the weighted bound. Construction: k-1 universal coordinates, and each of the other n+1-k coordinates carries the quadratic (c - r)(c - s) (char != 2) or (c - r)^2 whose roots are e seeds of T. The root cites the pinned commonPolynomialAgreementSet with no new definitions.",
+  "novelty": "New argument: a per-coordinate root count replaces #2257's per-support count. #2257 shows that three bad seeds sharing one k-support make it universal and multiplies the two-per-support bound by C(n,k); here each bad seed is charged to the non-universal coordinates where its relation holds, each such coordinate is a nonzero quadratic in the seed with at most two roots (one in characteristic 2, a dichotomy #2257 does not see), and double counting yields #T*(k-|Z|) <= e*(n-|Z|), hence the linear budget e*(n+1-k). The matching construction (k-1 universal coordinates plus prescribed-root quadratics on the rest) makes the budget exact in the strongest form: every seed set of at most that size is exactly the bad set of an instance without a universal support. This closes the gap #2257 names in its limitations ('nor sharpness of the constant 2'): the constant 2 times C(n,k) is not sharp, and the exact value is 2(n-k+1), resp. n-k+1. It is not an installment of #2257: no step of its interpolation proof is reused or re-proved, the counting object (coordinates, not supports) and the characteristic split are new, and the lower-bound construction has no counterpart there. Dedup 2026-12-19: GitHub PR searches (all states) for quadratic, common agreement, seed budget, 2257, commonPolynomialAgreementSet and quadratic relation, plus the PR author's recent PRs, show no exact or linear budget for this object.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Agreement.lean",
+      "relationship": "Pinned ReedSolomon.commonPolynomialAgreementSet and mem_commonPolynomialAgreementSet used unchanged; the root statement names this declaration directly."
+    },
+    {
+      "reference": "Credited MuncleUscles/pq-theory PR #2257 (t5-quadratic-relation-common-agreement-seed-budget, 475 points)",
+      "relationship": "Same bad-seed notion for the mismatched pair (u + c*v, a + c^2*b) with cap 2*C(n,k) via a two-per-support argument; its limitations leave the sharpness of the constant open. This record replaces the cap by the exact value 2(n-k+1) (n-k+1 in characteristic 2) with a different, per-coordinate counting argument and adds the matching construction. Not used as a proof dependency."
+    },
+    {
+      "reference": "Credited MuncleUscles/pq-theory PR #2246 (derivative-coupled mismatched-seed common agreement at k)",
+      "relationship": "Sibling two-per-support dichotomy with a linear (derivative) coupling; not used. The per-coordinate root count here relies on the quadratic coupling being a degree-two polynomial in the seed at each coordinate."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Small-case search (bad seeds computed from the definition over GF(7), GF(11), GF(13), GF(4)) never exceeded 2(n-k+1) in odd characteristic or n-k+1 in characteristic 2 and reached both, suggesting a per-coordinate root count; the Lean proof makes the count and the construction exact."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quadratic-common-agreement-exact-seed-budget.json",
+    "reproduce": "Run pnp check research/submissions/quadratic-common-agreement-exact-seed-budget.json --lean with the pinned pq-theory Policy v7 image; locally the official scripts/verify_full_lean.py at the track protocol pin passes with the intake probe on (0 conjuncts fallen). Axioms: propext, Classical.choice, Quot.sound. Selected theorem: Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: the per-coordinate root-count bound and the exact characterization of bad-seed sets for quadratic-relation common agreement over pinned ArkLib. Work done by an AI coding agent operated by the account holder.",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Agreement exactly k for the pair (u + c*v, a + c^2*b) with P and P*P only; other quadratic couplings, agreement thresholds above k and Johnson-regime or capacity statements are not treated. Attaining the budget needs at least e*(n+1-k) field elements (the characterization holds for every field, but a seed set of that size exists only then). The weighted inequality is stated for the universal-coordinate set Z given by its membership property."
+}
