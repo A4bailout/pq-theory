@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "pr-2069-f78077cdce56-54ee8a0f66c3",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 2069,
+      "head": "f78077cdce56009e3b0ba23a70cd38f442b33b4d",
+      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "49f86ababf7b9a7beaca768d4cc9f63e6472de6a",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T5.2: exact radius-three list of full-length RS[q,q-5] for every word of degree at most q-3, every field of characteristic not 2 or 3 (formal)",
+      "status": "submitted",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-1538-0c07a278d2fd-d3e9bfaf360b"
+      ],
+      "report": "reports/pr-2069-f78077cdce56-54ee8a0f66c3.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50437829960",
+      "updatedAt": "2026-12-19T03:50:31.309Z",
+      "commentId": 7835777228,
+      "githubAuthorId": 56756534,
+      "prCreatedAt": "2026-12-16T17:45:33Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-2061-49ab2c747d06-59de85d12915",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -48,33 +75,6 @@
       "commentId": 7835545141,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-16T20:03:01Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-2069-f78077cdce56-54ee8a0f66c3",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 2069,
-      "head": "f78077cdce56009e3b0ba23a70cd38f442b33b4d",
-      "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "49f86ababf7b9a7beaca768d4cc9f63e6472de6a",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T5.2: exact radius-three list of full-length RS[q,q-5] for every word of degree at most q-3, every field of characteristic not 2 or 3 (formal)",
-      "status": "submitted",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-1538-0c07a278d2fd-d3e9bfaf360b"
-      ],
-      "report": "reports/pr-2069-f78077cdce56-54ee8a0f66c3.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50437829960",
-      "updatedAt": "2026-12-19T03:49:33.536Z",
-      "commentId": 7835777228,
-      "githubAuthorId": 56756534,
-      "prCreatedAt": "2026-12-16T17:45:33Z",
       "needsResume": true
     },
     {
