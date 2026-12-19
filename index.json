@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: barycentric moment spectrum exact frontier, moments 0 below n-1, 1 at n-1, node sum at n (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2240-50ec864eaa37-28f59050b014.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50451632708",
-      "updatedAt": "2026-12-19T10:01:03.810Z",
+      "updatedAt": "2026-12-19T10:01:08.492Z",
       "commentId": 7852774687,
       "githubAuthorId": 283517659,
       "prCreatedAt": "2026-12-18T20:39:34Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T10:01:08.492Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
