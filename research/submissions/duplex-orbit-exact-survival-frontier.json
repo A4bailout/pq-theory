@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact survival frontier of the VCVio duplex orbit - falling-factorial law, birthday bound tight at two steps, gap 2/|Cap|^2 at three",
+  "research_direction": "Summit T1 (QROM/QRPM duplex sponge): exact behaviour of the pinned orbit collision event behind Lemma C of VCVio#1547",
+  "claim": "OrbExact.duplex_orbit_collision_exact_frontier gives the exact count of the collision event of the pinned VCVio duplex random-function orbit (Quantum.OrbitMean.Coll, VCVio#1547, the event whose probability Lemma C of the leanVM post-quantum soundness draft bounds by the birthday term n(n-1)/(2|Cap|)), for a regular capacity map cap : Rate x Cap -> Cap and all finite Cap, Rate. (1) Exact survival law: for every k, every visited set T and every start c outside T, the functions H whose orbit from c has its first k+1 points all new number exactly (|Cap|-|T|-1)(|Cap|-|T|-2)...(|Cap|-|T|-k) / |Cap|^k of all |Rate x Cap|^|Cap| functions, a falling factorial, stated as an exact identity over the naturals. (2) At two steps the birthday bound is attained exactly: the colliding functions are exactly a (|T|+1)/|Cap| share. (3) Saturation threshold: once k is at least |Cap|, every function collides within k+1 steps, so the count is the whole function space. (4) At three steps from an empty visited set the exact count is (3|Cap|-2)/|Cap|^2 of the function space, strictly below the birthday value 3/|Cap| by exactly 2/|Cap|^2.",
+  "novelty": "The pinned VCVio module RandomFunctionOrbit proves only an upper bound on this collision count (count_coll_le, the birthday term that feeds the mean half of Lemma C and hence every Wave 2 QROM/QRPM duplex target). Nothing in the pinned libraries or on pq-theory computes the count itself, so the looseness of that term was unknown. This result replaces the bound with an exact falling-factorial law valid for every number of steps and every visited set, and reads the frontier off it: the bound is tight at two steps and strictly loose from three steps on, with the first gap exactly 2/|Cap|^2, and the event saturates once the number of steps reaches |Cap|. The proof is a box induction that keeps equality at every step: fixing the value at the current point splits a box of functions into |Rate x Cap| equal boxes, exactly the capacity-regular fraction of which lands in the visited set, and the surviving part is again a box with one more visited point, which multiplies the falling factorial by its next factor. The two-step and three-step laws and the saturation threshold follow from the law together with an exact count of the points of Rate x Cap whose capacity part avoids a given set.",
+  "limitations": "This is an exact count of functions (the classical orbit combinatorics behind the mean half of Lemma C), not a quantum advantage: it bounds no adversary on its own and does not close any enrolled milestone. It assumes the capacity map is regular, each fibre having |Rate x Cap|/|Cap| elements, which is the hypothesis Lemma C itself uses and which holds for cap = Prod.snd. The orbit is the squeeze vector of the duplex over one random function, so the statement speaks about the pinned combinatorial event Coll, not about a sponge distinguisher. The three-step law is stated from an empty visited set.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+      "relationship": "Source of Quantum.OrbitMean.Coll, box, count_coll_le and the mean half of Lemma C; the statement uses only these pinned definitions."
+    },
+    {
+      "reference": "https://github.com/aryaethn/leanvm-pq-soundness",
+      "relationship": "Aria Naraghi, Post-quantum soundness of leanVM, draft v0.10, section 7.8, Lemma C: the source of the birthday term n(n-1)/(2|Cap|) whose exact counterpart is computed here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Enumerated the pinned Coll event for small Cap and Rate, saw the falling-factorial survival law and the exact three-step value (3|Cap|-2)/|Cap|^2, derived the closed form by hand and proved it in Lean as an equality-preserving box induction."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the exact law and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/duplex-orbit-exact-survival-frontier.json",
+    "reproduce": "pnp check research/submissions/duplex-orbit-exact-survival-frontier.json --lean"
+  }
+}
