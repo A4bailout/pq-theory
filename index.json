@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5.1/T5.4: gap-3 monomial RS line exact bad-seed locator iff, agreement cap k+3",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2314-880035346a49-1f7d09f9e07c.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50455730456",
-      "updatedAt": "2026-12-19T13:50:20.069Z",
+      "updatedAt": "2026-12-19T13:50:24.895Z",
       "commentId": 7867352174,
       "githubAuthorId": 192913874,
       "prCreatedAt": "2026-12-19T06:31:04Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T13:50:24.895Z"
     },
     {
       "id": "pr-2313-e7cff7c447c5-c0a8777304f4",
