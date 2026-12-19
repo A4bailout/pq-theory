@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1.4: uniform function state exact frontier - constant entries, pure projector, zero-sum kernel, basis collapse iff degenerate (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2423-fbbda3f4fb38-e78635fbfb2a.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50461080665",
-      "updatedAt": "2026-12-19T23:20:42.910Z",
+      "updatedAt": "2026-12-19T23:20:47.254Z",
       "commentId": 7866149073,
       "githubAuthorId": 211718400,
       "prCreatedAt": "2026-12-19T11:27:27Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T23:20:47.254Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
