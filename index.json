@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: Keccak chi graph-code covering frontier - radius exactly 4, unique deep hole (0,11111), distance census 32/280/570/141/1",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2283-663cdc3bc80c-a3de7cf6834c.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50451632708",
-      "updatedAt": "2026-12-19T11:13:07.663Z",
+      "updatedAt": "2026-12-19T11:13:12.171Z",
       "commentId": 7859831612,
       "githubAuthorId": 283084622,
       "prCreatedAt": "2026-12-19T02:58:53Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-19T11:13:12.171Z"
     },
     {
       "id": "pr-2282-da67b454cf90-5bd4ba98ae7f",
