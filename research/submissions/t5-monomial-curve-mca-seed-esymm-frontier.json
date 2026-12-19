@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: monomial curve MCA seeds at agreement k+2 classified by z*sum=-1 and esymm2=sum^2, exact list count (formal)",
+  "claim": "CurveSeed.result (Summit T5, Reed-Solomon proximity / curve MCA infrastructure). Let D : Fin n -> F be injective sites over a field F, 1 <= k, and let the centre word w be bound once by its defining equation w z i = (D i)^k + z*(D i)^(k+1) + z^2*(D i)^(k+2) in pinned Mathlib Polynomial.eval terms: the quadratic-seed monomial curve through the rows x^k, x^(k+1), x^(k+2) above a dimension-k Reed-Solomon code. Packaged as 4 quantified conjuncts: (1) any codeword f of natDegree < k agreeing with w z on a site set S has |S| <= k+2, and at |S| = k+2 necessarily z*(sum of D over S) = -1 and esymm 2 of D over S equals (sum of D over S)^2, agreement holds nowhere outside S, and f is the unique such codeword; (2) conversely every S of size k+2 satisfying those two equations is exactly the agreement set of a codeword of natDegree < k; (3) the list of codewords attaining agreement k+2 at seed z has Set.ncard exactly the number of such qualifying S; (4) the first row x^k alone agrees with any codeword on at most k sites, so no common support of size k+2 exists for the curve rows. Hence a seed is bad at agreement k+2 iff it equals -(sum of D over S)^-1 for a qualifying S, with exact list size. Proof core: cp z - f has coefficients 1, z, z^2 in degrees k, k+1, k+2; at agreement k+2 it is C (z^2) times the locator product over S, and pinned Vieta (Multiset.prod_X_sub_C_coeff) reads off both conditions. Root statement references no candidate-defined declaration.",
+  "novelty": "Collision scout 2026-12-20 via gh PR search on MuncleUscles/pq-theory: slug, 'monomial curve esymm', 'curve seed esymm agreement', 'quadratic curve seed Reed Solomon k+2', 'subset sums' and 'monomial MCA' return no monomial-curve seed classification. Nearest neighbours disclosed: open #1468 (affine LINE x^(k+1)+t x^k on an arithmetic progression, bad seeds are subset sums - a line, one condition, special domain; here the quadratic curve, two coupled conditions z*sum=-1 and esymm2=sum^2, arbitrary distinct sites, exact list count), merged #2229 (generic ArkLib curve MCA error vanishing frontier, no seed classification for a concrete curve), merged #2238 (reciprocal word agreement k+1 iff inverse-sum, a single centre, no seed), merged #2266 (full interleaving of monomial rows x^(k+1+j), common agreement, no seed curve). Distinct mechanism from our rejected #2218 cover-gluing and #2364 GRS syndrome/dual: no local decoders, masks, overlap, orthogonality or syndrome - this is the seed-set structure of curve correlated agreement at the first agreement level above the dimension plus one, the object curve MCA bounds quantify over. Re-scout on posting day.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1468 (open): on the arithmetic progression {0..n-1} in ZMod p the line x^(k+1) + t x^k has exactly min(p,(k+1)(n-k-1)+1) bad seeds",
+      "relationship": "Affine line, subset-sum seeds, special domain. This record is the quadratic curve x^k+z x^(k+1)+z^2 x^(k+2) on arbitrary distinct sites: bad seeds are -(sum)^-1 over sets also satisfying esymm2=sum^2, with exact list-size count and uniqueness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2229 (merged): ArkLib curve MCA error exact frontier, vanishes iff k=0, radius<0 or code top, else >= 1/|F|",
+      "relationship": "Generic curve MCA error function frontier. This record classifies the actual bad-seed set and list size for the concrete monomial curve at agreement k+2, which that frontier does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2238 (merged): ArkLib reciprocal-word agreement bound k+1 sharp iff k nonzero points have inverse-sum a",
+      "relationship": "Single reciprocal centre, one inverse-sum condition. Here a two-parameter monomial curve family in the seed, two coupled Vieta conditions, list bijection and first-row common-support bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2266 (merged): full interleaving collapses the agreement-(k+1) list for monomial rows x^(k+1+j), exact classification",
+      "relationship": "Interleaved common agreement of monomial rows. This record is curve correlated agreement: one codeword per seed, seed classification by esymm2=sum^2, not common agreement of a tuple."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2364 (closed 2026-12-19, jury merit rejection 0 points): GRS dual/syndrome classification; #2218 cover-gluing likewise rejected",
+      "relationship": "Our rejected records: orthogonality/syndrome and local-decoder gluing. This record shares no mechanism with either: quadratic-seed curve agreement, Vieta conditions on the agreement set, exact list count."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon curve MCA: exact bad-seed and list classification for the monomial curve at agreement k+2",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "For f of natDegree < k, cp z - f (cp z = monomial k 1 + monomial (k+1) z + monomial (k+2) (z^2)) has coefficients 1, z, z^2 in degrees k, k+1, k+2. Agreement on S forces the locator product over S to divide cp z - f (pairwise coprime linear factors), so |S| <= k+2; at |S| = k+2, z != 0 (at z=0 agreement is at most k) and cp z - f = C (z^2) * prod_S by monic divisibility at equal natDegree. Vieta coefficients in degrees k+1 and k give z = -z^2 * sum_S and 1 = z^2 * esymm2_S, i.e. z*sum_S = -1 and esymm2_S = sum_S^2. Conversely those two equations make cp z - C (z^2) prod_S have vanishing coefficients in degrees k, k+1, k+2 and above, hence natDegree < k, with agreement exactly S. List count is the resulting bijection f <-> S via the agreement set. Collision scout 2026-12-20: slug and curve/esymm phrases 0 hits; nearest open #1468 affine line subset-sum seeds, merged #2229 curve MCA frontier, #2238 reciprocal centre, #2266 monomial interleaving.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-monomial-curve-mca-seed-esymm-frontier.json",
+    "reproduce": "pnp format + pnp check research/submissions/t5-monomial-curve-mca-seed-esymm-frontier.json at the current protocol pin, then hosted preflight before signing. Locally the exact artifact source (with its three pinned Mathlib imports prepended) compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true against pinned Mathlib fc4f59e5, axioms exactly [propext, Classical.choice, Quot.sound]; pp.all root statement 13137 non-whitespace bytes; triviality self-test 0 (decide/rfl/omega/simp all fail on the whole root) (no candidate-defined declaration referenced in the root statement; centre word bound once by its defining equation)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: monomial-curve seed classification packaging (forward Vieta conditions, converse construction, exact list ncard, first-row common-support bound), proof route via locator-product divisibility and pinned Vieta coefficients, canonical-size slimming (pointwise agreement over a site set and centre word bound once, pp.all 13137B after earlier 30-56KB formulations were discarded), and duplicate check against the affine-line subset-sum record #1468."
+  },
+  "limitations": "Exact classification at agreement exactly k+2 for the monomial curve x^k+z x^(k+1)+z^2 x^(k+2) only, 1 <= k, distinct sites; no MCA bound at other radii, no proximity-gap or list-decoding radius beyond this agreement level, and no claim that qualifying sets exist for a given domain (the seed set may be empty, which the classification decides)."
+}
