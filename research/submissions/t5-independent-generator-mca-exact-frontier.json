@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: independent generator MCA error exact frontier: vanishes iff empty index, delta<0 or top code, else >=1/|F| attained",
+  "claim": "For the pinned ArkLib@08dd9464 CoreDefinitions.independentGenerator (seed is the weight vector itself, x |-> x, the uniform random linear combination / Spartan batching generator) over any finite field F, finite coordinate type, finite index type l, F-module alphabet A and module code MC, at any real radius delta: (1) mcaError (independentGenerator l F) MC delta = 0 if and only if l is empty, delta < 0, or MC = top; (2) quantization gap: the error is either 0 or at least (Fintype.card F : ENNReal)^-1, and at most 1, so no value in the open interval (0, 1/|F|) occurs; (3) the floor is attained exactly: for every j0 in l, every w not in MC and every delta >= 0, the single-row family U j = w if j = j0 else 0 has MCA event exactly {x | x j0 = 0}, of probability exactly (Fintype.card F : ENNReal)^-1; (4) zero evasion is exact: for nonempty l, IsZeroEvadingGenerator (independentGenerator l F) eps iff (Fintype.card F : Real)^-1 <= eps.val, and for empty l it holds at every eps. The independent generator is the extremal proximity generator: its MCA error never vanishes for a proper code at nonnegative radius, matching the curve/multilinear exact frontiers with the smallest possible nonzero weight.",
+  "novelty": "Upstream ArkLib@08dd9464 proves the pointwise zero-evasion probability at a fixed nonzero vector is exactly 1/|F| (prob_dotProduct_independentGenerator_eq_zero) and the capped bound isZeroEvadingGenerator_independentGenerator, plus generic mcaError monotonicity and the bound by 1, but no converse for either notion: it does not state when the MCA error of the independent generator vanishes, any quantization gap or attained floor for it, or that 1/|F| is the exact zero-evasion threshold (the iff). Credited neighbours are different generators: t5-curve-mca-error-exact-frontier (univariate powers), t5-multilinear-mca-error-exact-frontier (tensor of affine lines), t5-affine-scalar-mca-error-exact-frontier and arklib-folding-mca-error-frontier-exact (CWYZ26 folding errors); open neighbours are zero-evasion spectra of the eq (#2399), affine-space (#2457) and tensor (#2418) generators and zero-code MCA (#2356), none of which treats the independent generator or its MCA error. Dedup 2026-12-19: research tree 1168 paths / 579 submission slugs has no independent-generator record (only qrom-independent-refresh); GitHub PR search in MuncleUscles/pq-theory for independentGenerator and independentGenerator+mcaError returned 0 hits.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/ZeroEvading.lean: independentGenerator, prob_dotProduct_independentGenerator_eq_zero, isZeroEvadingGenerator_independentGenerator",
+      "relationship": "Pinned definition and pointwise exact zero-evasion probability used in the witness and threshold computations; the MCA vanishing iff, quantization gap, attained floor and zero-evasion iff are new."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/Basic.lean: IsMCA, mcaError, mcaError_le_one, mcaError_mono",
+      "relationship": "Pinned MCA definitions; upstream gives only the bound by 1 and monotonicity, no vanishing characterization for this generator."
+    },
+    {
+      "reference": "Credited t5-curve-mca-error-exact-frontier and t5-multilinear-mca-error-exact-frontier (pq-theory research branch)",
+      "relationship": "Same exact-frontier profile for the curve and multilinear generators; this closes the independent (uniform random combination) generator, whose floor 1/|F| is attained by a single-row family rather than a signed family."
+    },
+    {
+      "reference": "Open pq-theory PRs #2399 (eq zero-evasion), #2457 (affine-space zero-evasion), #2418 (tensor zero-evasion), #2356 (zero-code MCA = zero-evasion at radius 0)",
+      "relationship": "Nearest open neighbours, different generators/notions; none states the independent generator MCA vanishing iff or its exact zero-evasion threshold."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps / mutual correlated agreement: exact frontiers of ArkLib proximity generators (BCGM25) at the pinned Wave 2 baseline.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib proximity generators: independent generator, MCA error, zero evasion",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline imports (ProximityGenerator/ZeroEvading.lean, ProximityGenerator/Basic.lean); definitions and pointwise probability read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6789310bef685a028fe1d16211f234aecf466297."
+      }
+    ],
+    "discovery_basis": "Screened credited exact-frontier records (curve, multilinear, affine/scalar, folding) and open zero-evasion PRs (#2399/#2457/#2418) against the pinned generator families; the independent generator had no MCA vanishing characterization and no exact zero-evasion threshold."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-independent-generator-mca-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-independent-generator-mca-exact-frontier.json; locally the B_hash-wrapped assembly (import Init + imports + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact MCA vanishing iff, quantization gap with attained single-row witness, and exact zero-evasion threshold for the independent generator."
+  },
+  "limitations": "Exact frontier only: the MCA error value above the 1/|F| floor depends on the code geometry and is not computed; no upper bound beyond the upstream bound by 1 is claimed. Radius delta is a real number as in the pinned mcaError definition; the vanishing dichotomy covers delta < 0 and delta >= 0 with no gap."
+}
