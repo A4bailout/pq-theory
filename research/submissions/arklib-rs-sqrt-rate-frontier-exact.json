@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib ReedSolomon.sqrtRate exact threshold frontier: zero/one/interior census, strict monotonicity, saturation, sharp 1/2",
+  "claim": "For the pinned ArkLib Reed-Solomon square-root rate ReedSolomon.sqrtRate at ArkLib@08dd9464, with no extra hypotheses over any field, finite index type of cardinality n, degree deg and evaluation domain: the squared value is exactly the truncated rate min deg n / n; it vanishes iff deg = 0 or n = 0; it equals 1 iff 0 < n <= deg; it lies strictly between 0 and 1 iff 0 < deg < n; it is monotone in deg, and strictly increases exactly while the truncated degree min deg n strictly increases at positive length; it saturates for deg >= n at its deg = n value; it does not depend on the evaluation domain; and the scale is sharp, since at length 4 and degree 1 over Q it is exactly 1/2.",
+  "novelty": "ReedSolomon.sqrtRate is the square-root-rate (Johnson-radius) parameter of the pinned ArkLib Reed-Solomon code (ArkLib@08dd9464), consumed by the Johnson-regime and beyond-Johnson list-size bounds on the T5 ladder. Upstream proves nonnegativity, the squared formula over R, positivity under nonempty and positive-degree side conditions, and the bound sqrtRate <= 1, but does not classify the parameter itself: exactly when it is 0, 1, or strictly interior, when it strictly increases in the degree, or where it saturates. This result closes that threshold frontier exactly, hypothesis-free including the degenerate length-zero and degree-zero boundaries, with domain independence and a sharp length-4 value of exactly 1/2.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon.lean (ReedSolomon.sqrtRate, sqrtRate_sq, sqrtRate_pos, sqrtRate_le_one, rateOfLinearCode_eq_min_div, dim_eq_min_deg_card)",
+      "relationship": "Pinned definition under study. Upstream states the squared formula, positivity with side conditions and the upper bound 1; it does not state the zero/one/interior census, the strict-monotonicity criterion, saturation, domain independence, or any exact value. This result adds exactly that frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited ledger (research branch, 584 submission slugs) and bricks index (577 theory bricks)",
+      "relationship": "No credited slug or brick mentions sqrtRate; the only sqrt slug is rs-sqrt-fibre-list-recovery, a list-recovery result, not the sqrtRate parameter frontier. No open or closed PR mentions sqrtRate."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2465 (open, beyond-Johnson proximity breakdown and list-to-MCA transfers) and Johnson-bound credited family",
+      "relationship": "Nearest Johnson-regime neighbours; they concern list-size/proximity behaviour past the Johnson radius, not the exact threshold classification of the pinned sqrtRate parameter itself, which no neighbour states."
+    },
+    {
+      "reference": "Guruswami-Sudan Johnson bound, square-root rate radius, as formalized in ArkLib ReedSolomon sqrtRate",
+      "relationship": "Source of the square-root-rate parameter. The exact zero/one/interior, strictness and saturation frontier of the formalized parameter is not classified there."
+    }
+  ],
+  "research_direction": "Summit T5 ArkLib Reed-Solomon sqrtRate exact threshold frontier at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-19: GitHub PR search in MuncleUscles/pq-theory returned 0 open and 0 closed PRs mentioning sqrtRate (sqrt-rate hits are beyond-Johnson/sponge results, distinguished in prior_art); among 584 research submission slugs none contains sqrt-rate and the only sqrt slug is rs-sqrt-fibre-list-recovery; bricks live index (577 theory bricks) symbol search sqrtRate 0. Read the pinned ArkLib ReedSolomon sqrtRate definition and its upstream lemmas, whose threshold frontier is unclassified upstream."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-rs-sqrt-rate-frontier-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/arklib-rs-sqrt-rate-frontier-exact.json --lean. Locally verified with Lean 4.36.0 --trust=0 against ArkLib@08dd9464: compiles clean and the axiom check shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFFc4dF0699432CE147477b188a207EA393Cb4CF9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the pinned ArkLib ReedSolomon.sqrtRate as a heterologous family after four-gate collision checks, stated its exact threshold frontier over the pinned definition with zero self-defined helpers in the statement, and proved it in Lean 4.36.0 including the sharp length-4 value."
+  },
+  "limitations": "The result classifies the sqrtRate parameter only; it does not prove any Johnson or beyond-Johnson list-size bound, proximity gap, or correlated-agreement statement that consumes the parameter."
+}
