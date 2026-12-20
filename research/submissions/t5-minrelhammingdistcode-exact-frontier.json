@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib minRelHammingDistCode exact frontier: zero/one iff, k/n quantization, antitone dichotomy, threshold, spectrum (formal)",
+  "claim": "Root theorem stated directly over pinned ArkLib Code.minRelHammingDistCode and Code.relHammingDist (ArkLib@08dd9464, imports=[ArkLib.Data.CodingTheory.Basic.RelativeDistance], no self-defined constants in the statement), for every nonempty finite coordinate type, alphabet F and code C with n coordinates: (1) minRelHammingDistCode C = 0 iff all codewords of C are equal; (2) quantization: it is 0 or k/n for some 1<=k<=n, so no value lies in (0,1/n); (3) it equals 1 iff C has distinct codewords and every distinct pair is at Hamming distance n; (4) antitone dichotomy: C subset D implies minRelHammingDistCode D <= minRelHammingDistCode C or C is degenerate (all codewords equal), the exact exception forced by the zero convention; (5) threshold frontier: q < minRelHammingDistCode C iff C has distinct codewords and q < relHammingDist u v for every distinct pair; (6) full spectrum: for every k<=m some code over Fin m -> ZMod 2 attains exactly k/m.",
+  "novelty": "Upstream ArkLib at the pin defines minRelHammingDistCode via possibleRelHammingDists and proves only: zero when the possible-distances set is empty, attainment, lower-bound for listed distances, <=1, and minDist/n equality. None of the six frontier statements is upstream: zero iff subsingleton in codeword terms, k/n quantization with the (0,1/n) gap, one iff full-distance pairs, the degenerate-exception antitone dichotomy, the strict-threshold iff, or the full k/m spectrum. Fresh dedup 2026-12-20: minRelHammingDistCode, possibleRelHammingDists and relHammingDist each occur in zero pq-theory PRs (open+closed search), and no relative/minrel slug among 585 research submissions; uniqueDecodingRadius (open PR2475), caError (PR2438), divergence (PR2402), epsPg and qEntropy are different, occupied/dead declarations avoided here.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/Basic/RelativeDistance.lean (pinned upstream)",
+      "relationship": "Defines Code.minRelHammingDistCode, Code.relHammingDist, Code.possibleRelHammingDists; proves minRelHammingDistCode_of_empty, _mem, _le, _le_one, minDist_div_card_eq_minRelHammingDistCode. This submission uses _mem/_le/_of_empty as black boxes (never unfolds the dif definition) and proves the zero/one characterizations, quantization gap, antitone dichotomy, threshold iff and spectrum those lemmas do not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2281 (relative distance to a code)",
+      "relationship": "Exact frontier of relDistFromCode (distance from a word to a code). This candidate is the minimum relative distance between distinct codewords of the code itself, a different pinned declaration with a degenerate zero convention; no word-to-code distance is stated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2475, pull/2438, pull/2402 (open)",
+      "relationship": "uniqueDecodingRadius, caError and divergence frontiers respectively; different pinned declarations, avoided after fresh dedup."
+    }
+  ],
+  "research_direction": "Summit T5 proximity gaps: exact frontier of pinned ArkLib minimum relative Hamming distance of a code (degenerate convention, quantization, spectrum)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Dedup refreshed 2026-12-20 via GitHub API search: pq-theory minRelHammingDistCode total 0, possibleRelHammingDists total 0, relHammingDist total 0 (open+closed); 585 research submission slugs, none minrel/relative. ArkLib pin 08dd9464 per Wave2 Policy v7; RelativeDistance module compiled locally from theory-work9/lib. Built as same-run refill after PR2372 terminal rejection and uniqueDecodingRadius reserve death by competing open PR2475."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-minrelhammingdistcode-exact-frontier.json",
+    "reproduce": "Lean 4.36.0: assembled file = artifact imports + source + #print axioms Contribution.result; lean --trust=0 exits 0 and axioms are only propext, Classical.choice, Quot.sound. Source has no import lines, no notation/macro declarations, no sorry/native_decide/bv_decide, and never simp/unfolds the dif-based minRelHammingDistCode definition. Then pnp format both JSON files and pnp check the submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc63021383cBCe556b5241804A5D1875b0e05627B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact minRelHammingDistCode frontier statement (zero/one iff, quantization gap, antitone dichotomy, threshold iff, full spectrum) and all Lean proof written by an AI agent operated by the account holder."
+  },
+  "limitations": "General-code minimum relative distance frontier; it does not give a decoding algorithm or list-decoding bound beyond the minimum distance."
+}
