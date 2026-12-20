@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T1 WOTS+C incomparable-code weighted LYM exact frontier: density at most 1, sharp at every digit-sum level, equality iff full level",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2434-daf39a98ad0c-232ebb5fb1d4.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50461569558",
-      "updatedAt": "2026-12-20T00:47:17.367Z",
+      "updatedAt": "2026-12-20T00:47:21.712Z",
       "commentId": 7866500089,
       "githubAuthorId": 282221833,
       "prCreatedAt": "2026-12-19T11:46:57Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T00:47:21.712Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
