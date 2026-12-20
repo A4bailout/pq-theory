@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Reed–Solomon inverse list construction: prescribe every agreement support above k on a fixed evaluation domain",
+  "claim": "Fix any finite field of size q, injective evaluation domain, positive degree bound k and partition of the sites into labeled blocks. Let M count the (k+1)-subsets meeting more than one block. Assign an independent degree-below-k polynomial to each label and evaluate its sites using ArkLib evalOnPoints. At most an M/q fraction of assignments fail the following two properties. Every block larger than k is the exact agreement set of its assigned polynomial. Every polynomial with more than k agreements is an assigned polynomial with its own block as its exact agreement set. Consequently q > M guarantees existence, simultaneously for all agreement thresholds above k.",
+  "novelty": "The input specifies the actual disjoint sets of sites, not just list sizes or a pair of required inclusions. The domain stays fixed. The output excludes every unrequested polynomial above the interpolation threshold, including all accidental cross-block agreements of that size. For each mixed (k+1)-set, pick two differently labeled sites i and j. Perturb only the polynomial for the label of i by the product of linear factors at the other k-1 sites excluding i and j. This moves the value at i and fixes the other k observations. Translation along that direction injects fitting assignments times the field into all assignments. A union bound over mixed sets and interpolation on each large block give the result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Uses ArkLib evalOnPoints on the entire degreeLT polynomial space over arbitrary finite fields and evaluation embeddings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2634",
+      "relationship": "My earlier result fixes the decoder identities in dimension two. Here the exact sites are fixed, the polynomials are chosen, and k is arbitrary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/393",
+      "relationship": "Counts simultaneous fits on two supports for a rational family. Here all above-threshold agreement sets of one received word are specified and unintended decoders excluded."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1362",
+      "relationship": "Studies a special family of centers. The partition and evaluation embedding here are input data."
+    }
+  ],
+  "research_direction": "Summit T5 inverse list decoding and simultaneous agreement profiles for ArkLib Reed–Solomon codes",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib ReedSolomon",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Uses ArkLib evalOnPoints on the entire degreeLT polynomial space over arbitrary finite fields and evaluation embeddings.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2634",
+        "title": "Prescribed affine list",
+        "authors": [
+          "kirilaa"
+        ],
+        "relationship": "My earlier result fixes the decoder identities in dimension two. Here the exact sites are fixed, the polynomials are chosen, and k is arbitrary.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/393",
+        "title": "Two prescribed supports",
+        "authors": [
+          "PR 393 contributors"
+        ],
+        "relationship": "Counts simultaneous fits on two supports for a rational family. Here all above-threshold agreement sets of one received word are specified and unintended decoders excluded.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1362",
+        "title": "Monomial curve support spectrum",
+        "authors": [
+          "PR 1362 contributors"
+        ],
+        "relationship": "Studies a special family of centers. The partition and evaluation embedding here are input data.",
+        "priority_evidence": "Earlier public research."
+      }
+    ],
+    "discovery_basis": "For every mixed test, construct a direction changing only one tested evaluation. Count bad assignments by translating along that direction. Recover exactly the prescribed large supports by interpolation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/prescribed-agreement-blocks.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/prescribed-agreement-blocks.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa developed and proved the polynomial perturbation, injection, counting bound and exact above-threshold support realization in Lean."
+  },
+  "limitations": "This is an existence and counting result. The sufficient field-size bound need not be necessary. The blocks form a partition, not an arbitrary overlapping family. The decoder identities are chosen by the construction. No restriction is imposed at agreement k or below. No general proximity-gap or MCA milestone is claimed."
+}
