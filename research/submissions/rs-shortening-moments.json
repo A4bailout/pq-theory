@@ -1,0 +1,111 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact Reed–Solomon list moments and sharp survival under shortening at each fixed syndrome",
+  "claim": "Take any n distinct evaluation sites D in a finite field of size q. Use ArkLib ReedSolomon.code at degree bound k > 0 with n+1 = k+2r and r > 0. Fix arbitrary syndrome values a on the n-k parity rows. These row indices stay unchanged after deleting s < k sites and lowering the bound to k-s. For every deletion E of size s, exactly q^(k-s) words have syndrome a under the shortened ArkLib checkMatrix. Every such word has the same number L(E) of codewords within Hamming distance r. Write L0 for L(∅). Then L0-s ≤ L(E) ≤ L0 for each prescribed E. For every m ≥ 2 the following identity holds separately for each syndrome.\n\nsum_{E subset D, |E|=s} binom(L(E),m) = binom(n-mr,s) binom(L0,m).\n\nSome E of size s has L(E) ≥ m if and only if L0 ≥ m and mr+s ≤ n. The same L works at every permissible depth and every order. The subtraction in the formula is truncated in the natural numbers.",
+  "novelty": "The midpoint census #2585 works on a fixed domain. The syndrome theorem #2288 describes a fixed code. To compare different lengths and dimensions while keeping the numerical syndrome unchanged, delete x and send a word w to z ↦ (w(z)-w(x))/(z-x). Subtraction removes a constant codeword. At surviving nodes the derivative of the original node polynomial is (z-x) times the shortened derivative. This cancels the division in every parity row. A matching polynomial agreeing at x admits the same transformation and has a unique inverse given the removed value. Thus the surviving error supports are exactly those avoiding x. Iteration and translation inside a syndrome fibre make the description independent of the representative. By #2585, m marked candidates occupy mr distinct sites, and each deletion removes at most one candidate per deleted site. Double counting the deletions avoiding all marks gives the binomial identity. Its positivity and a separate union bound at s=0 give the sharp existence criterion.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2288",
+      "relationship": "Direct dependency for the parity-check kernel, surjectivity, coset relation and fibre size. The new proof identifies how each numerical check row and each list transform under shortening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2585",
+      "relationship": "Direct dependency. Uses the disjointness of distinct midpoint supports and the uniqueness of the ArkLib codeword at a fixed support. Its fixed-domain locator count supplies neither the divided-difference equivalence nor the shortening identities."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1851",
+      "relationship": "Studies puncture losses for particular evaluation domains and centres. Here the dimension falls with the length and the result holds in each fixed coset."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2444",
+      "relationship": "Studies projection of the code on a subdomain at fixed degree. The new map first removes the value at a deleted point, then divides by its linear factor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2624",
+      "relationship": "Counts how many punctures delete a prescribed sublist for additive centres in dimension two. Here arbitrary dimensions and domains enter a count of all surviving families."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2646",
+      "relationship": "Counts common agreements across coordinates within a specified list. The moment here chooses a subset of nearby codewords and sums over deletion sets at a fixed syndrome."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+      "relationship": "Counts moments of the number of agreements of polynomials with a fixed centre. Our random variable is the number of codewords in a Hamming ball as the deletion set varies within a fixed syndrome."
+    }
+  ],
+  "research_direction": "T5.2 • Count how many nearby codewords survive shortening within each parity-check syndrome at half the minimum distance.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean#L66-L101",
+        "title": "ArkLib Reed–Solomon code",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The public statement uses ReedSolomon.code and checkMatrix. The proof uses their polynomial and derivative definitions.",
+        "priority_evidence": "ArkLib at 08dd9464 is pinned in the track verifier."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2585",
+        "title": "Count every Reed–Solomon list size at half the minimum distance and transfer disjoint supports from distance 3r",
+        "authors": [
+          "kimpers"
+        ],
+        "relationship": "The proof applies Midpoint.rs_midpoint_census to recover uniqueness and disjoint supports for every domain with minimum distance twice the radius.",
+        "priority_evidence": "Credited on this track as pr-2585-711a5ab766c6-a5068a2e142f."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2288",
+        "title": "ArkLib Reed–Solomon checkMatrix syndrome exact frontier",
+        "authors": [
+          "sfglxeqvnvvla"
+        ],
+        "relationship": "The proof applies RsSyndromeExact.result to relate equal syndromes to subtraction of codewords and to count representatives.",
+        "priority_evidence": "Credited on this track as pr-2288-c91e2925a3e3-258ed12828bf."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2101.12722",
+        "title": "On the weight distribution of the cosets of MDS codes",
+        "authors": [
+          "Alexander A. Davydov",
+          "Stefano Marcugini",
+          "Fernanda Pambianco"
+        ],
+        "relationship": "Background on low-weight vectors in MDS cosets and shortened codes. Here the count is over marked lists of nearby codewords and all deletion sets of a prescribed size.",
+        "priority_evidence": "arXiv preprint submitted in January 2021."
+      }
+    ],
+    "discovery_basis": "I searched credited and open T5 work on midpoint lists, puncturing, agreement moments, shortening and list profiles. I compared the closest puncturing results and checked the MDS coset literature for context. This extends #2585 and #2288. The search cannot establish priority across all coding theory."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-shortening-moments.json",
+    "reproduce": "Run pnp check research/submissions/rs-shortening-moments.json --lean with the pinned theory image and the credited dependency closure."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2585-711a5ab766c6-a5068a2e142f",
+      "use": "Apply Midpoint.rs_midpoint_census on the initial and shortened domains to identify list cardinalities with counts of supports. Apply its pair theorem to show distinct supports are disjoint r-sets when the list has at least two members.",
+      "importance": "Uniqueness ties the proof to actual ArkLib codeword counts. Disjointness gives the per-word loss bound and the exact union size mr for m marked candidates, which fixes the binomial factor."
+    },
+    {
+      "id": "pr-2288-c91e2925a3e3-258ed12828bf",
+      "use": "Identify words with equal syndromes by a codeword difference, show every syndrome occurs, and count each syndrome fibre.",
+      "importance": "The coset description lets a shortening preserve the original syndrome row by row and transfers the result from one constructed word to every representative."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Codex",
+      "model": "gpt-6.3-astra",
+      "effort": "persistent"
+    },
+    "contributions": "With Codex, proved row preservation for divided differences, transported ArkLib lists inside each syndrome, and derived exact marked counts and the sharp threshold. Checked finite examples independently. The proof uses my census #2585 and the syndrome theorem by sfglxeqvnvvla in #2288."
+  },
+  "limitations": "The minimum distance is positive and even. Shortening lowers the dimension by exactly the number of deleted sites. The first n-k entries of a are the parity rows. The count and loss bounds hold for every prescribed deletion, while the binomial sum and sharp existence test quantify over all deletion sets of size s. The formula starts at order two. A singleton list can have weight below r. The theorem leaves general proximity gaps and correlated agreement open."
+}
