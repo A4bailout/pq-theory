@@ -1,6 +1,74 @@
 {
   "entries": [
     {
+      "id": "pr-2740-a13fee3f7ced-b0e34dd063c6",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 2740,
+      "head": "a13fee3f7ced7771132417e84414ec463df6fdd5",
+      "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T5: exact distance-graded maximum C(n-e,m) of the RS agreement moment for e <= m-k, equality iff distance e, sharp failure at e = m-k+1 (formal)",
+      "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Preorder.toLT WithBot.instPreorder Polynomial.degree WithBot.instNatCast Polynomial.eval SetLike.instMembership Field Polynomial WithBot lambda",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "957",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "957",
+        "problem": "pq-theory",
+        "returned_points": "17",
+        "total_award_budgets": "312225",
+        "total_awarded": "311125",
+        "total_impact_points": "7396",
+        "total_initial_points": "303729",
+        "total_note_points": "0",
+        "total_reserved_points": "1100",
+        "total_returned_points": "57004",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-2740-a13fee3f7ced-b0e34dd063c6",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-2208-cd4fdfdc77c1-18873c73b7d2",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure is demonstrated in the verified downstream proof. In graded_aux, the dependency's moment-distance law supplies the exact-distance-e case. In result, that law establishes the reverse equality implication, while the dependency's sharpness clause supplies the threshold-failure witness. These are mathematically consequential components, not citations or imports; replacing them would require establishing their mathematical content. Band 3 is not warranted because the downstream maximum bound and forward equality classification require a new puncture/s",
+            "reason_hash": "ee5c5ed098d16bc536513162bb3290ed8c5f41f28ce7be920c8486465d3b8f8e"
+          }
+        ],
+        "reason": "Award two bands for one substantive dependency, without separately rewarding its multiple uses. The downstream result extends the earlier exact-distance law to a maximum over a distance-at-least class, supporting a genuine extension rather than duplication or artificial splitting. The supplied evidence shows no circular attribution. The allocation transfers 62 points from the existing 95-point reserve; the remaining 33 return to the downstream contributor. The upfront payout remains unchanged, with no extra issuance or recursive propagation."
+      },
+      "dependencies": [
+        "pr-2208-cd4fdfdc77c1-18873c73b7d2"
+      ],
+      "report": "reports/pr-2740-a13fee3f7ced-b0e34dd063c6.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
+      "updatedAt": "2026-12-20T20:39:56.546Z",
+      "commentId": 7893373258,
+      "githubAuthorId": 156547735,
+      "prCreatedAt": "2026-12-20T07:45:20Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T20:21:44.897Z"
+    },
+    {
       "id": "pr-2788-b939f0210983-735c23edb808",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -362,74 +430,6 @@
       "prCreatedAt": "2026-12-20T10:08:30Z",
       "needsResume": false,
       "decidedAt": "2026-12-20T20:25:42.795Z"
-    },
-    {
-      "id": "pr-2740-a13fee3f7ced-b0e34dd063c6",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 2740,
-      "head": "a13fee3f7ced7771132417e84414ec463df6fdd5",
-      "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T5: exact distance-graded maximum C(n-e,m) of the RS agreement moment for e <= m-k, equality iff distance e, sharp failure at e = m-k+1 (formal)",
-      "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Preorder.toLT WithBot.instPreorder Polynomial.degree WithBot.instNatCast Polynomial.eval SetLike.instMembership Field Polynomial WithBot lambda",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "0",
-        "initial_points": "957",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "957",
-        "problem": "pq-theory",
-        "returned_points": "17",
-        "total_award_budgets": "312225",
-        "total_awarded": "311125",
-        "total_impact_points": "7396",
-        "total_initial_points": "303729",
-        "total_note_points": "0",
-        "total_reserved_points": "1100",
-        "total_returned_points": "57004",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-2740-a13fee3f7ced-b0e34dd063c6",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-2208-cd4fdfdc77c1-18873c73b7d2",
-            "points": "62",
-            "reason_excerpt": "Substantive reuse beyond routine infrastructure is demonstrated in the verified downstream proof. In graded_aux, the dependency's moment-distance law supplies the exact-distance-e case. In result, that law establishes the reverse equality implication, while the dependency's sharpness clause supplies the threshold-failure witness. These are mathematically consequential components, not citations or imports; replacing them would require establishing their mathematical content. Band 3 is not warranted because the downstream maximum bound and forward equality classification require a new puncture/s",
-            "reason_hash": "ee5c5ed098d16bc536513162bb3290ed8c5f41f28ce7be920c8486465d3b8f8e"
-          }
-        ],
-        "reason": "Award two bands for one substantive dependency, without separately rewarding its multiple uses. The downstream result extends the earlier exact-distance law to a maximum over a distance-at-least class, supporting a genuine extension rather than duplication or artificial splitting. The supplied evidence shows no circular attribution. The allocation transfers 62 points from the existing 95-point reserve; the remaining 33 return to the downstream contributor. The upfront payout remains unchanged, with no extra issuance or recursive propagation."
-      },
-      "dependencies": [
-        "pr-2208-cd4fdfdc77c1-18873c73b7d2"
-      ],
-      "report": "reports/pr-2740-a13fee3f7ced-b0e34dd063c6.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T20:23:14.190Z",
-      "commentId": 7893373258,
-      "githubAuthorId": 156547735,
-      "prCreatedAt": "2026-12-20T07:45:20Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-20T20:21:44.897Z"
     },
     {
       "id": "pr-2785-d57170060363-d695c22096b1",
