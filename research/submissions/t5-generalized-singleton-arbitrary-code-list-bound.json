@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: generalized Singleton bound for arbitrary codes, |C| <= l q^(n-e-floor(e/l))",
+  "claim": "Over the pinned Wave 2 ArkLib baseline (Verified-zkEVM/ArkLib@08dd9464aa25b80202f3877103676d59f24aa013, Code.Lambda maximised point-list size): for any code C of length n over any finite alphabet of size q, any list size l >= 1 and absolute radius e with e + e/l <= n, if C is l-list-decodable at relative radius delta = e/n (Code.Lambda C delta <= l) then |C| <= l * q^(n - (e + floor(e/l))). No linearity, field, or l < q hypothesis is assumed: this is the alphabet-generic half of the generalized Singleton bound ([ST20] Theorem 1.2), which the pinned ArkLib linear_card_le_generalized_singleton docstring explicitly records as not formalized (upstream proves only the linear refinement under l < |F|). The l = 1 case is the Singleton bound |C| <= q^(n-2e) at unique-decoding radius e. Proof: if |C| exceeded the bound, pigeonhole on n-(e+floor(e/l)) fixed coordinates gives l+1 codewords agreeing there; partitioning the remaining coordinates into l+1 blocks of size floor(e/l) and copying the i-th codeword on the i-th block gives a centre within distance e of all l+1, contradicting Lambda <= l.",
+  "novelty": "First formalization in this track of the arbitrary-code generalized Singleton cardinality bound in terms of the pinned Code.Lambda: exact exponent e+floor(e/l), arbitrary finite alphabet, no linearity or l<q assumption, with the l=1 Singleton bound as a stated corollary. Upstream ArkLib at the pin proves only the linear refinement and its docstring names this alphabet-generic half as missing; merged track results on generalized Singleton are Reed-Solomon-specific converse/achievability statements, not an upper bound on arbitrary codes. Duplicate sweep 2026-12-20: 800 recent pq-theory PR titles, PR search for the theorem name (0), and merged research slug scan (1216 entries; only RS-specific singleton slugs) found no same statement.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ListDecodability/Bounds/Linear.lean: linear_card_le_generalized_singleton, linear_card_le_of_rate_radius",
+      "relationship": "Upstream linear refinement for submodule codes under l < |F|; its docstring states the alphabet-generic |C| <= L q^(n-a) half for arbitrary C is not formalized. This submission proves exactly that missing half, for arbitrary codes and alphabets, in Code.Lambda form."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged slugs rs-generalized-singleton-integer-tight, rs-generic-points-generalized-singleton-bound-every-list-size, rs-list-singleton-radius-exact-every-code",
+      "relationship": "Reed-Solomon-specific results: RS codes fail list-L decoding past the generalized Singleton radius (converse), and generic-point RS codes attain it (achievability). Neither bounds the cardinality of an arbitrary list-decodable code; this is the complementary universal upper bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged #2390 Johnson list bound for common agreement; #2427 Reed-Solomon unique decoding radius exact frontier",
+      "relationship": "Johnson bounds list size at a centre given agreement; unique-decoding radius is RS-specific. Neither gives a code-size bound from list-decodability for arbitrary codes, and neither has the e+floor(e/l) exponent."
+    },
+    {
+      "reference": "Shangguan-Tamo [ST20] Theorem 1.2 (generalized Singleton bound), as cited in pinned ArkLib Bounds/Linear.lean",
+      "relationship": "Paper source of the bound; the formalization here is original, stated against pinned Code.Lambda with integer radius e and floor(e/l) exponent, and proved by the fixed-coordinate pigeonhole plus block-copy centre argument."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: list-decodability cardinality bounds (generalized Singleton, arbitrary codes)",
+  "provenance": {
+    "discovery_basis": "Derived from pinned ArkLib ListDecodability.lean (Code.Lambda, closeCodewordsRel) and Bounds/Linear.lean docstring at ArkLib@08dd9464aa25b80202f3877103676d59f24aa013, which records the alphabet-generic generalized Singleton half as unformalized; pq-theory Wave 2 policy noSelfDefsInStatement/baselineOnlyStatement; duplicate sweep 2026-12-20 recorded in report-v6.md; no external proof text reused.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability.lean",
+        "title": "ListDecodability.lean",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned source defining Code.Lambda and Code.closeCodewordsRel used in the statement.",
+        "priority_evidence": "Pinned commit URL; duplicate sweep 2026-12-20 found no same-family submission."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/Linear.lean",
+        "title": "Bounds/Linear.lean",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned source whose linear_card_le_generalized_singleton docstring records the alphabet-generic half proved here as missing upstream.",
+        "priority_evidence": "Pinned commit URL; docstring read at the pin 2026-12-20."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-generalized-singleton-arbitrary-code-list-bound.json",
+    "reproduce": "Bundle imports [ArkLib.Data.CodingTheory.ListDecodability, Mathlib.Combinatorics.Pigeonhole, Mathlib.Data.Fintype.EquivFin]; source carries no import lines. With ArkLib@08dd9464aa25b80202f3877103676d59f24aa013 built, prepend imports and a namespace wrapper and run Lean 4.36.0 lean --trust=0; verified locally 2026-12-20 exit 0, axioms exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xf629cb7926Bd50B4cfbb4CAF24171B39B65f45E9",
+    "contributions": "Statement design, formalization and proof are original to this submission; cited prior work is distinguished in prior_art."
+  },
+  "limitations": "Integer-radius form: delta is tied to an integer e via e = delta * n, and e + floor(e/l) <= n is assumed (outside this range the exponent is vacuous). The bound is the universal arbitrary-code bound; no Reed-Solomon achievability or sharpness example is claimed, and the linear l<q refinement upstream is strictly stronger for linear codes in its regime."
+}
