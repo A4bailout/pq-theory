@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact checked-read trace: validity bit halves fixed points",
       "targets": "Quantum.Database Pi.instFintype Quantum.checkedReadUnitary NPow.toPow Monoid.toNPow Semiring.toMonoid Quantum.ordinaryReadWithBit AddCommGroup lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2723-035e4704b16e-a92e7c80b845.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T17:23:52.189Z",
+      "updatedAt": "2026-12-20T17:23:57.056Z",
       "commentId": 7890792240,
       "githubAuthorId": 96245004,
       "prCreatedAt": "2026-12-20T07:02:26Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T17:23:57.056Z"
     },
     {
       "id": "pr-2730-2182c87cb8bc-75b197e53a23",
