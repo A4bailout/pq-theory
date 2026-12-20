@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: Reed-Solomon zeroing-dropout frontier exact, unique iff k+2e<=n, diagonal boundary pair k=2e n=4e-1 (formal)",
       "targets": "Function.Embedding CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Pi.addCommMonoid Semiring.toAddCommMonoid Pi.Function.module Semiring.toModule SetLike.instMembership Submodule.setLike ReedSolomon.code",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2647-72415457e153-e2061b0ddca5.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T14:13:03.759Z",
+      "updatedAt": "2026-12-20T14:13:09.366Z",
       "commentId": 7879933145,
       "githubAuthorId": 281311793,
       "prCreatedAt": "2026-12-20T03:43:31Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:13:09.366Z"
     },
     {
       "id": "pr-2652-d0acb0909bc7-e0d3c74d1f3b",
