@@ -1,6 +1,73 @@
 {
   "entries": [
     {
+      "id": "pr-2510-b2bdaf335121-6ce37ea63904",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 2510,
+      "head": "b2bdaf3351216154e181e68d9fb32582523b5fef",
+      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T5: dimension-one Reed-Solomon correlated agreement plateau: at most n-a+2 close seeds for 2a < n <= 3a-3, attained, 2a+2 at n = 3a-2 (formal)",
+      "status": "credited",
+      "points": "960",
+      "walletTotalPoints": {
+        "impact_points": "154",
+        "initial_points": "5668",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "5822",
+        "problem": "pq-theory",
+        "returned_points": "868",
+        "total_award_budgets": "280575",
+        "total_awarded": "279395",
+        "total_impact_points": "7068",
+        "total_initial_points": "272327",
+        "total_note_points": "0",
+        "total_reserved_points": "1180",
+        "total_returned_points": "50922",
+        "transferable": false
+      },
+      "awardBudget": "1200",
+      "initialPaid": "960",
+      "impactReserve": "240",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-2510-b2bdaf335121-6ce37ea63904",
+        "status": "provisional",
+        "budget": 240,
+        "band_points": 80,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-2211-c11064c699f3-3384538dbf0a",
+            "points": "80",
+            "reason_excerpt": "The verified proof body of RS1Plateau.result applies #2211's theorem (at most a+2 close seeds without correlated agreement for n <= 2a) to supply the n <= 2a range of the unified plateau bound |Z|+a <= max(2a,n)+2. This is real, non-circular use of a nontrivial prior theorem, and it is cited and applied rather than re-proved. It covers only the lower-range part of conjunct (1). The new contribution, the anchored remainder-packing argument for 2a < n <= 3a-3, the attainment and the jump family, is independent of it. The attaining pencils only loosely extend #2211's near-pencil, which is a motiv",
+            "reason_hash": "3d3ebfcfbedee6b9f942980aa238d9b74edb688b058188bc3af69c3dae5cd8f9"
+          }
+        ],
+        "reason": "One listed eligible dependency, #2211, has verified proof-body use. It supplies the n <= 2a case of the plateau bound. The main new mathematics (n > 2a, attainment, jump) does not depend on it. This is useful but bounded reuse, so band 1 of the three-band ceiling is awarded and the rest of the reserve is left unspent. Treatment does not depend on wallet or account identity."
+      },
+      "dependencies": [
+        "pr-2211-c11064c699f3-3384538dbf0a"
+      ],
+      "report": "reports/pr-2510-b2bdaf335121-6ce37ea63904.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50579623762",
+      "updatedAt": "2026-12-20T06:25:49.617Z",
+      "commentId": 7869249295,
+      "githubAuthorId": 81772833,
+      "prCreatedAt": "2026-12-19T14:57:50Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T06:19:32.766Z"
+    },
+    {
       "id": "pr-2509-c1ea8ea6d46f-dc8b0d429301",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -69,73 +136,6 @@
       "githubAuthorId": 283517229,
       "prCreatedAt": "2026-12-18T20:53:05Z",
       "needsResume": true
-    },
-    {
-      "id": "pr-2510-b2bdaf335121-6ce37ea63904",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 2510,
-      "head": "b2bdaf3351216154e181e68d9fb32582523b5fef",
-      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T5: dimension-one Reed-Solomon correlated agreement plateau: at most n-a+2 close seeds for 2a < n <= 3a-3, attained, 2a+2 at n = 3a-2 (formal)",
-      "status": "credited",
-      "points": "960",
-      "walletTotalPoints": {
-        "impact_points": "154",
-        "initial_points": "5668",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "5822",
-        "problem": "pq-theory",
-        "returned_points": "868",
-        "total_award_budgets": "280575",
-        "total_awarded": "279395",
-        "total_impact_points": "7068",
-        "total_initial_points": "272327",
-        "total_note_points": "0",
-        "total_reserved_points": "1180",
-        "total_returned_points": "50922",
-        "transferable": false
-      },
-      "awardBudget": "1200",
-      "initialPaid": "960",
-      "impactReserve": "240",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-2510-b2bdaf335121-6ce37ea63904",
-        "status": "provisional",
-        "budget": 240,
-        "band_points": 80,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 1,
-            "id": "pr-2211-c11064c699f3-3384538dbf0a",
-            "points": "80",
-            "reason_excerpt": "The verified proof body of RS1Plateau.result applies #2211's theorem (at most a+2 close seeds without correlated agreement for n <= 2a) to supply the n <= 2a range of the unified plateau bound |Z|+a <= max(2a,n)+2. This is real, non-circular use of a nontrivial prior theorem, and it is cited and applied rather than re-proved. It covers only the lower-range part of conjunct (1). The new contribution, the anchored remainder-packing argument for 2a < n <= 3a-3, the attainment and the jump family, is independent of it. The attaining pencils only loosely extend #2211's near-pencil, which is a motiv",
-            "reason_hash": "3d3ebfcfbedee6b9f942980aa238d9b74edb688b058188bc3af69c3dae5cd8f9"
-          }
-        ],
-        "reason": "One listed eligible dependency, #2211, has verified proof-body use. It supplies the n <= 2a case of the plateau bound. The main new mathematics (n > 2a, attainment, jump) does not depend on it. This is useful but bounded reuse, so band 1 of the three-band ceiling is awarded and the rest of the reserve is left unspent. Treatment does not depend on wallet or account identity."
-      },
-      "dependencies": [
-        "pr-2211-c11064c699f3-3384538dbf0a"
-      ],
-      "report": "reports/pr-2510-b2bdaf335121-6ce37ea63904.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50579623762",
-      "updatedAt": "2026-12-20T06:23:21.097Z",
-      "commentId": 7869249295,
-      "githubAuthorId": 81772833,
-      "prCreatedAt": "2026-12-19T14:57:50Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-20T06:19:32.766Z"
     },
     {
       "id": "pr-2483-26721c9e2a07-267fff19a9d1",
