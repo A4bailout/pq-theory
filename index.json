@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5 nodal derivative gap-product frontier: simple root iff point absent, derivative equals product of gaps",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2517-85451dbaba53-9ea2411684d4.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50579623762",
-      "updatedAt": "2026-12-20T06:51:20.194Z",
+      "updatedAt": "2026-12-20T06:51:23.802Z",
       "commentId": 7869359934,
       "githubAuthorId": 354910491,
       "prCreatedAt": "2026-12-19T15:07:01Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T06:51:23.802Z"
     },
     {
       "id": "pr-2516-6eaf85ab39e8-2b5b3e09834a",
