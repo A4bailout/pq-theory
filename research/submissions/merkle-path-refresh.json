@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 VCVio addressed Merkle paths: one-slot cache repair through arbitrary leaf writes and exact subsequent root recovery",
+  "claim": "For the pinned PerfectMerkleTree take any finite stream of indexed leaf replacements, including repeated writes. Start with correct paths only at the eventual target and the write indices. Update a cached path by finding the height where its sibling contains the write, climbing the writer’s old prefix with its new value and setting that single entry. Such a slot exists exactly for distinct leaves under the same height-z root and its level is unique. The resulting target list equals authPath for the fully updated leaves. Climbing it with any further target value gives exactly the root after that last replacement.",
+  "novelty": "This gives a functional invariant for simulations maintaining multiple honest GXMSS openings through changes of leaf labels. The update function reads the previous paths and the replacement value. It never consults the leaf function or calls merkleRoot. The proof establishes the unique divergence level, proves the writer’s own path stable, and shows that each update maintains all paths required by future writes. In particular later writes can reuse repaired paths without assuming that cached entries elsewhere were ever authentic. The final statement compares lists directly, even for non-injective hashes.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean",
+      "relationship": "Uses the actual authPath, sibling, climb, merkleRoot and their equations."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed/Congruence.lean",
+      "relationship": "Uses authPath_take to climb the writer prefix."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Merkle.lean#L68-L103",
+      "relationship": "ofFn_authPath and recoverRoot_eq_climb identify the list operations for this application."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2342",
+      "relationship": "Sibling positions and subtree roots. The new statement computes a replacement slot and maintains paths over arbitrary write streams."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2432",
+      "relationship": "Root support under leaf changes. The outside-subtree direction is reproved here for one update and lifted to cached paths."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2831",
+      "relationship": "Grafting block roots. This proof instead consumes sparse old paths and new labels."
+    }
+  ],
+  "research_direction": "Summit T1 reusable GXMSS Merkle correctness for maintaining multiple honest openings across leaf substitutions",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean",
+        "title": "Addressed Merkle tree",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Uses the actual authPath, sibling, climb, merkleRoot and their equations.",
+        "priority_evidence": "Pinned upstream source."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed/Congruence.lean",
+        "title": "Path prefix law",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Uses authPath_take to climb the writer prefix.",
+        "priority_evidence": "Pinned upstream source."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Merkle.lean#L68-L103",
+        "title": "GXMSS path interface",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "ofFn_authPath and recoverRoot_eq_climb identify the list operations for this application.",
+        "priority_evidence": "Pinned upstream source."
+      }
+    ],
+    "discovery_basis": "Partition the forest by ancestor quotient. Identify the unique sibling level via first shared parent, then prove a streaming invariant covering only the target and remaining writers."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-path-refresh.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/merkle-path-refresh.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved divergence selection, cache repair, sparse initialization sufficiency and the final climb result in Lean."
+  },
+  "limitations": "This is a functional lemma for the addressed tree underlying GXMSS. It assumes fixed node hashing and honest initial paths for the specified indices. It gives no security bound or claim of multi-extractability, and does not address the validity of changing leaves under an unchanged public key. One slot describes a list position per affected path. It is not a bound on total execution cost or a guarantee that the value differs."
+}
