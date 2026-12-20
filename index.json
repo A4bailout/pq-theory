@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Summit T5: two GRS codes are monomially equivalent iff evaluation points differ by a permutation composed with a Mobius map (2 <= k <= n-2)",
       "targets": "Function.Injective MulZeroClass.toZero CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Preorder.toLT WithBot.instPreorder Polynomial.degree WithBot.instNatCast Distrib.toMul Polynomial.eval DFunLike.coe",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,11 +22,13 @@
       ],
       "report": "reports/pr-2750-782ad2d06b42-61e3304d6085.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T17:56:22.286Z",
+      "updatedAt": "2026-12-20T17:56:27.828Z",
       "commentId": 7883535597,
       "githubAuthorId": 208847254,
       "prCreatedAt": "2026-12-20T08:28:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T17:56:27.828Z"
     },
     {
       "id": "pr-2749-39a6fdf81f73-554658751ed0",
