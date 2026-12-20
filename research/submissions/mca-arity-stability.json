@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "When adding independent inputs stops changing MCA error and when the error first exceeds 1/q",
+  "claim": "For a length n module code over a field of size q with alphabet dimension d, let E(k) be ArkLib mcaError for the independent generator on k coefficients. At radius δ, take the coordinate sets T of size at least n(1−δ). Let P(T) consist of the words that agree on T with some codeword.\n\nFor m≤k, E(m)≤E(k). If every proper P(T) has dimension less than m modulo the code, equality holds. The statement spells out that test as linear dependence modulo the code. At nonnegative radius it suffices that m>d floor(δn). More strongly, for each individual family of k inputs, there is an injective linear embedding of m coefficients into k and an m-input family generating exactly the restricted words. IsMCA agrees pointwise on that subspace, and its probability there is at least the original one.\n\nFor a proper code, nonnegative radius and k≥2, E(k)=1/q iff all the P(T) are ordered by inclusion. If any two are incomparable then E(k)≥(2q−1)/q²>1/q. Both the reduction and this gap use the same extension spaces.",
+  "novelty": "The pinned library transports bounds along fixed maps on generator outputs. Here the map depends on the family and goes in the direction needed to compress a worst case. If a nonzero coefficient direction gives a codeword, choose it as the last axis. Otherwise the syndrome map is injective and the rank test prevents every graph from fitting a proper P(T). Averaging over graphs of linear functionals preserves density on each nonzero fiber. The zero fiber helps, since the zero combination is bad whenever any combination is bad. Iterating gives the embedding. Extending a seed space gives the reverse inequality.\n\nThe chain criterion closes a different gap left by #2493. A maximal proper preimage controls the whole event under nesting. For an incomparable pair, two words in the opposite set differences make both coefficient axes bad. This locates a discrete jump above the known 1/q floor.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2493",
+      "relationship": "Direct dependency. Proves the zero cases and 1/q positive lower bound. Here inclusion decides equality, and an embedding controls all higher input counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2708",
+      "relationship": "Classifies right multiplication preserving a bound for all generators. Here a family-specific graph is selected by a density average for independent coefficients."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/MCAGenerator.lean#L98-L176",
+      "relationship": "Upstream generator changes by right multiplication and projection compare errors in one direction. The family-dependent restriction proves the reverse direction under an explicit rank condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2853",
+      "relationship": "Studies row-wise interleaving with two coefficients and one error over scalar codes. Here the code is fixed while the input count varies, with arbitrary alphabet dimension and radius."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2851",
+      "relationship": "Describes a pair of syndromes in codimension two for a Reed–Solomon family. The rank and inclusion conditions here allow arbitrary codimension and module codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3028",
+      "relationship": "Bounds what happens when the code is interleaved while keeping the generator fixed. The present theorem varies independent generator arity while keeping the code fixed. No dependence on the interleaving proof."
+    }
+  ],
+  "research_direction": "T5 • Bound the number of input words needed for mutual correlated agreement of uniformly random linear combinations over module codes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean#L118-L193",
+        "title": "ArkLib generator and mutual correlated agreement definitions",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Provides the exact event and supremum. P(T) is reconstructed from agreement with codewords.",
+        "priority_evidence": "The file is part of the pinned ArkLib revision 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/ZeroEvading.lean#L240-L265",
+        "title": "Independent generator over a finite field",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Fixes the independent uniform coefficient generator used on both sides.",
+        "priority_evidence": "The file is part of the pinned ArkLib revision 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/MCAGenerator.lean#L98-L176",
+        "title": "Preserving mutual correlated agreement under linear maps on the output",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Used to compare the statement with the existing fixed-map bounds.",
+        "priority_evidence": "The file is part of the pinned ArkLib revision 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2493",
+        "title": "Independent generator MCA exact frontier",
+        "authors": [
+          "ujfbeohmtahl"
+        ],
+        "relationship": "Imported for positivity and the sharp lower bound in the chain case.",
+        "priority_evidence": "The signed contribution was opened on 19 December 2026 at 14:17:12 UTC."
+      }
+    ],
+    "discovery_basis": "Read the pinned MCA, zero-evasion and transformation results, inspected credited independentGenerator bricks and active projection and syndrome submissions, and searched for dependence on the input count. This is an extension of the cited formal results. The prior-art search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mca-arity-stability.json",
+    "reproduce": "Run pnp check research/submissions/mca-arity-stability.json --lean using the pinned pq-theory verifier."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2493-66330d1d3efd-63e99025a1bc",
+      "use": "Arity.result applies t5_independent_generator_mca_exact_frontier to exclude zero and obtain the 1/q lower bound for a proper code at nonnegative radius.",
+      "importance": "The nesting argument supplies an upper bound. The imported result supplies the matching lower bound in the full generality of module codes. The two directions together identify the exact plateau."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "Codex",
+      "effort": "persistent"
+    },
+    "contributions": "Using Codex, developed the rank bound, graph averaging, iterated compression with pointwise preservation, and the chain and crossing arguments. Reused the lower bound from #2493."
+  },
+  "limitations": "The reduction concerns uniform independent coefficients over a finite field and a finite-dimensional alphabet. The sufficient input limit may be larger than the earliest stabilization for an individual code. The result does not compute E(k) in every incomparable case or resolve the Reed–Solomon proximity-gap summit."
+}
