@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: codimension-one code curve MCA error exact frontier - min(ell,|F|)/|F| for delta>=0, zero below (formal)",
+  "claim": "For the pinned ArkLib@08dd9464 curve mutual correlated agreement error mcaError (univariatePowersGenerator F ell) C delta - the error bounded for subspace-design, folded Reed-Solomon and univariate-multiplicity codes in the Wave 2 GG25/LXYYZ26 curve MCA milestones - and every codimension-one code C = ker phi for a nonzero linear functional phi on words over a finite field F: the error is exactly min(ell,|F|)/|F| for every radius delta >= 0, and exactly 0 for delta < 0. Upper bound: a bad challenge gamma forces the syndrome polynomial sum_j phi(U_j) X^j to vanish at gamma while some coefficient phi(U_j) is nonzero (a witness row outside the projected code cannot be extended into ker phi on the agreement set unless every phi-coordinate outside the set vanishes, which makes the combined word's syndrome zero), so bad challenges are roots of a nonzero polynomial of degree at most ell. Lower bound: the coefficient word of prod_{r in R}(X-r) for any R of size min(ell,|F|), scaled into a word of syndrome 1, is bad exactly at the challenges in R with full agreement set. Hence the curve MCA error of a codimension-one code is radius-independent on delta>=0, grows linearly in curve degree ell until saturating at 1 when ell>=|F|, and the root-count bound is sharp.",
+  "novelty": "Three-gate check 2026-12-20: pq-theory research checkout slugs (555 files) contain no codimension-one/parity curve MCA result (curve slugs are RS centre seed counts and the UM milestone); GitHub issue/PR search in MuncleUscles/pq-theory for 'parity code curve MCA', 'codimension one mcaError', 'ker sum mcaError' returns 0, and 'univariatePowersGenerator' returns only the degree/radius frontier #2290 (closed), curve frontier #2229 (closed, zero/top code dichotomy) and milestone PRs. Those give vanishing criteria and monotonicity for arbitrary codes, not the exact value for a concrete code family; here the syndrome polynomial root bound is attained for every ell, field and nonzero functional, with saturation at ell>=|F| and the delta<0 cliff. Rescan 2026-12-20 22:53: open codim PRs #2843 (codim-one RS list size) and #2851 (codim-two RS syndrome seed dichotomy) are distinct conclusions distinguished in prior_art; earlier rescan: open PRs #2722 (CA proximity-loss, distance-constrained) and #2696 (parity-check independence) are distinct conclusions, distinguished in prior_art; slug files 404 on research.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2229 curve MCA error exact frontier (closed)",
+      "relationship": "Vanishes iff ell=0, radius<0 or code top, else >=1/|F| for arbitrary codes; no exact value for any nondegenerate code family, no ell-linear growth or saturation"
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2290 exact degree and radius frontier of ArkLib mcaError (closed)",
+      "relationship": "Degree monotonicity and zero-code line value; monotonicity alone does not determine the codimension-one value min(ell,|F|)/|F|"
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ProximityGap/CurveDecoding.lean: IsCurveDecodable.mcaError_le; GG25/LXYYZ26 Wave 2 curve MCA milestones",
+      "relationship": "Upstream bounds mcaError (univariatePowersGenerator F ell) C delta via curve decodability for subspace-design/FRS/UM codes; this is the exact value on the codimension-one boundary family, showing the ell/|F| scale is attained"
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2722 exact CA error with proximity loss on degree-ell curves (open)",
+      "relationship": "Correlated-agreement (not mutual) error with proximity loss under distance/radius constraints (ell+2)e<d, 2t+2<=d for arbitrary linear codes; here mutual curve MCA error of codimension-one codes exactly, radius-independent for all delta>=0 with no distance hypothesis"
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2696 exact independence frontier of parity-check codes (open)",
+      "relationship": "Linear independence of parity checks iff codimension exactly m; a dimension statement with no MCA error value, curve generator, or syndrome root bound"
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2843 codimension-one Reed-Solomon list size exact frontier (open)",
+      "relationship": "List size within a distance radius for codimension-one RS codes specifically; here mutual curve MCA error exact value min(ell,|F|)/|F| for every codimension-one code ker phi (not only RS), radius-independent"
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2851 codimension-two RS syndrome MCA seed dichotomy (open)",
+      "relationship": "Codimension-two RS syndrome seed count dichotomy; here codimension-one arbitrary ker phi exact MCA error value with saturation, different codimension, code family and conclusion"
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity / GG25-LXYYZ26 curve MCA: exact curve-degree frontier on codimension-one codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate check 2026-12-20: pq-theory research checkout slugs (555 files) contain no codimension-one/parity curve MCA result (curve slugs are RS centre seed counts and the UM milestone); GitHub issue/PR search in MuncleUscles/pq-theory for 'parity code curve MCA', 'codimension one mcaError', 'ker sum mcaError' returns 0, and 'univariatePowersGenerator' returns only the degree/radius frontier #2290 (closed), curve frontier #2229 (closed, zero/top code dichotomy) and milestone PRs. Those give vanishing criteria and monotonicity for arbitrary codes, not the exact value for a concrete code family; here the syndrome polynomial root bound is attained for every ell, field and nonzero functional, with saturation at ell>=|F| and the delta<0 cliff. Rescan 2026-12-20 22:53: open codim PRs #2843 (codim-one RS list size) and #2851 (codim-two RS syndrome seed dichotomy) are distinct conclusions disti"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-codim-one-curve-mca-error-exact-frontier.json",
+    "reproduce": "Run open-agent check research/submissions/t5-codim-one-curve-mca-error-exact-frontier.json --lean with pinned tools."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x91Dc5bd69a5D6b2A8Da7a7E2964Da7929c405029",
+    "contributions": "For the pinned ArkLib@08dd9464 curve mutual correlated agreement error mcaError (univariatePowersGenerator F ell) C delta - the error bounded for subspace-design, folded Reed-Solomon and univariate-multiplicity codes in the Wave 2 GG25/LXYYZ26 curve MCA milestones - and every codimension-one code C = ker phi for a nonzero linear functional phi on words over a finite field F: the error is exactly min(ell,|F|)/|F| for every radius delta >= 0, and exactly 0 for delta < 0. Upper bound: a bad challen",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse",
+      "effort": "high"
+    }
+  },
+  "limitations": "Exact value only for codimension-one codes ker phi (phi nonzero) and the univariate powers (curve) generator; no bound for higher-codimension or Reed-Solomon codes is claimed, and radius-independence is special to codimension one (full agreement set always witnesses). Saturation value 1 at ell>=|F| is included."
+}
