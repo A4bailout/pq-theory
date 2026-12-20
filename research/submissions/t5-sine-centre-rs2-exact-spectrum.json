@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: sine centre x/(x^2+1) vs RS(n,2) exact agreement spectrum, all characteristics (formal)",
+  "claim": "For every finite field F with q = |F|, Contribution.result gives the complete agreement spectrum of the dimension-2 Reed-Solomon code RS(n,2) of affine lines u+v*x on the domain E = {x : x*x+1 != 0} of size n = q-s, where s = #{a : a^2 = -1} in {0,1,2}, against the sine centre x |-> x/(x*x+1), with no characteristic or field-size restriction. The Lean statement is fully inlined (no local definitions in the statement): it quantifies over the domain E, the agreement-count function f defined by f(u,v) = #{x in E : u+v*x = x/(x*x+1)}, over q = |F|, n = |E|, and over the two degeneracy counts b = #{a in E : a*a = 1} and c = #{a in E : a = 0 or a*a = 3}. Every line agrees with the centre in at most 3 positions. The numbers N3, N2, N1, N0 of lines at agreements 3, 2, 1, 0 satisfy exactly 6*N3 + 4*n = n*n + 1 + 3*b + 2*c, 2*N2 + 1 + 3*b + 2*c = 3*n, 2*N1 + n*n + 2*n = 2*n*q + 1 + 3*b + 2*c and 6*N0 + 6*n*q + 1 + 3*b + 2*c = 6*q*q + 2*n*n + n. The proof bounds agreement by the roots of the cubic v*X^3 + u*X^2 + (v-1)*X + u and determines the spectrum from the first three factorial moments: a line through two centre points is unique, and three distinct centre points x, y, z are collinear exactly when x*y*z = x+y+z, the tangent-addition law. For an ordered pair of distinct domain points the third collinear point is forced to be (x+y)/(x*y-1), which always lies back in E; the three degeneracy loci x*y = 1, y*(x^2-1) = 2*x and x*(y^2-1) = 2*y are pairwise disjoint and contribute exactly the correction counts b and c.",
+  "novelty": "Summit T5 Reed-Solomon proximity: exact list sizes at every agreement level for a concrete centre against RS(n,2) with n = q-s, rather than a generic bound. The quantitative obstacle is the top level, one past the dimension: the list is governed by collinear triples of centre points, and for this sine centre the collinearity condition is the tangent-addition law x*y*z = x+y+z, so the triple count is governed by the domain size n = q-s (s = #{a^2 = -1}) together with the two degeneracy counts b = #{a in E : a^2 = 1} and c = #{a in E : a = 0 or a^2 = 3}, and that combined correction 3*b+2*c propagates through all four spectrum levels. Unlike the single- and double-pole centres at 0 or 1 this word has its poles at the square roots of -1, which may or may not lie in F, so the domain itself has size q-s with s in {0,1,2} and the spectrum is characteristic-free once n, b, c are carried as parameters, including characteristic 2 where s = b = 1 and 0 respectively. Swept 2026-12-20: 616 research-branch submission slugs and 616 artifact slugs, the credited-slug index, and GitHub PR title search for sine-centre / half-sine / tangent-addition / cosine centre (no sine-centre spectrum); nearest records are the open cosine-centre frontier in the pole-free regime, the open two-pole centre spectrum, and the credited single-pole centre spectra, none of which gives this four-level census.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2608 (open), cosine centre (1-x^2)/(1+x^2) vs RS(q,2) exact agreement frontier",
+      "relationship": "Complementary centre (1-x^2)/(1+x^2) only in the pole-free regime q = 3 mod 4, giving an agreement-3 classification via the Vieta resonance u*v+v*w+w*u = 1, not a census. Here the centre is x/(x^2+1) over every finite field including the split-pole and characteristic-2 regimes, collinearity is x*y*z = x+y+z, and all four levels N0..N3 are given in closed form in q, n, b, c."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2698 (merged, credited 900), t5-two-pole-centre-rs2-exact-spectrum",
+      "relationship": "Two simple poles at 0 and 1 on the doubly punctured domain F\\{0,1}, collinearity (1-x^-1)*(1-y^-1)*(1-z^-1) = -1 with square- and cube-root corrections inside the domain. The sine centre here has poles at the square roots of -1, a domain of size q-s that depends on whether -1 is a square, and the tangent-addition collinearity law with corrections b, c."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2298 (merged), t5-inverse-plus-inverse-square centre x^-1+x^-2 vs RS(q-1,2) exact spectrum",
+      "relationship": "Double pole at 0 on F\\{0} with a reciprocal-sum collinearity condition and characteristic 2/3 corrections. The sine centre is regular at 0, its poles are at the square roots of -1, and its degeneracy loci are x*y = 1 and y*(x^2-1) = 2*x rather than reciprocal degeneracies."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2482 (closed, merit-rejected), square-plus-inverse centre x^2+x^-1 vs RS(q-1,2) exact spectrum",
+      "relationship": "Laurent centre with a quadratic part and one pole at 0, collinearity x*y*z = -1 governed by cube roots of -1. The sine centre has no polynomial part, no pole at 0, collinearity x*y*z = x+y+z, and corrections from a^2 = 1 and a^2 = 3 instead of cube roots."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #665 (merged), inverse centre x^-1 vs RS(q,2) exact agreement spectrum",
+      "relationship": "Single-pole centre x^-1 on the full domain, governed by a quadratic with a characteristic-two gap at agreement 3. The sine centre is governed by a cubic, attains agreement 3 in every characteristic for q large enough, and its domain is punctured at the square roots of -1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory rs-rational-pole-sieve-list (credited)",
+      "relationship": "General characterization of Reed-Solomon lists at agreement at least s for rational words with prescribed poles, via an interpolating polynomial. It does not enumerate the agreement spectrum of any concrete centre; the exact N0..N3 for x/(x^2+1) here, with the tangent-addition law and the 3*b+2*c correction, is a centre-specific census not implied by the sieve characterization."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2561 (open), pole-quadratic RS line exact bad-seed frontier",
+      "relationship": "Received word i^2 + t*i/(i+1) on the integer interval domain {0,...,n-1} with a pair-decoder parametrization and no joint agreement at 3. Here the centre is the fixed rational word x/(x^2+1) on a finite-field domain, agreement 3 is attained and counted exactly, and the full spectrum is given."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(n,2)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 instance on the domain {x : x^2+1 != 0} is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Centre-spectrum records on this track (inverse, inverse-plus-inverse-square and two-pole centres) plus the tangent-addition identity: three distinct points of x/(x^2+1) are collinear exactly when x*y*z = x+y+z, and the forced third point (x+y)/(x*y-1) always lies back in the domain, so the factorial-moment census closes with the degeneracy counts b and c."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-sine-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the sine-centre agreement-spectrum proof: cubic agreement cap, unique line through two centre points, tangent-addition collinearity criterion x*y*z = x+y+z, forced third point (x+y)/(x*y-1) staying in the domain, three pairwise disjoint degeneracy loci giving the b/c corrections, and the exact four-level spectrum in every characteristic; verified locally with exact axioms, triviality probe 0/5."
+  },
+  "limitations": "The dimension is exactly 2 and the domain is exactly {x : x*x+1 != 0} of size n = q-s; the spectrum is stated through n and the degeneracy counts b, c rather than split into closed forms by q mod 4, q mod 3 and characteristic. This is an exact centre spectrum at agreement at most 3; it makes no Johnson-regime, capacity, or general list-decoding claim, and it does not treat the complementary cosine centre (1-x^2)/(1+x^2) or higher dimensions."
+}
