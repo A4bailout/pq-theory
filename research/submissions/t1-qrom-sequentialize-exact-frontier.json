@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact frontier for pinned VCVio parallel QROM sequentialization - budget iff, minimal budget, law, observations, sharp witnesses",
+  "claim": "Over pinned VCVio Quantum.qromEvalDist_sequentialize/qromEvalDistMap_sequentialize/IsPointBound.qrom_sequentialize (VCVio@27feb655), for finite X Y with Y an additive group: (1) a parallel QROM program has point budget n iff its sequentialization has sequential query budget n (no batch slot is free); (2) hence exact minimal budgets coincide; (3) losslessness is preserved; (4) the sequential QROM output law equals the parallel law; (5) every joint function-and-leaf observation law is preserved; (6) a lossless program's sequential law has total mass the input trace; (7) sharpness: a width-(k+1) batch has budget exactly k+1 on both sides. Exact frontier for parallel QROM sequentialization (Summit T1).",
+  "novelty": "The pinned upstream Sequentialize module proves one-directional facts: output-law and joint-observation preservation, transfer of a parallel point budget to a sequential query budget. It does not prove the converse budget transfer (a sequential query budget bounds the parallel point budget, so no batch slot is free), equality of exact minimal budgets, losslessness preservation as part of the frontier, total mass of the sequential law, or sharpness witnesses (width k+1 batch at budget exactly k+1 on both sides). This submission proves all of those exact frontier statements, the converse by induction unfolding a batch into its ordered slot calls. No credited artifact, bricks entry or PR uses qromEvalDist_sequentialize (searched 2026-12-20).",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Sequentialize.lean, Quantum.qromEvalDist_sequentialize/qromEvalDistMap_sequentialize/IsPointBound.qrom_sequentialize/qromBatchEvalDistMap_le_of_sequential_bound",
+      "relationship": "Pinned upstream declarations anchoring this bundle; they prove law/observation preservation and one-directional budget transfer only. The budget iff and minimal-budget equality, total mass and sharp witnesses are proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory parallel-qrom-maxdepth-adaptive-reprogramming-mtcr and t1-parallel-reprogramming-distinct-input-exact-frontier (credited)",
+      "relationship": "Parallel-QROM reprogramming bounds for specific security games. Different mechanism from the sequentialization instrument and its exact point/query budget frontier here; neither statement implies the other."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory qrom-parallel-second-preimage-tightness (credited)",
+      "relationship": "A parallel-QROM second-preimage tightness bound. This bundle is the exact budget/law characterization of sequentializing parallel programs underneath such bounds; no preimage statement is claimed."
+    }
+  ],
+  "research_direction": "Summit T1: exact parallel-QROM sequentialization frontier over pinned VCVio for reusable QROM library theorems.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "VCVio@27feb655 Sequentialize.lean is a pinned T1 QROM module whose theorems are one-directional (law preservation, point-to-query budget transfer). Scans on 2026-12-20 found no credited slug, bricks entry or PR using qromEvalDist_sequentialize, so the exact frontier (budget iff, minimal-budget equality, losslessness, law/observation equality, total mass, sharp width witnesses) was formalized.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Sequentialize.lean",
+        "title": "VCVio Sequentialize (pinned)",
+        "relationship": "Pinned upstream module providing QuantumComp.sequentialize and its law-preservation and budget-transfer theorems anchored by this bundle.",
+        "priority_evidence": "Upstream pinned declarations; no priority claim over them, only over the exact-frontier closure proved here.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "pq-theory research ledger and pull requests",
+        "relationship": "Priority scan target: credited artifacts, bricks index and PR titles searched before choosing this target.",
+        "priority_evidence": "2026-12-20: research tree 642 artifacts, no sequentialize slug (nearest credited parallel-qrom-maxdepth-*, t1-parallel-reprogramming-distinct-input-exact-frontier and qrom-parallel-second-preimage-tightness are different mechanisms); live bricks 638 indexed, sequentialize/qromEvalDist_sequentialize matchedCount 0; GitHub PR search \"qromEvalDist_sequentialize\" 0, \"qromBatchEvalDist\" 0, \"sequentialization\" 0, slug 0 (\"sequentialize\" 1 closed parallel marked-search PR #2337, different statement); slug artifact/submission files 404 on research.",
+        "authors": [
+          "MuncleUscles contributors"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-sequentialize-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-sequentialize-exact-frontier.json; hosted Lean verifies the bundle (imports [VCVio.Quantum.Oracle.Sequentialize]) over Lean 4.36.0. Locally the exact pinned module was used from VCVio@27feb655 with its pinned dependency manifest (Mathlib fc4f59e5, PolyFun ecbda703, QuantumFoundations 5ecbeec2) and the assembled source compiled with lean --trust=0, exit 0, axioms [propext, Classical.choice, Quot.sound]; Contribution.result is the root theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1F6D3A6E9dbE4F3c5F9839120B0F8E8c8410BaB0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the unused pinned VCVio parallel-QROM sequentialization module in the ledger/bricks/PR scan, formalized its exact budget/law frontier, with AI assistance."
+  },
+  "limitations": "Sequentialization characterization only: no sampled advantage bound, compressed-oracle statement, or leanXMSS unforgeability statement is claimed. Law/observation preservation, the one-directional budget transfer is the pinned upstream theorem; the new content is the exact frontier around them (budget converse/iff, minimal-budget equality, total mass, sharp width witnesses)."
+}
