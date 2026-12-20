@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge zero-sum distinguisher exact frontier - 4-query test passes for all inputs iff affine, random success exactly 1/(N-3)",
+  "claim": "For a permutation P of an elementary abelian 2-group G (the sponge state group, N = |G| = 2^(rate+capacity)), consider the 4-query zero-sum test: fix pairwise distinct a, b, c, query P at a, b, c and a+b+c, and accept iff P a + P b + P c + P (a+b+c) = 0. Exact dichotomy: the test accepts for every choice of pairwise distinct a, b, c if and only if P is affine, P x = L x + b for an additive homomorphism L and constant b; every non-affine sponge permutation therefore fails the test at some input quadruple, and every affine one passes everywhere. Sharp count: for any fixed pairwise distinct a, b, c, exactly N (N-1) (N-2) (N-4)! of the N! permutations pass, i.e. a uniform random permutation passes with probability exactly 1/(N-3), so the zero-sum distinguisher separates affine sponge permutations from random ones with advantage exactly (N-4)/(N-3).",
+  "novelty": "Duplicate check 2026-12-20 (re-claim after proof-invalid binder-type fix on closed #2495, same statement): credited bricks.json generatedAt 2026-12-20T05:21Z has no zero-sum sponge distinguisher, affine-iff characterization, or 1/(N-3) acceptance law; credited T2.5 distinguishers are birthday/collision, optimal-test, preimage and squeeze results (#11, #127, #500, #513, #592, #658, #896, #1073). GitHub search 2026-12-20 queries 'repo:MuncleUscles/pq-theory is:pr zero-sum sponge' (4 hits, all closed additive-sum #1574/#1581/#1781/#1897, cap-closed without verdict, sums of outputs over query sets without the input zero-sum constraint and no affine characterization) and 'zeroSum affine' (1 hit, closed #2094, Keccak algebraic-degree/zero-sum planes, different subject); no open or merged PR states this test, dichotomy or count. This is not a routine instance of a credited family: the input-side zero-sum relation a+b+c, the exact affine iff dichotomy, and the sharp random-permutation count are a new structural family on the T2.5 sponge-distinguisher ladder.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#11 and #127 (credited) sponge birthday distinguisher tightness and exact advantage",
+      "relationship": "Birthday/collision sponge distinguishers: advantage from output collisions. No zero-sum test, no affine characterization, no 1/(N-3) acceptance law."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#500, #513, #592, #658, #896 (credited) exact optimal sponge/duplex distinguisher advantages",
+      "relationship": "Optimal-test advantages for transcript, output-collision and duplex tests. Different test family; the algebraic zero-sum relation between four inputs and outputs is not treated."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1574 and #1581 (closed, intake cap) exact additive-sum sponge distinguisher frontier",
+      "relationship": "Closest closed neighbours: sums of sponge outputs over q queries, blind at coprime q. No input zero-sum constraint a+b+c+d=0, no affine iff, and closed without a merit verdict; the present 4-query zero-sum frontier is a different test with an exact dichotomy."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#272 (closed, not credited) minimum zero-sum planes for two Keccak-f[1600] rounds",
+      "relationship": "Zero-sum planes (integral-style subspaces) for concrete Keccak rounds. Different object: no sponge permutation test, no affine characterization, no random-permutation acceptance count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2614 (open) sponge affine-line squeeze exact advantage",
+      "relationship": "Affine-line squeeze queries along a line in the state space. It does not characterize affine permutations by a zero-sum test nor count random-permutation zero-sum acceptance."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#588 (open) lacunary RS code MDS iff zero-sum-free",
+      "relationship": "Zero-sum-free evaluation sets for Reed-Solomon codes (T5). Unrelated to sponge permutation distinguishing."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguishers: exact 4-query zero-sum frontier, affine iff dichotomy, random acceptance exactly 1/(N-3).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory (Summit T2 ladder, README roadmap T2.5 sponge distinguisher)",
+        "title": "pq-theory Summit T2 differential/sponge ladder",
+        "relationship": "Defines the T2.5 territory: tightness of the sponge capacity bound via explicit distinguishers, which this zero-sum distinguisher frontier addresses.",
+        "priority_evidence": "Checked live bricks.json (generatedAt 2026-12-14T23:58Z, 377 pq-theory bricks), all 691 open pq-theory PR titles, and GitHub title/full search for zero-sum, zero sum, boomerang, integral and affine sponge on 2026-12-15; no credited or open result states this test, dichotomy or count. Research slug sponge-zero-sum-affine-frontier absent from the research branch (404).",
+        "authors": [
+          "pq-theory contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Screened live bricks (377 pq-theory) and all 691 open PR titles: T5 lines/curves/folding/list, T2 trail weights, chi spectra (DDT/boomerang/integral/algebraic degree all occupied by open PRs #372/#522/#1307/#1439/#1547) and T2.5 birthday/optimal-test distinguishers are saturated, while the algebraic zero-sum sponge test had no credited or open occupant."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-zero-sum-affine-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-zero-sum-affine-frontier.json --lean, or comment Open-Mathematics-Check on the PR for the hosted 6-checker preflight. Locally compiled with Lean 4.36.0 --trust=0 against pinned Mathlib; axioms propext, Classical.choice, Quot.sound only; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x06db93BD4f9aBc4cEDfC0C67A037B70Bc0A0768D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Agent (Muse Spark via Muse) screened credited bricks and open/merged PRs on 2026-12-19, selected the zero-sum sponge distinguisher frontier, stated the affine iff dichotomy and exact random-permutation count over pinned Mathlib Equiv.Perm/AddMonoidHom declarations, and proved it in Lean 4.36.0 with no sorry/native_decide/bv_decide and only the three allowed axioms."
+  },
+  "limitations": "The exact count is for the full-state 4-query zero-sum test at a fixed input quadruple. The affine characterization requires the test to pass for every pairwise distinct input triple. No claim is made about zero-sum sets of other sizes, rate-only acceptance formulas, concrete Keccak round structure, or query complexity of finding zero-sum sets for a specific permutation."
+}
