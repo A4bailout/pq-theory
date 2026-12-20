@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact frontier of ArkLib IsCurveDecodable - monotonicity, |F| cap, degree-0 list-decoding iff, zero-radius iff, sharp full-radius barrier",
+  "research_direction": "Summit T5: exact frontiers for the pinned ArkLib@08dd9464 proximity-gap predicates, here CodingTheory.IsCurveDecodable across its parameters (l, delta, a, b)",
+  "claim": "CurveDecodableExactFrontier.isCurveDecodable_exact_frontier bundles eleven exact laws for the pinned predicate CodingTheory.IsCurveDecodable (ArkLib@08dd9464, GG25 Definition 3.1), stated only in pinned library constants. (1) Monotone: increasing in the seed threshold a and decreasing in the alignment demand b. (2) Vacuous once |F| < a, since the filtered seed count never exceeds |F|. (3) Sharp cap b <= |F| for every nonempty code when a <= |F|. (4) Trivial at b = 0 and (5) on the empty code. (6) At curve degree l = 0 the predicate is exactly list decoding: Code.Lambda C delta <= L and (b = 0 or L*(b-1) < a) imply it, and (7) conversely, if some word has L distinct delta-close codewords then it forces (b = 0 or L*(b-1) < a). (8) A universal Lagrange regime: every module code satisfies it whenever b <= a and b <= l + 1. (9) At radius zero it is exactly b <= a for a nontrivial module code with a <= |F|. (10) The zero code satisfies it whenever b <= a. (11) At full radius 1 <= delta a nontrivial module code satisfies it only for b <= max ((|F| + 1) / 2) (2 * l), so the predicate is not monotone in delta.",
+  "novelty": "IsCurveDecodable is the curve-decodability predicate that every degree-l proximity-gap bound in the pinned ArkLib is routed through, including the enrolled MCA milestones, but nothing in the library or in pq-theory says when it actually holds. Merged work characterises the error quantities built on top of it (mcaError for the univariate powers generator in PR 2229, foldingMcaError in PR 2215, the multilinear error in PR 2230) and leaves the predicate itself untouched. This gives its frontier in every parameter at once, with witnesses rather than bounds: the degree-0 case is pinned to Code.Lambda in both directions by a fibrewise count one way and a round-robin seed assignment the other; the zero-radius case is an if-and-only-if whose necessity is witnessed by a word that is zero on an a-subset and a nonzero codeword off it; and the full-radius barrier is witnessed by a half-and-half split of F, where root counting (card_le_of_curve_roots) pins any aligned curve to one of the two values and so caps alignment at max ((|F| + 1) / 2) (2 * l). That last law is what shows the predicate is not monotone in delta, which is the reason the library bounds cannot be extended past their radius by enlarging it.",
+  "limitations": "Parts 6 and 7 together give an if-and-only-if at l = 0 only under the stated attainment hypothesis: part 7 needs a word with L distinct delta-close codewords and either a = |F| or a far codeword, so it does not cover codes where the list size is never attained. Part 9 needs Nontrivial C and a <= |F| for necessity. Part 11 is an upper barrier on b, shown sharp only in the sense that both branches of the max are attained by the split witness; it does not claim every b below the barrier is achievable. The statement is about the predicate, not about mcaError, so it does not by itself improve any enrolled MCA bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Source of IsCurveDecodable, ModuleCode, Code.Lambda, Code.closeCodewordsRel, Code.relHammingDist and card_le_of_curve_roots; the statement uses only these pinned definitions."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2054",
+      "relationship": "Goyal-Guruswami, Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes: Definition 3.1 is the predicate characterised here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2229",
+      "relationship": "Closest merged work: the exact frontier of mcaError for the univariate powers generator, which is built on this predicate but does not characterise it."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened the pinned ArkLib proximity-gap layer for definitions no merged or open pq-theory PR had characterised, selected IsCurveDecodable, then derived each law and its witness and proved them in Lean against the pinned commit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, derived the laws and their witnesses and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-curve-decodable-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/arklib-curve-decodable-exact-frontier.json --lean"
+  }
+}
