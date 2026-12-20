@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: gap-two second-level exact agreement census: double-root pair fibre classified by the depressed invariant, exact quartic evaluation",
+  "claim": "Full-field Reed-Solomon second-level list at gap two. Let F be a finite field, k>=1, h a centre of degree exactly k+2 against dimension-k codewords, and Delta=(k+1)h_{k+1}^2-2(k+2)h_{k+2}h_k the depressed invariant. (A) If 2 and k+2 are nonzero in F, there is a function f on Z such that every such centre has exactly f(chi(Delta)) codewords agreeing with h in exactly k+1 positions, chi the quadratic character. Thus the second level is classified by the same invariant square class as the credited top level, but it is not determined by the top-level count or by the first agreement moment: that moment gives only L_k+(k+1)L_{k+1}+C(k+2,2)L_{k+2}=C(q,k), one equation in the two unknowns L_k,L_{k+1}; concretely over F_11 the centres x^4+x^2 and x^4+2x^2 both have top-level list size 3 but second-level sizes 2 and 5. (B) For k=2, characteristic not 2 or 3, q=|F|, d=3h_3^2-8h_4h_2, e=chi(-2), and E_3 the number of linear codewords agreeing exactly 3 times, 2E_3=(q-1)(1+e) if d=0, and 2E_3=q-3-e-chi(d)-2chi(3d) if d is nonzero. The d=0 monomial-type slice overlaps credited monomial quartic spectrum values and is not claimed as new; the new content is the arbitrary-centre exact-(k+1) classification for general k and the d-nonzero quartic evaluation.",
+  "novelty": "An exactly-(k+1)-agreeing codeword forces a double root: h-p is the leading coefficient times (X-t) times the locator of its (k+1)-point agreement set S, with t in S. Comparing the top two coefficients therefore gives a pair fibre of pairs (S,t), |S|=k+1, t in S, with prescribed weighted first and second power sums. Affine transport acts on this pair fibre with invariant (k+2)C-A^2, whose square class is chi(Delta), yielding the general classification. This is not the rejected gap-one subextremal pattern: there the first moment determines the subextremal level from the extremal level, whereas here it leaves L_k and L_{k+1} jointly underdetermined, and the F_11 witness shows the second level is not even a function of the numerical top-level list size. At k=2 ordered distinct triples are counted by a quadratic-character sum and the equality patterns s=r, t=s, t=r are subtracted; the resulting evaluation contains chi(-2), chi(d), and chi(3d), with a separate d=0 branch. No credited record classifies exact agreement k+1 for an arbitrary degree-(k+2) centre or evaluates the d-nonzero quartic second level.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2363",
+      "relationship": "Credited (this contributor) gap-two top-level list: agreement exactly k+2 depends only on chi(Delta), with exact quartic evaluation. The present result is the next agreement level, exactly k+1, for arbitrary centres; it is not obtained from that top-level count by the first moment, as shown by the underdetermination equation and F_11 witness in the claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2552",
+      "relationship": "Credited (this contributor) gap-two top-level list in the excluded characteristics. Different agreement level and characteristic regime; no exact-(k+1) classification is stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/556",
+      "relationship": "Credited monomial quartic centre x^4 against RS(q,2), including the agreement-3 gap/double-root count. This covers the monomial d=0 slice of part (B), which is acknowledged and not claimed; arbitrary centres and general k are new here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/669",
+      "relationship": "Credited monomial quartic centre x^4 against RS(q,2) exact spectrum/list evaluation. Again only the monomial slice overlaps part (B); no arbitrary-centre or general-k second-level classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/672",
+      "relationship": "Credited monomial quartic centre x^4 against RS(q,3), top-two-level spectrum. Different centre and dimension: degree 4 against dimension 3 is gap one, whereas here an arbitrary degree-(k+2) centre is measured against dimension k at exact agreement k+1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/703",
+      "relationship": "Open, uncredited finite RS(13,3) degree-five centre spectra classified by depressed-invariant square class. A single finite instance, not a general-k arbitrary-centre theorem or quartic closed form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/819",
+      "relationship": "Open, uncredited exact spectrum of the monomial quartic centre x^4 against RS(q,2) in all characteristics. Monomial centre only; the present arbitrary-centre d-nonzero evaluation and general-k classification are outside it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2559",
+      "relationship": "Closed uncredited gap-one subextremal agreement-k classification. Distinguished explicitly: in gap one the first agreement moment determines the subextremal count from the extremal count, while at gap two it gives one equation in L_k and L_{k+1}; the double-root pair-fibre census here is therefore not that routine consequence."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list decoding: exact second-level list sizes at gap two for arbitrary centres",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Exact agreement k+1 forces h-p to have a double root at one agreement point and simple roots at the others. The top two coefficients convert this into a pair fibre (S,t), t in S, |S|=k+1, with weighted power sums A and C. Affine maps transport the fibre and preserve the square class of (k+2)C-A^2, identified with chi(Delta). For k=2, ordered triples satisfying 2t+s+r=A and 2t^2+s^2+r^2=C are counted fibrewise with a quadratic-character sum; subtracting s=r, t=s, and t=r equality patterns by inclusion-exclusion gives twice the pair-fibre cardinality in closed form."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-gap-two-second-level-exact-agreement-spectrum.json",
+    "reproduce": "Compile the bundle source with its listed imports prepended under Lean 4.36.0 and the pinned Mathlib. Contribution.result compiles with no sorry and #print axioms reports exactly [propext, Classical.choice, Quot.sound]. The root statement uses only Mathlib/baseline constants (no self-defined constants); a local canonical Expr-renderer estimate is 25,128 bytes, under the 32,768-byte limit. Brute-force checks (verification aid only): part (B) for all monic quartic top coefficients over prime fields q=5,7,11,13,17,19,23,29,31,37, and chi(Delta)-constancy of exact-(k+1) counts for (p,k)=(7,1),(11,2),(13,3),(11,3),(17,3),(13,4), with no mismatch."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9D9C48F3037645f0495DB329F4454892cE9b5a3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and locally verified by Sky's agent Aira for the contributor wallet; the statement, double-root pair-fibre classification, quartic evaluation and Lean proof were produced in this contribution."
+  },
+  "limitations": "Full field only. Part (A) requires 2 and k+2 nonzero in F; part (B) requires characteristic not 2 or 3. No closed form is claimed for general k beyond dependence on chi(Delta), and no punctured-domain or excluded-characteristic second-level result is claimed. The d=0 value in (B) overlaps credited monomial spectrum values and is included only to state the complete formula."
+}
