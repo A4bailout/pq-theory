@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact quantum-comb ancilla-frame frontier: presented substates stay product, framed run is frame of run, outcome law scales by ancilla trace",
+  "claim": "For pinned VCVio Quantum.QuantumComb c : QuantumComb M alpha q (finite memory M), arbitrary query step Q, finite ancilla register R and arbitrary (possibly subnormalized) ancilla substate sigma: (1) at every slot i, the substate the framed comb c.frame R sigma presents against the framed query Q.frame R is exactly the product (c.stateAfterStep Q i).prod sigma, so the ancilla stays unentangled and untouched through all q queries; (2) operationally, (c.frame R sigma).run (Q.frame R) = (c.run Q).frame R as subinstruments, not only in distribution; (3) for every measurable-space structure on alpha, the framed outcome law is exactly ENNReal.ofReal sigma.matrix.trace.re times the original outcome law (c.run Q).outcomeMeasure c.init, so a trace-one ancilla changes nothing and a subnormalized ancilla scales every outcome weight by exactly its trace.",
+  "novelty": "Upstream VCVio defines QuantumComb.frame (ancilla framing of a comb) with no theorem about it, and proves outcomeMeasure_run_congr and the classical-comb outcome law for unframed combs; QuantumFoundations proves framing commutes with sequencing and that a framed subinstrument's outcome law depends only on the reduced input. No upstream or merged result states that a framed comb presents exact product substates at every slot, that its run is exactly the frame of the original run, or the exact ancilla-trace scaling of its outcome law for subnormalized ancillae. This is a cross-construction exact frontier (quantum comb, ancilla framing, outcome law) on the T1 ladder, distinct from the merged comb trace-loss accounting, budget iffs, group laws and support-check classifications.",
+  "prior_art": [
+    {
+      "reference": "VCVio 27feb655 Quantum/Oracle/Comb.lean: QuantumComb.frame (definition only), stateAfterStep, run, outcomeMeasure_run_congr, run_toComp",
+      "relationship": "Upstream defines ancilla framing and uses it in run_toComp but proves nothing about framed substates, framed runs or framed outcome laws; this result supplies exactly that frontier."
+    },
+    {
+      "reference": "QuantumFoundations 5ecbeec2 DSubInstrument.frame_bind, DSubInstrument.outcomeMeasure_frame, MatrixMap.amplify_kronecker, MatrixMap.traceRight_kronecker",
+      "relationship": "Single-subinstrument framing lemmas used as building blocks; the comb-level product invariant over all slots, run identity and trace scaling are new."
+    },
+    {
+      "reference": "Merged pq-theory t1-quantum-comb-trace-loss-exact-frontier (research tree)",
+      "relationship": "Per-slot trace-loss telescoping for an unframed comb against a trace-losing query step; no ancilla, framing, product substate or outcome-law scaling clause. This candidate is the complementary framing frontier."
+    },
+    {
+      "reference": "Open pq-theory #2583 adjoining-an-ancilla outcome-weight trace scaling",
+      "relationship": "General ancilla outcome-weight scaling without a quantum comb: no per-slot presented-substate product invariant and no framed-run identity. This candidate adds the comb-level framing frontier; only the trace-scaling consequence overlaps in spirit."
+    },
+    {
+      "reference": "Same-account pq-theory #2802 ContinuationBudget (credited), #2809 sequentialize-budget (judging), #3006 classical-phase-address-frontier (judging)",
+      "relationship": "Budget accounting and classical-phase table visibility; no comb or ancilla clause."
+    }
+  ],
+  "research_direction": "Summit T1 QROM: exact quantum-comb ancilla-frame frontier over pinned VCVio (product presented substates, framed run identity, ancilla-trace outcome scaling)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "title": "VCVio Quantum/Oracle/Comb.lean at Wave 2 pin 27feb655: QuantumComb.frame, stateAfterStep, run",
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Comb.lean",
+        "relationship": "Pinned upstream anchor declarations; the comb ancilla framing whose presented substates, run and outcome law are classified.",
+        "priority_evidence": "Read at the pinned checkout 2026-12-21: QuantumComb.frame is defined (init prod, framed steps/final) with no theorem about it anywhere in the file; run_toComp uses it without a framing frontier."
+      },
+      {
+        "title": "QuantumFoundations QuantumFoundations/DSubInstrument/Observe.lean at pin 5ecbeec2: DSubInstrument.outcomeMeasure_frame",
+        "authors": [
+          "lean-crypto-foundations"
+        ],
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/DSubInstrument/Observe.lean",
+        "relationship": "Pinned upstream framing outcome-law lemma used to derive the exact ancilla-trace scaling at comb level.",
+        "priority_evidence": "Read at the pinned checkout 2026-12-21: outcomeMeasure_frame identifies a framed subinstrument's law with the reduced-input law; no comb-level product invariant or trace scaling is stated."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-21: pq-theory research tree 1392 paths (not truncated), ancilla/frame slug hits zero, comb only merged t1-quantum-comb-trace-loss-exact-frontier (distinguished in prior_art) plus unrelated rs-affine-combiner, interleave only Reed-Solomon interleaved slugs; GitHub issue and code search on MuncleUscles/pq-theory: QuantumComb, stateAfterStep, combQuery, interleaveComp, ancilla frame, comb frame, QuantumComb.frame all total 0. Pinned VCVio 27feb655 Comb.lean read in local checkout: QuantumComb.frame is a bare definition with no following theorem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantum-comb-ancilla-frame-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantum-comb-ancilla-frame-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD56F4FF59aDc02f38B6C28fA769EDBbc23607D37",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the quantum-comb ancilla-frame family after the three-gate check (avoiding the occupied classical-randomized, budget-iff, classical-phase, compressed-oracle, group-law and support-check families), formulated the anchored three-clause exact frontier over pinned VCVio QuantumComb.frame with zero self-defined wrappers in the root statement, and assembled the proof by slot induction from amplify_kronecker, interleave induction from frame_bind, and outcomeMeasure_frame with the partial-trace-of-product identity. AI assistance used for search, drafting and proof assembly."
+  },
+  "limitations": "Finite memory and ancilla registers; the framed query step is Q.frame R (the ancilla is not queried); equality in (2) is of subinstruments and in (3) of outcome measures for every measurable-space structure, with no distinguishing-advantage or query-bound claim. Anchored source compiled locally against pinned VCVio 27feb655 / QuantumFoundations 5ecbeec2 (Lean 4.36.0 --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound); hosted Lean is the deciding check."
+}
