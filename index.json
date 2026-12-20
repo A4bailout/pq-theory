@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2.5: sponge aligned-probe rate-interval exact frontier - interval suppression iff q>=2 and width<r, joint min-max spectrum",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2563-033e8f1b1bed-b7f2091b0bbc.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600405365",
-      "updatedAt": "2026-12-20T09:51:22.170Z",
+      "updatedAt": "2026-12-20T09:51:26.743Z",
       "commentId": 7872042121,
       "githubAuthorId": 280397649,
       "prCreatedAt": "2026-12-19T18:03:06Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T09:51:26.743Z"
     },
     {
       "id": "pr-2574-c0c3cafa0906-5d7d07975248",
