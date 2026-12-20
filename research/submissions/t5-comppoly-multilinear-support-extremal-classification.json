@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly multilinear support extremal classification - support at least (|F|-1)^n, equality iff scalar product of affine factors (formal)",
+  "claim": "Summit T5 multilinear support extremal classification over the pinned CompPoly coefficient representation (MlSupportExtremal.result): for every finite field F, every n, and every nonzero p : CompPoly.CMlPolynomial F n, the support of p on the full grid F^n (points x with CMlPolynomial.eval p (Vector.ofFn x) != 0) has at least (|F|-1)^n points; equality holds only if p is a nonzero scalar multiple of a product of one affine factor per variable, eval p x = c * prod_i (x i - a i) with c != 0; and for every a : Fin n -> F such an extremal polynomial exists with eval exactly prod_i (x i - a i) and support exactly (|F|-1)^n. Hence a nonzero multilinear polynomial vanishes on at most |F|^n - (|F|-1)^n grid points, the Schwartz-Zippel bound for individual degree 1 is sharp, and its extremals are exactly the scalar affine-factor products: the exact equality classification for the multilinear (sumcheck/BaseFold) grid-agreement frontier.",
+  "novelty": "New structural family for the T5 multilinear/sumcheck ladder: the exact equality classification of extremal multilinear support, anchored in the pinned CompPoly CMlPolynomial.eval declaration (CompPoly@ab99722d), not a census, helper, parameter variant, or readout combination. Three-gate search 2026-12-20: research slug unoccupied, bricks multilinear slugs only t5-multilinear-mca-error-exact-frontier, GitHub PR search CMlPolynomial/evalMle/monoToLagrange 0 hits and multilinear extremal/equality classification 0 hits. The nearest prior work proves only the support lower bound with attainment (degree-capped form) or bivariate locator equality; neither classifies the extremals in n variables, and neither is stated over the pinned CompPoly representation. The proof classifies equality by splitting p = A + X0*B in the first variable, forcing B extremal and A to vanish off supp B, then forcing the ratio A/B constant by applying the support bound to A - lambda*B, whose support would otherwise be a proper subset of supp B.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/526",
+      "relationship": "Closed degree-capped multilinear support bound: nonzero degree-at-most-d multilinear support at least (q-1)^d q^(m-d), attained by a coordinate product. It proves the bound and one attainment example only, with no equality classification and no pinned CompPoly anchor; this claim classifies all extremals at d=n over CMlPolynomial.eval and constructs extremals for every shift vector a."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/475",
+      "relationship": "Closed bivariate Alon-Furedi zero budget on A x B with equality iff locator product. That is two variables with total-degree (d1,d2) caps; this claim is n-variable individual-degree-1 (multilinear) support on the full grid F^n with the product-of-affine-factors classification in every dimension."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2319",
+      "relationship": "Open multilinear folding support frontier: nonzero weights of the Lagrange/folding basis are exactly 2^(non-Boolean coords). That counts basis weights at one point; this claim bounds and classifies the support of an arbitrary nonzero multilinear polynomial over the whole grid."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2399",
+      "relationship": "Closed eq-generator zero-evasion frontier with max error 1-(1-1/|F|)^k attained at a delta table. That is a single generator/table error quantity; this claim is the support bound for every nonzero multilinear polynomial together with the full extremal classification."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity / multilinear sumcheck-BaseFold grid agreement: Schwartz-Zippel sharpness and extremal classification",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Multilinear/Basic.lean",
+        "title": "Pinned CompPoly Multilinear.Basic at ab99722d",
+        "relationship": "Defines CMlPolynomial, CMlPolynomial.eval, evalHornerStep and eval_add/eval_smul/eval_horner_eq_eval used for the first-variable split p = A + X0*B; the support bound and extremal classification proved here are not stated there.",
+        "priority_evidence": "Upstream proves evaluation identities and zeta/Mobius transform equivalence for the coefficient and hypercube representations; it does not state any grid-support lower bound, Schwartz-Zippel sharpness, or extremal classification for CMlPolynomial.eval.",
+        "authors": [
+          "CompPoly contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Multilinear polynomials are the sumcheck/BaseFold objects whose grid agreement drives T5 proximity soundness; individual degree 1 gives the sharp support floor (|F|-1)^n, and classifying equality identifies exactly the affine-factor products that a proximity tester cannot distinguish from the extremal error rate."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-comppoly-multilinear-support-extremal-classification.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-comppoly-multilinear-support-extremal-classification.json --lean. Locally verified 2026-12-20 Lean 4.36.0, imports as listed in the artifact, assembled lean --trust=0 exit 0; #print axioms MlSupportExtremal.result = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide/decide; fully explicit (pp.all) statement rendering 11,086 B, well under the 32,768 B audit limit; triviality self-check 0/3 root parts (bound, classification, attainment are universally quantified statements no fixed tactic closes)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8E1c15F099CD4Ad1Ae93d7467911023f446414C3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected multilinear support extremal classification after three-gate slug/bricks/PR search showed CMlPolynomial unoccupied on pq-theory; formalized the first-variable split over pinned CompPoly CMlPolynomial.eval, the support floor (|F|-1)^n by induction, equality classification via ratio constancy from the support bound applied to A - lambda*B, and extremal construction for every shift vector; verified locally lean --trust=0 with #print axioms and pp.all rendering."
+  },
+  "limitations": "Full-grid support over a finite field only: it does not bound MCA error or list size for Reed-Solomon codes directly, and the classification is for individual degree at most 1 in each variable (the CMlPolynomial representation), not arbitrary total degree."
+}
