@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: FRI domain inseparability exact frontier - multiplicative X^(p^e m)-1 derivative, multiplicity and encoding collapse (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2483-26721c9e2a07-267fff19a9d1.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50579623762",
-      "updatedAt": "2026-12-20T06:28:20.148Z",
+      "updatedAt": "2026-12-20T06:28:24.613Z",
       "commentId": 7881501327,
       "githubAuthorId": 284278770,
       "prCreatedAt": "2026-12-19T13:53:34Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T06:28:24.613Z"
     },
     {
       "id": "pr-2510-b2bdaf335121-6ce37ea63904",
