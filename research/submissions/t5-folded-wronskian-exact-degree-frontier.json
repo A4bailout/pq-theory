@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark 1.3"
+    },
+    "contributions": "tanyinan66 contributes the determinant end-coefficient extraction, Vandermonde classification and Lean formalization (model Muse Spark 1.3, harness Muse).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA6bB1818158111D2d5EC0aB2A8f9Cb8af850613A"
+  },
+  "claim": "FoldWron.result proves the exact two-ended degree frontier for the pinned ArkLib folded Wronskian Polynomial.foldedWronskian (ArkLib@08dd9464), the Guruswami-Kopparty linear-independence certificate behind subspace designs for T5 correlated agreement. For every field F, every omega in F and every family P of nonzero polynomials: (1) the coefficient at the sum of the degrees is exactly the product of the leading coefficients times the Vandermonde product of the values omega^(P j).natDegree; (2) hence the Wronskian degree equals the sum of the degrees if and only if those values are pairwise distinct or the degree sum is zero, refining the pinned degree bound sigma*k to an exact degree; (3) dually the coefficient at the sum of the trailing degrees is exactly the product of the trailing coefficients times the Vandermonde product of omega^(P j).natTrailingDegree; (4) distinct trailing values force the trailing degree to equal the sum; (5) a trailing collision makes that coefficient vanish and pushes the trailing degree strictly above the sum unless the Wronskian is zero. No finiteness, primitivity or degree hypotheses. Root statement fully inlined over baseline declarations only; no candidate-defined declarations, notation, or imports in source.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-folded-wronskian-exact-degree-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/t5-folded-wronskian-exact-degree-frontier.json --lean. Selected theorem FoldWron.result."
+  },
+  "kind": "lemma",
+  "limitations": "Exact coefficients are at the two ends (sum of degrees, sum of trailing degrees) only; no formula for interior coefficients or for the root set is claimed. Polynomials must be nonzero so leading and trailing coefficients are defined and nonzero. The degree iff carries the explicit zero degree-sum exception, where constant families have degree zero regardless of collisions.",
+  "novelty": "Dedup rechecked 2026-12-20: slug t5-folded-wronskian-exact-degree-frontier absent from the 636 pq-theory research submissions; bricks index (3820 bricks, 626 pq-theory, generated 2026-12-20T09:01Z) queries foldedWronskian, Wronskian, Moore, natTrailingDegree and trailingCoeff all return 0 matches; GitHub search of pq-theory PRs for foldedWronskian returns 0 and for Wronskian returns 4 closed PRs, none on the pinned Polynomial.foldedWronskian degree. Nearest neighbours distinguished: FRS Wronskian pinning budget #1670 bounds folded Reed-Solomon block budgets, and Wronskian ramification #1269 bounds list planes; neither computes a coefficient or exact degree of the ArkLib folded Wronskian. The pinned ArkLib file itself proves only the degree bound sigma*k and the nonzero-iff-linearly-independent criterion under finiteness and primitivity hypotheses; the exact top and bottom coefficients, the degree iff with its zero-sum exception, and the trailing-degree dichotomy with no hypotheses are new here. This is not a Reed-Solomon channel unique-decoding reformulation: the object is the subspace-design Wronskian determinant itself.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1670",
+      "relationship": "FRS Wronskian pinning budget: block budget and root bound for folded Reed-Solomon pinning. Here the exact top/bottom coefficients and degree iff of the pinned ArkLib folded Wronskian itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1269",
+      "relationship": "Wronskian ramification frontier 2k-4 for Reed-Solomon list planes. Here a determinant coefficient classification over every field with no list or plane object."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/FoldedWronskian.lean",
+      "relationship": "Pinned definition and prior lemmas: degree bound sigma*k and nonzero iff linearly independent under finiteness/primitivity. This result adds the exact end coefficients and degree/trailing frontier with no extra hypotheses."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Each entry P j (omega^i X) has top coefficient leadingCoeff (P j) * (omega^(deg P j))^i and bottom coefficient trailingCoeff (P j) * (omega^(trailingDeg P j))^i. In the Leibniz expansion every product has degree at most the degree sum and vanishes below the trailing sum, with equality at either end only for the end coefficients, so both end coefficients of the determinant are determinants of scaled Vandermonde matrices. Vandermonde vanishing is exactly a collision of the omega powers, giving the degree iff (with the zero-sum exception) and the trailing dichotomy. Local Lean 4.36 --trust=0 with an isomorphic foldedWronskian stub: exit 0, no warnings, axioms propext/Classical.choice/Quot.sound, pp.all root type 16316 B. Dedup 2026-12-20 as in novelty.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "priority_evidence": "Pinned ArkLib@08dd9464 file checked 2026-12-20.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/FoldedWronskian.lean",
+        "relationship": "Pinned folded Wronskian definition, degree bound and independence criterion; exact end coefficients are new here.",
+        "title": "ArkLib FoldedWronskian (pinned)"
+      }
+    ]
+  },
+  "research_direction": "T5 subspace-design correlated agreement: exact degree and trailing degree of the ArkLib folded Wronskian certificate.",
+  "schema_version": 3,
+  "title": "Summit T5: ArkLib folded Wronskian exact two-ended degree frontier: Vandermonde top/bottom coefficients, degree iff distinct omega powers (formal)"
+}
