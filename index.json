@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "T5 exact collision maximum for ArkLib evalTuple: (min d |F|)^|iota|, sharp iff d <= |F|",
       "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Polynomial.natDegree SetLike.instMembership Polynomial.evalTuple NPow.toPow Monoid.toNPow Min.min Field Polynomial lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2703-445a6329d7f0-be1808667f75.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50628685467",
-      "updatedAt": "2026-12-20T16:02:03.893Z",
+      "updatedAt": "2026-12-20T16:02:09.220Z",
       "commentId": 7881569553,
       "githubAuthorId": 343654245,
       "prCreatedAt": "2026-12-20T06:00:58Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T16:02:09.220Z"
     },
     {
       "id": "pr-2594-68f28349e919-e42699fc3d6c",
