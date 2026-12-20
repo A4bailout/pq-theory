@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 bind-lossless exact frontier: composite lossless iff first lossless and continuations lossless on branch ranges",
+  "claim": "Lean 4.36, theorem BLB.result, imports [QuantumFoundations.DSubInstrument] (QuantumFoundations pinned 5ecbeec2 in pq-theory Policy v7, Mathlib fc4f59e5). Summit T1 reusable compressed-oracle library exact frontier for sequencing dependent subinstruments, anchored in the pinned upstream declarations Quantum.DSubInstrument.bind, Quantum.DSubInstrument.Lossless, Quantum.DSubInstrument.branch and Quantum.MatrixMap.familyTrace, all appearing in the root statement itself. Proved for every finite input register A, arbitrary outcome types iota and kappa, outcome-dependent output registers B i and C c, every dependent subinstrument p and every family of continuations k: (p.bind k).Lossless if and only if p.Lossless and, for every outcome i and every input rho, familyTrace (k i).branch (p.branch i rho) = (p.branch i rho).trace. Upstream proves only the sufficient direction under the stronger hypothesis that every k i is lossless on all inputs; that hypothesis is not necessary, because a continuation may lose trace outside the range of its branch without the composite losing any. The range-restricted condition is therefore the exact frontier, with no finiteness assumption on outcome types.",
+  "novelty": "Search log 2026-12-20: GitHub search API over MuncleUscles/pq-theory PRs (open+closed): 'lossless bind' 0, 'DSubInstrument Lossless' 0, 'familyTrace lossless' 0, 'bind lossless frontier' 0, 'range lossless instrument' 0 (broad 'lossless' 21 and 'subinstrument' 1 are QROM probability/RS agreement results, none about instrument sequencing); credited research submissions 588 (git trees API, truncated=False) with no lossless/instrument/familytrace/sequencing slug (bind slugs are Merkle binding); bricks pq-theory 583, 'DSubInstrument' and 'familyTrace' matchedCount 0, 'lossless' 5 matches are RS agreement and QROM unqueried results. Chosen because Policy v7 restricts pq-theory to T1/T2/T5 summit work and dependent subinstruments are the pinned QuantumFoundations semantic model for the T1 compressed-oracle library: upstream DSubInstrument.Lossless.bind assumes every continuation is globally lossless, and no upstream or credited result characterizes when a composite is lossless. This is the complete exact frontier for sequencing losslessness, not a one-sided bound, census or helper lemma, and is structurally disjoint from the Kraus-rank and subsystem-splitting reserves (no Kraus number, Choi rank, register splitting, distribution or hash quantity appears).",
+  "prior_art": [
+    {
+      "reference": "research/submissions credited slugs (research branch, 588 submissions, git trees API truncated=False)",
+      "relationship": "No lossless, instrument, familytrace or sequencing slug; the five bind slugs are Merkle/path binding results. No credited result states a losslessness criterion for sequencing subinstruments."
+    },
+    {
+      "reference": "bricks pq-theory index (583 bricks, live)",
+      "relationship": "'DSubInstrument' and 'familyTrace' matchedCount both 0; 'lossless' matchedCount 5, namely RS lossless agreement and QROM unqueried collision/preimage results, none about instruments."
+    },
+    {
+      "reference": "QuantumFoundations.DSubInstrument (pinned 5ecbeec2)",
+      "relationship": "Upstream anchors: DSubInstrument.bind, DSubInstrument.Lossless, DSubInstrument.branch, MatrixMap.familyTrace, familyTrace_bind, Lossless.bind. The pinned library proves sequencing globally lossless continuations is lossless, but states no converse and no range-restricted criterion; global losslessness of continuations is in fact not necessary."
+    },
+    {
+      "reference": "own reserve117 kraus-rank-choi and reserve114 subsystem-register-splitting reserves (pq-theory)",
+      "relationship": "Kraus operator count versus Choi rank, and register factorization cardinality respectively. Different structure here: trace loss under sequencing of dependent subinstruments, with no Kraus number, Choi matrix or register splitting."
+    }
+  ],
+  "research_direction": "Summit T1 reusable compressed-oracle library: exact bind-losslessness frontier, range-restricted continuation condition.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "2026-12-20: GitHub PR search open+closed 'lossless bind' 0, 'DSubInstrument Lossless' 0, 'familyTrace lossless' 0, 'bind lossless frontier' 0, 'range lossless instrument' 0; credited submissions 588 via git trees API (truncated=False, no lossless/instrument slug); bricks 583 matchedCount 0 on DSubInstrument/familyTrace; Policy v7 T1 scope, QuantumFoundations exact pin 5ecbeec2 and Mathlib fc4f59e5 verified locally; QuantumFoundations.DSubInstrument is in the verifier build set: VCVio.Quantum.Comp.Hybrid at the VCVio pin 27feb655 public-imports QuantumFoundations.SubInstrument, which at QuantumFoundations pin 5ecbeec2 public-imports QuantumFoundations.DSubInstrument, and merged pq-theory artifacts import that Hybrid module (21 measured 2026-12-19/20 for reserve117); DSubInstrument and its dependency oleans compiled locally from the pinned sources."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bind-lossless-range-exact-frontier.json",
+    "reproduce": "Run the pinned verifier on BLB.result; locally Lean 4.36.0 lean --trust=0 with import QuantumFoundations.DSubInstrument (QuantumFoundations 5ecbeec2 and Mathlib fc4f59e5 oleans compiled from pinned source) plus BLB.lean verbatim exits 0 with zero warnings and #print axioms BLB.result = propext, Classical.choice, Quot.sound; pnp check (pin 6789310) estimated statement bytes in REPORT.md. Re-run pnp check and the three-gate duplicate check before claiming."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7de76c3407C7f6Cc84D608Ef08e036635946FfC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent screened credited and open prior art, found the T1 bind-losslessness frontier, and wrote the proof."
+  },
+  "limitations": "Formalized exactly as stated: for finite input register A, arbitrary outcome types and outcome-dependent finite output registers, every dependent subinstrument p and continuations k, (p.bind k).Lossless iff p.Lossless and every continuation loses no trace on the range of its branch, for all inputs rho. Not formalized: a counterexample showing global losslessness of continuations is not necessary is described in prose only, and no claim is made about concrete oracle simulations or scheme security. Within the stated subinstrument model the sequencing-losslessness classification is complete."
+}
