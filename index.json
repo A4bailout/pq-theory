@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: exact weighted-moment dual frontier for Reed-Solomon codes (formal)",
       "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Polynomial.natDegree Polynomial.eval Pi.instFintype Semiring.toAddCommMonoid Distrib.toMul MulZeroClass.toZero NPow.toPow Monoid.toNPow Semiring.toMonoid Field lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2803-5ce815bc3f43-ba699ec6737b.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T21:14:58.773Z",
+      "updatedAt": "2026-12-20T21:15:03.969Z",
       "commentId": 7885875999,
       "githubAuthorId": 280219669,
       "prCreatedAt": "2026-12-20T11:31:10Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T21:15:03.969Z"
     },
     {
       "id": "pr-2802-19a09cc7e681-1d3ec65dc4cb",
