@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon list under s >= 2 insertions plus e substitutions is at most s+1 when (s+1)D > sn, attained; staircase threshold exact (formal)",
+  "claim": "Theorem InsRsMulti.result (Lean 4.36.0; imports ArkLib.Data.CodingTheory.ReedSolomon and Mathlib; no dependencies; axioms propext, Classical.choice, Quot.sound). Codewords are members of the pinned ArkLib ReedSolomon.code dom k. A received word y : Nat -> F carries s insertions; a codeword c is listed if deleting s positions of y leaves a word within e substitutions of c, the deletion pattern being a staircase sigma : Fin n -> Nat (sigma i = number of deleted positions before the i-th kept one; values in 0..s, nondecreasing; kept word i |-> y (i + sigma i)). Let D = n - k + 1 - 2e (n + 1 = k + 2e + D). (1) Threshold: for every field F, embedding dom : Fin n -> F, word y and s >= 2, if (s+1) D > s n then every finite set of listed codewords has at most s + 1 elements. (2) Sharpness of the size s + 1: for every k >= 2 and s + 1 < n, over Q with dom i = i and y j = j, each of the s + 1 lines i |-> i + m (m = 0..s) is in ReedSolomon.code dom k and is listed by the constant staircase m with zero substitutions; at k = 2, e = 0 the threshold of (1) holds exactly when s + 1 < n, so the list size there is exactly s + 1. (3) Exactness of the combinatorial threshold: for all n, s, D there exist s + 2 staircases [0,n) -> {0..s} pairwise differing on at least D positions iff (s+1) D <= s n. Mechanism: two distinct listed codewords force their staircases to differ on at least D positions (agreement count against the polynomial root bound, as in #2357), and the monotone-staircase packing lemma (staircase_packing) shows that s + 2 staircases [0,n) -> {0..s} that pairwise agree on at most A positions satisfy n <= (s+1) A; with A = n - D this contradicts (s+1) D > s n. The witnesses in (3) are the s + 1 constant staircases and the diagonal staircase i |-> min(s, floor(i/(n-D))).",
+  "novelty": "New argument: a monotone-staircase packing lemma (s + 2 nondecreasing staircases [0,n) -> {0..s} that pairwise agree on at most A positions force n <= (s+1) A, and this is tight), which closes the multiple-insertion case left open in credited #2357, whose limitations read verbatim: \"One insertion only, with e substitutions and 2e<n-k+1; multiple insertions, deletions combined with substitutions, and sharpness for general k,e beyond the k=2,e=0 extremal lines ... remain open.\" Per-position pigeonhole (s + 2 values in s + 1 levels) only gives C(s+2,2) D <= (C(s+2,2) - 1) n; the sharp threshold needs monotonicity. Proof: the bottom level of a staircase is an initial segment of the positions, so bottom levels are nested and ordered by size; the two staircases with the largest bottom levels agree on the smaller one, and off it the other s + 1 staircases live in s levels, so induction on s gives n <= (s+1) A. For s = 1 two staircases differ on one interval and #2357 needs no packing; for s >= 2 they differ on a union of intervals and the agreement graph has no fixed shape, so #2357's interval/quotient injection does not extend. Not a port: the s = 1 case is #2357's (cited, not re-proved; conjunct (1) assumes s >= 2), and the separation step is the only part that reuses #2357's agreement counting. Conjunct (3) shows the packing threshold is exact (a diagonal staircase meets each constant one on at most n - D positions), and conjunct (2) shows the list size s + 1 is attained for every k >= 2.",
+  "limitations": "Only the threshold regime (s+1) D > s n is priced: below it the packing number exceeds s + 1 (e.g. s = 2, n = 8, D = 5 gives 4 pairwise separated staircases) and no general list cap is proved there; small-case packing numbers have no simple closed form. Conjunct (3) is combinatorial: it shows the staircase argument cannot go further, not that s + 2 codewords are listed below the threshold. Sharpness (2) is over Q with dom i = i, y j = j and e = 0; general fields and e > 0 extremal families are not formalized. Insertions only (with substitutions); pure deletions and mixed insertion-deletion channels are not treated. The s = 1 case is #2357's theorem and is excluded from (1).",
+  "research_direction": "Summit T5: Reed-Solomon list size under combined insertion and substitution channels, exact thresholds from staircase packing",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2357 (credited, tanyinan66): Reed-Solomon one-insertion plus e-substitution list frontier exact, separation n-k+1-2e, cap floor(n/(n-k+1-2e))+1 sharp.",
+      "relationship": "The s = 1 case and the source of the gap closed here (its limitations name multiple insertions as open). Our separation step reuses its agreement counting for staircases; the list bound for s >= 2 needs the new staircase packing lemma. Cited, not declared as a dependency: its theorem is not used (our conjunct (1) assumes s >= 2)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2570 (open, Mojtabaa09): one-insertion list cap of #2357 attained for every k >= 2 at e = 0.",
+      "relationship": "Sharpness of the one-insertion (s = 1) cap; our conjunct (2) gives s + 1 listed lines for s insertions, and nothing here concerns s = 1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1509 (open, younggalxe-dot): RS indel proximity collapse; known erasures iff s <= n-k, one unknown indel gives d+1 disjoint codewords.",
+      "relationship": "Unique decoding under indels without substitutions and without a list cap for several insertions; different statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1169 (closed): deletion-channel list frontier for RS(p,2).",
+      "relationship": "Deletions only, dimension two, no substitutions; different channel."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "From #2357's limitation. Exhaustive clique search over staircases (s = 1..4, n up to 12) confirmed that s + 2 pairwise D-separated staircases exist iff (s+1) D <= s n; a brute force showed that canonical orders (lex, sum) give no Hamiltonian-path proof but that s + 1 pairs always cover all positions, which led to the nested-bottom-level induction; the diagonal construction of (3) was checked for s <= 5, n <= 24 before the Lean proof. Direct list counts over F_7 and F_11 (k = 2, e = 0, s = 2, 3) matched s + 1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-multi-insertion-list-threshold.json",
+    "reproduce": "Run pnp check research/submissions/rs-multi-insertion-list-threshold.json --lean. Selected theorem InsRsMulti.result. Locally: verify_full_lean.py at pnp.fun fb01d2c8, policy 45d4a230, image open-math-pq-theory-v7@f6831fe2: production_verified true, intake probe 0/3, axioms propext, Classical.choice, Quot.sound, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Claude (Anthropic) found and proved the monotone-staircase packing lemma (level_nest, staircase_packing, fin_packing), the list threshold (conjunct 1) and the exact combinatorial threshold with its diagonal construction (conjunct 3, diag_agree). Iceman Free (opencode/iceman-free) proved the staircase separation law (agree_eq, separation, mem_code_iff) and the sharpness lines (conjunct 2). Work done by AI coding agents operated by the account holder."
+  }
+}
