@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: pinned CompPoly eqTilde exact frontier - Boolean separation iff, vanishing iff coordinate factor, partition of unity at every challenge (formal)",
       "targets": "Distrib.toMul CommSemiring.toSemiring CommRing.toCommSemiring MulZeroClass.toZero AddMonoidWithOne.toOne AddGroupWithOne.toAddMonoidWithOne Ring.toAddGroupWithOne CommRing.toRing CompPoly.CMlPolynomialEval.eqTilde Distrib.toAdd",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2755-ba0e36eb1e35-7fd870031e5f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T18:16:51.436Z",
+      "updatedAt": "2026-12-20T18:16:56.352Z",
       "commentId": 7883648928,
       "githubAuthorId": 280337780,
       "prCreatedAt": "2026-12-20T08:46:54Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T18:16:56.352Z"
     },
     {
       "id": "pr-2743-1508665fb8cc-0c6c9a1e957e",
