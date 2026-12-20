@@ -14,13 +14,15 @@
       "verification": "verified",
       "title": "Summit T5: dimension-one RS correlated agreement: at most 2n-4a+6 close seeds on 3a-2 <= n <= 4a-4 (a >= 5), attained, jump at 4a-3, fails for a = 4 (formal)",
       "targets": "SetLike.instMembership Distrib.toAdd CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Distrib.toMul AddMonoidWithOne.toNatCast AddGroupWithOne.toAddMonoidWithOne Ring.toAddGroupWithOne DivisionRing.toRing",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-2510-b2bdaf335121-6ce37ea63904"
+      ],
       "report": "reports/pr-2773-49f1a24a99bb-559f6c8c1097.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50664995886",
-      "updatedAt": "2026-12-20T19:15:47.022Z",
+      "updatedAt": "2026-12-20T19:15:51.505Z",
       "commentId": 7884288767,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-20T09:30:59Z",
