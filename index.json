@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "pr-2526-0682e3aee639-76b9d06c713c",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 2526,
+      "head": "0682e3aee6398ec4ca122a80c1e4920e053ac7b7",
+      "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
+      "title": "Submission PR #2526",
+      "status": "verifying",
+      "points": "0",
+      "impact": null,
+      "dependencies": [],
+      "report": "reports/pr-2526-0682e3aee639-76b9d06c713c.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50588188852",
+      "updatedAt": "2026-12-20T07:14:17.374Z",
+      "commentId": 7869796562,
+      "githubAuthorId": 343934440,
+      "prCreatedAt": "2026-12-19T15:36:43Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-2512-97b8af6d5f9f-8b4156309c5c",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
