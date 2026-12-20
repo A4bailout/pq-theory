@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1: VCVio IndexedChain injective/surjective exact frontier over all windows (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2445-2c838aa430de-9b1601b4ecbb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50467102103",
-      "updatedAt": "2026-12-20T02:06:37.875Z",
+      "updatedAt": "2026-12-20T02:06:42.330Z",
       "commentId": 7866752756,
       "githubAuthorId": 282220552,
       "prCreatedAt": "2026-12-19T12:05:44Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T02:06:42.330Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
