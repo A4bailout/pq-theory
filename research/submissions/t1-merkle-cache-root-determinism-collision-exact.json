@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Merkle cache-chain root determinism and distinct-leaf collision extraction exact frontier (formal)",
+  "claim": "One theorem, Contribution.merkle_cache_root_determinism_collision_exact, over the pinned VCVio Merkle extraction kernel (MerkleTreeExtractability.ChainInCache / NodeQueryModel, Wave 2 VCVio@27feb655), for an arbitrary skeleton, address key and shared random-oracle cache. Two exact statements. (1) Root determinism: for a fixed leaf index, authentication proof and leaf, any two roots certified by ChainInCache in the same cache are equal, so a cache chain determines its root uniquely. (2) Collision extraction: if two distinct leaves reach the same root through ChainInCache at the same index in the same cache, then some address a and two distinct child pairs x1 != x2 have cache (model.mkQuery a x1) = cache (model.mkQuery a x2) = some r, an explicit same-address cache collision. Together these pin the deterministic boundary of the extraction kernel: one cache and one opening certify at most one root, and binding failure for distinct leaves is always witnessed by a concrete collision entry already present in the cache.",
+  "novelty": "GitHub search on pq-theory for ChainInCache, BatchProofEvaluatesInCache and CacheAddsValue returns zero PRs, and code search for ChainInCache on the research branch returns zero hits: the pinned extraction-kernel cache-chain surface is untouched. Upstream defines ChainInCache and proves monotonicity under cache extension, support-to-chain for the putative-root computation, and a disagreement reduction; it has no root-uniqueness statement and no distinct-leaf same-root collision extraction. The adjacent open PR #2867 concerns one-slot cache repair through leaf writes on addressed paths, a different surface. Avoids the merit-rejected binary-Merkle-forest and ITSR-transcript families.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/ExtractionKernel.lean",
+      "relationship": "Pinned Wave 2 VCVio deterministic Merkle extraction kernel: NodeQueryModel, ChainInCache, CacheAddsValue, monotonicity and disagreement reduction. No root determinism or distinct-leaf collision extraction there."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM reusable library: exact root determinism and collision extraction for the pinned VCVio Merkle extraction kernel cache chain.",
+  "provenance": {
+    "discovery_basis": "Read pq-theory Wave 2 policy/AGENTS (T1 leanXMSS QROM ladder incl. Merkle multi-extractability rungs). Searched pq-theory PRs for ChainInCache / BatchProofEvaluatesInCache / CacheAddsValue / merkle extractability cache (zero exact-name hits; adjacent #2867 leaf-write cache repair only) and code search ChainInCache (zero). Proved determinism by induction on the leaf index and collision extraction by descending to the first level where the two chains' child pairs differ. Limits: search-API title/body matching, not every PR body read in full; local VCVio checkout is an ancestor of the pin and ExtractionKernel.lean is byte-identical between local HEAD and pin 27feb655 (git diff empty), but transitive dependencies were compiled at local versions, so pin-exact gate verification still required before signing.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "VCVio@27feb655 is the pq-theory Wave 2 Policy v7 pin; ExtractionKernel is expose-public, so ChainInCache/NodeQueryModel unfold downstream exactly as in the pinned source.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/ExtractionKernel.lean",
+        "relationship": "Definitions NodeQueryModel and ChainInCache used directly in the root statement; determinism and collision extraction proved here.",
+        "title": "VCVio MerkleTree ExtractionKernel at the pinned Wave 2 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-cache-root-determinism-collision-exact.json",
+    "reproduce": "Lean 4.36.0; compile the bundle source with import VCVio.CryptoFoundations.MerkleTree.ExtractionKernel, lake env lean --trust=0 exits 0 and #print axioms Contribution.merkle_cache_root_determinism_collision_exact reports only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I checked the Wave 2 pq-theory policy and open/merged work, found the pinned VCVio ChainInCache extraction-kernel surface untouched, and formalized root determinism plus explicit same-address collision extraction for distinct leaves reaching one root."
+  },
+  "limitations": "This characterizes the deterministic cache-chain relation of the pinned extraction kernel only; it proves no probability bound, no multi-extractability statement and no leanXMSS security statement by itself. The collision witness is a pair of distinct child pairs at one address with equal cached response; it does not bound how often such collisions occur."
+}
