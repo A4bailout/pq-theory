@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: label-preserving approximation of the truncated compressed oracle has exact constant 6 - exact frontier",
+  "claim": "Exact constant frontier for label-preserving approximation of the pinned VCVio truncated compressed oracle (Contribution.result). For every real c >= 0, the following are equivalent: (i) for every finite types X, Y, label type iota, additive group structure on Y, uniform answer measure, labelling pi of databases and query bound t, there is a label-preserving operator S (Matrix.pinch pi S = S) with ||Quantum.truncatedOracle X Y t - S||^2 <= c * (Quantum.Database.instability pi t).toReal; (ii) 6 <= c. Downstream consumer: this squared displacement against the instability I(pi,t) is exactly the error term feeding the T1 recording commutator bound ||[V,O]|| <= 2||O-S|| for label-controlled V, so 6 is the sharp constant available to that step over all label-preserving approximants, strictly below the constant 8 of the specific pinch choice S = pinch pi O.",
+  "novelty": "First optimality statement for the best label-preserving approximant on this ledger: GitHub searches on 2026-12-21 in MuncleUscles/pq-theory for 'label-preserving', 'exists_pinch', 'pinch approximation instability' and the slug returned 0 (open+closed), code search returned 0, and no merged theory artifact mentions exists_pinch or label-preserving approximation. Nearest prior art: the merged pinch-defect frontier (#1733) treats only the specific choice S = pinch pi O with constants 8 (general) and 6 (two labels); here S ranges over all label-preserving operators for arbitrary label types and the lower bound quantifies over every such S. The singleton sign-commutator lower bound 24/N - 36/N^2 is upstream/merged input, not the statement proved.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1733",
+      "relationship": "Merged pinch-defect frontier: displacement of the specific pinch approximant S = pinch pi O, constants 8 general / 6 two-label. Does not optimize over label-preserving S or prove the constant 6 optimal for arbitrary label types."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+      "relationship": "Pinned upstream: exists_pinch_eq_truncatedOracle_sub_sq_le (upper bound 6), le_l2_opNorm_commutator_truncatedOracle_sq and instability_decide_eq_some_le (singleton lower-bound inputs). Optimality over all label-preserving S is not stated upstream."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM compressed-oracle recording: sharp instability constant for label-preserving approximation feeding the recording commutator bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio Quantum.Oracle.Compressed.CommutatorSharp (pinned 27feb655)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the truncated oracle, instability, the 6*I label-preserving approximant and the singleton commutator lower bound whose combination yields exactness of 6.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 stack; declaration signatures verified in the pinned file."
+      }
+    ],
+    "discovery_basis": "Upstream doc notes the best label-preserving approximant beats pinch (6 vs 8) and drives the 24*I commutator bound, but states no optimality. Combining the singleton sign-control commutator lower bound with commutation of every label-preserving S against that control gives 24/N - 36/N^2 <= 4||O-S||^2 <= 4c/N for arbitrarily large answer spaces N, forcing c >= 6."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-label-preserving-approximation-constant-six-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-label-preserving-approximation-constant-six-frontier.json against the pinned theory verifier (VCVio@27feb655), then lean --trust=0 on the assembled imports+source."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x84E033762a0386dF7F2434aA27ad071Bb03ba708",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after collision search against open plus closed pq-theory PRs and code search (0 hits), anchored only in VCVio.Quantum.Oracle.Compressed.CommutatorSharp already used by merged theory artifacts, and proved the exact constant frontier."
+  },
+  "limitations": "This pins the exact constant for label-preserving approximation against instability; it does not by itself prove the full leanXMSS unforgeability bound, and the extremal example is the singleton two-label partition on bit-string answers."
+}
