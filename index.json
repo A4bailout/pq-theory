@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: exact crisscross error/erasure frontier for product Reed-Solomon codes - list-size-one cliff at half distance, both dimensions sharp",
       "targets": "SetLike.instMembership CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Polynomial.natDegree Polynomial.eval Preorder.toLE PartialOrder.toPreorder Field lambda Polynomial",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2633-72f3b44d6394-50d5039a1248.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T13:36:03.933Z",
+      "updatedAt": "2026-12-20T13:36:08.787Z",
       "commentId": 7878813065,
       "githubAuthorId": 283079285,
       "prCreatedAt": "2026-12-20T02:10:34Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T13:36:08.787Z"
     },
     {
       "id": "pr-2630-d6a2ced14b1b-fb02411a96c6",
