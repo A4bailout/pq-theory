@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: right-multiplication MCA exact threshold: error never increases iff left pseudoinverse, else jumps to 1",
+  "claim": "For the pinned ArkLib@08dd9464 LinearTransformations.generatorByRightMul and Matrix.HasLeftPseudoInverse, over any finite field F and finite index types l, l' and any matrix M : Matrix l l' F: (1) the universal bound mcaError (generatorByRightMul G M) MC delta <= mcaError G MC delta, quantified over every seed type S with sampler, every finite coordinate type, every F-module alphabet A, every generator G, module code MC and real radius delta, holds if and only if M has a left pseudoinverse (exists N, N * M = 1); (2) when M has no left pseudoinverse the failure is maximal and exact: for the independent generator at the zero code over one coordinate at radius 0, mcaError (generatorByRightMul (independentGenerator l F) M) bot 0 = 1, while mcaError (independentGenerator l F) bot 0 is 0 (empty l) or exactly (Fintype.card F : ENNReal)^-1, so right multiplication by a column-dependent matrix jumps the MCA error from at most 1/|F| to the absolute maximum 1; (3) a two-sided inverse (exists N, N * M = 1 and M * N = 1) preserves the MCA error exactly for every G, MC, delta. This closes the exact threshold for the BCGM25 linear-output-map transport: the pinned pseudoinverse hypothesis is not merely sufficient but necessary, with a sharp maximal counterexample.",
+  "novelty": "Upstream ArkLib@08dd9464 proves only sufficiency: mcaError_generatorByRightMul_le and pseudoinverseGen assume HasLeftPseudoInverse M and bound the right-multiplied error by the original, with no converse, no counterexample for column-dependent M, and no exact preservation statement for two-sided inverses. Credited neighbours are different statements: t5-independent-generator-mca-exact-frontier (the test generator used here, its own vanishing iff and 1/|F| floor), t5-curve-mca-error-exact-frontier and t5-multilinear-mca-error-exact-frontier (specific generators), t5-tensor-zero-evading-generator-exact-frontier (zero-evasion composition, different error notion). None classifies which output matrices preserve MCA error. Dedup 2026-12-20: research tree (1242 paths) has no rightmul/right-mul record; GitHub PR search in MuncleUscles/pq-theory for generatorByRightMul, HasLeftPseudoInverse, rightmul, the slug and the theorem name all returned 0 hits.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/MCAGenerator.lean: generatorByRightMul, isMCA_generatorByRightMul_of_isMCA, mcaError_generatorByRightMul_le, pseudoinverseGen",
+      "relationship": "Pinned definition and the sufficiency direction (left pseudoinverse implies error does not increase); necessity, the maximal jump to 1, and two-sided-inverse exact preservation are new."
+    },
+    {
+      "reference": "ArkLib@08dd9464 Data/Matrix/Basic.lean: Matrix.HasLeftPseudoInverse",
+      "relationship": "Pinned threshold predicate classified here."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/ZeroEvading.lean: independentGenerator",
+      "relationship": "Test generator for the necessity counterexample; a kernel vector of M gives a word family whose generated word vanishes at every seed."
+    },
+    {
+      "reference": "Credited t5-independent-generator-mca-exact-frontier (pq-theory research branch)",
+      "relationship": "Nearest credited record: exact frontier of the independent generator itself; this result instead classifies all output matrices acting on arbitrary generators, using the independent generator only as the sharp test case."
+    }
+  ],
+  "research_direction": "Summit T5 MCA: exact frontiers of ArkLib proximity-generator transports (BCGM25) at the pinned Wave 2 baseline.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib proximity generators: right multiplication, MCA error, independent generator",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline imports (ProximityGenerator/MCAGenerator.lean, ProximityGenerator/ZeroEvading.lean); definitions and sufficiency lemma read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit fb01d2c8930158000fdd49e9893efeef4b5f0326."
+      }
+    ],
+    "discovery_basis": "Screened credited exact-frontier records (curve, multilinear, independent, affine-scalar, folding, tensor zero-evasion) and open PRs against the pinned generator transports; generatorByRightMul had only the upstream sufficiency lemma and no necessity classification, and the affine-space generator frontier was merit-rejected as a variant, so a transport threshold was chosen over another generator reparametrization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rightmul-mca-error-exact-threshold.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rightmul-mca-error-exact-threshold.json; locally the B_test-wrapped assembly (import Init + imports + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the left-pseudoinverse condition is the exact threshold for MCA error preservation under right multiplication, with maximal counterexample and two-sided-inverse equality."
+  },
+  "limitations": "The necessity counterexample is at the zero code over one coordinate at radius 0, which is enough to refute the universal bound; for a fixed generator, code and radius the bound can hold without a left pseudoinverse, and no such fixed-instance classification is claimed. The two-sided-inverse clause is stated for rectangular matrices with both inverse equations, which forces the index types to have equal cardinality."
+}
