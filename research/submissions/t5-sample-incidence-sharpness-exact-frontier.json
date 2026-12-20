@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: sample-incidence list bound is sharp, strict pairwise budget is necessary (formal)",
+  "claim": "For every n and k, the pinned ArkLib sample-incidence bound {c in C | k <= agree c received}.ncard * k.choose k <= n.choose k for codes whose distinct codewords agree in fewer than k positions is attained: the tagged words that agree with the constant none word exactly on a k-subset S and carry the tag S elsewhere have pairwise agreement |S cap T| < k and list size exactly n.choose k, so the product equals n.choose k (also at k > n, where both sides are 0). Moreover the strict pairwise budget cannot be relaxed: whenever k < n there is a code over Option Nat whose distinct codewords agree in at most k positions yet whose k-agreement list is infinite; 0 extra hypotheses.",
+  "novelty": "Upstream ArkLib Code.agreement_set_finite_and_ncard_mul_choose_le proves only the upper bound and finiteness under the strict pairwise agreement budget, calling it sharp without a witness or a necessity argument. Here both gaps are closed: an explicit tagged-word family attains equality at every n and k, including the degenerate k > n regime, and relaxing the pairwise budget from < k to <= k admits an infinite agreement list whenever k < n, so the strictness is exactly the frontier between a finite binomial list bound and no bound at all. This closes that LIMITATIONS gap in the T5 list-decoding sample-incidence argument.",
+  "prior_art": [
+    {
+      "reference": "ArkLib Code.agreement_set_finite_and_ncard_mul_choose_le (pinned baseline)",
+      "relationship": "sample-incidence upper bound and finiteness under strict pairwise agreement; no equality witness and no necessity of strictness upstream"
+    },
+    {
+      "reference": "Interleaved agreement list bound via sample incidence (closed PR #2411)",
+      "relationship": "sample-incidence form for interleaved codes above the pairwise budget; no sharpness witness for the generic bound or infinite-list relaxation counterexample"
+    },
+    {
+      "reference": "Univariate multiplicity jet list bound, sample-incidence form (closed PR #2401)",
+      "relationship": "multiplicity-code list bound with pairwise budget (k-1)/s; distinct code family and no generic sharpness/strictness frontier"
+    }
+  ],
+  "research_direction": "Summit T5 sample-incidence sharpness and strict-budget necessity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate sweep 2026-12-20 (credited research slugs, bricks index, open/closed PR titles) and fresh GitHub rescan before claim found no competing open/merged PR for t5-sample-incidence-sharpness-exact-frontier, SampleIncidenceSharpness, agreement_set_finite_and_ncard_mul_choose_le or sample-incidence sharpness; nearest prior work disclosed in prior_art. Wave 2 policy libraries only (ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly + Mathlib), live open-policy rechecked 2026-12-20; statement uses baseline constants only, no self definitions in statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-sample-incidence-sharpness-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-sample-incidence-sharpness-exact-frontier.json for static diagnostics. Lean source verified locally under Lean 4.36.0 --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide; hosted verification imports ArkLib.Data.CodingTheory.ListDecodability.SampleIncidence, Mathlib.Tactic."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x78ec357ab18001adA7aB3DB985e7bcdaAdB86b91",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact sharpness of the ArkLib sample-incidence list bound and the necessity of its strict pairwise agreement budget, in Lean 4.36.0, and swept credited slugs, bricks and open/closed PR titles for prior art before submission."
+  },
+  "limitations": "Sharpness and strictness-necessity for the generic absolute-agreement sample-incidence bound only; no list-size bound for a specific Reed-Solomon code is claimed. Local verification used a shim replicating the pinned Code.agree definition, because ArkLib is not built in the local lake cache; hosted verification imports the pinned modules directly."
+}
