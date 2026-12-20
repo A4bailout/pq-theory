@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: Berlekamp-Welch error-locator exact frontier - roots exactly at disagreement points, equals 1 iff no errors",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2449-dc4001d12172-3b5b6de55672.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50467116183",
-      "updatedAt": "2026-12-20T02:31:25.352Z",
+      "updatedAt": "2026-12-20T02:31:30.159Z",
       "commentId": 7866889107,
       "githubAuthorId": 282213139,
       "prCreatedAt": "2026-12-19T12:16:33Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T02:31:30.159Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
