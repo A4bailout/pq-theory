@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: RS NRT-metric exact list cliff |F|^(k-s) and correlated-agreement threshold, sharp",
       "targets": "Distrib.toAdd CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Distrib.toMul Function.Injective Function.Surjective NegZeroClass.toNeg SubNegZeroMonoid.toNegZeroClass SubtractionMonoid.toSubNegZeroMonoid",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2791-4db0f2702778-453efa43c295.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T12:50:09.327Z",
+      "updatedAt": "2026-12-20T12:50:15.139Z",
       "commentId": 7885302261,
       "githubAuthorId": 280564648,
       "prCreatedAt": "2026-12-20T10:41:16Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T12:50:15.139Z"
     },
     {
       "id": "pr-2619-0f68b08e4b12-8185803c116b",
