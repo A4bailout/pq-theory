@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact ArkLib affine-line MCA error of dimension-one Reed-Solomon codes: (t+2)/|F| for 2a-1 <= n <= 3a-3, (t+1)/|F| for n >= 2t+2 (formal)",
+  "claim": "Theorem RS1LineMCA.result (Lean 4.36.0, pinned ArkLib@08dd9464; dependencies credited #2510, #2211, #98; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations: CoreDefinitions.mcaError, CoreDefinitions.AffineLineGenerator and ReedSolomon.code. For every finite field F with a sampler, every finite site type of size n, every evaluation embedding domain : ι ↪ F, and radius t/n (so the agreement threshold is a = n - t): (1) Plateau past unique decoding: if 3t + 3 <= 2n <= 4t + 2 (equivalently 2a - 1 <= n <= 3a - 3) and |F| >= t + 2, then mcaError (AffineLineGenerator F) (ReedSolomon.code domain 1) (t/n) = (t + 2)/|F|. (2) Unique decoding: if 1 <= t, 2t + 2 <= n and |F| >= t + 1, the same MCA error equals (t + 1)/|F|. mcaError is the pinned supremum, over all pairs U = (u, v), of the uniform-seed probability of the MCA event (some set T of at least a sites on which u + z v is a constant word while u or v is not); both directions are proved against that supremum: the upper bound holds for every pair (mcaError_le_ofReal_of_forall_card_le), and the lower bound exhibits one pair with t + 2 (resp. t + 1) bad seeds. Range (1) starts at n = 2t + 1, one step past unique decoding, and ends where #2510's plateau ends.",
+  "novelty": "New step: a heavy-class reduction for the MCA event, which closes the gap credited #2229 names verbatim, 'The exact value of the error inside the positive regime is not classified' (the curve MCA error, whose degree-one case is the affine-line generator), here for RS(dom, 1) past unique decoding; #98 likewise states 'There is no separate-support or support-wise MCA optimum'. The credited counts (#98, #2211, #2510) bound close seeds only for pairs without correlated agreement, i.e. with every (u,v)-class of weight < a. The MCA event also fires for pairs that have correlated agreement: a line through a class of weight >= a and one more point is MCA-bad, so those counts do not bound mcaError as they stand. Two new arguments remove such classes. (i) Reduction (step, reduce): moving one site of a heavy class to a fresh point of F^2 keeps every MCA-bad seed bad (its line keeps a - 1 sites of the class plus a second point) and strictly lowers the number of sites in heavy classes; iterating gives a pair with no heavy class and no fewer bad seeds, to which #2510 applies (needs |F|^2 >= n, implied by |F| >= t + 2). (ii) Below 2a sites (heavy_count): every bad line meets the heavy class, so a site outside it determines the seed; distinct bad seeds use distinct outside sites, at most t. With these, the credited no-CA bounds become exact pinned mcaError values, and the credited attaining pencils (no heavy class, so close = bad) give the matching lower bounds. No credited record gives an exact mcaError value past unique decoding for a Reed-Solomon family (open #2619 treats the single length n = 2). Not a port: no credited range is re-proved; #2510, #2211 and #98 are declared and applied.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2229 (credited, Renktkt): curve MCA error exact frontier, vanishes iff k = 0, radius < 0 or code top, else >= 1/|F|.",
+      "relationship": "Its limitation leaves the exact value of the pinned curve MCA error in the positive regime unclassified; ArkLib's univariatePowersGenerator_one_eq_affineLineGenerator makes the degree-one case the affine-line generator, whose exact value for RS(dom,1) at radius t/n is proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2510 (credited, ours): dimension-one Reed-Solomon correlated agreement plateau, at most n - a + 2 close seeds without correlated agreement for 2a < n <= 3a - 3, attained.",
+      "relationship": "Declared dependency: RS1Plateau.result.1 bounds the reduced pair for 2a <= n <= 3a - 3, and RS1Plateau.result.2.1 supplies the attaining pencils for 2a < n. Its count is for pairs without a heavy class; the reduction here is what makes it an MCA bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2211 (credited, misaka-eth): dimension-one RS correlated agreement one step past unique decoding, at most a + 2 close seeds for n <= 2a, attained at n = 2a.",
+      "relationship": "Declared dependency: RS1PastUD.result.2.1 supplies the attaining pencil at n = 2a."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#98 (credited, using-system): exact close-seed counts at fixed best distance for dimension-one Reed-Solomon codes, 2t < n.",
+      "relationship": "Declared dependency: its upper half bounds the no-heavy-class pairs in unique decoding (d + 2 at n = 2t + 1, d + 1 otherwise) and its attained half gives the lower bounds there, after pulling ι-indexed words back along the domain embedding."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2550 (open, kakolibissas03-sys): linear-code MCA information-set lower bound min(m + 1, d - 1)/|F|.",
+      "relationship": "A general lower bound; for RS(dom,1) at radius t/n it gives (t + 1)/|F|, below the exact (t + 2)/|F| proved here on the plateau, and no upper bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2619 (open, badertscher0151176-rgb): affine-line MCA error 1/|F| of the two-coordinate repetition code at radius 1/2.",
+      "relationship": "The case n = 2, t = 1, which lies outside both ranges here (they need n >= 3); no overlap."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2722 (open, misaka-eth): exact CA error with proximity loss on lines and curves for every linear code, 2t + 2 <= d.",
+      "relationship": "A different pinned object (ProximityGap.epsCa / caError with strict loss e < t, equal radii excluded) and unique decoding only; the MCA error and radii past unique decoding are not treated there."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, Proximity gaps for Reed-Solomon codes (FOCS 2020); Bordage, Chiesa, Guan, Manzur, All polynomial generators preserve distance with mutual correlated agreement (2025).",
+      "relationship": "Define (mutual) correlated agreement and give general error bounds with non-exact constants; exact values for a specific code past unique decoding are not stated there."
+    }
+  ],
+  "research_direction": "Summit T5: exact mutual correlated agreement (pinned ArkLib mcaError) for Reed-Solomon codes beyond unique decoding, dimension one",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Simulated annealing over weighted point configurations in F_23^2 with no class cap (a = 3, 4, 5) gave worst-case MCA-bad counts t + 1 for n <= 2a - 2 and n - a + 2 for 2a - 1 <= n <= 3a - 3, with maximizers never using a class of weight >= a; the reduction and the injection bound were then found to explain why heavy classes never help."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs1-line-mca-exact-past-unique-decoding.json",
+    "reproduce": "Run pnp check research/submissions/rs1-line-mca-exact-past-unique-decoding.json --lean. Locally: scripts/verify_full_lean.py at pnp.fun fb01d2c8, policy 45d4a230, image open-math-pq-theory-v7@f6831fe2, dependency manifest #2510/#2211/#98: production_verified true, proof_body_uses [pr-2510, pr-2211, pr-98], intake probe 0/2, axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2510-b2bdaf335121-6ce37ea63904",
+      "use": "result takes RS1Plateau.result first; bad_card_plateau applies its conjunct 1 to the pair produced by the heavy-class reduction (2a <= n <= 3a - 3), and conjunct 2.1 gives the attaining pencils for 2a < n, transported to the site type by attain_transport.",
+      "importance": "Supplies the no-correlated-agreement plateau bound and its extremal pencils, which the reduction turns into the exact mcaError value (t + 2)/|F| on 2a <= n <= 3a - 3."
+    },
+    {
+      "id": "pr-2211-c11064c699f3-3384538dbf0a",
+      "use": "result applies RS1PastUD.result.2.1 for n = 2a: its pencil with no correlated agreement and a + 2 close seeds is transported to the site type, where every close seed is MCA-bad.",
+      "importance": "Gives the lower bound (t + 2)/|F| at n = 2a, the one length of the plateau not covered by #2510's attaining pencils."
+    },
+    {
+      "id": "pr-98-18dcbab8a59c-2192f7ee3ce0",
+      "use": "ud_close_count applies the upper half of sharp_dimension_one_correlated_agreement (via BestDistance and HasCommonFit on the image of the domain) to pairs with no heavy class in unique decoding; attain_ud uses its attained half for the lower bounds.",
+      "importance": "Supplies the unique-decoding values (t + 1, and t + 2 at n = 2t + 1) for pairs without correlated agreement, so conjunct (2) and the n = 2t + 1 end of conjunct (1) need no re-proof."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the heavy-class reduction and the injection bound below 2a, and proved proj_mem_iff, isMCA_iff, isMCA_iff_bad, step, reduce, heavy_count, the #98 bridge (agreement_card, commonfit_card, ud_close_count), bad_card_ud, bad_card_plateau, attain_transport, attain_ud, mca_upper, mca_lower and RS1LineMCA.result. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Exact values only for 2a - 1 <= n <= 3a - 3 and for n >= 2t + 2 with t >= 1 (t = 0 is radius zero and is not stated). For n >= 3a - 2 the MCA error is not determined; #2510 shows the no-correlated-agreement count already jumps to 2a + 2 at n = 3a - 2 over Q. Radii are the grid points t/n; mcaError at other real radii is not stated. Attainment needs |F| >= t + 2 (resp. t + 1), which that many distinct bad seeds require; the upper bound on the plateau uses |F|^2 >= n, implied by it. Dimension one only: nothing is claimed for ReedSolomon.code domain k, k >= 2, or for other generators."
+}
