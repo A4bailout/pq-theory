@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact burst-list separation frontier for ArkLib Reed-Solomon: starts separated by n-k-b+1, list at most floor((n-b)/(n-k-b+1))+1, endpoint k+1 sharp",
+  "claim": "Coordinates are ordered Fin n and a codeword of the pinned ArkLib ReedSolomon.code d k (ArkLib@08dd9464, d : Fin n -> F injective, F a field) is burst-b-close to a centre w when it agrees with w outside some half-open interval of length b. Lean proves (Contribution.result, hypotheses only k <= n and b <= n - k) the exact burst-list separation frontier: (1) distinct burst-close codewords have interval starts at distance at least n-k-b+1, since closer starts force agreement on at least k coordinates outside the union of the two intervals; (2) hence every burst list has at most floor((n-b)/(n-k-b+1))+1 codewords, the starts landing in distinct blocks of that length; (3) at the endpoint b = n-k with k < n the bound is sharp: the centre x^k has exactly k+1 burst-close codewords, namely x^k - prod_{i in S} (x - d i) over the k+1 co-intervals S. This is a list-size law past the unique-decoding regime, not a unique-decoding threshold: at b = n-k the list grows to k+1, and the separation constant n-k-b+1 interpolates the whole range b <= n-k.",
+  "novelty": "New burst-list separation law for T5 Hamming proximity anchored on pinned ArkLib ReedSolomon.code. Screening 2026-12-21: credited research submissions (671 slugs, research tree untruncated) contain no burst, contiguous-error, interval-error or cluster-error result; the bricks index (generated 2026-12-20T16:30:19Z, 3925 bricks, 665 pq-theory) has burst/contiguous error/interval error/cluster error/consecutive error all 0 in title and surface statement; GitHub open PRs on research (376) have no burst/contiguous/interval-error title; code search burstError/burst_error/burstClose/burst-close all 0; slug absent from research submissions and artifacts (404). The nearest prior work is closed PR #903 (burst unique-decoding threshold s+2bL <= n-k, merit-rejected) and closed cap-closed #1156 (unique burst decoding iff 2b < d): both stop at uniqueness and state no list bound. Here the object is the burst list itself: start separation n-k-b+1, the floor((n-b)/(n-k-b+1))+1 cap for every b <= n-k, and exact endpoint list size k+1 at b = n-k with explicit interpolant codewords. Credited #1042 (rs-staggered) certifies proximity from overlapping interval tests with local error budgets; it has no burst list, no start separation and no endpoint list census.",
+  "limitations": "Single burst interval per codeword, ordered coordinates Fin n, b <= n-k for the separation and cap, k < n at the sharp endpoint. Multiple bursts, cyclic (wrap-around) bursts, erasures combined with bursts, and sharpness of the cap at intermediate b are not treated.",
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: burst-list separation and exact endpoint list size for pinned ArkLib ReedSolomon.code.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Pinned upstream defining ReedSolomon.code and evalOnPoints. It states no burst, interval-error or list-separation theorem; this submission proves the burst-list separation frontier of its code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/903",
+      "relationship": "Closed, merit-rejected: burst unique-decoding threshold with erasures, s+2bL <= n-k known/unknown windows. It states no list-size bound past uniqueness. Here distinct burst-close codewords are shown to have starts separated by n-k-b+1, giving the floor((n-b)/(n-k-b+1))+1 list cap for all b <= n-k and exact list size k+1 at b = n-k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1156",
+      "relationship": "Closed by intake cap, never judged: unique burst-b decoding iff 2b < d. Uniqueness only; no separation constant, no list cap, no endpoint list. This submission is the list law, sharp at b = n-k where the list has k+1 codewords."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-staggered.json",
+      "relationship": "Credited: proximity certified by overlapping interval tests with per-window error budgets and a simultaneous prefix extremizer. Different object: local test budgets versus one burst interval per list codeword; no start separation or burst-list cardinality there."
+    }
+  ],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-arklib-rs-burst-list-separation-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-arklib-rs-burst-list-separation-frontier.json --lean."
+  },
+  "dependencies": [],
+  "provenance": {
+    "discovery_basis": "Searched all 671 credited research submission slugs (research tree untruncated, 2026-12-21; burst/contiguous/interval/cluster 0), the bricks index generated 2026-12-20T16:30:19Z (3925 bricks, 665 pq-theory; burst and synonyms 0 in title+surface), 376 open PR titles on research (burst/contiguous/interval-error 0), GitHub issue search (burst: nearest closed #903 merit-rejected unique threshold and cap-closed #1156, interval error: credited #1042 rs-staggered), GitHub code search burstError/burst_error/burstClose/burst-close (all 0), and slug absence on research submissions/artifacts (404). Nearest neighbours distinguished in prior_art. The start-separation constant and endpoint interpolant family were derived for this submission.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "attribution": {
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "contributions": "Derived the interval-start separation constant n-k-b+1, the resulting floor list cap, and the endpoint interpolant family x^k - prod_{i in S}(x - d i) attaining k+1; wrote the Lean proof anchored on pinned ArkLib ReedSolomon.code; verified with lean --trust=0 against the real pinned upstream modules and axiom check; and performed the three-way prior-art search over credited slugs, bricks, and open/merged PRs."
+  }
+}
