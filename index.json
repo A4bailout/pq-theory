@@ -14,8 +14,13 @@
       "verification": "verified",
       "title": "Exact Reed–Solomon list moments and sharp survival under shortening at each fixed syndrome",
       "targets": "Function.Embedding ReedSolomon.checkMatrix NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing NonUnitalCommRing.toNonUnitalNonAssocCommRing CommRing.toNonUnitalCommRing Field.toCommRing",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "180",
+      "awardBudget": "225",
+      "initialPaid": "180",
+      "impactReserve": "45",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-2585-711a5ab766c6-a5068a2e142f",
@@ -23,11 +28,12 @@
       ],
       "report": "reports/pr-2812-7fc496d1b269-754f3b4a8976.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50680150391",
-      "updatedAt": "2026-12-20T21:55:54.489Z",
+      "updatedAt": "2026-12-20T21:55:59.472Z",
       "commentId": 7886305663,
       "githubAuthorId": 5450545,
       "prCreatedAt": "2026-12-20T12:00:02Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T21:55:59.472Z"
     },
     {
       "id": "pr-2821-354c237df03f-0029f5b14a2d",
