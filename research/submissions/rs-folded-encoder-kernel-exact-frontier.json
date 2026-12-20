@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: folded Reed-Solomon encoder kernel exact frontier: injectivity iff k at most distinct folded points, nodal witness past it",
+  "claim": "For every field F, finite coordinate type, evaluation domain, fold width s and multiplier omega, with no admissibility, omega-nonzero or size hypothesis, the Lean theorem gives the exact kernel frontier of the pinned ArkLib folded Reed-Solomon encoder frsEvalOnPoints: it kills exactly the polynomials vanishing at every distinct folded point domain x times omega to the j; messages of degree less than k are killed only trivially exactly when k is at most the number of distinct folded points; and past that frontier an explicit nonzero killed message of degree less than k exists, namely the nodal polynomial over the distinct folded points. Collisions among folded points, including s = 0, omega = 0 and omega = 1, therefore lower the exact injectivity frontier from s times the domain size to the distinct-point count.",
+  "novelty": "First exact-spec over the pinned ArkLib frsEvalOnPoints in this track: the function name, theorem name and slug return 0 exact hits in the research slug ledger, bricks symbol/query search and GitHub open+merged PR search. Upstream Folded.lean proves injectivity only under Admissible omega, omega != 0 and k <= s*|iota|, plus dimension and distance formulas in that regime; it does not state the kernel characterization, the iff frontier at the distinct folded-point count, or the nodal killed-message witness when folded points collide. Adjacent folded results concern subspace-design profiles, list decoding and MCA bounds, not this encoder kernel endpoint.",
+  "prior_art": [
+    {
+      "reference": "Open PR #2450 exact first subspace-design profile value of folded Reed-Solomon codes, tau(1) formula (MuncleUscles/pq-theory)",
+      "relationship": "Subspace-design profile of frsCode in the admissible regime. This candidate anchors on frsEvalOnPoints itself (0 open/merged hits), with no admissibility hypothesis: kernel characterization, injectivity iff k <= distinct folded points, nodal witness past the frontier; no profile value."
+    },
+    {
+      "reference": "Upstream frsEvalOnPoints_domRestrict_injective / dim_frsCode_eq_min in ArkLib Folded.lean at pin 08dd9464",
+      "relationship": "One-way injectivity and dimension min k (s*|iota|) under Admissible omega and omega != 0. This candidate removes both hypotheses and proves the exact iff frontier at the distinct-point count, which is strictly below s*|iota| exactly when folded points collide, with an explicit nodal obstruction."
+    },
+    {
+      "reference": "Merged folded Reed-Solomon list/MCA results in pq-theory (e.g. #2312 LXYYZ26 folded RS curve MCA bound)",
+      "relationship": "List-decoding and mutual correlated agreement bounds for folded codes. This candidate proves no list or MCA bound; it fixes the encoder kernel endpoint every folded dimension/distance estimate must respect when admissibility fails."
+    },
+    {
+      "reference": "Own decided PR #2381 rs-full-agreement-list-exact-classification and occupied reserve5 interleaved agreement (open PR #2516)",
+      "relationship": "Different pinned declarations and families (agreement list / interleavedCommonAgreementSet), both closed or occupied; this reserve deliberately switches to the folded encoder family with 0 dedup hits."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps and correlated agreement: folded encoder kernel exact frontier at distinct folded points",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Pinned-library sweep avoiding all CompPoly imports after #2241 invalid (verifier lacks CompPoly olean), interleaved agreement (open #2516 occupies reserve5 family), full-agreement list (own #2381 decided invalid), interpolatePow (open #2187), BarycentricDomain (open #2217), messagePoly, checkMatrix syndrome (merged #2288), genMatrix (open #2351) and interpolate/toPolynomial image (open #2430). Anchored only to ArkLib.Data.CodingTheory.ReedSolomon.Folded (imports ReedSolomon base only), whose frsEvalOnPoints declaration is unused in track; frontier witness is the nodal polynomial over the distinct folded-point finset, generalizing upstream admissible injectivity to arbitrary omega and collisions. Enabled 2026-12-20 after #2381 invalid 0 and reserve5 voided by open #2516 collision; three-gate recheck frsEvalOnPoints 0 hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-folded-encoder-kernel-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-folded-encoder-kernel-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xaF4302ef09eE9C7458A584b584Cd8E4bBD2720bd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Selected the target after ledger/bricks/GitHub collision checks, wrote the Lean proof against the pinned upstream definitions, verified a core analogue with lean --trust=0, and prepared this submission."
+  },
+  "limitations": "Exact encoder-kernel frontier only: no dimension, minimum-distance, list-size, subspace-design or MCA bound is proved, and the frontier is stated via the distinct folded-point finset rather than a closed form in s, |iota| and the order of omega. Local machine has no Mathlib/ArkLib library, so only a core-Lean analogue was compiled with lean --trust=0; full compilation against pinned ArkLib@08dd9464/Mathlib@fc4f59e5 is left to the hosted verifier, in particular the rfl encoder application (upstream hc_val pattern), monic/natDegree nodal steps and roots-card bound, whose signatures were verified declaration-by-declaration at the pins."
+}
