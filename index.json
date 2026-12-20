@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Barrett reduction exact remainder frontier: max residual q+(2^k mod q)-1, maximizers counted and classified (formal)",
       "targets": "NPow.toPow Monoid.toNPow lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2799-26a9d4573642-20531c82c6fb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T21:01:57.622Z",
+      "updatedAt": "2026-12-20T21:02:01.579Z",
       "commentId": 7886176454,
       "githubAuthorId": 280564327,
       "prCreatedAt": "2026-12-20T11:19:09Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T21:02:01.579Z"
     },
     {
       "id": "pr-2792-0a69fa5daacc-3d3743c999ac",
