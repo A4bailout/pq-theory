@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact small-radius MCA via hyperplane covers, with the sharp prescribed-seed budget for every full-rank MDS generator",
+  "claim": "MaximumCover.exact_cover works over any field with a nontrivial module alphabet. Let C have length n and be determined by any a agreements (Code.DeterminedByAgreement). For example a=k works for an ArkLib Reed–Solomon code of message length k. Take any generator G with L>0 output coefficients on a finite sampleable seed space S, δ≥0 and r=floor(δn). Assume a+2r+1≤n and a+(L+1)r≤n.\n\nFor every input family U, all seeds satisfying IsMCA lie in the pullback under G of a union of r+1 linear hyperplanes. Conversely every such pullback is exactly the IsMCA event of some U. Thus mcaError is the supremum of the probabilities of these unions. The formula counts seeds with their multiplicities, includes zero outputs, allows repeated hyperplanes and requires no MDS assumption.\n\nIf IsMDSGenerator G and the generator code has dimension L, a prescribed P ⊆ S can be forced simultaneously iff |P| ≤ (r+1)(L−1). The exact mcaError is min(|S|,(r+1)(L−1))/|S|. This includes saturation and L=1.",
+  "novelty": "The corrected ArkLib form of BCGM25 Lemma 6.2 gives an upper count for MDS generators. Here the underlying incidence problem is exact even for non-MDS generators. If the bad outputs span a proper subspace, one annihilating form suffices. Otherwise a basis of bad outputs fits all input words on a common domain missing at most Lr positions. Agreement on the overlap with any further witness forces a single family of codewords to explain the combined word there.\n\nAmong coordinates with a nonzero residual map, take all if there are at most r+1, or any r+1 otherwise. Every witness meets this selection at a nonzero residual map whose kernel contains its generator output. Extend each kernel to a scalar hyperplane. Conversely, plant the chosen forms on r+1 sites. The untouched part of each large witness forces the zero codeword and therefore excludes extra seeds. For the MDS formula, place any prescribed seeds in r+1 blocks of size at most L−1 and fit a hyperplane through each. The one-form MDS bound proves necessity.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2786",
+      "relationship": "A quadratic-curve bound with three coefficients and specific sharp instances. This result gives a characterization for arbitrary generators, and a matching construction for every prescribed set within the MDS budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2550",
+      "relationship": "An affine-line information-set lower bound. The present construction handles arbitrary arity, an arbitrary collection of linear forms and exact equality of events in the stated distance range."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2714",
+      "relationship": "A separate one-form zero-evading threshold. We use the one-form upper bound from pinned ArkLib, then prove exact multi-hyperplane realization and the MCA formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2768",
+      "relationship": "Exact affine-line values for dimension-one Reed–Solomon codes cover radii beyond the present hypotheses. Here the code and the generator are general."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited Reed–Solomon curve and affine-space agreement results. The new statement describes the entire collection of maximal bad events of a fixed generator and module code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/60",
+      "relationship": "Credited weighted same-support repetition on rational curves. Here the coordinate set may depend on the seed, and the construction works inside each fixed qualifying code."
+    }
+  ],
+  "research_direction": "T5 • Compute exact small-radius mutual correlated agreement errors for Reed–Solomon and other module codes from the generator.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2025/2051",
+        "title": "All Polynomial Generators Preserve Distance with Mutual Correlated Agreement",
+        "authors": [
+          "Sarah Bordage",
+          "Alessandro Chiesa",
+          "Ziyi Guan",
+          "Ignacio Manzur"
+        ],
+        "relationship": "Lemma 6.2 is the small-radius MDS context. For the precise integer threshold our comparison is to its corrected version in the pinned ArkLib source.",
+        "priority_evidence": "IACR ePrint 2025/2051, cited as BCGM25 in ArkLib."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/MDSGenerator.lean#L150-L178",
+        "title": "ArkLib MDS generators",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Uses card_filter_dotProduct_eq_zero_le_of_isMDSGenerator. Compared the proof of card_filter_isMCA_le_of_isMDSGenerator at lines 321–393. The present proof chooses a basis only when the span is full and works through residual kernels and an exact converse.",
+        "priority_evidence": "Commit 08dd9464 is pinned in the theory verifier."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode/ExactAgreement.lean#L119-L139",
+        "title": "ArkLib exact agreement from a coordinate threshold",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "DeterminedByAgreement supplies the common-domain uniqueness principle. The same condition passes to interleaved codes and is available for ReedSolomon.code at threshold k.",
+        "priority_evidence": "Pinned commit 08dd9464."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2550",
+        "title": "A stronger information-set lower bound for affine-line MCA",
+        "authors": [
+          "kakolibissas03-sys"
+        ],
+        "relationship": "The affine-line construction also places exceptional challenges at separate positions. Here the event induced by any prescribed system of forms is recovered in both directions.",
+        "priority_evidence": "Public submission on pq-theory, inspected 20 December 2026."
+      }
+    ],
+    "discovery_basis": "Compared the pinned MDSGenerator, Basic and ExactAgreement modules, the BCGM25 reference, public results for mutual correlated agreement and hyperplane unions, pnp bricks for MCA, and credited and open T5 work on exact seed counts, MDS and generators. No claim of exhaustive coverage."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mca-hyperplane-cover.json",
+    "reproduce": "Run pnp check research/submissions/mca-hyperplane-cover.json --lean with the pinned theory verifier. The selected theorem is MaximumCover.exact_cover."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "Codex",
+      "effort": "persistent"
+    },
+    "contributions": "With Codex, developed the residual-kernel cover and exact realization, proved the MDS budget and both error equalities in Lean, and independently enumerated small repetition-code instances."
+  },
+  "limitations": "The two integer distance conditions are explicit. A positive-radius example outside them is the ternary length-three repetition code with r=1, L=2 and input columns (0,0), (0,1), (1,0). Seven of the nine coefficient vectors are bad, while two linear hyperplanes cover at most five. This illustration is separate from the formal theorem. The MDS prescribed-set conclusion means containment in an event. Only the hyperplane pullback conclusion asserts exact realization. No larger-radius formula is claimed."
+}
