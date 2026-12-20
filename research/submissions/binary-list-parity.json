@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Reed–Solomon two-parent list recovery at the Johnson boundary: two or four solutions for odd d on 2d sites, every balanced split attained",
+  "claim": "Fix an evaluation embedding over any field and 2d sites for odd d. At each site allow the symbols of two distinct degree-at-most-d polynomials a and b. If any third polynomial p fits all lists, a and b differ at every site, p matches each on exactly d sites, and the complete list consists of the four distinct polynomials a, b, p and a+b−p. Conversely, on every such domain, for every chosen d-subset one can take a=0 and construct b and p so that p matches a exactly there. Thus four is the sharp maximum and three is impossible.",
+  "novelty": "At length n=2d, list width two and full agreement, the coefficient n²−2nd in the list-recovery Johnson inequality is zero. Complementation pairs the solutions. Any two solutions from different pairs agree on precisely half the coordinates by the polynomial root bound. A third pair would give three binary patterns whose pairwise agreement counts sum to 3d. Each site contributes one or three, making the total even. Two complementary node products realize any desired balanced pattern, also in characteristic two.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Uses ArkLib evalOnPoints on the full degreeLT message space over arbitrary fields."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1751",
+      "relationship": "Its general inequality loses the list-size coefficient at these parameters."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1144",
+      "relationship": "Moment and packing bounds. Here the two generating words give a complement operation and an exact list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1723",
+      "relationship": "Studies ordinary agreement with a selected word of a two-word mixture for lines. Here every site allows both symbols and the degree varies."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2826",
+      "relationship": "My earlier construction chooses a received word and uses a field size condition. This proof instead prescribes a balanced split for two-symbol lists over every admissible field."
+    }
+  ],
+  "research_direction": "Summit T5 list-size bounds at the zero denominator of the list-recovery Johnson inequality",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib ReedSolomon",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Uses ArkLib evalOnPoints on the full degreeLT message space over arbitrary fields.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1751",
+        "title": "Johnson list recovery",
+        "authors": [
+          "PR 1751 contributors"
+        ],
+        "relationship": "Its general inequality loses the list-size coefficient at these parameters.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1144",
+        "title": "List recovery moments",
+        "authors": [
+          "PR 1144 contributors"
+        ],
+        "relationship": "Moment and packing bounds. Here the two generating words give a complement operation and an exact list.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1723",
+        "title": "Switching centres",
+        "authors": [
+          "PR 1723 contributors"
+        ],
+        "relationship": "Studies ordinary agreement with a selected word of a two-word mixture for lines. Here every site allows both symbols and the degree varies.",
+        "priority_evidence": "Earlier public research."
+      }
+    ],
+    "discovery_basis": "Combine the root bound with the partner a+b−p to force balance. Double-count agreements of three representatives modulo two. For attainability add the two node products on a prescribed partition."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/binary-list-parity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/binary-list-parity.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved the complement balance and parity classification and the sharp prescribed-split construction in Lean."
+  },
+  "limitations": "The result is for full agreement with coordinate lists generated by two codewords. Arbitrary width-two lists, even d and positive error budgets remain outside the statement. This addresses a boundary case of list recovery and does not settle the general proximity-gap conjecture. The parity argument uses the classical binary equidistance obstruction."
+}
