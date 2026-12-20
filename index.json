@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: subset-sum batching under distance > 2t has exact joint radius (m+1)t, not 2t; #1970's distance > 4t is sharp (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2580-2e98f06ff965-fe1d37477594.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600405365",
-      "updatedAt": "2026-12-20T10:24:10.711Z",
+      "updatedAt": "2026-12-20T10:24:15.754Z",
       "commentId": 7873934114,
       "githubAuthorId": 96648441,
       "prCreatedAt": "2026-12-19T20:10:02Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T10:24:15.754Z"
     },
     {
       "id": "pr-2579-8d8a8fb546d9-d4450f593b75",
