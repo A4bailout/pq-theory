@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T2 foundation: VCVio Keccak theta-rho commutation exact frontier, constant-correction dichotomy iff",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2574-c0c3cafa0906-5d7d07975248.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600405365",
-      "updatedAt": "2026-12-20T09:58:38.215Z",
+      "updatedAt": "2026-12-20T09:58:42.127Z",
       "commentId": 7873554775,
       "githubAuthorId": 280342180,
       "prCreatedAt": "2026-12-19T19:43:54Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T09:58:42.127Z"
     },
     {
       "id": "pr-2572-15ac6cc69729-f734cbe04697",
