@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact bad-flag frontier for pinned VCVio programming oracle, identical-until-bad invariant",
+  "research_direction": "T1/T1.4 reusable oracle library: exact whole-computation bad-flag law for VCVio withProgramming",
+  "claim": "For the pinned VCVio QueryImpl.withProgramming, every outcome z in the support of running any OracleComp computation oa from any initial (cache0,bad0) under any lawful exact-support handler so and any ProgrammingPolicy satisfies exactly: the final cache extends cache0; a set bad flag stays set for the whole run; at every programmed point t with policy answer v the final cache entry is either exactly some v or exactly its initial entry cache0 t, so programming never installs a different value and pre-cached entries are preserved verbatim; and if the final flag is unset then it was unset initially and every programmed point's entry equals its initial entry, i.e. no programmed answer was ever used. Sharpness on pinned coinSpec against a constantly-false handler: programming the coin to true returns true and sets the flag, the same point pre-cached to false returns false with the flag unset, and the empty policy returns false with the flag unset, so both disjuncts and the flag boundary are attained.",
+  "novelty": "No credited pq-theory record or open/merged pq-theory PR characterizes QueryImpl.withProgramming: GitHub searches in MuncleUscles/pq-theory for ProgrammingOracle, withProgramming, programming oracle, identical until bad and bad flag return no covering result (the nearest hits are a closed trace-programming card, a compressed-QROM flip-population card and a sponge card), and the novelty index has zero hits for ProgrammingOracle/withProgramming on pq-theory. Upstream ProgrammingOracle.lean proves one-step bad-flag monotonicity, the empty-policy projection to withCaching and query-bound transfer, but no whole-computation frontier. This adds the exact identical-until-bad invariant that QRPM reprogramming hops rely on: divergence from the unprogrammed run is possible only through a cache miss at a programmed point, that event is exactly flag-setting, and an unset final flag certifies every programmed entry is untouched, with a coinSpec sharpness witness.",
+  "limitations": "This is the classical programming-oracle simulation law, not a quantum compressed-oracle theorem and not a security bound for any signature scheme; it characterizes exactly when the bad flag certifies that no programmed answer was used, and does not bound the probability that the flag is set, which is the separate reprogramming-bound step on the T1 ladder.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/ProgrammingOracle.lean (pinned baseline, VCVio@27feb655)",
+      "relationship": "Defines ProgrammingPolicy, QueryImpl.withProgramming and withCachingTrackingPolicy, with one-step bad-flag monotonicity, empty-policy projection to withCaching and query-bound transfer. It states no whole-computation bad-flag frontier or no-bad invariant; that exact characterization is what this submission adds."
+    },
+    {
+      "reference": "research/submissions/qrom-sharp-one-query-binary-reprogramming.json (credited, pq-theory)",
+      "relationship": "Quantum one-query O2H bound for correlated hidden binary edits over QuantumComp. Different model and object; it says nothing about the classical withProgramming handler, its cache, or its bad flag."
+    },
+    {
+      "reference": "research/submissions/t14-vcvio-caching-oracle-replay-exact-frontier.json (pq-theory PR #2317, closed invalid)",
+      "relationship": "Exact replay law for the sibling withCaching handler: a produced cache replays the computation purely under any handler. Different handler and different law (replay determinism vs programmed-answer bad-event frontier); neither implies the other."
+    },
+    {
+      "reference": "pq-theory PR #2462 t1-game-hop-identical-until-bad-frontier (closed, unmerged)",
+      "relationship": "Finite-sample-space counting core of identical-until-bad (|A|-|B|<=|D|, minimal bad event A symmDiff B). Different object: no oracle handler, cache or withProgramming flag; this submission characterizes when the pinned handler's bad flag is set, which the counting bound assumes as given."
+    },
+    {
+      "reference": "pq-theory PR #2479 (closed invalid, same slug, own prior attempt)",
+      "relationship": "Same statement; closed invalid before merit because the coinSpec sharpness witness was written as a bare lambda against QueryImpl, which is a structure at the pinned VCVio@27feb655. This resubmission changes only that witness to the structure constructor form and re-verifies against the pinned baseline; no statement change."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-programming-oracle-bad-flag-exact-frontier.json",
+    "reproduce": "Locally lean --trust=0 (Lean 4.36.0) against the pinned baseline VCVio@27feb655 + PolyFun@ecbda703 (built oleans) on the artifact source with imports [VCVio.OracleComp.QueryTracking.ProgrammingOracle] exits 0; proof_gate (pinned-env variant) PASS, canonical exact render 14084 bytes, local_defs=0, triviality parts_fallen=0 of 2, compile message 88 bytes, axioms propext/Classical.choice/Quot.sound; pnp check syntax-pass, no warnings."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Selected the uncharacterized withProgramming bad-flag frontier after triple dedup (novelty index, GitHub PR searches in MuncleUscles/pq-theory, credited slug scan), stated the whole-computation identical-until-bad invariant with coinSpec sharpness, and proved it by OracleComp induction with a one-step case analysis, referencing only pinned baseline declarations in the root statement.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xF889F289cC2C045eD67494D0A994641c820af381"
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Searched the novelty index for ProgrammingOracle, withProgramming, SeededOracle, CountingOracle and LoggingOracle (zero pq-theory hits), GitHub issues/PRs in MuncleUscles/pq-theory for ProgrammingOracle, withProgramming, programming oracle, identical until bad, bad flag and the exact slug (no covering result), and the credited pq-theory slug list; verified the ProgrammingOracle module and withProgramming signature at the Wave 2 pin VCVio@27feb655 via the GitHub API.",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "title": "VCVio OracleComp QueryTracking ProgrammingOracle (pinned baseline)",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/ProgrammingOracle.lean",
+        "relationship": "Pinned definitions characterized by this submission (ProgrammingPolicy, QueryImpl.withProgramming, QueryCache, coinSpec).",
+        "priority_evidence": "Definitions, one-step bad-flag monotonicity and empty-policy projection present at the pinned Wave 2 VCVio commit with no accompanying whole-computation bad-flag frontier."
+      }
+    ]
+  }
+}
