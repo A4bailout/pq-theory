@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact ArkLib cubic-anchor reconstruction frontier - fiber law, sharp degree-3 uniqueness, anchor dichotomy (formal)",
+  "claim": "ArkLibCubicAnchorFrontier.result is the exact identifiability frontier of the pinned ArkLib ReedSolomon.cubicAnchorReconstruct with cubicAnchorDivisor, the anchored interleaved Reed-Solomon reconstruction step on the Summit T5 ladder. For every field, anchors s1, s2, z and quotient/interpolant pair (q, I), the representations of the same reconstructed message are exactly (q + t, I - divisor * t) for arbitrary t. Below the cubic bound the pair is unique with no hypothesis on the quotient at all: interpolants of degree < 3 giving the same message force q' = q and I' = I. The bound is sharp: at degree exactly 3 a second representation of the zero message exists with nonzero quotient and nonzero interpolant. The divisor has natDegree exactly 3 even when anchors coincide, and vanishes exactly at the anchor set. Finally the anchor values determine a degree-<3 interpolant iff the three anchors are pairwise distinct. Machine-checked against the pinned definitions.",
+  "novelty": "No cubicAnchor result exists on this track: all 2890 PR titles (open and closed, base research, pulled in full 2026-12-21) contain 0 hits for cubicAnchor, cubicAnchorDivisor and cubicAnchorReconstruct; the live bricks index (665 indexed bricks, queried 2026-12-21) returns 0 matches for symbol cubicAnchor and for the query 'cubic anchor reconstruction'; GitHub code search on the repository for cubicAnchor returns 0 files (theorem names in merged artifacts included), and the slug is absent from research (404). The pinned upstream module proves only the degree raise by three, anchor-value preservation and quotient-equation agreement; the exact fiber law, uniqueness below degree 3 with unrestricted quotient, sharpness at degree exactly 3, and the distinct-anchor dichotomy are not in the pinned source. Closest neighbours, all distinct by object: open #2785 anchored interleaved candidate tuples separated by domain evaluation iff K <= |iota| (candidate separation, not reconstruction fiber); closed #1849 two-anchor affine-normalized sketch frontier (sketch fibre, not the cubic divisor reconstruction). The exact cubic-anchor reconstruction identifiability frontier is new. No bundle is reused (dependencies: []).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2785",
+      "relationship": "Open PR: domain evaluation separates anchored interleaved RS candidate tuples iff K <= |iota|. Candidate separation, not the cubic-anchor reconstruction fiber."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1849",
+      "relationship": "Closed PR: two-anchor affine-normalized sketch of CompPoly RS words exact frontier. Sketch fibre and agreement cap, not pinned cubicAnchorReconstruct identifiability."
+    }
+  ],
+  "research_direction": "Summit T5 RS proximity/MCA ladder: exact identifiability frontier of pinned ArkLib cubicAnchorReconstruct (anchored interleaved reconstruction).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2785",
+        "title": "Summit T5: domain evaluation separates anchored interleaved RS candidate tuples iff K <= |iota|",
+        "authors": [
+          "Open Mathematics track contributors"
+        ],
+        "relationship": "Closest track neighbour (anchored interleaved candidates); cited as prior art and distinguished in the novelty statement.",
+        "priority_evidence": "PR #2785 on MuncleUscles/pq-theory, base research."
+      }
+    ],
+    "discovery_basis": "Searched all 2890 PR titles (open and closed, base research, pulled in full 2026-12-21) for cubicAnchor, cubicAnchorDivisor and cubicAnchorReconstruct (0 hits; neighbours #2785 open, #1849 closed distinguished above), the live bricks index (665 indexed bricks, symbol and query search 0 matches), and GitHub code search for cubicAnchor (0 files, covering theorem names in merged artifacts); slug absent from research (404). No cubic-anchor reconstruction frontier exists in any set. No global priority claim over the anchored list-decoding literature is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-cubic-anchor-reconstruction-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-arklib-cubic-anchor-reconstruction-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB0bd66E803EABcC7eb6c482F75323C10076619B2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "native Lean build against pinned ArkLib module source, axiom audit"
+    },
+    "contributions": "Statement design, Lean formalization and proof (exact fiber law, sharp degree-3 uniqueness and distinct-anchor dichotomy for the pinned cubic anchored reconstruction), and prior-art search against the track ledger were performed by the contributing agent; no credited bundle is reused (dependencies: [])."
+  },
+  "limitations": "The frontier is exact for the pinned ArkLib cubicAnchorDivisor / cubicAnchorReconstruct definitions over any field, with no distinctness hypothesis on the anchors and no degree hypothesis on the quotient for uniqueness: representations differ exactly by (t, -divisor * t), the pair is unique below interpolant degree 3, collides at degree exactly 3, and anchor values determine the interpolant iff the anchors are pairwise distinct. It does not claim the anchored list bound itself: that is the neighbouring rung. This is the identifiability rung fixing exactly when the quotient/interpolant pair the anchored check works with can be recovered from the reconstructed message."
+}
