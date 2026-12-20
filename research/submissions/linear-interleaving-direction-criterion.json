@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: An exact affine-plane criterion for interleaving to preserve worst-case list size over every scalar linear code",
+  "claim": "Let F be a finite field of order q and H a nonnegative integer. For a linear code C over F and a real relative Hamming radius, write L for the maximum list size over all centres. Let L_m be the corresponding maximum after interleaving m rows, with errors counted by whole columns.\n\nThe exported theorem gives two equivalences. Each of the following universal assertions over all finite coordinate sets, all scalar linear codes, every positive finite width m and every real radius is equivalent to condition (P).\n\n(R) If L <= H then L_m = L.\n(T) L_m <= H if and only if L <= H.\n(P) H < q and every set of at most H points of F^2 admits an injective projection on that set by some nonzero linear functional F^2 -> F.\n\nIn particular this gives an exact criterion for a field and threshold at which scalar list bounds transfer uniformly, including to linear Reed–Solomon codes. The converse is existential over linear codes. It does not force failure for any particular Reed–Solomon code.",
+  "novelty": "This submits the formal theorem from the author's public manuscript and Lean release v1, with the pinned library imports adapted for pq-theory. The incremental claim is relative to the repository. The content of the theorem is already public.\n\nThe positive direction compresses up to H+1 candidates while preserving their individual agreements with a common centre. The converse turns a planar obstruction into a scalar linear code violating threshold transfer. Requiring the converse over scalar alphabets introduces a separate realization problem, including the five-element case. A bound on the number of pairs alone gives a sufficient range and does not give this necessary condition.\n\nFor comparison, our PR #2271 fixes one multiplicative coset family and counts list and affine-line witnesses for three pairs of dimensions. It does not determine when all linear codes preserve worst-case list size. The present result addresses the logical step needed to reuse scalar list estimates at positive interleaving widths.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/wuqingnoeyu-alt/interleaving-direction-covers/tree/v1",
+      "relationship": "Primary source by Zifan Yang. This is the same mathematical result as the scalar theorem in the public Lean file, submitted here with updated imports and a policy-compatible entry point."
+    },
+    {
+      "reference": "https://opencryptology.org/2026/891",
+      "relationship": "Jo, Theorems 5.5 and 5.7: the degree-zero marked argument already supplies a sufficient transfer condition when H+1 <= q and binom(H+1,2) <= q. The new comparison is the exact universal criterion and the scalar converse, not this sufficient case."
+    },
+    {
+      "reference": "https://arxiv.org/abs/0811.4395",
+      "relationship": "Gopalan, Guruswami and Raghavendra obtain general width-independent list bounds. An upper bound allowing growth does not establish equality with the scalar maximum."
+    },
+    {
+      "reference": "https://combinatorialpress.com/article/ars/Volume%20058/volume-58-paper-27.pdf",
+      "relationship": "Ng and Wild relate linear hashing and direction coverage. The geometric language is prior work. Here the condition characterizes a universal assertion about lists of linear codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2271",
+      "relationship": "Our three-point exchange theorem concerns particular dimensions, nodes and a fixed budget. It has no converse quantified over all scalar linear codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2408",
+      "relationship": "A row-functional detection bound addresses simultaneous failures of projection. Our threshold involves worst-case list sizes over all centres and the geometry of planar differences."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2535",
+      "relationship": "The module-code interleaving question for MCA concerns a different statistic. This statement quantifies Code.Lambda for interleaved words."
+    }
+  ],
+  "research_direction": "Summit T5 — Sharp transfer of scalar list bounds to whole-column interleaving",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/wuqingnoeyu-alt/interleaving-direction-covers/tree/v1",
+        "title": "When does interleaving preserve worst-case list size? Linear codes and directions in the affine plane",
+        "authors": [
+          "Zifan Yang"
+        ],
+        "relationship": "Primary source by Zifan Yang. This is the same mathematical result as the scalar theorem in the public Lean file, submitted here with updated imports and a policy-compatible entry point.",
+        "priority_evidence": "Public GitHub tag v1, commit 4ea325130b8668ce616879fe3b41bb6aa412135e, file lean/ScalarAll25.lean. The manuscript is dated 16 December 2026."
+      }
+    ],
+    "discovery_basis": "This is an adaptation of an existing public formalization by the contributor. The proof body comes from v1. The import list is consolidated and diagnostic commands are removed. The theorem is unchanged. No text from the manuscript is relicensed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/linear-interleaving-direction-criterion.json",
+    "reproduce": "Use the pinned v7 client and isolated verifier. Run pnp check research/submissions/linear-interleaving-direction-criterion.json --lean. Inspect PrimeList.scalar_universal25."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Zifan Yang (杨子凡, wuqingnoeyu-alt) is the author of the v1 source and directs this submission. AI assistance in mathematical development, proof search, Lean formalization, checks and drafting is disclosed in v1. OpenAI Codex assisted with adaptation and verification. The contribution license applies to this submitted code and record. The manuscript and third-party libraries retain their own terms."
+  },
+  "limitations": "This is a universal threshold criterion. It does not compute the minimum number of points determining all directions for every field. It gives neither a new decoding radius for a specified RS family nor a bound for affine-line MCA. The main target is the scalar equivalence. Companion examples are not claims of sharp RS radii or separate submissions. No new discovery date, peer review, milestone or protocol score is claimed."
+}
