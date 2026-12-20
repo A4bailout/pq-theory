@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS Boolean batching with bad challenges needs only distance > 4t for every m: N good of 2^m give joint radius Nt/(N-2^(m-1)) (#2130's open)",
+  "claim": "BoolBatchM.result settles the question left open by credited #2130 (Boolean subset-sum batching of Reed-Solomon words with bad challenges), whose bound needed 2(m+1)t + k <= n, a distance hypothesis growing with m. Setting as in #2130: F a field, D a finite subset of F (n = |D|), the Reed-Solomon code of polynomials of degree < k on D, words u_0, ..., u_m : F -> F, a Boolean challenge S a subset of {0, ..., m-1}, comb u S = u_0 + sum_{i in S} u_{i+1}; closeness and joint closeness are written out, so the statement uses only Mathlib constants. (1) Every field, every m: if G is a set of N > 2^(m-1) challenges (2^m < 2N), 4t + k <= n, and comb u S is t-close for every S in G, then the words are jointly J-close for some J with J (2N - 2^m) <= 2 N t, i.e. J <= N t / (N - 2^(m-1)). The hypothesis no longer depends on m; at N = 2^m it is the distance > 4t and radius 2t of credited #1970. (2) Characteristic 2, m >= 2, t = (2^(m-1) - 1) s, 4t + k <= n: #2130's extremal family (one bad challenge) has all other combinations t-close and joint radius exactly (2^m - 1) s, the bound of (1) at N = 2^m - 1, so (1) is attained in the whole new range. Proof of (1), new here: decode each good S to c_S. A good edge (S, S + i) has c_{S+i} - c_S within 2t of u_{i+1}, so two good edges in direction i carry codewords at distance <= 4t < n - k + 1, hence the same v_i; no connectivity of G is used (#2130's comparison through m edges is where 2(m+1)t came from). A coordinate x with u_{i+1}(x) != v_i(x) for some i is an error at one end of every good edge in direction i, and there are at least N - 2^(m-1) such edges (flip pigeonhole). At any other coordinate comb u S (x) = u_0(x) + sum_{i in S} v_i(x), so S errs at x iff u_0(x) != b_S(x) with b_S = c_S - sum_{i in S} v_i; with base the S minimizing these errors, each remaining joint error is counted at least N times. The double count gives the bound for the tuple (b_S, v_0, ..., v_{m-1}); the decoded codewords need not be affine on G. Lean 4, Mathlib only, no dependencies; pp.all 24.7 KB; axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "#2130's limitations say verbatim that whether a hypothesis independent of m suffices with bad challenges is not settled. This record answers yes, with the distance > 4t that #1970 needs when all challenges are good and with #2130's bound unchanged, and it carries #2130's char-2 exactness over to the new range. The new ingredient is a per-coordinate double count replacing #2130's affinity of the decoded codewords on the good set: different good components may decode with different constant codeword shifts, and choosing the base from the best good challenge still gives the bound. Dedup checked 2026-12-20 against the research branch and all open PRs: #1986 (binary codes, all challenges good), our rejected #2580 (general codes, all good, below 4t) and our open #2896 (Reed-Solomon, all good, distance <= 4t) do not treat bad challenges; no other record or PR addresses the distance hypothesis of #2130.",
+  "limitations": "As in #2130, the proof of (1) uses only the minimum distance n - k + 1 > 4t of the Reed-Solomon code. Sharpness of 4t: at distance exactly 4t our open #2896 gives Reed-Solomon words with all 2^m combinations t-close and joint radius 3t, above the bound 2t of (1) at N = 2^m (and above N t / (N - 2^(m-1)) whenever 2N > 3 * 2^(m-1)); that is not re-proved here, and for N <= 3 * 2^(m-2), where the bound is at least 3t, whether a weaker distance hypothesis suffices is not settled. Part (2) is #2130's construction with the hypothesis weakened (its proof needs only (3p + 4) s + k <= n with 2^(m-1) = p + 2); exactness for other N and in odd characteristic stays as open as in #2130. Lemmas poly_eq, degree_sum_lt, fl, fl_fl, fl_mem, fl_sum, flip, edge, char_two and exact_two are copied from credited #2130 (CC0); no formal dependency is declared. Deterministic count over a given good set; no sampled-protocol soundness. Words are functions F -> F and only their values on D matter.",
+  "research_direction": "Summit T5: correlated agreement for Boolean (subset-sum) batching of Reed-Solomon codes with bad challenges, and the code distance it needs.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2130 (research/submissions/rs-boolean-batching-bad-challenges.json, credited)",
+      "relationship": "Source of the bound N t / (N - 2^(m-1)) under 2(m+1)t + k <= n and of the open question settled here (a distance hypothesis independent of m). This record proves the same bound under 4t + k <= n with a different counting argument and reuses #2130's char-2 extremal family under the weaker hypothesis; the helper lemmas are copied (CC0), not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970 (research/submissions/subset-sum-batching-radius-doubling.json, credited)",
+      "relationship": "All 2^m combinations good: joint radius 2t under distance > 4t for any linear code. Part (1) at N = 2^m gives the same statement for Reed-Solomon codes; the bad-challenge case is not in #1970."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896",
+      "relationship": "Ours, open. Reed-Solomon words at distance d <= 4t with all combinations t-close and joint radius exactly d - t; at d = 4t it shows the 4t + k <= n hypothesis of part (1) cannot be lowered by one when N = 2^m. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1986",
+      "relationship": "Open, not ours. Binary linear codes, all challenges good, joint radius (m+1)t without a distance hypothesis; no bad challenges. Not a dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2130",
+        "title": "Summit T5: Boolean subset-sum batching of RS words with bad challenges (PR #2130)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the bound and of the open distance question settled here; source of the copied lemmas and of the char-2 extremal family.",
+        "priority_evidence": "Credited and merged into the research branch before this record."
+      }
+    ],
+    "discovery_basis": "Looking for where #2130 uses 2(m+1)t: only to make the decoded codewords affine on a possibly disconnected good set. The bound itself only needs, per coordinate, either a direction where the word disagrees with the common edge difference (then every good edge in that direction pays) or agreement in all directions (then the error depends only on u_0 and a per-challenge base). Edge differences agree as soon as distance > 4t."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-boolean-batching-bad-challenges-distance-4t-every-m.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-boolean-batching-bad-challenges-distance-4t-every-m.json --lean, or submit a claim for hosted Lean. Selected theorem: BoolBatchM.result (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the per-coordinate double count that removes the m-dependence of #2130's distance hypothesis, the good-edge count lemma, and proved everything in Lean (reusing #2130's helper lemmas and extremal family). Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
