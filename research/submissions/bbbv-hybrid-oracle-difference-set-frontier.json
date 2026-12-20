@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: BBBV hybrid bound for complex phase oracles differing on a set S: exact identity, angle frontier 4sin^2(sum theta) attained by Grover (formal)",
+  "claim": "Self-contained complex-amplitude model of a QROM hybrid: amplitude vectors Fin n -> C; world a multiplies coordinate i by a phase a_i, world b by b_i (|a_i| = |b_i| = 1), and the oracles agree outside a set S of basis coordinates; both worlds start from the same unit state and apply the same oracle-independent step U_t after each query, assumed only to preserve the complex inner product. With p_t, f_t the two states, D_q = ||p_q - f_q||^2 and m_t = sum_{i in S} |a_i - b_i|^2 |f_t(i)|^2 / 4 the gap-weighted query magnitude of the second world on S (for a = -1, b = 1 on S it is ||P_S f_t||^2), one theorem proves for every q: (1) the exact signed set identity D_q = 2 sum_{t<q} Re sum_{i in S} (1 - conj(a_i) b_i) conj(p_t(i)) f_t(i); (2) the angle frontier: whenever 0 <= theta_t <= pi/2 and m_t <= sin^2 theta_t for t < q, D_q <= 4 sin^2(min(sum_{t<q} theta_t, pi/2)); (3) the BBBV norm bound sqrt(D_q) <= 2 sum_{t<q} sqrt(m_t), in second-world magnitudes only; (4) its Cauchy-Schwarz form D_q <= 4 q sum_{t<q} m_t; (5) for every computational-basis event A, (Pr_p(A) - Pr_f(A))^2 <= D_q - D_q^2/4; (6) m_t = 0 for all t < q forces p_q = f_q. Second part, sharpness: for every theta a two-dimensional Grover iteration (phase flip of coordinate 0, then reflection about (sin theta, cos theta)) satisfies the model with second-world magnitude sin^2 theta at every query and D_q = 4 sin^2(q theta) for every q, so (2) holds with equality whenever q theta <= pi/2, while the BBBV bound (3) gives 4 q^2 sin^2 theta, strictly larger for q >= 2 and 0 < theta < pi/2; at theta = pi/2 the same witness has D_1 = 4 and D_2 = 0 (cancellation). For S = {x}, a_x = -1, b_x = 1 and real amplitudes, (1) is the signed identity of the credited #2204, and (3)-(6) replace its two-world magnitude bound by second-world bounds. The statement uses only core/Mathlib declarations (D and m are universally quantified through their defining equations).",
+  "novelty": "The new step is the block-projector argument for a set S of differing coordinates: the query state's projection onto S, weighted by the oracle gap, enters only through the block quantities ||(a - b) f_t||^2 = 4 m_t and Re<a f_t, b f_t> = 1 - 2 m_t, so each query rotates the second world by exactly the angle 2 theta_t with sin^2 theta_t = m_t, and the spherical triangle inequality (proved from the Gram determinant of three unit vectors) turns this into the sharp frontier 4 sin^2(min(sum theta_t, pi/2)); this closes the gap the credited #2204 states verbatim: \"Complex amplitudes, general oracle differences on a set of coordinates (where the identity sums over the set), oracle-dependent steps, mixed states, and the concrete leanXMSS oracle instantiation are not claimed.\" The set case is not a sum of singleton hybrids, since the worlds differing on one coordinate of S evolve differently from the world differing on all of S; the block overlap is what makes the bound exact. Beyond the gap: the bounds use the magnitudes of one world only (#2204's magnitude bound needs both), the angle frontier is attained by Grover at every q with q theta <= pi/2 and is strictly below the textbook BBBV bound for q >= 2, the gap weight |a_i - b_i|^2/4 is exact for general phases (for QROM phase oracles omega^(y H(x)) it is sin^2(pi y (H(x) - H'(x))/N)), and the acceptance-gap frontier D - D^2/4 of #2204, proved there for rank-one distinguishers, is proved here for computational-basis events of any rank.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #2204 (wanghao08520): BBBV hybrid-argument exact frontier for QROM queries, baseline statement (research/submissions/qrom-hybrid-argument-baseline-exact.json)",
+      "relationship": "Closest prior work and the source of the closed gap. #2204 proves, for real amplitudes and a one-coordinate sign flip, the signed identity D_q = 4 sum p_t(x) f_t(x), the two-world magnitude bound, the rank-one acceptance-gap frontier and a cancellation witness. Here: complex amplitudes, general phases differing on a set S, the exact rotation-angle frontier with a Grover equality witness, one-world BBBV norm and Cauchy-Schwarz bounds, and the gap frontier for every basis event. Cited, not declared as a dependency: its theorem is not used (the singleton real case is a special case of conjunct (1), proved by a different, blockwise argument), and its imports lack the complex and trigonometric modules this statement needs."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #575: sharp one-query O2H for correlated hidden binary edits; closed PR #1181: semi-classical QROM oracle projector algebra and query-magnitude frontier",
+      "relationship": "O2H bounds an acceptance change by query weight at reprogrammed points for one reprogramming step; #1181 prices projector query magnitudes within one world. Neither evolves two oracle worlds for q queries, gives the distance identity for a set difference, or the angle frontier and its Grover attainment."
+    },
+    {
+      "reference": "C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, Strengths and weaknesses of quantum computing, SIAM J. Comput. 26(5) 1997 (hybrid argument); C. Zalka, Grover's quantum searching algorithm is optimal, Phys. Rev. A 60, 1999",
+      "relationship": "BBBV give the hybrid estimate sqrt(D_q) <= 2 sum ||P_S f_t||, the source of conjuncts (3)-(4); per-query angle arguments of Zalka's kind underlie the sin-form bound. Disclosed: the contribution is the machine-checked exact set identity, the gap-weighted angle frontier for general complex phases with its Grover equality witness, and the basis-event gap frontier in the pinned stack, which no credited track record states."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable QROM library: BBBV hybrid argument for complex phase oracles differing on a set of coordinates, sharp angle frontier",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "From the limitation of credited #2204 (scout 2026-12-20c). Duplicate searches over all pq-theory PRs (BBBV, hybrid argument, hybrid, oracle difference set, block projector) found only #2204 and its superseded #2145. Before the Lean proof, a numerical check on 300 random instances (n = 2..6, random S, random complex phases and Haar-like steps, 6 queries) confirmed the identity, the BBBV and Cauchy-Schwarz bounds, the basis-event gap bound and the angle bound (maximum ratio D / angle bound exactly 1, at q = 1), and the Grover distances 4 sin^2(q theta)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bbbv-hybrid-oracle-difference-set-frontier.json",
+    "reproduce": "Run pnp check research/submissions/bbbv-hybrid-oracle-difference-set-frontier.json --lean. Selected theorem BbbvSet.result, no dependencies. Locally: Lean 4.36.0 in image open-math-pq-theory-v7@f6831fe2, --trust=0, axioms propext, Classical.choice, Quot.sound; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Claude (Anthropic) designed the statement (gap-weighted magnitude, angle frontier, Grover witness) and wrote the Lean proof: the block identity, the Gram-determinant spherical triangle step, the Minkowski BBBV step, the basis-event gap algebra and the witness. Work done by an AI coding agent operated by the account holder; no credited dependency bundles used."
+  },
+  "limitations": "Diagonal (phase) oracles in a fixed basis: the standard XOR oracle is covered only after the Fourier change of basis, which is not formalized. Oracle-independent steps only (they must preserve the inner product; linearity is not needed); pure states only; oracle-dependent steps, mixed states and the concrete leanXMSS oracle instantiation are not claimed. The model is the self-contained Fin n -> C one of #2204, not VCVio's QuantumComp. The acceptance-gap bound is for computational-basis events, not general POVMs, and is stated in squared form. The angle frontier is shown attained for constant magnitude profiles (dimension 2 Grover witness); attainment for arbitrary profiles is not claimed, and the Cauchy-Schwarz form (4) is not tight. The bounds are in terms of second-world magnitudes; the identity (1) involves both worlds."
+}
