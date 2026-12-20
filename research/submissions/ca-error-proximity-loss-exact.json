@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact CA error with proximity loss: ⌊ℓ(t+1)/(t+1−e)⌋/|F| on degree-ℓ curves (ℓ = 1: lines) for every linear code, (ℓ+2)e < d, 2t+2 ≤ d",
+  "claim": "Proves `ExactCALoss.ca_error_proximity_loss_exact` on ArkLib's `ProximityGap.epsCa` and `caError` (pin ArkLib@08dd9464, [ABF26] Def. 4.1): the worst case, over families with no joint agreement at radius `δ_int`, of the probability over a uniform seed that the combination is `δ_fld`-close to `C`. For every finite field `F`, every linear code `C ⊆ F^n` and radii `δ_fld, δ_int : ℝ≥0` with `e = ⌊δ_fld n⌋₊ < t = ⌊δ_int n⌋₊` and `2t + 2 ≤ d` (`d = Code.dist C`, `q = |F|`):\n(1) affine lines, `3e < d`: epsCa C δ_fld δ_int = min(⌊(t+1)/(t+1−e)⌋, q)/q;\n(2) degree-ℓ curves, `(ℓ+2)e < d`: caError(univariatePowersGenerator F ℓ, C, δ_fld, δ_int) = min(⌊ℓ(t+1)/(t+1−e)⌋, q)/q.\nUpper bounds: `ℓ + 1` close seeds force a curve of codewords that every close seed matches (Lagrange interpolation; the difference vanishes off `(ℓ+2)e < d` coordinates). The mismatch set `M` against it has `≥ t+1` coordinates, since otherwise there would be joint agreement at radius `t`. A mismatch coordinate lies in at most `ℓ` close seeds' agreement sets (upstream root count), and each agreement set contains `≥ |M| − e` of them, so `s(|M|−e) ≤ ℓ|M|`, hence `s(t+1−e) ≤ ℓ(t+1)`. Lower bounds: unroll `s(t+1−e)` slots round-robin over `t+1` positions, `s` seeds of `t+1−e` consecutive slots each. Position `j` carries the coefficient column of `∏(X − s_{⌊u/L⌋})` over its at most `ℓ` slots, and all other positions are zero. At each seed the curve vanishes off `e` positions. The family has no joint agreement at radius `t`: some coefficient word is supported on the `t+1` positions and nonzero there, and `2t+2 ≤ d`. Probabilities are `#close/q` and the suprema are attained. Axiom-clean (propext, Classical.choice, Quot.sound).",
+  "novelty": "ArkLib has no exact value of any CA error with proximity loss. Its only loss-sensitive bound is the Reed–Solomon `rs_epsCa_le_in_unique_decoding_range` ([BCHKS25] Thm 1.3), with the term δ_int/((δ_int − δ_fld)|F|) for δ_fld ≥ d/(3n). This record gives the exact value for EVERY linear code, on lines and on degree-ℓ curves, below the forcing radius. It has the same shape, ⌊ℓ(t+1)/(t+1−e)⌋/q, so it shows exactly how proximity loss shrinks the error: from ℓ(e+1)/q at no loss down to ℓ/q once (ℓ+1)e < t+1 (on lines: t+1 > 2e). New are the mismatch-set count with multiplicity ℓ and its attainment by round-robin root-set witnesses (adapting #35's bucketed curves to e < t). Dup search 2026-12-18 (2,198 titles; gh search 'proximity loss', epsCa, caError): 'proximity loss' occurs only for FRI folding (#920, #162), and no PR states an exact CA error with δ_fld < δ_int. The equal-radius case e = t is not claimed here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Defines `epsCa`/`caError` and proves `epsCa_eq` (the sampling form used here). It has no exact value with proximity loss."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/UniqueDecoding.lean",
+      "relationship": "`rs_epsCa_le_in_unique_decoding_range` ([BCHKS25] Thm 1.3) bounds the RS CA error with proximity loss by a term δ_int/((δ_int − δ_fld)|F|) for δ_fld ≥ d/(3n). This record is exact for every linear code when 3e < d. The two hypotheses overlap only on the sliver where 3 ∤ d and d/3 ≤ δ_fld·n < ⌊d/3⌋ + 1, where the exact value here is consistent with that bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode.lean",
+      "relationship": "`Code.jointAgreement` and `jointAgreement_iff_jointProximity` give the joint-agreement test of `epsCa` used in both bounds."
+    },
+    {
+      "reference": "pq-theory #76 (merged): Exact correlated-agreement threshold for affine spaces of Reed-Solomon words",
+      "relationship": "Proves the pencil forcing for every linear code with d > 3t, without proximity loss. The upper bound here starts from the same forcing and adds the mismatch-set count that produces the loss factor."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CurveDecoding.lean",
+      "relationship": "`CodingTheory.card_le_of_curve_roots` (a nonzero degree-≤ℓ coefficient column vanishes at most ℓ seeds) is used in the curve upper bound."
+    },
+    {
+      "reference": "pq-theory #35 (merged): Exact classification and realization of exceptional seed sets for RS curves",
+      "relationship": "RS curves at equal radius: exact exceptional seed sets of size ≤ ℓ(t+1) realised by bucketed monic-polynomial curves. The round-robin root-set witness here adapts that construction to proximity loss (e < t) and to every linear code."
+    },
+    {
+      "reference": "Arnon, Boneh, Fenzi, Open Problems in List Decoding and Correlated Agreement (ABF26), Definition 4.1 and Remark 4.2",
+      "relationship": "Defines correlated agreement with proximity loss and discusses its discretization. The exact value with loss is not computed there."
+    }
+  ],
+  "research_direction": "Exact correlated-agreement errors with proximity loss (T5)",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found 2026-12-18 while computing ArkLib's equal-radius errors exactly: the star words of the equal-radius case have joint agreement at any larger radius, which raised the question of the exact error with loss. The mismatch-set count and the group-partitioned witnesses were derived and formalized for this record.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/UniqueDecoding.lean",
+        "title": "Reed–Solomon CA in the unique-decoding range",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "Supplies the loss-sensitive RS bound this record complements.",
+        "priority_evidence": "`rs_epsCa_le_in_unique_decoding_range … : epsCa (RS) δ_fld δ_int ≤ ENNReal.ofReal (max ((1 - ρ - δ_fld) / (δ_fld * (1 - ρ - 2 * δ_fld) * |F|)) (δ_int / ((δ_int - δ_fld) * |F|)))`."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ca-error-proximity-loss-exact.json",
+    "reproduce": "Run `pnp check research/submissions/ca-error-proximity-loss-exact.json` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGap.Errors and .CurveDecoding at ArkLib@08dd9464 and Mathlib.LinearAlgebra.Lagrange; no accepted-record dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent posed the proximity-loss question, proved the mismatch-set upper bounds and the group/round-robin lower bounds, and formalized both on ArkLib's definitions."
+  },
+  "limitations": "Lines and univariate-powers curves only (no affine spaces). The forcing needs `(ℓ+2)e < d`, and the witnesses need `2t + 2 ≤ d`; outside these nothing is claimed. Equal radii (`e = t`) are excluded here."
+}
