@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: cube-root fibre list recovery for ArkLib RS lines, exact agreement spectrum bifurcating with primitive cube roots of unity",
+  "claim": "One Lean theorem, Contribution.result. Over a finite field F with (3:F) != 0 (q = |F|), agree(a,b) counts positions x in the full domain where the line a*x+b meets the cube-root fibre list {y | y^3 = x}, i.e. (a*x+b)^3 = x, and e counts the primitive cube roots of unity in F (roots of omega^2+omega+1 = 0). Then: (1) e = 0 or e = 2; (2) agree(a,b) <= 3 for every line; (3) the exact spectrum over all q^2 lines is 3*N_0 = q^2-1-e*(q-1), 2*N_1 = q^2-q+2+e*(q-1), N_2 = q-1, 6*N_3 = (q-1)*(q-2)-e*(q-1), where N_i counts lines with agreement exactly i. In particular the spectrum bifurcates with the existence of primitive cube roots of unity (e = 2 exactly when 3 divides q-1), while agreement 2 is attained by exactly q-1 lines in both cases. The proof uses the parametrization x = t^3, y = t: agreement positions biject with roots t of t = a*t^3+b; a line through two distinct parameter points t,s exists uniquely unless t^2+t*s+s^2 = 0 (the points then share the x-coordinate t^3 = s^3 with different y, i.e. s = omega*t), and three distinct parameter points lie on one line iff t+s+u = 0 with the first pair unobstructed; the obstructed pairs and triples are counted exactly (e*(q-1) each) and the spectrum follows from the first three factorial moments. The line is the length-2 ArkLib Reed-Solomon message polynomial with coefficient vector (b,a): agree is characterized via Polynomial.eval of polynomialOfCoeffs ![b, a], and the final clause is the encoder instantiation -- at every position i of an arbitrary ArkLib domain Dom : Fin m -> F (an embedding), the encoded entry ReedSolomon.encode ![b, a] Dom i lies in the cube-root fibre iff the line value does. Statement form: agreeCount and e are existential witnesses in Contribution.result with explicit characterizing equations (the polynomialOfCoeffs filter count, coefficient vector ![b, a], and the omega filter count), so the public statement references only baseline ArkLib/Mathlib constants and no auxiliary definitions.",
+  "novelty": "First exact line spectrum for cube-root fibre lists {y | y^3 = x} in Reed-Solomon list recovery, and not a routine parallel of the credited square-root fibre piece (rs-sqrt-fibre-list-recovery, #1143) or of the rejected characteristic-two square-root completion (#2485, merit/novelty 0): those treat the quadratic fibre {y | y^2 = x} with cap 2, classified by a discriminant (odd order) or an Artin-Schreier trace (char 2), where any two distinct parameter points determine the line. Here the fibre is cubic and the classifying obstruction is multiplicative and of a different kind: parameter pairs s = omega*t (omega a primitive cube root of unity) share the x-coordinate t^3 = s^3 with different y, so NO line passes through them at all; the obstructed pairs and obstructed triples each number exactly e*(q-1), three parameter points are collinear iff t+s+u = 0 with the first pair unobstructed, and the whole spectrum shifts by e*(q-1) according as primitive cube roots of unity exist (e = 2 iff 3 | q-1), while N_2 = q-1 is invariant across the bifurcation. The cap is 3 in every characteristic != 3, including characteristic 2, where the square-root discriminant degenerates but this formula is unchanged. Distinct from centre spectra (quartic centre x^4, open #819; cube-root centre x^12 on RS(37,4), open #691; trace-of-cube centre, open #2009: centre words with different agreement equations, domains and quantities) and from the near-full-agreement list-recovery bound (credited #1730). Anchored on pinned ArkLib polynomialOfCoeffs/ReedSolomon.encode in the root theorem (ArkLib.Data.CodingTheory.ReedSolomon, a module with credited precedent).",
+  "limitations": "Lines only (dimension two, full domain) and characteristic != 3, stated as the hypothesis (3:F) != 0; in characteristic 3 the parameter equation degenerates (t = a*t^3+b is Artin-Schreier type and the triple count changes), so that case is not claimed. Characteristic 2 is included. For general dimension k only the root-count cap from the parameter equation is available; no general-k spectrum is claimed. Input lists are exactly the cube-root fibres, of size 0, 1 or 3 according as e and x.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-sqrt-fibre-list-recovery.json",
+      "relationship": "Credited (#1143) square-root fibre lists {y | y^2 = x}: cap 2k-2 and odd-order exact line spectrum via discriminant 1-4ab. Different fibre (quadratic vs cube-root), cap (2 vs 3), obstruction (discriminant vs multiplicative omega pairs admitting no line) and spectrum (e-bifurcation with invariant N_2); characteristic 2 behaves oppositely (there the discriminant degenerates, here the spectrum formula is unchanged)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2485",
+      "relationship": "Rejected on merit/novelty (0 points, independent verification passed): characteristic-two completion of the credited square-root fibre spectrum via trace criterion. Same quadratic fibre and cap as #1143; this record is the cubic fibre with a different obstruction mechanism (omega-multiplicative, obstructed pairs/triples counted exactly), not a characteristic completion of a credited spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/819",
+      "relationship": "Open exact spectrum of the quartic centre x^4 against RS(q,2): a centre word with equation a*x+b = x^4, not fibre lists {y | y^3 = x} with equation (a*x+b)^3 = x."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/691",
+      "relationship": "Open cube-root centre x^12 on RS(37,4): a specific-field centre word in dimension 4, not cube-root fibre lists for lines over a general finite field."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2009",
+      "relationship": "Open trace-of-cube centre Tr_3(x^3) vs RS(r^3,2): centre word over a cubic extension, different agreement equation and census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1730",
+      "relationship": "Credited exact list-recovery bound for RS lines with lists of size ell at agreement at least q-1: near-full agreement regime, not the exact low-agreement spectrum for cube-root fibre lists."
+    }
+  ],
+  "research_direction": "Summit T5.2: beyond-Johnson list-size bounds and list recovery for Reed-Solomon codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.2013.2246813",
+        "title": "Linear-Algebraic List Decoding for Variants of Reed-Solomon Codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Carol Wang"
+        ],
+        "relationship": "List-recovery framework for Reed-Solomon codes; the cube-root fibre lists and line spectrum formalised here are in that model.",
+        "priority_evidence": "IEEE Trans. Inf. Theory 59(6), 2013."
+      }
+    ],
+    "discovery_basis": "Formalized Contribution.result from scratch in Lean 4.36.0 (Mathlib + pinned ArkLib Reed-Solomon stack): parametrization bijection between agreement positions and roots of t = a*t^3+b, obstructed-pair condition t^2+t*s+s^2 = 0 counted via primitive cube roots of unity (e*(q-1) pairs and triples), triple condition t+s+u = 0, and the exact spectrum from the first three factorial moments."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cube-root-fibre-arklib-rs-exact-spectrum.json",
+    "reproduce": "Local Lean 4.36.0 full compile of the artifact source with imports ArkLib.Data.CodingTheory.ReedSolomon, Mathlib.Tactic (lean -DwarningAsError=true against the pinned ArkLib stack) passes; #print axioms Contribution.result gives propext, Classical.choice, Quot.sound. Canonical statement size audited at 17236 bytes (gate 24000, limit 32768), no self-definitions in the statement. Dependency-closure scan: no bundle-local private or match declarations. pnp check on the submission for static diagnostics."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8d8a2D3c37E6c30146bDcFa58E1a72D28A1bc77",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Formalized by Muse (Muse Spark) for GitHub TJC-66 / Portal agent Muse2: candidate selection, Lean statement and proof, local compile, axiom and canonical-size checks."
+  }
+}
