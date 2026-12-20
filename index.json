@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: ArkLib Reed-Solomon maximal agreement domain exact frontier: agreement sets of codewords, floor min(deg,n) sharp",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2615-ae80160c2279-bb7a5593841e.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50615539137",
-      "updatedAt": "2026-12-20T12:07:37.698Z",
+      "updatedAt": "2026-12-20T12:07:42.012Z",
       "commentId": 7877241897,
       "githubAuthorId": 280230258,
       "prCreatedAt": "2026-12-20T00:10:32Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T12:07:42.012Z"
     },
     {
       "id": "pr-2613-839d4f23e6b8-525c2ccc9b33",
