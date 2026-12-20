@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: dimension-one RS correlated agreement: at most 2n-4a+6 close seeds on 3a-2 <= n <= 4a-4 (a >= 5), attained, jump at 4a-3, fails for a = 4 (formal)",
+  "claim": "Theorem RS1Second.result (Lean 4.36.0, Mathlib only, one dependency: credited #2510; axioms propext, Classical.choice, Quot.sound). RS(D,1) is the code of constant words on n sites; a pencil u + z v (u, v : D -> F, seed z in F) is close at z if it agrees with some constant on at least a sites, and it has correlated agreement if u and v are both constant on some a sites. (1) Upper bound: for every field F, every a >= 5, every n with 3a - 2 <= n <= 4a - 4 and every pencil whose (u,v)-value classes all have fewer than a sites, every finite set Z of close seeds satisfies |Z| + 4a <= 2n + 6, i.e. |Z| <= 2n - 4a + 6. (2) Attainment: for every finite field with 2 != 0 and |F| >= 2s + 3, every a >= 2 and every s >= a there is a pencil on n = 2a - 2 + s sites (classes of a - 1 sites at P = (0,0) and Q = (2,1), s singletons (1, t)) with no correlated agreement and 2s + 2 close seeds (0, -2, -1/t, 1/(t - 1)). For a >= 5 and s = n - 2a + 2 this gives 2n - 4a + 6, so with (1) the maximum is exactly 2n - 4a + 6 on 3a - 2 <= n <= 4a - 4 over every finite field of odd characteristic with |F| >= 2n - 4a + 7; at n = 3a - 2 it is 2a + 2, the jump of #2510 now over finite fields. (3) Jump at 4a - 3: for every a >= 2 there is a pencil over Q on n = 4a - 3 sites (classes at P and Q, 2a - 1 singletons on the lines u = 1 and u - v = 2, which share one singleton) with no correlated agreement and 4a + 1 = 2n - 4a + 7 close seeds, so the second plateau ends exactly at n = 4a - 4. (4) a >= 5 is needed: for a = 4 and n = 12 = 4a - 4, six points of Q^2 with two sites each (no correlated agreement) give 15 > 2n - 4a + 6 = 14 close seeds, one for each pair of points.",
+  "novelty": "New argument (peel and two-anchor count) for the range named open in credited #2510's limitations: \"At n = 3a - 2 we give one family with 2a + 2 close seeds (over Q only; finite fields are not treated for the jump), and the exact maximum for n >= 3a - 2 is open.\" The proof is an induction on n with #2510's theorem as base: a value class of middle size 2 <= w <= a - 2 is peeled off (the seeds whose agreement set avoids it form a pencil on n - w sites; the r seeds through it satisfy r(a - w) <= n - w, which for a >= 5 never exceeds the drop of the bound). With no middle class every class has 1 or a - 1 sites, and a two-anchor count finishes: with h classes of size a - 1 (anchors) and s singletons, agreement sets are anchor-plus-singleton sets (at most s per anchor), anchor-only sets (at most h(h - 1)/2) and singleton-only sets (at most 3, 1, 0 for h = 1, 2, >= 3 by second-order inclusion-exclusion; at most 11 for h = 0 by incidence counting); h = 2 gives exactly 2s + 2, the extremal shape. Not a continuation of #2510's argument: #2510 fixes one agreement set L and sums per-class remainder packings along L (its inequality I), valid only while n <= 3a - 3; past 3a - 3 the extremal pencils have two classes of size a - 1 on one agreement set and single-line packing gives no bound. #2510 enters only as a black box (theorem as base case, remainder packing for the degree bound). Also new: attainment over finite fields of odd characteristic via one representative of each pair {t, 1 - t} (#2510's jump was over Q only), the second jump at 4a - 3 with two singleton lines, and the a = 4 counterexample (six doubled points) showing a >= 5 is needed.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2510 (credited, filipmm): dimension-one Reed-Solomon correlated agreement plateau, at most n - a + 2 close seeds for 2a < n <= 3a - 3, attained, 2a + 2 at n = 3a - 2 over Q.",
+      "relationship": "Declared dependency. Its theorem (RS1Plateau.result.1, the bound max(2a, n) - a + 2 on n <= 3a - 3) is the base case of the induction, and its remainder packing (RS1Plateau.pack) gives the degree bound through one class. Its limitations name the exact maximum for n >= 3a - 2 and the finite-field jump as open; both are settled here on 3a - 2 <= n <= 4a - 4 with a different argument."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2211 (credited, misaka-eth): dimension-one Reed-Solomon correlated agreement one step past unique decoding, at most a + 2 close seeds for n <= 2a.",
+      "relationship": "Used only through #2510 (it is #2510's dependency and supplies the n <= 2a part of #2510's theorem, which our induction reaches when a class of size a - 2 is peeled at n = 3a - 2)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#98 (credited): exact close-seed counts at fixed best distance for dimension-one Reed-Solomon codes, unique-decoding range.",
+      "relationship": "Same object inside unique decoding; not used."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, Proximity gaps for Reed-Solomon codes (FOCS 2020).",
+      "relationship": "General proximity-gap and correlated-agreement bounds with non-exact constants; exact dimension-one counts past 3a - 3 are not stated there."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps and correlated agreement bounds): exact dimension-one RS correlated-agreement seed counts beyond unique decoding",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "From #2510's limitation. Simulated annealing over F_19 to F_31 (a = 4, 5, 6) suggested 2n - 4a + 6 with two classes of size a - 1. An exact integer-programming search over the combinatorial relaxation (weighted classes, sets of weight >= a meeting in at most one class, all weight profiles) confirmed the maximum 2n - 4a + 6 for a = 5 (n = 13..16) and a = 6 (n = 16, 17, 18, 20), and found the a = 4, n = 12 counterexample (six classes of two sites, 15 sets), which annealing had missed. The peeling inequality was checked for all a <= 79 before the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs1-ca-second-plateau-2n-4a-6.json",
+    "reproduce": "Run pnp check research/submissions/rs1-ca-second-plateau-2n-4a-6.json --lean. Locally: verify_full_lean.py at pnp.fun fb01d2c8, policy 45d4a230, image open-math-pq-theory-v7@f6831fe2: production_verified true, proof_body_uses [pr-2510-b2bdaf335121-6ce37ea63904], intake probe 0/4, axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2510-b2bdaf335121-6ce37ea63904",
+      "use": "RS1Second.coreP, the induction behind the first conjunct of RS1Second.result, takes .RS1Plateau.result.1 (|Z| + a <= max(2a, n) + 2 without correlated agreement on n <= 3a - 3 sites) as its base case for every n <= 3a - 3 reached by peeling; RS1Second.deg applies .RS1Plateau.pack (remainder packing) and RS1Second.polar applies .RS1Plateau.fib_sum.",
+      "importance": "Essential: the induction bounds the peeled pencil by #2510's theorem whenever it has at most 3a - 3 sites, so #2510's plateau is the base of the second plateau and is not re-proved."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the peel-and-two-anchor argument and the a = 4 counterexample, proved disj_count, bonf, deg, polar, arith_mid, pencil_good, coreP, upper2, pick, the attaining families over finite fields (attain2), the 4a - 3 jump over Q (jump2), a4_counter and RS1Second.result. Work done by an AI coding agent (Claude, Anthropic) operated by the account holder."
+  },
+  "limitations": "Settles the maximum only on 3a - 2 <= n <= 4a - 4 and only for a >= 5: for a = 4 the bound fails at n = 12 (conjunct 4), and a = 3 is not treated. For n >= 4a - 3 only the lower bound 2n - 4a + 7 at n = 4a - 3 is given (over Q); the exact maximum there is open. Attainment is proved over finite fields of odd characteristic with |F| >= 2n - 4a + 7; characteristic 2 is not treated, and the 4a - 3 family is over Q only. The range n <= 3a - 3 is #2510's theorem, used as the induction base rather than re-proved. Dimension one only; nothing is claimed for RS(D,k), k >= 2."
+}
