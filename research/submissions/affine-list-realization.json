@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Exact realization of any prescribed ArkLib RS(n,2) list by a coordinate plurality sum",
+  "claim": "Fix distinct evaluation sites over a finite field, a nonempty set L of m affine messages and a threshold t > m. At each site i let M_i be the largest multiplicity of a single symbol among the ArkLib evaluations of L there. Some received word has exactly L as its list at agreement at least t if and only if the sum of M_i is at least m t. No general position assumption is made. Multiple intersections at the same site, including disjoint tied groups, are allowed.",
+  "novelty": "The elementary total-vote bound becomes sufficient for an arbitrary prescribed list. Choose a plurality symbol wherever some pair meets. Each member participates in at most m−1 such chosen groups, so no votes are wasted above threshold. The remaining sites each supply one vote and can be assigned to cover the individual deficits. Every symbol used belongs to a requested line, keeping every outside line at at most m agreements. This realizes exact membership, including exclusion of all other messages.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Uses the linear evaluation map on an affine polynomial."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1854",
+      "relationship": "Constructs extremal lists on designed weighted domains. Here the domain and identities of every decoder are prescribed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/393",
+      "relationship": "Counts rational words on two specified supports. Here message identities are fixed, supports are free and the word is unrestricted."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2624",
+      "relationship": "My earlier proof deletes positions for an additive centre. This result constructs a centre on all sites for an arbitrary input list. The affine evaluation simplification is reused."
+    }
+  ],
+  "research_direction": "Summit T5 inverse Reed–Solomon list decoding for arbitrary prescribed affine messages",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib ReedSolomon",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Uses the linear evaluation map on an affine polynomial.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1854",
+        "title": "Weighted list bound",
+        "authors": [
+          "PR 1854 contributors"
+        ],
+        "relationship": "Constructs extremal lists on designed weighted domains. Here the domain and identities of every decoder are prescribed.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/393",
+        "title": "Two prescribed supports",
+        "authors": [
+          "PR 393 contributors"
+        ],
+        "relationship": "Counts rational words on two specified supports. Here message identities are fixed, supports are free and the word is unrestricted.",
+        "priority_evidence": "Earlier public research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2624",
+        "title": "Targeted puncturing",
+        "authors": [
+          "kirilaa"
+        ],
+        "relationship": "My earlier proof deletes positions for an additive centre. This result constructs a centre on all sites for an arbitrary input list. The affine evaluation simplification is reused.",
+        "priority_evidence": "Earlier public research."
+      }
+    ],
+    "discovery_basis": "Separate the sites where one symbol serves several requested messages from those where the votes can be allocated freely. Pairwise intersection bounds control both overfilling and unrequested messages."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/affine-list-realization.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/affine-list-realization.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved the exact criterion, the finite assignment lemma, the bounds on repeated symbols and outside agreements, and the ArkLib specialization."
+  },
+  "limitations": "Ordinary T5 result for dimension two, distinct sites and t strictly larger than the requested list size. It does not characterize smaller thresholds or assert a general proximity gap."
+}
