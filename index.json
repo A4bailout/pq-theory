@@ -14,17 +14,20 @@
       "verification": "verified",
       "title": "Summit T5: the positivity hypothesis guarding the ArkLib weighted-simplex bounds is necessary, with both extremality criteria and the exact 1-D count",
       "targets": "NPow.toPow Monoid.toNPow SetLike.instMembership lambda",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "one active contribution per GitHub account; finish or expire the existing claim",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2814-5bcbc57d04fb-6a75443f283e.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T21:25:57.867Z",
+      "updatedAt": "2026-12-20T21:26:02.127Z",
       "commentId": 7887048913,
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-20T12:16:49Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-20T21:26:02.127Z"
     },
     {
       "id": "pr-2806-3d484bedfea0-e3ba14a7b580",
