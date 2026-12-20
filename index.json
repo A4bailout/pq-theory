@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: exact Guruswami-Sudan candidate-filter frontier - matching/mismatch partition, radius iff agreement bound, filtered core iff core plus bound (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2521-9d607fee84c2-1b394cc99099.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50574469676",
-      "updatedAt": "2026-12-20T03:29:11.502Z",
+      "updatedAt": "2026-12-20T03:29:16.279Z",
       "commentId": 7869580285,
       "githubAuthorId": 280340998,
       "prCreatedAt": "2026-12-19T15:21:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T03:29:16.279Z"
     },
     {
       "id": "pr-2560-e1fe2869a635-c666225c1b6c",
