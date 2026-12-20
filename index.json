@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: domain evaluation separates anchored interleaved RS candidate tuples iff K ≤ |ι|",
       "targets": "Function.Embedding CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Polynomial.evalTuple DFunLike.coe Function.instFunLikeEmbedding ReedSolomon.AnchoredAgreement.candidateSet Field Polynomial lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2785-d57170060363-d695c22096b1.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T20:20:21.761Z",
+      "updatedAt": "2026-12-20T20:20:27.095Z",
       "commentId": 7884855674,
       "githubAuthorId": 283518542,
       "prCreatedAt": "2026-12-20T10:15:47Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T20:20:27.095Z"
     },
     {
       "id": "pr-2740-a13fee3f7ced-b0e34dd063c6",
