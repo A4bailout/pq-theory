@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "T1 duplex-sponge codec parse rejection exact frontier: parse rejects a word iff it encodes no prover message",
       "targets": "Interactive.ProtocolSpec Interactive.DuplexSponge.Codec Interactive.DuplexSponge.MessageNode Interactive.DuplexSponge.Codec.messageSize Interaction.TwoParty.Lens.Move Interactive.PlainPoly Interactive.plainRoles Interactive.Node.position",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2822-9bc326335a28-1d1209472ff7.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50684085189",
-      "updatedAt": "2026-12-20T22:13:34.721Z",
+      "updatedAt": "2026-12-20T22:13:39.908Z",
       "commentId": 7886861305,
       "githubAuthorId": 280339071,
       "prCreatedAt": "2026-12-20T12:39:56Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T22:13:39.908Z"
     },
     {
       "id": "pr-2826-ea7aa74fcbab-dacbfd8380fa",
