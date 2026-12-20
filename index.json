@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "The new-points event of the VCVio duplex orbit, weighted exactly: count_ev_le is the identity with the admissible part of A replaced by A",
       "targets": "Pi.instFintype SetLike.instMembership Quantum.OrbitMean.Ev Quantum.OrbitMean.box NPow.toPow Monoid.toNPow Min.min lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2733-8a426c43b627-9df5e84239f8.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T17:46:04.132Z",
+      "updatedAt": "2026-12-20T17:46:10.621Z",
       "commentId": 7887021783,
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-20T07:27:33Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T17:46:10.621Z"
     },
     {
       "id": "pr-2750-782ad2d06b42-61e3304d6085",
