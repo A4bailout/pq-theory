@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon subset-sum batching at distance d <= 4t has joint radius exactly d - t; #1970's distance > 4t is sharp for RS (formal)",
+  "claim": "RSBoolSharp.result (Lean 4.36.0, Mathlib only, no dependencies; the statement mentions only Mathlib constants; axioms propext, Classical.choice, Quot.sound). Reed-Solomon setting of #2130: F any field, D any finite evaluation set (n = |D|), codewords are polynomials of degree < k evaluated on D, and words are maps F -> F. A word is t-close if some codeword differs from it on at most t points of D. A tuple has joint radius <= J if codewords c_0, ..., c_m exist whose disagreement sets with u_0, ..., u_m have a union of at most J points.\nTheorem. Let k >= 1, m >= 2 and t <= d <= 4t, where d = n - k + 1 is the minimum distance. Then there are words u_0, ..., u_m such that:\n(1) every Boolean combination u_0 + sum_{i in S} u_{i+1} (for every finite S) is t-close;\n(2) the tuple has joint radius <= d - t;\n(3) no joint radius below d - t holds.\nSo the joint radius is exactly d - t. At d = 4t this is 3t, against 2t for every code of distance > 4t (credited #1970). Hence #1970's distance hypothesis cannot be relaxed to >= 4t for Reed-Solomon codes, on any evaluation domain, over any field, and for any number m >= 2 of batched words. For 3t < d <= 4t the joint radius d - t still exceeds the doubled radius 2t.\nConstruction. Pick T in D with |T| = d. Let Z be the product of (X - x) over x in D \\ T, of degree n - d = k - 1, so Z is a codeword that is nonzero exactly on T. Split T into B_3 (t points) and blocks B_0, B_1, B_2 of at most t points each. Put u_0 = -Z on B_0, u_1 = Z on B_0 and B_1, u_2 = Z on B_0 and B_2, all zero elsewhere, and u_j = 0 for j >= 3. The four distinct combinations then equal -Z on B_0, Z on B_1, Z on B_2, and Z on B_0, B_1, B_2. The first three are within t of 0; the last is within t of Z, missing only B_3.\nLower bound. Let E be a joint error set with |E| < d - t. Then u_0 = 0 off B_0, so c_0 vanishes on D \\ (B_0 u E), which has at least n - t - |E| >= k points. Hence c_0 = 0, and B_0 is inside E. Off E this gives u_1 = c_1, so c_1 vanishes on D \\ (B_1 u E), and B_1 is inside E; likewise B_2. Then |E| >= d - t, a contradiction.",
+  "novelty": "New on this track: the sharpness of the radius-doubling theorem of #1970 for Reed-Solomon codes themselves, on every evaluation domain and over every field. At distance exactly 4t, Boolean subset-sum batching of RS words with every combination t-close can need joint radius 3t, not 2t. In the band 3t < d <= 4t the exact joint radius of the constructed tuples is d - t > 2t. #1970 proves the upper bound 2t for distance > 4t for all linear codes and does not show that 4t is needed. #2130 treats bad challenges under the m-dependent distance 2(m+1)t. Our earlier PR #2580 gave general-linear-code constructions and was rejected because it did not reach Reed-Solomon codes. The construction here is different: one RS codeword Z vanishing off d points, split into four blocks. It is an RS statement from the start.",
+  "limitations": "The construction proves the exact joint radius d - t of specific tuples. It does not determine the maximum joint radius over all tuples for d < 4t: there it lies between d - t and the trivial (m+1)t, and for m = 2 between d - t and 3t. At d = 4t and m = 2 the value 3t is the maximum, since 3t is the trivial bound for three words. For m >= 3 at d = 4t the maximum is between 3t and (m+1)t and is not settled. All challenges are good (every Boolean combination is close). Bad challenges and sampled-challenge soundness are not treated. Radii are inside unique decoding. No list decoding, no proximity-gap error term, nothing over ArkLib's definitions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970 (research/submissions/subset-sum-batching-radius-doubling.json, credited)",
+      "relationship": "Proves joint radius 2t under distance > 4t for any linear code. This record shows that the hypothesis is sharp for Reed-Solomon codes (distance 4t allows joint radius 3t) and gives the exact joint radius d - t of the constructed tuples for t <= d <= 4t."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2130 (research/submissions/rs-boolean-batching-bad-challenges.json, credited)",
+      "relationship": "Reed-Solomon Boolean batching with bad challenges under distance > 2(m+1)t. This record uses #2130's Reed-Solomon formulation (D : Finset F, words F -> F, Close/Joint written out) and treats the all-good regime below distance 4t."
+    }
+  ],
+  "research_direction": "Summit T5: correlated agreement for Boolean (subset-sum) batching of Reed-Solomon codes, and the code distance it needs.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970",
+        "title": "Boolean subset-sum batching of any linear code exactly doubles the correlated-agreement radius (PR #1970)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the distance threshold whose sharpness for Reed-Solomon codes is proved here.",
+        "priority_evidence": "Credited and merged into the research branch before this record."
+      }
+    ],
+    "discovery_basis": "Normalizing u_0 + sum u_i by codewords, a pair of combinations differs from the other pair by a codeword of weight at most 4t. Taking that codeword to be the vanishing polynomial Z of D \\ T, with |T| = d, and spreading its support over four error blocks gives the tuples. The joint lower bound then follows from root counting, one block at a time."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-subset-sum-batching-distance-4t-sharp.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-subset-sum-batching-distance-4t-sharp.json --lean, or submit a claim for hosted Lean. Selected theorem: RSBoolSharp.result (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the single-codeword four-block construction and the block-by-block root-counting lower bound, and proved everything in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
