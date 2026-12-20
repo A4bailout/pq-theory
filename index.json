@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T1: exact maximum frontier of pinned VCVio radix reconstruction: width maximum iff all digits maximal",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2607-5bb8dca407e1-2a73b3c13faf.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50615539137",
-      "updatedAt": "2026-12-20T11:37:49.998Z",
+      "updatedAt": "2026-12-20T11:37:54.063Z",
       "commentId": 7876184597,
       "githubAuthorId": 283381782,
       "prCreatedAt": "2026-12-19T22:51:09Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T11:37:54.063Z"
     },
     {
       "id": "pr-2606-bf3b2cad42be-0b85cfa99f8b",
