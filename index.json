@@ -21,13 +21,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-2807-03c1a68e726c-a3cb19b76379",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-2535-82d6d6fdeb9a-490b8e1a6fb0",
+            "points": "62",
+            "reason_excerpt": "The verified downstream proof directly applies this record's odd-characteristic strict-gain theorem to establish the entire odd-field branch of its unified result. It also reuses the projective-line indexing, independence and agreement-set counting lemmas in developing the extension. Replacing the principal theorem would require supplying a substantive mathematical branch, not merely routine infrastructure. These uses support one combined band2 award, without separately rewarding individual lemmas or attributing the new characteristic-two construction and scalar argument to the dependency.",
+            "reason_hash": "f21fe248b6493f69fe506ff68842f8b0920854a86ffe83f560c9e6f2e59a1a57"
+          }
+        ],
+        "reason": "Substantive reuse beyond routine infrastructure is demonstrated by the bounded dependency excerpt and independently verified proof-body use. The earlier odd-characteristic result and the downstream characteristic-two extension have distinct mathematical scope; the evidence does not indicate artificial splitting, circular attribution or duplicate awards. The demonstrated impact supports band2, but not unusually strong band3 impact. Two bands transfer 62 points from the existing 95-point reserve, leaving 33 points for the downstream contributor. The 380-point upfront payout and fixed 475-point t"
+      },
       "dependencies": [
         "pr-2535-82d6d6fdeb9a-490b8e1a6fb0"
       ],
       "report": "reports/pr-2807-03c1a68e726c-a3cb19b76379.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T21:35:37.665Z",
+      "updatedAt": "2026-12-20T21:35:42.308Z",
       "commentId": 7886085058,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-20T11:38:36Z",
