@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: scaling orbit of an RS codeword spans exactly the support-contained polynomials, membership iff support subset",
       "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Polynomial.natDegree AddMonoidAlgebra.instAddCommMonoid AddMonoidAlgebra.instModule Semiring.toModule SetLike.instMembership Submodule.setLike Submodule.span",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2735-fd7ddadbdfd3-ad336797ccc9.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T18:05:06.214Z",
+      "updatedAt": "2026-12-20T18:05:12.024Z",
       "commentId": 7891421425,
       "githubAuthorId": 279906108,
       "prCreatedAt": "2026-12-20T07:28:01Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T18:05:12.024Z"
     },
     {
       "id": "pr-2737-21e3ac49ed29-a22fbe732558",
