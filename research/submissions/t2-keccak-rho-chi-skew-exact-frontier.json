@@ -1,0 +1,44 @@
+{
+  "attribution": {
+    "contributions": "Statement, Lean proof and local verification, with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c"
+  },
+  "claim": "Summit T2 exact rho-chi skew-chi frontier. On the full Keccak state (lanes ZMod 5 x ZMod 5, bit position ZMod 64), Contribution.result proves jointly for rho lane rotations A_r (pullback by lane offsets r), the chi layer C_0, and skew chi C_r(s)_p(z) = s_p(z) + (1 + s_{x+1,y}(z + r(x+1,y) - r(x,y))) * s_{x+2,y}(z + r(x+2,y) - r(x,y)): (1) intertwining A_r(C_0 s) = C_r(A_r s) for every offset function r, so rho-conjugation sends chi to the lagged skew-chi operator; (2) fixed-state classification: C_r s = s iff s_p(z) = f_y(z - r(p)) for some f, i.e. exactly the lane-rotated x-constant states; (3) offset classification: C_r = C_r' iff r' - r is constant along each row y. In particular C_r = C_0 iff r is constant along each row, so every genuinely lane-dependent rho offset gives a skew chi different from chi. Hence the rho-chi interaction is completely determined by the row-wise lag differences of the offset function. The root statement is baseline-only: let-bound offset/state/row-profile types and existential A/C with the explicit formulas above, plus the qromSpec bridge and the corollary C_r = C_0 iff r is row-constant; no candidate-defined declaration appears in the statement.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t2-keccak-rho-chi-skew-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the pinned Policy v7 verifier on Contribution.result (imports Mathlib.Data.ZMod.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Abel, Mathlib.Tactic.LinearCombination, VCVio.Quantum.Oracle.Model); locally Lean 4.36.0 --trust=0 on the assembled artifact source (imports plus source, no import lines in source, source ends with end Contribution) exits 0 with no warnings, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Rho/chi interaction only: theta and iota are not included and no multi-round differential trail weight bound is asserted. The offset function r is arbitrary; the Keccak rho offset table enters only through the row-constancy criterion in the claim. The qromSpec conjunct is an interface bridge identifying the slice state type with the pinned quantum-oracle port type; no QROM security bound is asserted.",
+  "novelty": "No rho-chi intertwining or skew-chi result exists on this track: credited and open T2 work covers chi spectra, invariant states, coordinate symmetry, pi-chi directional conjugation (in judging), rho-pi and theta-pi/theta-rho commutation, and chi-iota commutator defect, none of which determines how rho lane rotations conjugate the chi layer. The new exact step is the lagged skew-chi operator C_r with its fixed-state classification and the iff classification of offset functions giving the same skew chi (row-constant difference), which shows the rho-chi interaction depends exactly on row-wise lag differences.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2674",
+      "relationship": "In judging: pi-chi directional conjugation, 24 directional chi operators. That is pi acting on chi directions inside a slice; here rho lane rotations across slices conjugate chi to a z-lagged skew chi, with offset-function classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2473",
+      "relationship": "Open: rho-pi commutator frontier, lane offset-difference periods. Linear-layer commutation only; here the nonlinear chi layer under rho conjugation is classified."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2282",
+      "relationship": "Chi invariant states, row-constant iff. Fixed states of chi alone; here fixed states of every skew chi C_r are classified as lane-rotated x-constant states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2127",
+      "relationship": "Chi-iota commutator defect frontier. Iota translation defect only; here rho rotation conjugation and its exact offset classification."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Checked 2026-12-20: GitHub authenticated searches skew chi / rho chi conjugat / lagged chi (all zero), nearest pi-chi directional #2674, rho-pi commutator #2473, chi invariant states #2282, chi-iota defect #2127, chi period #2489 merit-rejected (order conjunct deliberately omitted). Brute force before formalizing: skew-chi fixed/equality classifications verified on random states and offset functions in Python; proof repaired and recompiled 2026-12-20. Revised 2026-12-21 after #2712 verification stop no_self_defs_in_statement (tracker 7890894482): root rewritten let/existential baseline form, same mathematics plus row-constant corollary conjunct.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T2: Keccak differential-trail companions, rho-chi skew-chi exact frontier.",
+  "schema_version": 3,
+  "title": "Summit T2: Keccak rho-chi skew-chi exact frontier - lagged chi fixed and offset classifications"
+}
