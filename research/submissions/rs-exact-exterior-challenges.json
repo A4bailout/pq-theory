@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Exact two-layer challenge counts and unique witnesses at every exterior pole over prime-power subfields",
+  "claim": "Let q be a positive power of a prime, a >= 1, e = q^a, n = e^2, K = qn, Q = qK and J = (q-1)e. Embed the field F of size Q into any field E of the same characteristic, writing x for its image. Fix beta and c in E with beta^Q != beta and c^q = beta. On all x in F take f(x) = (x^K-c)/(x-beta) and u(x) = 1/(x-beta).\n\nAssume n <= d, (q+1)d <= 2A and K-qJ < A <= K-J. The maximum simultaneous agreement of two polynomials of degree strictly less than d with (f,u) is exactly d. For every such pole, the set of challenges z in E for which f+zu has a degree-<d witness at A or more positions has exactly [q(Q-1)+Q(qe-1)]/(q-1) elements. It omits zero. Every successful challenge has exactly one such witness, even when E is infinite.\n\nExactly Q(qe-1)/(q-1) successful challenges have score K-J. The remaining q(Q-1)/(q-1) have score K. Here the score is the number of positions where that unique witness agrees.",
+  "novelty": "The issue is to certify exhaustiveness and injectivity across both score layers at the same arbitrary exterior pole. The proof turns any successful challenge and witness into a polynomial of degree at most d. Agreement on more than d base-field points forces descent to F. A contact identity with a linear factor then holds for every surviving polynomial. At a fixed exterior pole, equality of two values forces equality of the powered linear factors. The remaining difference is constant and vanishes at the pole. This gives a bijective count for the entire degree window, including exclusion of extra extension-field witnesses.\n\nThe pole construction, the size of the constructed family, and collision control for the known maximal-rank family have precedents. The specific contribution is a checked two-way classification over the extension, the joint two-layer score profile and uniqueness for every admissible pole. Our earlier PR #1951 counts polynomials on additive domains. PR #1952 uses a binary hyperplane where witness collisions are part of the conclusion.",
+  "prior_art": [
+    {
+      "reference": "https://opencryptology.org/2026/2424.pdf#page=23",
+      "relationship": "Dao, Kominers, Thaler and Zheng give the exterior-pole construction and common-agreement analysis in Lemmas 3.11 and 3.13, and a binary single-layer count in Theorem 4.7. We use the same transformation."
+    },
+    {
+      "reference": "https://opencryptology.org/2026/2424.pdf#page=63",
+      "relationship": "Theorem 5.22 and Appendix A.2, Step 7, give the quadratic-form construction and a collision argument that already separates the relevant maximal-rank family outside the domain. We make no priority claim for that separation. The present theorem also classifies every possible witness and counts both layers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1951",
+      "relationship": "Our earlier inverse-Frobenius census shares coefficient and degree arguments. It does not count exterior challenges or assert uniqueness over E. Its full-field specialization is closely related to the input list here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1952",
+      "relationship": "Our earlier two-layer challenge spectrum is for binary hyperplanes and allows two witnesses. Here the full subfield and an exterior pole yield a disjoint two-layer image for every prime power q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/71",
+      "relationship": "The list-to-line converse is an earlier transfer result. The present statement specifies the exact image cardinality and all witness multiplicities for a particular pair."
+    }
+  ],
+  "research_direction": "Summit T5 — Exact affine-line agreement counts for a prescribed Reed–Solomon received pair",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://opencryptology.org/2026/2424.pdf#page=23",
+        "title": "Counterexamples to Beyond-Johnson Proximity Gaps over Binary Fields",
+        "authors": [
+          "Quang Dao",
+          "Scott Duke Kominers",
+          "Justin Thaler",
+          "Kai Zhe Zheng"
+        ],
+        "relationship": "Dao, Kominers, Thaler and Zheng give the exterior-pole construction and common-agreement analysis in Lemmas 3.11 and 3.13, and a binary single-layer count in Theorem 4.7. We use the same transformation.",
+        "priority_evidence": "IACR ePrint 2026/2424, especially Lemmas 3.11 and 3.13, Theorem 5.22 and Appendix A.2."
+      }
+    ],
+    "discovery_basis": "We worked from a full-field inverse-Frobenius list classification and the published pole construction. The proof is self-contained over Mathlib. Shared results with our own #1951 and #1952 are disclosed in prior_art. No other submission is imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-exact-exterior-challenges.json",
+    "reproduce": "Use the pinned v7 client and isolated verifier. Run pnp check research/submissions/rs-exact-exterior-challenges.json --lean. Inspect PrimeList.exact_challenges."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Zifan Yang (杨子凡, wuqingnoeyu-alt) directed the research and supplied mathematical context. OpenAI Codex assisted with the arguments, Lean development, finite tests, literature review and drafting. The development shares supporting code with our own #1951 and #1952. The external pole construction is credited above."
+  },
+  "limitations": "The received pair and evaluation set are prescribed. This is not an upper bound for arbitrary centres or a universal proximity radius. A q-th root of the pole is an explicit hypothesis, automatic over finite extensions. The message degree is strictly less than d. The count does not claim any deployment score or enrolled milestone."
+}
