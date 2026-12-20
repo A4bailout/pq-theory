@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Exact trace of the standard oracle on the database register",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2511-a0cede684871-47a6995ccc5f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50579623762",
-      "updatedAt": "2026-12-20T06:15:43.667Z",
+      "updatedAt": "2026-12-20T06:15:48.138Z",
       "commentId": 7871438594,
       "githubAuthorId": 96245004,
       "prCreatedAt": "2026-12-19T14:58:10Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T06:15:48.138Z"
     },
     {
       "id": "pr-2508-db97e903363f-374d2cccc359",
