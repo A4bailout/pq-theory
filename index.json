@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: signed elliptic centre x*chi(x^3+ax+b) vs RS(q,2) on F*: exact list frontier, only +-x above agreement 3",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2562-5c16650cecc1-d87fed7b7057.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600405365",
-      "updatedAt": "2026-12-20T09:32:01.258Z",
+      "updatedAt": "2026-12-20T09:32:06.017Z",
       "commentId": 7872033693,
       "githubAuthorId": 280570531,
       "prCreatedAt": "2026-12-19T18:01:57Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T09:32:06.017Z"
     },
     {
       "id": "pr-2561-b9d7501be6d4-8412f4350b5e",
