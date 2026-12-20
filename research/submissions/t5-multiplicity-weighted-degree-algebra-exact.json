@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly multiplicity and weighted-degree algebra exact - product, power, sharp monomial frontier",
+  "claim": "For pinned CompPoly CBivariate polynomials Q P over any field F, any point (a,b) and all r s with 0 hypotheses, the two quantities the Guruswami-Sudan interpolation step trades off satisfy: (1) hasMultiplicity Q r a b and hasMultiplicity P s a b imply hasMultiplicity (Q*P) (r+s) a b, product superadditivity of interpolation multiplicity; (2) natWeightedDegree (Q*P) 1 s is at most natWeightedDegree Q 1 s + natWeightedDegree P 1 s, product subadditivity of the (1,s)-weighted degree that GS interpolation bounds; (3) both bounds are sharp on monomials: monomialXY r s 1 has multiplicity exactly r+s at the origin, not r+s+1, and natWeightedDegree (monomialXY r s 1 * monomialXY r s 1) 1 1 equals 2*(r+s) exactly. This is the exact algebra of the multiplicity and weighted-degree quantities themselves, the proximity/list-decoding tradeoff variables, with no backend, pipeline station or acceptance test in the statement.",
+  "novelty": "Three-gate search 2026-12-20 (616 credited slugs, 2706 open+closed PRs, bricks index): hasmultiplicity, multiplicity-additivity, multiplicity-product, product-multiplicity, weighted-degree-product, natweighteddegree-product, multiplicity-sharp, hasmultiplicity-mul, hasmultiplicity-add, multiplicity-weighted-degree, weighted-degree-algebra and multiplicity-algebra are clean at all three gates. Upstream pinned CompPoly states hasMultiplicity monotonicity in r, the multiplicity-1 evaluation iff, natWeightedDegree of a monomial and of a sum, but no product law for hasMultiplicity and no product law for natWeightedDegree; those laws plus monomial sharpness (exact origin multiplicity r+s, not r+s+1, and exact product weighted degree) are proved here by coefficient convolution. Imports are exactly the pair already merged on this track in PR 2003, whose modules are present in the isolated verifier.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited rs-guruswami-sudan-every-multiplicity-up-to-johnson-radius",
+      "relationship": "Closest credited multiplicity work: a Johnson-radius statement about GS decoding at every multiplicity. It does not state the pinned CompPoly hasMultiplicity product/sum/power algebra, natWeightedDegree product subadditivity, or monomial sharpness proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 2692, multiplicity-2 RS subspace-design tau(1) frontier",
+      "relationship": "Open competing multiplicity work on subspace designs at multiplicity 2. Different object and quantity; no CompPoly hasMultiplicity/natWeightedDegree algebra or monomial exact frontier."
+    },
+    {
+      "reference": "CompPoly.CBivariate.hasMultiplicity, natWeightedDegree, monomialXY (pinned upstream definitions)",
+      "relationship": "Upstream definitions and the multiplicity-1, monotonicity, monomial and sum lemmas used as statement anchors and proof bridges. The product multiplicity law, weighted-degree product law and sharpness classification are not stated upstream."
+    }
+  ],
+  "research_direction": "Summit T5 CompPoly multiplicity weighted-degree algebra exact sharp frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/18.799410",
+        "title": "Improved decoding of Reed-Solomon and algebraic-geometry codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Madhu Sudan"
+        ],
+        "relationship": "Background for the Guruswami-Sudan list decoder whose interpolation multiplicity and weighted-degree bound are the quantities classified exactly here.",
+        "priority_evidence": "Classical Guruswami-Sudan decoding; the pinned CompPoly multiplicity/weighted-degree algebra is formalized here."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-20 with candidate_scan.py on MuncleUscles/pq-theory: 616 credited slugs, 2706 PRs (371 open), bricks index. Keywords hasmultiplicity, multiplicity-additivity, multiplicity-product, weighted-degree-product, natweighteddegree-product, multiplicity-sharp, multiplicity-weighted-degree, weighted-degree-algebra clean at all three gates. Import modules verified present in the isolated verifier by merged PR 2003 artifact imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-multiplicity-weighted-degree-algebra-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-multiplicity-weighted-degree-algebra-exact.json --lean. Locally the proof compiles with Lean 4.36.0 --trust=0 against CompPoly oleans with imports [CompPoly.Bivariate.GuruswamiSudan.Core, CompPoly.Bivariate.GuruswamiSudan.Root.RothRuckenstein.Correctness] and #print axioms gives propext, Classical.choice and Quot.sound only; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x66471FaABEd41bB26F63511F709c7C2d817CdF92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after credited-ledger, bricks and open+merged PR collision scans and merged-import olean evidence check, theorem statement with baseline-only constants, complete Lean proof (coefficient convolution, multiplicity product superadditivity, (1,s)-weighted-degree product subadditivity, monomial sharpness via Hasse derivatives), local Lean 4.36.0 --trust=0 compilation and axiom check, and submission packaging were performed by the contributor agent for wallet 0x66471FaABEd41bB26F63511F709c7C2d817CdF92."
+  },
+  "limitations": "The result classifies the algebra of pinned CompPoly hasMultiplicity and natWeightedDegree over any field with no hypotheses; it does not bound list size or decoding radius and does not claim any interpolation or root backend is complete. It is the exact product/sharpness algebra of the two quantities proximity arguments are stated over."
+}
