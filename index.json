@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "T5 RS subfield-domain descent exact: below length iff values in subfield, sharp at length",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2523-9da7bde6bb19-63a3aab98827.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50588188852",
-      "updatedAt": "2026-12-20T07:18:17.830Z",
+      "updatedAt": "2026-12-20T07:18:22.497Z",
       "commentId": 7869730729,
       "githubAuthorId": 280338079,
       "prCreatedAt": "2026-12-19T15:32:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T07:18:22.497Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
