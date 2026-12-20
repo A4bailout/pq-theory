@@ -14,19 +14,25 @@
       "verification": "verified",
       "title": "Summit T5: exact distance-graded maximum C(n-e,m) of the RS agreement moment for e <= m-k, equality iff distance e, sharp failure at e = m-k+1 (formal)",
       "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Preorder.toLT WithBot.instPreorder Polynomial.degree WithBot.instNatCast Polynomial.eval SetLike.instMembership Field Polynomial WithBot lambda",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-2208-cd4fdfdc77c1-18873c73b7d2"
       ],
       "report": "reports/pr-2740-a13fee3f7ced-b0e34dd063c6.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T20:21:40.597Z",
+      "updatedAt": "2026-12-20T20:21:44.897Z",
       "commentId": 7893373258,
       "githubAuthorId": 156547735,
       "prCreatedAt": "2026-12-20T07:45:20Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T20:21:44.897Z"
     },
     {
       "id": "pr-2594-68f28349e919-e42699fc3d6c",
