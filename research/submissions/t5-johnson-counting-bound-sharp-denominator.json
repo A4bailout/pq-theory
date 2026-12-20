@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: sharp Johnson counting bound (1-s^2)/(2*eta*s+eta^2), exact denominator at the top of the Johnson radius",
+  "research_direction": "Summit T5 Johnson-regime list-size bounds: exact denominator of the alphabet-agnostic Johnson counting bound.",
+  "claim": "Over pinned Verified-zkEVM/ArkLib@08dd9464 (module ArkLib.Data.CodingTheory.ListDecodability.AgreementBound, with Code.agree and Code.closeCodewordsRel), the pinned Johnson-type counting bound Code.card_le_of_pairwise_agree_le gives list size at most 1/(2*eta*s) when distinct codewords agree in at most s^2*n positions and the list lies within relative distance 1-s-eta of a received word. The counting argument in fact yields the strictly sharper bound (1-s^2)/(2*eta*s+eta^2) for 0<s<=1 and eta>0, with no other hypothesis: the diagonal terms of the pairwise-agreement double sum contribute the factor 1-s^2 and the (s+eta)*n agreement lower bound contributes the eta^2 denominator term, both dropped in the pinned statement. As s tends to 1 the sharpened bound tends to 0, matching the vanishing list at the top of the Johnson radius, while the pinned bound stays at 1/(2*eta). The proof is the pinned double-counting/Cauchy-Schwarz argument (Code.sq_sum_agree_le) with the final algebra kept exact instead of relaxed.",
+  "novelty": "Dedup 2026-12-20 live: GitHub search in MuncleUscles/pq-theory (type:pr, incl. closed) for card_le_of_pairwise_agree_le, sq_sum_agree_le and 'Johnson counting sharp denominator' returns no same-topic PR (only unrelated closed #1224 Gabidulin rank-metric and #540 random RS Johnson); research-branch submission slugs (598) contain no Johnson-counting item and the slug itself is empty (contents API 404); live bricks index ethpq.org/bricks.json (generated 2026-12-19T21:56Z, 3663 bricks) has no card_le_of_pairwise_agree_le or closeCodewordsRel brick. Open neighbours #2439 (pairwiseJohnsonListBound integer value classification and Lambda sharpness at D=0) and #2593 (interleaved common-agreement Johnson with row-gcd budget) are different bounds, objects and skeletons, disclosed in prior_art. The pinned module states only the relaxed 1/(2*eta*s) form; the exact denominator (1-s^2)/(2*eta*s+eta^2) is not stated there.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/AgreementBound.lean",
+      "relationship": "Pinned Code.card_le_of_pairwise_agree_le: Johnson-type counting bound with relaxed conclusion 1/(2*eta*s). Here the same hypotheses give the strictly sharper exact denominator (1-s^2)/(2*eta*s+eta^2) for s<=1, keeping the diagonal and eta^2 terms the pinned statement drops."
+    },
+    {
+      "reference": "Open pq-theory PR #2439 pairwise Johnson list bound exact frontier",
+      "relationship": "Disclosed nearest open neighbour: value classification and D=0 Lambda sharpness of the integer Code.pairwiseJohnsonListBound n(A-D)/(A^2-nD). Different bound, parameters and proof skeleton from the real s/eta counting bound here."
+    },
+    {
+      "reference": "Open pq-theory PR #2593 interleaved common-agreement Johnson bound with exact row-gcd budget",
+      "relationship": "Disclosed: Johnson bound for interleaved RS common agreement with Bezout/gcd budget r. Different object (interleaved polynomial explanations) from the alphabet-agnostic codeword list here."
+    },
+    {
+      "reference": "Credited pq-theory t5-gcd-budget-common-agreement-johnson-list-bound (#2390)",
+      "relationship": "Disclosed own credited neighbour: common-agreement Johnson list bound with gcd pairwise budget for polynomial pairs. No pairwise-agreement hypothesis on a general code, no s/eta radius form."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reading the pinned counting proof, the final steps derive L*(2*s*eta+eta^2) <= 1-s^2 before relaxing to L*(2*eta*s) <= 1. Keeping that inequality exact gives the sharpened denominator; the s<=1 hypothesis is exactly what the numerator sign needs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-johnson-counting-bound-sharp-denominator.json",
+    "reproduce": "Run pnp check research/submissions/t5-johnson-counting-bound-sharp-denominator.json; source compiles in verifier assembly form (imports + namespace wrapper + source) with Lean 4.36.0 --trust=0 against a stub mirroring the pinned definitions (see candidate README/meta); axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: sharp Johnson counting bound (1-s^2)/(2*eta*s+eta^2) from the pinned pairwise-agreement hypotheses, via double counting and Code.sq_sum_agree_le with exact final algebra.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Sharpened upper bound only; no matching list construction or equality case is claimed, and s<=1 is required (for s>1 the numerator is negative while an empty list has size 0). It does not improve the integer pairwiseJohnsonListBound or any RS-specific Johnson bound beyond the alphabet-agnostic counting form."
+}
