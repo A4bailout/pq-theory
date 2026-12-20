@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1: exact CBC-MAC transplant forgery frontier, baseline statement over pinned VCVio keyed hash family (formal)",
       "targets": "CollisionResistance.KeyedHashFamily CollisionResistance.KeyedHashFamily.hash lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2667-765da1431fff-b28f8c6fb33f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625499686",
-      "updatedAt": "2026-12-20T14:53:02.386Z",
+      "updatedAt": "2026-12-20T14:53:07.123Z",
       "commentId": 7880694079,
       "githubAuthorId": 280393744,
       "prCreatedAt": "2026-12-20T04:38:37Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:53:07.123Z"
     },
     {
       "id": "pr-2675-a12d153cffcf-53abbf506284",
