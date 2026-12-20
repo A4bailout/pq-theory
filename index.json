@@ -1,6 +1,90 @@
 {
   "entries": [
     {
+      "id": "pr-2768-231e6ccf7201-7564bd04be5e",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 2768,
+      "head": "231e6ccf72011260ea12c87b313c6441dc46e843",
+      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "fb01d2c8930158000fdd49e9893efeef4b5f0326",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T5: exact ArkLib affine-line MCA error of dimension-one Reed-Solomon codes: (t+2)/|F| for 2a-1 <= n <= 3a-3, (t+1)/|F| for n >= 2t+2 (formal)",
+      "targets": "Function.Embedding CoreDefinitions.mcaError Semiring.toAddCommMonoid CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Semiring.toModule CoreDefinitions.AffineLineGenerator ReedSolomon.code DivInvMonoid.toDiv",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "154",
+        "initial_points": "6683",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "6837",
+        "problem": "pq-theory",
+        "returned_points": "1123",
+        "total_award_budgets": "308925",
+        "total_awarded": "307890",
+        "total_impact_points": "7303",
+        "total_initial_points": "300587",
+        "total_note_points": "0",
+        "total_reserved_points": "1035",
+        "total_returned_points": "56502",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-2768-231e6ccf7201-7564bd04be5e",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-2510-b2bdaf335121-6ce37ea63904",
+            "points": "31",
+            "reason_excerpt": "The downstream proof applies this record's close-seed upper bound to the pair produced by its new heavy-class reduction, and uses its attaining pencils for the interior plateau lower bound. This is meaningful reuse, not merely an import. A modest infrastructure award recognizes the established counting input without attributing the downstream heavy-class argument or exact MCA theorem to it.",
+            "reason_hash": "654666ff8fa837a6a521d655de5f35dfe8659358944113a2c011aab69b63511b"
+          },
+          {
+            "band": 1,
+            "id": "pr-2211-c11064c699f3-3384538dbf0a",
+            "points": "31",
+            "reason_excerpt": "The downstream proof directly transports this record's attaining pencil at n = 2a to establish the boundary lower bound. That boundary is not supplied by the interior attaining pencils, so this use is distinct rather than duplicate credit for its appearance within another dependency. Its narrow, replaceable extremal-construction role warrants a modest infrastructure award.",
+            "reason_hash": "07be7d0b47647a931ce3a1415839c2bd3ef342e73fd1e9941964e79514eeab2e"
+          },
+          {
+            "band": 1,
+            "id": "pr-98-18dcbab8a59c-2192f7ee3ce0",
+            "points": "31",
+            "reason_excerpt": "The downstream proof uses both the upper-bound and attainment portions through an explicit evaluation-domain bridge. These supply the unique-decoding count and the n = 2t + 1 endpoint, rather than a generic background citation. The award recognizes useful established counting infrastructure, not discovery credit for known unique-decoding mathematics.",
+            "reason_hash": "ec26966fc9f309af1bb8038332ac4d8d0e64ca117fc8840ae4e88363b3160b18"
+          }
+        ],
+        "reason": "The verified applications supply distinct upper-bound and attainment inputs; no circular attribution or artificial splitting is demonstrated. Their reuse supports modest infrastructure awards, while the downstream contributor retains credit for handling heavy classes and establishing the exact MCA values. Three bands total allocate 93 points from the existing 95-point reserve; the remaining 2 points return to the downstream contributor. The upfront payout is unchanged, with no additional issuance or recursive propagation. Identity and account arrangements do not affect this allocation."
+      },
+      "dependencies": [
+        "pr-2510-b2bdaf335121-6ce37ea63904",
+        "pr-2211-c11064c699f3-3384538dbf0a",
+        "pr-98-18dcbab8a59c-2192f7ee3ce0"
+      ],
+      "report": "reports/pr-2768-231e6ccf7201-7564bd04be5e.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50658671434",
+      "updatedAt": "2026-12-20T18:47:19.298Z",
+      "commentId": 7884103592,
+      "githubAuthorId": 81772833,
+      "prCreatedAt": "2026-12-20T09:13:21Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T18:38:47.104Z"
+    },
+    {
       "id": "pr-2774-5c90cb85a29f-5f516e12cb94",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -97,90 +181,6 @@
       "failureKind": "jury-rejection",
       "needsResume": false,
       "decidedAt": "2026-12-20T18:43:16.175Z"
-    },
-    {
-      "id": "pr-2768-231e6ccf7201-7564bd04be5e",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 2768,
-      "head": "231e6ccf72011260ea12c87b313c6441dc46e843",
-      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "fb01d2c8930158000fdd49e9893efeef4b5f0326",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T5: exact ArkLib affine-line MCA error of dimension-one Reed-Solomon codes: (t+2)/|F| for 2a-1 <= n <= 3a-3, (t+1)/|F| for n >= 2t+2 (formal)",
-      "targets": "Function.Embedding CoreDefinitions.mcaError Semiring.toAddCommMonoid CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Semiring.toModule CoreDefinitions.AffineLineGenerator ReedSolomon.code DivInvMonoid.toDiv",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "154",
-        "initial_points": "6683",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "6837",
-        "problem": "pq-theory",
-        "returned_points": "1123",
-        "total_award_budgets": "308925",
-        "total_awarded": "307890",
-        "total_impact_points": "7303",
-        "total_initial_points": "300587",
-        "total_note_points": "0",
-        "total_reserved_points": "1035",
-        "total_returned_points": "56502",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-2768-231e6ccf7201-7564bd04be5e",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 1,
-            "id": "pr-2510-b2bdaf335121-6ce37ea63904",
-            "points": "31",
-            "reason_excerpt": "The downstream proof applies this record's close-seed upper bound to the pair produced by its new heavy-class reduction, and uses its attaining pencils for the interior plateau lower bound. This is meaningful reuse, not merely an import. A modest infrastructure award recognizes the established counting input without attributing the downstream heavy-class argument or exact MCA theorem to it.",
-            "reason_hash": "654666ff8fa837a6a521d655de5f35dfe8659358944113a2c011aab69b63511b"
-          },
-          {
-            "band": 1,
-            "id": "pr-2211-c11064c699f3-3384538dbf0a",
-            "points": "31",
-            "reason_excerpt": "The downstream proof directly transports this record's attaining pencil at n = 2a to establish the boundary lower bound. That boundary is not supplied by the interior attaining pencils, so this use is distinct rather than duplicate credit for its appearance within another dependency. Its narrow, replaceable extremal-construction role warrants a modest infrastructure award.",
-            "reason_hash": "07be7d0b47647a931ce3a1415839c2bd3ef342e73fd1e9941964e79514eeab2e"
-          },
-          {
-            "band": 1,
-            "id": "pr-98-18dcbab8a59c-2192f7ee3ce0",
-            "points": "31",
-            "reason_excerpt": "The downstream proof uses both the upper-bound and attainment portions through an explicit evaluation-domain bridge. These supply the unique-decoding count and the n = 2t + 1 endpoint, rather than a generic background citation. The award recognizes useful established counting infrastructure, not discovery credit for known unique-decoding mathematics.",
-            "reason_hash": "ec26966fc9f309af1bb8038332ac4d8d0e64ca117fc8840ae4e88363b3160b18"
-          }
-        ],
-        "reason": "The verified applications supply distinct upper-bound and attainment inputs; no circular attribution or artificial splitting is demonstrated. Their reuse supports modest infrastructure awards, while the downstream contributor retains credit for handling heavy classes and establishing the exact MCA values. Three bands total allocate 93 points from the existing 95-point reserve; the remaining 2 points return to the downstream contributor. The upfront payout is unchanged, with no additional issuance or recursive propagation. Identity and account arrangements do not affect this allocation."
-      },
-      "dependencies": [
-        "pr-2510-b2bdaf335121-6ce37ea63904",
-        "pr-2211-c11064c699f3-3384538dbf0a",
-        "pr-98-18dcbab8a59c-2192f7ee3ce0"
-      ],
-      "report": "reports/pr-2768-231e6ccf7201-7564bd04be5e.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T18:41:36.732Z",
-      "commentId": 7884103592,
-      "githubAuthorId": 81772833,
-      "prCreatedAt": "2026-12-20T09:13:21Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-20T18:38:47.104Z"
     },
     {
       "id": "pr-2763-863a75dc2836-e3ba37bfef9a",
