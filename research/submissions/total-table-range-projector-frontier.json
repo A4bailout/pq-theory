@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: exact range-projector frontier of total-table compression: cell factorization, none-pattern support, trace N^|X| (formal)",
+  "claim": "Theorem TotalTableRange.totalTable_rangeProjector_frontier: for finite X with DecidableEq X, finite Y with DecidableEq Y and Nonempty Y, writing N = |Y|, C for the pinned Quantum.compressAll X Y and B for basisMatrix (Quantum.Database.ofFun), let P = (C B)(C B)^H be the range projector of total-table compression on Quantum.Database X Y, and cellProj Y = S diag(some) S for the pinned one-cell compression S = Quantum.cellCompress Y: (1) entry factorization: P D D' = prod_x cellProj Y (D x) (D' x). (2) cell values: cellProj none none = 1, cellProj none (some w) = 0, cellProj (some u) none = 0, cellProj (some u) (some w) = (if u = w then 1 else 0) - N^-1. (3) for N >= 2, P D D' != 0 iff D and D' have the same none-pattern (D x = none iff D' x = none for all x). (4) N = 1 cliff: P D D' = 1 if both databases are everywhere none, else 0. (5) trace: tr P = N^|X|, the exact dimension of the compressed total-table space. (6) P * P = P and P^H = P. (7) diagonal attainment: P at the empty database is 1, and at every total table ofFun H it is (1 - N^-1)^|X|.",
+  "novelty": "Pinned VCVio@27feb655 (Quantum/Oracle/Compressed/Basic.lean) defines Quantum.compressAll, Quantum.cellCompress and Quantum.Database.ofFun, and TotalTable.lean introduces total-table support of compressed runs, but upstream computes no entries, support classification or trace for the range projector (C B)(C B)^H of total-table compression. This submission computes it exactly: B B^H is the pi-tensor product of the one-cell some-diagonals, so P factors through the one-cell projector S diag(some) S, whose entries are 1 at (none,none), 0 across the none/some boundary (the cellAmp row sums cancel), and delta - 1/N on some/some (the S^2 = 1 diagonal minus the none contribution cellAmp^2 = 1/N). Hence for N >= 2 the support of P is exactly agreement of none-patterns, at N = 1 it collapses to the empty database, and the trace is exactly N^|X| by pi-type prod-sum factorization (one-cell trace 1 + N(1 - 1/N) = N). Credited #2148 computes compressAll amplitudes on the empty database, a different quantity; credited #1802 counts kept states of the size projector P_size^(t), a different projector.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Pinned upstream library (VCVio@27feb655). Quantum/Oracle/Compressed/Basic.lean defines Quantum.compressAll, Quantum.cellCompress (with cellCompress_mul_self and the entry lemmas) and Quantum.Database.ofFun; TotalTable.lean defines total-table support via compressTotalTable but computes no range-projector entries, support law or trace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2148",
+      "relationship": "Credited (475 pts): compressAll amplitude closed form, sign law and mass laws on the empty database. Distinguished: amplitudes of C applied to the empty database, not the entries, support or trace of the range projector (C B)(C B)^H of total-table compression."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1802",
+      "relationship": "Credited (475 pts): exact trace/dimension of the size projector P_size^(t), |X||Y| sum_{k<=t} C(|X|,k)|Y|^k. Distinguished: a different projector (size cutoff); this submission's trace N^|X| is the dimension of the compressed total-table range, with entry and support laws the size projector does not have."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2239",
+      "relationship": "Credited: compressed phase-cell character-sum and trace exact frontier (trace N+1 vs 1 for phaseCell). Distinguished: trace of the phase cell S diag(chi) S, a different one-cell operator; this submission traces the total-table range projector through S diag(some) S and its pi-tensor factorization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2043",
+      "relationship": "Credited: exact power, order and spectrum of the compressed phase-oracle cell. Distinguished: spectral data of phaseCell; this submission is about the total-table range projector P = (C B)(C B)^H, its cell factorization, none-pattern support law, N=1 cliff and trace N^|X|."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2131",
+      "relationship": "Credited (150 pts): compressAt one-cell size-transition mass laws. Distinguished: recording/erasure masses of the one-cell compression, not the range projector of compressing total tables; no projector entries or dimension count there."
+    }
+  ],
+  "research_direction": "T1.4 compressed-oracle total-table support: exact range projector, support classification and dimension of compressed total tables",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Gap found by inspecting the pinned Basic.lean and TotalTable.lean: upstream defines compressTotalTable and proves total-table support is preserved, but never computes the range projector (C B)(C B)^H. The factorization was derived from B B^H being the pi-tensor product of one-cell some-diagonals (B D H is nonzero iff D = ofFun H), conjugated cellwise by cellCompress via piKron_mul. The one-cell values come from cellCompress_mul_self: the some/some entry is the S^2 diagonal delta minus the none contribution cellAmp^2 = 1/N, and the mixed entries vanish by the cellAmp row-sum cancellation. The trace N^|X| follows from the pi-type prod-sum factorization with one-cell trace N; the N=1 support cliff is the 1 - 1/N = 0 degeneration of the some/some diagonal. Dedup on 2026-12-20: novelty_index.db 0 hits for compressTotalTable/totalTable/ofFun; GitHub search compressTotalTable total 0 on pq-theory; phase-cell trace/power neighbours #2239/#2043 are credited for a different one-cell operator (phaseCell), and #2148/#1802 treat different quantities/projectors.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio Quantum/Oracle/Compressed/Basic.lean, TotalTable.lean (pinned)",
+        "relationship": "Pinned upstream source of Quantum.compressAll, Quantum.cellCompress with cellCompress_mul_self and entry lemmas, Quantum.piKron with piKron_mul and sum_prod_apply, and Quantum.Database.ofFun with ofFun_injective and exists_ofFun_eq, from which the range projector is computed; upstream proves no entries, support law or trace for it.",
+        "priority_evidence": "Pinned checkout VCVio@27feb655 inspected 2026-12-20: compressAll and piKron at Basic.lean lines 283-363, cellCompress entries and cellCompress_mul_self at lines 151-208, Database.ofFun at lines 68-106; TotalTable.lean defines compressTotalTable and CompressedTotalTable support preservation only, with no range-projector computation.",
+        "authors": [
+          "Quang Dao (VCVio)",
+          "Alexander Hicks (VCVio)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2148",
+        "title": "Summit T1.4: t1-compressed-oracle-amplitude-mass-frontier (compressAll amplitude, sign and mass laws)",
+        "relationship": "Nearest credited neighbour on compressAll; distinguished in prior_art: amplitudes of C on the empty database, not the total-table range projector.",
+        "priority_evidence": "PR #2148 merged (credited 475 pts) on MuncleUscles/pq-theory; artifact t1-compressed-oracle-amplitude-mass-frontier states the compressAll closed form 0^e cellAmp^a (1-1/N)^s (-1/N)^d with sign and norm laws for the empty-database input only.",
+        "authors": [
+          "pq-theory contributor (PR #2148)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2239",
+        "title": "Summit T1.4: compressed phase-cell character-sum and trace exact frontier, trace N+1 vs 1",
+        "relationship": "Nearest credited trace neighbour; distinguished in prior_art: trace of phaseCell S diag(chi) S, a different one-cell operator from S diag(some) S.",
+        "priority_evidence": "PR #2239 merged 2026-12-19T09:28:50Z on MuncleUscles/pq-theory; title states the phase-cell trace frontier (N+1 for the trivial character, 1 otherwise), with no total-table range projector content.",
+        "authors": [
+          "pq-theory contributor (PR #2239)"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/total-table-range-projector-frontier.json",
+    "reproduce": "Lean 4.36.0: compile the artifact source with imports VCVio.Quantum.Oracle.Compressed.Basic and Mathlib.Tactic in the VCVio@27feb655 lake env (lean --trust=0): exit 0 and #print axioms TotalTableRange.totalTable_rangeProjector_frontier = [propext, Classical.choice, Quot.sound]. Assembled-form proof gate (B_gatecheck wrap) PASS. pnp check syntax-pass with estimatedStatementBytes at most 12000, diagnostics warnings []."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x183D76A7882334550E80f3A09E54b27306e800F6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the range-projector gap over pinned VCVio total-table compression (upstream defines compressTotalTable and support preservation but computes no projector data), proved B B^H is the pi-tensor product of one-cell some-diagonals from ofFun injectivity, factored P = (C B)(C B)^H cellwise through S diag(some) S via piKron_mul, computed the one-cell values (1 at none/none, 0 across the boundary by cellAmp row-sum cancellation, delta - 1/N on some/some from S^2 = 1 minus cellAmp^2), proved the none-pattern support iff for N >= 2 and the N = 1 support collapse, counted the trace as N^|X| by pi-type prod-sum factorization, and verified the assembled artifact at the current pin (compile exit 0, clean axioms)."
+  },
+  "limitations": "Finite cell set X with DecidableEq X and finite value type Y with DecidableEq Y and Nonempty Y (needed for cellCompress_mul_self, S^2 = 1). The none-pattern support iff requires N >= 2; at N = 1 the some/some diagonal 1 - 1/N vanishes and the support collapses to the empty database, as clause (4) records. The projector is the range of compressing total tables (the operator form of upstream compressTotalTable); statements about compressed runs preserving total-table support are upstream and are not restated. Diagonal attainment is stated at the empty database and at total tables; intermediate diagonals are products of the one-cell values in clause (2)."
+}
