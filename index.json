@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: Berlekamp-Welch key-equation uniqueness holds for all received words iff 2e < n-k+1",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2610-47dd82b2519c-e6e4a7727c49.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50615539137",
-      "updatedAt": "2026-12-20T12:00:52.556Z",
+      "updatedAt": "2026-12-20T12:00:56.838Z",
       "commentId": 7876565939,
       "githubAuthorId": 283518542,
       "prCreatedAt": "2026-12-19T23:18:04Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T12:00:56.838Z"
     },
     {
       "id": "pr-2616-db644b894fee-081f90cdf1da",
