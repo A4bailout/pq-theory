@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: ArkLib linearClaimMcaError exact frontier: vanishing iff, quantization, saturation iff, equalDegree comparison (formal)",
       "targets": "Function.Embedding ReedSolomon.linearClaimMcaError ENNReal.instZero ReedSolomon.LinearClaimInstance CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield ReedSolomon.IsLinearClaimExceptional ReedSolomon.LinearClaimInstance.f",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2761-934a9b32709f-08d57b8a51f1.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T18:31:39.636Z",
+      "updatedAt": "2026-12-20T18:31:44.800Z",
       "commentId": 7883907630,
       "githubAuthorId": 280228025,
       "prCreatedAt": "2026-12-20T09:00:24Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T18:31:44.800Z"
     },
     {
       "id": "pr-2772-1f95129471d2-17e50c05be17",
