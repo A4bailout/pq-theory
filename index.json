@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "pr-2807-03c1a68e726c-a3cb19b76379",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 2807,
+      "head": "03c1a68e726ced9b5908567d32202e2d06bf1b0c",
+      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "fb01d2c8930158000fdd49e9893efeef4b5f0326",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "T5: row-wise interleaving strictly increases MCA error over every finite field with q ≠ 2, 4: even q ≥ 8 via a swapped-tangent module code, q/(q+1) vs 1",
+      "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Pi.addCommMonoid Semiring.toAddCommMonoid Pi.Function.module Semiring.toModule CoreDefinitions.Generator SetLike.instMembership Submodule.setLike Pi.instZero",
+      "status": "submitted",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-2535-82d6d6fdeb9a-490b8e1a6fb0"
+      ],
+      "report": "reports/pr-2807-03c1a68e726c-a3cb19b76379.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
+      "updatedAt": "2026-12-20T21:21:09.013Z",
+      "commentId": 7886085058,
+      "githubAuthorId": 81772833,
+      "prCreatedAt": "2026-12-20T11:38:36Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-2809-efad754747b4-7f501251d3bf",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -50,32 +78,6 @@
       "commentId": 7885998430,
       "githubAuthorId": 280393514,
       "prCreatedAt": "2026-12-20T11:37:40Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-2807-03c1a68e726c-a3cb19b76379",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 2807,
-      "head": "03c1a68e726ced9b5908567d32202e2d06bf1b0c",
-      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "fb01d2c8930158000fdd49e9893efeef4b5f0326",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "T5: row-wise interleaving strictly increases MCA error over every finite field with q ≠ 2, 4: even q ≥ 8 via a swapped-tangent module code, q/(q+1) vs 1",
-      "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Pi.addCommMonoid Semiring.toAddCommMonoid Pi.Function.module Semiring.toModule CoreDefinitions.Generator SetLike.instMembership Submodule.setLike Pi.instZero",
-      "status": "verifying",
-      "points": "0",
-      "impact": null,
-      "dependencies": [],
-      "report": "reports/pr-2807-03c1a68e726c-a3cb19b76379.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T21:21:01.567Z",
-      "commentId": 7886085058,
-      "githubAuthorId": 81772833,
-      "prCreatedAt": "2026-12-20T11:38:36Z",
       "needsResume": true
     },
     {
