@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: exact independence frontier of ArkLib parity-check codes, independent iff codimension exactly m (formal)",
       "targets": "Module.Dual CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Pi.addCommMonoid Semiring.toAddCommMonoid Pi.Function.module Semiring.toModule LinearMap.addCommMonoid RingHom.id Semiring.toNonAssocSemiring LinearMap.module",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2696-e2ec01e6db38-9edefb5faa1a.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50628685467",
-      "updatedAt": "2026-12-20T15:54:16.805Z",
+      "updatedAt": "2026-12-20T15:54:21.709Z",
       "commentId": 7888188192,
       "githubAuthorId": 280330806,
       "prCreatedAt": "2026-12-20T05:48:47Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T15:54:21.709Z"
     },
     {
       "id": "pr-2693-53eb21ba92e4-24dc62b9b61d",
