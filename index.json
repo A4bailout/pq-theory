@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1: exact extension frontier of compressed-oracle databases - completion count, answer uniformity, uniqueness classification",
       "targets": "Quantum.Database NPow.toPow Monoid.toNPow Quantum.Database.size lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2691-9ac0b1d10465-3b54e3c96aa3.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625499686",
-      "updatedAt": "2026-12-20T15:32:31.022Z",
+      "updatedAt": "2026-12-20T15:32:36.013Z",
       "commentId": 7882150497,
       "githubAuthorId": 279905637,
       "prCreatedAt": "2026-12-20T05:41:07Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T15:32:36.013Z"
     },
     {
       "id": "pr-2653-cad747582be1-85f841039c94",
