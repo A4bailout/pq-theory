@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the optimal factor in the ArkLib total-jet-degree root count, and the factor the pinned list-decodability bound loses",
+  "research_direction": "ArkLib total-jet-degree root count: how much of the factor two is slack, and what factor the double count actually supports",
+  "claim": "SharpJetRootCount.jetTotalDegree_root_count_optimal_factor states four laws about PolynomialDifferential.BoundedSolution and jetTotalDegree (ArkLib@08dd9464) in pinned constants only. ArkLib double counts solutions against chain witnesses to get the exact inequality #BoundedSolution * (q - H) <= q * (jetTotalDegree Q * q^d), then reads off #BoundedSolution <= 2 * jetTotalDegree Q * q^d under 2H <= q. First, that is one case of a family: whenever a*H <= (a - b)*q, the same count gives b * #BoundedSolution <= a * jetTotalDegree Q * q^d, so every ratio a/b below 2 strictly improves the pinned bound, and H small against q admits ratios close to 1. Second, the same family after base change along an injective ring homomorphism into a finite domain, where the pinned statement also fixes the factor at 2. Third, the threshold is exactly right: the double count implies b*N <= a*T*q^d for every pair (N, T) if and only if b*q <= a*(q - H), proved in both directions, so q/(q - H) is the least factor the count supports and the family is all of it. Fourth, the pinned list-decodability consumer agreeingPolynomials_encard_le_two_mul_pow_of_exactInterpolant concludes 2*(d + 1)*|F|^(3d + 2) while its own proof establishes 2*|F|^(3d + 2) and then weakens it; the agreement list satisfies the stronger bound under exactly the same hypotheses.",
+  "novelty": "The pinned chain discards the counting strength twice and the module says so nowhere. Its own docstring reads \"When 2 * H <= q this gives at most 2 * jetTotalDegree Q * q^d\" with no claim that the factor is forced, and the only reason for the two is that q <= 2(q - H) is the easiest consequence of the exact inequality; the honest factor is q/(q - H), which tends to one as H/q tends to zero, and in the regime the consumers use (H = m*A at most |F|^2 against |F|^3) the pinned bound loses almost a full factor of two. The third law is what makes this optimal rather than one more improvement: the implication from the double count holds exactly on b*q <= a*(q - H), with the witness N = q^(d+1), T = q - H turning the conclusion into the threshold itself, so no smaller factor is derivable from that count. The fourth is an outright defect: the stated list bound is weaker by a factor d + 1 than the bound its own proof reaches, which matters because that theorem is the agreement-list size for hidden-derivative list decoding of Reed-Solomon codes. No merged or open pq-theory PR mentions jetTotalDegree, BoundedSolution, differentialWeightedDegree or the TotalJetDegreeCount module.",
+  "limitations": "The optimality in the third law is optimality of what the pinned double count supports, not of the root count itself: a different argument could beat q/(q - H), and no claim is made that the bound is attained by an actual differential polynomial. The improvement is vacuous when H is at least half of q, where the pinned hypothesis already fails. The fourth law removes the spurious d + 1 but keeps the chain otherwise intact, so the remaining factor two there is the one the first law parametrises rather than one this result discharges; combining the two needs the extension-level form of the family, which is stated here only for an arbitrary injective base change.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Source of BoundedSolution, jetTotalDegree, differentialWeightedDegree, exactInterpolationSpace and agreeingPolynomials, of the exact double count this result reparametrises, and of the list bound whose lost factor it recovers; the statement uses only these pinned definitions and Mathlib."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept the pinned ArkLib tree for proofs that bound a quantity by a rounded constant, found the total-jet-degree root count turning an exact double count into a factor two, derived the family the count really supports, proved the threshold governing it is an equivalence, and read the pinned list-decodability consumer closely enough to see its statement weaker than its own proof."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the slack, derived the laws and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-jet-root-count-optimal-factor.json",
+    "reproduce": "pnp check research/submissions/arklib-jet-root-count-optimal-factor.json --lean"
+  }
+}
