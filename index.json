@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: exact frontier of the pinned ArkLib WHIR weight constraint for constrained Reed-Solomon codes",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2602-c3f0a2a1f147-e3d9840f7f10.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600536016",
-      "updatedAt": "2026-12-20T11:15:49.131Z",
+      "updatedAt": "2026-12-20T11:15:53.585Z",
       "commentId": 7875715222,
       "githubAuthorId": 100983377,
       "prCreatedAt": "2026-12-19T22:16:21Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T11:15:53.585Z"
     },
     {
       "id": "pr-2601-ba00fa51a431-c84e9d40e6b3",
