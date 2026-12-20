@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: row-wise interleaving strictly increases MCA error once |S| > |F|, over every finite field of odd size q: q/(q+1) vs 1, attaining Jo26's factor (q+1)/q",
+  "claim": "Proves `StrictGainF.mcaError_moduleInterleavedCode_strict_gain` over pinned ArkLib@08dd9464 (`CoreDefinitions.mcaError`, `Generator`, `ModuleCode`, row-wise interleaving `Code.ModuleCode.moduleInterleavedCode`, which is what `C^⋈κ` denotes; the statement uses no self-defined notion): for every finite field F with ringChar F ≠ 2 (q = |F|) there exist an F-module code C ⊆ (Fin 3 → F)^(Fin (q+1)) with no codeword of weight one and a generator G : Fin (q+1) → (Fin 2 → F) whose q+1 seeds are pairwise non-proportional (the points of P^1(F), so |S| = q+1 > q = |F|) such that for every radius 1/(q+1) ≤ δ < 2/(q+1):\n  mcaError G C δ = q/(q+1)  and  mcaError G (C^⋈Fin 2) δ = 1.\nHence (i) the hypothesis |S| ≤ |F| of upstream `mcaError_moduleInterleavedCode_eq_of_card_le` cannot be dropped over any field of odd size, and (ii) the upstream field-weighted bound `mcaError_moduleInterleavedCode_le_fieldWeighted` ([Jo26] Thm 4.2, factor (q^s-1)/(q^(s-1)(q-1)) = (q+1)/q at s = 2) holds with equality: 1 = ((q+1)/q)·(q/(q+1)).\nConstruction: C = ker synd, synd w = Σ_x blk_x(w x), the injective block blk_x a = a0(s,t,0,0) + a1(0,0,s,t) + a2(0,1,−1,0) has image n_x^⊥, n_x = (t², −st, −st, s²) for the point (s:t) (tangent plane of the Segre quadric x0x3 = x1x2 at (s,t)⊗(s,t)); injective blocks exclude weight-one codewords.\nProof: agreement sets of size ≥ q are univ or univ∖{k}; a word lies in C on univ∖{k} iff n_k·synd w = 0. For a scalar family with syndromes s0, s1 put y_k = (n_k·s0, n_k·s1); a seed g is bad via univ∖{k} iff y_k ≠ 0 and g ⊥ y_k, so each member serves at most one seed, and the univ witness serves at most one seed and then excludes all others. If all q+1 seeds were bad, the seed-to-member map is a bijection, so each form g0·Q0 + g1·Q1 (Q_j(v) = n_v·s_j, a binary quadratic form) has exactly one zero on P^1(F), hence discriminant zero; the seeds (0:1),(1:0),(1:1),(1:−1) and 2 ≠ 0 force all 2×2 minors of the coefficient vectors of Q0, Q1 to vanish, so some seed's form is identically zero and vanishes everywhere — contradiction (i.e. no pencil of binary quadratic forms permutes P^1(F) for odd q). An explicit scalar family (Q0 = XY, Q1 = X²) reaches q seeds. The interleaved family with row syndromes (e0,e1), (e2,e3) has combined rows (α,0,β,0), (0,α,0,β) at seed (α:β), both inside that seed's tangent plane, while its rows span F^4: all q+1 seeds are bad.",
+  "novelty": "[Jo26] (ePrint 2026/891) proves equality only for |Ω| ≤ q and the field-weighted bound (Thm 4.2) in general, and ArkLib likewise proves equality only for |S| ≤ |F| plus that bound. A companion submission (q = 2, ℓ = 2) proves equality and leaves attainment for q ≥ 3 open; exhaustive and random searches over SCALAR-alphabet linear codes (q ≤ 7) found no gain. This record settles the negative side: with a module alphabet (A = F^3, as ArkLib's ModuleCode allows) interleaving strictly increases the MCA error over every finite field of odd size, and the Jo26 factor (q+1)/q is attained exactly for every odd q, so Theorem 4.2 is sharp at s = 2 for every odd q. The mechanism is new: in syndrome form every witness hyperplane serves at most one seed for a scalar family but a rank-two interleaved pencil can route the q+1 seeds through q+1 tangent planes of the Segre quadric. This is the negative counterpart (a strict-gain counterexample), not a generalisation of the q = 2 equality.",
+  "prior_art": [
+    {
+      "reference": "S. Jo, Interleaving Stability for Mutual Correlated Agreement and Curve Decodability, IACR ePrint 2026/891 (Thm 4.2)",
+      "relationship": "Upper bound with factor (q^s-1)/(q^(s-1)(q-1)) and equality for |Ω| ≤ q; this record shows the factor is attained for every odd q, s = 2, and equality fails for |Ω| = q+1."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464, ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving (mcaError_moduleInterleavedCode_eq_of_card_le, mcaError_moduleInterleavedCode_le_fieldWeighted) and InterleavedCode (projectedCodeSubmod_moduleInterleavedCode_iff)",
+      "relationship": "Upstream statements whose hypothesis is shown necessary and whose bound is shown sharp; the row-membership lemma is used in the proof."
+    }
+  ],
+  "research_direction": "Summit T5 (ArkLib MCA): interleaving stability of generator mutual correlated agreement beyond |S| <= |F|",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Syndrome-geometry reduction (witness sets of size n−1 are hyperplanes for a module code) found here; small-field search over scalar-alphabet codes showed no gain; the tangent-plane construction was found by analysis, confirmed by exhaustive search at q = 3 (all 81² scalar syndrome pairs), and proved for every finite field of odd characteristic via the quadratic-pencil argument.",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2026/891",
+        "title": "Interleaving Stability for Mutual Correlated Agreement and Curve Decodability",
+        "authors": [
+          "Sunghyeon Jo"
+        ],
+        "relationship": "Proves the |Ω| ≤ q equality and the Thm 4.2 bound; the |Ω| > q case is answered negatively here.",
+        "priority_evidence": "IACR ePrint 2026/891; cited as [Jo26] in the pinned ArkLib Interleaving.lean docstring."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/interleaving-mca-strict-gain-module-code.json",
+    "reproduce": "Run `pnp check research/submissions/interleaving-mca-strict-gain-module-code.json --lean` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving; no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the syndrome-geometry reduction and the tangent-plane construction, ran the confirming search and wrote the Lean 4 proof; mcaError, interleaving and the row-membership lemma are upstream ArkLib."
+  },
+  "limitations": "Odd q only; two rows (s = 2); a module alphabet F^3 and n = q+1 coordinates (minimum distance 2, so the radius 1/(q+1) is one error, at the half-distance boundary); radii 1/(q+1) ≤ δ < 2/(q+1). For q = 2 the equality holds (companion submission); for even q ≥ 4 this tangent-plane construction gives no gain (every assignment of tangent points was checked at q = 4: a scalar family always covers all seeds, as x ↦ x² permutes P^1 in characteristic 2), so even q stays open, as do s ≥ 3 and scalar-alphabet linear codes (A = F). The statement uses Code.ModuleCode.moduleInterleavedCode directly (the definition C^⋈κ unfolds to) to stay within the canonical-size limit."
+}
