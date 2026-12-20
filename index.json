@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T2: Keccak chi period exact frontier - chi^4=id, 12 rows period dividing 2, order exactly 4",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2489-ad63c0491289-c8a0d48273c2.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50579623762",
-      "updatedAt": "2026-12-20T05:21:37.554Z",
+      "updatedAt": "2026-12-20T05:21:41.634Z",
       "commentId": 7868572892,
       "githubAuthorId": 279905927,
       "prCreatedAt": "2026-12-19T14:12:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T05:21:41.634Z"
     },
     {
       "id": "pr-2488-9ae1ca93658c-d0d04d2e3bd9",
