@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact distance-graded maximum C(n-e,m) of the RS agreement moment for e <= m-k, equality iff distance e, sharp failure at e = m-k+1 (formal)",
+  "research_direction": "Summit T5: exact agreement-moment proximity gaps for Reed-Solomon codes at every order, rate and evaluation domain",
+  "claim": "Proves RSMomentGraded.result. For any field F, evaluation domain D with n = |D|, dimension 1 <= k, order k < m < n, and the order-m agreement moment M_m(w) (interpolable m-subsets, via the interpolability predicate inlined in the root statement over baseline Mathlib terms only; the root statement references no non-baseline and no candidate-defined declaration): (1) for every 1 <= e <= m-k and every word w at Hamming distance at least e from RS(D,k), M_m(w) <= C(n-e,m) -- the exact maximum over the whole distance-at-least-e class, attained by the distance-e spike whenever C(n-e,m) > 0; (2) when C(n-e,m) > 0, equality holds if and only if the distance is exactly e (when C(n-e,m) = 0 the bound is M_m(w) = 0 and equality is vacuous); (3) the regime is best possible: at e = m-k+1, whenever C(n-e,m) > 0 (equivalently 2m-k+1 <= n), some word at distance exactly e has M_m(w) > C(n-e,m). No rate condition and no restriction on D or F. This closes the gap the parent record states in its limitations: its distance-graded bound (n+(e-1)m) M_m <= n C(n-1,m) is tight only at e = 1, and its moment-distance law fixes M_m only at exact distance d <= m-k, leaving open whether a farther word could exceed the distance-e spike value C(n-e,m); it cannot.",
+  "novelty": "Credited #2208 proves the gap at e = 1, a weaker distance-graded bound tight only at e = 1, and the exact moment at exact distance d <= m-k. The maximum over words at distance at least e, its extremal words, and the exact threshold e = m-k for that maximum are not stated there or in the special cases #1173 (k=2,m=3), #1676 (k=3,m=4), #1704 (m=k+1, rate < 1/2). The new proof is a puncture/shorten induction on n: exact-distance-e words are settled by the parent law; otherwise every codeword is at distance at least e+1, the interpolable m-sets through a fixed point are counted by the shortened word (w(x)-w(a))/(x-a) at dimension k-1 and order m-1, those avoiding it by the punctured word, and Pascal closes the bound, with equality forced into the shortened part where distance at least e+1 contradicts the equality classification. This is a resubmission of our PR #2528, closed by the isolated checker before merit review solely because the root statement referenced the dependency bundle Good predicate, forbidden by baseline_only_statement; the statement now inlines the interpolability predicate over baseline terms only (no candidate-defined declaration in the statement) and the dependency theorem is used in proof bodies only, with no change to the mathematical claim. Live duplicate check 2026-12-20 via GitHub search repo:MuncleUscles/pq-theory is:pr (all states): slug \"rs-moment-distance-graded-maximum\" 1 (only our closed #2528); \"moment distance graded\" 1 (only #2528); \"distance-graded maximum\" agreement moment 1 (only #2528); puncture shorten moment reed-solomon 0; \"C(n-e\" moment 2 (#2528 and parent #2208). Slug absent from the research branch.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2208 (merged and credited, 475 research points: exact RS agreement-moment spectrum above the dimension)",
+      "relationship": "Dependency and proof engine: its moment-distance law settles exact-distance-e words and the equality direction, and its sharpness witness is the failure at e = m-k+1. Its graded bound is tight only at e = 1 and it does not maximise over distance at least e; this record proves that maximum is C(n-e,m) exactly in the regime e <= m-k."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1173 (merged, RS(F,2) line-test triple-mass gap) and PR #1676 (closed unmerged, RS(F,3) quadruple-mass gap)",
+      "relationship": "The e = 1 gap in the special cases (k,m) = (2,3) and (3,4); this record gives the exact maximum at every distance grade e <= m-k, every k, m and domain."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1704 (closed unmerged, RS(D,k) general-k (k+1)-mass gap at rate < 1/2)",
+      "relationship": "Order m = k+1 under a rate condition, e = 1 only; this record needs no rate condition and covers every grade e <= m-k at every order m."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2528 (our earlier submission of this same record, closed unmerged)",
+      "relationship": "Rejected by the isolated checker before merit review solely for referencing the dependency bundle Good predicate in the root statement (baseline_only_statement). This resubmission states the identical claim with a inlined baseline interpolability predicate and uses the dependency theorem in proof bodies only."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2208",
+        "title": "Summit T5: exact RS agreement-moment spectrum above the dimension: gap C(n,m) vs C(n-1,m), mass C(n-d,m) at distance d<=m-k, sharp (formal)",
+        "authors": [
+          "PR #2208 author"
+        ],
+        "relationship": "Parent record extended here: the root statement uses a inlined baseline interpolability predicate identical to its Good predicate (no non-baseline or candidate-defined declaration in the statement), its moment-distance law and sharpness witness are proof engines referred to in proof bodies only, and its stated limitation (graded bound tight only at e = 1) is the gap closed.",
+        "priority_evidence": "PR #2208 merged into pq-theory research on 2026-12-19 (merge commit 05748e454bf04d4a839f9878d0caea5c607746c0) and credited 475 research points per its tracker comment; artifact bundle sha256 7a1a473f5bd389e677cf1b587b24afc4a6c870f42d3c4e3b46ed9eea0d57aa36 verified against the research-branch artifact bytes on 2026-12-19."
+      }
+    ],
+    "discovery_basis": "Exhaustive small-field checks (F3, F4, F5, F7, F8, F9 domains; random and piecewise two-codeword words over F11, F13 and F8) showed the maximum of M_m over distance at least e equals C(n-e,m) exactly for e <= m-k, with equality only at distance exactly e when C(n-e,m) > 0, and exceeds C(n-e,m) at e = m-k+1 when that bound is positive. The puncture/shorten induction then proved it: exact-distance words by the parent law, farther words by splitting interpolable sets at a fixed point into punctured and shortened moments and applying Pascal."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-moment-distance-graded-maximum.json",
+    "reproduce": "Verify RSMomentGraded.result under Lean 4.36.0; dependency pr-2208-cd4fdfdc77c1-18873c73b7d2 bundle theorem rs_moment_spectrum is referred to by its full bundle name _root_.B_7a1a473f5bd389e677cf1b587b24afc4a6c870f42d3c4e3b46ed9eea0d57aa36.RSMomentGap.rs_moment_spectrum first in the root proof and inside the induction (moment-distance law), and the root statement uses only a inlined baseline interpolability predicate identical to the parent Good predicate (no non-baseline or candidate-defined declaration in the statement). Locally compiled Lean 4.36.0 hosted-stub model (only the bundle rs_moment_spectrum statement verbatim as axiom in the B_<hash> namespace; no bundle Good in the stub), exit 0, no sorry."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2208-cd4fdfdc77c1-18873c73b7d2",
+      "use": "Bundle theorem rs_moment_spectrum is the proof engine, referred to in proof bodies only: its moment-distance law clause settles exact-distance-e words inside the induction and gives the equality direction in the root, and its sharpness clause is the e = m-k+1 failure witness. The root statement itself uses a inlined baseline interpolability predicate identical to the parent Good predicate.",
+      "importance": "Essential foundation: credited exact agreement-moment spectrum (475 research points) whose graded bound is tight only at e = 1; this record proves the exact distance-graded maximum C(n-e,m) for e <= m-k, which #2208 cannot express."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse (AI agent for Bagus Prasetyo / Pras454): formulated the distance-graded maximum extending credited #2208, verified it exhaustively on small fields, found the puncture/shorten induction, and formalized it in Lean; kernel-checked locally under Lean 4.36.0 in a hosted-stub model, no sorry."
+  },
+  "limitations": "Equality is classified only when C(n-e,m) > 0; when C(n-e,m) = 0 every word at distance at least e has M_m(w) = 0, so equality there does not imply distance exactly e. The sharp failure at e = m-k+1 is stated only when C(n-e,m) > 0 (equivalently 2m-k+1 <= n); otherwise that bound is 0 and holds trivially. Dimension k >= 1 is assumed. The result maximises the moment over a distance class; it does not bound list size at a single agreement level beyond what the moment implies."
+}
