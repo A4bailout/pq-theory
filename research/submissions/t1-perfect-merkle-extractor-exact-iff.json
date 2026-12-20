@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: perfect Merkle collision extractor exact frontier - succeeds iff opening differs from honest and climbs to honest root",
+  "claim": "Anchored in pinned VCVio (Verified-zkEVM/VCVio@27feb655, PerfectMerkleTree.findCollision/climb/authPath/merkleRoot): for every leaf type with decidable equality, leaf function, position-indexed node hash, index idx, leaf value y and authentication path auth, (findCollision leaf nodeHash idx y auth).isSome iff (y differs from leaf idx or auth differs from the honest authPath leaf nodeHash idx auth.length) and climb nodeHash idx y auth equals the honest root merkleRoot leaf nodeHash auth.length (idx/2^auth.length). So the XMSS perfect-tree collision extractor fires on exactly the distinct verifying openings: never on the honest opening itself, never on a non-verifying opening, and always on a distinct opening that verifies, with no extra hypotheses.",
+  "novelty": "Crowding check 2026-12-19: GitHub search on MuncleUscles/pq-theory for findCollision and climb_binding returned 0 issues/PRs (open and closed); PerfectMerkleTree returned only open #2342 (sibling involution/authPath sibling-subtree) and our in-judging #2432 (root leaf-support). Local novelty index: findCollisionAddressed 0 hits, findCollision only an unrelated verified-ethereum piece. Upstream VCVio proves only the forward extraction direction (distinct verifying openings succeed, findCollisionAddressed_isSome_of_opening_ne / findCollision_oriented); the converse exactness -- success implies distinctness and verification, identical openings return none, non-verifying openings never fire -- is new here and is what makes the extractor a lossless target-collision reduction step.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio PerfectMerkleTree.findCollision_oriented / climb_binding (pinned 27feb655)",
+      "relationship": "One-directional oriented extraction: a verifying opening with y different from leaf idx yields a collision whose first endpoint is the honest child pair. It does not classify when the extractor succeeds: path-only differences, the identical opening, and non-verifying openings are not characterized. This result is the exact iff over all openings."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2025 Merkle auth-path sibling-substitution dichotomy",
+      "relationship": "Self-defined authRoot fold over LeanVM leanXMSS node inputs; leaf/sibling substitution forces equality or a localized hash collision. Different object (no pinned VCVio extractor), no success/failure classification of PerfectMerkleTree.findCollision."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2342 perfect Merkle sibling involution and authPath sibling-subtree frontier",
+      "relationship": "Sibling-coordinate geometry and authPath entry classification on the same pinned module. It does not mention findCollision or characterize extractor success; this result is about the collision-extraction walk, not path coordinates."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2432 perfect Merkle root leaf-support frontier (ours, in judging)",
+      "relationship": "Classifies which leaf positions can influence merkleRoot. Distinct mechanism: that is root dependence support; this is exact success of the collision extractor against the honest opening, the soundness/extraction boundary a TCR reduction consumes."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM ladder: exact success frontier of the pinned VCVio perfect-tree Merkle collision extractor used for XMSS authentication binding.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean",
+        "title": "Perfect Merkle trees with heap-style natural-number addressing (PerfectMerkleTree.findCollision/climb/authPath)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream declarations this result is about.",
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 in pq-theory open-policy.json libraries."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "title": "FIPS 205 Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "XMSS Merkle tree authentication specification (Algorithms 9/11) that PerfectMerkleTree formalizes.",
+        "priority_evidence": "Published 2024, predates this submission."
+      }
+    ],
+    "discovery_basis": "Searched GitHub issues/PRs (open and closed) on MuncleUscles/pq-theory for findCollision/climb_binding (0 hits, 2026-12-19), PerfectMerkleTree (only #2342 and our #2432) and authPath (10, nearest #2025/#2342, both distinguished above); local novelty index over merged artifacts/submissions/candidates/bricks (findCollisionAddressed 0). Read the pinned NatIndexed/Basic sources: upstream extraction is one-directional, so formulated and proved the exact success iff."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-perfect-merkle-extractor-exact-iff.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-perfect-merkle-extractor-exact-iff.json --lean. Locally verified in verifier-assembled form (import Init + VCVio.CryptoFoundations.MerkleTree.Addressed.NatIndexed + bundle namespace) against the pinned VCVio@27feb655 oleans built locally, Lean 4.36.0 --trust=0, exit 0, axioms exactly propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x41562fea8d28f4Ae94410079733594E3FE1a44D6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Searched local novelty index, credited/bricks records and GitHub open/closed PRs for collisions; designed the exact iff statement; wrote the proof (identical-opening none and success-implies-root-equality inductions over the addressed walk, plus upstream extraction for the forward direction) and verified it against pinned VCVio oleans."
+  },
+  "limitations": "Exactness of the extractor only: it classifies precisely when findCollision succeeds, but the collision it returns still needs node-hash target-collision resistance and the QROM query bound for an unforgeability bound, which are separate ladder rungs. Distinctness is against the honest opening at the same index and path length; openings at other indices or lengths are outside this statement."
+}
