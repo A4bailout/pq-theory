@@ -13,19 +13,25 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Reed-Solomon curves of degree d0 + rho < 2 d0 at rho t + 1 steps past: at most max(d(t+1)+1, n/t + rho) close seeds if rho t <= d, exact (#452's open, c = 1)",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-452-42030f749a27-ee73a6bd590f"
       ],
       "report": "reports/pr-2564-e56d4d7bd1c3-48b1ec0d19cb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600405365",
-      "updatedAt": "2026-12-20T09:36:32.119Z",
+      "updatedAt": "2026-12-20T09:36:37.620Z",
       "commentId": 7872367982,
       "githubAuthorId": 96648441,
       "prCreatedAt": "2026-12-19T18:17:45Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T09:36:37.620Z"
     },
     {
       "id": "pr-2566-bee26d8f9110-de98b177c9cf",
