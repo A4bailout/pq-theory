@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact perm-oracle pinch/commutator constants 8 and 32 optimal, no slack",
+  "claim": "Theorem Frontier.perm_pinch_commutator_constant_frontier over pinned VCVio truncatedCpPermOracle, instability I: (1) for every finite add-comm-group S, port p (forward/inverse), Bool labelling pi of PermDatabase S and t, pinch defect ||O-pinch_pi(O)||^2 <= 8*I; (2) for arbitrary labels iota and W supported on pi-classes, unitary, commuting with O, ||labelControlled pi W * O - O * labelControlled pi W||^2 <= 32*I with no slack term; (3) optimality: every c<8 fails on an explicit two-label family (S=Fin m x ZMod 2, indicator of D*=h union {(0,0)->(0,1)}, I=1/(m+1), pinch ratio ->8), and the same file proves sign-control commutator ratio ->32 (Frontier.perm_commutator_optimality) plus ancilla variants. Axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Credited qrpm-perm-commutator-bound (#2153) is existential c1=512/3 with slack; this gives exact optimal 32, no slack, plus Bool pinch 8. Function-oracle credited pinch frontier (#1733) is 8 general / 6 two-label and classical-read commutator 24 (#1734); permutation differs because alpha=average of chi over unused outputs can tend to 1, pushing two-label pinch 6->8 and commutator 24->32, a structural separation. New steps: exact bad-row identity sum=(4-2Re chi_u-2Re(conj chi_u alpha))/s<=8/s, label-preserving approximation, and explicit extremal family with I exact. No perm pinch/constant slug or PR found in fresh scan (672 research slugs).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2153 qrpm-perm-commutator-bound",
+      "relationship": "Credited existential perm commutator c1=512/3 c2=1 with slack. This submission sharpens to exact optimal 32, removes slack, adds Bool pinch 8 and matching lower bound; not a restatement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1733 compressed-oracle-pinching-constant-frontier",
+      "relationship": "Credited function-oracle pinch constants 8 general / 6 two-label optimal. Permutation two-label constant is 8, not 6, because unused-output character average alpha need not vanish."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1734 classical-read-commutator-constant-frontier",
+      "relationship": "Credited function-oracle classical-read commutator constant 24. Permutation analogue proved here is 32 optimal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2273 purified-measurement-sequential-commutator-budget-frontier",
+      "relationship": "Credited sequential function-oracle budget sum sqrt(24 I). Single-step perm constant here is the input such a budget would need; sequential perm version not claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2907",
+      "relationship": "Open function-oracle label-preserving approximation constant 6. Different oracle; perm approximation constant in file is 8 optimal."
+    },
+    {
+      "reference": "Chiesa-Di-Hu-Zheng, ePrint 2025/2166, Lemmas 5.9-5.10",
+      "relationship": "Random-function pinching/commutator precedent with non-optimal constants; permutation block estimate and extremal family are new here."
+    }
+  ],
+  "research_direction": "Summit T1.4: exact constants for reusable QROM/QRPM compressed-oracle measurement-disturbance lemmas",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Alessandro Chiesa",
+          "Zijing Di",
+          "Zihan Hu",
+          "Yuxi Zheng"
+        ],
+        "relationship": "Function-oracle pinching method precedent.",
+        "priority_evidence": "ePrint 2025/2166 Lemmas 5.9-5.10."
+      }
+    ],
+    "discovery_basis": "Fresh 2026-12-20 scan: gh search perm pinch/pinching/commutator constant (only #1733/#1734/#2153/#2907 neighbours), research-tree slug list 672 (no perm pinch slug), Wave-2 milestones all credited/refuted. Exact constants and extremal family derived and numerically verified (ratio m=100: 7.804 ->8) before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-perm-oracle-pinch-commutator-constant-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-perm-oracle-pinch-commutator-constant-frontier.json --lean; locally Lean 4.36 compile of source with listed imports exit 0, axioms standard, canonical statement 28436/32768 bytes, private-constant audit clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived exact bad-row identity and extremal family, formalized 2580-line Lean proof with AI assistance, audited statement size/private constants/axioms, disclosed neighbours."
+  },
+  "limitations": "Pinch clause is Bool/two-label only: arbitrary-label pinch constant 8 is false (counterexample ratio ->9.946, not formalized here); arbitrary labels are covered by commutator 32 and label-preserving approximation 8 in file. Main theorem has no ancilla register (ancilla variants proved as auxiliary theorems in same file, combined statement exceeded size cap). No sequential budget or full XMSS unforgeability claimed."
+}
