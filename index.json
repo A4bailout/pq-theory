@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T2.5: MonkeyDuplex truncated-output repeat test - non-adaptive exactly blind, adaptive optimal advantage (t-1)^2/(t(N-1)), sections exactly optimal",
       "targets": "lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2794-47e9c611cf72-8beafdec5ae6.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T20:45:35.108Z",
+      "updatedAt": "2026-12-20T20:45:40.563Z",
       "commentId": 7885382961,
       "githubAuthorId": 280397649,
       "prCreatedAt": "2026-12-20T10:55:41Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T20:45:40.563Z"
     },
     {
       "id": "pr-2793-7869f9bf6608-f0a05a95a46d",
