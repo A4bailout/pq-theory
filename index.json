@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "T5: RS common-agreement r-moment exact frontier, budget C(m,r)(k-1), equality iff every r-subset agrees k-1 (formal)",
       "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Function.Injective Polynomial.natDegree Polynomial.eval SetLike.instMembership Field Polynomial lambda forall_prop_decidable",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2646-3c2994b9284d-8157f34460e1.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T14:08:33.722Z",
+      "updatedAt": "2026-12-20T14:08:37.891Z",
       "commentId": 7879820667,
       "githubAuthorId": 282598319,
       "prCreatedAt": "2026-12-20T03:32:24Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:08:37.891Z"
     },
     {
       "id": "pr-2650-fa70225d2929-264d0c1d44ac",
