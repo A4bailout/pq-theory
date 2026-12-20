@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Parallel-QROM & Parallel-QRPM (MAXDEPTH) semi-classical O2H, exact constant-2 random-subset indistinguishability, and exact tightness witnesses",
+  "claim": "Proves a complete, non-asymptotic characterization of multi-round Parallel-QROM and bidirectional Parallel-QRPM (MAXDEPTH) Semi-Classical One-Way to Hiding (O2H, Ambainis-Hamburg-Unruh 2019 Theorems 1 & 3 extended to arbitrary variable-width parallel batches) directly in the pinned VCVio@27feb655 / QuantumFoundations@5ecbeec2 batch oracle models (`qromBatchSpec`, `parallelOracleRuntime`, `uBatchSpec PermutationPort`, `(permutationRuntime φ).batch`; theorem `ParallelSemiClassicalO2H.parallel_qrom_qrpm_semiclassical_o2h_tight`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Parallel-QROM Semi-Classical O2H: constructs and proves canonical invariance of the punctured batch runtime `O_H * (1 - P_S)`, proving the exact conservation law `pFind + pPunct(univ) <= Tr(ρ)` (with exact equality when lossless), the constant-1 one-sided root bound `|sqrt(pG) - sqrt(pPunct)| <= sqrt(d * pFind)`, the constant-2 two-sided root bound `|sqrt(pG) - sqrt(pH)| <= 2 * sqrt(d * pFind)`, and the exact constant-2 lossless TV bound `|pG - pH| <= 2 * sqrt(d * pFind)` for every adaptive d-depth parallel algorithm (`IsTotalQueryBound d`); (2) Parallel-QROM Standard O2H & Exact Constant-2 Random-Subset Indistinguishability: proves the exact constant-2 unpunctured parallel standard O2H bound and the exact constant-2 random-subset punctured indistinguishability bound `|sum_ω w_ω P_{G_ω}(s) - sum_ω w_ω P_{H₀}(s)| <= 2 * sqrt(d * Q * δ)` for any distribution `w` of reprogramming sets `S_ω` with marginal incidence `<= δ` and any lossless `(d, Q)`-algorithm, improving naive root-squaring (`4 * sqrt(d Q δ)`) by a factor of 2; (3) Parallel-QRPM Bidirectional Semi-Classical & Standard O2H: constructs the bidirectional punctured permutation batch runtime (`.forward` on `Sf`, `.inverse` on `Si`), proving the exact bidirectional conservation law, constant-1 one-sided root, constant-2 two-sided root, exact constant-2 TV, and exact constant-2 bidirectional standard O2H; (4) Exact Tightness & Sharpness Witnesses: (4a) constant-1 one-sided sharpness for all `d >= 1, k >= 1`; (4b) constant-2 two-sided linear sharpness at `d = 1` for all `k >= 1`; (4c) arbitrary-depth `2d` quadratic and linear scaling sharpness for all `d >= 1, k >= 1`; and (4d) unconditional parallel-QROM `(d, k, |S|, |X|)` Grover tightness (`pH = 0`, `min (1/32) (d^2 * k * |S| / (32 * |X|)) <= pG`) for every finite `X`, nonempty `S : Finset X`, `d >= 1, k >= 1`.",
+  "novelty": "First machine-checked Lean 4 formalization of multi-round Parallel-QROM and bidirectional Parallel-QRPM (`MAXDEPTH`) Semi-Classical O2H with exact constants (`1` one-sided, `2` two-sided TV and random-subset) and matching tightness/sharpness witnesses inside a single baseline-only `VCVio@27feb655` theorem. Key proof techniques: (i) an elementary controlled-runtime TV partition inequality using `Hybrid.ctrlRuntime` on a 2-event partition `(s, sᶜ)` that cuts the constant in two-sided TV and random-subset O2H from `4` to the exact constant `2`, paired with an elementary matrix parallelogram disagreement lemma avoiding spectral/Gelfand calculus; (ii) a structural induction on `QuantumComp` proving the exact punctured mass-conservation law `pFind + pPunct(univ) = Tr(ρ)` for both Parallel-QROM and bidirectional Parallel-QRPM; (iii) rational Pythagorean 2D rotation families `rot2DMat` + algebraic `rotPair` recurrences witnessing exact constant-1 sharpness (all `d, k`), exact constant-2 linear sharpness (`d = 1`, all `k`), and arbitrary-depth `2d` quadratic/linear sharpness; and (iv) an ancilla-free `|+⟩`/`|−⟩` parallel-QROM Grover witness proving `pH = 0` and `min (1/32) (d^2 k |S| / (32 |X|)) <= pG` unconditionally for all nonempty `S ⊆ X`.",
+  "prior_art": [
+    {
+      "reference": "A. Ambainis, M. Hamburg, D. Unruh (CRYPTO 2019), 'Quantum Security Proofs Using Semi-classical Oracles'",
+      "relationship": "Introduced the Semi-Classical O2H theorem (Theorems 1 & 3) for sequential QROM queries. Here extended to variable-width multi-round Parallel-QROM and bidirectional Parallel-QRPM (`MAXDEPTH`) with exact constants (1 one-sided, 2 two-sided TV & random-subset) and full tightness witnesses in Lean 4."
+    },
+    {
+      "reference": "D. Unruh (CRYPTO 2014), 'Revocable Quantum Timed-Release Encryption' and J. Czajkowski, C. Majenz, C. Schaffner, S. Zur (2019), 'Quantum Lazy Sampling and Game-Playing Proofs for Quantum Indifferentiability'",
+      "relationship": "Established standard O2H and bidirectional QRPM game-playing bounds; here unified in the VCVio parallel batch model for both random functions and bidirectional random permutations."
+    },
+    {
+      "reference": "VCVio@27feb655 (`VCVio/Quantum/Oracle/ParallelFinding.lean`, `Permutation/Model.lean`) and prior pq-theory PRs #2387, #2566, #2582",
+      "relationship": "VCVio provides `parallelOracleRuntime`, `permutationRuntime`, and the parallel square-root hybrid (`rpow_inv_two_tsum_dist_run_le`); PR #2387 proved sequential QROM O2H and PRs #2566/#2582 proved parallel QROM collision/finding/decisional search bounds. Here we establish general multi-round Parallel-QROM and bidirectional Parallel-QRPM Semi-Classical O2H, exact constant-2 random-subset indistinguishability, and exact constant-1/2/Grover sharpness witnesses."
+    }
+  ],
+  "research_direction": "Summit T1 parallel QROM & QRPM (MAXDEPTH) semi-classical O2H, exact constant-2 random-subset indistinguishability, and tightness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to formalize general multi-round Parallel-QROM and bidirectional Parallel-QRPM (`MAXDEPTH`) Semi-Classical O2H (AHU19) with exact constants (`1` one-sided, `2` two-sided TV and random-subset) and matching sharpness/Grover tightness witnesses directly in VCVio@27feb655 with zero self-definitions in the public theorem statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-qrpm-semiclassical-o2h-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-qrpm-semiclassical-o2h-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelSemiClassicalO2H.parallel_qrom_qrpm_semiclassical_o2h_tight has statement_hash 9e565560bd16fcb3bbb219ba5b75e29e6f2e8c8029d811a8257424863d850ce6, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the controlled-runtime TV partition inequality, elementary matrix parallelogram disagreement lemma, general QuantumComp punctured conservation law, Parallel-QROM and bidirectional Parallel-QRPM Semi-Classical and Standard O2H bounds, exact constant-2 random-subset indistinguishability bound, rational-rotation sharpness witnesses (constants 1 & 2, depth 2d), ancilla-free parallel-QROM Grover tightness witness, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Upper bounds hold unconditionally for all finite `[AddCommGroup Y]` (QROM) and `[AddCommGroup S]` (QRPM), arbitrary `LocalSig.{u, 0}` interpretations `I`, and arbitrary adaptive variable-width parallel algorithms (`IsTotalQueryBound d`, `IsPointBound Q`). Two-sided TV bounds require `x.Lossless I` so both compared runtimes preserve total trace mass; root-probability bounds hold without losslessness. Tightness witnesses are instantiated on `Y = ZMod 2` for all `d >= 1, k >= 1, m >= 1` and all nonempty `S : Finset X`."
+}
