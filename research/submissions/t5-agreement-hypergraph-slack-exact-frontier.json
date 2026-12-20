@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: agreement-hypergraph weight exact slack, uncovered coordinates weaken the AGL24 budget (formal)",
+  "claim": "For every received word y and family of words c, the agreement-hypergraph weight satisfies the exact identity sum_j agree (c j) y + #{i | no word agrees with y at i} = sum_i (#{j | c j i = y i} - 1) + n, so the upstream lower bound on the agreement-hypergraph weight has slack exactly the uncovered count. Consequently the AGL24 weakly partition-connected conclusion already follows under the strictly weaker distance budget sum_j hammingDist y (c j) <= (|V|-1)*(n-kappa) + #{uncovered coordinates} whenever |V| >= 2; 0 extra hypotheses.",
+  "novelty": "Upstream ArkLib PartitionConnected proves only the inequalities sum_agree_le_sum_card_filter_sub_one_add and the resulting weight lower bound, and derives the weakly partition-connected subfamily under sum of distances <= (|V|-1)*(n-kappa). The slack in both inequalities was not identified. Here the slack is computed exactly: it is the number of coordinates at which no word in the family agrees with the received word, because a coordinate with m agreeing words contributes m to the agreement sum but only max(m-1,0)+1 to the weight-plus-n side. Feeding the exact weight into the pinned hypergraph lemma weakens the sufficient distance budget by exactly the uncovered count. This closes that LIMITATIONS gap in the T5 list-decoding agreement-hypergraph argument.",
+  "prior_art": [
+    {
+      "reference": "ArkLib pairwise Johnson list bound exact frontier (closed PR #2439)",
+      "relationship": "pairwise Johnson bound value classification and Lambda sharpness; no agreement-hypergraph weight slack or uncovered-coordinate term"
+    },
+    {
+      "reference": "ArkLib Code.sum_agree_le_sum_card_filter_sub_one_add / exists_isWeaklyPartitionConnected_agreement_of_sum_hammingDist_le (pinned baseline)",
+      "relationship": "double-counting inequality and AGL24 conclusion under the unweakened budget used as baseline; exact slack and budget weakened by uncovered count are new"
+    },
+    {
+      "reference": "ArkLib IsWeaklyPartitionConnected / exists_isWeaklyPartitionConnected_subtype (pinned baseline)",
+      "relationship": "hypergraph lemma applied to the exact weight; no agreement-family slack computation upstream"
+    }
+  ],
+  "research_direction": "Summit T5 agreement-hypergraph exact slack and weakened budget",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate sweep 2026-12-20 (credited research slugs, bricks index, open/closed PR titles) and fresh GitHub rescan before claim found no competing open/merged PR for t5-agreement-hypergraph-slack-exact-frontier, AgreementHypergraphSlack, sum_agree_le_sum_card_filter_sub_one_add or agreement hypergraph uncovered slack; nearest prior work disclosed in prior_art. Wave 2 policy libraries only (ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly + Mathlib), live open-policy rechecked 2026-12-20; statement uses baseline constants only, no self definitions in statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-agreement-hypergraph-slack-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-agreement-hypergraph-slack-exact-frontier.json for static diagnostics. Lean source verified locally under Lean 4.36.0 --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide; hosted verification imports ArkLib.Data.CodingTheory.ListDecodability.PartitionConnected, Mathlib.Tactic."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x78ec357ab18001adA7aB3DB985e7bcdaAdB86b91",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact agreement-hypergraph weight identity with uncovered-coordinate slack and the weakened AGL24 distance budget, in Lean 4.36.0, and swept credited slugs, bricks and open/closed PR titles for prior art before submission."
+  },
+  "limitations": "Exact slack for the agreement hypergraph of one received word and one finite family only; no list-size bound for a specific code is claimed. Local verification used a shim replicating the pinned Code.agree definition and the pinned weakly-partition-connected hypergraph definitions and subtype lemma, because ArkLib is not built in the local lake cache; hosted verification imports the pinned modules directly."
+}
