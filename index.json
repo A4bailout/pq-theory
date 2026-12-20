@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: exact affine-line MCA error 1/|F| of the two-coordinate repetition code at radius 1/2, information-set bound tight",
       "targets": "CoreDefinitions.mcaError Semiring.toAddCommMonoid CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Semiring.toModule CoreDefinitions.AffineLineGenerator Submodule.span Pi.addCommMonoid Pi.Function.module",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2619-0f68b08e4b12-8185803c116b.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T12:48:45.955Z",
+      "updatedAt": "2026-12-20T12:48:50.164Z",
       "commentId": 7877929717,
       "githubAuthorId": 279929159,
       "prCreatedAt": "2026-12-20T01:02:01Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T12:48:50.164Z"
     },
     {
       "id": "pr-2594-68f28349e919-e42699fc3d6c",
