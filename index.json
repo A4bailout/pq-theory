@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1 exact frontier: basis matrix is isometry iff injective, co-isometry and unitary iff bijective",
       "targets": "Quantum.basisMatrix InvolutiveStar.toStar StarAddMonoid.toInvolutiveStar AddCommMonoid.toAddMonoid NonUnitalNonAssocSemiring.toAddCommMonoid NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2790-3979972eb83a-cd8109de0802.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T20:42:30.537Z",
+      "updatedAt": "2026-12-20T20:42:34.749Z",
       "commentId": 7885209647,
       "githubAuthorId": 280330226,
       "prCreatedAt": "2026-12-20T10:40:44Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T20:42:34.749Z"
     },
     {
       "id": "pr-2740-a13fee3f7ced-b0e34dd063c6",
