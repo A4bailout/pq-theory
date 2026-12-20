@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: sup-norm RS(n,2) proximity slope-collapse exact frontier: same slope iff n>=4r+2, list at most 2r+1 sharp (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2539-702a4afc9b2c-109b6bc3a7a3.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600405365",
-      "updatedAt": "2026-12-20T08:35:13.098Z",
+      "updatedAt": "2026-12-20T08:35:17.481Z",
       "commentId": 7870195075,
       "githubAuthorId": 283515511,
       "prCreatedAt": "2026-12-19T16:02:38Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T08:35:17.481Z"
     },
     {
       "id": "pr-2535-82d6d6fdeb9a-490b8e1a6fb0",
