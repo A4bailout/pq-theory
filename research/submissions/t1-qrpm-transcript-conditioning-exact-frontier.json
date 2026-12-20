@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 QRPM transcript-conditioning exact frontier: possible iff partial bijection, (n-d)! extensions, fresh answer exactly 1/(n-d)",
+  "claim": "For the pinned VCVio permutation-conditioning layer (Extensions, UnusedInputs, UnusedOutputs, uniformExtensions, answer) underlying QRPM transcript programming, conditioning a uniform permutation on a recorded trace t over a finite type is possible iff t is a partial bijection: no input recorded with two outputs and no output recorded for two inputs. When conditioning is possible the number of extensions is exactly (n-d)! where n is the domain size and d the number of distinct recorded inputs, and it is exactly 0 for an inconsistent trace, with no further hypotheses. A fresh query to the uniform extension returns each unused output with probability exactly 1/(n-d). This is the exact conditioning frontier: inconsistent transcripts are exactly the unprogrammable ones, the remaining freedom is exactly factorial in the unrecorded inputs, and fresh answers are exactly uniform over the unused outputs at the sharp rate.",
+  "novelty": "First consistency classification and exact extension count for the pinned PermutationConditioning layer in this track (PermutationConditioning/uniformExtensions/UnusedOutputs searches all 0 in PRs; credited QRPM results import the layer as a tool inside WOTS+C/Merkle unforgeability and extraction bounds). Upstream assumes Nonempty (Extensions t) as a compatibility hypothesis and proves fiber equality and answer uniformity as distributions; it never characterizes when conditioning is possible, never counts extensions, and never gives the exact fresh-answer probability 1/(n-d). The partial-bijection iff, the factorial/zero dichotomy, and the sharp fresh-answer rate pin down exactly which QRPM transcripts can be programmed and how much freedom remains.",
+  "prior_art": [
+    {
+      "reference": "upstream VCVio RandomPermutation.Conditioning (extensions_cons_nonempty, card_extensions_eq_mul, uniformExtensions_answer_apply)",
+      "relationship": "assumes a nonempty extension space and proves equal answer fibers and the fiber-ratio probability; no consistency characterization, no extension count, no exact 1/(n-d) rate"
+    },
+    {
+      "reference": "credited t1-qrpm-adaptive-wotsc-xmss and t14-qrpm-trace-commutator-merkle",
+      "relationship": "import permutation conditioning inside QRPM strong-unforgeability and Merkle extraction bounds; neither classifies programmable transcripts or counts extensions"
+    },
+    {
+      "reference": "closed #594 adaptive PRP/PRF switching lemma exact frontier",
+      "relationship": "distinguishing advantage between random permutation and random function transcripts; this is the exact conditioning law of a single recorded permutation trace"
+    },
+    {
+      "reference": "closed #390 QRPM library: two-sided trace programming and online Merkle extraction",
+      "relationship": "programming/extraction completeness for Merkle traces; no partial-bijection iff or factorial extension count for arbitrary traces"
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM/QRPM strong unforgeability — permutation transcript conditioning",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "PermutationConditioning family absent from PR search (all keyword searches 0) and only imported as a tool by two credited QRPM artifacts; induction on the trace plus the upstream equal-fiber decomposition yields the partial-bijection iff and the exact factorial count."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrpm-transcript-conditioning-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-qrpm-transcript-conditioning-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact QRPM transcript-conditioning frontier for pinned VCVio permutation conditioning: conditioning possible iff the trace is a partial bijection, extension count exactly (n-d)! when consistent and 0 otherwise, fresh answer probability exactly 1/(n-d) for every unused output. AI-assisted (Muse)."
+  },
+  "limitations": "Conditioning frontier only: the statement is about the classical uniform-extension distribution of the pinned conditioning layer, not a quantum query bound; it does not bound commutator or extraction error for a quantum permutation adversary. The fresh-answer rate is for one fresh input against a consistent trace; joint laws for several fresh inputs follow by iteration but are not stated. Repeated identical edges in the trace are allowed and do not change d, which counts distinct recorded inputs."
+}
