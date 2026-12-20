@@ -13,8 +13,13 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Heterogeneous RS tensor grids one and two steps past: #377's bound is never attained once every |S_i| > L_2 >= t+2 (refined plane bound)",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-377-227497991e4d-6deebc66f6d6",
@@ -22,11 +27,12 @@
       ],
       "report": "reports/pr-1243-2dfc532ff4d2-bdce5b7952af.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50574469676",
-      "updatedAt": "2026-12-20T03:49:10.435Z",
+      "updatedAt": "2026-12-20T03:49:14.571Z",
       "commentId": 7879435121,
       "githubAuthorId": 96648441,
       "prCreatedAt": "2026-12-14T15:51:31Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T03:49:14.571Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
