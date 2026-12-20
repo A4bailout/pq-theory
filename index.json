@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "T1 tweakable-hash collision frontier: pair budget, node compression, sharp threshold",
       "targets": "TweakableHash.Collision TweakableHash.IsCollision TweakableHash.Collision.tweak TweakableHash.eval TweakableHash.nodeHash Function.Injective TweakableHash lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2811-8ab4133bd5a6-2a6ea7fddacb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T20:15:15.023Z",
+      "updatedAt": "2026-12-20T20:15:19.269Z",
       "commentId": 7886150886,
       "githubAuthorId": 345997853,
       "prCreatedAt": "2026-12-20T11:48:39Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T20:15:19.269Z"
     },
     {
       "id": "pr-2785-d57170060363-d695c22096b1",
