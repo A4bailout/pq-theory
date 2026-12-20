@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: exact ArkLib linear-claim residual frontier - false-claim detection exact frontier - q or 0 vanishing challenges, iff correct claims (formal)",
       "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield ReedSolomon.linearClaimResidual MulZeroClass.toZero ReedSolomon.HasCorrectLinearClaims SubNegMonoid.toSub AddGroup.toSubNegMonoid AddGroupWithOne.toAddGroup",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2729-9b0e1ad8ead1-928855c259e4.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T17:17:35.884Z",
+      "updatedAt": "2026-12-20T17:17:40.607Z",
       "commentId": 7890570658,
       "githubAuthorId": 280230804,
       "prCreatedAt": "2026-12-20T07:14:49Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T17:17:40.607Z"
     },
     {
       "id": "pr-2723-035e4704b16e-a92e7c80b845",
