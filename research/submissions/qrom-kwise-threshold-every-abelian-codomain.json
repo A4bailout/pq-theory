@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 k-wise threshold is exact for every finite abelian codomain: a q-query character phase-kickback tester beats (2q+k-1)-wise uniformity, 1/|Y| vs 1/(2|Y|)",
+  "claim": "Selected theorem KWiseChar.kwise_threshold_sharp_char (Lean 4, import VCVio.Quantum.Oracle.Model, no dependencies), stated in the vocabulary of credited #2174: QuantumComp2 LocalSig.instruments over qromSpec X Y, IsQueryBound, additiveOracleRuntime evalDist2, qromEvalDistMap2, with #401's IsKWiseUniform unfolded in the statement. For every finite X, every finite additive commutative group Y, every nontrivial additive character chi : AddChar Y C (chi != 1), and all q >= 1, k, m with m < 2q + k <= |X|: there are a nonnegative real family D on oracles X -> Y that is m-wise uniform, a program x making at most q queries from the basis state and returning one bit, finite sets evPts t of at most k points and an event pred that reads H only on evPts t, such that the D-average of the success probability is exactly 1/|Y| (exactly 1 when k = 0) and the random-oracle success qromEvalDistMap2 is exactly half of that. So for every such Y, (2q + k - 1)-wise uniformity does not hide the oracle from q-query programs with k-point events; with #401's upper direction the threshold 2q + k is exact whenever 2q + k <= |X|. Construction: D is uniform on the oracles whose values at 2q + k fixed distinct points sum to 0 in Y. The program prepares (|e0>|chi> + |e1>|conj chi>)/sqrt 2 with |chi> = |Y|^(-1/2) sum_y chi(y)|y>, runs q rounds of permute, query, permute back, and measures {|v><v|, 1 - |v><v|}; it answers true with probability exactly (1 + Re chi(S))/2, where S is the sum of the 2q queried values (prog_weight). The event is: true, and the k unqueried values sum to 0. Also proved: exists_char_zmod (every ZMod n with n >= 2, odd n included, has a nontrivial character, so the theorem applies to every cyclic codomain), fam_isKWise (the sum-zero family is (2q+k-1)-wise uniform over any finite abelian group), card_shift and char_sum (shift counting and character orthogonality on oracle fibres). Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "New argument: a character phase-kickback tester, valid for every finite abelian codomain with a nontrivial additive character, replaces the Z/2 parity tester of credited #2174, whose limitations state verbatim: \"Requires a surjective homomorphism Y -> ZMod 2, so it covers even-order codomains such as bit strings; odd-order Y with k >= 1 is not covered.\" The parity tester puts one real sign eigenvector on both branches and needs a surjection onto ZMod 2. Here branch e0 carries the character state |chi> and branch e1 carries |conj chi>, so one query multiplies them by chi(-H e0) and chi(H e1). After q rounds the overlap with the prepared state is (chi(-A) + chi(B))/2, which gives the outcome law (1 + Re chi(A + B))/2. A complex character cannot be read with certainty, so the event changes too: it asks that the tester answer true and that the k unqueried values sum to 0. Under the sum-zero family that forces the queried sum to be 0, so the tester answers true with certainty. Under the random oracle the queried sum is independent of the event's points, and the character sum over the fibre vanishes. The vanishing is proved by shifting the oracle at one queried point (char_sum), and every count, including the (2q+k-1)-wise uniformity, uses the same shift bijection (card_shift). The result covers odd orders (every ZMod n, n >= 2, via exists_char_zmod) and every k, including k >= 1.",
+  "limitations": "Requires q >= 1: with q = 0 this event separates 1 from 1/|Y|, which is not stated. Exact only when 2q + k <= |X|, as in #2174. A nontrivial character chi is a hypothesis; its existence is proved for cyclic groups ZMod n (n >= 2) only, not for every finite abelian group, since the Pontryagin-duality API is not in the pinned imports. For k >= 1 the gap is 1/(2|Y|), not the 1/2 that #2174 gets for even order. A full Fourier tester that recovers the queried sum exactly would give 1 vs 1/|Y|, but it is not built. #2174 is not a declared dependency because its theorem needs the ZMod 2 surjection and cannot be applied to odd Y. Its gate, bridge and evaluation lemmas (themselves partly from WotsCTight) are adapted with credit, and #401's IsKWiseUniform and card_agree are restated. #2174's domain cap (m >= |X|) is not restated. #401's upper direction is not imported, so both halves of the threshold are not combined in one Lean theorem.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2174",
+      "relationship": "Credited exact threshold for codomains with a surjection onto ZMod 2 (the parity tester). Its limitations leave odd-order Y with k >= 1 open, and this record closes that case. Its program skeleton (rounds, permutation gates, Kraus measurement, evaluation and point-selection lemmas) is adapted with credit and generalized from the real sign to a complex character. Its theorem is not used, since it needs the ZMod 2 surjection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/401",
+      "relationship": "Credited upper direction: (2q + k)-wise uniformity hides the oracle from q-query programs and k-point events. Its IsKWiseUniform definition is restated verbatim and its card_agree count is reused with credit. With this record its 2q + k is exact for every finite abelian codomain with a nontrivial character."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/wots-c-qrom-forgery-tightness.json",
+      "relationship": "Credited T1.5 forger: the origin of the isometry action, oracle-query and rank-one bridge lemmas that #2174 generalized and that are adapted here."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9802049",
+      "relationship": "Beals, Buhrman, Cleve, Mosca, de Wolf (1998): the folklore fact that q quantum queries compute the parity of 2q bits. This record uses character phases over a general finite abelian group instead of parity."
+    }
+  ],
+  "research_direction": "Summit T1: concrete QROM budgets -- exact optimality of the 2q + k threshold in Zhandry's k-wise independence transfer for every finite abelian codomain.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2174",
+        "title": "T1 k-wise independence threshold is exact: a q-query parity tester tells a (2q+k-1)-wise uniform family from a random oracle with a k-point event, 1 vs 1/2",
+        "authors": [
+          "cgmello"
+        ],
+        "relationship": "States the gap closed here (odd-order codomains) and supplies the program template.",
+        "priority_evidence": "Credited on research as pr-2174-c17c68ddc282-10bc6fb3a0f7 (merged 2026-12-19)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/401",
+        "title": "Summit T1: a q-query QROM program cannot tell a random oracle from any (2q+k)-wise uniform family",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "The upper direction whose threshold is shown exact here; its IsKWiseUniform is restated verbatim.",
+        "priority_evidence": "Credited on research (merged 2026-12-12)."
+      }
+    ],
+    "discovery_basis": "The gap in credited #2174's limitations. The parity tester needs a real sign; a complex character gives phase kickback on two branches with conjugate eigenstates, but the result is only (1 + Re chi(S))/2. Asking that the unqueried values sum to 0 turns the queried sum into 0 under the family and keeps it independent under the random oracle, which gives the exact 1/|Y| vs 1/(2|Y|). Searched PRs in all states on 2026-12-20 for k-wise, kwise, 2174, phase kickback, odd order, character and abelian codomain. Only #2174, #401 and closed #561 are in this family, and none treats odd-order codomains."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-kwise-threshold-every-abelian-codomain.json",
+    "reproduce": "Run the pinned full Lean verifier (pq-theory image open-math-pq-theory-v7@f6831fe2, protocol da044c0f) on research/artifacts/qrom-kwise-threshold-every-abelian-codomain.json, root KWiseChar.kwise_threshold_sharp_char, import VCVio.Quantum.Oracle.Model, no dependencies. The local compile in the pinned image finishes in about 10 s; #print axioms gives propext, Classical.choice, Quot.sound. No sorry, native_decide, axioms, macros or notation."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic) gap analysis, character phase-kickback tester and its outcome law, sum-zero family over general finite abelian groups, shift counting and character orthogonality, cyclic characters, Lean formalization and verification; human-directed submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
