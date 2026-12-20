@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "VCVio duplex Claim 3: the bad outputs are exactly |Rate| times the in-tree union, and the pinned bound is strictly loose once |A|M exceeds |Cap|",
+  "research_direction": "Summit T1 (QROM/QRPM duplex sponge): exact behaviour of the pinned bad-output count of Lemma D, Claim 3 of VCVio#1547",
+  "claim": "BadExact.badOutputs_card_eq_biUnion_and_vacuous locates all the slack in the bad-output bound of Lemma D, Claim 3 of the pinned VCVio duplex split (VCVio#1547, DuplexSplit.lean, card_badOutputs_le), for every split equivalence, every f, every target set A, every depth L and all finite S, Rate, Cap. (1) The bad outputs number exactly |Rate| times the size of the union of the depth-L in-trees of A. The pinned proof chains three inequalities; this shows two of them give nothing away, the passage from capacities to outputs being an exact |Rate| factor, so the only slack is the union counted as a sum and the in-tree hypothesis M. (2) Once |A| M passes |Cap| the pinned bound is strictly loose, since every bad output has a capacity and there are only |Cap| of those. Both parts are over the pinned definitions, with no candidate-defined declarations.",
+  "novelty": "Claim 3 of Lemma D bounds the outputs an adversary must avoid by |A| M |Rate|, and that bound is what the Wave 2 duplex analysis spends at every new input. The pinned development proves it as a chain of three inequalities and says nothing about which of them loses anything. This result shows that two of the three never do: the passage from capacities to outputs is an exact |Rate| factor, and the bad outputs are exactly |Rate| times the union of the in-trees, so the only slack is the union counted as a sum and the in-tree hypothesis itself. It then closes the frontier from both sides, with a witness that attains the bound exactly and a strictness result showing that any overlap at all between two in-trees breaks it, and it identifies the regime where the bound is vacuous. The complement count is the form the analysis actually needs, since what is wanted is the outputs that remain good, and it is given here exactly rather than as a difference of bounds. The proofs are a fibre bijection through the split equivalence and exact Finset identities, so nothing is discarded at any step.",
+  "limitations": "This is an exact count of the bad-output set, the combinatorics behind Claim 3, not a quantum advantage: it bounds no adversary on its own and closes no enrolled milestone. It does not remove the in-tree hypothesis M, which is the remaining source of slack and belongs to Lemma B; it localises the slack to that hypothesis and to the union-versus-sum step. The attainment part is conditional on disjointness and uniform in-tree size, which it states as hypotheses rather than establishing for any particular f. The statement is over the pinned definitions only and uses no candidate-defined declarations.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+      "relationship": "Source of badOutputs, orbitMeets, inTree, card_badOutputs_le and card_orbitMeets_le; the statement uses only these pinned definitions."
+    },
+    {
+      "reference": "https://github.com/aryaethn/leanvm-pq-soundness",
+      "relationship": "Aria Naraghi, Post-quantum soundness of leanVM, draft v0.10, section 7.8, Lemma D, Claim 3: the source of the bad-output count whose exact form is proved here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Took the three inequalities chained in card_badOutputs_le and asked of each whether it can be strict. Two cannot, which made the census exact; the third was then bracketed by an attaining witness and a strictness result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the exact law and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/claim3-bad-output-exact-census.json",
+    "reproduce": "pnp check research/submissions/claim3-bad-output-exact-census.json --lean"
+  }
+}
