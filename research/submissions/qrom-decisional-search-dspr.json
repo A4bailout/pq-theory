@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.3/T1.4: decisional QROM search bound 8*lam*q^2 with no square root, for correlated marked sets, and DSPR of the random oracle",
+  "claim": "Theorem `qrom_decisional_search_dspr` (Lean 4.36.0; pinned `Quantum.oracleUnitary` from QuantumFoundations.Oracle.Unitary; no dependencies). Model: a q-query algorithm on the register (X x Y) x W (query input, query output, workspace W) starts from a unit vector psi, applies U 0, then alternately the oracle unitary of H : X -> Y (`oracleUnitary H` tensor the identity on W) and U (n+1). The U n are matrices with (U n)^H * U n = 1, Pi is an orthogonal projection (Pi^H * Pi = Pi), and accept H = <Pi psi_H, Pi psi_H> is the acceptance probability. The statement is written with Mathlib matrices and vectors only and has two conjuncts, for every such algorithm.\n(1) Decisional search. Let g be a reference function, t a target function and T omega a random set of inputs with weights p omega >= 0 summing to 1 whose marginals satisfy Pr[x in T] <= lam for every x (arbitrary correlations between inputs are allowed). Then |sum_omega p omega * accept(t on T omega, g elsewhere) - accept g| <= 8 * lam * q^2. The bound is linear in lam; no square root appears.\n(2) DSPR. If |Y| >= 2, then for every fixed xs in X, averaged over a uniformly random H : X -> Y, the probability that the algorithm correctly decides whether xs has a second preimage (accept iff there is x != xs with H x = H xs) is at most max(p0, 1 - p0) + 8 q^2 / |Y|, where p0 = (1 - 1/|Y|)^(|X| - 1) is the probability that xs has no second preimage. max(p0, 1 - p0) is the success of the best guess that makes no query, so the decisional advantage is at most 8 q^2 / |Y|.\nThe bundle also proves, outside the root: both conjuncts for arbitrary contractions U n and Pi on the Hilbert space of the register (`DecisionalQROM.decisional_search`, `DecisionalQROM.dspr`); `DecisionalQROM.hidden_challenge`: for a uniform tweakable function H : Tw x X -> Y, challenges c tau = H(tau, x tau) at hidden inputs are distinguished from uniform challenges with advantage at most 8*lam*q^2 whenever every input is hidden with probability at most lam, by algorithms that may depend on the challenge; its corollaries `undetectability` (independent uniform hidden inputs: 8 q^2/|X| for any number of tweaks, so no multi-target loss) and `prf_key_hiding` (one hidden uniform key k, the whole table m -> H(m, k) revealed: 8 q^2/|K|); the abstract Hilbert-space form `DecisionalQROM.decisional_hybrid` (reference operator G perturbed to G + Q omega o D on random projections Q omega commuting with D whose average has norm <= lam) and the planted-experiment identity `DecisionalQROM.planted_sum` used for (2). Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "The credited q-query bounds on the T1.2/T1.3 rungs are search bounds: the adversary must output a preimage, a second preimage, a collision or a forgery (#2, #3, #5, #7, #746, #788, the WOTS+C and leanXMSS records). They rest on the square-root hybrid or on compressed-oracle recording, which bound |sqrt(P1) - sqrt(P0)|; for a decision event with P0 near 1/2 this only gives an advantage of order q*sqrt(lam). The closest credited record is #575: a sharp ONE-query acceptance-gap bound 4c(1-c) for hidden binary edits with common address marginal p, whose stated limitation is \"single-query ... no adaptive claim\". Conjunct (1) is the q-query statement for that setting, for arbitrary reference and target functions into any finite abelian group: 8*lam*q^2, linear in the marginal, with the same marginal-only hypothesis (arbitrary correlations). What is new beyond #575 is the interaction between queries: the overlap of the reference run with the perturbed run is telescoped backwards (`exists_backward`), so the first-order term is the mean perturbation, of norm 2*lam per query, and the second-order term is a sum over pairs of queries of a forward marked weight times a backward marked weight, each averaging to lam. A search of 1,191 pq-theory evidence records and the open PR titles for Bernoulli, decisional, decision bound, DSPR and undetectability found no q-query decisional bound and no DSPR statement. Conjunct (2) is the first machine-checked bound I know of for decisional second-preimage resistance (Bernstein-Huelsing, ASIACRYPT 2019), the notion behind the tight preimage-from-second-preimage step in the proofs of tweakable-hash signatures (SPHINCS+, WOTS-TW). The mathematics is known from those papers; the contribution is the formal proof, the generalisation to correlated marked sets and arbitrary functions, and a decisional tool for the T1 ladder. Earlier attempt: PR #2361 (withdrawn before verification, no verdict); only a statement let binder is renamed.",
+  "limitations": "The algorithm is a fixed-length sequence of unitaries on one register with a workspace, over the pinned oracle unitary, with a projective final measurement. It is not stated for VCVio's `QuantumComp` programs over `qromSpec`, so adaptive classical control and mid-circuit measurements are covered only through the usual deferred-measurement dilation, which is not formalised here; no bridge theorem to `qromEvalDistMap` is proved. q counts oracle calls of one oracle. At q = 1 the bound 8*lam is weaker than the sharp 4c(1-c) of credited #575 for binary edits; no matching lower bound is proved for q > 1, so the constant 8 is not claimed optimal. In conjunct (1) g and t are fixed functions and the marked set is independent of them. Conjunct (2) is for a fixed target input (hence also a uniform one), for a uniformly random function, and needs |Y| >= 2; it says nothing about Keccak or any concrete hash. The Bernstein-Huelsing implication (second-preimage resistance and DSPR give preimage resistance), multi-target DSPR, and the use inside a leanXMSS or WOTS+C proof are not part of this record. The hidden-challenge, undetectability and PRF theorems are in the bundle but not in the root statement; they are stated for contractions on the register's Hilbert space and for challenges handed over as a classical table.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2361 (earlier submission of this result, withdrawn before verification; no merit verdict)",
+      "relationship": "Same theorem and proof; only the name of a local let binder in the statement changes (acc to accept)."
+    },
+    {
+      "reference": "A. Huelsing, J. Rijneveld, F. Song, Mitigating Multi-Target Attacks in Hash-Based Signatures, PKC 2016, https://eprint.iacr.org/2015/1256",
+      "relationship": "Source of the average-case query bounds of order lam*q^2 (constant 8) for a Bernoulli-marked function against the zero function. Conjunct (1) formalises the decision form and extends it to arbitrary reference and target functions and to correlated marked sets with bounded marginals."
+    },
+    {
+      "reference": "D. J. Bernstein, A. Huelsing, Decisional second-preimage resistance: When does SPR imply PRE?, ASIACRYPT 2019, https://eprint.iacr.org/2019/492",
+      "relationship": "Defines DSPR and its role in tight preimage bounds. Conjunct (2) is a formal generic-hardness bound for that notion for a random function and a fixed input; the paper's reductions between notions are not formalised."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #575 (T1.4 sharp one-query O2H for correlated hidden binary edits, credited)",
+      "relationship": "Closest credited record: the one-query case, with the sharp constant 4c(1-c), for binary edits with common marginal p, on the same pinned oracle unitary. Its limitation is single-query. Conjunct (1) is the q-query bound for arbitrary functions; at q = 1 it is weaker than #575. No statement or proof is shared."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #788 (T1.2 relational QROM preimage bound, credited)",
+      "relationship": "Search bound that needs only first-marginal bounds on arbitrarily correlated marked sets. Conjunct (1) is the decisional analogue; no statement or proof is shared."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3 and PR #5 (T1.2 preimage and T1.3 second-preimage bounds, credited)",
+      "relationship": "Search-type bounds 8|S|(q+1)^2/|Y| for the same rungs. They bound the probability of outputting a (second) preimage, not of deciding whether one exists."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #401 (credited)",
+      "relationship": "Indistinguishability of a random oracle from (2q+k)-wise uniform families, an exact statement by a different method (junta span); it does not bound decision problems about the oracle."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #147 (credited, on QuantumFoundations.Oracle.Unitary)",
+      "relationship": "Grover optimality for search in the same register model; a search statement, not a decision bound."
+    }
+  ],
+  "research_direction": "Summit T1 rungs T1.3/T1.4: decisional QROM bounds (DSPR, undetectability) for the tight preimage-from-second-preimage route of tweakable-hash signatures",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2015/1256",
+        "title": "Mitigating Multi-Target Attacks in Hash-Based Signatures",
+        "authors": [
+          "Andreas Hülsing",
+          "Joost Rijneveld",
+          "Fang Song"
+        ],
+        "relationship": "States average-case query bounds of order lam*q^2 (constant 8) for a Bernoulli-marked function against the zero function. The proof here was written from the statement, not copied from the paper.",
+        "priority_evidence": "Published at PKC 2016 (IACR ePrint 2015/1256)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2019/492",
+        "title": "Decisional second-preimage resistance: When does SPR imply PRE?",
+        "authors": [
+          "Daniel J. Bernstein",
+          "Andreas Hülsing"
+        ],
+        "relationship": "Defines decisional second-preimage resistance, the notion bounded in conjunct (2).",
+        "priority_evidence": "Published at ASIACRYPT 2019 (IACR ePrint 2019/492)."
+      }
+    ],
+    "discovery_basis": "The credited T1 ladder has only search bounds; the decisional notion needed for tight tweakable-hash proofs was missing. The forward/backward hybrid proof was worked out for this record from the two papers' statements; the marginal-only generalisation was suggested by credited #788."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-decisional-search-dspr.json",
+    "reproduce": "Run `pnp check research/submissions/qrom-decisional-search-dspr.json --lean` (pnp.fun 6789310b, Policy v7, Lean 4.36.0; imports QuantumFoundations.Oracle.Unitary and eight Mathlib modules; no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent chose the topic, wrote the forward/backward hybrid argument with the marginal-only generalisation, the planted-experiment counting identity and the Lean 4 proof."
+  }
+}
