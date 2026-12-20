@@ -1,0 +1,44 @@
+{
+  "attribution": {
+    "contributions": "Statement, Lean proof and local verification, with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c"
+  },
+  "claim": "Summit T2 exact pi-chi directional conjugation frontier. On one Keccak slice (lanes ZMod 5 x ZMod 5, bits ZMod 2), Contribution.result proves jointly for the explicit pi pullback P, directional chi family D_d(s)_p = s_p + (1+s_{p+d}) s_{p+2d} and pi direction map M(x,y)=(y,2x+3y): (1) intertwining P(D_d s) = D_{M d}(P s) for every direction d and state s, so pi-conjugation sends chi along d to chi along M d; (2) noncommutation classification: for nonzero d,e, D_d and D_e commute on all states iff d=e, witnessed by the indicator of {2d, d+2e} at 0; (3) exhaustion: every nonzero direction d is reached from the row direction (1,0) by some pi power k<24, i.e. the 24 pi-conjugates of the row chi layer are exactly the 24 directional chi operators, pairwise noncommuting; (4) fixed states: D_d s = s iff s is d-shift-invariant (s(p+d)=s(p) for all p), for every direction d. Hence pi diffusion rotates the chi nonlinearity through every slice direction and no two distinct directional chi layers commute, a structural constraint on differential trails through successive pi/chi layers.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t2-keccak-pi-chi-directional-conjugation-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the pinned Policy v7 verifier on Contribution.result (imports Mathlib.Data.ZMod.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Abel, Mathlib.Tactic.LinearCombination, VCVio.Quantum.Oracle.Model); locally lean 4.36.0 --trust=0 on the assembled artifact source (imports plus source, no import lines in source, source ends with end Contribution) exits 0 with no warnings, axioms exactly propext, Classical.choice, Quot.sound; canonical statement approx 26.2 KB, under the 32768-byte pilot limit."
+  },
+  "kind": "lemma",
+  "limitations": "Slice-level pi/chi structure only: rho rotations across slices, theta and iota are not included, and no multi-round differential trail weight bound is asserted. The qromSpec conjunct is an interface bridge to the pinned quantum-oracle port type over the 25 lanes and bit type; no QROM security bound is asserted. The root let-factors the lane and state types purely to keep the canonical statement under the 32 KB pilot limit; the mathematical content is unchanged.",
+  "novelty": "No directional-chi or pi-chi conjugation result exists on this track: credited and open T2 work covers chi differential/linear/boomerang/division spectra, derivative rank, invariant states, coordinate symmetry (rotations only), chi period, pi lane order 24, rho-pi and theta-pi commutation, none of which determines how pi conjugation acts on the chi layer itself. The new exact step is the intertwining law P D_d = D_{M d} P bundled with the pairwise-noncommutation classification of the 24 directional chi operators and exhaustion of all directions by pi powers from the row direction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2024",
+      "relationship": "Open: Keccak pi lane permutation exact order 24, unique fixed lane. That is pi acting on lanes; here pi conjugation acting on the chi operator family is classified."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2478",
+      "relationship": "Open: Keccak chi coordinate-symmetry exact frontier, rotations C5 only. That classifies coordinate permutations commuting with one chi row; here all 24 directional chi operators and their pi-conjugation orbit and pairwise noncommutation are classified."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2282",
+      "relationship": "Chi invariant states, row-constant iff. Fixed states of the single row chi only; here fixed states of every directional chi are classified by shift invariance, as one part of the conjugation frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2391",
+      "relationship": "VCVio Keccak theta-pi commutation exact frontier. A linear-layer commutation law; here the nonlinear chi layer under pi conjugation is classified."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Checked 2026-12-20: reserve11 snapshots (528 merged pq-theory slugs, 366 open PR titles), fresh GitHub authenticated read-only searches directional / pi-chi / chi direction / column chi / chi commute / chi orbit pi (no directional-chi or pi-chi conjugation item; nearest pi order #2024, rho-pi commutator #2473/#2286, chi symmetry #2478, chi period #2489, invariant states #2282), and recent open PR titles to #2613. Adjacent rejected families screened out: credited upgrades, single-step helper census, readout increments, promise/directional variants, textbook restatements. Formulae verified by brute force before formalizing: pi chi pi^-1 = chi_(0,2), direction orbit of (1,0) under M has 24 distinct nonzero directions, distinct directional chi never commute, witness indicator {2d,d+2e} at 0 distinguishes all d!=e.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T2: Keccak differential-trail companions, pi-chi directional conjugation exact frontier.",
+  "schema_version": 3,
+  "title": "Summit T2: Keccak pi-chi directional conjugation exact frontier - 24 directional chi operators, pairwise noncommuting, pi orbit exhausts directions"
+}
