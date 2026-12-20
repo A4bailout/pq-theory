@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5.2/T5.4: octic centre x^8 vs RS(q,2): agreement seven iff Y^6+2Y^5+3Y^4+4Y^3+5Y^2+6Y+7 splits distinct from 1, list q-1 or 0",
       "targets": "AddMonoidWithOne.toNatCast AddGroupWithOne.toAddMonoidWithOne Ring.toAddGroupWithOne DivisionRing.toRing Field.toDivisionRing MulZeroClass.toZero CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield NPow.toPow Monoid.toNPow",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2780-18effe69ac40-5568f788a0ce.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50666517907",
-      "updatedAt": "2026-12-20T19:40:55.163Z",
+      "updatedAt": "2026-12-20T19:41:00.710Z",
       "commentId": 7884675834,
       "githubAuthorId": 44891873,
       "prCreatedAt": "2026-12-20T10:01:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T19:41:00.710Z"
     },
     {
       "id": "pr-2778-295efe6f02f6-9a3ef6d76f50",
