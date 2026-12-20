@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "VCVio xorShift exact group frontier: composition reverses the summands, identity iff shift zero, injective, involution iff 2-torsion (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2596-1e8e19c7b9ff-94006db6fe57.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600536016",
-      "updatedAt": "2026-12-20T11:03:47.071Z",
+      "updatedAt": "2026-12-20T11:03:51.372Z",
       "commentId": 7875031217,
       "githubAuthorId": 281311359,
       "prCreatedAt": "2026-12-19T21:29:09Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T11:03:51.372Z"
     },
     {
       "id": "pr-2595-77ef8fcdc4e3-1ceecfaf9d48",
