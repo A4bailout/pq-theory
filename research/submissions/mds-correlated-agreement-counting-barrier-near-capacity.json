@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2/T5.4: near capacity every MDS code has a line with almost all seeds close and no correlated agreement (second moment at every agreement k + c)",
+  "claim": "Theorem MDSBarrier.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). Setting: a finite field F with q elements, a linear code C in F^n that is MDS of dimension k in the information-set form IsMDS (every prescription on k coordinates is met by a codeword; codewords agreeing on k coordinates are equal), an agreement level a = k + c <= n, M = C(n, a). Fits C T w: w agrees with a codeword on the coordinate set T. SupCount(w): the number of a-subsets T with Fits. Agree(w): some a-subset fits (distance at most n - a). Joint(u, v): one a-subset fits both u and v (correlated agreement). CloseSeeds(u, v): the number of z in F with u + z v in Agree. S = sum over ordered pairs (T, T') of a-subsets of q^max(|T ∩ T'| - k, 0). In Lean these predicates are let-bindings of the statement (fitsOn, agreeA, jointA, supCnt, seedCnt) and IsMDS and S are written out, so the statement mentions only Mathlib declarations.\n\n(1) Moments, every MDS code, every c: sum_w SupCount(w) * q^c = M q^n and sum_w SupCount(w)^2 * q^(2c) = q^n S.\n(2) Density: |{w : Agree(w)}| * S >= M^2 q^n.\n(3) Line: if M < q^(2c), there are u, v with no Joint and q M^2 q^(2c) <= CloseSeeds(u, v) * S q^(2c) + q M S, i.e. the fraction of close seeds is at least M^2/S - M/q^(2c).\n(4) If also 2a(n - a) <= q: q M q^(2c) <= CloseSeeds * M q^(2c) + 2 q q^c q^(2c) + q M^2, i.e. the fraction is at least 1 - 2 q^c/M - M/q^(2c).\n(5) Half-agreement window: if n = 2a, 2a^2 <= q, 4 a^2 q^c <= 4^a and a 4^a <= q^(2c), some u, v with no Joint have CloseSeeds * a + 2q >= q a: at least a 1 - 2/a fraction of all seeds is close.\n(6) Non-vacuity: for distinct points x_1..x_n of any field, the set of Reed-Solomon codewords (evaluations of polynomials of degree < k) satisfies IsMDS and is the carrier of a submodule.\n\nInstance of (5), arithmetic checked outside Lean: n = 1024, a = 512, q = 2130706433 (KoalaBear) or 2^31 - 1, every c in 17..32 (k = 512 - c). There is a line with no correlated agreement on any 512 coordinates on which more than 99.6% of the seeds agree with a codeword on 512 coordinates. So for RS[1024, k], 480 <= k <= 495, over a 31-bit field, at agreement n/2 (between 1.7% and 3.1% of n above the dimension) no proximity-gap statement with error below 0.99 holds.",
+  "novelty": "The ledger has the case c = 1 for Reed-Solomon codes only: credited #1246 proves the variance identity at agreement k + 1 and a deep-hole density bound, and lists as limitations that it is distributional and gives no proximity-gap statement. This record gives the second moment at every agreement k + c for every MDS code (the pair term is q^max(|T ∩ T'| - k, 0), proved by a dimension count for (C + Z_T) ∩ (C + Z_T')), and turns the density into a correlated-agreement statement: averaging over all lines u + z v and subtracting the at most M q^(2n - 2c) jointly agreeing pairs leaves a line with no correlated agreement whose close-seed fraction is at least M^2/S - M/q^(2c). Parts (4) and (5) make this explicit; (5) is a constant-rate window (rate 1/2 - c/n, agreement 1/2) for prime fields and every MDS code, with no asymptotics. The 2025 refutations of the up-to-capacity conjectures (Diamond-Gruen; Crites-Stewart) are the source of the phenomenon; I did not find the exact finite second-moment form for general MDS codes, or a formal proof, in the ledger or in those abstracts. The credited explicit bad lines (#722, #22, #643) are single families at agreement k + 1 or over extension fields; credited #73 is the RS power-fiber near-capacity seed spectrum; credited #596 is a near-capacity failure on smooth (FRI) domains at rate 1/2 with about 4^m/(48m^2) bad seeds, an absolute count bounded by the poles outside D (a vanishing fraction of a 31-bit field). Here: any MDS code and any evaluation set, a seed fraction >= 1 - 2/a of all of F, in the narrower window c/n ≈ 1/log2 q, with no list constructed.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1246 (T5.2 Reed-Solomon proximity of a random centre via exact variance and a deep-hole density bound)",
+      "relationship": "The case c = 1 of parts (1)-(2) for Reed-Solomon codes: sum (qX - M)^2 = N M (q - 1), which is S = M^2 + M(q - 1) here. Its limitations say the result is distributional and no proximity-gap solution. This record covers every c and every MDS code and adds the line statement (3)-(5)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #357 (exact factorial moments of RS agreement to any centre)",
+      "relationship": "Moments over codewords for a fixed centre, up to order d, full-field domain. Here the moments are over centres, of the number of supports at agreement above the dimension, for any MDS code and any length."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #71 (Reed-Solomon proximity gaps imply list bounds: the all-field converse)",
+      "relationship": "Turns a seed cap into a list bound; its limitations say no capacity theorem is claimed. Here no list-size input is used: the barrier comes from counting words and jointly agreeing pairs."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #722 and PR #22 (lines with all seeds bad at agreement k + 1; quadratic-extension collapse)",
+      "relationship": "Explicit single families (one line each, k + 1 or k = 2 over extension fields). This record is a counting statement for every MDS code and every c, including prime fields and rates near 1/2; it does not exhibit the line explicitly."
+    },
+    {
+      "reference": "Diamond, Gruen. On the Distribution of the Distances of Random Words. IACR ePrint 2025/2010",
+      "relationship": "Shows the BCIKS capacity conjecture false through the proportion of words covered by Hamming balls, for Reed-Solomon families with rate tending to 0. Same phenomenon; here an exact finite second-moment form for all MDS codes with an explicit window at rate near 1/2, machine-checked."
+    },
+    {
+      "reference": "Crites, Stewart. On Reed-Solomon Proximity Gaps Conjectures. IACR ePrint 2025/2046",
+      "relationship": "Disproves the correlated-agreement and mutual-correlated-agreement up-to-capacity conjectures and proposes corrected ones up to the list-decoding capacity bound. This record is a formal finite-parameter statement of that barrier with explicit constants; it does not reproduce their reduction to list decoding."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf. Proximity Gaps for Reed-Solomon Codes. J. ACM 2023, Conjecture 8.4",
+      "relationship": "The conjectured error poly(n, 1/eta)/q for every eta > 0 up to distance 1 - rho - eta. Part (5) is a finite form of the obstruction: with q a fixed power of n and c/n about 1/log2(q), the close-seed fraction stays above 1 - 2/a while the conjectured error tends to 0."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #596 (credited; brilliantnodes, Reed-Solomon codes on smooth (FRI) domains: C(s-1,m+1)/s codewords at agreement h*m+2h-1, and proximity gaps fail near capacity)",
+      "relationship": "Near-capacity proximity-gap failure on smooth (FRI) domains at rate 1/2, from a list (Al Kindi) composed with #71's pole construction. It needs gap 2h/n = 1/m with 24m^2L < 4^m, and it gives an absolute count of about 4^m/(48m^2) bad seeds, bounded by the poles outside D, so a vanishing fraction of a 31-bit field. Here: any MDS code and any evaluation set, a seed fraction >= 1 - 2/a of all of F, in the narrower window c/n ≈ 1/log2 q. No list is constructed."
+    }
+  ],
+  "research_direction": "Summit T5 (T5.2/T5.4): limits of Reed-Solomon and MDS correlated agreement between the Johnson radius and capacity",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2025/2010",
+        "title": "On the Distribution of the Distances of Random Words",
+        "authors": [
+          "Benjamin E. Diamond",
+          "Angus Gruen"
+        ],
+        "relationship": "Ball-covering estimates showing the capacity conjecture false for Reed-Solomon families with rate tending to 0; the counting idea behind parts (2)-(5).",
+        "priority_evidence": "IACR ePrint 2025/2010, published 2025; this record postdates it and cites it as the source of the phenomenon."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2046",
+        "title": "On Reed-Solomon Proximity Gaps Conjectures",
+        "authors": [
+          "Elizabeth Crites",
+          "Alistair Stewart"
+        ],
+        "relationship": "Disproves correlated agreement up to capacity and proposes corrected conjectures; this record states the barrier as an exact finite inequality for every MDS code.",
+        "priority_evidence": "IACR ePrint 2025/2046, published 2025; this record postdates it. Only the abstracts were consulted, so overlap in detail was not checked."
+      }
+    ],
+    "discovery_basis": "Started from credited #1246's limitation (agreement k + 1 only, no proximity-gap consequence). Derived the pair count q^max(|T ∩ T'| - k, 0) from a dimension formula, then the line statement by averaging over all pairs (u, v). Brute force on RS over F_3 and F_5 (n <= 4) confirmed (1), (2), the joint-pair bound and the line bound. Search: titles of 448 open pq-theory PRs and claims/limitations of 494 merged records for capacity, conjecture, moment, variance, barrier, random; no record states a second moment above k + 1 or a seed-fraction counting barrier for correlated agreement for every MDS code. Credited #596 is the closest: a near-capacity proximity-gap failure for Reed-Solomon codes on smooth domains with an absolute bad-seed count (a vanishing fraction of the field), from a list construction, not a fraction bound for every MDS code."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mds-correlated-agreement-counting-barrier-near-capacity.json",
+    "reproduce": "Run pnp check research/submissions/mds-correlated-agreement-counting-barrier-near-capacity.json --lean (Policy v7, Lean 4.36.0, Mathlib); the checked root is MDSBarrier.result. No dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent chose the topic from #1246's limitation, derived the second-moment formula and the averaging argument, checked them by brute force on small Reed-Solomon codes, and wrote and verified the Lean 4 proof."
+  },
+  "limitations": "A counting (existence) result: the pair (u, v) comes from averaging and is not exhibited. Lines only; curves, affine spaces and mutual correlated agreement are not stated. The bound is useful only when q^c is well below C(n, k + c) and C(n, k + c) is below q^(2c), i.e. within about 1/log2(q) (relative to n) of capacity; for larger gaps it says nothing, and for smaller ones jointly agreeing pairs are themselves typical. It does not contradict any proximity-gap theorem up to the Johnson radius, and it does not address conjectures restricted to a fixed gap eta as q grows. Parts (3)-(5) are stated as natural-number inequalities (the fractions in the claim are their rational form). Part (4) assumes 2a(n - a) <= q and part (5) agreement exactly n/2; other rates follow from (3)-(4) but are not worked out. The KoalaBear / 2^31 - 1 instance is arithmetic on the hypotheses of (5) done outside Lean. S is kept as an explicit double sum; only the bound S <= M^2 + 2 M q^c is used. The phenomenon itself is known from the cited 2025 papers; what is new here is the exact finite form for every MDS code and the formal proof. MDS codes only (information-set form); folded, interleaved or non-MDS codes are not covered. Hamming metric over Mathlib submodules, not ArkLib definitions."
+}
