@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: quadratic-curve MCA bad-seed cap 2t+2 exact at agreement n-t (k+4t<=n), sharp spike triple (formal)",
+  "claim": "Linear code C of length n over a field, in the abstract RS(n,k) form: codewords agreeing on at least k coordinates are equal (C a Mathlib Submodule, agreement counted by Finset.filter/card, zero candidate-defined declarations in the root statement). For words u v w, a seed z is close at agreement n-t when the quadratic-curve word u + z*v + z^2*w agrees with a codeword on at least n-t coordinates; the triple is jointly close when u, v, w agree with codewords on a common set of at least n-t coordinates. Theorem QCap.result proves: if k + 4t <= n and the triple is not jointly close, then at most 2t+2 seeds are close -- the quadratic-curve MCA error at radius t/n is at most (2t+2)/|F| in this regime, and at agreement n-1 at most four seeds are bad. Mechanism: three close seeds determine joint codewords qu, qv, qw by Vandermonde interpolation; every close seed's codeword equals qu + z*qv + z^2*qw (agreement on the fourfold intersection, size at least n-4t >= k); a coordinate where (u,v,w) differs from (qu,qv,qw) lies in at most two agreement sets, so double counting missed coordinates bounds the exceptional coordinates by t once more than 2t+2 seeds are close, and their complement is a joint agreement set. Auxiliary QCap.sharp: 2t+2 is attained (zero code over Q, spike triple supported on t+1 coordinates with coordinate quadratics (z-2i)(z-(2i+1)), seeds 0..2t+1, each close at agreement exactly n-t, no joint agreement).",
+  "novelty": "Degree-two curve analogue of the credited affine-line MCA cap: the line lemma gives at most t+1 close seeds at agreement n-t when k+3t<=n; for the quadratic curve u+z*v+z^2*w the exact cap doubles to 2t+2 at the price of one more t (k+4t<=n), with a matching spike-triple construction whose coordinate quadratics each vanish at exactly two of the 2t+2 seeds. Credited curve-MCA records are of other kinds: ArkLib univariate-powers mcaError vanishing/quantization, monomial-curve seed classification at agreement k+2 below Johnson (where the present hypothesis fails and q-scale seed counts occur), and subspace-design/FRS/UM curve MCA bounds. No credited or in-flight record caps quadratic-curve bad seeds at high agreement n-t. Three-gate search 2026-12-20: research ledger 635 slugs, seed-cap/agreement-n zero hits, quadratic-curve absent; bricks live 626 zero matches for polynomial curve MCA bad seeds cap, affine line MCA bad seeds cap, McaCap; PR search QCap 0, quadratic-curve hits are monomial/translation curves below Johnson and a resampled-domain seed budget, distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "credited linear-codes-universal-line-correlated-agreement-bound (LinUD) and rs line/affine-space threshold t+1 at k+3t<=n",
+      "relationship": "Affine lines u+z*v: at most t+1 close seeds at agreement n-t when k+3t<=n (j=e case). Here the seed curve is quadratic u+z*v+z^2*w, the exact cap is 2t+2, the hypothesis is k+4t<=n, and sharpness is by a spike triple whose coordinate quadratics have two roots each; no line statement is reproved."
+    },
+    {
+      "reference": "credited t5-curve-mca-error-exact-frontier (ArkLib univariatePowersGenerator mcaError)",
+      "relationship": "Vanishing iff degenerate and quantization gap 1/|F| for the ArkLib curve MCA error value. Here a concrete bad-seed count cap 2t+2 at agreement n-t for every linear code in abstract RS(n,k) form, with sharpness; no ArkLib error value is computed."
+    },
+    {
+      "reference": "monomial/translation quadratic-curve seed records below Johnson (agreement k+2/k+1) and closed PR #640 quadratic-curve seed budget on resampled domains",
+      "relationship": "Below-Johnson monomial curves have q-scale bad-seed counts at agreement about k, where k+4t<=n fails (t about n-k); #640 prices seeds on resampled domains with direction rows near codewords. Here agreement is n-t with k+4t<=n, directions arbitrary, fixed domain, exact cap 2t+2 attained."
+    },
+    {
+      "reference": "research ledger, bricks and PR search (2026-12-20)",
+      "relationship": "635 credited submission slugs: seed-cap and agreement-n zero hits, quadratic-curve absent (curve-mca hits are ArkLib error/subspace-design/FRS/UM/monomial records). Bricks live 626: polynomial curve MCA bad seeds cap, affine line MCA bad seeds cap, McaCap all 0 matches. PR search QCap 0."
+    }
+  ],
+  "research_direction": "Summit T5 RS proximity: quadratic-curve (univariate powers degree two) MCA bad-seed cap at high agreement, exact 2t+2",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate prior-art search 2026-12-20: research branch submissions 635 slugs scanned (seed-cap, agreement-n zero hits; quadratic-curve absent); pnp bricks --track pq-theory live queries (626 indexed) for polynomial curve MCA bad seeds cap degree agreement, affine line MCA bad seeds cap agreement n-t, McaCap bad seeds linear code agreement returned 0 matches; GitHub PR search QCap 0, quadratic-curve bad seeds hits are monomial/translation curves below Johnson and resampled-domain budget #640. Nearest neighbours distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-quadratic-curve-mca-bad-seed-cap-exact.json",
+    "reproduce": "Version-2 bundle, imports [Mathlib.Tactic, Mathlib.Data.Finset.Card], theorem QCap.result. Checked locally with Lean 4.36.0 (lean --trust=0, module header with the bundle imports) exiting 0, axioms only propext, Classical.choice, Quot.sound, no sorry/native_decide; pinned pnp check run before submission (see PR body)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeD8989de283357ccf9E84eeAd43F0952ddb6Ab92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "The contributor (AI-assisted, model muse-spark) ran the three-gate prior-art search, formulated the quadratic-curve MCA bad-seed cap 2t+2 at agreement n-t with sharp spike-triple construction, formalized it over pinned Mathlib declarations with zero candidate-defined declarations in the root statement, and verified it locally."
+  },
+  "limitations": "Quadratic curve (degree two) at high agreement n-t with k+4t<=n, abstract linear code in RS(n,k) agreement-uniqueness form; no claim below Johnson, for higher-degree curves, affine-space generators, or ArkLib mcaError values. Sharpness is attained by the zero code over Q (and the same spike triple over any field with 2t+2 distinct seeds); the cap itself needs no field-size hypothesis. Non-milestone jury route."
+}
