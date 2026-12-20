@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "contributions": "Selected Wave2 baseline-only T5 first-order hidden-derivative slot-arithmetic target after live rule check and three-gate sweep, stated and proved the exact height-surplus frontier in Lean over pinned ArkLib declarations, verified compilation and axioms, prepared bundle.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xF89E30D5A51254d3074a76079Ebf89E951527696"
+  },
+  "claim": "Over pinned Verified-zkEVM/ArkLib@08dd9464 (https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/GrandChallenges/SlotArithmetic.lean), Contribution.result proves the exact height-surplus frontier of the first-order hidden-derivative slot counts SlotArithmetic.gradedSourceCount, heightSlotCount and rowSlotBound: (1) gradedSourceCount D A m M s t is positive iff s+(D-1)t < mA and t-M < min t s+1. (2) Above the shifted regime l*mu <= h+1, heightSlotCount and rowSlotBound are exactly affine in the certificate height h, with slope equal to the one-step height increment (internally the double sumRange of mA+b-Dt over t<=mu, b<=min t M for height, and the sumRange of n*gradedRankBound over t<=mu for rows). (3) Hence, when no surplus holds at h and the row slope is below the height slope, surplus at height h+c holds iff the initial deficit row-height is below c times the slope gap, giving the exact least height increment; when the height slope is at most the row slope and no surplus holds at h, no larger height ever gives surplus. This is the exact threshold for the shifted slot surplus that produces a primitive first-order interpolant in the univariate-multiplicity MCA certificate.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-firstorder-slot-height-surplus-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Compile bundle source with Lean 4.36.0 against ArkLib@08dd9464 (import ArkLib.Data.CodingTheory.ProximityGap.GrandChallenges.SlotArithmetic): lean --trust=0 exits 0; #print axioms Contribution.result reports propext, Classical.choice, Quot.sound. Locally verified in assembled form with the pinned SlotArithmetic definitions transcribed verbatim."
+  },
+  "kind": "lemma",
+  "limitations": "Exact frontier of the kernel-reducible slot counts themselves and of the shifted-surplus height threshold: no new list-size, MCA error, or proximity-gap bound is claimed, and the surplus-to-interpolant step is the upstream ArkLib theorem, not reproved here. Height-affine formulas are stated above the shifted regime l*mu <= h+1 where the truncated height factors are untruncated.",
+  "novelty": "Upstream ArkLib SlotArithmetic proves only that heightSlotCount and rowSlotBound equal the library firstOrderCurveShiftedHeightSlotCount and firstOrderCurveShiftedRowSlotBound, plus sumRange splitting. It does not classify gradedSourceCount positivity or regimes, does not give height-affine slopes for either count, and does not characterize when a shifted slot surplus is attainable by raising the certificate height or the exact least height increment. Three-gate sweep 2026-12-20: live research credited submissions (603 slugs) contain no slot/height/graded/first-order family; GitHub PR search for heightSlotCount, rowSlotBound, gradedRankBound, SlotArithmetic and firstOrderCurveShiftedHeightSlotCount in pq-theory returns zero. Distinct from the rejected Johnson choose_2 classification and from credited GS interpolation-budget and subspace-design profile families: this is the first-order hidden-derivative certificate height threshold.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/GrandChallenges/SlotArithmetic.lean",
+      "relationship": "Pinned upstream source defining sumRange, heightSlotCount, gradedSourceCount, gradedRankBound and rowSlotBound and proving only their equality with the library shifted counts; no positivity classification, height slopes, or surplus threshold is proved there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2441",
+      "relationship": "Closed T5 Johnson choose_2/f pair-counting classification, terminal merit reject; different family (Johnson convexity step), not reused here."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Wave2 pq-theory refill after PR2441 terminal merit reject: baseline-only statement over pinned ArkLib@08dd9464 SlotArithmetic slot counts (T5 first-order hidden-derivative / univariate-multiplicity MCA certificate). Live .open-math/open-policy.json confirms 5-library baseline, noSelfDefsInStatement and baselineOnlyStatement true, Policy v7 Lean 4.36.0. Three-gate sweep 2026-12-20 as in novelty; proved by sumRange induction giving exact affine height slopes and Nat threshold arithmetic, Lean 4.36.0 --trust=0 against verbatim-transcribed pinned definitions.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/GrandChallenges/SlotArithmetic.lean",
+        "title": "ArkLib SlotArithmetic at pinned commit 08dd9464",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "relationship": "Pinned upstream source defining sumRange, heightSlotCount, gradedSourceCount, gradedRankBound and rowSlotBound, the first-order slot counts whose exact height-surplus frontier this result proves.",
+        "priority_evidence": "Pinned at commit 08dd9464aa25b80202f3877103676d59f24aa013 in the Wave 2 pq-theory policy; read directly from that blob on 2026-12-20."
+      }
+    ]
+  },
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact height threshold of the first-order hidden-derivative slot surplus",
+  "schema_version": 3,
+  "title": "Summit T5: first-order slot height-surplus exact frontier - graded source census, affine height slopes, least-height threshold"
+}
