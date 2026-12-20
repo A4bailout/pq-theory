@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 exact frontier: controlled-oracle algebra is exactly pointwise, injective and unitary iff blocks are",
+  "claim": "Over the pinned Wave 2 baseline (VCVio@27feb655, VCVio.Quantum.Oracle.Compressed.Oracle: Quantum.controlled), for finite X Y C with Y nonempty and A B : X -> Matrix C C ℂ, the controlled operator on (X x Y) x C is classified exactly in one conjunction: (1) composition is pointwise, controlled A * controlled B = controlled (fun x => A x * B x); (2) adjoint is pointwise, conjTranspose (controlled A) = controlled (fun x => conjTranspose (A x)); (3) injectivity frontier: controlled A = controlled B iff A x = B x for every x, where nonempty Y is sharp since for empty Y the index type (X x Y) x C is empty and no block is visible; (4) unitarity frontier: controlled A is in the unitary group iff every block A x is; (5) identity frontier: controlled A = 1 iff every block A x = 1. No hypothesis beyond finiteness, decidable equality and nonempty Y is used. This is the exact block algebra of the operator appearing in Quantum.compressedOracle_eq_controlled, where a query decompresses the queried cell, applies the standard oracle, and recompresses: products, adjoints, equality, unitarity and identity of such controlled operators reduce exactly, with both directions, to the per-input blocks.",
+  "novelty": "Three-gate search 2026-12-19: (1) credited research slugs contain no controlled slug; (2) bricks (2391) contain 0 pq-theory hits for controlled in theorem/title; (3) GitHub PR search in MuncleUscles/pq-theory: 'Quantum.controlled' 0, slug exact 0, 'controlled oracle' only unrelated closed #1500/#1501/#3. Upstream VCVio Compressed.Oracle defines Quantum.controlled, proves controlled_apply and one_kronecker_eq_controlled, and uses controlled (compressAt Y) in compressedOracle_eq_controlled, but states no composition law, no adjoint law, no injectivity criterion, and no unitarity or identity criterion for controlled operators. Open #2398 (standard-oracle order/trace) and #2410 (compressed-oracle square) concern powers of specific oracles, not the controlled block algebra; closed #1899 is the subset-compression group law for piKron compressions. The exact pointwise algebra with sharp nonempty-Y injectivity and both-direction unitarity/identity criteria is the new step.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/Oracle.lean: Quantum.controlled, controlled_apply, one_kronecker_eq_controlled, compressedOracle_eq_controlled",
+      "relationship": "Upstream defines the controlled operator and uses it for Zhandry's form of the compressed oracle, with only the entry formula and the constant-family Kronecker identification. This submission proves the exact composition/adjoint laws, injectivity iff pointwise equality (sharp nonempty Y), and unitarity/identity iff per-block criteria, none stated upstream."
+    },
+    {
+      "reference": "PR #2410 (open, pq-theory): exact two-query law of the compressed oracle, square is doubled-cell table oracle",
+      "relationship": "Powers of the specific compressed oracle. This submission is the general controlled-operator block algebra for arbitrary block families A B; no oracle power or table-oracle statement."
+    },
+    {
+      "reference": "PR #2398 (open, pq-theory): standard-oracle exact order and trace frontier",
+      "relationship": "Order/trace of the specific standard oracle. This submission classifies equality, unitarity and identity of arbitrary controlled operators; no standard-oracle power or trace."
+    },
+    {
+      "reference": "PR #1899 (closed, pq-theory): exact symmetric-difference group law of subset compressions",
+      "relationship": "Operator algebra of piKron subset compressions of the database register. This submission is about Quantum.controlled on (X x Y) x C, a different operator with query-input blocks; no subset family."
+    },
+    {
+      "reference": "Wave 2 milestones qrom-duplex-lemma-c-concentration (+1500) and qrpm-perm-commutator-bound (+3500) in pq-theory AGENTS.md / open-policy v7",
+      "relationship": "Predecessor exact lemma on the same T1 ladder, not a milestone statement: controlled-operator algebra is the reduction step for composing/adjoining Zhandry-form queries in duplex restoration and commutator arguments, without claiming those bounds."
+    }
+  ],
+  "research_direction": "Summit T1 QROM compressed oracle: exact algebra of pinned VCVio Quantum.controlled, the operator in Zhandry's form of the compressed oracle.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Wave 2 pq-theory milestones (state/wave2-pq-milestones.md): T1 QROM/QRPM ladder, EthLib removed from baseline. After #2139 entry-support and #2323 spectral cellCompress rejections, chose a new family: exact algebra of Quantum.controlled in VCVio Compressed.Oracle (only Basic+Basis closure, compiled locally), after three-gate dedup distinguished upstream entry formula, open #2398/#2410, and closed #1899."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-controlled-oracle-exact-frontier.json",
+    "reproduce": "Fetch VCVio@27feb655b193341c6405d05ec4b0028284b44779 and QuantumFoundations@5ecbeec205ce3e9e4a5b7cb900c181884856ba19, Mathlib@fc4f59e577feb1a4956671bc04ac18aaaf8cd842 cache oleans (lake exe cache get), compile the import closure of VCVio.Quantum.Oracle.Compressed.Oracle with Lean 4.36.0, then lean --trust=0 on the assembled form (import Init + imports + wrapper namespace + source): exit 0, axioms [propext, Classical.choice, Quot.sound]. Bundle imports carry VCVio.Quantum.Oracle.Compressed.Oracle; source has no import lines."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x21Ec313ec0fcD2E91593f5F2Eae9577e12c0112F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact frontier of the pinned VCVio controlled operator: composition and adjoint are exactly pointwise; controlled A = controlled B iff every block agrees (nonempty Y sharp); controlled A is unitary iff every block is unitary; controlled A = 1 iff every block is 1, in one conjunction over baseline constants only."
+  },
+  "limitations": "Only the exact algebra of the pinned Quantum.controlled operator for finite registers with nonempty Y is classified. No concentration, commutator, recording, query-bound, or security statement is claimed; those bounds remain upstream/open work."
+}
