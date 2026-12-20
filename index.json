@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1: exact ArkLib duplex-sponge cursor frontier - empty no-ops, modular/additive/sequential cursor laws (formal)",
       "targets": "OracleSpec.forwardPermutationOracle DuplexSponge.absorb PFunctor.FreeM.instPure OracleSpec.toPFunctor DuplexSponge.squeeze SpongeSize.R DuplexSponge.squeezePos DuplexSponge.absorbPos PFunctor.FreeM.instBind SpongeUnit SpongeSize SpongeState",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2697-27b31b738178-be2f914aa47d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50628685467",
-      "updatedAt": "2026-12-20T15:57:50.412Z",
+      "updatedAt": "2026-12-20T15:57:55.259Z",
       "commentId": 7881455248,
       "githubAuthorId": 279994047,
       "prCreatedAt": "2026-12-20T05:50:56Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T15:57:55.259Z"
     },
     {
       "id": "pr-2695-d11aefe051a5-a2061f263df2",
