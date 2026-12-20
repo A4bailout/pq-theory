@@ -1,0 +1,37 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "VCVio ContinuationBudget Step composition exact frontier: charges add, sum sharp (formal)",
+  "claim": "At the pinned VCVio 27feb655, Quantum.ContinuationBudget.Step is the one-step continuation budget for an adaptive quantum run: the auxiliary potential contracts over all branches and the square root of the summed primary potential grows by at most spent times rate times the auxiliary root. Upstream proves a zero-charge step from contraction of both potentials (step_zero) and combines the child bounds of a single step by Cauchy-Schwarz (Step.tsum_rpow_le), but not how steps compose. Kernel-checked exact frontier: (1) for arbitrary branch types, budgets, rate and charges, a Step of charge s1 followed on every branch by a Step of charge s2 composes to a single Step over the flattened branches with charge s1+s2; (2) the added charge is sharp: at every positive finite rate and all s1 s2 there are budgets whose Step holds at charge s1+s2 and at no smaller charge, so composition cannot in general charge less than the sum.",
+  "novelty": "Neighbouring QROM results classify compressed-oracle reads, transcript projectors, port support and runtime simulation. None states how ContinuationBudget steps compose: upstream has only the zero-charge step and the single-step child-bound combination, with ContinuationBudget otherwise unused in VCVio. The two-step composition over flattened adaptive branches with charges adding, plus sharpness of the sum at every positive finite rate, is the new step, making Step a composable budget for multi-round hybrid arguments.",
+  "prior_art": [],
+  "research_direction": "T1 QROM hybrid continuation budgets: ContinuationBudget Step composition frontier in VCVio Quantum.Comp.ContinuationBudget",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Read at the pinned checkout 2026-12-20: ContinuationBudget has primary/auxiliary potentials, bound and Step; the file proves step_zero and Step.tsum_rpow_le but no composition law or sharpness, and ContinuationBudget has no other references in VCVio.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/ContinuationBudget.lean",
+        "relationship": "Pinned upstream anchor declarations; the Step budget whose composition is classified.",
+        "title": "VCVio Quantum/Comp/ContinuationBudget.lean at Wave 2 pin 27feb655: ContinuationBudget, Step, bound, step_zero, Step.tsum_rpow_le"
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-20: (1) pq-theory research tree 1206 paths untruncated, slug hits continuation/budget-step/step-composition 0. (2) Code search path:research: ContinuationBudget total 0, continuation total 0. (3) GitHub PR/issue search on MuncleUscles/pq-theory: ContinuationBudget total 0, ContinuationBudget.Step total 0 (continuation-budget hit 1 is closed #576 leanXMSS summit, not this topic). Re-scan ContinuationBudget open PRs immediately before signing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/continuation-budget-step-composition-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/continuation-budget-step-composition-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD56F4FF59aDc02f38B6C28fA769EDBbc23607D37",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the missing Step composition law while hunting T1 families outside the phase-cell/transcript-projector/compressed-oracle/checked-read/xorShift/PortSupport axes; proved composition with charges adding and sharpness of the sum against Quantum.ContinuationBudget.Step at VCVio 27feb655. Three-gate duplicate check 2026-12-20 (see discovery_basis). AI assistance used for search, drafting and proof assembly."
+  },
+  "limitations": "Composition is at a fixed rate shared by both steps; it does not reprove the one-step Cauchy-Schwarz bound or any QROM security bound. Sharpness needs a positive finite rate, since at rate zero or infinity distinct charges collapse."
+}
