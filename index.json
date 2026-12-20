@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T2.5: exact worst-case sponge reseeding law for two capacity values: fiber r^m + (r-2)^m and advantage max 2a(r-2a)^m, attained (closes #1629)",
       "targets": "DFunLike.coe EquivLike.toFunLike Equiv.instEquivLike AddCommMagma.toAdd AddCommSemigroup.toAddCommMagma AddCommMonoid.toAddCommSemigroup AddCommGroup.toAddCommMonoid Pi.instFintype NPow.toPow Monoid.toNPow AddCommGroup Equiv lambda abs",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2738-72bb14dbc6f5-fefe30042f26.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T17:47:49.676Z",
+      "updatedAt": "2026-12-20T17:47:54.185Z",
       "commentId": 7882746537,
       "githubAuthorId": 98682539,
       "prCreatedAt": "2026-12-20T07:37:46Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T17:47:54.185Z"
     },
     {
       "id": "pr-2733-8a426c43b627-9df5e84239f8",
