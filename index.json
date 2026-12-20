@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5 exact frontier: ArkLib weighted correlated agreement attained, top iff support match, positive iff matchable, full spectrum",
       "targets": "ProximityGap.WeightedAgreement.weightedCorrelatedAgreement ProximityGap.WeightedAgreement.mu_set SetLike.instMembership Field lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2644-24d673400c1d-41f9f2690b61.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T13:54:42.129Z",
+      "updatedAt": "2026-12-20T13:54:46.594Z",
       "commentId": 7879729979,
       "githubAuthorId": 279915563,
       "prCreatedAt": "2026-12-20T03:25:42Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T13:54:46.594Z"
     },
     {
       "id": "pr-2643-bc2958d96501-93c2ad7b63de",
