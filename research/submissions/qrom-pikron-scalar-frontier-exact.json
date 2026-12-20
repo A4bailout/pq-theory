@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 exact frontier: multi-cell piKron vanishing, identity, unitarity and equality are scalar redistribution",
+  "claim": "Over the pinned Wave 2 baseline (VCVio@27feb655, VCVio.Quantum.Oracle.Compressed.Basic: Quantum.piKron, of which Quantum.compressAll is the constant cellCompress instance and Quantum.compressAt the single-cell instance), for finite cell index type and finite cell type and any family A of cell matrices, the multi-cell operator is classified exactly in one conjunction: (1) piKron A = 0 iff some cell factor A i = 0; (2) piKron A = 1 iff A i = c i • 1 for scalars c with product 1; (3) piKron A is unitary iff conjTranspose (A i) * A i = d i • 1 for positive reals d with product 1; (4) for every B, piKron A = piKron B iff either both families have a zero cell factor, or A i = c i • B i for scalars c with product 1. The identity, unitarity and equality criteria are therefore not pointwise: scalar weight can be redistributed across cells, and the zero-factor case is the sharp masking boundary where equality carries no per-cell information. No nonemptiness hypothesis is needed; the empty-index and empty-cell cases are included in the same iff statements.",
+  "novelty": "Three-gate search 2026-12-20: (1) credited research slugs contain no piKron slug; (2) bricks (2391) contain 0 hits for piKron in theorem/title; (3) GitHub PR search in MuncleUscles/pq-theory: 'piKron' only closed #1899 (subset-compression symmetric-difference group law) and closed #2324 (two-query compressAt composition), 'pikron scalar' 0, 'scalar redistribution' 0, slug exact 0. Upstream VCVio Compressed.Basic defines Quantum.piKron and proves piKron_apply, piKron_mul, piKron_one, conjTranspose_piKron and the sufficient direction piKron_mem_unitaryGroup, but states no vanishing criterion, no identity criterion, no necessary unitarity criterion, and no equality criterion. The exact scalar-redistribution classification with the sharp zero-factor masking boundary is the new step.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/Basic.lean: Quantum.piKron, piKron_apply, piKron_mul, piKron_one, conjTranspose_piKron, piKron_mem_unitaryGroup, compressAll, compressAt",
+      "relationship": "Upstream defines the multi-cell operator and proves product/adjoint laws, identity of the constant identity family, and unitarity from per-cell unitarity (sufficient only). This submission proves the exact iff classification of vanishing, identity, unitarity and equality, showing the criteria are scalar redistribution across cells rather than pointwise, none stated upstream."
+    },
+    {
+      "reference": "PR #1899 (closed, pq-theory): exact symmetric-difference group law of subset compressions P_s",
+      "relationship": "Group law of the specific subset-compression family piKron of cellCompress-or-identity. This submission classifies arbitrary cell-matrix families A B: when piKron vanishes, is identity, is unitary, or equals another piKron; no subset family or group law."
+    },
+    {
+      "reference": "PR #2324 (closed, pq-theory): two-query compressed-oracle composition collision dichotomy for compressAt",
+      "relationship": "Composition of two single-cell compressions and recording masses. This submission is the general multi-cell piKron classification for arbitrary families; no query composition or recording mass."
+    },
+    {
+      "reference": "PR #2148 (merged, pq-theory): compressAll closed-form amplitude, diagonal dichotomy and mass laws",
+      "relationship": "Entry amplitudes of the specific constant cellCompress family. This submission gives operator-level iff criteria for arbitrary families, including the scalar-redistribution and zero-factor masking boundaries; no entry amplitude formula."
+    },
+    {
+      "reference": "Wave 2 milestones qrom-duplex-lemma-c-concentration (+1500) and qrpm-perm-commutator-bound (+3500) in pq-theory AGENTS.md / open-policy v7",
+      "relationship": "Predecessor exact lemma on the same T1 ladder, not a milestone statement: multi-cell compression operators compressAll/compressAt are piKron instances, and their identity/unitarity/equality behaviour is the reduction step used in duplex restoration and commutator arguments, without claiming those bounds."
+    }
+  ],
+  "research_direction": "Summit T1 QROM compressed oracle: exact algebra of pinned VCVio Quantum.piKron, the multi-cell operator behind compressAll/compressAt.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Wave 2 pq-theory milestones (state/wave2-pq-milestones.md): T1 QROM/QRPM ladder, EthLib removed from baseline. Chose a new family: exact scalar-redistribution classification of Quantum.piKron in VCVio Compressed.Basic (already-compiled pinned olean), after three-gate dedup distinguished upstream product/adjoint/sufficient-unitarity lemmas, closed #1899/#2324, merged #2148, and discarded tableOracle as credited #2375."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-pikron-scalar-frontier-exact.json",
+    "reproduce": "Fetch VCVio@27feb655b193341c6405d05ec4b0028284b44779 and QuantumFoundations@5ecbeec205ce3e9e4a5b7cb900c181884856ba19, Mathlib@fc4f59e577feb1a4956671bc04ac18aaaf8cd842 cache oleans (lake exe cache get), compile the import closure of VCVio.Quantum.Oracle.Compressed.Basic with Lean 4.36.0, then lean --trust=0 on the assembled form (import Init + imports + source with import lines stripped): exit 0, axioms [propext, Classical.choice, Quot.sound]. Bundle imports carry VCVio.Quantum.Oracle.Compressed.Basic; staged source has no import lines."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x21Ec313ec0fcD2E91593f5F2Eae9577e12c0112F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact frontier of the pinned VCVio multi-cell operator Quantum.piKron: piKron A = 0 iff some cell factor is zero; piKron A = 1 iff each factor is a scalar identity with scalar product 1; piKron A unitary iff each conjTranspose (A i) * A i is a positive real scalar identity with product 1; piKron A = piKron B iff both have a zero factor or A is a scalar redistribution of B with scalar product 1, in one conjunction over baseline constants only."
+  },
+  "limitations": "Only the exact vanishing/identity/unitarity/equality classification of the pinned Quantum.piKron operator for finite cell index and cell types is proved. No concentration, commutator, recording, query-bound, or security statement is claimed; those bounds remain upstream/open work."
+}
