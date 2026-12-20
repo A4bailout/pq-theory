@@ -14,8 +14,13 @@
       "verification": "verified",
       "title": "Summit T5: exact ArkLib affine-line MCA error of dimension-one Reed-Solomon codes: (t+2)/|F| for 2a-1 <= n <= 3a-3, (t+1)/|F| for n >= 2t+2 (formal)",
       "targets": "Function.Embedding CoreDefinitions.mcaError Semiring.toAddCommMonoid CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Semiring.toModule CoreDefinitions.AffineLineGenerator ReedSolomon.code DivInvMonoid.toDiv",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-2510-b2bdaf335121-6ce37ea63904",
@@ -24,11 +29,12 @@
       ],
       "report": "reports/pr-2768-231e6ccf7201-7564bd04be5e.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T18:38:42.056Z",
+      "updatedAt": "2026-12-20T18:38:47.104Z",
       "commentId": 7884103592,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-20T09:13:21Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T18:38:47.104Z"
     },
     {
       "id": "pr-2763-863a75dc2836-e3ba37bfef9a",
