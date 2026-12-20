@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "pr-2564-e56d4d7bd1c3-48b1ec0d19cb",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 2564,
+      "head": "e56d4d7bd1c33cb2bbb89ee2143cacb254813ea8",
+      "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "e6e2db87a9b5c5e5120d5770249838db93c842c3",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Reed-Solomon curves of degree d0 + rho < 2 d0 at rho t + 1 steps past: at most max(d(t+1)+1, n/t + rho) close seeds if rho t <= d, exact (#452's open, c = 1)",
+      "status": "submitted",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-452-42030f749a27-ee73a6bd590f"
+      ],
+      "report": "reports/pr-2564-e56d4d7bd1c3-48b1ec0d19cb.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600405365",
+      "updatedAt": "2026-12-20T09:23:27.175Z",
+      "commentId": 7872367982,
+      "githubAuthorId": 96648441,
+      "prCreatedAt": "2026-12-19T18:17:45Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-2558-aed446a3eec4-7e6b2bff2614",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -123,33 +150,6 @@
       "commentId": 7871978576,
       "githubAuthorId": 280397649,
       "prCreatedAt": "2026-12-19T18:00:03Z",
-      "needsResume": true
-    },
-    {
-      "id": "pr-2564-e56d4d7bd1c3-48b1ec0d19cb",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 2564,
-      "head": "e56d4d7bd1c33cb2bbb89ee2143cacb254813ea8",
-      "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "e6e2db87a9b5c5e5120d5770249838db93c842c3",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Reed-Solomon curves of degree d0 + rho < 2 d0 at rho t + 1 steps past: at most max(d(t+1)+1, n/t + rho) close seeds if rho t <= d, exact (#452's open, c = 1)",
-      "status": "submitted",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-452-42030f749a27-ee73a6bd590f"
-      ],
-      "report": "reports/pr-2564-e56d4d7bd1c3-48b1ec0d19cb.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600405365",
-      "updatedAt": "2026-12-20T09:20:26.050Z",
-      "commentId": 7872367982,
-      "githubAuthorId": 96648441,
-      "prCreatedAt": "2026-12-19T18:17:45Z",
       "needsResume": true
     },
     {
