@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: interleaving never increases MCA error of scalar-alphabet linear codes at one error, for every field, two-coefficient generator and row count",
+  "claim": "Proves ScalarNoGain.result over pinned ArkLib@08dd9464 (CoreDefinitions.mcaError, Generator, LinearCode, row-wise interleaving Code.ModuleCode.moduleInterleavedCode = C^⋈κ; no self-defined notion in the statement; no dependencies): for every field F, every finite coordinate type ι, every linear code C ⊆ F^ι (scalar alphabet A = F), every generator G : S → (Fin 2 → F) with an arbitrary seed space S (for example the q+1 points of P^1(F), so |S| > |F| and ArkLib's mcaError_moduleInterleavedCode_eq_of_card_le does not apply), every nonempty finite row index κ (s = |κ| ≥ 1 rows) and every radius δ < 2/|ι| (agreement sets miss at most one coordinate): mcaError G (C^⋈κ) δ = mcaError G C δ. This covers #2535's setting (projective-line generator, radii 1/(q+1) ≤ δ < 2/(q+1) at n = q+1) for scalar alphabets, every q and every s, and shows that #2535's strict gain needs a module alphabet.\nProof. In Q = F^ι/C an agreement set T with |T| ≥ |ι|−1 is univ or univ∖{k}, and a word agrees with C on T iff its syndrome lies on the line F·c_T (c_univ = 0, c_{univ∖{k}} = [e_k]) (lemma line). A seed g is bad for an interleaved family with row syndromes a_r, b_r iff, on some available line F·c, every g0·a_r + g1·b_r lies on it while some a_r or b_r does not. (1) One line serves at most one direction of P^1: two independent directions on one line put every row on it (Cramer, offLine_false). (2) If two lines serve all bad seeds, one row functional μ avoids the two proper submodules {μ : Σμ_r a_r, Σμ_r b_r ∈ F·c} (two proper submodules never cover a space), and the scalar family Σ μ_r·row_r keeps every bad seed (cover2). (3) Otherwise three pairwise independent directions g, h, k are bad on lines c1, c2, c3. If c1, c2 are dependent, (1) gives a contradiction. If they are independent, Cramer's identity det(g,h)·r_k = det(k,h)·r_g + det(g,k)·r_h, compared on c1, c2 for two rows, makes all 2×2 minors of the row pencil vanish, so every row is a multiple of one row: (a_r, b_r) = φ_r·(a_r0, b_r0) (rank_one), and that row alone is a scalar family with the same bad seeds. Hence every family over C^⋈κ has a scalar family over C whose bad seeds contain its own, pointwise for every seed; ArkLib's mcaError_le_mcaError_moduleInterleavedCode gives the reverse inequality.",
+  "novelty": "New: a rank-one pencil argument (pairwise-independent bad directions force the 2×2 minors of the row-syndrome pencil to vanish, so all rows are multiples of one row, and otherwise at most two lines serve all bad seeds and one row functional avoids both) that settles the scalar-alphabet case left open by credited #2535, whose limitations read verbatim: \"for even q ≥ 4 this tangent-plane construction gives no gain (every assignment of tangent points was checked at q = 4: a scalar family always covers all seeds, as x ↦ x² permutes P^1 in characteristic 2), so even q stays open, as do s ≥ 3 and scalar-alphabet linear codes (A = F).\" The argument closes the scalar case for every field and every number of rows s ≥ 1 at #2535's radius, so that case is settled for even q and s ≥ 3 as well, but only for scalar alphabets. It does not use #2535's tangent-plane code or its discriminant step (disc_zero_of_unique), nor #2368's binary case analysis or #2830's q = 4 argument. ArkLib's transfer avoids up to |F| proper submodules and so needs |S| ≤ |F|. Here the one-error structure (each line serves one direction) bounds the number of submodules to avoid by two, except in the rank-one case, which is handled separately. So no bound on the seed space is needed.",
+  "limitations": "Scalar alphabet A = F only (for module alphabets the gain of #2535 and #2807 is real). Two-coefficient generators (ℓ = Fin 2) only. Radii δ < 2/|ι| only, i.e. agreement sets of size ≥ |ι| − 1. At two or more errors a witness subspace can have dimension 2 and step (1) fails; that case is not settled here. The theorem is an equality, with no value computed for any particular code. The statement uses Code.ModuleCode.moduleInterleavedCode directly (what C^⋈κ unfolds to), as #2535 does.",
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps and correlated agreement): interleaving stability of ArkLib generator MCA beyond |S| ≤ |F|, scalar-alphabet linear codes",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2535 (credited, misaka-eth): row-wise interleaving strictly increases MCA error once |S| > |F|, every odd q, tangent-plane module code over F^3",
+      "relationship": "Names the open scalar-alphabet case closed here (quoted in the novelty). Cited, not a dependency: none of its lemmas are used, and its module-code construction plays no role."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2368 (credited, misaka-eth): row-wise interleaving preserves MCA error exactly for every two-coefficient binary generator",
+      "relationship": "Equality over F_2 by a different argument. This record works over every field, for scalar alphabets at one error."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2830 (open, kimpers): exact interleaving over the four-element field",
+      "relationship": "Equality at q = 4 for every alphabet and radius. Independent argument; this record does not use it and covers every field for scalar alphabets at one error."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464, ProximityGenerator/Interleaving.lean (mcaError_moduleInterleavedCode_eq_of_card_le, mcaError_le_mcaError_moduleInterleavedCode, projectedCodeSubmod_moduleInterleavedCode_iff); S. Jo, IACR ePrint 2026/891, Thm 4.2 and §4.4",
+      "relationship": "Equality for |S| ≤ |F|, and Jo's question about larger seed spaces. Here the bound on |S| is removed for scalar codes at one error. The reverse inequality and the row-membership lemma are used in the proof."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "From #2535's limitation. A scout checked exhaustively that scalar and interleaved maxima agree for the projective-line generator (q = 3, 5; two and three rows; 42 codes). A random check of the pointwise core statement over F_3 (syndrome spaces of dimension 2 and 3, two and three rows, 6,500 families, arbitrary line sets) found no counterexample. The rank-one pencil argument was then written directly for the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-scalar-alphabet-interleaving-mca-no-gain.json",
+    "reproduce": "Run pnp check research/submissions/rs-scalar-alphabet-interleaving-mca-no-gain.json --lean (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving; no dependencies). Locally: verify_full_lean.py at pnp.fun da044c0f, policy 45d4a230, image open-math-pq-theory-v7@f6831fe2; axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Designed the rank-one pencil argument and the two-line avoidance step (offLine_false, cover2, rank_one, core), the syndrome-line reduction of the one-error MCA event (line, inter_bad, scalar_of_badS) and ScalarNoGain.result. Work done by an AI coding agent (Claude, Anthropic) operated by the account holder."
+  }
+}
