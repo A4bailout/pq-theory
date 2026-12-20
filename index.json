@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: ArkLib line-decodability exact parameter frontier: b above |F| iff a vacuous or code empty, radius-1 alignment reduction",
       "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield AddCommGroup.toAddCommMonoid CodingTheory.IsLineDecodable Preorder.toLE PartialOrder.toPreorder NNReal.instPartialOrder NNReal.instOne ENNReal.instLE DivInvMonoid.toDiv",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2671-15efba042480-2b1426ac8a4e.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625499686",
-      "updatedAt": "2026-12-20T14:55:19.698Z",
+      "updatedAt": "2026-12-20T14:55:24.764Z",
       "commentId": 7880734152,
       "githubAuthorId": 280226651,
       "prCreatedAt": "2026-12-20T04:50:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:55:24.764Z"
     },
     {
       "id": "pr-2594-68f28349e919-e42699fc3d6c",
