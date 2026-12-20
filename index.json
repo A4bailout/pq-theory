@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: affine-combiner agreement loss exact dichotomy - non-root loss is two-component error cancellation, root loss second-only, unique root coordinate",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2598-07dbbe6f6271-4968a2d99904.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50615539137",
-      "updatedAt": "2026-12-20T12:03:57.221Z",
+      "updatedAt": "2026-12-20T12:04:01.913Z",
       "commentId": 7885954680,
       "githubAuthorId": 322333115,
       "prCreatedAt": "2026-12-19T21:39:03Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T12:04:01.913Z"
     },
     {
       "id": "pr-2611-8918d21d92d8-e55c9df8ee16",
