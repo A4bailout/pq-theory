@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: exact common-core rigidity frontier for Reed-Solomon agreement lists (formal)",
       "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Polynomial.natDegree Polynomial.eval Pi.instFintype SetLike.instMembership Field lambda Polynomial forall_prop_decidable",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2797-362ffe738401-7794c14f11df.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T20:49:22.824Z",
+      "updatedAt": "2026-12-20T20:49:27.404Z",
       "commentId": 7885614570,
       "githubAuthorId": 280219669,
       "prCreatedAt": "2026-12-20T11:12:46Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T20:49:27.404Z"
     },
     {
       "id": "pr-2796-b19aecf54c0c-ab4135afeda1",
