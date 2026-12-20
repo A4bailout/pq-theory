@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: ArkLib Code.Lambda exact radius frontier: zero iff negative radius or empty code, saturation at radius 1, quantisation steps, sharp jump 1-3-4",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2436-8d36244ec97a-88ec4b6f2e19.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50461794692",
-      "updatedAt": "2026-12-20T01:06:20.393Z",
+      "updatedAt": "2026-12-20T01:06:24.811Z",
       "commentId": 7866515601,
       "githubAuthorId": 280340445,
       "prCreatedAt": "2026-12-19T11:49:16Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T01:06:24.811Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
