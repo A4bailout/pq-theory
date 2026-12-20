@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T2.5: sponge affine-line squeeze exact advantage, positive iff q>=2 and a step of order >q exists (formal)",
       "targets": "Function.Injective HSMul.hSMul NSMul.toSMul AddMonoid.toNSMul SubNegMonoid.toAddMonoid AddGroup.toSubNegMonoid AddSemigroup.toAdd AddMonoid.toAddSemigroup Equiv.Perm DFunLike.coe EquivLike.toFunLike Equiv.instEquivLike NPow.toPow",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2614-cbd2f3cabf14-d913dafca6ed.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T12:34:07.237Z",
+      "updatedAt": "2026-12-20T12:34:11.497Z",
       "commentId": 7877059690,
       "githubAuthorId": 282222864,
       "prCreatedAt": "2026-12-19T23:55:56Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T12:34:11.497Z"
     },
     {
       "id": "pr-2594-68f28349e919-e42699fc3d6c",
