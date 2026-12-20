@@ -1,6 +1,33 @@
 {
   "entries": [
     {
+      "id": "pr-2510-b2bdaf335121-6ce37ea63904",
+      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-theory",
+      "pr": 2510,
+      "head": "b2bdaf3351216154e181e68d9fb32582523b5fef",
+      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
+      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Summit T5: dimension-one Reed-Solomon correlated agreement plateau: at most n-a+2 close seeds for 2a < n <= 3a-3, attained, 2a+2 at n = 3a-2 (formal)",
+      "status": "provisional",
+      "points": "0",
+      "impact": null,
+      "dependencies": [
+        "pr-2211-c11064c699f3-3384538dbf0a"
+      ],
+      "report": "reports/pr-2510-b2bdaf335121-6ce37ea63904.json",
+      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50579623762",
+      "updatedAt": "2026-12-20T06:17:35.635Z",
+      "commentId": 7869249295,
+      "githubAuthorId": 81772833,
+      "prCreatedAt": "2026-12-19T14:57:50Z",
+      "needsResume": true
+    },
+    {
       "id": "pr-2509-c1ea8ea6d46f-dc8b0d429301",
       "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
       "chainId": 61999,
@@ -112,33 +139,6 @@
       "failureKind": "jury-rejection",
       "needsResume": false,
       "decidedAt": "2026-12-20T06:14:13.008Z"
-    },
-    {
-      "id": "pr-2510-b2bdaf335121-6ce37ea63904",
-      "contract": "0x745225aF04b8e1C48c108e08D1d903e08c6fc664",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-theory",
-      "pr": 2510,
-      "head": "b2bdaf3351216154e181e68d9fb32582523b5fef",
-      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
-      "policy": "45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795",
-      "protocolCommit": "6789310bef685a028fe1d16211f234aecf466297",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Summit T5: dimension-one Reed-Solomon correlated agreement plateau: at most n-a+2 close seeds for 2a < n <= 3a-3, attained, 2a+2 at n = 3a-2 (formal)",
-      "status": "provisional",
-      "points": "0",
-      "impact": null,
-      "dependencies": [
-        "pr-2211-c11064c699f3-3384538dbf0a"
-      ],
-      "report": "reports/pr-2510-b2bdaf335121-6ce37ea63904.json",
-      "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50579623762",
-      "updatedAt": "2026-12-20T06:12:43.143Z",
-      "commentId": 7869249295,
-      "githubAuthorId": 81772833,
-      "prCreatedAt": "2026-12-19T14:57:50Z",
-      "needsResume": true
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
