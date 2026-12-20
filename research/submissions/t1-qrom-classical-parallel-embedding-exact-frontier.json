@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact frontier for pinned VCVio classical parallel rounds in parallel QROM - charge/point/online budget iffs, minimal budget, law, sharp witnesses",
+  "claim": "Over pinned VCVio OracleComp.toQuantumBatch/IsQueryBound.isQueryChargeBound_toQuantumBatch/IsPointQueryBound.isPointBound_toQuantumBatch/IsOnlineQueryBound.isTotalQueryBound_toQuantumBatch/sampledEvalDist₂_toQuantumBatch_eq_randomOracle (VCVio@27feb655), for finite nonempty X, finite Y an additive group: (1) for every width charge c, a classical parallel-round program has charge budget n (round ts charged c ts.length, coins free) iff its parallel-QROM embedding has quantum width-charge budget n; (2) point budgets coincide; (3) online budget (r,q) iff quantum round budget r and point budget q; (4) exact minimal point budgets coincide; (5) the embedding is lossless; (6) its sampled law is the lazy classical random-oracle law; (7) sharpness: one width-(k+1) round has online budget exactly (1,k+1) on both sides. Exact frontier for classical parallel rounds in parallel QROM (Summit T1).",
+  "novelty": "The pinned upstream ClassicalParallel module proves one-directional facts: a classical charge/point/online budget bounds the corresponding quantum budget of the embedding, losslessness, and the lazy random-oracle law. It does not prove any converse (a quantum budget of the embedding bounds the classical rounds, so no round or slot is free), the point and online budget iffs, equality of exact minimal point budgets, or sharpness witnesses (one width k+1 round at online budget exactly (1,k+1) on both sides). This submission proves all of those exact frontier statements, the converse by induction unfolding a classical round into its batch call. No credited artifact, bricks entry or PR uses toQuantumBatch (searched 2026-12-20).",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/ClassicalParallel.lean, OracleComp.toQuantumBatch/IsQueryBound.isQueryChargeBound_toQuantumBatch/IsPointQueryBound.isPointBound_toQuantumBatch/IsOnlineQueryBound.isTotalQueryBound_toQuantumBatch/sampledEvalDist₂_toQuantumBatch_eq_randomOracle",
+      "relationship": "Pinned upstream declarations anchoring this bundle; they prove one-directional budget transfer, losslessness and the lazy law only. The budget converses/iffs, minimal-budget equality and sharp witnesses are proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory parallel-qrom-maxdepth-adaptive-reprogramming-mtcr and t1-parallel-reprogramming-distinct-input-exact-frontier (credited)",
+      "relationship": "Parallel-QROM reprogramming bounds for specific security games. Different mechanism from the classical parallel-round embedding and its exact charge/point/online budget frontier here; neither statement implies the other."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory qrom-parallel-second-preimage-tightness (credited)",
+      "relationship": "A parallel-QROM second-preimage tightness bound. This bundle is the exact budget/law characterization of embedding classical parallel rounds underneath such bounds; no preimage statement is claimed."
+    }
+  ],
+  "research_direction": "Summit T1: exact classical parallel-round embedding frontier over pinned VCVio for reusable parallel-QROM library theorems.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "VCVio@27feb655 ClassicalParallel.lean is a pinned T1 parallel-QROM module whose budget theorems are one-directional (classical budget bounds quantum budget). Scans on 2026-12-20 found no credited slug, bricks entry or PR using toQuantumBatch, so the exact frontier (charge/point/online budget iffs, minimal point budget, losslessness, lazy law, sharp width witnesses) was formalized.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ClassicalParallel.lean",
+        "title": "VCVio ClassicalParallel (pinned)",
+        "relationship": "Pinned upstream module providing OracleComp.toQuantumBatch and its one-directional budget-transfer, losslessness and lazy-law theorems anchored by this bundle.",
+        "priority_evidence": "Upstream pinned declarations; no priority claim over them, only over the exact-frontier closure proved here.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "pq-theory research ledger and pull requests",
+        "relationship": "Priority scan target: credited artifacts, bricks index and PR titles searched before choosing this target.",
+        "priority_evidence": "2026-12-20: research tree 644 artifacts, no classical-parallel/toQuantumBatch/classicalBatch slug; live bricks 640 indexed, toQuantumBatch/classicalBatchQuery/classicalBatchImpl/sampledEvalDist₂_toQuantumBatch matchedCount 0; GitHub PR search \"toQuantumBatch\" 0, \"classicalBatchQuery\" 0, \"classicalBatchImpl\" 0, \"IsPointQueryBound\" 0, slug 0 (\"classical parallel\" 4 PRs are MAXDEPTH reprogramming/O2H, different mechanism); slug artifact/submission files 404 on research.",
+        "authors": [
+          "MuncleUscles contributors"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-classical-parallel-embedding-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-classical-parallel-embedding-exact-frontier.json; hosted Lean verifies the bundle (imports [VCVio.Quantum.Oracle.ClassicalParallel]) over Lean 4.36.0. Locally the exact pinned module was built from VCVio@27feb655 (lake build VCVio.Quantum.Oracle.ClassicalParallel, 6932 jobs) with its pinned dependency manifest (Mathlib fc4f59e5, PolyFun ecbda703, QuantumFoundations 5ecbeec2) and the assembled source compiled with lean --trust=0, exit 0, axioms [propext, Classical.choice, Quot.sound]; Contribution.result is the root theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1F6D3A6E9dbE4F3c5F9839120B0F8E8c8410BaB0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the unused pinned VCVio classical parallel-round embedding module in the ledger/bricks/PR scan, formalized its exact budget/law frontier, with AI assistance."
+  },
+  "limitations": "Classical parallel-round embedding characterization only: no sampled advantage bound, reprogramming statement, or leanXMSS unforgeability statement is claimed. Losslessness, the lazy law and the one-directional budget transfers are the pinned upstream theorems; the new content is the exact frontier around them (charge converse/iff, point and online iffs, minimal point budget, sharp width witnesses)."
+}
