@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: MDS generator exact threshold: MDS iff every nonzero vector vanishes at most |l|-1 seeds, bound attained, zero-evading error exactly (|l|-1)/|S|",
+  "claim": "For the pinned ArkLib@08dd9464 CoreDefinitions.IsMDSGenerator and IsZeroEvadingGenerator, over a finite field F, finite seed type S with sampler and finite output index l with 0<|l|, for any generator G : Generator S l F whose generated code fromColGenMat (M_G G) has full dimension |l|: (1) G is an MDS generator if and only if every nonzero v : l -> F satisfies #{x in S | G x dot v = 0} <= |l|-1; (2) when G is MDS the bound is attained: some nonzero v vanishes at exactly |l|-1 seeds (a nonzero vector orthogonal to any |l|-1 rows of G); (3) when G is MDS its zero-evading error is exactly (|l|-1)/|S|: IsZeroEvadingGenerator G (cappedError ((|l|-1)/|S|)) holds and every unit-interval epsilon with IsZeroEvadingGenerator G epsilon satisfies (|l|-1)/|S| <= epsilon. So the pinned Lemma 3.13 seed count is not merely a consequence of MDS: it characterizes MDS generators at full dimension, is sharp, and gives the exact minimal zero-evading error feeding the BCGM25 MDS-generator MCA theorem.",
+  "novelty": "Upstream ArkLib@08dd9464 proves only the forward seed count card_filter_dotProduct_eq_zero_le_of_isMDSGenerator (Lemma 3.13) and consumes it internally in the MDS MCA proof; it states no converse, no attainment, and no IsZeroEvadingGenerator error value for MDS generators (the file notes the count is deliberately not stated as a zero-evading error). Credited neighbours are different statements: t5-independent-generator-mca-exact-frontier and t5-curve/t5-multilinear MCA exact frontiers (specific generators, MCA error), t5-tensor-zero-evading-generator-exact-frontier (composition of zero-evading errors), t5-affine-space-generator-zero-evading-spectrum (one specific generator). None classifies MDS generators by their zero-evading seed count. Dedup 2026-12-20: research tree (1244 paths, 617 submission slugs) has no mds-generator record; GitHub PR search in MuncleUscles/pq-theory for IsMDSGenerator, MDSGenerator, mdsMCAError and card_filter_dotProduct_eq_zero all returned 0 hits; nearest open neighbour is a restricted-powers zero-evading spectrum (different generator), nearest closed is a singleton-defect minors classification (different characterization, no zero-evading error).",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/MDSGenerator.lean: card_filter_dotProduct_eq_zero_le_of_isMDSGenerator, isMCAGenerator_of_isMDSGenerator",
+      "relationship": "Pinned forward seed count (Lemma 3.13) and the MDS MCA theorem consuming it; the converse characterization, attainment and exact zero-evading error are new."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/Basic.lean: IsMDSGenerator, M_G, IsZeroEvadingGenerator; ProximityGenerator/ZeroEvading.lean: cappedError, isZeroEvadingGenerator_of_prob_le, IsZeroEvadingGenerator.prob_le",
+      "relationship": "Pinned definitions classified here and the pointwise-to-zero-evading bridge."
+    },
+    {
+      "reference": "ArkLib@08dd9464 Basic/LinearCode.lean: IsMDS, singleton_bound_linear",
+      "relationship": "Singleton bound used for the converse: the seed-count bound forces every nonzero codeword weight at least |S|-|l|+1, meeting singleton."
+    },
+    {
+      "reference": "Credited t5-tensor-zero-evading-generator-exact-frontier and t5-independent-generator-mca-exact-frontier (pq-theory research branch)",
+      "relationship": "Nearest credited records: zero-evading composition and a specific generator MCA frontier; this result instead characterizes the whole MDS generator class by its exact zero-evading threshold."
+    }
+  ],
+  "research_direction": "Summit T5 MCA: exact frontiers of ArkLib MDS/zero-evading generators (BCGM25) at the pinned Wave 2 baseline.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib proximity generators: MDS generators, zero evasion",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline imports (ProximityGenerator/MDSGenerator.lean, ProximityGenerator/ZeroEvading.lean); definitions and Lemma 3.13 read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit fb01d2c8930158000fdd49e9893efeef4b5f0326."
+      }
+    ],
+    "discovery_basis": "Screened credited exact-frontier records and open PRs against pinned generator transports and classes after the affine-space generator variant was merit-rejected and the right-multiplication threshold was submitted; IsMDSGenerator had only the upstream forward seed count and no characterization or exact zero-evading error, so a class threshold was chosen over another generator reparametrization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-mds-generator-zero-evading-exact-threshold.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-mds-generator-zero-evading-exact-threshold.json; locally the B_test-wrapped assembly (import Init + imports + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved MDS generators at full dimension are exactly those whose every nonzero vector vanishes at most |l|-1 seeds, with attainment and exact minimal zero-evading error (|l|-1)/|S|."
+  },
+  "limitations": "Full dimension dim = |l| and 0<|l| are assumed, as in the pinned Lemma 3.13; without full dimension the seed count can hold for non-MDS generators (e.g. a zero row family) and no such classification is claimed. The zero-evading error is stated via cappedError, which equals (|l|-1)/|S| here since |l|<=|S| at full dimension."
+}
