@@ -21,14 +21,38 @@
       "impactReserve": "45",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-2812-7fc496d1b269-754f3b4a8976",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-2585-711a5ab766c6-a5068a2e142f",
+            "points": "30",
+            "reason_excerpt": "The proof calls Midpoint.rs_midpoint_census in the `midpoint` lemma. The census gives uniqueness of the codeword at each support within radius r, which `countLists` uses to identify listSize with the number of supports. It also gives disjointness and size r for distinct supports, which is the `packing` property. That property drives `unionSize` (the exact union size m*r), `losses` (the L0-s lower bound), `atWord` (the binomial identity) and `threshold` (the sharp existence criterion). The hypothesis n+1=k+2r is inherited from this result. The downstream theorem would not follow without this in",
+            "reason_hash": "b218ea5e48c156acb1055c05068ad6e0c8fdced19a6e5bdd672ced2d1b172e20"
+          },
+          {
+            "band": 1,
+            "id": "pr-2288-c91e2925a3e3-258ed12828bf",
+            "points": "15",
+            "reason_excerpt": "RsSyndromeExact.result is used in three places in the proof body. It shows a codeword has zero syndrome (`sameRows`). It gives surjectivity to produce a word for any prescribed syndrome. It gives the coset criterion that equal syndromes mean the difference is a codeword (`equalLists`), together with the fibre size q^(k-s). This is real, necessary use. However, it is standard syndrome and coset infrastructure for the RS check matrix, and a competent author could rederive it from known linear algebra. So it earns modest infrastructure credit, not discovery credit.",
+            "reason_hash": "b9db6945fb10d51754b745c14a19e81f088887be8ea942ca6bebd61072d69907"
+          }
+        ],
+        "reason": "The downstream result is a verified extension with real new content: the divided-difference shortening map, the row-preservation identity, and the deletion double count. Both credited dependencies are used in the proof body. The midpoint census (#2585) supplies the key structural facts of uniqueness and disjoint supports, and is the stronger contribution (band 2). The syndrome frontier (#2288) is useful but replaceable known infrastructure (band 1). The total is 3 bands, within the global ceiling, and no further reserve is allocated. Treatment does not depend on wallet or account identity or o"
+      },
       "dependencies": [
         "pr-2585-711a5ab766c6-a5068a2e142f",
         "pr-2288-c91e2925a3e3-258ed12828bf"
       ],
       "report": "reports/pr-2812-7fc496d1b269-754f3b4a8976.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50680150391",
-      "updatedAt": "2026-12-20T21:57:26.800Z",
+      "updatedAt": "2026-12-20T21:57:32.591Z",
       "commentId": 7886305663,
       "githubAuthorId": 5450545,
       "prCreatedAt": "2026-12-20T12:00:02Z",
