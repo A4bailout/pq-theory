@@ -20,14 +20,38 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-2585-711a5ab766c6-a5068a2e142f",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-113-0bdcb39ea0f9-c09105ada2a6",
+            "points": "62",
+            "reason_excerpt": "The proof body uses #113 in two substantive places. First, Boundary.locator_relation and the root and scalar-factor lemmas drive ratio_iff, necessary, and the complete-list classification (all_splits). These are how the constant-ratio criterion becomes the monic locator-line identity. Second, Boundary.realized_iff_pencil, applied through affine_iff and the Pencil equivalence, supplies the cross-dimension transfer from distinct affine seeds at distance 3r to a simultaneous list at distance 2r. That is the fourth conjunct of the headline theorem. The #113 result is nontrivial and would be hard t",
+            "reason_hash": "60a6d1543bc868881286508f47a6b7a73ce425c75581e56b70e3fd12fe4ccc54"
+          },
+          {
+            "band": 1,
+            "id": "pr-1091-ce8fe6b7ded6-b582fedb15f3",
+            "points": "31",
+            "reason_excerpt": "SparseCentre.result is applied in second_of_residual. It provides the degree bound and exact agreement count for the polynomial alternative f Z c, and these show that the second codeword has exactly the prescribed support B. This is real proof-body use, and it supports the sufficiency half of the residual criterion. The construction g = f + c*tail and its agreement count could be reproved directly with a short degree and root-count argument, so the dependency is useful but replaceable. The rest of the census argument is the downstream author's own work: the residual criterion, the bijection wi",
+            "reason_hash": "9edcd2528a36f353e9d88c9f18f914cf1cb2a7071ecc7a975129e03c3e3d3f9c"
+          }
+        ],
+        "reason": "Both dependencies are used in the proof body of Midpoint.rs_midpoint_census, and neither is citation-only. #113 is the stronger and less replaceable contribution, so it gets band 2. #1091 gets band 1 because its role is useful but more easily replaced. Two bands are spent, under the three-band ceiling, and the remaining reserve returns to the downstream contributor. Wallet and account identities played no part in this judgment."
+      },
       "dependencies": [
         "pr-113-0bdcb39ea0f9-c09105ada2a6",
         "pr-1091-ce8fe6b7ded6-b582fedb15f3"
       ],
       "report": "reports/pr-2585-711a5ab766c6-a5068a2e142f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600405365",
-      "updatedAt": "2026-12-20T10:46:25.330Z",
+      "updatedAt": "2026-12-20T10:46:30.636Z",
       "commentId": 7874296906,
       "githubAuthorId": 5450545,
       "prCreatedAt": "2026-12-19T20:35:56Z",
