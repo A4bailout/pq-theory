@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "VCVio sequentialize budget exact frontier: sequential total budget iff parallel point budget (formal)",
+  "claim": "At the pinned VCVio 27feb655, QuantumComp.sequentialize turns a parallel batch program (uBatchSpec ports (p,k) of width k) into ordered single-point calls (uSpec). Upstream proves only the forward budget transfer: a batch charge/point budget becomes the same sequential budget (IsQueryChargeBound.sequentialize, IsPointBound.sequentialize, IsQueryChargeBound.isQueryBoundAt_sequentialize). Kernel-checked exact frontier, for arbitrary ports, registers, local signatures, interpretations, programs and budgets: (1) charge face: (x.sequentialize I).IsQueryChargeBound c n iff x.IsQueryChargeBound (fun ik => c ik.1 * ik.2) n; (2) point/total face: (x.sequentialize I).IsTotalQueryBound n iff x.IsPointBound n, so parallel width can neither be hidden nor overcharged by sequentialization and there is no free parallelism in the budget accounting; (3) per-port face: (x.sequentialize I).IsQueryBoundAt p n iff x.IsQueryChargeBound (fun ik => if ik.1 = p then ik.2 else 0) n.",
+  "novelty": "Neighbouring results transfer budgets in one direction only, or classify classical-randomized embeddings (open #2800/#2806: toQuantumRandomized/classicalRandomizedImpl budget iff). None states the converse for batch sequentialization: upstream IsPointBound.sequentialize shows a point budget suffices for the sequential total budget, but not that it is necessary. The exact iff in charge, point/total and per-port faces, for arbitrary programs including zero-width batches and zero-weight branches, is the new step: sequentialization neither creates nor destroys query budget, so parallel-QROM point budgets and sequential total budgets are the same accounting.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2806 (ClassicalRandomized sequentialization budget iff) and #2800 (classical-randomized QROM embedding budget iff)",
+      "relationship": "Budget iffs for the classical randomized embedding toQuantumRandomized/classicalRandomizedImpl; this result is about QuantumComp.sequentialize of parallel batch programs (uBatchSpec to uSpec), different declarations, models and proof, with charge/per-port faces those PRs do not state."
+    },
+    {
+      "reference": "VCVio Quantum/Comp/Sequentialize.lean at 27feb655: IsQueryChargeBound.sequentialize, IsPointBound.sequentialize, IsQueryChargeBound.isQueryBoundAt_sequentialize, IsTotalQueryBound.sequentialize",
+      "relationship": "Forward budget transfer only (point budget suffices; round times width bound); no converse and no exact iff, which is what this result proves."
+    }
+  ],
+  "research_direction": "T1 parallel QROM query accounting: sequentialization budget exact frontier in VCVio Quantum.Comp.Sequentialize",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Read at the pinned checkout 2026-12-20: sequentialize replaces each batch command by ordered single-slot calls; the file proves the forward charge/point/per-port budget transfers and the round-times-width bound, but no converse or exact budget iff, and sequentialize has no other budget characterization in VCVio.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Sequentialize.lean",
+        "relationship": "Pinned upstream anchor declarations; the sequentialization whose budget accounting is classified.",
+        "title": "VCVio Quantum/Comp/Sequentialize.lean at Wave 2 pin 27feb655: sequentialize, sequentializeSlots, IsQueryChargeBound.sequentialize, IsPointBound.sequentialize"
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-20: (1) pq-theory research tree 1296 paths untruncated, slug hits point-budget/pointbound/budget-exact 0, sequential only purified-measurement-sequential-commutator-budget-frontier (different topic). (2) Code search path:research: sequentialize total 0, sequentializeSlots total 0, IsTotalQueryBound total 0, IsQueryChargeBound total 0. (3) GitHub PR/issue search on MuncleUscles/pq-theory: sequentialize total 1 (closed #2337 marked-search zero-point, not this topic), point budget sequential total 0, IsTotalQueryBound sequentialize total 0; sequentialization total 1 is open #2806 on ClassicalRandomized toQuantumRandomized budget iff, a different construction (classical randomized embedding, not batch sequentialize), distinguished in prior_art. Re-scan sequentialize/IsPointBound open PRs immediately before signing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sequentialize-budget-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sequentialize-budget-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD56F4FF59aDc02f38B6C28fA769EDBbc23607D37",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the missing converse of the sequentialization budget transfer while hunting T1 families outside the xorshift/PortSupport/ContinuationBudget/transcript-projector/compressed-oracle/phaseCell/checked-read/leastPre axes; proved the exact charge, point/total and per-port budget iffs for QuantumComp.sequentialize at VCVio 27feb655 by induction on the program with an exact slot-list charge lemma. Three-gate duplicate check 2026-12-20 (see discovery_basis). AI assistance used for search, drafting and proof assembly."
+  },
+  "limitations": "This is the syntactic pathwise budget accounting of sequentialization; it does not reprove the output-law preservation of sequentialize (upstream qromEvalDist_sequentialize) or any search/preimage advantage bound. Round/width information beyond total points is not recovered from the sequential total budget."
+}
