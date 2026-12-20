@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1.5: WOTS+ bitmask chain exact frontier: binding iff hash injective, affine collapse iff xor-sum+parity, input collision iff",
       "targets": "Function.Injective Function.Surjective lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2650-fa70225d2929-264d0c1d44ac.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T14:14:41.885Z",
+      "updatedAt": "2026-12-20T14:14:46.959Z",
       "commentId": 7880098086,
       "githubAuthorId": 282217956,
       "prCreatedAt": "2026-12-20T03:54:59Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:14:46.959Z"
     },
     {
       "id": "pr-2647-72415457e153-e2061b0ddca5",
