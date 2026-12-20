@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact frontier for pinned VCVio Merkle recovery - half-preimage support, sharp factor 2, resolver stability iff",
+  "claim": "Over pinned VCVio MerkleTreeExtractor.halfPreimages/treeWith/targetsWith (VCVio@27feb655), for arbitrary decode, partial table D and address-indexed resolvers: (1) halfPreimages is empty iff no supported input decodes; (2) it is monotone in the support of D; (3) it depends only on decode at supported inputs; (4) its ncard is at most twice the support ncard; (5) one supported input contributes exactly its two decoded children, ncard 1 iff they collide and 2 otherwise; (6) the factor 2 is sharp at every n, attained by disjoint child pairs; (7) reconstructed trees agree for every skeleton, address key and root iff the resolvers agree at every address and label; (8) an always-answering resolver reaches exactly 2*leafCount-1 labels. Exact frontier for the deterministic recovery core of multi-extractable Merkle extraction (Summit T1).",
+  "novelty": "The pinned upstream Recovery module proves the half-preimage bound, closed-set membership of recovered labels, and one-directional stability under resolvers agreeing on reached labels. It does not characterize when the support is empty, its monotonicity or dependence only on supported decoding, the single-input collision dichotomy, sharpness of the factor 2, necessity of resolver agreement for tree equality, or the exact reached-label count of an always-answering resolver. This submission proves all of those exact frontier statements. No credited artifact, bricks entry or PR uses halfPreimages/treeWith/targetsWith (searched 2026-12-20).",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/MerkleTree/Recovery.lean and Extractor.lean, MerkleTreeExtractor.halfPreimages/treeWith/targetsWith",
+      "relationship": "Pinned upstream declarations anchoring this bundle; they prove the ncard bound, closed-set membership and sufficient stability only. The emptiness iff, monotonicity, supported-decoding dependence, singleton dichotomy, sharpness, stability iff and exact label count are proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory salted-merkle-multi-extractable-error-frontier and qrom-shared-merkle-multi-extractable-counterexample (credited)",
+      "relationship": "Multi-extractable Merkle error bounds and a milestone counterexample at the game level. This bundle isolates the deterministic recovery-support and resolver-stability mechanism underneath such extraction arguments; no QROM/QRPM bound or counterexample is claimed."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2422 (open), t1-merkle-ordered-resolver-exact-frontier",
+      "relationship": "Exact frontier for ordered preimage selection (leastPre/resolvePair) on partial tables. Different mechanism from decoded child-label support and reconstructed-tree stability here; neither statement implies the other."
+    }
+  ],
+  "research_direction": "Summit T1: exact recovery-support and resolver-stability frontier over pinned VCVio for multi-extractable Merkle extraction.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "VCVio@27feb655 Recovery.lean is a pinned T1 module whose theorems are one-directional (bound, membership, sufficient stability). Scans on 2026-12-20 found no credited slug, bricks entry or PR using halfPreimages/treeWith/targetsWith, so the exact frontier (emptiness iff, monotonicity, singleton dichotomy, sharp factor 2, stability iff, exact label count) was formalized.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Recovery.lean",
+        "title": "VCVio Recovery (pinned)",
+        "relationship": "Pinned upstream module providing MerkleTreeExtractor.halfPreimages, treeWith stability and the bound anchored by this bundle.",
+        "priority_evidence": "Upstream pinned declarations; no priority claim over them, only over the exact-frontier closure proved here.",
+        "authors": [
+          "Quang Dao"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "pq-theory research ledger and pull requests",
+        "relationship": "Priority scan target: credited artifacts, bricks index and PR titles searched before choosing this target.",
+        "priority_evidence": "2026-12-20: research tree 585 artifacts, no halfPreimages/recovery-support slug (only RS list-recovery slugs); bricks.json grep halfPreimages 0; GitHub PR search halfPreimages 0, treeWith 0, targetsWith 0, slug 0; slug artifact/submission files 404 on research.",
+        "authors": [
+          "MuncleUscles contributors"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-recovery-halfpreimage-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-merkle-recovery-halfpreimage-exact-frontier.json; hosted Lean verifies the bundle (imports [VCVio.CryptoFoundations.MerkleTree.Recovery]) over Lean 4.36.0. Locally the exact pinned module was built from VCVio@27feb655 with its pinned dependency manifest (Mathlib fc4f59e5, PolyFun ecbda703, QuantumFoundations 5ecbeec2) and the assembled source compiled with lean --trust=0, exit 0, axioms [propext, Classical.choice, Quot.sound]; Contribution.result is the root theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1F6D3A6E9dbE4F3c5F9839120B0F8E8c8410BaB0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the unused pinned VCVio Merkle recovery module in the ledger/bricks/PR scan, formalized its exact support/stability frontier with sharpness examples, with AI assistance."
+  },
+  "limitations": "Deterministic partial-table recovery characterization only: no concrete hash function, Merkle tree shape, tweak separation, extraction probability or QROM/QRPM bound is claimed. The ncard bound and sufficient stability are the pinned upstream theorems; the new content is the exact iff/sharp frontier around them."
+}
