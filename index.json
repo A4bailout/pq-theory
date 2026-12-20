@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T2: Keccak theta slice exact frontier - one-step parity inverse, parity transform, fixed iff column parities constant",
       "targets": "Semiring.toAddCommMonoid CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Distrib.toAdd lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2642-29fecd799d07-a736854f7432.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T13:51:57.111Z",
+      "updatedAt": "2026-12-20T13:52:01.301Z",
       "commentId": 7880133942,
       "githubAuthorId": 283084622,
       "prCreatedAt": "2026-12-20T03:17:32Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T13:52:01.301Z"
     },
     {
       "id": "pr-2645-26c1eb945189-c1113a6f8645",
