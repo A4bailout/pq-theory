@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: discrete-log centre log_2 vs RS(36,2) over F_37 exact spectrum, unique nearest line (formal)",
       "targets": "NPow.toPow Monoid.toNPow lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2746-5d337094a325-ca0b6c2cd53b.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T17:51:01.289Z",
+      "updatedAt": "2026-12-20T17:51:06.532Z",
       "commentId": 7883153302,
       "githubAuthorId": 280344701,
       "prCreatedAt": "2026-12-20T08:10:01Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T17:51:06.532Z"
     },
     {
       "id": "pr-2741-4cc9ddc86e63-9d4ea9ac34cd",
