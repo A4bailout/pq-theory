@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: translation curve MCA seeds at agreement k+1 classified by sum=-(k+1)z, characteristic dichotomy, exact list count (formal)",
+  "claim": "ShiftSeed.result (Summit T5, Reed-Solomon proximity / curve MCA infrastructure). Let D : Fin n -> F be injective sites over a field F, 1 <= k, and let the centre word w be bound once by its defining equation w z i = (D i + z)^(k+1) in pinned Mathlib Polynomial.eval/natDegree terms: the translation curve through the monomial x^(k+1) above a dimension-k Reed-Solomon code. Packaged as 4 quantified conjuncts: (1) any codeword f of natDegree < k agreeing with w z on a site set S has |S| <= k+1, and at |S| = k+1 necessarily sum of D over S equals -((k+1 : F) * z), agreement holds nowhere outside S, and f is the unique such codeword; (2) conversely every S of size k+1 satisfying that equation is exactly the agreement set of a codeword of natDegree < k; (3) the list of codewords attaining agreement k+1 at seed z has Set.ncard exactly the number of such qualifying S; (4) bad-seed dichotomy: z attains agreement k+1 iff either (k+1 : F) != 0 and z = -(sum of D over S)/(k+1) for a qualifying S, or (k+1 : F) = 0 and a zero-sum S of size k+1 exists (badness then independent of z). Proof core: (X + C z)^(k+1) - f is monic of degree k+1 with k-coefficient (k+1)*z (pinned Polynomial.coeff_X_add_C_pow); at agreement k+1 it equals the locator product over S, and pinned Vieta (Polynomial.prod_X_sub_C_coeff_card_pred) reads off the sum condition. Root statement references no candidate-defined declaration.",
+  "novelty": "Collision scout 2026-12-20 via gh PR search on MuncleUscles/pq-theory: slug, 'shifted monomial Reed', 'translation centre Reed Solomon', 'translated monomial curve', 'translation curve MCA', 'bad seeds characteristic divides', 'zero-sum agreement seed' all return no translation-curve seed classification. Nearest neighbours disclosed: our merged #2555 (quadratic monomial curve x^k+z x^(k+1)+z^2 x^(k+2) at agreement k+2, two coupled conditions; here the translation curve (x+z)^(k+1) at agreement k+1, one sum condition and a characteristic dichotomy with no analogue there), open #1468 (affine line x^(k+1)+t x^k on an arithmetic progression, subset-sum seeds, special domain; here arbitrary distinct sites and the full binomial translation family), merged #2229 (generic ArkLib curve MCA error frontier, no seed classification for a concrete curve), open #2748 (zero-sum subcode dimension, not centre seeds), closed #935 (derivative-direction line u+t*u'). Distinct mechanism from our rejected #2218 cover-gluing and #2364 GRS syndrome/dual. Re-scout on posting day.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2555 (merged, credited 150 pts): monomial curve x^k+z x^(k+1)+z^2 x^(k+2) seeds at agreement k+2 classified by z*sum=-1 and esymm2=sum^2",
+      "relationship": "Our credited quadratic-seed curve. This record is the translation curve (x+z)^(k+1) at agreement k+1: single condition sum=-(k+1)z, exact list count, and the characteristic dichotomy (bad seeds are -(sum)/(k+1), or seed-independent zero-sum existence when (k+1:F)=0), which #2555 does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1468 (open): on the arithmetic progression {0..n-1} in ZMod p the line x^(k+1) + t x^k has exactly min(p,(k+1)(n-k-1)+1) bad seeds",
+      "relationship": "Affine line, subset-sum seeds, special domain. This record is the translation curve (x+z)^(k+1) on arbitrary distinct sites over any field, with the characteristic-(k+1) dichotomy and exact list-size count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2229 (merged): ArkLib curve MCA error exact frontier, vanishes iff k=0, radius<0 or code top, else >= 1/|F|",
+      "relationship": "Generic curve MCA error function frontier. This record classifies the actual bad-seed set and list size for the concrete translation curve at agreement k+1, which that frontier does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2748 (open): exact Reed-Solomon zero-sum subcode frontier, dimension drops iff a domain power sum survives",
+      "relationship": "Zero-sum subcode dimension. Here zero-sum (k+1)-sets appear only as the characteristic-dividing-(k+1) branch of a centre-seed classification, with agreement/list bijection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/935 (closed): derivative-direction line u + t*u' below Johnson, joint agreement k+1 iff characteristic divides k+1",
+      "relationship": "Derivative-direction line for a fixed degree-(k+1) u. This record is the translation curve (x+z)^(k+1) itself: seed classification sum=-(k+1)z for arbitrary sites, list bijection, and seed-independence exactly when (k+1:F)=0."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon curve MCA: exact bad-seed and list classification for the translation curve at agreement k+1",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "For f of natDegree < k, (X + C z)^(k+1) - f is monic of degree k+1 with k-coefficient (k+1)*z by pinned coeff_X_add_C_pow. Agreement on S forces the locator product over S to divide it (pairwise coprime linear factors), so |S| <= k+1; at |S| = k+1 monic divisibility at equal natDegree gives equality with the locator product, and Vieta coeff_card_pred gives (k+1)*z = -(sum of D over S). Conversely that equation makes (X + C z)^(k+1) - prod_S have vanishing coefficients in degrees k, k+1 and above, hence natDegree < k, with agreement exactly S. List count is the resulting bijection f <-> S via the agreement set; the dichotomy splits on (k+1 : F) = 0. Collision scout 2026-12-20: slug and translation/shifted phrases 0 hits; nearest merged #2555 quadratic monomial curve, open #1468 affine line, merged #2229 curve MCA frontier, open #2748 zero-sum subcode, closed #935 derivative line.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-translation-curve-mca-seed-sum-frontier.json",
+    "reproduce": "pnp format + pnp check research/submissions/t5-translation-curve-mca-seed-sum-frontier.json at the current protocol pin, then hosted preflight before signing. Locally the exact artifact source (with its four pinned Mathlib imports prepended) compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true against pinned Mathlib fc4f59e5, axioms exactly [propext, Classical.choice, Quot.sound]; pp.all root statement 12430 non-whitespace bytes; triviality self-test 0 (decide/rfl/omega/simp all fail on the whole root) (no candidate-defined declaration referenced in the root statement; centre word bound once by its defining equation)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: translation-curve seed classification packaging (forward Vieta sum condition, converse construction, exact list ncard, characteristic dichotomy for bad seeds), proof route via locator-product divisibility and pinned coeff_X_add_C_pow / Vieta coefficients, canonical-size slimming (pointwise agreement over a site set and centre word bound once, pp.all 12430B), and duplicate check against the quadratic monomial curve record #2555 and affine-line record #1468."
+  },
+  "limitations": "Exact classification at agreement exactly k+1 for the translation curve (x+z)^(k+1) only, 1 <= k, distinct sites; no MCA bound at other radii, no proximity-gap or list-decoding radius beyond this agreement level, and no claim that qualifying sets exist for a given domain (the bad-seed set may be empty, which the classification decides)."
+}
