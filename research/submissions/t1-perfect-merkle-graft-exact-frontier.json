@@ -1,0 +1,67 @@
+{
+  "attribution": {
+    "contributions": "Searched local novelty index, credited/bricks records and GitHub open/closed PRs for collisions and read the closest open PR bodies; designed the exact grafting statement with forced-shift counterexamples; wrote the proof (shifted extensionality for roots, induction on the upper height identifying the right subtree via extensionality, explicit small counterexamples) and verified it against pinned VCVio oleans.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x41562fea8d28f4Ae94410079733594E3FE1a44D6"
+  },
+  "claim": "Anchored in pinned VCVio (Verified-zkEVM/VCVio@27feb655, PerfectMerkleTree.merkleRoot): for every leaf type, leaf function, position-indexed node hash, heights z and w and index t, merkleRoot leaf nodeHash (z+w) t equals merkleRoot (fun j => merkleRoot leaf nodeHash z (t*2^w+j)) (fun a i => nodeHash (z+a) (t*2^(w-a)+i)) w 0, the height-w root over the height-z block roots under the shifted upper addresses. Both shifts are forced: dropping the height shift (hashing the upper tree with the unshifted nodeHash) already fails at z=w=1, t=0, and dropping the index offset already fails at z=w=1, t=1, by explicit counterexamples. So an XMSS^MT upper layer recomputes the global root from lower subtree roots exactly under the global node addressing, with no extra hypotheses.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-perfect-merkle-graft-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-perfect-merkle-graft-exact-frontier.json --lean. Locally verified in verifier-assembled form (import Init + VCVio.CryptoFoundations.MerkleTree.Addressed.NatIndexed + bundle namespace) against the pinned VCVio@27feb655 oleans built locally, Lean 4.36.0 --trust=0, exit 0, axioms exactly propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Composition law only: it identifies the global root with the upper-layer root over block roots under shifted addressing, but binding/unforgeability still needs node-hash target-collision resistance and the QROM query bound, which are separate ladder rungs. Upper-hash values at heights a > w are never queried by the height-w root, so the shifted form there is conventional; sharpness is shown for dropping either shift entirely, at z = w = 1.",
+  "novelty": "Crowding check 2026-12-20: GitHub search on MuncleUscles/pq-theory (open and closed) for graft returned 0, merkleRoot and PerfectMerkleTree returned only our extractor #2623 (open), root leaf-support #2432 and sibling/authPath #2342 (both closed); hypertree returned index-arithmetic and QROM unforgeability pieces (#1772/#2064 closed, #72 credited), none stating a root composition law. Local novelty index (docs=752): graft 0 hits, merkleRoot only our two earlier pieces and unrelated verified-ethereum work. Upstream VCVio proves only the one-step recursion merkleRoot_zero/merkleRoot_succ; the two-height grafting equation, the shifted-address form, and the forced-shift counterexamples are new here. This is the layer-composition law a hypertree binding/unforgeability reduction consumes, distinct from root support, extractor success, and index coordinates.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio PerfectMerkleTree.merkleRoot_zero / merkleRoot_succ (pinned 27feb655)",
+      "relationship": "One-step recursion for subtree roots only. No two-height composition: nothing upstream identifies a height-(z+w) root with a height-w root over height-z block roots, nor characterizes the addressing the upper tree must use. This result is that exact grafting law plus forced-shift sharpness."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2623 perfect Merkle collision extractor exact frontier (ours, in judging)",
+      "relationship": "Classifies when findCollision succeeds against the honest opening. Different mechanism: extraction success, not root composition across heights; no grafting equation or addressing shift is stated there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PR #2432 perfect Merkle root leaf-support frontier (ours, merit-rejected)",
+      "relationship": "Classified which leaf positions can influence merkleRoot. This result does not restate support: it is the hypertree layer-composition identity and the exactness of the shifted addressing, a different frontier on the same pinned root."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PRs #1772/#2064 XMSS^MT hypertree index exact frontier",
+      "relationship": "Global hypertree index arithmetic over an EthLib leaf counter: layer digits, subtree blocks, carry and capacity. No Merkle root values are composed there; this result is about root equality under shifted node addressing in pinned VCVio."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2595 pinned VCVio Merkle recovery exact frontier",
+      "relationship": "Half-preimage recovery support and resolver stability over MerkleTreeExtractor in a different VCVio module. It does not mention merkleRoot grafting or layer composition; the objects and frontier here are disjoint."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched GitHub issues/PRs (open and closed) on MuncleUscles/pq-theory for graft (0), merkleRoot/PerfectMerkleTree (only #2623/#2432/#2342), hypertree (index/QROM pieces, read #1772/#2064 bodies) and open merkle PRs (read closest #2595/#2247 bodies, both disjoint mechanisms); local novelty index over merged artifacts/submissions/candidates/bricks (graft 0). Read the pinned NatIndexed source: upstream has only the one-step root recursion, so formulated and proved the exact grafting law with forced-shift counterexamples.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 in pq-theory open-policy.json libraries.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean",
+        "relationship": "Pinned upstream declarations this result is about.",
+        "title": "Perfect Merkle trees with heap-style natural-number addressing (PerfectMerkleTree.merkleRoot)"
+      },
+      {
+        "authors": [
+          "NIST"
+        ],
+        "priority_evidence": "Published 2024, predates this submission.",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "relationship": "XMSS/XMSS^MT hypertree specification whose layer composition PerfectMerkleTree formalizes.",
+        "title": "FIPS 205 Stateless Hash-Based Digital Signature Standard"
+      }
+    ]
+  },
+  "research_direction": "Summit T1 leanXMSS QROM ladder: exact hypertree layer-composition (grafting) law for the pinned VCVio perfect-tree Merkle root.",
+  "schema_version": 3,
+  "title": "Summit T1: perfect Merkle grafting exact frontier - height z+w root is height w root over block roots exactly under shifted addressing"
+}
