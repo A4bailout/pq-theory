@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: quadratic-character shift-correlation frontier at |F|=625, spectrum {624,-1} and exact energy 390000 (formal)",
       "targets": "Semiring.toNonAssocSemiring CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield DFunLike.coe CommRing.toCommMonoid Field.toCommRing CommSemiring.toCommMonoidWithZero MulChar.instFunLike Distrib.toAdd MulZeroClass.toZero",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2652-d0acb0909bc7-e0d3c74d1f3b.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T14:17:18.061Z",
+      "updatedAt": "2026-12-20T14:17:22.395Z",
       "commentId": 7880150007,
       "githubAuthorId": 279907293,
       "prCreatedAt": "2026-12-20T04:01:14Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:17:22.395Z"
     },
     {
       "id": "pr-2655-157507f7f2f6-25094187b496",
