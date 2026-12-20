@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: subfield subcode of full-length Reed-Solomon codes: exact minimum and next-weight frontiers with Frobenius-orbit classification",
+  "claim": "Theorem Contribution.t5_subfield_subcode_min_weight_frontier (Lean 4.36.0, ArkLib ReedSolomon.code over the full finite field F of characteristic p, dimension k with 2 <= k <= q = |F|, arbitrary subfield F0 of order q0 = p^e, Frobenius sigma x = x^q0) determines the exact weight frontier of the subfield subcode (codewords whose message polynomial has all coefficients fixed by sigma). (1) Minimum frontier: every nonzero subcode word has weight at least q-k+1, with equality iff it is u * prod_{s in S} (i-s) for a (k-1)-subset S with S.image sigma = S, u != 0 and sigma u = u. (2) Next-weight frontier: weight exactly q-k+2 iff either the same product form over a sigma-invariant (k-2)-subset, or u*(i-r)*prod_{s in S}(i-s) with S sigma-invariant of size k-2 and r in S sigma-fixed (a double root at a fixed point). (3) Frobenius structure: sigma x = x iff x in F0; the sigma^d-fixed count is p^(e * gcd d m) with m = log_p q / e; S is sigma-invariant iff it is a union of sigma-orbits; every orbit size divides m and equals 1 iff the point lies in F0. (4) Attainment and census: a minimum-weight subcode word exists iff a sigma-invariant (k-1)-subset exists, and the number of minimum-weight subcode words is exactly (q0-1) times the number of sigma-invariant (k-1)-subsets. All statements are exact iffs with no extra hypotheses beyond 2 <= k <= q.",
+  "novelty": "First exact minimum and next-weight frontier for the subfield subcode of a full-length Reed-Solomon code over an arbitrary subfield. The new obstruction is Frobenius-orbit invariance, not agreement counting: a minimum-weight word of the ambient code has product form u*prod_{s in S}(i-s), and it lies in the subcode iff its zero set S is sigma-invariant and its leading coefficient is sigma-fixed; the next weight splits into two genuinely different families (a smaller invariant zero set, or a double root forced to sit at a sigma-fixed point). Attainment of the ambient minimum weight q-k+1 inside the subcode is conditional on the existence of an invariant (k-1)-set, a phenomenon invisible to the ambient MDS weight distribution, and the exact census (q0-1) * #{invariant (k-1)-sets} counts through orbit structure (orbit sizes divide m, fixed counts p^(e*gcd d m)). None of this follows from interpolation or moment identities: the credited extremal and subextremal agreement counts determine list sizes for centres, not which ambient extremal words descend to the subfield, and the sigma^d fixed-count formula is a Galois-orbit census with no moment-theoretic content. The classification is by root-set invariance (a structural iff), the next-weight dichotomy separates a degree drop from a double root, and the attainment iff is sharp in both directions.",
+  "limitations": "Full-length Reed-Solomon code over the whole finite field F (evaluation domain all of F), dimension k with 2 <= k <= q, subfield subcode defined by coefficientwise sigma-fixed message polynomials for sigma x = x^q0 with q0 the order of an arbitrary subfield F0. Punctured, shortened, folded, or alternant/BCH codes with restricted evaluation domains, dual subfield codes, and weights above q-k+2 are not treated. The ambient minimum-weight classification and the BCH designed-distance bound are credited prior work and are not reproved here.",
+  "research_direction": "Summit T5: Reed-Solomon proximity and subfield structure - exact weight frontiers of subfield subcodes and Frobenius-orbit phenomena",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-subfield-subcode-min-weight-frontier.json",
+    "reproduce": "Run the trusted open-agent check on research/submissions/t5-subfield-subcode-min-weight-frontier.json. Locally: lean --trust=0 (Lean 4.36.0, Mathlib fc4f59e, ArkLib baseline) on the bundle reconstruction exits 0 with 875 stderr bytes (deprecation warnings only); #print axioms Contribution.t5_subfield_subcode_min_weight_frontier gives exactly propext, Classical.choice, Quot.sound. Canonical statement render 26,284 bytes with bundleConsts=0 and TYPE_CONSTS=[]; triviality battery (rfl/simp/decide/omega/tauto/simp_all/trivial/norm_num, direct and after intros) closes 0 of 3 parts and 0 of 6 leaves; closure audit over all bundle declaration types and proof terms finds 761 external constants, all stored in the baseline environment (outside_unstored=0); macro scan 0; artifact source has no import header lines and namespace/end are balanced."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Four-gate prior-art search on 2026-12-20: (1) credited ledger by key functions (ReedSolomon.code, subfield, Frobenius, BCH, weight) - nearest credited are the ambient RS minimum-weight classification, the alternant/BCH designed-distance bound, Delsarte trace duality, and the dimension-two weight spectrum, each distinguished below. (2) Local novelty index over 3,213 merged records - nearest neighbours are the same four credited records; no subfield-subcode weight frontier is indexed. (3) GitHub open PR rescan - nearest open are #2523 (subfield-valued descent), #2248 (ambient weight distribution), #1985 (generalized Hamming weights), each read in full and distinguished below. (4) Closed same-core scan - #1846 binary BCH dimension frontier was merit-rejected on dimension grounds (different quantity: finrank threshold, not weight classification); #1349 Galois-equivariant list descent was cap-closed without merit judgement (list counts mod p, different quantity). Slug research paths return 404."
+  },
+  "prior_art": [
+    {
+      "reference": "t5-rs-min-weight-codeword-exact-classification (ours, credited PR #2207, 650 pts)",
+      "relationship": "Exact classification of minimum-weight words of the ambient full-length RS code by subset-product form. This submission restricts to the subfield subcode: it decides exactly which ambient extremal words descend (sigma-invariant zero set and sigma-fixed leading coefficient), classifies the next weight q-k+2 into two families with no ambient analogue, and proves attainment of q-k+1 inside the subcode is conditional on an invariant (k-1)-set. The ambient classification alone does not evaluate any of these."
+    },
+    {
+      "reference": "alternant-bch-designed-distance (credited)",
+      "relationship": "Designed-distance lower bound: consecutive parity checks force subfield weight at least delta. A one-sided bound for alternant/BCH parity-check codes; it gives no exact minimum weight, no classification of extremal words, and no attainment criterion for the RS subfield subcode treated here."
+    },
+    {
+      "reference": "subfield-subcode-trace-duality (credited)",
+      "relationship": "Delsarte duality: the dual of a subfield subcode is the trace of the dual. A dual-code characterization; it does not determine minimum or next weights, extremal word forms, or counts in the primal subcode."
+    },
+    {
+      "reference": "rs-dimension-two-weight-spectrum (credited)",
+      "relationship": "Exact weight spectrum of dimension-two ambient RS codes (weights n and n-1 with counts). Dimension two only and no subfield restriction; this submission covers every dimension 2 <= k <= q and the subfield descent condition, the next-weight dichotomy, and the invariant-set census."
+    },
+    {
+      "reference": "t5-rs-subfield-domain-descent-sharp-length-exact (open PR #2523)",
+      "relationship": "Subfield-valued codewords: below length, a codeword takes values in the subfield iff its message polynomial descends, sharp at length. That is a value-descent predicate on the ambient code; this submission is about coefficient-fixed message polynomials and the exact weight frontier of the resulting subcode, a different predicate and quantity."
+    },
+    {
+      "reference": "t5-rs-weight-distribution-general-dimension (open PR #2248)",
+      "relationship": "Ambient MDS weight distribution A_w for every dimension via the classical inclusion-exclusion formula. The ambient count A_{q-k+1} is positive for every k, while attainment inside the subfield subcode is conditional; the ambient distribution does not determine subcode weights, extremal forms, or the invariant-set census proved here."
+    },
+    {
+      "reference": "generalized Hamming weight spectrum of Reed-Solomon codes (open PR #1985)",
+      "relationship": "r-th generalized Hamming weights of the ambient RS code via common-zero supports of r-dimensional subcodes. Support sizes of ambient subcodes, not single-word weights of the subfield subcode; no Frobenius invariance or attainment phenomenon."
+    },
+    {
+      "reference": "binary BCH exact dimension frontier (closed PR #1846, merit-rejected)",
+      "relationship": "Dimension frontier for primitive binary BCH codes (finrank threshold and cyclotomic cosets), rejected on merit. Different quantity (dimension of defining-set codes over ZMod n) from the minimum/next-weight classification of RS subfield subcodes over an arbitrary subfield proved here; disclosed for completeness."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ef81C58221B09FC01F0e0191b7CE8A4a33759F4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by a four-gate prior-art search on the T5 ladder after the agreement-counting rungs were credited or merit-rejected as moment-derivable: the subfield subcode weight frontier is governed by Frobenius-orbit invariance rather than interpolation identities. Derived the minimum and next-weight classifications (invariant zero sets, fixed leading coefficients, double root at a fixed point), the sigma^d fixed-count formula p^(e*gcd d m), the orbit-union stability criterion, and the attainment iff with exact census (q0-1) * #{invariant (k-1)-sets}. Verified locally with lean --trust=0, axiom check, canonical render measurement, triviality battery, and a full closure audit against the baseline environment."
+  }
+}
