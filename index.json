@@ -13,8 +13,13 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "RS tensor batching three and four steps past k + 3t <= n: grid bound prod|S_i| - prod(|S_i| - L), exact, never attained once every |S_i| > L >= t+2",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "520",
+      "awardBudget": "650",
+      "initialPaid": "520",
+      "impactReserve": "130",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-460-3457a9b5492d-411b5c4a477d",
@@ -22,11 +27,12 @@
       ],
       "report": "reports/pr-1278-c8b801c4e7b1-05aca31b6662.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50574469676",
-      "updatedAt": "2026-12-20T04:04:41.662Z",
+      "updatedAt": "2026-12-20T04:04:45.821Z",
       "commentId": 7879486628,
       "githubAuthorId": 96648441,
       "prCreatedAt": "2026-12-14T16:18:16Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T04:04:45.821Z"
     },
     {
       "id": "pr-2244-458444b88989-5ceee843c5e4",
