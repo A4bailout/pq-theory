@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1: Merkle level-root binding exact frontier - equal roots force equal levels or a pair-hash collision, root injective iff pair hash injective",
       "targets": "MerkleTree.rootOfLevel lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2821-354c237df03f-0029f5b14a2d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50680150391",
-      "updatedAt": "2026-12-20T22:02:23.058Z",
+      "updatedAt": "2026-12-20T22:02:27.856Z",
       "commentId": 7886829291,
       "githubAuthorId": 322333115,
       "prCreatedAt": "2026-12-20T12:36:48Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T22:02:27.856Z"
     },
     {
       "id": "pr-2594-68f28349e919-e42699fc3d6c",
