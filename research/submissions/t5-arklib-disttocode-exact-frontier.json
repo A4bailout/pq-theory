@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib distToCode exact frontier - top iff no other codeword, attainment, sublevel iff, antitone, Hamming bridge",
+  "claim": "Anchored on pinned ArkLib@08dd9464 Code.distToCode and Code.possibleDistsToCode (ArkLib/Data/CodingTheory/Basic/Distance.lean), the general-distance generalisation of the pinned Code.distFromCode: distToCode w C df h is the WithTop minimum of the possible distances df w c over codewords c != w. Root theorem Contribution.dist_to_code_exact_frontier proves jointly for every received word w, code C, distance function df into a linear order, and finiteness proof h: (1) distToCode = top iff C is contained in {w}, i.e. no other codeword exists; (2) distToCode = d iff d is attained by some other codeword and d is below every possible distance; (3) distToCode <= t iff some other codeword is within t; (4) distToCode < t iff some other codeword is strictly within t; (5) enlarging the code can only decrease distToCode; and (6) for Hamming distance, off the code distToCode equals the pinned Code.distFromCode exactly, while on the code distFromCode collapses to 0 and distToCode is top iff C = {w}, retaining the distance to the nearest other codeword. This is the exact frontier specification of the pinned decoding-radius quantity used by the T5 proximity and list-decoding ladder.",
+  "novelty": "The pinned library defines distToCode and proves only its nonempty min' form (distToCode_of_nonempty); quoted searches for distToCode and possibleDistsToCode on the pq-theory ledger return 0 PRs. New content is the complete exact specification: top-value iff, attainment iff, both sublevel characterisations, code-enlargement antitonicity, and the exact Hamming bridge to Code.distFromCode including the on-code collapse dichotomy, none of which is stated upstream or on the ledger. Distinct from the merged minRelHammingDistCode frontier (minimum relative distance between distinct codewords of one code) and from uniqueDecodingRadius work (half the minimum distance): here the received word is excluded and the distance function is arbitrary.",
+  "prior_art": [
+    {
+      "reference": "ArkLib/Data/CodingTheory/Basic/Distance.lean (Verified-zkEVM/ArkLib@08dd9464)",
+      "relationship": "Upstream pinned definitions Code.distToCode, Code.possibleDistsToCode, Code.distFromCode and the single nonempty-form lemma distToCode_of_nonempty supply the anchored vocabulary; the exact frontier specification is new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2544",
+      "relationship": "Merged minRelHammingDistCode exact frontier: minimum relative Hamming distance between distinct codewords inside one code. Different quantity: distToCode measures a received word to the nearest other codeword under an arbitrary distance function, with top/attainment/sublevel/antitone laws and the distFromCode bridge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2475",
+      "relationship": "Closed uniqueDecodingRadius frontier (half minimum distance). Different quantity and no received-word exclusion, arbitrary distance function, or distFromCode collapse dichotomy."
+    }
+  ],
+  "research_direction": "Summit T5 ArkLib Code.distToCode exact frontier: top iff, attainment, sublevel iff, antitonicity, and Hamming bridge to Code.distFromCode.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/commit/08dd9464aa25b80202f3877103676d59f24aa013",
+        "title": "ArkLib Code.distToCode / Code.possibleDistsToCode / Code.distFromCode (ArkLib/Data/CodingTheory/Basic/Distance.lean)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines the pinned general-distance-to-code quantity specified exactly in the claim.",
+        "priority_evidence": "Pinned Policy v7 library commit cited in the claim text."
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-20: GitHub PR searches on MuncleUscles/pq-theory - distToCode 0, possibleDistsToCode 0; nearest merged #2544 minRelHammingDistCode and closed #2475 uniqueDecodingRadius distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-disttocode-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact-frontier formulation, Lean 4.36 proof over pinned ArkLib declarations, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Exact specification of the pinned distToCode quantity only; it proves no list-decoding, proximity-gap, or correlated-agreement bound, and the finiteness hypothesis h is retained as in the pinned definition. Stub-verified locally against verbatim same-signature ArkLib declarations and Mathlib@fc4f59e5 (Lean 4.36.0 --trust=0 -DwarningAsError, axioms propext/Classical.choice/Quot.sound); real-import compile against the pinned ArkLib build remains to be confirmed by preflight/hosted Lean."
+}
