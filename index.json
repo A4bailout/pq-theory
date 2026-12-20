@@ -21,13 +21,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-2740-a13fee3f7ced-b0e34dd063c6",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-2208-cd4fdfdc77c1-18873c73b7d2",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure is demonstrated in the verified downstream proof. In graded_aux, the dependency's moment-distance law supplies the exact-distance-e case. In result, that law establishes the reverse equality implication, while the dependency's sharpness clause supplies the threshold-failure witness. These are mathematically consequential components, not citations or imports; replacing them would require establishing their mathematical content. Band 3 is not warranted because the downstream maximum bound and forward equality classification require a new puncture/s",
+            "reason_hash": "ee5c5ed098d16bc536513162bb3290ed8c5f41f28ce7be920c8486465d3b8f8e"
+          }
+        ],
+        "reason": "Award two bands for one substantive dependency, without separately rewarding its multiple uses. The downstream result extends the earlier exact-distance law to a maximum over a distance-at-least class, supporting a genuine extension rather than duplication or artificial splitting. The supplied evidence shows no circular attribution. The allocation transfers 62 points from the existing 95-point reserve; the remaining 33 return to the downstream contributor. The upfront payout remains unchanged, with no extra issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-2208-cd4fdfdc77c1-18873c73b7d2"
       ],
       "report": "reports/pr-2740-a13fee3f7ced-b0e34dd063c6.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T20:23:02.860Z",
+      "updatedAt": "2026-12-20T20:23:08.217Z",
       "commentId": 7893373258,
       "githubAuthorId": 156547735,
       "prCreatedAt": "2026-12-20T07:45:20Z",
