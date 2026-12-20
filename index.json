@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: ArkLib binary trace quotient agrees with modified power word at exactly half the field iff parameter is 1",
       "targets": "NPow.toPow Monoid.toNPow Polynomial.eval CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Polynomial.binaryTraceQuotient ReedSolomon.Binary.modifiedPowerWord Polynomial.binaryTraceTopDegree AddMonoidWithOne.toOne",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2384-3944bad96e2e-eff219fa7361.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50669366477",
-      "updatedAt": "2026-12-20T21:11:52.340Z",
+      "updatedAt": "2026-12-20T21:11:56.746Z",
       "commentId": 7894253385,
       "githubAuthorId": 283518542,
       "prCreatedAt": "2026-12-19T09:51:52Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T21:11:56.746Z"
     },
     {
       "id": "pr-2805-739662bb81fe-9b80c9684be8",
