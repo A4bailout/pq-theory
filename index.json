@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: ArkLib divergence of sets exact frontier - least bounding radius, union law, vanishing and saturation iff",
       "targets": "Preorder.toLE PartialOrder.toPreorder SemilatticeInf.toPartialOrder Lattice.toSemilatticeInf DistribLattice.toLattice DivergenceOfSets.divergence Max.max SemilatticeSup.toMax Lattice.toSemilatticeSup MulZeroClass.toZero",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2747-9ff052a9eb0b-21d43846a1a6.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T17:52:49.213Z",
+      "updatedAt": "2026-12-20T17:52:54.332Z",
       "commentId": 7883178967,
       "githubAuthorId": 139956431,
       "prCreatedAt": "2026-12-20T08:12:56Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T17:52:54.332Z"
     },
     {
       "id": "pr-2746-5d337094a325-ca0b6c2cd53b",
