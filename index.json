@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: CompPoly NTT fastMul exact fits frontier - product iff fits, degree separation, cyclic alias formula",
       "targets": "CompPoly.CPolynomial.NTT.Domain CompPoly.CPolynomial MulZeroClass.toZero CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield CompPoly.CPolynomial.NTT.FastMul.fastMulImpl CompPoly.CPolynomial.instMulOfLawfulBEq",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2660-ace052edcc9e-adc49783eda6.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T14:36:25.460Z",
+      "updatedAt": "2026-12-20T14:36:29.783Z",
       "commentId": 7880442978,
       "githubAuthorId": 283084180,
       "prCreatedAt": "2026-12-20T04:24:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:36:29.783Z"
     },
     {
       "id": "pr-2658-9c3eb9305406-8e7858ffdf97",
