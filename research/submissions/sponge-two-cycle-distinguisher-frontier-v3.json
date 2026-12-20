@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact 2-cycle (mutual-swap) sponge permutation distinguisher frontier",
+  "claim": "Summit T2.5 sponge permutation distinguisher frontier in core Lean 4.36 (imports: []). Formalizes the non-adaptive 2-cycle (mutual-swap) distinguisher testing whether a q-query transcript contains a distinct queried pair (x_i, x_j) with O(x_i) = x_j and O(x_j) = x_i, comparing an ideal N-state sponge permutation (e.g. Keccak-f[1600], N = 2^1600) against a uniform random function. SpongeTwoCycleDistinguisher.result proves: (1) exact non-underflowing recurrences M(N,q+1) + q*M(N-2,q-1) = (N-q)*M(N,q) and R(N,q+1) + q*R(N,q-1) = N*R(N,q) for 1 <= q < N, where M(N,q) and R(N,q) count 2-cycle-free transcripts; (2) universal upper bounds M(N,q) <= fall(N,q), R(N,q) <= N^q and sharp support thresholds M(N,q) < fall(N,q) <-> 2 <= q <= N and R(N,q) < N^q <-> 2 <= q; (3) universal Bonferroni order-1 upper bounds 2*(fall(N,q) - M(N,q)) <= q*(q-1)*fall(N-2,q-2) and 2*(N^q - R(N,q)) <= q*(q-1)*N^(q-2), plus the exact order-2 Bonferroni lower bound 4*q*(q-1)*fall(N-2,q-2) <= 8*(fall(N,q) - M(N,q)) + q*(q-1)*(q-2)*(q-3)*fall(N-4,q-4); (4) exact blindness for q <= 1 (M*N^q = R*fall) and exact closed-form low-query advantages R(N,2)*fall(N,2) = M(N,2)*N^2 + N and R(N,3)*fall(N,3) = M(N,3)*N^3 + 3*N^2*(N-2); (5) strict permutation-vs-function distinguishing advantage M(N,q)*N^q < R(N,q)*fall(N,q) across the entire algebraic regime N*(q-2)*(q-3) < 4*(N-2)*(N-3) and the full cryptographic/birthday regime q >= 2, q^2 <= N (covering Keccak-f[1600] up to q <= 2^800); (6) exact finite-state sign reversal at (N,q) = (5,5): M(5,5) = 75, fall(5,5) = 120, R(5,5) = 1950, 5^5 = 3125, with R(5,5)*fall(5,5) = 234,000 < 234,375 = M(5,5)*5^5, separating 2-cycle distinguishers from 1-cycle derangement distinguishers.",
+  "novelty": "Merged Summit T2.5 PR #1533 (sponge-permutation-derangement-distinguisher-frontier) characterizes the 1-cycle fixed-point (derangement) distinguisher on ideal sponge permutations vs random functions, where the permutation-advantage inequality holds monotonically across query counts. No merged or open pq-theory submission formalizes the degree-2 mutual-swap (2-cycle) distinguisher. This establishes the exact coupled recurrences M(N,q) and R(N,q) (where M couples across both state size N-2 and query count q-1), proves universal order-1 and order-2 Bonferroni sandwich inequalities by pure Nat induction, proves strict distinguishing advantage throughout the entire birthday/cryptographic regime q^2 <= N, and uncovers the genuine finite-state sign reversal at (N,q) = (5,5) where the random function has strictly higher 2-cycle avoidance probability than the permutation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-permutation-derangement-distinguisher-frontier.json",
+      "relationship": "Establishes the 1-cycle fixed-point (derangement) sponge permutation distinguisher frontier (PR #1533); this establishes the exact degree-2 mutual-swap (2-cycle) companion frontier, coupled recurrences, Bonferroni sandwich bounds, birthday-regime strict advantage, and the (5,5) sign reversal."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact 2-cycle (mutual-swap) sponge permutation distinguisher frontier, Bonferroni bounds, and (5,5) sign reversal.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the exact coupled recurrence M(N,q+1) + q*M(N-2,q-1) = (N-q)*M(N,q) for 2-cycle-free injective transcripts and R(N,q+1) + q*R(N,q-1) = N*R(N,q) for random functions, discovered the strict inductive non-underflow invariant (N-1)*M(N-2,q) < M(N,q+1), proved universal order-1/order-2 Bonferroni bounds yielding strict advantage throughout q^2 <= N, identified the unique small-state sign reversal at (N,q) = (5,5), and formally verified all results in core Lean 4.36.0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-two-cycle-distinguisher-frontier-v3.json",
+    "reproduce": "Run Policy v7 verifier on SpongeTwoCycleDistinguisher.result (core Lean 4.36.0, imports: [], zero native_decide/sorry)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD91053D00d3838495d417C731Fed619428CEb5BE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Theorem discovery, coupled-recurrence and Bonferroni induction proofs, and core Lean 4.36.0 formalization with AI assistance."
+  },
+  "limitations": "Self-contained core-only Lean 4.36.0 formalization (imports: []) for non-adaptive q-query transcripts on an ideal N-state permutation vs uniform random function. Adaptive multi-round sponge queries, higher k-cycle (k >= 3) distinguishers, and exact characterization of all sign-reversal pairs beyond (5,5) remain for future work."
+}
