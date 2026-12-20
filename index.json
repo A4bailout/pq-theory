@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T2: exact XL/Macaulay linearization threshold of the Keccak chi row - degree 2 non-unique, degree 3 unique (formal)",
       "targets": "NPow.toPow Monoid.toNPow Distrib.toAdd CommSemiring.toSemiring CommRing.toCommSemiring Distrib.toMul AddMonoidWithOne.toOne AddGroupWithOne.toAddMonoidWithOne Ring.toAddGroupWithOne CommRing.toRing VCVio.Algorithms.Keccak.shake256 lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2672-f1710339b1af-3807e02017e4.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50628685467",
-      "updatedAt": "2026-12-20T15:49:23.675Z",
+      "updatedAt": "2026-12-20T15:49:30.165Z",
       "commentId": 7889207439,
       "githubAuthorId": 280342291,
       "prCreatedAt": "2026-12-20T04:50:43Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T15:49:30.165Z"
     },
     {
       "id": "pr-2703-445a6329d7f0-be1808667f75",
