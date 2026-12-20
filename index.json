@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: dual of pinned ArkLib grsCode for arbitrary multipliers incl. zeros, exact nodalWeight parametrization",
       "targets": "Function.Embedding CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Pi.addCommMonoid Semiring.toAddCommMonoid Pi.Function.module Semiring.toModule SetLike.instMembership Submodule.setLike ReedSolomon.grsCode Distrib.toMul",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2706-1bb23a50ba60-4645fce3a442.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50628685467",
-      "updatedAt": "2026-12-20T16:29:48.088Z",
+      "updatedAt": "2026-12-20T16:29:52.837Z",
       "commentId": 7881670593,
       "githubAuthorId": 283518266,
       "prCreatedAt": "2026-12-20T06:09:31Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T16:29:52.837Z"
     },
     {
       "id": "pr-2713-48566a1e4f6d-08af20ee9f9d",
