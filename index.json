@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: Reed-Solomon bounded-distance miscorrection onset shell exact - none below d-t, C(n,k-1)(q-1)C(d,t) at d-t, classified (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2613-839d4f23e6b8-525c2ccc9b33.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50615539137",
-      "updatedAt": "2026-12-20T12:06:02.841Z",
+      "updatedAt": "2026-12-20T12:06:07.017Z",
       "commentId": 7876873364,
       "githubAuthorId": 282222864,
       "prCreatedAt": "2026-12-19T23:41:53Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T12:06:07.017Z"
     },
     {
       "id": "pr-2598-07dbbe6f6271-4968a2d99904",
