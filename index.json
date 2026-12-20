@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: dimension-one Reed-Solomon correlated agreement plateau: at most n-a+2 close seeds for 2a < n <= 3a-3, attained, 2a+2 at n = 3a-2 (formal)",
-      "status": "registration-pending",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-2211-c11064c699f3-3384538dbf0a"
+      ],
       "report": "reports/pr-2510-b2bdaf335121-6ce37ea63904.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50579623762",
-      "updatedAt": "2026-12-20T06:10:36.747Z",
+      "updatedAt": "2026-12-20T06:10:41.568Z",
       "commentId": 7869249295,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-19T14:57:50Z",
