@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1.1: compressed-oracle database population census exact frontier - collision-free subcensus, P_t support count, equality and zero thresholds (formal)",
       "targets": "Quantum.Database Quantum.Database.size Pi.instFintype NPow.toPow Monoid.toNPow Quantum.Database.CollisionFree Quantum.Database.values lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2645-26c1eb945189-c1113a6f8645.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T13:56:15.433Z",
+      "updatedAt": "2026-12-20T13:56:19.736Z",
       "commentId": 7879778126,
       "githubAuthorId": 282220552,
       "prCreatedAt": "2026-12-20T03:30:31Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T13:56:19.736Z"
     },
     {
       "id": "pr-2644-24d673400c1d-41f9f2690b61",
