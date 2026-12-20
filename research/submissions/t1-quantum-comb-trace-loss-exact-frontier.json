@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: quantum-comb trace-loss exact frontier, per-slot loss telescopes, final trace iff every slot preserves",
+  "claim": "QuantumCombTraceLoss.main, Lean 4.36, import VCVio.Quantum.Oracle.Comb (VCVio@27feb655). For every finite memory type M, output type alpha, slot count q, fixed-slot query comb c : Quantum.QuantumComb M alpha q and arbitrary query step Q : Quantum.SubInstrument M M Unit, writing T i for the real trace of c.stateAfterStep Q i: (1) T 0 equals the initial trace; (2) for every slot i : Fin q, T i.succ is at most T i.castSucc, with equality iff Q preserves the trace of the substate presented at slot i; (3) exact telescoping, initial trace minus T (Fin.last q) equals the sum over i : Fin q of the per-slot losses T i.castSucc - T i.succ; (4) T (Fin.last q) equals the initial trace iff every slot preserves trace; (5) if Q is lossless then T i equals the initial trace for every i : Fin (q+1); (6) for every measurable-space structure on alpha, the total outcome mass of c.run Q on c.init is exactly ENNReal.ofReal of T (Fin.last q). No other hypotheses: Q may lose trace arbitrarily.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-19) returns 0 PRs for QuantumComb, 0 for stateAfterStep, 0 for quantum comb and 0 for outcomeMeasure_run; local novelty index likewise 0 for QuantumComb, stateAfterStep and trace-loss. Pinned upstream VCVio.Quantum.Oracle.Comb defines the comb, stateAfterStep and run, and proves losslessness of the body/run against a lossless query step plus the total outcome mass in that lossless case, but states nothing when the query step loses trace. The exact per-slot loss accounting here -- monotone step traces, slot equality iff the query step preserves the presented trace, telescoping total loss as the sum of slot losses, final-equals-initial iff every slot preserves, and total outcome mass equal to the final trace for arbitrary Q -- is the missing failure-mass layer for fixed-query adversaries consumed by T1 QROM arguments that compose a comb with a trace-losing oracle step.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Comb.lean",
+      "relationship": "Pinned upstream: defines Quantum.QuantumComb, interleave, stateAfterStep and run; proves lossless_body/lossless_run and outcomeMeasure_run_apply_univ only against a lossless query step. Present result is the complementary arbitrary-Q layer: exact per-slot trace loss, telescoping total, equality iff every slot preserves, and total outcome mass equal to the final trace."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ClassicalRead.lean",
+      "relationship": "Pinned upstream classical reads of an emulated oracle private register (projective answers, instrument, runtime read). Present result concerns fixed-slot comb adversaries and trace loss of an arbitrary query step, a different declaration family (QuantumComb.stateAfterStep/run) with no projective read."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2255",
+      "relationship": "Merged exact outcome resolution of compressed checked reads (checkedReadProjector orthogonality, commutation, completeness, faithfulness). Present result is about comb stateAfterStep traces and run outcome mass, not checked-read outcome projectors on a compressed database."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM strong unforgeability: fixed-query quantum comb adversaries, exact trace-loss accounting per query slot",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-20 before submission: local novelty index QuantumComb/stateAfterStep 0 plus GitHub issue search repo:MuncleUscles/pq-theory QuantumComb total 0; nearest neighbours distinguished in prior_art. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Comb.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-quantum-comb-trace-loss-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-quantum-comb-trace-loss-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.Quantum.Oracle.Comb']) compiles with lean --trust=0 and #print axioms QuantumCombTraceLoss.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS 2026-12-19)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact trace-loss frontier over Quantum.QuantumComb.stateAfterStep and Quantum.QuantumComb.run for an arbitrary, possibly trace-losing query step: initial-step trace equality, per-slot monotonicity with equality iff the query step preserves the presented substate trace, telescoping of total loss into per-slot losses, final-trace equality iff all slots preserve, preservation at every step for a lossless query step, and total outcome mass equal to the final trace; swept pq-theory PRs and the local novelty index for QuantumComb/stateAfterStep prior art."
+  },
+  "limitations": "Trace accounting only: the statement characterizes how much mass a comb run loses at each query slot and the resulting total outcome mass, not the outcome distribution, the post-run state, or any bound for a specific oracle; the comb steps and final instrument are lossless by the Quantum.QuantumComb structure, and all loss is charged to the query step Q."
+}
