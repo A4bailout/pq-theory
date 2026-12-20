@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "Chose possibleRelHammingDists after credited, bricks and open collision scans on the Wave 2 ArkLib pin (both declaration names 0 hits), stated the exact spectrum/cardinality/empty-dichotomy frontier, proved attainment via k-subset words, and packaged the submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xE45819947B9888B023696C915321B9370bc695e2"
+  },
+  "claim": "Lean 4.36 formalization importing the pinned ArkLib@08dd9464 ArkLib.Data.CodingTheory.Basic.RelativeDistance. For a nonempty finite coordinate type of card n and an alphabet with two distinct symbols a,b, one theorem gives the exact spectrum of the pinned Code.possibleRelHammingDists (the set of relative Hamming distances between distinct codewords, the set whose minimum is minRelHammingDistCode and which feeds proximity/list-decoding radius reasoning on Summit T5): (1) the full code attains every nonzero value of the pinned Code.relHammingDistRange, i.e. possibleRelHammingDists univ = relHammingDistRange \\ {0}, so every k/n with 1<=k<=n is realized by a pair of distinct words and no other value occurs; (2) this spectrum has exactly n elements; (3) for an arbitrary code C, possibleRelHammingDists C is empty iff C is a subsingleton (all its codewords are equal); (4) 0 is never a possible relative distance of any code. Attainment is by constant-a versus a/b words differing exactly on a chosen k-subset.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-arklib-possible-rel-hamming-dists-spectrum-exact.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/t5-arklib-possible-rel-hamming-dists-spectrum-exact.json; locally lean --trust=0 on the artifact source against an exact-signature stub of Code.possibleRelHammingDists/relHammingDistRange/relHammingDist/possibleDists (axioms propext, Classical.choice, Quot.sound)"
+  },
+  "kind": "lemma",
+  "limitations": "Spectrum statement for the pinned possible-distance set: the full-code attainment needs a nonempty coordinate type and two distinct alphabet symbols (both sharp - with one symbol or no coordinates every word is equal and the spectrum is empty by part (3)). It does not bound the spectrum of a proper subcode beyond the empty dichotomy and zero exclusion, and claims no proximity-gap or list-decoding bound.",
+  "novelty": "First declaration-level spectrum classification of Code.possibleRelHammingDists / Code.relHammingDistRange on this track (repo search for both names and the slug: 0 hits; bricks index 3717 entries generated 2026-12-20: 0 hits). Upstream ArkLib proves only that the possible distances are a finite subset of the range; it does not prove that the full code attains every nonzero range value, that the spectrum has exactly n elements, the empty-iff-subsingleton dichotomy, or the exclusion of 0. Neighbouring work treats the minimum of this set, ball volumes, or divergence between two sets, not the spectrum itself.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2544",
+      "relationship": "Open: exact frontier of Code.minRelHammingDistCode, the minimum of the possible-distance set (zero/one iff, quantization). This record classifies the whole set possibleRelHammingDists itself - full attainment of every k/n, exact cardinality n, empty iff subsingleton - not its minimum; disclosed to bound the claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2287",
+      "relationship": "Closed unmerged: Hamming ball volume hammingBallVolume exact frontier. Volume counting over shells, a different declaration and object; no possible-distance spectrum statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2402",
+      "relationship": "Closed unmerged: DivergenceOfSets.divergence exact frontier (maximum distance from one set to another). Two-set divergence, not the within-code possible-distance spectrum or its attainment/cardinality."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/Basic/RelativeDistance.lean",
+      "relationship": "Upstream lemmas possibleRelHammingDists_subset_relHammingDistRange and finite_possibleRelHammingDists give only inclusion and finiteness; the attainment equality, cardinality, empty dichotomy and zero exclusion proved here are not upstream."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Wave 2 pin ArkLib@08dd9464 restack: prior pq-theory submission #1993 invalidated because EthLib left the pinned stack; rescanned T1/T2/T5 declaration surface and open/credited families 2026-12-20, Code.possibleRelHammingDists and Code.relHammingDistRange zero hits in repo search and bricks.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "priority_evidence": "ArkLib pin 08dd9464 predates this submission; the spectrum equality, cardinality and dichotomy are original to this record.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/RelativeDistance.lean",
+        "relationship": "Code.possibleRelHammingDists, Code.relHammingDistRange, Code.relHammingDist and Code.possibleDists definitions proved over directly by import; no transcription.",
+        "title": "ArkLib Data.CodingTheory.Basic.RelativeDistance at 08dd9464"
+      }
+    ]
+  },
+  "research_direction": "Summit T5 proximity/list decoding: exact possible relative-distance spectrum of a code over pinned ArkLib.",
+  "schema_version": 3,
+  "title": "Summit T5: ArkLib possibleRelHammingDists exact spectrum - full code attains every k/n (1<=k<=n), n values, empty iff subsingleton (formal)"
+}
