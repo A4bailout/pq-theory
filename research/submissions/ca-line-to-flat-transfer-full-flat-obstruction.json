@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: affine-flat CA of every module code is the line CA or 1, and equals it under < q²+q+1 agreement sets; Hamming code: line CA 0, plane CA 1",
+  "claim": "Proves `CaFlat.ca_line_to_flat_transfer_and_full_flat_obstruction` over ArkLib's `caError` (ProximityGap/Errors.lean, pin ArkLib@08dd9464) with `AffineLineGenerator`, `AffineSpaceGenerator F s` and `univariatePowersGenerator F ℓ`. (A) For every module code `MC` (a submodule of `ι → A`, any `F`-module alphabet) over a finite field `F`, `q = |F|`, radii `δ_int ≤ δ_fld` and every dimension `s ≥ 1`: if every stack `U` of `s + 1` words that is not jointly `δ_int`-close has a `δ_fld`-far point on its affine flat `x ↦ U 0 + Σ xᵢ U(i+1)`, then `caError(space_s, MC, δ_fld, δ_int) = caError(line, MC, δ_fld, δ_int)` exactly. Otherwise some non-jointly-close flat is entirely close and `caError(space_s) = 1`, so `caError(space_s) ∈ {caError(line), 1}`. (A') The same equality holds for every `s ≥ 1`, with no far-point hypothesis, if there are fewer than `q² + q + 1` admissible agreement sets (`T` with `|T| ≥ (1 − δ_int)·n`; e.g. `n ≤ q` at radius `≤ 2/n`, or `n^e < q²`). In Lean (A) and (A') are one conjunct whose hypothesis is their disjunction. (A') rests on a Helly-type lemma (`CaHelly.helly`): with fewer than `q² + q + 1` agreement sets, a stack whose span is pairwise jointly close is jointly close (induction on rows over the `q² + q + 1` hyperplanes of the span through a codimension-3 subspace, indexed by `PG(2,q)`). If `caError(line) < 1`, a fully close flat is pairwise jointly close, so the exception in (A) cannot occur. (B) Both cases occur, even below the minimum distance. Projective Hamming code over every finite field `F`: coordinates `(F × F) ⊕ (F ⊕ Unit)`, columns `(1,a,b)`, `(0,1,c)`, `(0,0,1)`, `C = {u | Σ uᵢ colᵢ = 0}`, `n = q² + q + 1`, radius `δ = 2/n`. Then `Code.dist C = 3`, `caError(line) = 0`, `caError(space_s)` is `0` for `s ≤ 1` and `1` for every `s ≥ 2`, and `caError(univariatePowersGenerator F ℓ)` is `0` for `ℓ ≤ 1` and `1` for every `ℓ ≥ 2`. Proof of (A): lower bound by padding a pair with zero rows (`q^(s−1)` space seeds above each line seed). Upper bound in the projective completion of the flat: a far direction makes each of the `q^(s−1)` parallel lines a non-jointly-close pair with at most `q·ε_line` close points; if every direction is close, each line through a far point `p` has at most `q·ε_line − 1` close points besides `p` (scale invariance in a submodule, `t ↦ t⁻¹`), so `(q − 1)·#close + (q^s − 1) ≤ (q^s − 1)·q·ε_line`, hence `#close ≤ q^s·ε_line`. (B): covering radius one makes any two rows jointly 2-close; the unit vectors at `(1,0,0)`, `(0,1,0)`, `(0,0,1)` are not jointly 2-close (rank 3 > 2) while all their combinations are close. Axiom-clean (propext, Classical.choice, Quot.sound).",
+  "novelty": "ArkLib defines `caError` for arbitrary generators but relates affine spaces to lines only for Reed–Solomon codes (BCIKS20 `caError_affineSpace_le`, a direct RS bound in the Johnson range) and, for MCA, in `AffineGenerator.lean`. BCGM25 Lemma C.3 gives a lossless CA line-to-space transfer only under a list-size condition; neither it nor ArkLib gives the unconditional dichotomy caError(space) ∈ {caError(line), 1}. This record determines the affine-space CA error of every module code exactly from its line CA error, with no loss: it equals the line error unless some non-jointly-close flat is entirely close, in which case it is 1. The new ingredient is the projective pencil. A far direction yields a far parallel class. Otherwise the close point at infinity of every line through a far point costs one unit per line, which exactly pays for the `θ_s = (q^s−1)/(q−1)` lines of the pencil. Both alternatives are realised for every finite field, at a radius strictly below the minimum distance: the projective Hamming code has perfect line correlated agreement (`ε_ca(line) = 0`) and total failure on planes and on degree-2 curves (`ε_ca = 1`). So, unlike MCA (equality, k61) and unlike powers MCA (BCGM25 bounds it for every linear code), correlated agreement on spaces and curves cannot be inferred from lines alone. Fully close flats are exactly the obstruction for spaces. Search 2026-12-18 over the 2,171 pq-theory PR titles: transfer/lift/separation/affine space/plane/Hamming/covering radius turn up only RS-specific affine-space thresholds (#76, #80, #325, #388), RS full planes (#115, #349, #432), RS agreement-(k+1) planes (#1611, #1882) and the Hamming-code facts PR #885; none states a line-to-flat CA identity or a line-0/plane-1 separation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Defines caError, prob_le_caError and jointProximity; the transfer and the separation are stated over these definitions verbatim."
+    },
+    {
+      "reference": "Bordage, Chiesa, Guan, Manzur (BCGM25), IACR ePrint 2025/2051 (version 2026-09-15): Appendix C.1 Lemmas C.1–C.3, Remark C.4, Corollary 8.4",
+      "relationship": "Lemma C.3 transfers correlated agreement losslessly from lines to affine spaces under the list-size condition |{c : Δ(u,c) < e}| < |Σ|. This record needs no list-size condition: for every module code it shows caError(space_s) ∈ {caError(line), 1}, characterises the second case as a fully close non-jointly-close flat, and realises it below the minimum distance (B). Its count condition (A') bounds the number of admissible agreement sets (a condition on n, q and δ_int only), not list sizes; the two conditions are not compared in general."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/BCIKS20/GeneratorBounds.lean",
+      "relationship": "caError_affineSpace_le: Reed–Solomon affine-space CA bound in the Johnson range, proved directly for RS. Part (A) gives the exact code-independent relation caError(space_s) ∈ {caError(line), 1} for every module code."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/AffineGenerator.lean",
+      "relationship": "Transfers MCA (not CA) from lines to affine spaces. The separation here shows that this transfer has no CA analogue without the far-point condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/115",
+      "relationship": "Credited RS(19,4) fully close affine plane below Johnson that is not jointly close: an instance of the full-flat case of (A). Part (A) proves that full flats are the only way caError(space) can exceed caError(line); part (B) gives a code whose line CA error is 0 at the same time."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/76 and https://github.com/MuncleUscles/pq-theory/pull/388",
+      "relationship": "#76: exact RS affine-space CA threshold in unique decoding (3t < d); #388: RS unique-decoding CA for curves and affine spaces. Both are RS-specific counts, not a transfer theorem; this record is code-independent and covers every radius with δ_int ≤ δ_fld."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/885",
+      "relationship": "Open PR on the projective Hamming code over ZMod p (perfect, distance ≥ 3, covering radius 1). Part (B) proves the covering-radius-one and distance-3 facts it needs internally, for every finite field, and uses them only as the witness for the CA obstruction."
+    },
+    {
+      "reference": "lane k61 queued record affine-space-mca-error-equals-line-exact (mcaError(space_s) = mcaError(line) for every module code)",
+      "relationship": "MCA counterpart (same team): mcaError(space) = mcaError(line). This record is the caError counterpart, where equality holds exactly when no non-jointly-close flat is fully close and fails maximally otherwise (B)."
+    }
+  ],
+  "research_direction": "Exact correlated agreement for affine flats from line bounds (module codes)",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found 2026-12-18 while comparing ArkLib's MCA line-to-space transfer (AffineGenerator.lean) with caError, for which ArkLib has only RS-specific affine-space bounds. Syndrome-flat brute force (random linear codes q = 3, 5, 7 and RS q = 7) showed no gap for flats with a far point. The projective Hamming code gave the full-flat separation (line 0, plane 9/9 at q = 3 and 25/25 at q = 5).",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+        "title": "Numeric proximity-gap and correlated-agreement errors",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "Supplies caError and prob_le_caError.",
+        "priority_evidence": "`caError G C δ_fld δ_int = ⨆ u, if jointProximity C u δ_int then 0 else Pr{let x ← $ᵗ S}[δᵣ(∑ j, G x j • u j, C) ≤ δ_fld]`."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ca-line-to-flat-transfer-full-flat-obstruction.json",
+    "reproduce": "Run `pnp check research/submissions/ca-line-to-flat-transfer-full-flat-obstruction.json` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGap.Errors at ArkLib@08dd9464; no accepted-record dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the projective pencil argument and the Hamming separation, proved both and formalized them."
+  },
+  "limitations": "(A) needs a submodule code (scale invariance of closeness) and `δ_int ≤ δ_fld`. For non-linear codes only the pencil bound with the factor `(q^s − 1)/(q^(s−1)(q − 1))` survives (not part of this root). The criterion between the two cases is decided by (A') only when there are fewer than q² + q + 1 agreement sets. That is a small-radius regime (number of sets ≈ C(n, e)); in general the criterion is stated, not decided. The threshold q² + q + 1 is not shown to be tight. (B) is one code family (projective Hamming, redundancy 3, d = 3) at one radius `2/n`. Its line error is 0 because the covering radius is 1, so every pair is jointly close. This is the covering-radius pattern: any separation with line CA error 0 forces covering radius ≤ δ. (B) is a witness that the full-flat case of (A) is not vacuous; it is not offered as a new code. No Reed–Solomon instance of the full-flat case at line error below 1 is claimed; credited RS full planes (#115) sit at radii where the RS line error is not known to be below 1."
+}
