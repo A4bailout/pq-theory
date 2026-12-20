@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1: compressed phase-cell determinant is exactly the character product - exact frontier",
       "targets": "SubNegMonoid.toAddMonoid AddGroup.toSubNegMonoid AddCommGroup.toAddGroup Semiring.toMonoid Quantum.phaseCell CommRing.toCommMonoid DFunLike.coe AddChar.instFunLike AddCommGroup AddChar lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2695-d11aefe051a5-a2061f263df2.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50628685467",
-      "updatedAt": "2026-12-20T15:56:03.611Z",
+      "updatedAt": "2026-12-20T15:56:08.938Z",
       "commentId": 7881438362,
       "githubAuthorId": 282599085,
       "prCreatedAt": "2026-12-20T05:47:02Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T15:56:08.938Z"
     },
     {
       "id": "pr-2696-e2ec01e6db38-9edefb5faa1a",
