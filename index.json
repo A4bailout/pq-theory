@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: hyperelliptic branch centre w^2=x^(2k+1) exact agreement frontier for RS evaluation words, bound 2k+1, locator equality (formal)",
       "targets": "Function.Injective Distrib.toMul CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield NPow.toPow Monoid.toNPow Semiring.toMonoid Preorder.toLT WithBot.instPreorder Polynomial.degree WithBot.instNatCast Polynomial.eval",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2654-fc03322f59f1-332469f764d1.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50625456669",
-      "updatedAt": "2026-12-20T14:32:19.957Z",
+      "updatedAt": "2026-12-20T14:32:24.559Z",
       "commentId": 7880169628,
       "githubAuthorId": 279907293,
       "prCreatedAt": "2026-12-20T04:02:38Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:32:24.559Z"
     },
     {
       "id": "pr-2594-68f28349e919-e42699fc3d6c",
