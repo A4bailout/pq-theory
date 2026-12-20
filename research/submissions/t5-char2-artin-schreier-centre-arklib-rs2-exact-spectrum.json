@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: char-2 Artin-Schreier centre x^2+x vs ArkLib RS(q,2) exact spectrum {0,1,2}, slope-one dichotomy, census q(q-1)/2 (formal)",
+  "claim": "Selected theorem Contribution.result. For every finite field F of characteristic two with q = |F|, consider the full-length dimension-two Reed-Solomon code (affine lines a*x+b) against the Artin-Schreier centre x*x+x (= x^2+x), with agreement counted by ArkLib's Code.agree. The theorem proves the exact agreement spectrum: every line agrees with the centre in at most 2 positions; agreement exactly 1 holds if and only if the slope a equals 1 (the slope-one lines are exactly the tangent-like lines, because x^2 = b has a unique root in characteristic two); agreement exactly 2 holds if and only if a != 1 and the line meets the centre at least once (distinct meeting points then sum to a+1, so meetings come in pairs). The census over all q^2 lines is exact in multiplied form: q lines have agreement 1 and exactly q(q-1)/2 lines have agreement 2, so the list at agreement 2 has size q(q-1)/2 with an empty cliff above it. For codewords of ArkLib's pinned ReedSolomon.code over the full domain (Function.Embedding.refl F) at dimension 2, agreement exactly 1 with the centre holds if and only if the codeword is a slope-one line x+b. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Collision search refreshed 2026-12-20: all 603 credited pq-theory research artifacts/slugs, GitHub PR title search (artin 9 PRs, open only #2552 on a different centre; char-2 centre 19 open, none x^2+x; \"x2+x centre\" 0), and the brick index were searched with no hit for this centre spectrum. Disclosure: the same centre was submitted as #1946 and closed invalid on 2026-12-20 before merit review (the isolated verifier image lacks the CompPoly.Univariate.ReedSolomon olean; not credited, no merit decision), then as this PR #2653 with the anchor moved to ArkLib's pinned ReedSolomon.code; verification of #2653 stopped on 2026-12-20 because the canonical theorem exceeded the 32768-byte pilot limit (0 penalty, no merit decision, tracker instructed a shortened signature and a fresh signed claim). This revision is that shortened statement on the same PR: agreement is stated with ArkLib's Code.agree, concrete-instance and duplicate classification conjuncts are dropped, and the exact spectrum, slope-one dichotomy, census and codeword slope-one classification are retained. Closest credited work differs in scope: #2034 is the general additive received-word list law against RS(q,2) and #2425 is subfield rigidity of square-root agreement slopes for additive centres; neither states this centre's slope-one dichotomy with the exact q / q(q-1)/2 census. The parabola census #416 is over F_p in odd characteristic, where agreement-1 lines are tangents of all slopes.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1946",
+      "relationship": "Own prior submission of the same centre, closed invalid 2026-12-20 before merit review because the isolated verifier lacks the CompPoly.Univariate.ReedSolomon olean (not credited). This resubmission repairs the anchor to ArkLib ReedSolomon.code and adds the codeword-level classification conjuncts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/416",
+      "relationship": "Closed (not credited) agreement census of dimension-two RS lines against the parabola word over F_p in odd characteristic. There agreement-1 lines are tangents of all slopes; here characteristic two forces agreement 1 exactly for slope one, with a different census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1490",
+      "relationship": "Closed (not credited) Artin-Schreier centre x^p-x against RS(p^2,2), spectrum {0,1,p}. This submission is the degree-two centre x^2+x over every finite characteristic-two field, with slope dichotomy and full line census."
+    },
+    {
+      "reference": "research/submissions/rs-slope-subfield-rigidity-v2.json",
+      "relationship": "Credited additive-subfield rigidity of slope sets for t-agreement against an additive centre. Different quantity: this submission is the exact {0,1,2} agreement spectrum, slope-one dichotomy and full census of x^2+x against RS(q,2)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/849",
+      "relationship": "Credited Frobenius centre x^p against RS(q,2) at q=p^2, spectrum {0,1,p} and list p(p+1) at agreement p. Different centre, different spectrum and census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1637",
+      "relationship": "Credited joint spectrum of adjacent binary Frobenius centres x^(2^a) and x^(2^(a+1)). A joint-support census for two centres, not the marginal spectrum and census of x^2+x."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2034",
+      "relationship": "Credited (merged 2026-12-19) exact list law for additive received words against RS(q,2), equality iff spread. General additive-centre law; it does not state the Artin-Schreier centre x*x+x slope-one dichotomy or the exact agreement-1/agreement-2 census proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2425",
+      "relationship": "Credited (merged 2026-12-19) subfield rigidity of square-root agreement slopes for additive ArkLib RS(q,2) centres. Slope-set rigidity for additive centres, not this centre's exact spectrum {0,1,2} and census."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact centre spectra, list sizes and Johnson-regime cliffs in characteristic two",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision search refreshed 2026-12-20 over 603 credited research artifacts/slugs, GitHub PR titles (artin 9, char-2 centre 19 open) and the brick index; no x^2+x centre spectrum. The spectrum follows from distinct meeting points summing to a+1 in characteristic two, the unique square root for slope-one lines, and double counting agreements over all q^2 lines. Anchor choice: ArkLib.Data.CodingTheory.ReedSolomon appears in 8 credited submissions so it is built in the verifier image, unlike CompPoly.Univariate.ReedSolomon (0 credited uses, olean absent, invalidated #1946). The statement uses ArkLib's Code.agree (ArkLib.Data.CodingTheory.Basic.Distance) and ReedSolomon.code so the canonical theorem stays far below the 32768-byte limit that stopped the previous revision of this PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-char2-artin-schreier-centre-arklib-rs2-exact-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/t5-char2-artin-schreier-centre-arklib-rs2-exact-spectrum.json on the pinned verifier; locally compiled with Lean 4.36.0 (lean --trust=0, exit 0) against signature-exact mirrors of ArkLib@08dd9464 ReedSolomon.code/mem_code_iff_eval and Code.agree (the ArkLib declarations used); #print axioms Contribution.result gives only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E80A00d477c835aCD918B49B170F5e9De055b56",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the characteristic-two Artin-Schreier centre after the three-way collision search, derived the slope-one dichotomy and census, repaired the invalid #1946 anchor to ArkLib's pinned ReedSolomon.code, and shortened the statement with ArkLib's Code.agree after the canonical-size stop on this PR; wrote the Lean proof and verified it locally with lean --trust=0 and axiom check. AI-assisted (Muse Spark agent) under the wallet owner's direction."
+  },
+  "limitations": "Full-length dimension-two code over a finite characteristic-two field only; punctured domains, higher dimensions and odd characteristic have different spectra (odd-characteristic parabola census is separate work). The Johnson comparison is the agreement-2 list size and empty cliff above it, not a general proximity-gap theorem for arbitrary centres."
+}
