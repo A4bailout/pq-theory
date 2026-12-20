@@ -20,13 +20,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-2564-e56d4d7bd1c3-48b1ec0d19cb",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-452-42030f749a27-ee73a6bd590f",
+            "points": "62",
+            "reason_excerpt": "The downstream result uses this record's composed-curve construction at c = 1 to supply attaining examples with no joint fit and exactly m + rho close seeds. These examples turn the new upper bound into an exact maximum in the stated regime, a substantive role beyond routine infrastructure. Exact-artifact proof-body use is independently verified. Band 3 is not supported: the downstream Sylvester-system argument, curve-cover lemma and upper-bound counting remain distinct new work.",
+            "reason_hash": "434c0e30aa4045e8ca214a8c18fd695dc2a3a789b72d5d3e0c7d3011abb0ba02"
+          }
+        ],
+        "reason": "Award two bands, totaling 62 points from the existing 95-point reserve; return the remaining 33 points to the downstream contributor without changing the upfront payout. The evidence supports meaningful reuse of an earlier construction, not citation-only use or a duplicate award for the downstream proof. No additional award or recursive propagation is warranted."
+      },
       "dependencies": [
         "pr-452-42030f749a27-ee73a6bd590f"
       ],
       "report": "reports/pr-2564-e56d4d7bd1c3-48b1ec0d19cb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600405365",
-      "updatedAt": "2026-12-20T09:38:36.638Z",
+      "updatedAt": "2026-12-20T09:38:41.663Z",
       "commentId": 7872367982,
       "githubAuthorId": 96648441,
       "prCreatedAt": "2026-12-19T18:17:45Z",
