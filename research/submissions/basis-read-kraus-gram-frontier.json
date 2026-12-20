@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: exact Gram entries, support law and diagonal probabilities of compressed basis-read Kraus blocks (formal)",
+  "claim": "Theorem BasisReadGram.basisRead_kraus_gram_frontier: for finite X with DecidableEq X, finite Y with DecidableEq Y, AddCommGroup Y and Nonempty Y, writing N = |Y| and G_y = K_y^H K_y for K_y = Quantum.compressedBasisReadBlock x y, the Kraus block of an ordinary basis read at address x with answer y from a zero response register: (1) Gram entries: G_y D D' = 0 unless D and D' agree off x, and then equals the one-cell Gram value: N^-1 at (none,none), cellAmp*(delta_{y,b} - N^-1) at (none,some b), cellAmp*(delta_{y,a} - N^-1) at (some a,none), and (delta_{y,a} - N^-1)(delta_{y,b} - N^-1) + (N^-1 if y = 0 else 0) at (some a,some b). (2) support: G_y D D' != 0 iff D and D' agree off x and, at N = 1, D x = D' x. (3) diagonal: G_y D D = N^-1 if D x = none, else (delta_{y,a} - N^-1)^2 + (N^-1 if y = 0 else 0) for D x = some a, the exact answer probabilities on basis databases. Open #2658 states the projector-resolution laws of the blocks themselves (orthogonality, completeness, trace/rank); this submission computes the entry-level Gram data those laws do not determine: every matrix entry in closed form, the exact support, and the diagonal probabilities.",
+  "novelty": "Pinned VCVio@27feb655 (Quantum/Oracle/Compressed/BasisRead.lean and CellRead.lean) defines Quantum.compressedBasisReadBlock, Quantum.readBranch and Quantum.cellCompress but computes no Gram entries for the basis-read Kraus blocks. This submission computes the exact Gram entries of G_y = K_y^H K_y: the entries factor through agreement off x (update-fiber reindexing over databases) times a one-cell Gram value obtained by splitting the compressed cell sum over Option Y, where the none sector contributes cellAmp^2 = 1/N to the zero answer only. Hence the support law with its N = 1 collapse and the exact diagonal answer probabilities on basis databases. Credited #2255 resolves the outcome projectors of the checked read, a different instrument; credited #2560 states cell-level readMass fallback laws, not operator Grams on databases; open #2658 proves the blocks form an orthogonal projector resolution with exact trace/rank, which fixes no individual Gram entry, support pattern, or diagonal probability.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Pinned upstream library (VCVio@27feb655). Quantum/Oracle/Compressed/BasisRead.lean defines Quantum.compressedBasisReadBlock and its entry lemma; CellRead.lean defines Quantum.readBranch, Quantum.readMass and the cell compression lemmas (cellCompress_mul_self, conjTranspose_cellCompress). Upstream computes no Kraus Gram entries, orthogonality, completeness or trace for basis-read blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2255",
+      "relationship": "Credited (merged 2026-12-19): exact outcome resolution of compressed checked reads (orthogonal, commuting, complete, faithful outcome projectors of the checked read). Distinguished: projectors of the checked read, not Kraus Grams K_y^H K_y' of the ordinary basis read, and no Gram entries or trace dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2560",
+      "relationship": "Credited (merged 2026-12-20): compressed cell classical-read fallback dependence frontier (readMass fallback-difference law: readMass f s v - readMass f' s v = ((f in s) - (f' in s)) * ||(cellCompress Y *v v) none||^2, leakage mass (card Y)^-1 * ||sum_y v (some y)||^2). Distinguished: cell-level readMass laws for a single cell vector and fallback choice, not operator-level Gram entries, orthogonality/completeness or traces of compressedBasisReadBlock on databases; no compressedBasisReadBlock content (GitHub code search total 0 at recheck 2026-12-20)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2148",
+      "relationship": "Credited (475 pts): compressAll amplitude closed form, sign law and mass laws on the empty database. Distinguished: amplitudes of compressAll applied to the empty database, not basis-read Kraus Grams."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2239",
+      "relationship": "Credited: compressed phase-cell character-sum and trace exact frontier (trace N+1 vs 1 for phaseCell). Distinguished: trace of the phase cell S diag(chi) S, a different one-cell operator; this submission traces basis-read Kraus Grams through the readBranch one-cell Gram."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2658",
+      "relationship": "Open (2026-12-20): basis-read block projector rank exact frontier — orthogonality, completeness, Hermitian, trace/rank (2 or 1)*(N+1)^(|X|-1) for the blocks K_y themselves. Distinguished: this submission computes the Gram entries G_y D D' in closed form, the exact support law, and the diagonal answer probabilities, none of which the projector-resolution laws determine."
+    }
+  ],
+  "research_direction": "T1.4 compressed-oracle basis reads: exact Kraus Gram entries, orthogonality/completeness and trace of basis-read blocks",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Gap found by inspecting pinned BasisRead.lean and CellRead.lean: upstream defines compressedBasisReadBlock and readBranch but never computes the Gram K_y^H K_y'. The frontier was derived by writing the block entry through compressedOracle_readBranch, reindexing the database sum over the update fiber at x, and reducing to the one-cell Gram sum over Option Y, where cellCompress isometry (cellCompress_mul_self) gives orthogonality/completeness and the none sector contributes cellAmp^2 = 1/N to answer 0 only, yielding the trace factor 2 at y = 0. Dedup on 2026-12-20: novelty_index.db 0 hits for compressedBasisReadBlock/basisRead/Kraus; evidence file 0 occurrences; GitHub search compressedBasisReadBlock total 0, basisRead total 0 on pq-theory; nearest neighbours credited #2255 (checked-read projectors) and credited #2560 (readMass fallback dependence, merged 2026-12-20) distinguished in prior_art.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio Quantum/Oracle/Compressed/BasisRead.lean, CellRead.lean, Basic.lean (pinned)",
+        "relationship": "Pinned upstream source of Quantum.compressedBasisReadBlock with compressedBasisReadBlock_apply and compressedOracle_readBranch, Quantum.readBranch, Quantum.cellCompress with cellCompress_mul_self and conjTranspose_cellCompress, Quantum.cellAmp with cellAmp_mul_self, and Quantum.Database, from which the Kraus Gram frontier is computed; upstream proves no Gram entries, orthogonality, completeness or trace for these blocks.",
+        "priority_evidence": "Pinned checkout VCVio@27feb655 inspected 2026-12-20: BasisRead.lean defines compressedBasisReadBlock via compressedOracle readBranch; CellRead.lean defines readBranch as compressed classical read branches; Basic.lean defines cellCompress/cellAmp with cellCompress_mul_self (S^2 = 1) and cellAmp_mul_self (cellAmp^2 = 1/N). No basis-read Gram computation upstream.",
+        "authors": [
+          "Quang Dao (VCVio)",
+          "Alexander Hicks (VCVio)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2255",
+        "title": "Exact outcome resolution of compressed checked reads: orthogonal, commuting, complete, faithful",
+        "relationship": "Nearest credited neighbour on compressed reads; distinguished in prior_art: outcome projectors of the checked read, not Kraus Grams of the ordinary basis read.",
+        "priority_evidence": "PR #2255 merged 2026-12-19 on MuncleUscles/pq-theory; states P_a * P_b = if a = b then P_a else 0, commutation, sum = 1 and faithfulness for checkedReadProjector, with no compressedBasisReadBlock Gram content.",
+        "authors": [
+          "pq-theory contributor (PR #2255)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2560",
+        "title": "Summit T1.4: compressed cell classical-read fallback dependence exact frontier, empty sector leaks (formal)",
+        "relationship": "Credited neighbour on readBranch/readMass; distinguished in prior_art: cell-level fallback-dependence and leakage-mass laws, not database-level Kraus Gram entries or traces.",
+        "priority_evidence": "PR #2560 merged 2026-12-20 on MuncleUscles/pq-theory; claim states readMass fallback-difference and leakage-mass closed forms for a single cell vector, with no compressedBasisReadBlock Gram statement (GitHub code search compressedBasisReadBlock total 0 at recheck).",
+        "authors": [
+          "pq-theory contributor (PR #2560)"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/basis-read-kraus-gram-frontier.json",
+    "reproduce": "Lean 4.36.0: compile the artifact source with imports VCVio.Quantum.Oracle.Compressed.BasisRead, VCVio.Quantum.Oracle.Compressed.CellRead and Mathlib.Tactic in the VCVio@27feb655 lake env (lean --trust=0): exit 0 and #print axioms BasisReadGram.basisRead_kraus_gram_frontier = [propext, Classical.choice, Quot.sound]. Assembled-form proof gate (B_gatecheck wrap) PASS. pnp check syntax-pass with estimatedStatementBytes at most 12000, diagnostics warnings []."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x183D76A7882334550E80f3A09E54b27306e800F6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the Kraus Gram gap over pinned VCVio basis reads (upstream defines compressedBasisReadBlock and readBranch but computes no Gram data), proved the block entry formula through compressedOracle_readBranch, reindexed the Gram database sum over the update fiber at the queried address, reduced to the one-cell Gram sum over Option Y, proved branch orthogonality from disjoint getD-support plus cellCompress isometry, computed the one-cell Gram closed form by the none/some case split (none sector contributes cellAmp^2 = 1/N to answer 0 only), counted the trace (N+1)^(|X|-1) * (2 at y = 0 else 1) by pi-type factorization, proved the support iff with the N = 1 collapse to the identity, the diagonal answer probabilities and nonvanishing of every block, and verified the assembled artifact at the current pin (compile exit 0, clean axioms)."
+  },
+  "limitations": "Finite cell set X with DecidableEq X and finite answer type Y with DecidableEq Y, AddCommGroup Y (the zero answer and the empty-sector reads-as-zero law need the group zero) and Nonempty Y (needed for cellCompress_mul_self, S^2 = 1). The support iff records the N = 1 degeneration explicitly: at N = 1 the mixed one-cell Gram entries vanish and the Gram collapses to the identity. Statements are for the ordinary basis read from a zero response register (compressedBasisReadBlock); checked-read projectors (#2255) and cell readMass fallback laws (#2560) are different instruments and are not restated. Gram diagonals are the exact answer probabilities on basis databases; superposition inputs follow by linearity and are not stated separately."
+}
