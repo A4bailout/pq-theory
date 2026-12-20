@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge rate-feedback probe exact frontier - adaptivity reverses same-rate test from suppression to amplification iff r,c>=2",
+  "claim": "One Lean theorem, SpongeFeedback.result, core-only (imports []), no dependencies. Summit T2.5 sponge distinguisher with two aligned probes: rate alphabet size r, capacity alphabet size c, state rate*c+capacity, rate of state z is z/c, first probe input state 0 with output x, transcript encoded concretely in the statement as t < (r*c)*(r*c) with x=t%(r*c) and y=t/(r*c) the second output. The test is whether the second output rate equals the first. Under a uniform random function the same-rate count is exactly (r*c)*c of (r*c)^2 transcripts, probability 1/r. Under a uniform permutation with a non-adaptive second probe at a fixed input distinct from 0, outputs are distinct and the same-rate count is exactly (r*c)*(c-1); cross-multiplied against the function count the test is suppressed, strictly iff r>=2 and equal iff r=1. Under rate feedback, where the second input state is (x/c)*c, the branch x/c=0 repeats input 0 and forces y=x (exactly c such transcripts, counted in the statement), while the branch x/c!=0 is a fresh input with y distinct from x and same-rate count exactly (r*c-c)*(c-1). Weighting the forced branch by r*c-1, the adaptive same-rate mass A=((r*c-1)*c+(r*c-c)*(c-1))/((r*c-1)*(r*c)) satisfies A*r = 1 + r*c*(r-1)*(c-1)/((r*c-1)*(r*c)) in cross-multiplied form, so the test is amplified above 1/r iff r>=2 and c>=2, with equality iff r=1 or c=1. Adaptivity thus flips this aligned-probe test from suppression to amplification with both signs and both equality cases exact; no enumeration hypothesis is assumed, every count is over the concrete transcript range in the statement.",
+  "novelty": "Credited and open sponge distinguisher frontiers on this track fix the probe inputs in advance (aligned collision, constant-rate, interval, monotone, affine-line, zero-sum and output-difference tests) or feed back duplex squeeze output; none states the exact law of an adaptive aligned probe whose second input rate is fed back from the first output rate. Here the forced branch (feedback input repeats 0 exactly when the first output rate is 0, certainty of passing), the fresh branch, the exact weighted adaptive count, and the sign reversal against the non-adaptive suppression frontier are proved together for every r and c, with both iff boundaries: amplification iff r>=2 and c>=2, equality iff r=1 or c=1, and non-adaptive suppression strict iff r>=2.",
+  "prior_art": [
+    {
+      "reference": "PR #513, exact threshold at which the output-collision test is the optimal distinguisher for aligned random-function sponge probes (credited)",
+      "relationship": "Same aligned-probe setting with inputs fixed in advance; this theorem makes the second input adaptive by rate feedback and counts the same-rate test, whose sign flips from the non-adaptive suppression proved alongside."
+    },
+    {
+      "reference": "PR #1121, exact optimal advantage of output-feedback duplex sponge, 2-torsion resonance frontier (credited)",
+      "relationship": "That feedback is duplex squeeze output fed into the next duplex call; here a single aligned probe pair feeds the first output rate back as the second input rate, a different strategy space with a forced-repeat branch and no duplex sequencing."
+    },
+    {
+      "reference": "PR #2563, sponge aligned-probe rate-interval exact frontier (open, same author)",
+      "relationship": "Companion aligned-probe result counting a rate-interval event for q fixed probes; this theorem is two probes with adaptive input choice and a same-rate test, disjoint statistic and mechanism, disclosed as same-author neighbouring work."
+    },
+    {
+      "reference": "PR #2196, EthLib sponge constant-rate transcript is suppressed iff q>=2 (closed)",
+      "relationship": "Non-adaptive constant-rate suppression is the sign this result reverses by feedback; that work has no adaptive probe, forced branch, or amplification frontier."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact adaptive rate-feedback frontier for aligned sponge probes versus a random function.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Rescanned 2026-12-20 before drafting: slug absent on research (contents API 404 for both submission and artifact paths); GitHub PR search (open+merged+closed) for rate feedback, output feedback, adaptive feedback, second probe, feedback probe, chosen capacity, capacity feedback, sign reversal sponge and amplification sponge returned only the nearest neighbours cut in prior_art and no rate-feedback aligned-probe frontier; local bricks index (tools/pnp-fb01d2c) feedback/sign-reversal/rate-feedback terms 0. The forced/fresh branch counts and sign-reversal identities were derived and verified locally in Lean 4.36.0 core before submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-rate-feedback-probe-sign-reversal-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SpongeFeedback.result (core-only, imports [], root inlined over core List.countP/List.range and Nat division/modulo, reachableDefinitions []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1cCF32BeF7Dca3fA4446e51935f2070c478ffA8E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof, exact branch-count derivation and local verification, with AI assistance.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The model is the classical two-probe transcript law: first input state 0, second input either fixed distinct (non-adaptive) or rate-feedback (x/c)*c, under a uniform permutation versus a uniform random function; it is not a quantum (QROM) statement, does not model longer adaptive strategies, absorb/squeeze sequencing, or a concrete Keccak permutation. The adaptive probability is stated cross-multiplied in natural numbers with the forced branch weighted by r*c-1, since the two branches have different conditional denominators; the exact branch counts themselves are unweighted transcript counts in the statement."
+}
