@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5 exact frontier: Reed-Solomon agreement-list incidence bound is sharp at threshold k and the extremal list vanishes at k+1",
       "targets": "Function.Embedding CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield ReedSolomon.closePolynomialSet ReedSolomon.polynomialAgreementSet Field Polynomial lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2727-418a4051cbc8-cdb728faf4e4.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50628685467",
-      "updatedAt": "2026-12-20T17:03:31.080Z",
+      "updatedAt": "2026-12-20T17:03:35.746Z",
       "commentId": 7882448022,
       "githubAuthorId": 280344240,
       "prCreatedAt": "2026-12-20T07:11:28Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T17:03:35.746Z"
     },
     {
       "id": "pr-2722-7cf64c19f044-ebeb615ad1b1",
