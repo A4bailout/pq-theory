@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: row-wise interleaving strictly increases MCA error over every finite field with q ≠ 2, 4: even q ≥ 8 via a swapped-tangent module code, q/(q+1) vs 1",
+  "claim": "Proves StrictGainEven.result over pinned ArkLib@08dd9464 (CoreDefinitions.mcaError, Generator, ModuleCode, row-wise interleaving Code.ModuleCode.moduleInterleavedCode = C^⋈Fin 2; no self-defined notion in the statement; one dependency, credited #2535): for every finite field F with q = |F| ≠ 2 and q ≠ 4 there exist an F-module code C ⊆ (Fin 3 → F)^(Fin (q+1)) with no codeword of weight one and a generator G : Fin (q+1) → (Fin 2 → F) with pairwise non-proportional seeds (the points of P^1(F), |S| = q+1 > |F|) such that for every 1/(q+1) ≤ δ < 2/(q+1): mcaError G C δ = q/(q+1) and mcaError G (C^⋈Fin 2) δ = 1. Odd q is #2535's theorem (applied in the first branch); even q ≥ 8 is new (StrictGainEven.swapped_strict_gain, proved for every q ≥ 6). So the hypothesis |S| ≤ |F| of mcaError_moduleInterleavedCode_eq_of_card_le cannot be dropped over any field with q ∉ {2, 4}, and the [Jo26] Thm 4.2 factor (q+1)/q at s = 2 is attained there.\nConstruction: C = ker synd, synd w = Σ_x blk_x(w x), blk_x an injective map F^3 → F^4 onto n_x^⊥, with n_(1:c) = (1,c,c,c²) = w⊗w for c ≠ 0 but the two coordinates (1:0), (0:1) swap their tangent points: n_(1:0) = (0,0,1,0) = (0,1)⊗(1,0), n_(0:1) = (0,1,0,0) = (1,0)⊗(0,1).\nScalar ≤ q: with #2535's agreement-set reduction (witness sets are univ or univ∖{k}; univ∖{k} works iff n_k·synd = 0), all q+1 seeds bad forces the vectors y_k = (n_k·s0, n_k·s1) to be pairwise independent. Here y_(1:c) = A + cB + c²C with B = y_(1:0) + y_(0:1), and det(y_c, y_c') = (c'−c)(α + β(c+c') + γcc') for α = det(A,B), β = det(A,C), γ = det(B,C). Cases: γ ≠ 0, (α,β) ≠ 0: some c avoids at most 5 excluded values and c' = −(α+βc)/(β+γc) gives a dependent pair; γ ≠ 0 = α = β: A = 0 and the swapped coordinates force C = 0; γ = 0 ≠ β: α = 0 gives B = 0, so y_(1:0) = −y_(0:1), else a pair with c + c' = −α/β; γ = β = 0: all y_c parallel, or C = 0 and the swapped coordinates force A = 0. The family with syndromes e0, e2 reaches q seeds.\nInterleaved = 1: rows with syndromes e1, e3 (coefficient 0) and e0, e2 (coefficient 1) combine at seed (g0:g1) to (g1,g0,0,0), (0,0,g1,g0), which lie in exactly one hyperplane n_k^⊥, while a row of one coefficient leaves it.",
+  "novelty": "New: the swapped-tangent module code and a pencil case analysis on det(y_c, y_c') = (c'−c)(α + β(c+c') + γcc') that never divides by 2, which settle the even case left open by credited #2535, whose limitations read verbatim: \"for even q ≥ 4 this tangent-plane construction gives no gain (every assignment of tangent points was checked at q = 4: a scalar family always covers all seeds, as x ↦ x² permutes P^1 in characteristic 2), so even q stays open, as do s ≥ 3 and scalar-alphabet linear codes (A = F).\" #2535's scalar bound rests on disc_zero_of_unique (a binary quadratic form with one zero on P^1 has discriminant zero) and on 2 ≠ 0; in characteristic 2 that argument and its construction both fail. Swapping the tangent points of two coordinates breaks the Frobenius symmetry: the case γ = α = 0 ≠ β, closed in odd characteristic by the pair c' = −c, has no such pair in characteristic 2 and is closed by the swap (it forces B = 0, i.e. y_(1:0) = −y_(0:1)), and the cases A = 0 or C = 0 are closed only through the two swapped coordinates. With #2535 (odd q, cited, not re-proved) and #2368 (q = 2, equality) only q = 4 remains, where every permutation of P^1(F_4) is semilinear (PΓL(2,4) ≅ S5) and this route gives no gain. This is new mathematics for even q, not a port of #2535's discriminant proof.",
+  "limitations": "q = 4 stays open (an exhaustive search over all 3125 tangent maps at q = 4 found no gain for hyperplane-image blocks at this radius; not formalized), and q = 2 has equality (#2368). Two rows (s = 2) only; s ≥ 3 and scalar-alphabet linear codes (A = F) stay open, as in #2535. Module alphabet F^3, n = q+1 coordinates, minimum distance 2, radii 1/(q+1) ≤ δ < 2/(q+1) only. Odd q is #2535's theorem, applied as a dependency rather than re-proved (the swapped code also works for odd q ≥ 7, StrictGainEven.swapped_strict_gain, but the main theorem uses #2535 there). The statement uses Code.ModuleCode.moduleInterleavedCode directly (what C^⋈κ unfolds to), as #2535 does.",
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps and correlated agreement): interleaving stability of ArkLib generator MCA beyond |S| ≤ |F|, even q",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2535 (credited, misaka-eth): row-wise interleaving strictly increases MCA error once |S| > |F|, every odd q, tangent-plane module code",
+      "relationship": "Declared dependency: its theorem is the odd-q branch of StrictGainEven.result. Its generic P^1 lemmas (idx, pt, cases_pt, perp_unique, exists_pt, card_ge, witness_card, pt_indep) are reused from the dependency; its code-specific lemmas (memE, core, inter_bad) are re-proved for the swapped code. Its limitation (even q open) is closed for q ≥ 8 with a different scalar argument."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2368 (credited, misaka-eth): row-wise interleaving preserves MCA error exactly for every two-coefficient binary generator",
+      "relationship": "Shows q = 2 has no gain, so q = 2 is excluded here; q = 4 is the only remaining open field size for s = 2."
+    },
+    {
+      "reference": "S. Jo, Interleaving Stability for Mutual Correlated Agreement and Curve Decodability, IACR ePrint 2026/891 (Thm 4.2, §4.4)",
+      "relationship": "Field-weighted upper bound with factor (q+1)/q at s = 2 and equality for |Ω| ≤ q; the factor is attained here for every even q ≥ 8."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464, ProximityGenerator/Interleaving.lean (mcaError_moduleInterleavedCode_eq_of_card_le, mcaError_moduleInterleavedCode_le_fieldWeighted) and projectedCodeSubmod_moduleInterleavedCode_iff",
+      "relationship": "Upstream statements whose hypothesis is shown necessary and whose bound is shown sharp for even q ≥ 8; the row-membership lemma is used in the proof."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "From #2535's limitation. A reduction to rank-1 normals f(w)⊗w showed a gain needs f to be a non-semilinear permutation of P^1; swapping two tangent points was found by search and checked exhaustively at q = 8 (all 8^8 syndrome pairs: scalar maximum 8), at q = 16, 32 by a Grassmannian enumeration, and the reduced condition at q = 3, 5, 7, 8 (no configuration with all seeds served); the pencil case analysis was then written for the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-interleaving-mca-even-char-strict-gain.json",
+    "reproduce": "Run pnp check research/submissions/rs-interleaving-mca-even-char-strict-gain.json --lean (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving, equal to #2535's imports; one dependency pr-2535-82d6d6fdeb9a-490b8e1a6fb0). Locally: verify_full_lean.py at pnp.fun fb01d2c8, policy 45d4a230, image open-math-pq-theory-v7@f6831fe2; axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2535-82d6d6fdeb9a-490b8e1a6fb0",
+      "use": "StrictGainEven.result applies #2535's StrictGainF.mcaError_moduleInterleavedCode_strict_gain in its first branch (ringChar F ≠ 2); the second branch (ringChar F = 2, q ≠ 2, 4, hence q ≥ 6) is the new swapped_strict_gain. The generic P^1 lemmas idx, pt, cases_pt, perp_unique, exists_pt, card_ge, card_real, witness_card and pt_indep are used from the dependency.",
+      "importance": "Supplies the odd-q half of the unified statement (every q ∉ {2, 4}) and the projective-line indexing and agreement-set counting, so only the even case and the swapped code are proved here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Designed the pencil case analysis (alg, no_serve) replacing #2535's discriminant step, built the swapped-tangent code (nrm, blk, rinv, memE), the scalar and interleaved families, the characteristic-2 size bound and StrictGainEven.result. Work done by an AI coding agent (Claude, Anthropic) operated by the account holder."
+  }
+}
