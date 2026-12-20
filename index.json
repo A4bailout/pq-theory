@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: Euclidean-ball RS(n,2) slope-variance exact frontier: slope gaps and list size governed by 48R, constant sharp (formal)",
       "targets": "NPow.toPow Monoid.toNPow SetLike.instMembership lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2760-56f63b4ec815-89d6d8c04d02.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50654203037",
-      "updatedAt": "2026-12-20T18:33:25.703Z",
+      "updatedAt": "2026-12-20T18:33:30.479Z",
       "commentId": 7883893549,
       "githubAuthorId": 283515511,
       "prCreatedAt": "2026-12-20T08:59:03Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T18:33:30.479Z"
     },
     {
       "id": "pr-2761-934a9b32709f-08d57b8a51f1",
