@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon withholding and value-censorship exact frontier - coordinate malleability dichotomy (formal)",
+  "claim": "Exact withholding frontier for Reed-Solomon proximity on the T5 ladder, stated only with pinned-baseline constants (Mathlib Polynomial, Finset, eval and natDegree over an arbitrary field), for codewords of degree below k. Value censorship: when k>=2, deleting coordinates of a domain D so that a nonconstant codeword becomes constant on the survivors costs at least |D|-(k-1) deletions, and this budget is attained on every domain with at least k-1 points by a product polynomial whose zero fiber has exactly k-1 points. Coordinate malleability: whenever a surviving set S has |S|<k, every codeword can be replaced by another degree-below-k codeword agreeing on all of S while taking any prescribed value at any coordinate outside S, so no outside coordinate is bound below k survivors. Together these give the exact survivor thresholds at which withholding evidence becomes vacuous and at which a codeword can be flattened by censorship.",
+  "novelty": "Withholding, value censorship and coordinate malleability themes have no matching pq-theory credited brick. The nearest credited erasure result classifies unique decoding under errors and erasures at a fixed agreement threshold; it does not address an adversary who deletes coordinates after seeing values in order to flatten a codeword, nor prescribed-value replacement of a codeword on the complement of a surviving set. The new steps are the exact censorship budget |D|-(k-1) with an attaining zero-fiber product polynomial on every large enough domain, the arbitrary prescribed-value malleability strictly below k survivors, in one boundary classification for arbitrary fields, domains and k. This is a proved necessity for withholding resistance in RS proximity and data-availability sampling: survivor count must reach k before any outside coordinate is bound, and flattening a nonconstant codeword by deletion alone costs all but k-1 coordinates.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#1496 exact Reed-Solomon errors-and-erasures unique-decoding frontier, boundary classification and binary dichotomy (merged, rs-erasure-decoding-frontier)",
+      "relationship": "That classifies when at most one codeword reaches an agreement threshold under errors plus erasures. Here there are no errors on survivors and no agreement threshold: the adversary deletes by value to flatten a nonconstant codeword (exact budget |D|-(k-1), attained), and replaces a codeword with arbitrary prescribed outside value below k survivors. No unique-decoding or list-size statement is made."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1509 open RS indel proximity, known erasures iff s<=n-k; #2308 open RS local recovery, information sets iff |K|=k with Lagrange repair coefficients",
+      "relationship": "Those open pieces concern indel proximity and local repair from information sets. This reserve does not claim information-set or repair characterizations; its censorship budget and prescribed-value malleability on the complement of an arbitrary surviving set are the stated frontier, and collision with those open pieces must be rechecked before any submission."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#663 exact punctured cubic-centre spectrum for RS(q-1,2); #365 exact puncture losses for RS automorphism words; #111 sharp erasure budget on square-linked grids",
+      "relationship": "Those fix the punctured domain, automorphism word or grid geometry and compute spectra, losses or budgets inside a radius regime. Here deletion sets are adversarial and value-dependent, over arbitrary fields and domains, and the thresholds are censorship flattening and malleability rather than spectra or losses."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#601 exact Reed-Solomon and MDS list size at every agreement a<=k; #433 Guruswami-Sudan multiplicity interpolation budget",
+      "relationship": "Those count codewords at an agreement level and budget list-decoding interpolation. Here no list is counted: below k survivors a single outside coordinate value is freely prescribable while survivor agreement is preserved, and flattening a nonconstant codeword by deletion has the exact |D|-(k-1) budget."
+    },
+    {
+      "reference": "MuncleUscles/pq-evm-blueprints PeerDAS Reed-Solomon withholding and sampling soundness with exact sampler populations (cross-track); same-author pq-theory#2198/#1529/#1103 digit-vector and collapse submissions",
+      "relationship": "The PeerDAS piece is EthLib sampler accounting for fixed parameters; the same-author pieces are digit-vector timing, forward-secure chain and magnitude-collapse themes rejected on merit. This is the track-native T5 polynomial withholding statement over arbitrary fields and domains, with no EthLib constants, sampler populations or digit vectors."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity under withholding: exact censorship budget and survivor threshold for coordinate malleability",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib (pinned baseline commit fc4f59e5)",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned pq-theory Wave 2 baseline library; the statement uses only Mathlib Polynomial, Finset, Polynomial.eval, Polynomial.C and Polynomial.natDegree. No self-defined constants appear in the statement.",
+        "priority_evidence": "pq-theory AGENTS.md Wave 2 baseline list (Mathlib@fc4f59e5) and noSelfDefsInStatement/baselineOnlyStatement hygiene note."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0108023",
+        "title": "Polynomial Codes over Certain Finite Fields",
+        "authors": [
+          "I. S. Reed",
+          "G. Solomon"
+        ],
+        "relationship": "Reed-Solomon code background for degree-bounded polynomial evaluation codewords.",
+        "priority_evidence": "Reed and Solomon, SIAM Journal on Applied Mathematics 8(2), 1960."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-19: pq-theory bricks index (336 entries) and all-track bricks by withholding, censorship, erasure, puncturing, deletion, malleability, fiber, interpolation and agreement themes; gate.py full online search then surfaced the merged rs-erasure-decoding-frontier (#1496) and open #1509/#2308, which are distinguished in prior_art, and the statement was revised to drop the unique-reconstruction conjunct those pieces cover in favour of the censorship budget. Open and merged PR collision check must be rerun by gate.py before any submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-withholding-censorship-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing Mathlib.Algebra.Polynomial.Roots and Mathlib.Algebra.Polynomial.BigOperators (lean --trust=0 -DwarningAsError=true); exit code 0 and #print axioms Withhold.result lists only propext, Classical.choice, Quot.sound. Or run pnp check on the submission with --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The model is exact withholding of whole coordinates from a degree-below-k Reed-Solomon code over an arbitrary field; it does not model errors on surviving coordinates, list-decoding radius, sampling probabilities, or a specific protocol's domain and parameters. Malleability prescribes one outside coordinate at a time, and the censorship budget is stated for nonconstant codewords when k>=2."
+}
