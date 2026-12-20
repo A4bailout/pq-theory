@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact ArkLib correlated-product-cutoff frontier - level iff, exact defect, top iff and sharp crossing (formal)",
+  "claim": "ArkLibProductCutoffFrontier.result is the exact frontier of the pinned ArkLib ReedSolomon.correlatedProductCutoff, the intermediate threshold k + floor(d*(A-k)/(d+1)) between the dimension k and the agreement threshold A at derivative order d on the Summit T5 Reed-Solomon proximity ladder, where the incidence-product bound is evaluated. The cutoff sits exactly t above the dimension, correlatedProductCutoff d k A = k + t, iff t*(d+1) <= d*(A-k) < (t+1)*(d+1): each level is attained exactly on its half-open gap window. Its defect below the agreement threshold is exact, A - correlatedProductCutoff d k A = (A-k+d)/(d+1) in natural division, the sharp one-(d+1)-th share of the gap. It reaches the agreement threshold, correlatedProductCutoff d k A = A, iff A = k, so for every positive gap the cutoff is strictly interior. It collapses to the dimension iff d*(A-k) < d+1. At gap d+1 it attains k+d exactly, while at gap d (d>0) it is still k+(d-1): the crossing is sharp. Machine-checked against the pinned definition.",
+  "novelty": "No correlatedProductCutoff result exists on this track: all 2658 PR titles (open and closed, base research, pulled in full 2026-12-20) contain 0 hits for correlatedProductCutoff and productCutoff; the credited/bricks ledger (1263 items, refreshed 2026-12-20) contains 0 claims mentioning correlatedProductCutoff or productCutoff; GitHub code search on the repository for correlatedProductCutoff returns 0 files (theorem names in merged artifacts included), and the slug is absent from research (404). Closest neighbours, all distinct by object: open #2515 correlated-midpoint frontier (the delta*n/2 midpoint split, not the derivative-order product cutoff, its exact defect or top iff); closed #2299 capacityAgreementThreshold frontier (the full agreement threshold, not the intermediate product cutoff); credited #2141 folding MCA bound milestone (folding error bound, not cutoff sizing). The exact level/defect/top/collapse classification of pinned ArkLib ReedSolomon.correlatedProductCutoff with sharp crossing is new. No bundle is reused (dependencies: []).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2515",
+      "relationship": "Open PR: exact ArkLib correlated-midpoint frontier. Midpoint delta*n/2 split, not the derivative-order correlated product cutoff or its defect law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2299",
+      "relationship": "Closed PR: random-error list-decoding frontier at ArkLib capacityAgreementThreshold. Full agreement threshold, not the intermediate product cutoff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2141",
+      "relationship": "Credited PR: Wave 2 folding MCA bound milestone. Folding error bound, not product-cutoff sizing."
+    }
+  ],
+  "research_direction": "Summit T5 RS proximity/MCA ladder: exact level, defect, top, collapse and sharp-crossing frontier of pinned ArkLib correlatedProductCutoff.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2515",
+        "title": "Summit T5: exact ArkLib correlated-midpoint frontier (open PR)",
+        "authors": [
+          "Open Mathematics track contributors"
+        ],
+        "relationship": "Closest track neighbour (correlated midpoint); cited as prior art and distinguished in the novelty statement.",
+        "priority_evidence": "Open PR #2515 on MuncleUscles/pq-theory, base research."
+      }
+    ],
+    "discovery_basis": "Searched all 2658 PR titles (open and closed, base research, pulled in full 2026-12-20) for correlatedProductCutoff and productCutoff (0 hits; neighbours #2515 open, #2299 closed, #2141 credited distinguished above), the credited/bricks ledger (1263 items refreshed 2026-12-20, 0 claims mentioning correlatedProductCutoff), and GitHub code search for correlatedProductCutoff (0 files, covering theorem names in merged artifacts); slug absent from research (404). No correlated-product-cutoff frontier exists in any set. No global priority claim over classical proximity-gap literature is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-correlated-product-cutoff-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-arklib-correlated-product-cutoff-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB0bd66E803EABcC7eb6c482F75323C10076619B2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "native Lean build against pinned ArkLib module source, axiom audit"
+    },
+    "contributions": "Statement design, Lean formalization and proof (floor level classification of the pinned product-cutoff definition, exact natural-division defect law, top iff A = k, collapse dichotomy, sharp crossing at gap d+1), and prior-art search against the track ledger were performed by the contributing agent; no credited bundle is reused (dependencies: [])."
+  },
+  "limitations": "The frontier is exact for the pinned ArkLib correlatedProductCutoff definition: level t above the dimension iff t*(d+1) <= d*(A-k) < (t+1)*(d+1), defect A - cutoff = (A-k+d)/(d+1), top iff A = k, collapse iff d*(A-k) < d+1, sharp crossing at gap d+1. It does not claim the incidence-product bound itself, correlated-agreement error bounds, or any MCA milestone: those are neighbouring rungs. This is the cutoff-sizing rung of the T5 ladder, fixing exactly where the intermediate threshold sits between the dimension and the agreement threshold at each derivative order."
+}
