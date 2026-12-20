@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: parallel-QROM search and relational preimage priced round by round: delta (1 + 2 sum_j sqrt(kappa_j))^2, refining (1 + 2 sqrt(qQ))^2",
+  "claim": "Proves `ParallelRootSum.parallel_search_round_root_sum` over pinned VCVio (`qromBatchSpec`, `parallelOracleRuntime`, `queryWeight`, `sampledEvalDistMap`; no self-defined notion in the statement). Let kappa_j be the expected width of round j of a reference run (upstream width-weighted `queryWeight` at call j). For every adaptive parallel quantum program (adaptive widths, measurements, entangled memory, subnormalized input, no renormalization):\n(1) hidden-set finding with weighted incidence delta: sum_w w_w Pr_w[guess in S_w] <= delta (1 + 2 sum_j sqrt(kappa_j))^2, with no round or point budget;\n(2) IsTotalQueryBound q and IsPointBound Q give sum_j sqrt(kappa_j) <= sqrt(qQ), so (1) implies the upstream (1 + 2 sqrt(qQ))^2;\n(3) relational search in a uniform H (at most m marked answers per input, kappa_j^H <= k_j for all H, e.g. a deterministic width profile): Pr[marked z (H z)] <= min(1, m (1 + 2 sum_j sqrt(k_j))^2 / |Y|).\nMarked search, (1 + 2 sum_j sqrt(kappa_j))^2 / N, is proved in the artifact (`marked_root_sum`). The gain is the Cauchy-Schwarz gap: widths (q^2, 1, ..., 1) give 2q - 1 instead of ~q^(3/2). Proof: the upstream per-oracle root hybrid is kept call by call, the union weights are averaged over the hidden sets at each call index (`sum_mul_queryWeight_le`), and the bounds are aggregated by square-root Minkowski instead of Cauchy-Schwarz over the round cutoff.",
+  "novelty": "VCVio #1190/#1192 prove only the aggregate (1 + 2 sqrt(qQ))^2 parallel bounds, with no per-round pricing, and the pinned design note (quantum-layer.md section 12) lists 'exact sums of square roots for deterministic width profiles' as open; this record closes it, in an expected-width form needing no budget. For width 1 in every round, part (3) recovers credited #788 (relational (2q+1)^2 m/|Y|) exactly; the increment is variable/adaptive widths in the upstream batch model, priced per round. Credited qrom-parallel-second-preimage prices d layers of one fixed width in a tuple-oracle model; open #1758 is an arithmetic envelope of independent processors. New steps: round-wise incidence and per-call Minkowski aggregation, plus an operator-norm-free one-round Kraus bound that keeps the closure within the v7 export limits.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio #1190 and #1192 (merged): ParallelFinding / ParallelSearch / ParallelPreimage",
+      "relationship": "Aggregate (1 + 2 sqrt(qQ))^2 bounds, no per-round pricing (design note section 12 lists the per-round form as open); part (2) derives them from this record."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited records qrom-parallel-second-preimage and qrom-parallel-second-preimage-tightness (T1.3)",
+      "relationship": "Per-layer pricing for d layers of one fixed width in a tuple-oracle model; here widths vary and adapt per round in the upstream batch model."
+    },
+    {
+      "reference": "C. Zalka, Grover's quantum searching algorithm is optimal, arXiv:quant-ph/9711070v2, section 4",
+      "relationship": "Parallel-search hybrid argument behind the upstream bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited #788 (qrom-preimage-first-marginal-bound, T1.2)",
+      "relationship": "Sequential relational (2q+1)^2 m/|Y| and hidden-mark (2q+1)^2 p bounds; part (3) at width 1 per round recovers it exactly."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable QROM library: round-by-round pricing of parallel quantum search",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Open obligation in the pinned VCVio quantum-layer design note (section 12), on top of the merged parallel hybrid.",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9711070",
+        "title": "Grover's quantum searching algorithm is optimal",
+        "authors": [
+          "Christof Zalka"
+        ],
+        "relationship": "Hybrid argument for parallel search.",
+        "priority_evidence": "arXiv quant-ph/9711070; cited in pinned VCVio ParallelSearch.lean."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2010.11658",
+        "title": "On the Compressed-Oracle Technique, and Post-Quantum Security of Proofs of Sequential Work",
+        "authors": [
+          "Kai-Min Chung",
+          "Serge Fehr",
+          "Yu-Hsuan Huang",
+          "Tai-Ning Liao"
+        ],
+        "relationship": "Parallel-query QROM model formalized upstream.",
+        "priority_evidence": "arXiv 2010.11658v4; cited in pinned VCVio ParallelPreimage.lean."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-search-round-root-sum.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-search-round-root-sum.json --lean` (Policy v7, Lean 4.36.0; imports VCVio.Quantum.Oracle.ParallelSearch, VCVio.Quantum.Oracle.ParallelPreimage; no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record; the agent designed the per-round aggregation and wrote the Lean 4 proof on the upstream VCVio parallel hybrid."
+  },
+  "limitations": "Upper bounds only; no matching parallel algorithm is formalized. A deterministic profile enters (3) through the upstream query-weight functional, since upstream has no syntactic per-round width predicate. In (1) and marked search kappa_j is measured on the reference run. The constant 2 and the square are those of the upstream hybrid."
+}
