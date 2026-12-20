@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Summit T5: ArkLib interleaved equal-degree MCA error exact frontier - row-monotone, loss-antitone, |F|^-3 floor attained (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2540-b7def3c621ef-849064a0aebf.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50600405365",
-      "updatedAt": "2026-12-20T08:36:49.351Z",
+      "updatedAt": "2026-12-20T08:36:53.505Z",
       "commentId": 7870296230,
       "githubAuthorId": 283393299,
       "prCreatedAt": "2026-12-19T16:08:34Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T08:36:53.505Z"
     },
     {
       "id": "pr-2539-702a4afc9b2c-109b6bc3a7a3",
