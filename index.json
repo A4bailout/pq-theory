@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1: free-XOR garbled-gate exact frontier, a two-input gate is label-free iff xor/xnor and the global offset is necessary",
       "targets": "lambda cond bne",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2693-53eb21ba92e4-24dc62b9b61d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50628685467",
-      "updatedAt": "2026-12-20T15:52:41.764Z",
+      "updatedAt": "2026-12-20T15:52:46.091Z",
       "commentId": 7881375586,
       "githubAuthorId": 280337100,
       "prCreatedAt": "2026-12-20T05:45:02Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T15:52:46.091Z"
     },
     {
       "id": "pr-2704-330517f12399-a94f09d2cc7d",
