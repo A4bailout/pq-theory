@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon errors-and-erasures exact frontier: separation spectrum, uniqueness iff s+2e<=n-k, sharp, interpolation (formal)",
+  "claim": "Over every field, given by an explicit field-axiom bundle so finite fields are instances, for Reed-Solomon evaluation words of coefficient sequences supported below k at any list of distinct points, five exact frontiers in one core-inline statement (local lets only, zero candidate-defined declarations in the root statement, imports []). (1) Separation spectrum: two supported words agreeing on any sublist of points either agree on fewer than k points or are coefficientwise equal, and every agreement count m < k is attained exactly, with disagreement at every other point. (2) Errors-and-erasures uniqueness: if two supported words each agree with a received word outside a common erasure list and their own error lists, and erasures plus both error counts plus k do not exceed the block length (s + 2e <= n - k in the equal-budget case), the words are coefficientwise equal. (3) Sharpness: at s + 2e + k = n + 1 there are a received word, an erasure list of size s, two error lists of size e, and two distinct supported words meeting the same agreement conditions, so the threshold cannot be relaxed by one. (4) MDS attainment: a nonzero supported word vanishing at exactly k - 1 of the points and nowhere else on the list. (5) Interpolation: at any list of distinct points every prescribed value function is interpolated by exactly one supported word of support below the list length. This is the unique-decoding boundary underneath T5 Reed-Solomon proximity and list decoding.",
+  "novelty": "Fresh duplication scan 2026-12-21 via the connected GitHub connector over MuncleUscles/pq-theory: list_pull_requests newest 600 PRs (#2582-#3181) title scan plus search_issues queries 'errors and erasures', 'errors-and-erasures', 'erasure Reed-Solomon' and 'unique decoding erasure', each returning total_count 0. Keyword scans found no errors-and-erasures threshold package: erasure hits are #3136 (open, burst-plus-erasure list separation for ArkLib Reed-Solomon, a list-size bound for burst starts, not the s + 2e uniqueness iff with sharpness), #3053 (scalar MCA seed erasures), #2885 (Keccak absorb erasure) and #2873 (closed, erasure-only uniqueness threshold, no errors, no sharpness pair, no spectrum or interpolation). Neighbours differentiated in prior_art: #2940/#2964 (merged burst and deletion-plus-substitution list frontiers, different channels), #3171 (open, abstract code projection injectivity), and the author's #715 credited multiplication/division lifecycle and #2661 gcd package, neither of which states a decoding threshold. The new content is the complete every-field errors-and-erasures frontier: separation spectrum with exact attainment, uniqueness at s + 2e <= n - k, a sharpness pair at s + 2e = n - k + 1, MDS attainment, and interpolation existence and uniqueness, in one statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/715",
+      "relationship": "Author's credited multiplication/division lifecycle over every field. It has no evaluation-word separation, decoding threshold, sharpness pair or interpolation classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3136",
+      "relationship": "Open burst-plus-erasure list separation bound for ArkLib Reed-Solomon. It bounds list size for burst starts; it does not state the errors-and-erasures uniqueness threshold s + 2e <= n - k, its sharpness, the agreement spectrum or interpolation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2873",
+      "relationship": "Closed erasure-only uniqueness threshold. No substitution errors, no two-budget form, no sharpness construction, no spectrum or interpolation package."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2940",
+      "relationship": "Merged exact burst-list separation frontier for ArkLib Reed-Solomon, a different channel with list-size bounds rather than the errors-and-erasures unique-decoding iff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2964",
+      "relationship": "Merged one-deletion plus substitution list frontier, a different channel; no erasure budget or s + 2e threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3171",
+      "relationship": "Open abstract code projection injectivity threshold. It is not stated for Reed-Solomon evaluation words and has no errors-and-erasures sharpness pair, spectrum or interpolation."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: errors-and-erasures unique-decoding threshold, separation spectrum and interpolation frontier",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/README.md",
+        "title": "Post-Quantum Cryptographic Theory (pq-theory): Summit T5 Reed-Solomon proximity gaps and correlated agreement bounds",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track ladder definition: T5 is Reed-Solomon proximity gaps and correlated agreement; this result proves the exact unique-decoding boundary for errors and erasures underneath that ladder.",
+        "priority_evidence": "Checked 2026-12-21 against track README on research and cited neighbours; duplication scan found no errors-and-erasures threshold package credited, open or closed."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2005/133/download/",
+        "title": "Explicit Capacity-Achieving List-Decodable Codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Atri Rudra"
+        ],
+        "relationship": "List-decoding context for Reed-Solomon codes on the T5 ladder; the present result is the exact unique-decoding errors-and-erasures boundary below the list-decoding regime.",
+        "priority_evidence": "Source checked as background only; no statement, proof or text is copied from it."
+      }
+    ],
+    "discovery_basis": "Extension audit 2026-12-21: after pq-theory#2661 final reject, rescanned the newest 600 pq-theory PRs and erasure/error channels; the errors-and-erasures threshold with sharpness, spectrum and interpolation was uncovered, so it was built as an every-field package extending the author's credited #715 polynomial lifecycle machinery."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-errors-erasures-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/t5-rs-errors-erasures-exact-frontier.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true PASS on the artifact source and on a reconstruction from the artifact JSON, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan via GitHub connector on 2026-12-21 found no errors-and-erasures threshold package; separation spectrum, uniqueness, sharpness, MDS attainment and interpolation proved in core Lean over an explicit field-axiom bundle."
+  },
+  "limitations": "Scope is univariate evaluation words over an abstract field given by explicit axioms at a list of distinct points; no finite-field cardinality, ArkLib ReedSolomon object, or list-size bound beyond the unique-decoding threshold is claimed, so this is the exact unique-decoding boundary of T5 rather than a proximity-gap or list-decoding bound itself. Error and erasure sets are lists of points with agreement required outside them; the equal-budget form s + 2e <= n - k is the special case of the stated two-budget form."
+}
