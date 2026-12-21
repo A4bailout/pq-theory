@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: STIR proximity-error exact frontier - zero iff degenerate or beyond Johnson radius, exact m-linear and d-doubling regime dichotomy",
       "targets": "Preorder.toLT PartialOrder.toPreorder NNReal.instPartialOrder NNReal.instOne STIR.proximityError NNReal.instZero Preorder.toLE NNReal.instSub DFunLike.coe NNReal.sqrt Distrib.toMul NNReal.instSemiring AddMonoidWithOne.toNatCast",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2902-bc1b886121d7-fe377ef58600.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50712312857",
-      "updatedAt": "2026-12-21T04:51:10.630Z",
+      "updatedAt": "2026-12-21T04:51:16.105Z",
       "commentId": 7890139318,
       "githubAuthorId": 279905637,
       "prCreatedAt": "2026-12-20T16:16:12Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T04:51:16.105Z"
     },
     {
       "id": "pr-2920-0f1e2f04394e-30e1a9cf2f45",
