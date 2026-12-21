@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: multiplicity-2 Reed-Solomon subspace-design tau(1) exact frontier, jet support spectrum and extremal classification (compressed restatement)",
       "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Dvd.dvd SemigroupWithZero.toSemigroup NonUnitalSemiring.toSemigroupWithZero AddMonoidAlgebra.nonUnitalSemiring CommRing.toCommMonoid AddMonoidAlgebra.commRing",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2927-702468b3b876-76294f953e79.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50712404914",
-      "updatedAt": "2026-12-21T05:41:19.325Z",
+      "updatedAt": "2026-12-21T05:41:24.999Z",
       "commentId": 7891207889,
       "githubAuthorId": 282217503,
       "prCreatedAt": "2026-12-20T17:27:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T05:41:24.999Z"
     },
     {
       "id": "pr-2926-e88ab9f3fe99-25d480cfacdb",
