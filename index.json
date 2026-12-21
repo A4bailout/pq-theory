@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1 exact frontier: Born outcome measure zero, support and losslessness are exact",
       "targets": "Quantum.DSubInstrument Quantum.SubState DFunLike.coe MeasureTheory.Measure MeasureTheory.Measure.instFunLike Quantum.DSubInstrument.outcomeMeasure ENNReal.instZero Quantum.SubState.matrix Quantum.DSubInstrument.post",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2990-9a801a6336fe-c48c13b9db4e.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50751286231",
-      "updatedAt": "2026-12-21T09:53:06.532Z",
+      "updatedAt": "2026-12-21T09:53:11.880Z",
       "commentId": 7894573877,
       "githubAuthorId": 280330226,
       "prCreatedAt": "2026-12-20T20:49:07Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T09:53:11.880Z"
     },
     {
       "id": "pr-2997-4b57ec7db3ce-ef18792ae8ec",
