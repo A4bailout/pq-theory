@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "T1 GXMSS indexed chains: exact bounded-width completion from any executed prefix with serial output equivalence",
       "targets": "SetLike.instMembership VCVio.Algorithms.IndexedChain.chain lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2883-ec68cc3447d3-ad6ae03c08ad.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50700521672",
-      "updatedAt": "2026-12-21T03:01:59.238Z",
+      "updatedAt": "2026-12-21T03:02:05.487Z",
       "commentId": 7889217553,
       "githubAuthorId": 15322348,
       "prCreatedAt": "2026-12-20T15:17:54Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T03:02:05.487Z"
     },
     {
       "id": "pr-2882-5aec65ec08d5-320402186986",
