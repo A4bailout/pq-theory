@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4 VCVio compressed total tables admit a local support test and a unique explicit inverse",
+  "claim": "A joint operator lies in the image of compressTotalTable exactly when decompressing each individual address in isolation gives two-sided support on present answers at that address. When the tests pass, fully decompress and restrict both indices to Database.ofFun while retaining the workspace indices. This recovers the unique original operator.",
+  "novelty": "VCVio proves the forward test. The converse lets a branch proof establish the library invariant one address at a time without carrying an existential input operator. The product of full and single-address decompression preserves that address. Thus all the tests transfer to the same fully decompressed operator, including off-diagonal workspace blocks. Every nonzero entry then has two total indices, so restriction followed by basis embedding restores the entire operator. The upstream isometry gives uniqueness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/TotalTable.lean",
+      "relationship": "Uses the joint image predicate and its necessary condition CompressedTotalTable.decompressAt."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Equivalence.lean",
+      "relationship": "Uses the tabulation isometry for uniqueness."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Basic.lean",
+      "relationship": "Uses the cell involution and the characterization of databases with all answers present."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2796",
+      "relationship": "Global projector for the database register. This criterion uses single-address tests and reconstructs the joint operator with workspace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2148",
+      "relationship": "Entry formulas for full compression. Here we transport local support and invert the amplified map."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2600",
+      "relationship": "Recorded answer repetition. This result characterizes the entire image independently of query history."
+    }
+  ],
+  "research_direction": "T1.4 reusable compressed-oracle invariants for the VCVio joint workspace and database",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/TotalTable.lean",
+        "title": "TotalTable",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Uses the joint image predicate and its necessary condition CompressedTotalTable.decompressAt.",
+        "priority_evidence": "Pinned upstream source."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Equivalence.lean",
+        "title": "Equivalence",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Uses the tabulation isometry for uniqueness.",
+        "priority_evidence": "Pinned upstream source."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Basic.lean",
+        "title": "Basic",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Uses the cell involution and the characterization of databases with all answers present.",
+        "priority_evidence": "Pinned upstream source."
+      }
+    ],
+    "discovery_basis": "Transport each support test through decompression of the other cells and reconstruct the witness by restricting both matrix indices."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/local-table-inverse.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/local-table-inverse.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved support transport, basis reconstruction and the joint image and uniqueness theorem in Lean."
+  },
+  "limitations": "This library lemma assumes finite address and answer types and nonempty answers. The workspace can be arbitrary. The test concerns both indices of each nonzero matrix entry. No positivity or normalization is needed. It gives no query bound or signature security conclusion."
+}
