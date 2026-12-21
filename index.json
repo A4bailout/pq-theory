@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: Fibonacci centre Nat.fib vs RS(11,3) exact agreement frontier, unique maximizer at agreement 6, list 2 at 5, 6-to-0 cliff at 7 (formal)",
       "targets": "NPow.toPow Monoid.toNPow Function.Embedding CommSemiring.toSemiring CommRing.toCommSemiring Pi.addCommMonoid Semiring.toAddCommMonoid Pi.Function.module Semiring.toModule SetLike.instMembership Submodule.setLike ReedSolomon.code",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2958-40fc9faeb613-d1ca0dc97f8a.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50739709369",
-      "updatedAt": "2026-12-21T07:26:21.883Z",
+      "updatedAt": "2026-12-21T07:26:29.052Z",
       "commentId": 7892374526,
       "githubAuthorId": 283514716,
       "prCreatedAt": "2026-12-20T18:42:28Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T07:26:29.052Z"
     },
     {
       "id": "pr-2947-07ea7a36bb60-de877ebe0a1d",
