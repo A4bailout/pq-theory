@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1.3: classical multi-target second-preimage query count exact frontier - certainty iff q>N-t, union bound sharp iff q=1 or t<=1",
       "targets": "Min.min lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2850-10cf28bed4ce-6a953a77a446.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50697875166",
-      "updatedAt": "2026-12-21T01:21:10.853Z",
+      "updatedAt": "2026-12-21T01:21:15.771Z",
       "commentId": 7888360982,
       "githubAuthorId": 283084622,
       "prCreatedAt": "2026-12-20T14:22:13Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T01:21:15.771Z"
     },
     {
       "id": "pr-2847-b6381b96c379-2c2206ba0e24",
