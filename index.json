@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1: VCVio compressed-oracle Database.instability exact endpoints - 0 iff no fresh flip, 1 iff all-flip witness, saturates at |X| (formal)",
       "targets": "OracleSpec.UniformAnswerMeasure OracleSpec.ofFn Quantum.Database Quantum.Database.instability OracleSpec.UniformAnswerMeasure.toAnswerMeasure ENNReal.instZero Quantum.Database.size Function.update ENNReal.instOne lambda ENNReal",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2884-e6976fcddc52-ebd67a6b33f1.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50700521672",
-      "updatedAt": "2026-12-21T03:14:58.071Z",
+      "updatedAt": "2026-12-21T03:15:02.810Z",
       "commentId": 7889215395,
       "githubAuthorId": 280398212,
       "prCreatedAt": "2026-12-20T15:18:10Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T03:15:02.810Z"
     },
     {
       "id": "pr-2890-c92e17b4e1fc-ae5bf04eafc7",
