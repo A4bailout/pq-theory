@@ -44,7 +44,8 @@ Wave 2 enrolls **11 new verified `self_defs = 0` milestones** across Summit `T1`
 |---|---|---|---:|---|
 | `qrom-duplex-lemma-c-concentration` | `Quantum.lemmaC_concentration` | `c0d8fda966d069f66d1885f2f50b0351a37d046472248c1a59c11e029f72a139` | `+1,500` | `35%` |
 | `qrpm-perm-commutator-bound` | `Quantum.perm_commutator_bound_target` | `32402bd55e9322b933a99eb883b87e24ff033794af8136a172cdaa6c0b2406fb` | `+3,500` | `40%` |
-| `qrom-shared-merkle-multi-extractable` | `SharedMerkle.shared_isMultiExtractableWith` | `e97f91f726bf2a05151a0cad57da35b01b86a82f373ce4b4b7e6a4db319fa2c6` | `+3,500` | `40%` |
+| `qrom-shared-merkle-multi-extractable` *(RETIRED — refuted in `#2155`)* | `SharedMerkle.shared_isMultiExtractableWith` | `e97f91f726bf2a05151a0cad57da35b01b86a82f373ce4b4b7e6a4db319fa2c6` | ~~`+3,500`~~ | retired |
+| `qrom-shared-merkle-multi-extractable-localized` | `SharedMerkle.shared_isMultiExtractableWith_localized` | `de7bed6d0a6efa6f7b66717753d1156c8a8a427c5d252af1acafbb6108d65d09` | `+3,500` | `40%` |
 | `qrom-duplex-state-restoration` | `Quantum.q2_duplex_state_restoration_qrom_target` | `42eef4e70cf63abe8ee07036e93bdde98cb12ce446d1a321b5bb2cac5bad093d` | `+4,000` | `45%` |
 | `qrpm-perm-sponge-extract-binding` | `PermMerkle.perm_sponge_extract_binding_target` | `df9a15c37a7f6c560a12485c53820b542c98b547b8c86b1c11817d70c60ad087` | `+4,000` | `45%` |
 | `qrpm-perm-merkle-multi-extractable` | `PermMerkle.perm_merkle_multiExtractable_target` | `91f1e7c6f8beddd3beddeef1b66fbb51bd1f3f643058601e0fa8eb3a322b5ed9` | `+4,500` | `45%` |
@@ -161,15 +162,16 @@ theorem Quantum.perm_commutator_bound_target :
               permCommutatorSlack c₂ (Fintype.card S) t
 ```
 
-### `qrom-shared-merkle-multi-extractable` (`+3,500` pts, `reserve_bps: 4000`)
-- **Enrolled `statement_hash`:** `e97f91f726bf2a05151a0cad57da35b01b86a82f373ce4b4b7e6a4db319fa2c6`
+### `qrom-shared-merkle-multi-extractable-localized` (`+3,500` pts, `reserve_bps: 4000`)
+*(Supersedes retired `qrom-shared-merkle-multi-extractable` / `e97f91f726bf2a05151a0cad57da35b01b86a82f373ce4b4b7e6a4db319fa2c6`, refuted by `#2155`.)*
+- **Enrolled `statement_hash`:** `de7bed6d0a6efa6f7b66717753d1156c8a8a427c5d252af1acafbb6108d65d09`
 - **Imports:** `["VCVio.Quantum.VC.Merkle.SharedMultiExtractable"]`
 
 ```lean
 open Quantum OracleSpec Convexity BinaryTree SharedMerkle
 open scoped ENNReal Classical
 
-theorem SharedMerkle.shared_isMultiExtractableWith.{v, w}
+theorem SharedMerkle.shared_isMultiExtractableWith_localized.{v, w}
     {X Y LeafRole Msg Stmt Z : Type} {k plainLen kc dmax : ℕ}
     [Fintype X] [DecidableEq X] [Fintype Y] [LinearOrder Y] [AddCommGroup Y]
     [Fintype Msg] [LinearOrder Msg] [DecidableEq Msg]
@@ -180,6 +182,13 @@ theorem SharedMerkle.shared_isMultiExtractableWith.{v, w}
     (ivValid : ∀ (hk : 1 ≤ k) (stmt? : Option Stmt) (cm₀ : RoundCm Msg Y plainLen)
       (σ₀ : RoundShape dmax), PartialVec (roundLenOf plainLen σ₀) Msg → Bool)
     (_hiv : RoundIVSound enc role rule ivValid)
+    (_hloc : ∀ (cm : RoundCm Msg Y plainLen) (D₁ D₂ : Database X Y),
+      (∀ x y, (∀ p : Y → Prop,
+          (∀ hk : 0 < k, rule.hasTree none ⟨0, hk⟩ Fin.elim0 cm.1 = true → p cm.2) →
+          (∀ q : Y × Y, ∀ u : Y, D₁ (enc.node () q) = some u → p u → p q.1 ∧ p q.2) →
+          p y) →
+        (D₁ x = some y ↔ D₂ x = some y)) →
+      rule.ivExtract cm D₁ = rule.ivExtract cm D₂)
     (_hkc : ∀ (stmt? : Option Stmt) (cm : Fin k → RoundCm Msg Y plainLen),
       (Finset.univ.filter fun i : Fin k ↦
         (rule.toShapedRule.atFull stmt? cm i).1 = true).card ≤ kc)
