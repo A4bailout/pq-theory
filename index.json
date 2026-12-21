@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: length-2 repetition code MCA error exact spectrum: 0 below radius 0, exactly 1/|F| at every nonnegative radius, bad seeds characterized",
       "targets": "CoreDefinitions.IsMCA Semiring.toAddCommMonoid CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Semiring.toModule CoreDefinitions.AffineLineGenerator Submodule.span Pi.addCommMonoid Pi.Function.module",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2946-c738657a2ae4-b68e12ed3810.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50732189073",
-      "updatedAt": "2026-12-21T06:41:01.931Z",
+      "updatedAt": "2026-12-21T06:41:19.670Z",
       "commentId": 7891847809,
       "githubAuthorId": 280220303,
       "prCreatedAt": "2026-12-20T18:08:38Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T06:41:19.670Z"
     },
     {
       "id": "pr-2956-6c37d79b5bfa-192464504443",
