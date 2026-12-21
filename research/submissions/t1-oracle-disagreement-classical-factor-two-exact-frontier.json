@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 oracle-disagreement classical frontier: Gram identity, diagonal factor exactly 2, zero iff",
+  "claim": "Exact classical frontier for the pinned VCVio oracle-disagreement weight on the T1 ladder, anchored to Quantum.re_trace_oracle_disagreement_le and Quantum.oracleUnitary (VCVio@27feb655, QuantumFoundations@5ecbeec2). For tables f g : X -> Y, any spectator register D and any operator rho, with w the squared Kraus difference trace of one additive oracle query, w is exactly 2*sum of diagonal weights minus the two shifted-diagonal coherence sums for g-f and f-g (Gram identity, no positivity needed). For diagonal (classical) rho this collapses to exactly twice the diagonal weight on addresses where f and g disagree: the classical factor is 2, half the upstream general bound 4. For diagonal positive semidefinite rho, w is zero iff f and g agree at every address carrying diagonal weight. This separates the classical regime of the disagreement charge used in QROM reprogramming and hybrid bounds from the coherent regime, and shows the classical constant cannot be improved.",
+  "novelty": "Upstream VCVio proves only the one-sided bound re_trace_oracle_disagreement_le: squared Kraus difference at most 4 times the input weight on a disagreement support, plus averaged variants. It never computes the weight exactly, never identifies the coherence terms behind the factor 4, and never observes that diagonal states pay exactly half. This bundle proves the exact Gram identity for arbitrary operators, the exact classical factor-2 formula, and the zero iff support characterization for diagonal positive semidefinite states, so the classical constant in the upstream reprogramming charge is classified exactly rather than merely bounded.",
+  "prior_art": [
+    {
+      "reference": "VCVio upstream Quantum.Oracle.OracleDisagreement: re_trace_oracle_disagreement_le, sum_mul_oracle_disagreement_le, uniform_oracle_disagreement_le (VCVio@27feb655)",
+      "relationship": "Closest prior work and the anchor: upstream bounds the disagreement weight by 4 times support weight and averages over keys. It does not state the exact Gram identity, the diagonal factor-2 formula, or the zero iff support characterization proved here."
+    },
+    {
+      "reference": "QuantumFoundations upstream Quantum.oracleUnitary, oracleUnitary_add, conjTranspose_oracleUnitary (QuantumFoundations@5ecbeec2)",
+      "relationship": "Pinned unitary and its group law used to expand the Gram operator. Upstream states unitarity and basis action only, no disagreement weight classification."
+    },
+    {
+      "reference": "Own pq-theory PR #2777 t1-oracle-disagreement-gram-factor-two-four-sharp-exact (invalid: canonical statement exceeded the 32768-byte checker pilot limit, merit unjudged, 0 points)",
+      "relationship": "Direct predecessor, disclosed: same Gram/diagonal/zero core plus full-value iff and a coherent factor-4 witness, rejected on statement size before merit review. This bundle is the slim resubmission with those parts dropped and the trace weight bound once; no new mathematical claim over #2777 is made beyond the retained three parts."
+    },
+    {
+      "reference": "Closed unmerged pq-theory PR #2345 t1-oracle-disagreement-constant-four-exact-frontier (proof/bundle check failed before merit review)",
+      "relationship": "Closest competing attempt, disclosed: it claimed sharpness of constant 4 and a vanishing frontier. This bundle is not that statement: it proves the exact Gram identity for arbitrary operators and the exact classical diagonal factor-2 formula with the zero iff support characterization, which #2345 did not state; no coherent witness or factor-4 sharpness is claimed here."
+    },
+    {
+      "reference": "Bricks index (pnp-tools-da044c0): oracleUnitary occurs only inside a credited bundle stating unitarity, basis-vector action and oracleQuery post-state",
+      "relationship": "Disclosed near neighbour: that bundle characterizes the oracle gate itself, not the difference of two oracle gates, its trace weight, or the classical factor-2 classification here."
+    },
+    {
+      "reference": "Closed pq-theory PR #2289 oracle unitary/query exact fiber and #2533 QuerySupportedOn minimal query-support frontier",
+      "relationship": "Both concern where a query is supported and the fiber of one oracle unitary. Neither computes the two-table disagreement trace or its sharp constants."
+    },
+    {
+      "reference": "Credited qrom-compressed-database-size-support-exact (this account, pq-theory #2338)",
+      "relationship": "Different family: compressed-oracle database population and P_t support. No oracle-table disagreement, Gram identity or factor classification is shared."
+    }
+  ],
+  "research_direction": "T1 QROM oracle disagreement: exact Gram identity and classical diagonal factor 2 for reprogramming",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Wave-2 Policy v7 pin VCVio@27feb655 predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "relationship": "Pinned declarations Quantum.re_trace_oracle_disagreement_le and Quantum.oracleUnitary that the theorem is stated over.",
+        "title": "VCVio Quantum Oracle OracleDisagreement at 27feb655"
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-21: GitHub issue/PR search in MuncleUscles/pq-theory for the new slug, oracle_disagreement and re_trace_oracle_disagreement returned no occupant other than own #2777 (checker-limit invalid, merit unjudged, disclosed); oracle-disagreement returned own #2777 and closed unmerged #2345 plus summit bundles of different families (all disclosed or unrelated). Bricks index in pnp-tools-da044c0 has oracle_disagreement/OracleDisagreement/disagreement 0 hits and oracleUnitary only in the disclosed unitarity bundle."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-oracle-disagreement-classical-factor-two-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-oracle-disagreement-classical-factor-two-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact Gram identity for the pinned oracle-disagreement weight, its diagonal factor-2 collapse, and the zero iff support characterization for diagonal positive semidefinite states. Axioms propext/Classical.choice/Quot.sound only. Agent-assisted formalization."
+  },
+  "limitations": "One additive oracle query with an arbitrary spectator register: no multi-query hybrid composition, no compressed-oracle database statement, and no QROM security bound is claimed. Only the classical (diagonal) regime is classified; no coherent witness, full-value characterization, or equality conditions for general non-diagonal rho beyond the Gram identity are claimed."
+}
