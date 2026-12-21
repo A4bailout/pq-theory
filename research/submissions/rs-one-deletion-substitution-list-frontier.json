@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Reed-Solomon one-deletion plus e-substitution list frontier: separation n-k-2e, codeword cap (n-1)/(n-k-2e)+1, attained for every k >= 2 at e = 0 (formal)",
+  "claim": "Proves RSDeletion.result over pinned ArkLib@08dd9464 (ReedSolomon.code dom k, code length n+1, injective dom : Fin (n+1) ↪ F; no dependencies). A received word y : Fin n → F is explained by a codeword c at deletion position p with at most e substitutions when hammingDist (c ∘ p.succAbove) y ≤ e (Mathlib's hammingDist; c ∘ p.succAbove is c with coordinate p deleted). With D = (n+1) − k − 2e: (1) window separation: for every field F, distinct codewords c ≠ c' explaining y at positions p ≤ p' satisfy D ≤ p' − p (so for D > 0 distinct codewords never share a deletion position); (2) codeword cap: if D > 0, every finite set of codewords of ReedSolomon.code dom k that each explain y (at some position) has at most n / D + 1 elements, i.e. (N−1)/(N−k−2e) + 1 in terms of the code length N = n+1; (3) sharpness at e = 0: for every 2 ≤ k ≤ n there are an injective domain over ℚ (the arithmetic domain i ↦ i), a received word y and n/(n+1−k) + 1 pairwise distinct codewords of ReedSolomon.code dom k, each turning into y exactly after one deletion.\nProof. (1) Received coordinates outside the window [p, p') read the same code coordinate in both codewords; at most 2e of them carry a substitution, so c and c' agree on at least n − (p'−p) − 2e points of an injective domain, while distinct polynomials of degree < k agree on fewer than k. (2) Explaining positions are D-separated in [0, n], so p ↦ p / D is injective into range (n/D + 1). (3) A shift chain, the deletion analogue of #2570: P_l = G + Σ_{s<l} cf_s H_s over blocks [sD, sD+D] with an antidifference G, so that deleting coordinate lD from P_l gives y = (G(1), …, G(n)) for every l, and consecutive codewords differ at lD.",
+  "novelty": "New: a window-separation argument for deletions (received coordinates outside [p, p') read the same code coordinate under both deletions, so two explaining codewords agree off the window up to 2e substitutions), which settles the deletion case left open by credited #2357, whose limitations read verbatim: \"One insertion only, with e substitutions and 2e<n-k+1; multiple insertions, deletions combined with substitutions, and sharpness for general k,e beyond the k=2,e=0 extremal lines (small-field probes attain the cap but no general extremal family is formalized) remain open.\" The record proves the deletion separation and a cap on the number of explaining codewords (not only on their positions), for every field and every e with 2e < N − k. In the same record it proves that the cap is attained at e = 0 for every 2 ≤ k ≤ n. The extremal family is a new deletion shift chain with blocks of D+1 code coordinates that share endpoints, where y = G(· + 1) is read off a single antidifference. It is not #2570's insertion family: there a codeword is y with one symbol removed, here y is a codeword with one symbol removed, so the blocks, the received word and the distinctness point (lD) all differ. The antidifference lemma follows #2570's proof.",
+  "limitations": "One deletion only, with e substitutions and 2e < (n+1) − k. Several deletions, and insertions mixed with deletions, are not treated. Sharpness is proved only at e = 0, on the arithmetic domain over ℚ (characteristic 0). Positive characteristic above n is not formalized, though the same construction should work there. For e ≥ 1 sharpness stays open: a brute-force probe (F_7, N = 5, k = 2, e = 1) finds at most 4 explaining codewords against the cap 5, so the cap is not attained there over F_7; other fields and parameters were not searched. k = 1 (constant codewords) and k > n are not covered by (3). The list counts codewords explaining one fixed received word; no decoding algorithm is given.",
+  "research_direction": "Summit T5 (Reed-Solomon proximity and list decoding): RS list size under synchronization errors, one deletion plus substitutions",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2357 (credited, tanyinan66): Reed-Solomon one-insertion plus e-substitution list frontier, separation n-k+1-2e, cap floor(n/(n-k+1-2e))+1",
+      "relationship": "The insertion counterpart. Its limitations name deletions with substitutions as open (quoted in the novelty), and this record settles the one-deletion case. Cited, not a dependency: none of its lemmas are used."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2570 (credited, Mojtabaa09): the one-insertion cap n/(n+1-k)+1 is attained for every k >= 2 at e = 0 (shift chain over Q, antidifference)",
+      "relationship": "Insertion sharpness. This record's deletion family has the same overall shape (block vanishing polynomials, coefficients summing to 0, antidifference) but different blocks, received word and distinctness point. The antidifference lemma follows #2570's proof. Not a dependency."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1235 (closed, luyuchen66): exact one-deletion ambiguity classification for full-length RS(p,2) affine codewords",
+      "relationship": "One-deletion ambiguity for k = 2 over prime fields, without substitutions. This record covers every k and e, with a list cap and its sharpness."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1509 (open, younggalxe-dot): RS indel proximity, one unknown indel gives d+1 disjoint codewords",
+      "relationship": "Disclosed open PR in a neighbouring model: one unknown indel without substitutions, giving a lower bound on how many codewords are confusable. This record bounds the list of codewords explaining a fixed received word after one deletion plus e substitutions, and shows the bound is exact at e = 0. Independent; not used."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "From #2357's limitation. A scout brute-forced the deletion list over arithmetic domains (F_11, F_13): at e = 0 the cap is attained for (N,k) = (5,2), (6,3), (7,4), (7,3), and at e = 1 (F_7, N = 5, k = 2) the maximum is 4 against the cap 5. The window-separation proof and the deletion shift chain were then written directly in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-one-deletion-substitution-list-frontier.json",
+    "reproduce": "Run pnp check research/submissions/rs-one-deletion-substitution-list-frontier.json --lean (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ReedSolomon, Mathlib.InformationTheory.Hamming and Mathlib.Tactic; no dependencies). Locally: pinned image open-math-pq-theory-v7@f6831fe2; axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Designed the deletion window-separation argument (succAbove_val, separation), the codeword cap via D-separated positions (card_le_of_gap, cap), the deletion shift chain with endpoint-sharing blocks and its distinctness point (Hs, Ps, Ps_eval_stable, sharp_main, sharp_one) and RSDeletion.result. Work done by an AI coding agent (Claude, Anthropic) operated by the account holder."
+  }
+}
