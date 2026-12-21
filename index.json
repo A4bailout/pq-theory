@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "T5.2: Exact joint error budget for three fixed Reed-Solomon candidates under unequal individual caps",
       "targets": "lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2983-6cbb287ed555-3eede444c473.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50746155320",
-      "updatedAt": "2026-12-21T09:09:55.650Z",
+      "updatedAt": "2026-12-21T09:10:02.268Z",
       "commentId": 7893135822,
       "githubAuthorId": 116074301,
       "prCreatedAt": "2026-12-20T19:31:12Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T09:10:02.268Z"
     },
     {
       "id": "pr-2981-e5f8cba905fc-d6fb396df08a",
