@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1 QRPM: xor-translation commutator defect exact frontier: zero defect iff shift, cocycle, orbit-constant, one shift not enough",
       "targets": "Function.Injective Function.Surjective lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2857-34882d7fdbd8-a30b1556af57.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50697875166",
-      "updatedAt": "2026-12-21T01:59:50.960Z",
+      "updatedAt": "2026-12-21T01:59:55.380Z",
       "commentId": 7888668406,
       "githubAuthorId": 282217956,
       "prCreatedAt": "2026-12-20T14:41:31Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T01:59:55.380Z"
     },
     {
       "id": "pr-2856-51a11b40e3e2-565e39747d08",
