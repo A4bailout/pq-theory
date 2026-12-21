@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 VCVio addressed Merkle multiproofs reconstruct both roots after sparse batch writes with exact stream consumption",
+  "claim": "For any finite set of leaf addresses, the producer emits one root for each maximal untouched subtree in left-to-right order. At a selected leaf the parser uses its supplied label. At an untouched subtree it consumes a single label. The same witness reconstructs the original VCVio merkleRoot and the root after any simultaneous changes confined to the selected set. Both parses preserve an arbitrary following stream verbatim. On arbitrary input, the parser fails exactly when the stream is shorter than the witness and otherwise consumes exactly its length.",
+  "novelty": "For example, opening leaves 0, 1 and 6 at height three needs only the root for leaves 2–3, the root for 4–5 and leaf 7. The parser derives their locations entirely from the selected addresses. A caller can reuse these three labels after changing any of the opened leaves. The proof transports absence of selected addresses to both children using division by powers of two, then establishes equality with the addressed reference root and a separate consumption theorem independent of all input labels.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean#L50-L100",
+      "relationship": "Uses the pinned merkleRoot and child recursion with height and horizontal index."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Merkle.lean#L38-L80",
+      "relationship": "The GXMSS tree instantiates this reference with leafExtension and nodeExtension at horizontal index zero."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/554",
+      "relationship": "Multiproof size by ancestor counts. Here the producer and parser compute actual addressed labels."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2247",
+      "relationship": "Interval filler counts. The new proof handles arbitrary noncontiguous selections and stream framing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2867",
+      "relationship": "My earlier single-path cache repair after writes. This theorem handles a shared witness for many addresses without storing individual paths."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3088",
+      "relationship": "My earlier construction folds a stream of aligned subtree descriptors. Here no heights or positions accompany witness labels and the parser consumes a data-dependent prefix."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3030",
+      "relationship": "Single authentication path fold. Here an arbitrary selected set determines a branching parser."
+    }
+  ],
+  "research_direction": "T1 functional correctness of shared authentication data for the GXMSS addressed Merkle tree",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean#L50-L100",
+        "title": "Addressed reference tree",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Uses the pinned merkleRoot and child recursion with height and horizontal index.",
+        "priority_evidence": "Pinned upstream source."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Merkle.lean#L38-L80",
+        "title": "GXMSS root interface",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The GXMSS tree instantiates this reference with leafExtension and nodeExtension at horizontal index zero.",
+        "priority_evidence": "Pinned upstream source."
+      }
+    ],
+    "discovery_basis": "Replace each untouched subtree by a single stream label and strengthen simultaneous reconstruction to a theorem with arbitrary suffix. Track consumption separately for arbitrary data."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sparse-batch-opening.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sparse-batch-opening.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved untouched subtree preservation, two-root reconstruction and exact parser consumption in Lean."
+  },
+  "limitations": "This is functional correctness for honest witness generation and a framing law for arbitrary input. Length alone cannot establish that the supplied labels are authentic. The caller must compare the reconstructed old root with its expected value. No security bound, performance guarantee or claim of minimality is made."
+}
