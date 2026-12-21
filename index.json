@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: ArkLib interleavedCodeSet exact cardinality - |C^interleave kappa| = |C|^|kappa|, empty/full dichotomy, intersection (formal)",
       "targets": "Code.interleavedCodeSet NPow.toPow Monoid.toNPow Min.min IsEmpty",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2881-60de6da6aebf-c7f43bfd1272.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50700521672",
-      "updatedAt": "2026-12-21T02:48:37.919Z",
+      "updatedAt": "2026-12-21T02:48:42.478Z",
       "commentId": 7889194248,
       "githubAuthorId": 280398212,
       "prCreatedAt": "2026-12-20T15:15:36Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T02:48:42.478Z"
     },
     {
       "id": "pr-2878-0bd3052d1ad4-2f131dd2d0e7",
