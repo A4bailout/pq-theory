@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1: TreeKEM direct-path update exact frontier, refresh hits exactly depth+1 prefix nodes, copath leaves isolated, LCA is longest shared prefix",
       "targets": "lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2901-5ce2811533d0-ed06f0522a2f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50700521672",
-      "updatedAt": "2026-12-21T04:29:00.413Z",
+      "updatedAt": "2026-12-21T04:29:07.474Z",
       "commentId": 7890091753,
       "githubAuthorId": 280337100,
       "prCreatedAt": "2026-12-20T16:14:57Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T04:29:07.474Z"
     },
     {
       "id": "pr-2900-c28b5d72d54f-ab75856e6d13",
