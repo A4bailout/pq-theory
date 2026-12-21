@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Parallel-QROM (MAXDEPTH) security with classical advice (AI-QROM): salted preimage, unsalted inversion, salted collision, and exact witnesses",
+  "claim": "Proves a complete, non-asymptotic characterization of Parallel-QROM (MAXDEPTH) security with classical preprocessing advice (AI-QROM) directly in the pinned VCVio@27feb655 / QuantumFoundations@5ecbeec2 batch oracle model (`Quantum.qromBatchSpec`, `Quantum.parallelOracleRuntime`; theorem `ParallelQromAiAdviceTight.parallel_qrom_maxdepth_ai_advice_tight`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Salted Multi-Target Preimage (`MAXDEPTH`, Zero Advice Factor on Online Work): for every finite `[AddCommGroup Y]`, target family `T : Salt -> Finset Y` with `|T s| <= t`, `1 <= k <= |Salt|`, arbitrary classical preprocessing advice `alpha : (Salt * Inp -> Y) -> Adv`, and adaptive depth-`d`, `Q`-point parallel-QROM algorithm (`IsTotalQueryBound d`, `IsPointBound Q`), proves average salted preimage probability `<= min 1 ((k - 1)/|Salt| + |Adv|^(1/k) * (96 * t * (d * Q + 1) / |Y|))` (setting `k = S` for `S`-bit advice yields `S/|Salt| + O(t*(d*Q + 1)/|Y|)`, decoupling advice from online work); (2) Unsalted Random-Target Function Inversion (Chung-Guo-Liu-Qian FOCS 2020, Zero Log Factors): for every `1 <= k <= |Y|` and `Q`-point parallel-QROM algorithm with advice `alpha : (X -> Y) -> Adv`, proves average random-target inversion probability `<= min 1 ((k - 1)/|Y| + |Adv|^(1/k) * (48 * k * (Q + 1)^2 / |Y|))` (setting `k = S` yields `O(S * (Q + 1)^2 / |Y|)` with no logarithmic loss); (3) Salted Collision Resistance (`MAXDEPTH` + Exponential Advice Resistance): for every `1 <= k <= |Salt|` and adaptive depth-`d`, `Q`-point parallel-QROM algorithm with advice, proves average salted collision probability `<= min 1 ((k - 1)/|Salt| + |Adv|^(1/k) * (192 * (k * d * Q^2 + 1) / |Y|))`; (4) Unsalted Collision Total Collapse Separation: whenever `|Y| < |X|`, constructs a `0`-query algorithm with `|X|^2` advice states finding an unsalted collision for every `H : X -> Y` with exact probability `1`; (5)-(7) Exact Zero-Query Advice Floors: constructs `0`-query witnesses matching the exact `r/|Salt|` / `r/|Y|` preprocessing advantage for salted preimage (`|Adv| = |Inp|^r`), unsalted inversion (`|Adv| = |X|^r`), and salted collision (`|Adv| = |Inp|^(2*r)` whenever `|Y| < |Inp|`).",
+  "novelty": "First machine-checked Lean 4 formalization of tight Parallel-QROM (`MAXDEPTH`) security with classical preprocessing advice (AI-QROM) covering salted multi-target preimage, unsalted random-target function inversion without logarithmic losses (Chung-Guo-Liu-Qian FOCS 2020), salted collision resistance, unsalted collision collapse, and exact zero-query preprocessing floors inside a single baseline-only `VCVio@27feb655` theorem. Key proof techniques: (i) a self-contained parallel-QROM `k`-fold direct-product / multi-instance lifting inequality (`E[p(H)] <= (k-1)/|C| + |Adv|^(1/k) * max_{a, distinct c_1..c_k} E[prod_i p_a(H, c_i)]^(1/k)`) proved via Jensen's inequality on `rpow k` and distinct-tuple indicator decomposition; (ii) an algebraic tensor-product `k`-instance parallel-QROM compressed-oracle engine tracking exponential potential `Phi_beta(D) = prod_{i < k} exp(beta * weight_i(D))` with exact diagonal Fourier-orthogonality norm bounds (avoiding Mathlib category-theory bloat) and Cauchy-Schwarz / AM-GM per-round growth bounds; and (iii) exact combinatorial counting for all four zero-query advice witnesses and the unsalted-vs-salted collision separation.",
+  "prior_art": [
+    {
+      "reference": "K.-M. Chung, S. Guo, Q. Liu, L. Qian (FOCS 2020), 'Tight Quantum Time-Space Tradeoffs for Function Inversion'",
+      "relationship": "Established tight `O(S * T^2 / N)` AI-QROM function inversion and salted search/collision bounds via multi-instance compressed oracles. Here formalized in Lean 4 directly in VCVio's adaptive variable-width Parallel-QROM (`MAXDEPTH`) model with explicit constants, zero logarithmic losses, and exact zero-query advice witnesses."
+    },
+    {
+      "reference": "Q. Liu, M. Zhandry (CRYPTO 2019), 'On Finding Quantum Multi-Collisions' and M. Zhandry (CRYPTO 2019), 'How to Record Quantum Queries, and Applications to Quantum Indifferentiability'",
+      "relationship": "Introduced the compressed-oracle framework and multi-instance query-recording bounds in sequential QROM. Here generalized to `k`-fold parallel-QROM (`MAXDEPTH`) batches with exponential potential tracking for salted preimage, unsalted inversion, and salted collision under classical advice."
+    },
+    {
+      "reference": "S. Coretti, Y. Dodis, S. Guo (CRYPTO 2018), 'Non-Uniform Bounds in the Random-Permutation, Ideal-Cipher, and Generic-Group Models' and prior pq-theory PRs #2566, #2582, #2664",
+      "relationship": "Coretti-Dodis-Guo initiated systematic salting and preprocessing advice analysis in classical ideal models; prior pq-theory PRs #2566/#2582/#2664 proved uniform (no-advice) parallel-QROM/QRPM search, collision, and sponge-DM bounds. Here we resolve the non-uniform AI-QROM preprocessing-advice frontier in Parallel-QROM (`MAXDEPTH`)."
+    }
+  ],
+  "research_direction": "Summit T1 parallel QROM (MAXDEPTH) security with classical preprocessing advice (AI-QROM)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to establish tight non-asymptotic Parallel-QROM (`MAXDEPTH`) AI-QROM bounds for salted multi-target preimage, unsalted random-target function inversion without log factors, salted collision resistance, unsalted collision collapse, and exact zero-query advice floors directly in VCVio@27feb655 with zero self-definitions in the public theorem statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-maxdepth-ai-advice-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-maxdepth-ai-advice-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromAiAdviceTight.parallel_qrom_maxdepth_ai_advice_tight has statement_hash fd4cecf6334dcfa4f30ca9c6a870654b0e28b0d56c940831a4c6682a837538cd, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the multi-instance AI-QROM lifting inequality, k-fold parallel-QROM compressed-oracle exponential potential bounds for salted multi-target preimage, unsalted random-target inversion, and salted collision resistance, unsalted collision total-collapse witness, three exact zero-query advice floors, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Upper bounds hold for arbitrary finite `[AddCommGroup Y]`, arbitrary classical preprocessing advice `alpha` into any finite `[Fintype Adv]`, arbitrary `1 <= k <= |Salt|` (or `|Y|`), and any adaptive parallel-QROM algorithm satisfying `IsTotalQueryBound d` and `IsPointBound Q` (without requiring losslessness). Advice is classical (`Adv : Type`); quantum advice is outside the scope of this theorem. The unsalted collision collapse witness requires `|Y| < |X|`; the salted collision floor requires `|Y| < |Inp|`; the salted preimage and unsalted inversion floors require `Nonempty Inp` and `Nonempty X`, respectively."
+}
