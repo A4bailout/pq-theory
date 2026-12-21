@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.5 WOTS+C: the chain-length term of the credited 26(q+w+1)^2/|Y| bound is necessary; a zero-query forger wins with probability exactly 1-(1-1/|Y|)^(w+1)",
+  "claim": "Selected theorem wots_c_chain_length_necessary, stated in exactly the game of the credited T1.5 theorem wots_c_qrom_unforgeability_tight (record t1-wots-c-qrom-tight-bound): the four local definitions chain, pk, sign and verify are copied verbatim, the adversary receives pk H sk and the signature sign H sk m0, the event is res.1 != m0 and verify H (pk H sk) res.1 res.2, and the probability is the same average over a uniform secret key sk : Fin n -> Y and a uniform tweakable oracle H : (Fin n x Fin w x Y) -> Y. For every n, w, nonempty finite additive group Y, message type M and encoding enc : M -> Fin n -> Fin (w+1), and messages m1 != m0 with a coordinate i0 where enc m1 i0 = 0 and, at every other coordinate, enc m1 i equals enc m0 i or equals w: the program that makes no query (proved: IsQueryBound with budget 0) and outputs m1 with a fixed value y0 at i0, the public key where the digit is w and the given signature elsewhere succeeds with probability exactly (|Y|^(w+1) - (|Y|-1)^(w+1)) / |Y|^(w+1) = 1 - (1 - 1/|Y|)^(w+1). This is about (w+1)/|Y| for w much smaller than |Y| and tends to 1 as w grows, so no bound of the form c (q+1)^2/|Y| without w can hold for this game. The file also proves instance_ok: the hypotheses hold for the incomparable two-chain encoding a -> (a, w-a), the class the credited bound covers.",
+  "novelty": "The credited bound 26 (q+w+1)^2/|Y| removed the n w^2 factor of PR #8, and its limitations state that w still enters additively and that the bound is tight only for q >= w (via the q^2/(128|Y|) lower bound of wots-c-qrom-forgery-tightness). Whether any w-dependence is needed in this QROM game was open. This result settles it: the forger guesses the hidden chain start and wins whenever its walk and the honest walk merge in one of the w steps, which gives an exact w-dependent zero-query success. Together with the credited lower bound q^2/(128|Y|) the forgery advantage in this game is pinned between Omega((q^2 + w)/|Y|) and O((q+w)^2/|Y|) for w <= |Y|. The exact merge law for one planted chain is known in a different model (credited tagged-winternitz-qrom-chain-inversion, planted endpoint with independent masks; credited t15-qrpm-tagged-chain-inversion, an additive blind term in the QRPM); this result proves the w term necessary in the credited WOTS+C QROM signature game itself, with the full multi-chain signature check.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-wots-c-qrom-tight-bound.json",
+      "relationship": "Credited upper bound 26 (q+w+1)^2/|Y| in the same game; this result shows its additive w term cannot be removed. Its chain, pk, sign and verify are restated verbatim and its theorem is not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/wots-c-qrom-forgery-tightness.json",
+      "relationship": "Credited lower bound q^2/(128|Y|) in the same game (tight in q); this result adds the matching w-dependence at q = 0."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/tagged-winternitz-qrom-chain-inversion.json",
+      "relationship": "Credited exact zero-query merge probability for a single planted tagged chain in a different model; the same law 1-(1-p)^(t+1) appears here inside the WOTS+C forgery game."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t15-qrpm-tagged-chain-inversion.json",
+      "relationship": "Credited QRPM chain-inversion bound with an unavoidable additive blind term; this result is the QROM WOTS+C counterpart for the credited game."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-sponge-multiblock-length-necessary.json",
+      "relationship": "Credited zero-query necessity result for the sponge length term; same proof pattern (zero-query program, evaluation of a pure computation)."
+    }
+  ],
+  "research_direction": "Summit T1.5: WOTS+C one-time forgery in the QROM -- necessity of the chain-length term of the credited bound.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-wots-c-qrom-tight-bound.json",
+        "title": "T1.5 WOTS+C one-time QROM unforgeability without the n w^2 factor: forgery <= 26 (q+w+1)^2 / |Y|",
+        "authors": [
+          "cgmello"
+        ],
+        "relationship": "The upper bound whose additive w term is shown necessary here; its game is restated verbatim.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-19."
+      }
+    ],
+    "discovery_basis": "At coordinate i0 the forged digit is 0, so verification walks w steps of the tweaked functions H(i0, j, .) from the forger's value and compares with the public key, which walks the same steps from the hidden sk i0. Two distinct start values merge at a step with probability 1/|Y| independently per step, and they coincide at the start with probability 1/|Y|, giving 1 - (1 - 1/|Y|)^(w+1). The other coordinates are satisfied deterministically by copying the public key (digit w) or the given signature (same digit)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-wots-c-chain-length-necessary.json",
+    "reproduce": "pnp check research/submissions/t1-wots-c-chain-length-necessary.json with the track-pinned tools (Policy v7). No dependencies. Import: VCVio.Quantum.Oracle.Model. Selected theorem wots_c_chain_length_necessary, proved from WotsLen.core in the same bundle; also WotsLen.instance_ok, WotsLen.card_nomerge, WotsLen.event_iff. Local Lean 4.36.0 compile against VCVio@27feb655 + Mathlib fc4f59e5: exit 0, no warnings, axioms propext, Classical.choice, Quot.sound only. The selected theorem is stated over pinned-library constants only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Identified that the credited WOTS+C QROM bound leaves open whether its additive chain-length term is needed, designed the zero-query chain-merge forger, proved its exact success law in the credited game and formalized the whole result in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Zero queries only: the law is exact for this forger at q = 0 and is not claimed optimal; it shows a linear additive w term, while the credited bound has (q+w+1)^2, so whether the cross term q w is needed stays open. The hypothesis on the encoding (a forged digit 0 at one coordinate, and elsewhere the signed digit or the top digit w) is assumed, not derived; instance_ok shows it holds for the incomparable two-chain encoding a -> (a, w-a). One signature, one user, the credited game only."
+}
