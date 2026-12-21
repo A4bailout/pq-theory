@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Parallel-QRPM (MAXDEPTH) Q1 Even-Mansour tightness and exponential Q1-vs-Q2 Simon separation",
+  "claim": "Proves a complete, non-asymptotic characterization of Parallel-QRPM (MAXDEPTH) Q1 Even-Mansour security (single-key `phi(x+k)-k` and two-key `phi(x+k1)+k2`), matching unconditional Q1 parallel-QRPM Grover lower bounds, exact zero-query key-recovery floors, and an exponential Q1-vs-Q2 separation (Kuwakado-Morii / parallel Simon) directly in the pinned VCVio@27feb655 / QuantumFoundations@5ecbeec2 batch oracle models (`uBatchSpec PermutationPort`, `(permutationRuntime phi).batch`, `qromBatchSpec`, `parallelOracleRuntime`; theorem `ParallelQrpmEvenMansourTight.parallel_qrpm_even_mansour_q1_q2_tight`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Q1 Single-Key & Two-Key Non-Adaptive PRP & Key-Recovery Upper Bounds: over any finite `[AddCommGroup S]` (`|S| >= 2`), any injective `x : Fin m -> S`, and any adaptive depth-`d`, `Q`-point bidirectional parallel-QRPM distinguisher (`IsTotalQueryBound d`, `IsPointBound Q`), proves exact PRP distinguishing advantage `<= 2 * sqrt(2 * d * Q * m / |S|)` for both single-key and two-key Even-Mansour, single-key recovery `<= min 1 ((1 + 2 * sqrt(2 * d * Q * m))^2 / |S|)`, and two-key recovery `<= min 1 ((1/|S| + 2 * sqrt(2 * d * Q * m / |S|))^2)`; (2) Exact Zero-Query Key-Recovery Floors: constructs zero-query witnesses achieving exact `1 / |S|` (single-key) and `1 / |S|^2` (two-key) key-recovery probability for every `|S| >= 2`; (3) Matching Unconditional Q1 Parallel-QRPM Grover Lower Bounds: for every `|S| >= 16`, `1 <= r`, `8*r <= |S|`, `Delta != 0`, injective `a : Fin r -> S`, `d >= 0`, `k >= 1`, constructs an adaptive depth-`(2*d+1)`, `(2*d+1)*(2*k)`-point bidirectional parallel-QRPM algorithm on `2*r` known pairs `(a_i, a_i + Delta)` achieving single-key recovery `>= min (1/144) ((2*d+1)^2 * k * r / (144 * |S|))` and PRP distinguishing advantage `>= min (1/144) ((2*d+1)^2 * k * r / (144 * |S|)) - r / (|S| - 1)`, matching the `Theta(sqrt(d * Q * m / |S|))` scaling of (1) up to constants across all `(d, k, r, |S|)`; (4) Exponential Q1-vs-Q2 Separation (Kuwakado-Morii / Parallel Simon): for every `n >= 6`, constructs a depth-`1`, width-`3*n` parallel-QROM algorithm outputting `true` with exact probability `1` on Q2 Even-Mansour `f(x) = (phi(x+k) - k) + phi(x)` for every `phi` and `k != 0`, while averaging `<= 1/2` over uniform `psi` on ideal `f(x) = psi(x) + phi(x)` for every `phi`.",
+  "novelty": "First machine-checked Lean 4 formalization establishing both tight non-asymptotic Parallel-QRPM (`MAXDEPTH`) Q1 Even-Mansour upper and matching Grover lower bounds AND an unconditional exponential Q1-vs-Q2 separation (Kuwakado-Morii / parallel Simon) inside a single baseline-only `VCVio@27feb655` theorem. Key proof techniques: (i) an exact swap-reprogramming bijection averaging `phi(x+k)-k` and `phi(x+k1)+k2` into uniform random injective `y` plus uniform base permutation `phi0` with marginal reprogramming incidence `<= 2*m / |S|`, combined with a parallel-QRPM semi-classical O2H + controlled-runtime TV partition inequality yielding the exact constant-2 `2 * sqrt(2*d*Q*m/|S|)` bound and root-additivity key-recovery bounds; (ii) an ancilla-free `2*k`-slot parallel-QRPM Grover phase-oracle construction evaluating `phi(x+k)-phi(x)` via forward+inverse queries with exact pair-incidence counting (`>= |S|/2` clean slots) proving `Omega(min 1 (d^2 k r / |S|))` lower bounds; and (iii) an elementary Walsh-Hadamard orthogonality proof for a depth-`1`, width-`3*n` parallel Simon circuit paired with a combinatorial pair-collision embedding tail bound (`256 * t * 4^t <= t!` for `t = 2^(n-2) >= 16`) proving exact probability `1` vs average `<= 1/2` for all `n >= 6`.",
+  "prior_art": [
+    {
+      "reference": "X. Bonnetain, A. Hosoyamada, M. Naya-Plasencia, Y. Sasaki, A. Schrottenloher (ASIACRYPT 2019), 'Quantum Security Analysis of CSIDH' and A. Alagic, C. Bai, J. Katz, C. Majenz (EUROCRYPT 2022), 'Post-Quantum Security of the Even-Mansour Cipher'",
+      "relationship": "Established Q1 non-adaptive and adaptive post-quantum security of Even-Mansour (`O((Q^2 m / N)^(1/3))` adaptive, `O(sqrt(Q^2 m / N))` non-adaptive in sequential QROM). Here generalized to multi-round variable-width Parallel-QRPM (`MAXDEPTH`) with exact constants (`2 * sqrt(2 d Q m / |S|)`) and matching `(d, k, r, |S|)` parallel Grover lower bounds."
+    },
+    {
+      "reference": "H. Kuwakado, M. Morii (ISITA 2012), 'Security on the quantum-type Even-Mansour cipher' and D. R. Simon (FOCS 1994 / SICOMP 1997)",
+      "relationship": "Showed polynomial-query Q2 distinguishing/key-recovery on Even-Mansour via Simon's period-finding algorithm on `f(x) = E_k(x) XOR P(x)`. Here formalized as a depth-`1`, `3*n`-query parallel-QROM circuit with exact probability `1` on Even-Mansour and proven average `<= 1/2` over ideal permutations for every `n >= 6`."
+    },
+    {
+      "reference": "VCVio@27feb655 (`VCVio/Quantum/Oracle/ParallelFinding.lean`, `Permutation/Model.lean`) and prior pq-theory PRs #2566, #2582, #2664",
+      "relationship": "VCVio provides `permutationRuntime`, `parallelOracleRuntime`, and the parallel hybrid norm bound; prior pq-theory PRs addressed parallel QROM search/collision/sponge-DM bounds. Here we resolve the Summit T1 Parallel-QRPM Even-Mansour Q1 tightness and Q1-vs-Q2 exponential separation."
+    }
+  ],
+  "research_direction": "Summit T1 parallel QRPM (MAXDEPTH) Q1 Even-Mansour tightness and exponential Q1-vs-Q2 Simon separation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to establish tight non-asymptotic Parallel-QRPM (`MAXDEPTH`) Q1 Even-Mansour PRP and key-recovery bounds, matching parallel Grover lower bounds, exact zero-query floors, and the exponential Q1-vs-Q2 Kuwakado-Morii / parallel Simon separation directly in VCVio@27feb655 with zero self-definitions in the public theorem statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrpm-even-mansour-q1-q2-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrpm-even-mansour-q1-q2-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQrpmEvenMansourTight.parallel_qrpm_even_mansour_q1_q2_tight has statement_hash 67789ea17e3f84cca4343884ffd6ce1d1819706fd1f12b51462b936237c3cc8c, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the swap-reprogramming bijection, parallel-QRPM semi-classical O2H and controlled-runtime TV partition bounds for single-key and two-key Q1 Even-Mansour, exact zero-query floors, ancilla-free parallel-QRPM Grover lower bounds, depth-1 parallel Simon Q2 separation with Walsh-Hadamard orthogonality and pair-collision tail bound, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Q1 upper bounds apply to non-adaptive classical queries `x : Fin m -> S` (`Function.Injective x`) combined with arbitrary adaptive depth-`d`, `Q`-point bidirectional parallel-QRPM queries to the underlying permutation `phi`, over any finite `[AddCommGroup S]` with `|S| >= 2`. Distinguishing bounds require `Lossless I` so both compared runtimes preserve total trace mass; key-recovery bounds hold without losslessness. The Q1 Grover lower bound requires `|S| >= 16`, `1 <= r`, `8*r <= |S|`, `Delta != 0`, and `1 <= k`. The Q2 parallel Simon separation holds for all `n >= 6` over `Fin n -> ZMod 2`."
+}
