@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: stuck-at-symbol channel list frontier exact: unique for k+2<=n, list <= n-1 at k+1=n iff stuck at zero, sharp (formal)",
+  "claim": "Stuck-at-symbol channel: the received word u is a codeword with one coordinate stuck at a fixed symbol a at an unknown position i, so a listed codeword c i agrees with u except at i, where u i = a and c i i != a. For every linear code C over a field in the abstract RS(n,k) form (C a Mathlib Submodule, codewords agreeing on at least k coordinates are equal, agreement counted by Finset.filter/card, zero candidate-defined declarations in the root statement), theorem Stuck.result proves the exact list frontier: if k+2 <= n, two distinct stuck positions agree on at least n-2 coordinates, so the list has at most one codeword for every stuck symbol a; at the redundancy-one boundary k+1 = n the stuck symbol matters: if a = 0 the list has at most n-1 codewords, because all n positions stuck at zero would force u = 0, making every listed codeword supported on a single coordinate and contradicting agreement on n-1 = k coordinates with the zero codeword. Auxiliary Stuck.sharp shows both boundary behaviours exact at n=4, k=3, parity code over Q: stuck-at-zero with received word (0,0,0,1) lists (-1,0,0,1), (0,-1,0,1), (0,0,-1,1), attaining n-1 = 3; stuck-at-one with received word (1,1,1,1) lists all four codewords with -3 at the stuck position, attaining n = 4. So the boundary cap n-1 is special to the zero symbol and the uniqueness threshold k+2 <= n is exact.",
+  "novelty": "First stuck-at-symbol channel list frontier on this track: unique stuck-position decoding for k+2 <= n for every stuck symbol, and at redundancy one an exact classification by the stuck symbol itself -- list <= n-1 when stuck at zero (all positions stuck would force the received word to zero and single-coordinate supports), while stuck at a nonzero symbol attains list n, both sharp on the n=4, k=3 parity code. Credited/in-flight neighbours are other channels or other stuck-at geometries: erasure decoding (position known, value unknown), deletion/insertion/sticky-duplication/rotation/sign-flip/relocation channel frontiers, substitution list caps, and the Keccak chi stuck-at fault frontier (bit-level fault coverage in a permutation, not a code list frontier); none prices an unknown stuck-at position or the zero/nonzero boundary split. Three-gate search 2026-12-21: research ledger 734 slugs, stuck/zeroing zero hits; bricks live 705 zero matches; PR search stuck zero channel 0, Stuck.result 0.",
+  "prior_art": [
+    {
+      "reference": "credited rs-erasure-decoding-frontier and deletion/insertion channel frontiers",
+      "relationship": "Erasure: the damaged position is known and the value unknown; deletion/insertion change the length. Here the position is unknown and the received symbol is forced to a fixed stuck symbol a; the frontier is unique decoding for k+2<=n and, at k+1=n, list <= n-1 exactly when a=0, with list n attained for a=1."
+    },
+    {
+      "reference": "in-flight/credited channel list frontiers: sign-flip (#2995), relocation (#3002), sticky-duplication (#2975 credited), cyclic-rotation (#2783 credited)",
+      "relationship": "Other channel geometries (negated, moved, duplicated or rotated symbols). Here one coordinate is stuck at a fixed symbol; the boundary classification turns on whether that symbol is zero, a mechanism absent from those separation arguments."
+    },
+    {
+      "reference": "Keccak chi stuck-at fault frontier (PR #2033, closed) and secure-aggregation mask-dropout frontier (PR #3107, open)",
+      "relationship": "Bit-level stuck-at fault coverage inside the Keccak chi permutation, and mask dropout in secure aggregation. Here stuck-at is a channel on an abstract RS(n,k) linear code and the result is the exact list-size frontier with parity sharpness on both sides of the zero/nonzero split."
+    },
+    {
+      "reference": "research ledger, bricks and PR search (2026-12-21)",
+      "relationship": "734 credited submission slugs and 734 artifacts: stuck and zeroing zero hits. Bricks live 705 indexed, zero matches for stuck-at zero channel list frontier and for zeroing coordinate erasure list cap. GitHub PR search: stuck zero channel 0, Stuck.result 0; stuck-at hits are the Keccak record and zeroing channel the mask-dropout record distinguished above."
+    }
+  ],
+  "research_direction": "Summit T5 RS proximity: stuck-at-symbol channel list frontier, unique for k+2<=n and list <= n-1 at k+1=n iff stuck at zero",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate prior-art search 2026-12-21: research branch submissions and artifacts 734 slugs each scanned (stuck, zeroing zero hits); pnp bricks live 705 indexed zero matches; GitHub PR search stuck zero channel 0, Stuck.result 0. Nearest neighbours distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-stuck-at-symbol-channel-list-frontier-exact.json",
+    "reproduce": "Version-2 bundle, imports [Mathlib.Tactic, Mathlib.Data.Finset.Card], theorem Stuck.result. Checked locally with Lean 4.36.0 (lean --trust=0, module header with the bundle imports) exiting 0 with no warnings, axioms only propext, Classical.choice, Quot.sound, no sorry/native_decide; pinned pnp check run before submission (see PR body)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeD8989de283357ccf9E84eeAd43F0952ddb6Ab92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "The contributor (AI-assisted, model muse-spark) ran the three-gate prior-art search, formulated the stuck-at-symbol channel list frontier (unique for k+2<=n, boundary cap n-1 special to the zero symbol, parity sharpness instances on both sides), formalized it over pinned Mathlib declarations with zero candidate-defined declarations in the root statement, and verified it locally."
+  },
+  "limitations": "Single coordinate stuck at a fixed symbol a at an unknown position, no additional substitution/insertion/deletion errors; abstract linear code in RS(n,k) agreement-uniqueness form over any field. Sharpness is attained at n=4, k=3 (parity code over Q) for both boundary behaviours (a=0 list n-1, a=1 list n) and hence the uniqueness threshold; no claim for multi-coordinate stuck-at faults or unknown stuck symbol. Non-milestone jury route."
+}
