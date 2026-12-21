@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: exact ArkLib combined-word challenge fiber frontier - challenge recoverable iff second word supported on 2+ points, fiber q^2/q/1 trichotomy (formal)",
       "targets": "Function.Embedding ReedSolomon.combinedWord ReedSolomon.affineMultiplier MulZeroClass.toZero CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Distrib.toAdd Distrib.toMul DFunLike.coe Function.instFunLikeEmbedding",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2921-65d85682985f-6321c7251bdb.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50712404914",
-      "updatedAt": "2026-12-21T05:17:53.482Z",
+      "updatedAt": "2026-12-21T05:17:59.488Z",
       "commentId": 7891487503,
       "githubAuthorId": 280230804,
       "prCreatedAt": "2026-12-20T17:05:22Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T05:17:59.488Z"
     },
     {
       "id": "pr-2913-7c8242d8a5a6-92128b9fa1cf",
