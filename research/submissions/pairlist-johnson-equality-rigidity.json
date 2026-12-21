@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved RS pair-list Johnson equality rigidity - attained iff constant agreement/intersection/replication (formal)",
+  "claim": "For a finite field F, evaluation domain of n points, row type kappa, received row words f g, and agreement/degree parameters a d with n*d < a*a and nonempty pinned ArkLib ReedSolomon.pairList domain f g a d, the Johnson count L*(a*a-n*d) = n*(a-d) (L = pair-list cardinality) holds if and only if every listed pair has common agreement set of size exactly a, any two distinct listed pairs share exactly d common agreement coordinates, and every coordinate belongs to agreement sets of exactly L*a/n listed pairs (replication count times n equals L*a).",
+  "novelty": "First equality classification of the pinned CWYZ26 interleaved pair-list Johnson bound (card_pairList_le_pairwiseJohnson): the bound is attained exactly for constant-weight, constant-intersection, constant-replication agreement designs, in general n, kappa, a, d and field. The slack identity L*(n*(a-d)-L*(a*a-n*d)) = (Z-L*a)*(Z+L*a-n) + (n*Q-Z^2) + n*(Z+L*(L-1)*d-Q) shows equality forces all three incidence slacks to vanish simultaneously; the a=n, L=1 and partition (n=2a, d=0, L=2, constant tuples) regimes show the frontier is attained. Not a centre list, not a small-parameter specialization: it classifies extremal lists for the affine-combiner pair list at Johnson radius.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ReedSolomon/ListDecodability/TupleList.lean (pairList, interleavedCommonAgreementSet, card_pairList_le_pairwiseJohnson, card_inter_interleavedCommonAgreementSet_le)",
+      "relationship": "Pinned definitions and the Johnson upper bound used; no equality case or extremal classification there."
+    },
+    {
+      "reference": "pq-theory open PR #1799 second-moment Johnson frontier: heterogeneous agreement bound with equality rigidity",
+      "relationship": "Heterogeneous second-moment bound S*S <= n*(S+m*((m-1)*d)) for a general incidence family with Fano sharpness; this result is the homogeneous Johnson count for the pinned interleaved RS pair list, where equality additionally forces every agreement set to have size exactly a (not just constant column counts and pair intersections), with the pair-list degree/agreement hypotheses supplying both incidence inputs. Different bound, different object, different equality conclusion."
+    },
+    {
+      "reference": "pq-theory open PR #2795 interleaved common-agreement Johnson bound with exact row-gcd budget r",
+      "relationship": "Improves the Johnson bound itself via row-gcd budget; this classifies when the pinned bound is attained, no improved bound claimed."
+    },
+    {
+      "reference": "pq-theory open PR #1751 exact Johnson frontier for arbitrary list size, equality attained",
+      "relationship": "Single-word RS list Johnson frontier; here the interleaved pair list (two received words, common agreement in every row) and a three-part design characterization of equality."
+    },
+    {
+      "reference": "pq-theory credited Johnson/list-size slugs (20 johnson slugs in research tree)",
+      "relationship": "Bounds and exact lists at specific radii/centres; none is the pairList equality classification (pairList/tupleList slug hits 0 in 2026-12-21 dedup)."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity / list decoding at Johnson radius: extremal structure of interleaved pair lists feeding affine-combiner MCA bounds (CWYZ26).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Dedup 2026-12-21: credited research slugs 670 (pairList/tupleList 0), bricks 2026-12-11 snapshot (pairList 0, stale supplement), open PR titles 376 + merged titles (pairList 0), closed-PR symbol search (pairList total 0, pairwiseJohnson equality total 0). Constructed after #2450/#2648 FRS centre merit rejections: leaves centre/capacity family, couples to Johnson list bound core quantity in general parameters."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pairlist-johnson-equality-rigidity.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 --trust=0 against ArkLib@08dd9464 imports ArkLib.Data.CodingTheory.ReedSolomon.ListDecodability.TupleList + Mathlib.Tactic; axioms propext/Classical.choice/Quot.sound. Then pnp check on the submission record with the pq-theory .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the pair-list Johnson equality frontier after four-gate dedup across T1/T2/T5, proved the slack-identity rigidity classification in Lean under the pinned toolchain."
+  },
+  "limitations": "Equality classification only; does not improve the Johnson bound or construct extremal pair lists beyond the regimes noted in novelty. Nonempty pair list is assumed (empty list can satisfy the design conditions vacuously without attaining the bound)."
+}
