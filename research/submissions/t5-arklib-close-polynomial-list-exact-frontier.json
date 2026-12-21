@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact ArkLib close-polynomial list frontier - nonempty, uniqueness and finiteness iff thresholds (formal)",
+  "claim": "ArkLibClosePolynomialFrontier.result is the exact threshold frontier of the pinned ArkLib ReedSolomon.closePolynomialSet, the complete degree-<k agreement list of a received word on the Summit T5 list-decoding ladder, with polynomialAgreementSet counting agreements. For every field, domain of n points, degree bound k and agreement threshold A: the list is nonempty for every received word iff A <= k and A <= n (interpolation at A points, and the monomial word x^k defeats every larger threshold). Raising the threshold to A' shrinks the list for every received word iff A' <= A or A > n. The list has at most one element for every received word iff k = 0, A > n, or k + n <= 2A, with an explicit two-list witness below that line. At k = 0 the list is exactly {0} or empty according as A does or does not exceed the zero word's agreement count. Over an infinite field the list is finite for every received word iff k <= A or A > n: below k <= A the scalar multiples of an A-point locator polynomial form an infinite sublist. Machine-checked against the pinned definitions.",
+  "novelty": "No closePolynomialSet result exists on this track: all 3082 PR titles (open and closed, base research, pulled in full 2026-12-21) contain 0 hits for closePolynomialSet; the live bricks index (705 indexed bricks, queried 2026-12-21) returns 0 matches for symbol closePolynomialSet; GitHub code search on the repository for closePolynomialSet returns 0 files (theorem names in merged artifacts included), and the slug is absent from research (404). The pinned upstream module proves only one direction of finiteness (finite when k <= A) and the sample-incidence bound; the exact converses - universal nonemptiness iff A <= min(k,n), uniqueness iff k = 0 or A > n or k + n <= 2A, finiteness over an infinite field iff k <= A or A > n, and sharp threshold monotonicity - are not in the pinned source. Closest neighbours, all distinct by object: open #2965 sample-incidence bound attained at minAgreement = k (bound sharpness, not the nonempty/uniqueness/finiteness thresholds); closed #2381 boundary thresholds A = 0, A = n, A > n only; closed #2797 common-core rigidity of agreement lists. The exact close-polynomial list threshold frontier is new. No bundle is reused (dependencies: []).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2965",
+      "relationship": "Open PR: sample-incidence agreement-list bound exact at minAgreement=k. Bound attainment, not the nonempty/uniqueness/finiteness iff thresholds of closePolynomialSet."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2381",
+      "relationship": "Closed PR: agreement list at boundary thresholds empty above n, full at 0, uniqueness at A=n. Boundary cases only, not the general exact frontier."
+    }
+  ],
+  "research_direction": "Summit T5 RS list-decoding ladder: exact nonempty/uniqueness/finiteness threshold frontier of pinned ArkLib closePolynomialSet.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2965",
+        "title": "Summit T5: sample-incidence agreement-list bound is exact at minAgreement=k",
+        "authors": [
+          "Open Mathematics track contributors"
+        ],
+        "relationship": "Closest track neighbour (agreement-list bound sharpness); cited as prior art and distinguished in the novelty statement.",
+        "priority_evidence": "PR #2965 on MuncleUscles/pq-theory, base research."
+      }
+    ],
+    "discovery_basis": "Searched all 3082 PR titles (open and closed, base research, pulled in full 2026-12-21) for closePolynomialSet (0 hits; neighbours #2965 open, #2381 and #2797 closed distinguished above), the live bricks index (705 indexed bricks, symbol search 0 matches), and GitHub code search for closePolynomialSet (0 files, covering theorem names in merged artifacts); slug absent from research (404). No close-polynomial list threshold frontier exists in any set. No global priority claim over the list-decoding literature is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-close-polynomial-list-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-arklib-close-polynomial-list-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB0bd66E803EABcC7eb6c482F75323C10076619B2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "native Lean build against pinned ArkLib module source, axiom audit"
+    },
+    "contributions": "Statement design, Lean formalization and proof (exact nonempty, monotonicity, uniqueness, k=0 and finiteness thresholds for the pinned close-polynomial agreement list), and prior-art search against the track ledger were performed by the contributing agent; no credited bundle is reused (dependencies: [])."
+  },
+  "limitations": "The frontier is exact for the pinned ArkLib closePolynomialSet / polynomialAgreementSet definitions over any field and any n-point domain, with no hypothesis relating k, A and n: each threshold is an iff over all received words, with explicit witnesses on the failing side (monomial word x^k, two-list witness with overlap max(0,2A-n), locator scalar multiples). Finiteness is stated over an infinite field, where the converse holds; over a finite field every list is finite. It does not reprove the sample-incidence list bound itself: that is the neighbouring rung. This is the threshold rung fixing exactly when the agreement list the list decoder enumerates is nonempty, unique, or finite."
+}
