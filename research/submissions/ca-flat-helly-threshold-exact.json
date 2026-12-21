@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: the q²+q+1 Helly threshold of #2688 is exact: at one error, line-to-flat CA transfer holds for every module code of length n iff n ≤ q²+q (formal)",
+  "claim": "Theorem CaFlatExact.result (Lean 4.36.0, pinned ArkLib@08dd9464 ProximityGap/Errors; dependency credited #2688; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations: caError, AffineLineGenerator, AffineSpaceGenerator F s, univariatePowersGenerator F ℓ, Code.dist. F is a finite field, q = |F|, n = |ι|, MC a submodule of ι → A for any F-module A. (1) Exact threshold at one error: for δ_int ≤ δ_fld with 1 ≤ δ_int·n < 2, caError(AffineSpaceGenerator F s, MC) = caError(AffineLineGenerator F, MC) holds for every module code of length n and every s ≥ 1 if and only if n ≤ q² + q. (2) Sharpened count condition: for any δ_int ≤ δ_fld, the equality holds for every s ≥ 1 whenever C(n, n − ⌊δ_int·n⌋) < q² + q + 1, i.e. counting only minimum-size admissible agreement sets. (3) Plane module code: for any surjection π from ι onto the normalized points (1,a,b), (0,1,c), (0,0,1) of PG(2,q), let coordinate i carry the injective map H_i : F² → F³ onto the plane orthogonal to π i (written out in the statement as maps F × F → F × F × F) and C = {c : ι → F × F | Σ_i H_i(c_i) = 0}. At every δ_int ≤ δ_fld with δ_int·n ∈ [1, 2): Code.dist C = 2, the line CA error is 0, the affine-space CA error is 0 for s ≤ 1 and 1 for every s ≥ 2, and the univariate-powers CA error is 0 for ℓ ≤ 1 and 1 for every ℓ ≥ 2. Proof of (2): closeness on T passes to every admissible subset of T, so joint proximity is witnessed by a set of the minimum admissible size (joint_iff_min); #2688's Helly induction runs over any family of agreement sets (helly_family), and the far-point case is #2688's transfer (A), applied through its root. Proof of (3): a word agreeing with a codeword off coordinate i has syndrome in the plane of π i and conversely, so a stack is jointly close iff its syndromes lie in a common plane h^⊥ (radius below 2/n). Any two vectors of F³ lie in a common plane (a nonzero kernel vector of the 3×3 matrix with rows v, w, 0, normalized to a point of PG(2,q)), so every word is close and every pair is jointly close; no plane contains e₀, e₁, e₂, so the stack with these syndromes has all combinations close but is not jointly close. (1) follows: n ≤ q² + q gives C(n, n − 1) = n < q² + q + 1 in (2); n ≥ q² + q + 1 admits a surjection onto PG(2,q) and (3) gives space CA 1 against line CA 0.",
+  "novelty": "Closes the limitation that credited #2688 (misaka-eth, 1200) states verbatim: 'The threshold q² + q + 1 is not shown to be tight.' #2688 proves caError(space_s) = caError(line) for every module code when fewer than q² + q + 1 admissible agreement sets exist; at one error that count is n + 1, so its condition covers n ≤ q² + q − 1 and says nothing beyond. This record determines the threshold exactly: transfer at one error holds for all module codes of length n iff n ≤ q² + q. Two new ingredients. First, the plane module code over the alphabet F², one coordinate per point of PG(2,q), each mapping F² onto the orthogonal plane: it has distance 2, so the radius is strictly below the minimum distance, it has exactly q² + q + 1 minimum-size agreement sets at n = q² + q + 1, and yet line CA error 0 against plane CA error 1 (also curve CA error 1). #2688's own witness, the projective Hamming code, sits at radius 2/n with C(n, 2) sets, far above the threshold, so it cannot show tightness. Second, the minimum-size reduction of the Helly count, which moves #2688's condition from all admissible sets to C(n, n − ⌊δn⌋) sets and is what closes the gap at n = q² + q. Search 2026-12-21 over all 3,178 pq-theory PR titles and --search for Helly, projective plane, flat, q^2+q+1, line-to-flat, plane module code, agreement sets: only #2688 itself, #1838 (open, dense affine-flat tests, a different regime), #2865/#2869 (closed, RS common-agreement Helly) and #3158 (open, CA with proximity loss, a different pinned quantity).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2688 (credited, misaka-eth): affine-flat CA of every module code is the line CA or 1, and equals it under < q²+q+1 agreement sets; Hamming code: line CA 0, plane CA 1.",
+      "relationship": "Declared dependency. Its limitation 'The threshold q² + q + 1 is not shown to be tight' is closed here: (1) is the exact threshold at one error and (3) the matching code. Its root's transfer (A) handles the far-point case of (2), and its Helly hyperplane stacks (hstack, x0_mem, three_mem_aux) are reused inside helly_family."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1838 (open, Lord-Bogdanoff): sharp correlated agreement for dense affine-flat tests of every linear code.",
+      "relationship": "Counts passing parametrized flats above a density cutoff for codes with distance > (m+2)t; a different regime (dense tests, unique-decoding margin, independent decoders). It does not address the line-to-flat equality of caError or the q² + q + 1 threshold."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Defines caError, prob_le_caError, Code.jointProximity and the generators; all statements are over these definitions verbatim."
+    },
+    {
+      "reference": "Bordage, Chiesa, Guan, Manzur (BCGM25), IACR ePrint 2025/2051, Appendix C.1 Lemma C.3.",
+      "relationship": "Lossless CA line-to-space transfer under a list-size condition. The plane module code shows that a condition on n, q and δ alone cannot go past n = q² + q at one error, even below the minimum distance."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3158 (open): exact CA error with proximity loss on affine spaces.",
+      "relationship": "A different pinned quantity (strict proximity loss) for other codes; no overlap with the equal-loss line-to-flat threshold here."
+    }
+  ],
+  "research_direction": "Summit T5 correlated agreement bounds: exact line-to-flat CA threshold for module codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Scout 2026-12-21 read #2688's limitation and noted that at one error its count n + 1 leaves exactly n = q² + q open. Python check (q = 2, 3, 5, 7) of the plane code's incidence facts (every vector and every pair of vectors in a common plane h^⊥, e₀, e₁, e₂ in none), and for q = 2, 3 a brute-force check of the syndrome description of closeness and of injectivity of every H_i."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ca-flat-helly-threshold-exact.json",
+    "reproduce": "Run pnp check research/submissions/ca-flat-helly-threshold-exact.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2, ArkLib@08dd9464; imports ArkLib.Data.CodingTheory.ProximityGap.Errors, equal to #2688's; dependency pr-2688-870cb90cfb38-4fe219239948). Canonical statement 28,046 B. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2688-870cb90cfb38-4fe219239948",
+      "use": "space_eq_line_of_minCount applies conjunct 1 of CaFlat.ca_line_to_flat_transfer_and_full_flat_obstruction (its far-point disjunct) once the Helly argument over minimum-size agreement sets has shown that no non-jointly-close flat is entirely close; helly_family reuses its CaHelly hyperplane stacks, and joint_iff_min refines its CaHelly.joint_iff.",
+      "importance": "Supplies the exact transfer caError(space_s) = caError(line) in the far-point case, which the sharpened count (2) reduces to; (2) gives the 'if' half of the threshold (1)."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the plane module code and the minimum-size reduction, and proved adm_card_iff, joint_iff_min, helly_family, space_eq_line_of_minCount, pair_plane, not_all_units, syn_of_agree, agree_of_syn, joint_of_card_le_two, not_joint_basis, dist_eq_two and CaFlatExact.result. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "The exact threshold (1) is proved at one error only (δ_int·n ∈ [1, 2)). At e = ⌊δ_int·n⌋ ≥ 2 the sufficient condition (2) is C(n, e) < q² + q + 1, and no matching construction is given there, so the threshold for e ≥ 2 stays open. (2) and (1) need a submodule code and δ_int ≤ δ_fld, as in #2688. The plane code is a tightness witness over the alphabet F² (a module code, not a scalar linear code); whether a scalar F-linear code of length q² + q + 1 already fails at one error is not decided. No Reed–Solomon instance is claimed."
+}
