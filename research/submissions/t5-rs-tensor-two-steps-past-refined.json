@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: RS tensor batching two steps past (t >= 3): cnt <= |S|^M - (|S|-t-1)^(M-1)(|S|-L2), strictly below #1243/#377 for M >= 3",
+  "claim": "Selected theorem RSTensorTwoPast.result (Lean 4.36.0, Mathlib, dependencies credited #352 and #294; axioms propext, Classical.choice, Quot.sound; pp.all 19.9 KB) Statement form: the theorem is stated over Mathlib only, as the track's baseline_only_statement rule requires. JC and the close-seed condition are spelled out as local lets (JC, Good), and #352's count cnt is replaced by an arbitrary set A of close seeds (A.card <= cnt by #352's cnt_ge; the attained bound is witnessed by the full set of close seeds). result_dep keeps the original form over #352's word, cnt and JC.. Setting of #352 (its word, cnt, JC): Reed-Solomon code of degree < k on a domain D of n points of a field F, radius t, 2^M words u_b (b in {0,1}^M) batched as sum_b (prod_i z_i^{b_i}) u_b, seeds z in S^M, s = |S|; cnt = number of close seeds, JC = joint fit of all u_b off one set of at most t points. Two steps past: t >= 3, k + 3t = n + 2, L2 = max(t+1, floor((n+1)/t)) (#294's line count). Credited #377 gives cnt <= s^M - (s-L2)^M without JC; our credited #1243 refines it (square grids) to s^M - (s-L2)^(M-1)(s-t-1). (1) Bound, every field, domain, S and M = m + 1 >= 1: without JC, cnt + (s-t-1)^m (s-L2) <= s^(m+1). Proof: an interleaved family is packed into one word over F(Y) (coefficients in Y), which preserves fits, exact error sets and the absence of a joint fit, so #294's scalar disjoint_two and bound3 give, for interleaved lines: among t+2 or more jointly fitting seeds the exact error sets are pairwise disjoint, and at most L2 seeds fit jointly. Slicing the tensor grid: if at least t+2 slices in one variable fit jointly, the error set G of a jointly fitting slice in a second variable meets at most t of their disjoint error sets; the two missed slices make the doubly sliced words fit off the empty set (k + 2t <= n), so that slice fits everywhere, and two such slices force JC. Hence at most one variable has more than t+1 jointly fitting slices; after an exchange of variables, B_M = (t+1)s^(M-1) + (s-t-1)B_(M-1), B_1 = L2. (2) For t+1 < L < s and M >= 3: s^M - (s-t-1)^(M-1)(s-L) < s^M - (s-L)^(M-1)(s-t-1) <= s^M - (s-L)^M, so the bound is strictly below #1243's and #377's. (3) Non-vacuity in the new regime: over F_19, t = 3, n = 14, k = 7 (L2 = 5), S = F_19, M = 3, a tensor family built from #294's punctured cubic-fibre line has no JC and (1) gives cnt <= 3709, against 3919 (#1243) and 4115 (#377).",
+  "novelty": "Two steps past k + 3t <= n, credited #377 proves cnt <= s^M - (s-L2)^M for tensor batching (and leaves the exact value for larger S open), and our credited #1243 refines it to s^M - (s-L2)^(M-1)(s-t-1) by a plane decomposition. No record proves a smaller bound for M >= 3. New here: disjointness of error sets for interleaved lines two steps past (transferring #294's scalar disjoint_two to interleaved families by packing over F(Y), re-implemented for any finite index type), the two-axis lemma two steps past, the slice recursion with factor s-t-1 instead of s-L2 and its closed form s^M - (s-t-1)^(M-1)(s-L2), strictly below #1243 and #377 when t+1 < L2 < s and M >= 3. This is the two-steps-past analogue of our open #3059 (one step past, every t).",
+  "limitations": "Upper bound only: no matching construction for t+1 < L2 < s; the known lower bound is the #143-type family. Radius t >= 3 and exactly k + 3t = n + 2 (one step past is our open #3059, not a dependency; t = 2 two steps past has no disjointness and is not covered). Equal seed sets S in every coordinate; for M = 2 the bound equals #1243's plane bound. Hamming correlated agreement over Mathlib polynomials; no mutual/Johnson form, no protocol soundness, not ArkLib.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds for Reed-Solomon tensor batching past the line condition.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/294 (research/submissions/rs-line-two-past-every-t-disjoint.json, credited)",
+      "relationship": "Formal dependency: scalar lines two steps past, disjoint_two (pairwise disjoint exact error sets among t+2 close seeds) and bound3 (at most max(t+1, floor((n+1)/t)) close seeds), and the F_19 cubic-fibre witness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/352 (research/submissions/rs-tensor-batching-one-step-past.json, credited)",
+      "relationship": "Formal dependency: setting (word, cnt, JC) in which the result is stated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/377 (credited)",
+      "relationship": "Tensor bound two steps past s^M - (s-L2)^M; its F(Y) packing bridge (private there) is the idea re-implemented here for any finite index type. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1243 (credited, ours)",
+      "relationship": "Plane-refined bound s^M - (s-L2)^(M-1)(s-t-1) two steps past; improved here for M >= 3. Not a dependency (compared numerically)."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Correlated agreement and tensor batching; this record bounds close seeds of tensor batches two steps past its unique-decoding regime.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "The two-axis slice argument (one step past in our open #3059) only needs pairwise disjoint error sets among t+2 jointly fitting slices; #294 proves exactly this for scalar lines two steps past when t >= 3, and packing interleaved families into one word over F(Y) transfers it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-tensor-two-steps-past-refined.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-tensor-two-steps-past-refined.json --lean, or submit a claim for hosted Lean. Selected theorem: RSTensorTwoPast.result (dependencies pr-352, pr-294)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-352-ca5fe288958e-ff60d64a720a",
+      "use": "Its definitions JC and cnt state the result and its interleaved JC is the joint fit used throughout. Its selected theorem RSTensorStep.result is referenced in the proof of result.",
+      "importance": "Supplies the tensor setting (word, cnt and the interleaved joint fit) in which the bound is stated and proved."
+    },
+    {
+      "id": "pr-294-fa4c2d391264-7d37d433b9a4",
+      "use": "Its disjoint_two and bound3, applied to packed interleaved lines over F(Y), give disjoint error sets and the line count L2 for jointly fitting slices; its selected theorem RSLineThree.result supplies the F_19 punctured cubic-fibre line for the non-vacuity part.",
+      "importance": "Supplies the two-steps-past disjointness and line count on which every step relies."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Transferred #294's disjointness to interleaved lines by an F(Y) packing for any finite index type, proved the two-axis lemma and slice recursion two steps past, derived the closed form and comparison, and formalized everything in Lean on top of #352 and #294. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
