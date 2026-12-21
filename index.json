@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: exact ArkLib Reed-Solomon finCarrier code-size saturation frontier: |F|^min(deg,n) codewords, univ iff n<=deg, carrier equality iff min agrees",
       "targets": "Function.Embedding ReedSolomon.finCarrier NPow.toPow Monoid.toNPow Min.min SetLike.instMembership CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Preorder.toLT WithBot.instPreorder Polynomial.degree WithBot.instNatCast",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2890-c92e17b4e1fc-ae5bf04eafc7.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50700521672",
-      "updatedAt": "2026-12-21T03:21:23.661Z",
+      "updatedAt": "2026-12-21T03:21:28.486Z",
       "commentId": 7889523239,
       "githubAuthorId": 280231989,
       "prCreatedAt": "2026-12-20T15:32:40Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T03:21:28.486Z"
     },
     {
       "id": "pr-2889-d7b535bb5233-6ebf1e3ce744",
