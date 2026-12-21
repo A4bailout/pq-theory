@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: BKR06 / ABF26 Thm 3.12 for all real 0 < α < β < 1 and every prime p: RS[F_q, F_q, q^α] lists >= q^((α-β²)log_p q) at agreement q^β, q = p^m",
+  "claim": "Proves `BKRReal.bkr06_real_parameters` over pinned ArkLib@08dd9464 (statement uses only ArkLib's `ReedSolomon.code`, `closeCodewordsRel` and Mathlib; no self-defined notion). For every prime p:\n(1) For all REAL 0 < α < β < 1 there is a strictly increasing sequence of powers q_i = p^(m_i) (prime powers) such that for every field F with |F| = q_i and every ι with |ι| = q_i there are domain : ι ↪ F and w : ι → F with |closeCodewordsRel(RS[domain, ⌊q^α⌋], w, 1 - q^(β-1))| >= q^((α - β²) · log_p q). At p = 2 this is [BKR06] Corollary 2.2 in the all-real form printed as [ABF26] Theorem 3.12, i.e. upstream `rs_lambda_superpoly_extension` with α β : ℚ replaced by α β : ℝ.\n(1') If 3β < 1 the same bound holds at EVERY sufficiently large q = p^m.\n(2) (affine-coset form of [BKR06] Theorem 2.1) For m, a, v, k with 1 <= a, v <= m, p^(a-1) < k and |F| = |ι| = p^m: p^(v(m-v)) · p^m <= p^v · (p^m)^(v-a) · |closeCodewordsRel(RS[domain, k], w, 1 - p^v/p^m)| for some domain, w.\nProof. Characteristic-p subspace polynomials (`BKRp`): P_V = ∏_{x∈V}(X - x) is p-linearized (`isPLin_subspacePolynomial`: P_{W ⊔ ⟨a⟩} = ∏_{j∈F_p} P_W(X - j a) = P_W^p - P_W(a)^(p-1) P_W via ∏_{j}(X - j c) = X^p - c^(p-1) X) and additive; there are >= p^(v(m-v)) subgroups of size p^v (graphs of F_p-linear maps). For V with top coefficients b and x ∈ F, g - P_V + P_V(x) (g = topPolyP p a v b) agrees with g exactly on x + V and has degree <= p^(a-1) < k (`mem_degreeLT_of_pLin`); each codeword comes from <= p^v pairs (V, x); pigeonhole over q^(v-a) top coefficients gives (2) (`BKRp.perm_bound`). For (1): k = ⌊p^(αm)⌋, a = log_p(k-1) + 1 gives α m² < a m + 1; with g = ⌈βm⌉ - βm the exponent excess over (α - β²)m² is >= m(1 - β - 2βg) - 3, and a one-sided Dirichlet approximation (`exists_ceil_sub_le`) gives arbitrarily large m with g <= (1-β)/(4β) (`per_mP`); for 3β < 1 the excess is >= m(1-3β) - 3 at every m.",
+  "novelty": "ArkLib (pinned ListDecodability/Bounds/ReedSolomon.lean and docs/kb/papers/BKR06.md) proves Corollary 2.2 for rational α, β only and records: 'Rationality is encoded, not approximated ... Naive floor/ceiling approximation loses same-order slack and does not justify the all-real statement printed by [ABF26]' and, under Open Formalization Gaps, 'An arbitrary-real extension of Corollary 2.2 is open and would require a separate proof.' This record is that proof, in every characteristic. With subgroups alone, v = ⌈βm⌉ and a = ⌊αm⌋ the exponent deficit is m·frac(αm) + 2βm·(⌈βm⌉ - βm), which needs a simultaneous two-dimensional approximation of (α, β) that fails for badly approximable pairs; the affine cosets (an extra factor p^(m−v)) and the p-linearized degree drop (a = log_p(k−1)+1, so a > αm - 1/m) remove the α-dependence and leave a one-sided one-dimensional approximation of β. Affine cosets and p-linearity of P_V also appear in merged pq-theory #2101 (q^((u+1)(m-u)) codewords of degree <= q^(u-1) at agreement q^u; part (2) at a = v is its K = F_p case); new here are their use for real parameters (degree-drop choice of a, one-sided 1-D Dirichlet selection), the case a < v (pigeonhole on top coefficients, any k > p^(a−1)) and (1)/(1') for every p. Search 2026-12-18 ~03:20Z: pq-theory PR titles (600 most recent, all states) for superpoly, subspace polynomial, BKR, 3.12, real parameter, linearized: only #2101 and the Frobenius-line records #1804/#1924; ArkLib PRs: #1470 (rational version, in the pin) and the closed partial #737.",
+  "prior_art": [
+    {
+      "reference": "E. Ben-Sasson, S. Kopparty, J. Radhakrishnan, Subspace polynomials and list decoding of Reed-Solomon codes, FOCS 2006 / IEEE Trans. Inform. Theory 56(1), 2010, Theorem 2.1 and Corollary 2.2",
+      "relationship": "Source of the construction; Corollary 2.2 is stated for rational δ, ρ. Part (1) here is the real-parameter form, part (2) the coset-strengthened Theorem 2.1."
+    },
+    {
+      "reference": "G. Arnon, D. Boneh, G. Fenzi, Open Problems in List Decoding and Correlated Agreement, 2026, Theorem 3.12",
+      "relationship": "Prints Corollary 2.2 with real parameters (the form proved here)."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 `Polynomial.subspacePolynomial` (+ basic lemmas); `CodingTheory.rs_lambda_superpoly_extension` (ArkLib #1470, rational, char 2)",
+      "relationship": "Reused: `Polynomial.subspacePolynomial` and its basic lemmas only. #1470 / `rs_lambda_superpoly_extension` is the rational char-2 version (prior art, not used). The char-p p-linearity, the p^(v(m−v)) subgroup count, the top coefficients and the coset witness are proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #2101 (merged, not a dependency)",
+      "relationship": "Affine-subspace count q^((u+1)(m-u)) at degree <= q^(u-1); coincides with part (2) at K = F_p, a = v; its part 3 contains the p-linearity used here."
+    }
+  ],
+  "research_direction": "Summit T5.2 (beyond-Johnson RS list sizes): superpolynomial lists of full-length RS codes over F_(p^m), all real exponents",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Closes the ArkLib-recorded open gap (real parameters in BKR06 Cor. 2.2 / ABF26 Thm. 3.12). The coset witness, the degree-drop choice of a and the one-sided Dirichlet selection were found for this record after checking that the subgroup-only construction needs a two-dimensional approximation.",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.2009.2034780",
+        "title": "Subspace Polynomials and Limits to List Decoding of Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Jaikumar Radhakrishnan"
+        ],
+        "relationship": "Corollary 2.2 (rational parameters) extended here to real parameters; Theorem 2.1 strengthened by affine cosets.",
+        "priority_evidence": "FOCS 2006, IEEE TIT 2010; cited as [BKR06] in pinned ArkLib, whose BKR06.md lists the real extension as open."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bkr06-real-parameter-superpoly-lists.json",
+    "reproduce": "Run `pnp check research/submissions/bkr06-real-parameter-superpoly-lists.json --lean` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ListDecodability.Bounds.ReedSolomon, Mathlib.NumberTheory.DiophantineApproximation.Basic, Mathlib.Analysis.SpecificLimits.Normed, Mathlib.Analysis.Complex.ExponentialBounds, Mathlib.Algebra.Algebra.ZMod, Mathlib.FieldTheory.Finite.GaloisField; no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the coset/degree-drop/one-sided-approximation argument and wrote the Lean 4 proof; only subspace polynomials and their basic lemmas are upstream ArkLib; the char-p p-linearity, the p^(v(m−v)) subgroup count, the top coefficients and the coset witness are proved here."
+  },
+  "limitations": "Lower bound only: no upper bound on these lists and no claim that q^((α-β²)log_p q) is the true list size. Only q = p^m with the base-p logarithm is treated (for odd p the bound is weaker than the base-2 statement in absolute terms). For β >= 1/3 part (1) asserts infinitely many q, not all large q; all large q is proved only for β < 1/3 (part (1')). The exponent excess is >= m(1-β)/2 - 3, so the bound holds with an extra factor p^(m(1−β)/2 − 3), which is not stated. Existence only: the word w and the domain are not explicit beyond the pigeonhole choice of top coefficients."
+}
