@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: Lagrange coded computing exact frontier - d(k+t-1)+1 worker outputs recover a degree-d function, t colluding workers learn nothing, threshold sharp",
       "targets": "Function.Embedding Distrib.toAdd CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Distrib.toMul MulZeroClass.toZero ReedSolomon.encode Field lambda dite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2899-7a7350b33b0a-c1f0244c1c76.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50700521672",
-      "updatedAt": "2026-12-21T04:13:14.532Z",
+      "updatedAt": "2026-12-21T04:13:21.081Z",
       "commentId": 7889961237,
       "githubAuthorId": 280337075,
       "prCreatedAt": "2026-12-20T16:01:00Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T04:13:21.081Z"
     },
     {
       "id": "pr-2898-13995c924041-6adedc687d55",
