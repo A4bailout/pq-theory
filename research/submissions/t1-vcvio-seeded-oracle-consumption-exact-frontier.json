@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact seed-consumption frontier for pinned VCVio seeded oracle, suffix law",
+  "research_direction": "T1/T1.4 reusable oracle library: exact whole-computation seed-consumption law for VCVio withPregen",
+  "claim": "For the pinned VCVio QueryImpl.withPregen, every outcome z in the support of running any OracleComp computation oa from any initial QuerySeed seed0 under any lawful exact-support handler so satisfies exactly: at every query point t the final seed list z.2 t is a suffix (seed0 t).drop k of the initial list for some k bounded by its length, so pregenerated answers are only ever consumed from the head in order and never created, reordered or replenished by handler fallback; an initially exhausted point stays exhausted; and final seed lengths never exceed initial lengths. Sharpness on pinned coinSpec against a constantly-false handler: seed [true,false] answers two queries with exactly true then false and ends exhausted, one query leaves exactly [false], and the empty seed falls back to the handler's false and stays empty, so drop counts 2, 1, 0 and the fallback boundary are attained.",
+  "novelty": "No credited pq-theory record or open/merged pq-theory PR characterizes QueryImpl.withPregen or QuerySeed: GitHub searches in MuncleUscles/pq-theory for withPregen, SeededOracle, seeded oracle, QuerySeed, pregen and the exact slug return zero results, and the novelty index has zero hits for withPregen/SeededOracle/QuerySeed on pq-theory. Upstream SeededOracle.lean proves one-step hit/miss equations, query-bound transfer and evalDist generateSeed couplings, but no whole-computation consumption law. This adds the exact suffix frontier that presampling/deferred-sampling arguments rely on: the surviving seed at every point is precisely an unconsumed suffix of the initial seed, exhaustion is permanent, and fallback never replenishes, with a coinSpec sharpness witness. It is a different handler and law from the sibling withCaching replay and withProgramming bad-flag frontiers (consumption order vs replay determinism vs bad-event certification); neither implies this suffix characterization.",
+  "limitations": "This is the classical seeded-oracle simulation law, not a quantum compressed-oracle theorem and not a security bound for any signature scheme; it characterizes exactly what seed can survive a run, and does not bound answer distributions or collision probabilities, which are the separate generateSeed coupling and birthday steps on the T1 ladder.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/SeededOracle.lean (pinned baseline, VCVio@27feb655)",
+      "relationship": "Defines QueryImpl.withPregen and OracleSpec.seededOracle with one-step hit/miss equations, query-bound transfer and evalDist couplings. It states no whole-computation seed-consumption suffix law; that exact characterization is what this submission adds."
+    },
+    {
+      "reference": "research/submissions/t1-vcvio-programming-oracle-bad-flag-exact-frontier.json (pq-theory, sibling withProgramming handler)",
+      "relationship": "Exact bad-flag frontier for the sibling withProgramming handler, merged & credited 150 points as pq-theory PR #2675 on 2026-12-20 (disclosed). Different handler and law (programmed-answer bad event vs pregenerated-seed consumption suffix); neither implies the other."
+    },
+    {
+      "reference": "research/submissions/t14-vcvio-caching-oracle-replay-exact-frontier.json (pq-theory PR #2317, closed invalid)",
+      "relationship": "Exact replay law for the sibling withCaching handler. Different handler and law (cache replay determinism vs seed consumption order); neither implies the other."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-seeded-oracle-consumption-exact-frontier.json",
+    "reproduce": "Locally lean --trust=0 (Lean 4.36.0) against the pinned baseline VCVio@27feb655 + PolyFun@ecbda703 (built oleans) on the artifact source with imports [VCVio.OracleComp.QueryTracking.SeededOracle] exits 0; proof_gate (pinned-env variant) PASS, canonical exact render 12529 bytes, local_defs=0, triviality parts_fallen=0 of 2, compile message 88 bytes, axioms propext/Classical.choice/Quot.sound. QueryImpl witness uses structure-constructor form (QueryImpl is a structure at the pin)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Selected the uncharacterized withPregen seed-consumption frontier after triple dedup (novelty index, GitHub PR searches in MuncleUscles/pq-theory, credited slug scan), stated the whole-computation suffix law with coinSpec sharpness and explicitly type-annotated QueryImpl/QuerySeed witnesses, and proved it by OracleComp induction with a one-step case analysis, referencing only pinned baseline declarations in the root statement.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xF889F289cC2C045eD67494D0A994641c820af381"
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Searched the novelty index for withPregen, SeededOracle and QuerySeed (zero pq-theory hits), GitHub issues/PRs in MuncleUscles/pq-theory for withPregen, SeededOracle, seeded oracle, QuerySeed, pregen, pregenerated oracle and the exact slug (zero results), and the credited pq-theory slug list; verified the SeededOracle module, withPregen signature and QuerySeed update lemmas at the Wave 2 pin VCVio@27feb655 via the GitHub API.",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "title": "VCVio OracleComp QueryTracking SeededOracle (pinned baseline)",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/SeededOracle.lean",
+        "relationship": "Pinned definitions characterized by this submission (QueryImpl.withPregen, QuerySeed, coinSpec).",
+        "priority_evidence": "Definitions, one-step hit/miss equations and query-bound transfer present at the pinned Wave 2 VCVio commit with no accompanying whole-computation seed-consumption suffix law."
+      }
+    ]
+  }
+}
