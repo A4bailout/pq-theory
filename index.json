@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T2: VCVio Keccak slice-parity quotient exact dynamics - theta rotl1, pi fixed, chi defect, round formula, period 64 sharp (formal)",
       "targets": "VCVio.Algorithms.Keccak.State VCVio.Algorithms.Keccak.State.a0 VCVio.Algorithms.Keccak.State.a1 VCVio.Algorithms.Keccak.State.a2 VCVio.Algorithms.Keccak.State.a3 VCVio.Algorithms.Keccak.State.a4 VCVio.Algorithms.Keccak.State.a5",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2837-04e49b416c2c-08c2652453d4.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50697875166",
-      "updatedAt": "2026-12-21T02:06:50.707Z",
+      "updatedAt": "2026-12-21T02:06:55.675Z",
       "commentId": 7898815187,
       "githubAuthorId": 282222864,
       "prCreatedAt": "2026-12-20T13:43:10Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T02:06:55.675Z"
     },
     {
       "id": "pr-2859-28362a70fd7f-3689f8956832",
