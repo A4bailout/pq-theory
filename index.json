@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Roth-Ruckenstein backend dichotomy and exact radius census for gsCore list decoding",
       "targets": "CompPoly.CPolynomial.Raw.MulContext CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield CompPoly.CPolynomial.Raw.ModContext CompPoly.CPolynomial.Roots.FiniteField.FiniteFieldContext",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2856-51a11b40e3e2-565e39747d08.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50697875166",
-      "updatedAt": "2026-12-21T01:58:16.925Z",
+      "updatedAt": "2026-12-21T01:58:21.262Z",
       "commentId": 7888993353,
       "githubAuthorId": 203974084,
       "prCreatedAt": "2026-12-20T14:37:32Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T01:58:21.262Z"
     },
     {
       "id": "pr-2855-8feeba512323-c462b2574e7d",
