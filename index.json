@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: codimension-two RS syndrome MCA seed dichotomy - det nonzero at most n bad seeds, det zero all-or-one frontier",
       "targets": "SetLike.instMembership Distrib.toAdd CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Distrib.toMul SubNegMonoid.toSub AddGroup.toSubNegMonoid AddGroupWithOne.toAddGroup Ring.toAddGroupWithOne DivisionRing.toRing",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2851-d2d3ec1e1b89-f25d527d5991.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50697875166",
-      "updatedAt": "2026-12-21T01:33:59.512Z",
+      "updatedAt": "2026-12-21T01:34:04.670Z",
       "commentId": 7888381842,
       "githubAuthorId": 283084622,
       "prCreatedAt": "2026-12-20T14:23:35Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T01:34:04.670Z"
     },
     {
       "id": "pr-2844-e1c23e489187-00e2d414423c",
