@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: RS batching at distance exactly 4t, three batched words (#2896's open m >= 3): joint radius <= 3t unless every face of the challenge cube is disjoint",
+  "claim": "Selected theorem FaceRS.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound; statement uses only Mathlib constants, error sets written as Set.ncard of {a | a in D and ...}; pp.all 17 KB). Setting of credited #2896 and #1970: F any field, D a finite subset of F (n = |D|), the Reed-Solomon code of polynomials of degree < k on D, minimum distance d = n - k + 1; a word is t-close if some codeword differs from it on at most t points of D. #2896 shows that at d = 4t the joint radius of all-good Boolean batching can be 3t (against 2t for d > 4t) and leaves open, for m >= 3 batched words, whether the maximum exceeds 3t (it is at most 4t - 1 = d - 1). Theorem: assume 4t + k <= n + 1 (d >= 4t). Let w, x, y, z : F -> F and let c0, cx, cy, cxy, cz be codewords (degree < k) with w, w + x, w + y, w + x + y, w + z each differing from them on at most t points. Then either (1) w, x, y, z are jointly 3t-close: the codewords c0, cx - c0, cy - c0, cz - c0 (degree < k) leave at most 3t points of D where some word is wrong; or (2) the four combinations of the face w, w + x, w + y, w + x + y have at least 4t error points in total, i.e. (each having at most t) their error sets are pairwise disjoint and of size exactly t. Case (1) holds whenever the face is consistent, cxy - cx - cy + c0 = 0: then the error function is affine on the face, every point where w, x or y is wrong is an error of at least two of the four face combinations (halving), so those points number at most 4t/2 = 2t, and z adds at most the t errors of w + z. Case (2) holds otherwise: the nonzero curl cxy - cx - cy + c0 has degree < k and vanishes off the union of the four face error sets, so that union has more than n - k >= 4t - 1 points. Consequence for #2896's open question at m = 3 (u_0 + sum over S of u_i for S in {1,2,3}): every 2-face of the challenge cube is a face of the above form for a relabelled tuple, namely (u_0; u_i, u_j, u_l) or (u_0 + u_l; u_i, u_j, -u_l), and joint closeness is invariant under these relabellings. So joint radius > 3t forces all six faces to be fully disjoint: any two challenges differing in at most two coordinates have disjoint error sets of size exactly t.",
+  "novelty": "First structural result on #2896's open question (maximum joint radius at distance exactly 4t for m >= 3 batched words): the excess over 3t can only come from 'all-bad' challenge cubes, in which every face is a minimum-weight configuration. Not formal, supporting computation: exhaustive search for the constant code (k = 1, n = 8, t = 2) over F_2 and F_3 with m = 3, 4, 5 gives maximum joint radius exactly 6 = 3t; for Reed-Solomon codes, all-bad cubes reduce (when the eight error sets are disjoint) to two pencils of degree-2t polynomials sharing fibre structure plus one scalar condition, and exhaustive search finds no all-bad cube for t = 1 over F_11, F_13, F_17, F_19, none in the dihedral (order-8 Mobius group) family for t = 2 over F_17, F_29, F_37, F_41, and none in random searches over F_101 and F_199. This supports the conjecture that the maximum is exactly 3t at d = 4t for every m. Dedup checked 2026-12-21: research branch and open PRs up to #3251 contain no result on joint radius at d = 4t beyond #2896.",
+  "limitations": "Formal content: the face dichotomy for one face of a 4-word tuple (m = 3), with explicit codewords in case (1). The reduction from the six faces of the challenge cube to this statement is by relabelling and is argued in the claim, not formalized as a separate cube statement. The conjecture max = 3t is not proved: the non-existence of all-bad cubes for Reed-Solomon codes is supported only by computation (finite fields, t <= 2, disjoint-block case), and m >= 4 is not reduced to faces (a consistent face there only gives (m - 1)t). Distances d < 4t are not treated. Deterministic, all-good batching only; no bad challenges, no sampled soundness.",
+  "research_direction": "Summit T5: exact joint radii of Reed-Solomon batching at the unique-decoding boundary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896 (research/submissions/t5-rs-subset-sum-batching-distance-4t-sharp.json, credited)",
+      "relationship": "Source of the open question (maximum joint radius at d = 4t for m >= 3) and of the 3t lower bound. Cited, not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970 (credited)",
+      "relationship": "Joint radius 2t for distance > 4t; the halving step used in case (1) is its argument restricted to one face. Cited, not a dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896",
+        "title": "Reed-Solomon subset-sum batching at distance d <= 4t has joint radius exactly d - t (PR #2896)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the open m >= 3 question at d = 4t addressed here.",
+        "priority_evidence": "Credited and merged into the research branch before this record."
+      }
+    ],
+    "discovery_basis": "Exhaustive C searches for the constant code showed the maximum stays at 3t; analysing why led to the face dichotomy (a consistent face is a #1970 configuration, an inconsistent one a minimum-weight codeword), then to the pencil characterisation of all-bad cubes and searches for them."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-batching-distance-4t-three-words-face-dichotomy.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-batching-distance-4t-three-words-face-dichotomy.json --lean, or submit a claim for hosted Lean. Selected theorem: FaceRS.result (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Ran the searches, found the face dichotomy and the all-bad cube characterisation, and proved the dichotomy in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
