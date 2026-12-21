@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact quadratic-curve MCA seed frontier: Lagrange recovery of joint correlated agreement from three shared-agreement seeds, converse, and the two-seed sharpness witness at agreement k+1.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "RsQuadraticCurveMca.quadratic_curve_mca_seed_frontier. Let F be a field, k>0, u v w received words F->F, S a finite agreement set, and a b c distinct seeds. The quadratic curve words u+t*v+t^2*w at the three seeds a,b,c each agree on the common set S with Reed-Solomon codewords (polynomials of natDegree<k) if and only if u, v, w jointly agree on S with codewords of natDegree<k: shared-agreement quadratic-curve MCA is exactly joint correlated agreement, with no hypothesis on S. The seed count three is sharp at the first nontrivial agreement level |S|=k+1: for every such S there are words and two distinct seeds whose curve words agree on S with codewords while no joint codeword triple exists (u=0, v=x^k, w=-x^k, seeds 0 and 1).",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-quadratic-curve-mca-seed-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/rs-quadratic-curve-mca-seed-frontier.json --lean under Policy v7. Select RsQuadraticCurveMca.quadratic_curve_mca_seed_frontier: three distinct shared-agreement seeds for the quadratic curve u+t*v+t^2*w iff joint correlated agreement on the same set, and two seeds are sharp-insufficient at |S|=k+1. Root uses only Mathlib declarations (Polynomial.natDegree, Polynomial.eval, Finset.card), no auxiliary definitions."
+  },
+  "kind": "lemma",
+  "limitations": "Shared agreement set S is common to all three seeds; seeds with different agreement sets are governed by moment/Johnson counting, not this exact seed frontier. Sharpness is at agreement level k+1, the first level above the code dimension.",
+  "novelty": "Curve MCA on this track bounds bad-seed counts and moment budgets for quadratic curves and classifies monomial-curve/plane seed sets by subset sums. None gives the exact seed-count frontier for shared agreement: three distinct seeds on one common agreement set are equivalent to joint correlated agreement for every S and k>0, and two seeds provably do not suffice at agreement k+1, with an explicit witness. This is the exact threshold at which curve proximity on a shared support collapses to correlated agreement.",
+  "prior_art": [
+    {
+      "reference": "Summit T5: exact triple-moment correlated-agreement frontier for quadratic Reed-Solomon curves (pq-theory PR 1893, closed)",
+      "relationship": "Bounds seed counts via third falling-factorial moments when agreement sets may differ. The present result is the exact shared-set seed frontier: three seeds on one common set iff joint agreement, two sharp-insufficient at k+1; no moment budget is claimed."
+    },
+    {
+      "reference": "Summit T5: exact 2-seed shared-support correlated-agreement recovery for linear codes (pq-theory PR 741, closed)",
+      "relationship": "Two seeds recover a line u+t*v on a shared support. For the quadratic curve u+t*v+t^2*w two seeds do not suffice; the present result proves three are exact and gives the k+1 sharpness witness."
+    },
+    {
+      "reference": "Summit T5: monomial-plane MCA frontier, bad seeds exactly (-e1(S), e2(S)) at agreement k+2 (pq-theory PR 2877, open)",
+      "relationship": "Classifies bad seed pairs for the monomial plane. The present result is for arbitrary received words on a quadratic curve and characterizes when shared seed agreement is joint correlated agreement."
+    },
+    {
+      "reference": "Summit T5: unique-decoding linear-n curve CA, strong MCA, r-dimensional affine-space CA (pq-theory PR 26, closed)",
+      "relationship": "Johnson/unique-decoding regime correlated agreement from many close seeds. The present result needs no radius or seed-count budget: exactly three shared-agreement seeds, sharp."
+    },
+    {
+      "reference": "Reed-Solomon error correction (background)",
+      "relationship": "Background on Reed-Solomon codes and list decoding; the seed frontier is proved here by Lagrange interpolation over the seed variable."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched open and closed pq-theory PR titles for quadratic curve MCA seed frontier, three seeds quadratic curve correlated agreement (nearest PR 1893 triple-moment, PR 741 two-seed line recovery, PR 2877 monomial-plane seeds, PR 26 affine-space CA), two seeds do not suffice (0), and the theorem name quadratic_curve_mca_seed (0). Own open pq-theory PRs: none. None of the neighbours states the exact three-seed shared-agreement iff with two-seed sharpness at k+1.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for Reed-Solomon codes.",
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "relationship": "Background on Reed-Solomon codes and list decoding; the quadratic-curve MCA seed frontier is proved here from first principles by Lagrange interpolation in the seed variable.",
+        "title": "Reed-Solomon error correction"
+      }
+    ]
+  },
+  "research_direction": "T5 Reed-Solomon proximity / curve MCA: exact quadratic-curve shared-agreement seed frontier, three seeds iff joint correlated agreement",
+  "schema_version": 3,
+  "title": "Summit T5: quadratic-curve MCA seed frontier exact - three shared-agreement seeds iff joint correlated agreement, two seeds sharp-insufficient at agreement k+1"
+}
