@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.5 Winternitz total chain work: exact quotient classes and number of distinct digit sums for the pinned word",
+  "claim": "Let b = 2^w with w positive, M = n(b−1) and C the complementary checksum. The digit sum of the entire pinned word, payload and padded checksum together, equals M minus (b−1) times the sum of floor(C/b^j) over j from 1 through checksumWidth. Two payloads have identical total work exactly when floor(C/b) agrees. Larger quotients give strictly less work. Exactly floor(M/b)+1 totals occur.",
+  "novelty": "Individual checksum values do not directly give the combined number of chain advances. The payload contribution cancels changes in the lowest checksum digit. The remaining carry sum is strictly increasing in the quotient. A construction of bounded payloads realizes every quotient, giving a bijection with the set of attainable totals. For n=64 and b=16 there are 61 totals. Checksums 255 and 256 give costs 735 and 705 respectively, since crossing 256 changes two higher quotient terms. This supplies exact reference cases for testing chain accounting at carry boundaries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/IncomparableEncoding/Winternitz.lean#L46-L122",
+      "relationship": "Uses the pinned word, checksum digits, complement and width bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/ComplementaryChecksum/Basic.lean#L94-L106",
+      "relationship": "The width definition gives a positive number of digit positions even for an empty payload."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2225",
+      "relationship": "Attainable complementary checksum values. Here the target is the total word digit sum, for which distinct checksum values can give the same cost."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2490",
+      "relationship": "Minimum checksum storage width. Here the width bounds an exact telescoping sum for total work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2883",
+      "relationship": "My earlier scheduling result takes chain lengths as inputs. Here the encoding determines the possible total lengths."
+    }
+  ],
+  "research_direction": "T1.5 functional resource accounting for the VCVio Winternitz incomparable encoding",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/IncomparableEncoding/Winternitz.lean#L46-L122",
+        "title": "Winternitz word",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Uses the pinned word, checksum digits, complement and width bound.",
+        "priority_evidence": "Pinned upstream source."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/ComplementaryChecksum/Basic.lean#L94-L106",
+        "title": "Checksum width",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The width definition gives a positive number of digit positions even for an empty payload.",
+        "priority_evidence": "Pinned upstream source."
+      }
+    ],
+    "discovery_basis": "Telescope the digit remainders against adjacent quotients. The first residual quotient is strictly increasing and the rest are monotone. Construct a payload for each multiple of the radix."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/winternitz-work-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/winternitz-work-spectrum.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved the digit telescoping identity, strict quotient ordering, payload construction and exact range cardinality for the pinned Winternitz word in Lean."
+  },
+  "limitations": "Work means one chain advance per digit unit from position zero. The statement covers all payload vectors, independent of any message distribution. It excludes checksum computation, key derivation, parallelism and timing. It concerns the Winternitz checksum word in VCVio and gives no security bound."
+}
