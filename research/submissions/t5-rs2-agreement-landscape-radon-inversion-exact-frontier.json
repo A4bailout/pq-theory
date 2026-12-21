@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS(q,2) agreement landscape Radon inversion exact frontier: row marginal q, point spike q+q-1 vs q-1, landscape determines word (formal)",
+  "claim": "Selected theorem Contribution.result. For every finite field F with q = |F| and every received word f : F -> F, consider the agreement landscape A(a,b) = Code.agree (fun x => a*x+b) f of the full-length dimension-two Reed-Solomon code, with agreement counted by ArkLib's Code.agree. The theorem proves the exact Radon-type inversion frontier for this landscape: (1) at fixed slope a, the agreement counts over all intercepts sum to q; (2) summing agreement over all lines through a point (x,c) gives q + (q-1) when c = f x, the graph spike; (3) the same point-incidence sum is exactly q-1 when c differs from f x, so the spike is present exactly on the graph; (4) consequently the agreement landscape determines the received word: equal landscapes force equal words; (5) full agreement q with some line holds if and only if f is a codeword of ArkLib's pinned ReedSolomon.code over the full domain at dimension two. This is an exact agreement-statistics inversion for RS(q,2) proximity: the whole word is recovered from line-agreement counts alone, with the on-graph/off-graph dichotomy sharp at every point.",
+  "novelty": "Collision search 2026-12-20: all 664 credited pq-theory research slugs (research head 1640ff34), all 387 open PR titles, the brick index (336 pq-theory bricks), and GitHub issue search (Radon transform / Fourier agreement landscape / agreement landscape / secant direction spectrum: 0 hits) were searched with no hit for an agreement-landscape inversion. Nearest work is distinguished in prior_art: factorial agreement moments and the moment gap are single-centre aggregate statistics, the secant list floor counts agreement-two lines, and two-centre joint moments/covariance (closed, not credited) correlate two centres; none states the point-incidence spike dichotomy or that the landscape determines the word. The structure is not a centre spectrum: f is arbitrary and the result is the exact inversion of the full agreement landscape.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/rs-agreement-factorial-moments.json",
+      "relationship": "Credited exact factorial moments of RS agreement to any centre, sum over codewords of C(agree,k) for k at most the dimension. Aggregate single-centre statistics; it does not state the point-incidence spike dichotomy or landscape injectivity proved here."
+    },
+    {
+      "reference": "research/submissions/rs-moment-gap-every-order.json",
+      "relationship": "Credited agreement-moment spectrum above the dimension with a forbidden interval for non-codewords. A scalar moment gap, not the Radon inversion of the full slope-intercept agreement landscape."
+    },
+    {
+      "reference": "research/submissions/t5-rs2-agreement2-list-floor-secant-gap.json",
+      "relationship": "Credited agreement-two list floor: non-codewords have at least q secant lines. Counts one level set of the landscape; this submission inverts the whole landscape and recovers the word pointwise."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/891",
+      "relationship": "Closed (not credited) exact two-centre agreement moments and covariance for Reed-Solomon codes. Correlates agreement counts of two centres in aggregate; no point-incidence inversion or landscape-determines-word statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/402",
+      "relationship": "Closed (not credited) exact two-centre joint factorial moments of Reed-Solomon agreement. Joint aggregate moments, not the slope-intercept landscape inversion proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2727",
+      "relationship": "Open agreement-list incidence bound, sharp at threshold k. A list-size incidence bound; this submission is the exact point-incidence identity and injectivity of the full agreement landscape."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement statistics, list decoding and correlated agreement for RS(q,2)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision search 2026-12-20 over 664 credited research slugs (head 1640ff34), 387 open PR titles, 336 pq-theory bricks and GitHub issue search for Radon/Fourier agreement landscape (0 hits). The inversion follows by incidence double counting: each coordinate contributes exactly one intercept at fixed slope, and exactly one slope through a fixed point off its own coordinate, with a full field-size spike at the graph coordinate. Anchor choice: ArkLib.Data.CodingTheory.ReedSolomon and ArkLib.Data.CodingTheory.Basic.Distance are in the credited imports set (the latter merged in the credited Artin-Schreier centre submission), so both oleans are built in the verifier image; the root statement references only Code.agree and ReedSolomon.code, keeping the canonical theorem small."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs2-agreement-landscape-radon-inversion-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs2-agreement-landscape-radon-inversion-exact-frontier.json on the pinned verifier; locally compiled with Lean 4.36.0 (lean --trust=0, exit 0) against signature-exact mirrors of ArkLib@08dd9464 ReedSolomon.code/mem_code_iff_eval and Code.agree; #print axioms Contribution.result gives only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E80A00d477c835aCD918B49B170F5e9De055b56",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the agreement-landscape Radon inversion after the three-way collision search over credited slugs, open PRs and bricks, derived the row marginal and point-incidence spike dichotomy by incidence double counting, and wrote the Lean proof anchored on ArkLib's Code.agree and ReedSolomon.code; verified locally with lean --trust=0, axiom check, canonical node count and triviality self-tests. AI-assisted (Muse Spark agent) under the wallet owner's direction."
+  },
+  "limitations": "Full-length dimension-two code over a finite field only; the landscape is the slope-intercept agreement table of affine lines, and higher dimensions need the corresponding hyperplane Radon transform with different spike constants. The inversion is exact and noiseless: it recovers the word from exact agreement counts and does not by itself give a list-decoding radius or a proximity-gap bound beyond the full-agreement codeword detection conjunct."
+}
