@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "T1 GXMSS retry transcripts: exact shared-table compatibility, completion counts and necessary cache keys",
       "targets": "VCVio.Algorithms.FirstSuccess.Result VCVio.Algorithms.FirstSuccess.list VCVio.Algorithms.FirstSuccess.Result.consumed SetLike.instMembership NPow.toPow Monoid.toNPow Max.max Preorder.toLE PartialOrder.toPreorder Nontrivial lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2893-385c367b20e0-29de5317bcdc.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50700521672",
-      "updatedAt": "2026-12-21T03:42:10.524Z",
+      "updatedAt": "2026-12-21T03:42:15.953Z",
       "commentId": 7889689152,
       "githubAuthorId": 15322348,
       "prCreatedAt": "2026-12-20T15:48:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T03:42:15.953Z"
     },
     {
       "id": "pr-2892-bd442213e4a2-a0ecd2095733",
