@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib Vandermonde rank-kernel exact frontier: injective iff n<=m, surjective iff m<=n, kernel dimension exact",
+  "claim": "Lean 4.36 formalization over the pinned ArkLib rectangular Vandermonde matrix (imports [ArkLib.Data.Matrix.Vandermonde, Mathlib.Tactic], ArkLib@08dd9464): for every field F, point count m, coefficient length n, injective point family alpha : Fin m -> F and A = Vandermonde.nonsquare n alpha, with no further hypotheses, ArkVandermondeExact.result proves: (1) A.rank = min m n; (2) the evaluation map A.mulVecLin is injective iff n <= m; (3) it is surjective iff m <= n; (4) the kernel dimension is exactly n - min m n; (5) a nonzero coefficient word vanishing at every point exists iff m < n. Frontier connection (Summit T5, Reed-Solomon proximity): the pinned ArkLib Vandermonde module is the generator-matrix layer of the Reed-Solomon and proximity-gap developments on this track, where the evaluation map of degree-below-n messages at m distinct points must be injective exactly up to the dimension threshold and surjective exactly in the dual regime; this classifies both thresholds, the exact kernel excess past the threshold and the sharp first-failure point m < n, including the degenerate zero point and zero length cases.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR states the ArkLib Vandermonde rank-kernel frontier: searched 693 credited research/submissions slugs (vandermonde, nonsquare: 0 hits), the live bricks index (684 indexed; symbols Vandermonde.nonsquare and Vandermonde.rank_nonsquare_rows_eq_min and the frontier query: 0 matches), all 2965 open+closed PR titles (max PR 3013; vandermonde only in open folded-Wronskian PR 2880 and merged peeling PR 1148, neither stating rank, injectivity, surjectivity or kernel dimension of the rectangular matrix) and GitHub PR search for Vandermonde.nonsquare and rank_nonsquare (0 hits each) on 2026-12-21. The nearest work is the in-judging binary word encoding frontier (PR 3010), the in-judging nested evaluation tree grid frontier (PR 2836) and the open full-domain RS evaluation threshold (PR 2919). None anchors to Vandermonde.nonsquare or classifies its evaluation map. ArkLib itself proves the rank equals min m n; the injective and surjective iff thresholds, the exact kernel dimension and the nonzero vanishing word dichotomy are the new content.",
+  "prior_art": [
+    {
+      "reference": "open PR 3010 Summit T5: ArkLib binary word encoding exact frontier: unique representation iff below 2^B, digit extraction, sharp extremal",
+      "relationship": "The Nat.BitSum binary challenge word encoding, a claim currently in judging. Here the classified object is the rectangular Vandermonde evaluation matrix over a field; no binary encoding statement here."
+    },
+    {
+      "reference": "open PR 2836 Summit T5: ArkLib nested evaluation tree grid exact frontier: degree cap iff below arity, sharp witness, unique interpolation",
+      "relationship": "The nested evaluation tree grid zero test, a claim currently in judging. No Vandermonde matrix, rank or kernel statement there."
+    },
+    {
+      "reference": "open PR 2919 Summit T5 full-domain RS evaluation threshold: kernel-free iff degree bound below field size, first failure X^q-X",
+      "relationship": "Evaluation over the full field domain with the degree bound against field size. Here arbitrary injective point families of any size m against coefficient length n, classifying rank, both map thresholds and kernel dimension; no full-domain or field-size statement here."
+    },
+    {
+      "reference": "open PR 2880 Summit T5: ArkLib folded Wronskian exact two-ended degree frontier: Vandermonde top/bottom coefficients",
+      "relationship": "Folded Wronskian degree frontier mentioning Vandermonde coefficients. It does not state the rank, injectivity, surjectivity or kernel dimension of Vandermonde.nonsquare."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Matrix/Vandermonde.lean",
+      "relationship": "Pinned source of Vandermonde.nonsquare and Vandermonde.rank_nonsquare_rows_eq_min; imported unchanged. ArkLib proves the rank is min m n and reads mulVecLin as polynomial evaluation, but states no injective or surjective threshold, no kernel dimension and no vanishing-word dichotomy."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact ArkLib Vandermonde rank-kernel frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Matrix/Vandermonde.lean",
+        "title": "ArkLib non-square Vandermonde matrices (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines Vandermonde.nonsquare and proves its rank is min of the two dimensions; imported and classified here.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-21 found no Vandermonde rank-kernel frontier."
+      }
+    ],
+    "discovery_basis": "Searched 693 credited research/submissions slugs (vandermonde/nonsquare 0 hits), the live bricks index (684 indexed; symbols Vandermonde.nonsquare/rank_nonsquare_rows_eq_min and frontier query 0 matches), all 2965 open+closed PR titles (max PR 3013; vandermonde only in open PR 2880 folded Wronskian and merged PR 1148 peeling, neither stating this classification) and GitHub PR search (Vandermonde.nonsquare: 0; rank_nonsquare: 0) on 2026-12-21, choosing a light-module family different from the in-judging binary word encoding (PR 3010) and nested evaluation tree grid (PR 2836) claims and from the rejected maximal-agreement-domain, interpolate, projected-code puncturing, toPolynomialLT and linearMvExtension families, with no ReedSolomon or CompPoly import in the bundle source. Nearest neighbours (PR 3010, 2836, 2919, 2880) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-vandermonde-rank-kernel-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-vandermonde-rank-kernel-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ArkLib rectangular Vandermonde rank-kernel frontier by credited/bricks/open+closed PR competition search, as a light-module family different from the in-judging binary word encoding and nested evaluation tree grid claims and from the rejected maximal-agreement-domain, interpolate, projected-code puncturing, toPolynomialLT and linearMvExtension families, with no ReedSolomon or CompPoly import in the bundle source; stated and proved rank equals min m n, injective iff n<=m, surjective iff m<=n, exact kernel dimension n-min m n and the nonzero vanishing word dichotomy in Lean 4.36.0 anchored to the pinned ArkLib Vandermonde declaration, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, and per-component decide/simp/aesop/norm_num triviality self-check 0 of 5 closable."
+  },
+  "limitations": "The rectangular Vandermonde evaluation matrix itself only: no Reed-Solomon list-decoding radius, proximity-gap error bound, correlated-agreement error bound or milestone statement is claimed. The frontier connection is the exact injectivity and surjectivity thresholds and kernel excess of the generator-matrix evaluation map, as stated."
+}
