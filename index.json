@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5 exact frontier: ArkLib affine-factor bad challenges - image, joint count endpoints, good-challenge iff, exact moments",
       "targets": "AffineFactorBadChallenge.BadChallenge SetLike.coe NegZeroClass.toNeg SubNegZeroMonoid.toNegZeroClass SubtractionMonoid.toSubNegZeroMonoid SubtractionCommMonoid.toSubtractionMonoid AddCommGroup.toDivisionAddCommMonoid Ring.toAddCommGroup",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2855-8feeba512323-c462b2574e7d.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50697875166",
-      "updatedAt": "2026-12-21T01:56:42.395Z",
+      "updatedAt": "2026-12-21T01:56:47.060Z",
       "commentId": 7888691128,
       "githubAuthorId": 279915563,
       "prCreatedAt": "2026-12-20T14:33:51Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T01:56:47.060Z"
     },
     {
       "id": "pr-2873-d929d51e812d-e94e0bd435ce",
