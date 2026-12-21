@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Wave 2: P1 of localized shared Merkle: shared compressed oracle perfectly simulates the shared ROM with reads (SharedSimulates, error 0)",
+  "claim": "Selected theorem SharedP1.sharedSimulates_sharedMerkleErrors (Lean 4.36.0, imports VCVio.Quantum.VC.Merkle.SharedMultiExtractable, no dependencies; axioms propext, Classical.choice, Quot.sound; statement uses only baseline VCVio constants, pp.all about 1 KB). For all finite X, Y with decidable equality and an additive group structure on Y, all universes v, w and all N, kc, dmax: SharedSimulates.{v, w} StdSimplex.barycenter (fun H => (sharedRomVCOracle X Y H).mixedRuntime) (sharedCompressedVCOracle X Y) (SharedMerkle.sharedMerkleErrors N kc dmax).sim. This is exactly the sim field (P1) of the ShapedIsMultiExtractableWith bundle in the enrolled milestone qrom-shared-merkle-multi-extractable-localized (statement_hash de7bed6d...), for its oracle, reference family, distribution and error table; the error sharedMerkleErrors.sim is fun _ => 0. The underlying result, SharedP1.sharedSimulates_sharedCompressedVCOracle, is the error-0 statement, and SharedP1.evalDistMap_mixed_sharedCompressedVCOracle gives the stronger equality: for every program x over sharedMixedOracleSpec X Y (ordinary coherent queries and projective classical reads, arbitrarily interleaved and adaptive), every input state and every outcome map, the outcome law against the single shared compressed oracle equals the uniform average over H : X -> Y of the laws against sharedRomVCOracle X Y H. Proof: a purified shared oracle (private register X -> Y in the uniform superposition, table oracle as port, read at x measuring H x) is intertwined with the shared compressed oracle by the isometry compressAll * basisMatrix Database.ofFun (ordinary port via VCVio's compressedOracle_mul_one_kronecker_compressAll_mul_basisMatrix, reads via a new tabulation identity for sharedReadProjector), and with each sharedRomVCOracle H by the row <H| (port via oracleUnitary_kronecker_one_mul_one_kronecker_evalRow, reads via a new evaluation identity), the rows resolving the identity with weight |X -> Y|^-1. A general mixed-step intertwining lemma for SharedVCOracle covers both the coherent and the classical-read branches.",
+  "novelty": "VCVio#1547 states the localized shared-Merkle target and proves its admissible and commute fields (sharedCompressedVCOracle_commute) but contains no proof of SharedSimulates for any oracle: P1 is open in the baseline. VCVio's simulates_compressedVCOracle covers only the k-slot compressed oracle with ordinary queries (Simulates, no classical reads, separate databases per slot); the shared oracle has one database and a projective classical-read port, whose branches must also be intertwined. This record supplies that: a SharedVCOracle intertwining lemma for both kinds of steps, the purified shared random oracle, the read identities on tabulated functions, and the resulting exact equality of laws, giving the sim field with error 0. Dedup checked 2026-12-21 on the research branch: the only record on this milestone is the refutation #2155 of the retired non-localized version; no record or VCVio file proves SharedSimulates.",
+  "limitations": "Proves only the sim field (P1) of the localized milestone; the fields com (P2 commutation bound), extract (P3), offline (P4) and online (P5) remain open and are not addressed, so this does not close the milestone. The oracle is the shared compressed oracle with uniform barycenter distribution; other distributions or oracles are not treated. Two short private runtime-simulation lemmas of VCVio.Quantum.VC.Compressed are re-proved verbatim under the SharedP1 namespace because they are private in the baseline.",
+  "research_direction": "Summit T1 Wave 2 (VCVio#1547): proving the shared-oracle Merkle multi-extractability bundle field by field.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 + VCVio#1547: VCVio.Quantum.VC.SharedOracle and VCVio.Quantum.VC.Merkle.SharedMultiExtractable",
+      "relationship": "Define SharedVCOracle, SharedSimulates, sharedCompressedVCOracle, sharedRomVCOracle, sharedReadProjector, ShapedIsMultiExtractableWith, sharedMerkleErrors and the localized milestone statement whose sim field is proved here."
+    },
+    {
+      "reference": "VCVio@27feb655: VCVio.Quantum.VC.Compressed (simulates_compressedVCOracle) and VCVio.Quantum.Oracle.Compressed.Equivalence",
+      "relationship": "Non-shared ordinary-query analogue and the compressed-oracle intertwining identities used here; the proof pattern (purification, isometric intertwiner, row resolution) follows simulates_compressedVCOracle, extended to classical reads."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2155",
+      "relationship": "Credited refutation of the retired non-localized version; the localized milestone replaced it. Not a dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+        "title": "VCVio#1547: QRPM and shared-oracle Merkle targets",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Source of the shared-oracle definitions and the P1 obligation proved here.",
+        "priority_evidence": "Pinned in the pq-theory baseline before this record."
+      }
+    ],
+    "discovery_basis": "Reading the localized milestone's bundle field by field: sim has error 0 and admissible and commute are already in VCVio, so P1 is a statement about exact laws. The non-shared proof purifies the random oracle and intertwines; for the shared oracle the extra work is the classical-read branch, where the read projectors on the compressed side must match measuring H x on the purified side, which holds column by column on tabulated complete databases."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-shared-p1-compressed-simulation.json",
+    "reproduce": "Run pnp check research/submissions/qrom-shared-p1-compressed-simulation.json --lean, or submit a claim for hosted Lean. Selected theorem: SharedP1.sharedSimulates_sharedMerkleErrors (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Proved the P1 simulation field for the shared compressed oracle in Lean (mixed-step intertwining lemma, purified shared oracle, read identities, exact law equality). Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
