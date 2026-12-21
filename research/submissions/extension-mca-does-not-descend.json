@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: subfield challenges cap the MCA count at 3 for every length while full-field challenges reach n: MCA does not descend, unbounded gap",
+  "claim": "Proves `SubfieldMca.subfield_challenges_cap_mca` over ArkLib `IsMCA`, `mcaError` and `AffineLineGenerator` (pin ArkLib@08dd9464). Let `F ⊆ L` be finite fields, `|F| > 2`, `3 ≤ n < |L|`, and `p q : Fin n → L` with pairwise independent columns `(p j, q j)`, no four of which have an `F`-rational cross-ratio (`f·[h_i,h_l][h_j,h_k] ≠ [h_i,h_k][h_j,h_l]` for all `f ∈ F`, `[h,h'] = det`). Let `D = ker [p; q]`, an `L`-linear MDS [n, n−2] code. At radius `1/n`:\n(1) `mcaError(AffineLineGenerator F, D.restrictScalars F, 1/n) = 3/|F|`: with challenges from `F`, every pair of `L`-valued words has at most 3 bad challenges and some pair has exactly 3, whatever `n`;\n(2) `mcaError(AffineLineGenerator L, D, 1/n) = n/|L|`.\nSo the worst-case bad-challenge count of the same code is n over `L` and exactly 3 over `F`: it is not determined by the code, and the ratio n/3 is unbounded. Auxiliary theorems in the bundle (proved, not in the root) show the hypotheses hold for every n (`instances_exist`: columns (1, θ^(2^j)) in `GaloisField p (2^n+1)` over 𝔽_p) and give the n = 4 instance in every characteristic with exact values. For the `F[X]/(X²−X−n)`-linear [4,2] MDS block code: `mcaError = 3/|F|` over `F`, and `mcaError = epsCa = 4/|K|` over any `K` containing a root (`ExtMcaDescent.extension_mca_does_not_descend`), plus `base_words_and_base_epsCa`, `scalar_extension` and `exists_irreducible_quadratic`.\nProof: `u` agrees with a codeword off coordinate `j` iff its syndrome `(Σpᵢuᵢ, Σqᵢuᵢ)` is parallel to `(p j, q j)` (`agree_drop_iff`). So `γ` is bad through `j` iff `σ₀ + γσ₁` lies on `L·h_j`; each `j` gives at most one bad challenge, and a bad challenge through the zero syndrome excludes all others. For four bad challenges through four columns, `(g_l − g_k)Δ = λ_kλ_l[h_k,h_l]` with `Δ = det(σ₀,σ₁) ≠ 0`, so their cross-ratio equals the columns' cross-ratio (`cross_ratio`). That is impossible for challenges in `F`; three are attained, through columns 0, 1, 2 at challenges 0, 1, c (`base_witness`). Over `L`, syndromes `(0,1)`, `(1,c)` with `c ∉ {q j/p j}` give the n distinct bad challenges `p j/(q j − c·p j)`. Root and auxiliary theorems axiom-clean.",
+  "novelty": "ArkLib transfers only list sizes across extension codes (`ExtensionCodes.lambda_extensionCode_eq_lambda_interleaved`). No record treats ArkLib `mcaError` with subfield challenges and extension-valued words, or a non-descent with unbounded gap. Credited #2834 (`MaximumCover.exact_cover`) shows that when a+2r+1 ≤ n the worst-case bad-challenge count is (r+1)(ℓ−1) for every MDS generator, independent of the challenge field. This record treats the first case outside that range (MDS [n, n−2], r = 1) and shows the count there depends on the challenge field, with an unbounded gap: 3 over F for every n, n over L. The mechanism is projective: four bad challenges reproduce the cross-ratio of four parity-check columns (`cross_ratio`). The geometry is classical: four points of P¹(L) lie on one F-subline (Benz chain/Baer subline) iff their cross-ratio is F-rational, and three points determine one; new are the MCA translation and the exact counts. The n = 4 auxiliary family makes it unconditional and exact in every characteristic, binary towers included, for both MCA and affine-line CA. Brute force before formalizing (`scripts/gen_n.py`, block-code syndrome/plane form): N_F = 3 and N_L = n for n = 4, 5, 6 over F₅, F₇, F₁₁. Random scalar codes over six field pairs almost always showed invariance: the separation is structural. Search 2026-12-21 (pq-theory PRs: extension/descent/subfield/challenge field/cross-ratio/mcaError): #698, #753, #2834 (above), #632/#1349 (RS lists under extension/Galois), #2550/#2853 (merged; linear-code line MCA at radius < 2/n over one field), open #3148 (base-field words, extension seeds). None treats extension-valued words with subfield challenges, and none gives a non-descent. Decision `subspace-design-base-change-instability` (design profiles, rejected for lacking a list/MCA consequence): this record is an MCA statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+      "relationship": "Defines `IsMCA`, `mcaError`, `AffineLineGenerator`, `ModuleCode` MCA used in the root statement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Defines `epsCa`/`caError`; supplies `epsCa_le_mcaError_affineLine` (used in the auxiliary `extension_mca_does_not_descend`) and `prob_le_caError`; its below-half-distance equality `mcaError_eq_epsCa_of_two_mul_lt_dist` covers scalar `LinearCode`s only, not this block-alphabet `ModuleCode`."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ExtensionCodes.lean",
+      "relationship": "Extension codes; transfers list sizes only (`lambda_extensionCode_eq_lambda_interleaved`). This record is the first MCA statement across extension of scalars, and shows the MCA count does not transfer."
+    },
+    {
+      "reference": "pq-theory #698 (merged): extension-field affine batching of base-field RS words is exact iff (1, α) is K-independent",
+      "relationship": "#698 treats base-field words with extension-field challenges (RS, CA). This record treats the converse setting: extension-valued words with subfield challenges, for MCA."
+    },
+    {
+      "reference": "G. Arnon, D. Boneh, G. Fenzi, Open Problems in List Decoding and Correlated Agreement (ABF26), §4",
+      "relationship": "Source of the MCA notion formalized in ArkLib; the extension-field setting is the one used by proof systems over small fields."
+    },
+    {
+      "reference": "pq-theory #753 (merged, T5.3 pq-rs-restricted-challenge-batching-exact-bad-seeds): base-field RS line batching with challenges in a subgroup H of L*, at most min(gcd(|H|,|K|−1), C(k+3,2)) bad seeds, attained; additive V: at most 1",
+      "relationship": "Credited result that the bad-seed count depends on the challenge set, for base-field RS words and CA. This record treats ArkLib `mcaError` with subfield challenges and extension-valued words, and proves a non-descent with unbounded gap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2834 (merged, credited): MaximumCover.exact_cover, exact MCA seed budget (r+1)(ℓ−1) for MDS generators when a+2r+1 ≤ n and a+(ℓ+1)r ≤ n",
+      "relationship": "On its range the bad-seed count is a property of the code and the generator, the same over every seed field. This record's code has a = n−2 at r = 1, one past a+2r+1 ≤ n, where the count is 3 over F and n over L."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2853 (merged 2026-12-21, credited): interleaving never increases MCA error of scalar-alphabet linear codes at one error",
+      "relationship": "Same syndrome-on-a-line description of agreement off one coordinate (scalar alphabets, interleaving). Here it is used for a block alphabet, and the new step is the cross-ratio cap."
+    }
+  ],
+  "research_direction": "T5 mutual correlated agreement: dependence of the MCA error on the challenge field (subfield vs extension-field challenges, extension of scalars)",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found while scouting ArkLib ExtensionCodes.lean (list sizes transfer, MCA not addressed). An exact brute force in syndrome/plane form found invariance in almost all small scalar cases. A projective-geometry analysis (lines meeting four skew lines in P³) led to the block family; the counting proof and both witnesses were written for this record.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ExtensionCodes.lean",
+        "title": "Extension codes",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "States the list-size transfer; no MCA transfer.",
+        "priority_evidence": "`lambda_extensionCode_eq_lambda_interleaved` — the list size of an extension code equals that of the e-fold interleaved base code."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/extension-mca-does-not-descend.json",
+    "reproduce": "Run `pnp check research/submissions/extension-mca-does-not-descend.json` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGenerator.Basic, ArkLib.Data.CodingTheory.ProximityGap.Errors, Mathlib.FieldTheory.Finite.GaloisField, Mathlib.FieldTheory.PrimitiveElement at ArkLib@08dd9464; no accepted-record dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent ran the brute-force search, found the separating family and its transversal mechanism, wrote the counting proof and the witnesses, and formalized them."
+  },
+  "limitations": "The root is conditional on the columns having no F-rational cross-ratio. Instances for every n exist and are formal: the auxiliary `powers_instance`/`instances_exist` give columns (1, θ^(2^j)) in `GaloisField p (2^n+1)` over every prime field 𝔽_p. These auxiliaries are not part of the root statement, and over non-prime base fields instances are argued only (same polynomial argument). The cap needs columns in general position over F. When the columns are defined over F (e.g. RS/GRS codes with evaluation points and multipliers in F), every cross-ratio is F-rational and the subfield count is n. The instance family is Reed–Solomon over L: D = GRS_L[α, n−2] (dual of RS_L[α, 2], α_j = θ^(2^j)), and by coordinate scaling RS_L[α, n−2] itself; the cap holds for RS codes over L whose evaluation points have no F-rational cross-ratio, and fails when the points lie in F. Radius 1/n only: at radius 2/n (MDS [5,2], moment-curve columns) the subfield count saturates in brute force (5/5 over F₅, 7/7 over F₇). |F| > 2 is needed for the exact F-side value. The auxiliary theorems are not covered by the root statement_hash. Block/F-module reading: the F-side code is D with alphabet L as an F-module; the scalar flattening to F-coordinates behaves differently (no separation at e = 2 over F₇ for the n = 4 code). Over F₂ the auxiliary family only gives the saturated separation (2 vs 4)."
+}
