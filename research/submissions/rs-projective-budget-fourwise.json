@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2 — Sharp projective agreement budgets and a four-word Reed–Solomon list bound",
+  "claim": "Let T and D be finite subsets of a field, M = |T|, n = |D|, and w a received word. Write h(i) for the number of agreements of P_i with w on D. All P_i have degree at most d.\n\n1. Suppose M >= 2 and P_i (c i + e) = a i + b as polynomial identities on T, for polynomials a,b,c,e with ae != bc. Then sum h(i) + (d mod (M-2)) <= n + Md, where the remainder modulo zero is d. For M >= 5 take a disjoint injective copy of T and r further points disjoint from both sets, 0 <= r < M-2. On their union there is such a family and a word with d = M-2+r and h(i) = A = M+r for all i. Equality holds and A^2 < nd.\n\n2. Now assume distinct P_i and h(i) >= A > d. Let E be a polynomial nonvanishing on D. Write R(i,j,k,l) = (P_l-P_i)(P_j-P_k)(l-k)(j-i). Assume E divides R(i,j,k,l) - R(k,j,i,l) for all labels. The proof also derives this assumption from P_i (c i + e) congruent to a i + b modulo E with every c i + e coprime to E.\n\nFor all natural numbers 4 <= m <= M, t < m with nt <= mA, put H = m(m-1)(m-2), G = 2t(t-1)(t-2)(2m-t-3) and S = 4t(t-1)(3m-2t-5). Then\n\n    nG + S(mA-nt) + H max(0, m-floor(n/(A-d))) deg E <= 2d H(m-3).\n\nUse natural subtraction throughout. In particular n = 262144, A = 179720, d <= 164846 and 2d <= deg E + 222062 imply M <= 20897396.",
+  "novelty": "The common divisor can be used even when some cross-ratio differences vanish identically. The exceptional fourth labels for a fixed triple form a projective family. A sharp incidence bound controls these exceptions and yields a degree contribution from the other fourth labels. Counting ordered quadruples gives an inequality for each sublist size. We include the equality construction for the incidence bound in the same proof. The four-word step only needs its coarser consequence M(A-d) <= n on each exceptional family of size M.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/1911.01502",
+      "relationship": "Combinatorial list decoding beyond Johnson supplies the broader setting. Here we impose algebraic structure on candidates and allow arbitrary distinct evaluation points."
+    },
+    {
+      "reference": "https://opencryptology.org/2026/680",
+      "relationship": "The open problems motivate the list-size question. The result treats a structured subproblem and leaves the unrestricted question open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1619",
+      "relationship": "Our earlier proof uses one or more coprime moduli and a fractional linear residue rule per modulus. Here one can assume divisibility of the four-word differences directly. Some elementary difference and congruence arguments overlap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3049",
+      "relationship": "Our binary example limits fractional linear representations at given labels. The present result bounds list size under different hypotheses and uses no such example."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/943",
+      "relationship": "Pairwise intersection bounds give a packing argument. Here two hits at a coordinate of a projective family force all but at most one member to hit there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+      "relationship": "Factorial moments over a code are related counting tools. We count ordered quadruples inside an arbitrary sublist and separately control zero differences."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/533",
+      "relationship": "The bilinear grid criterion is related to projective interpolation. Here we also count incidences at exceptional coordinates and account for common polynomial factors."
+    }
+  ],
+  "research_direction": "T5.2 Reed–Solomon list size beyond Johnson under projective incidence and common divisibility conditions",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1911.01502",
+        "title": "Combinatorial list-decoding of Reed-Solomon codes beyond the Johnson radius",
+        "authors": [
+          "Chong Shangguan",
+          "Itzhak Tamo"
+        ],
+        "relationship": "Combinatorial list decoding beyond Johnson supplies the broader setting. Here we impose algebraic structure on candidates and allow arbitrary distinct evaluation points.",
+        "priority_evidence": "arXiv:1911.01502, opening problem and main bounds."
+      },
+      {
+        "reference": "https://opencryptology.org/2026/680",
+        "title": "Open Problems in List Decoding and Correlated Agreement",
+        "authors": [
+          "Gal Arnon",
+          "Dan Boneh",
+          "Giacomo Fenzi"
+        ],
+        "relationship": "The open problems motivate the list-size question. The result treats a structured subproblem and leaves the unrestricted question open.",
+        "priority_evidence": "IACR ePrint 2026/680, list-decoding problems."
+      }
+    ],
+    "discovery_basis": "The starting question was how to charge a common polynomial factor in a four-word count when the polynomial being counted can be zero. An earlier projective incidence argument of the author supplies the exceptional-family step. Both proofs are included over Mathlib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-projective-budget-fourwise.json",
+    "reproduce": "Run pnp check research/submissions/rs-projective-budget-fourwise.json --lean with the pinned verification environment. Inspect ProjectiveRS.projective_and_fourwise."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Zifan Yang (杨子凡, wuqingnoeyu-alt) directed this research and supplied mathematical context. OpenAI Codex assisted with derivations, Lean development, finite checks, prior-art review and drafting. The proof combines the two linked parts and reuses elementary arguments also present in our #1619. It imports no submitted bundle."
+  },
+  "limitations": "The exact remainder and equality examples concern one projective family. The four-word result assumes a common divisor of the specified differences, uses one fixed labelling and requires E to have no roots in D. The numerical cap is conditional and has no claimed sharpness. No general list bound at these parameters, protocol guarantee or enrolled milestone is claimed."
+}
