@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: Reed-Solomon (delta,epsilon) correlated-agreement frontier - vacuity, degree-zero collapse, epsilon cliff",
       "targets": "Function.Embedding Preorder.toLE PartialOrder.toPreorder NNReal.instPartialOrder DivisionRing.toRing Field.toDivisionRing Semiring.toAddCommMonoid CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Semiring.toModule",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2948-b3c18c963835-881d72d04760.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50732189073",
-      "updatedAt": "2026-12-21T06:43:10.618Z",
+      "updatedAt": "2026-12-21T06:43:15.517Z",
       "commentId": 7891933498,
       "githubAuthorId": 139956431,
       "prCreatedAt": "2026-12-20T18:13:22Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T06:43:15.517Z"
     },
     {
       "id": "pr-2946-c738657a2ae4-b68e12ed3810",
