@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM (MAXDEPTH) Measure-and-Reprogram (DFMS19), Fiat-Shamir Soundness, Unruh Quantum Rewinding (p^3), and Tightness",
+  "claim": "Proves a complete, non-asymptotic characterization of Parallel-QROM (`MAXDEPTH`) Measure-and-Reprogram (Don-Fehr-Majenz-Schaffner 2019 Theorem 2 extended to arbitrary adaptive variable-width parallel batches), sharp Parallel-QROM statistical Fiat-Shamir soundness, Unruh quantum rewinding (`p^3 - p/|Y|`) for arbitrary mixed/Stage-1 ensembles with exact sharpness, and unconditional matching parallel-Grover and classical tightness directly in the pinned VCVio@27feb655 / QuantumFoundations@5ecbeec2 batch oracle model (`qromBatchSpec`, `parallelOracleRuntime`; theorem `ParallelQromMeasureReprogramTight.parallel_qrom_maxdepth_measure_reprogram_fiat_shamir_tight`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Universal Pointwise & Uniform-Oracle Quantum Measure-and-Reprogram (DFMS19 Theorem 2): for every `LocalSig.{u, 0}`, interpretation `I`, adaptive `(d, Q)` parallel algorithm `prog`, mixed state `ρ`, output extractor `out`, and predicate `V`, constructs a two-stage simulator `(S₁, commit, S₂)` over `LocalSig.instruments.{0}` preserving both `IsTotalQueryBound d` and `IsPointBound Q` such that both pointwise (`Function.update H₀ x₀ Θ`) and uniform-oracle acceptance probabilities are bounded by `(2Q + 1)^2` times the reprogrammed two-stage probability using `QuantumRuntime.reducedPost`; (2) Sharp Parallel-QROM (`MAXDEPTH`) Statistical Fiat-Shamir Soundness: whenever at most `m` challenges `y ∈ G x` satisfy `V x y z` per commitment `x`, any `(d, Q)` parallel prover succeeds with probability at most `min 1 ((sqrt m + 2 * sqrt (d * Q * m))^2 / |Y|)`; (3) Unruh Quantum Rewinding (`p^3 - p / |Y|`) for Arbitrary Ensembles + Exact Sharpness: for any family of orthogonal projectors `P : Y → Matrix B B ℂ` and any convex ensemble `(w, ψ)` with `‖ψ_i‖^2 <= 1`, the two-distinct-challenge extraction probability is at least `p^3 - p / |Y|`, and for every `p ∈ [0, 1]` there is an explicit witness on `Option Y` with exact acceptance `p` and exact extraction `(1 - 1/|Y|) p^3`; (4) Unconditional Matching Parallel-QROM Grover Tightness + Depth-1 Classical Parallel & Depth-0 Floors: for every nonempty `T ⊆ Y`, `d >= 0`, `k >= 1`, `r = 2d + 1`, constructs an explicit `(r, k, r*k)` parallel Grover algorithm achieving at least `min (1/1024) (min (|X||T|/(1024|Y|)) (r^2 k |T|/(1024|Y|)))`, a depth-1 width-`k` classical parallel algorithm achieving exact `1 - (1 - |T|/|Y|)^k` (`>= min (1/2) (k|T|/(2|Y|))`), and a depth-0 algorithm achieving exact `|T|/|Y|`.",
+  "novelty": "First machine-checked Lean 4 formalization of the DFMS19 Measure-and-Reprogram theorem in the full adaptive variable-width Parallel-QROM (`MAXDEPTH`) model, unified with sharp `O(d * Q * m / |Y|)` Parallel-QROM Fiat-Shamir soundness, Unruh `p^3 - p/|Y|` rewinding for arbitrary mixed/Stage-1 ensembles with exact `(1 - 1/|Y|) p^3` sharpness, and unconditional parallel-Grover/classical tightness in a single baseline-only `VCVio@27feb655` theorem. Key proof techniques: (i) a novel `(2Q + 1) × (2Q + 1)` block-PSD complete-positivity invariant over `Option (Fin Q × Bool)` that proves DFMS19 for arbitrary CP subinstruments, mixed states, adaptive branching, and width-`k` parallel batches in a single batch telescoping step without Choi-Kraus or spectral decompositions; (ii) a spectral-free proof of Unruh's `p^3 - p/|Y|` lemma via quadratic-form convexity + real discriminant inequalities + cubic Jensen (`(p_i - p)^2 (p_i + 2p) >= 0`); and (iii) an unconditional single-marked-element slice-partition parallel Grover analysis that eliminates all side conditions on `|X|, |Y|, |T|, d, k`.",
+  "prior_art": [
+    {
+      "reference": "J. Don, S. Fehr, C. Majenz, C. Schaffner (CRYPTO 2019), 'Security of the Fiat-Shamir Transformation in the Quantum Random-Oracle Model'",
+      "relationship": "Introduced the Measure-and-Reprogram lemma (Theorem 2, factor (2Q+1)^2) for sequential QROM adversaries. Here extended and formalized in Lean 4 for arbitrary adaptive variable-width Parallel-QROM (`MAXDEPTH`, `qromBatchSpec`), mixed states, and arbitrary `LocalSig` CP subinstruments."
+    },
+    {
+      "reference": "D. Unruh (EUROCRYPT 2012), 'Quantum Proofs of Knowledge'",
+      "relationship": "Proved the `p^3 - p/|Y|` quantum rewinding lemma for pure states via spectral analysis. Here formalized without spectral theory for arbitrary convex/Stage-1 ensembles `(w, ψ)`, paired with an explicit `Option Y` witness proving exact `(1 - 1/|Y|) p^3` sharpness for all `p ∈ [0, 1]`."
+    },
+    {
+      "reference": "VCVio@27feb655 (`VCVio/Quantum/Oracle/ParallelFinding.lean`) and prior pq-theory PRs #2387, #2566, #2582, #2776, #2859",
+      "relationship": "VCVio provides `parallelOracleRuntime` and `ParallelFinding`; prior pq-theory PRs established O2H, collision/WOTS/XMSS, and QRPM bounds. None formalized DFMS19 Measure-and-Reprogram, Fiat-Shamir soundness, Unruh `p^3` rewinding with exact sharpness, or unconditional parallel-Grover forging tightness."
+    }
+  ],
+  "research_direction": "Summit T1 parallel QROM (MAXDEPTH) measure-and-reprogram (DFMS19), Fiat-Shamir soundness, Unruh rewinding, and tightness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to formalize the DFMS19 Measure-and-Reprogram theorem, sharp Parallel-QROM Fiat-Shamir soundness, Unruh `p^3` quantum rewinding with exact sharpness, and unconditional parallel-Grover and classical tightness directly in VCVio@27feb655 with zero self-definitions in the public statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-maxdepth-measure-reprogram-fiat-shamir-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-maxdepth-measure-reprogram-fiat-shamir-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromMeasureReprogramTight.parallel_qrom_maxdepth_measure_reprogram_fiat_shamir_tight has statement_hash 67e1a4092d0befc72552bfd4723dd9743b69e60a40feb226ca2a5024411df9f4, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the block-PSD Parallel-QROM DFMS19 Measure-and-Reprogram proof, Parallel-QROM statistical Fiat-Shamir soundness bound, spectral-free Unruh `p^3` rewinding proof and exact `Option Y` sharpness witness, unconditional single-marked-element parallel Grover and classical tightness proofs, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "All four parts hold unconditionally for all finite `[Fintype X] [DecidableEq X] [Fintype Y] [DecidableEq Y] [AddCommGroup Y]`. Part 1 holds for arbitrary `LocalSig.{u, 0}`, mixed states `ρ`, and adaptive variable-width `(d, Q)` programs with factor `(2Q + 1)^2` (matching DFMS19). Part 2 gives the sharp `O(d * Q * m / |Y|)` statistical Fiat-Shamir bound. Part 3 holds for any finite dimension `B`, orthogonal projectors `P`, and convex ensemble `(w, ψ)` with exact sharpness on `Option Y`. Part 4 gives unconditional parallel-Grover, depth-1 classical, and depth-0 tightness for all nonempty `X` and nonempty `T ⊆ Y`."
+}
