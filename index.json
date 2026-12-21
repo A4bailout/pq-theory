@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "T1 product-vector separability exact frontier: x = tensorVec psi chi iff all 2x2 coefficient minors vanish, slice and zero classification",
       "targets": "Quantum.tensorVec WithLp.ofLp AddMonoidWithOne.toNatCast AddCommMonoidWithOne.toAddMonoidWithOne ENNReal.instAddCommMonoidWithOne PiLp.innerProductSpace._proof_1 Quantum.sliceRight HSMul.hSMul WithLp.instSMul Function.hasSMul",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2906-75256fe8050d-43cbb54b3c4e.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50700521672",
-      "updatedAt": "2026-12-21T04:30:43.427Z",
+      "updatedAt": "2026-12-21T04:30:48.274Z",
       "commentId": 7890261160,
       "githubAuthorId": 280329908,
       "prCreatedAt": "2026-12-20T16:24:54Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T04:30:48.274Z"
     },
     {
       "id": "pr-2901-5ce2811533d0-ed06f0522a2f",
