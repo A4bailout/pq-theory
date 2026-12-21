@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: Welch-Berlekamp key equation classified - locator pairs exactly (E, E*f), E vanishing on disagreements, proportional (formal)",
       "targets": "Function.Injective CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Polynomial.natDegree SetLike.instMembership Polynomial.eval MulZeroClass.toZero AddMonoidAlgebra.semiring Distrib.toMul AddMonoidAlgebra.instMul Field",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2977-c0db67d3cfa6-bc354ad94b92.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50746155320",
-      "updatedAt": "2026-12-21T08:58:09.036Z",
+      "updatedAt": "2026-12-21T08:58:14.623Z",
       "commentId": 7892898424,
       "githubAuthorId": 153964677,
       "prCreatedAt": "2026-12-20T19:15:55Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T08:58:14.623Z"
     },
     {
       "id": "pr-2973-bc7fe826ec0c-4e9080962ff7",
