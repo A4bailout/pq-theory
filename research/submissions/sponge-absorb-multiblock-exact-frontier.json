@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact multi-block sponge absorb frontier - closed form and necessity of capacity separation (formal)",
+  "claim": "Contribution.result proves the exact multi-block sponge absorb frontier in both directions, root statement written only in baseline constants (List.foldl, List.foldr, List.range, Nat XOR; core Lean, no imports, no dependencies, helper definitions only in the proof). (1) Closed form: for every capacity mask h and capacity update g there is a mask m depending only on block count and initial capacity such that absorbing any block list l from (r,c) under the capacity-separated affine step (s,x) -> (s.1 ^^^ x ^^^ h s.2, g s.2) ends exactly at (r ^^^ xorFold l ^^^ m l.length c, iterate g l.length c): final capacity depends only on initial capacity and number of blocks, never rate or block values; equal-length messages are indistinguishable in capacity and equal-length equal-XOR messages give identical final states. (2) Converse frontier: if capacity after one absorb is independent of initial rate for every rate, capacity and block, then some g has (f (r,c)).2 = g c for all r,c - capacity output cannot depend on rate input. Capacity-trajectory message-independence holds exactly at the separated frontier, no wider.",
+  "novelty": "Checked 2026-12-20 against credited submissions on pq-theory research (654 credited, head 92cc667d) and open PRs: queries sponge absorb frontier / capacity separated / absorb list / sponge mask / multi block absorb / sponge capacity independent all returned no open claim. Nearest credited record sponge-absorb-order-commutativity-frontier classifies two-block absorb commutativity; it states no n-block closed form, no capacity-trajectory mask formula, and no necessity of capacity separation from rate-independence. This is a fresh claim with a baseline-only root statement; the earlier same-root attempt PR #1916 was rejected before merit review for referencing candidate definitions in its statement, which this statement avoids entirely.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research/research/submissions/sponge-absorb-order-commutativity-frontier.json",
+      "relationship": "Credited T2.5 record classifying two-block absorb commutativity (capacity-separated affine) and associativity (identity); this bundle extends the frontier to arbitrary block lists with an exact closed form and proves capacity separation necessary from rate-independence, neither stated there."
+    },
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, Keccak sponge function family (sponge absorb/squeeze construction)",
+      "relationship": "Classical sponge construction whose absorb step XORs a rate block into the rate part before the permutation; the frontier analysed here is exactly the failure mode where the permutation does not diffuse rate into capacity."
+    }
+  ],
+  "research_direction": "T2.5: exact sponge absorb operator algebra and multi-block capacity-trajectory frontier for sponge distinguishers",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Prior-art search 2026-12-20: credited pq-theory research submissions screened for sponge/absorb/capacity frontier records; six open-PR synonym queries empty; slug absent from research. Duplicate check repeated immediately before PR.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/tree/research/research/submissions/sponge-absorb-order-commutativity-frontier.json",
+        "title": "Summit T2.5: exact sponge absorb block-order frontier",
+        "authors": [
+          "pq-theory credited contributor"
+        ],
+        "relationship": "Credited two-block classification whose separated-affine frontier this result extends to n blocks with closed form and converse.",
+        "priority_evidence": "Merged on research branch before this contribution."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-absorb-multiblock-exact-frontier.json",
+    "reproduce": "With pq-theory config main 413e89ca and pnp.fun tools at protocol/clientCommit da044c0f7b80e61da5d03305fd5391083ab82a94, run pnp format on both JSON files then pnp check research/submissions/sponge-absorb-multiblock-exact-frontier.json. Local Lean 4.36.0 core-only compile clean, axioms [propext, Quot.sound]; triviality probe 0/7 fixed tactics close either statement part."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6dAC2c42183a51D6423F79e0c755CDa211247752",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Designed the exact multi-block absorb closed form and converse capacity-separation frontier with a baseline-only root statement, proved both in core Lean, ran duplicate and triviality checks. Proof and record authored by Muse Spark (Meta AI) in the Muse harness for Zuhri."
+  },
+  "limitations": "Operator-algebra theorem only: state modelled as (rate, capacity) naturals with XOR absorb and arbitrary permutation functions; no claim about Keccak-f[1600] itself, which diffuses rate into capacity and therefore sits strictly outside the separated frontier. The closed form characterises the failure mode exactly; it is not a distinguisher against a real sponge permutation, nor a trail-weight bound."
+}
