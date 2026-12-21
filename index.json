@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1: Merkle-Damgard collision finder exact frontier - extraction for all compression functions iff length encoding injective (formal)",
       "targets": "MerkleDamgard.hash MerkleDamgard.collisionFinder Function.Injective",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2862-c4d25ff5a3f6-a935d4998dfc.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50732189073",
-      "updatedAt": "2026-12-21T06:16:14.463Z",
+      "updatedAt": "2026-12-21T06:16:20.679Z",
       "commentId": 7901239290,
       "githubAuthorId": 283079285,
       "prCreatedAt": "2026-12-20T14:44:44Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T06:16:20.679Z"
     },
     {
       "id": "pr-2940-099f1ff695f8-964821eea3da",
