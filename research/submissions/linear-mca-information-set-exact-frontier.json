@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: linear-code MCA information-set bound exact frontier, one extra bad seed, saturation and strict-improvement iff (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity / mutual correlated agreement): for every linear code C of length n over a finite field F and radius delta>=0 with delta*n < dist(C), writing m=floor(delta*n) and d=dist(C), the pinned ArkLib@08dd9464 affine-line MCA error CoreDefinitions.mcaError (AffineLineGenerator F) C delta is at least min(min(m+1,d-1),|F|)/|F|, improving the pinned information-set lower bound ProximityGap.linear_mcaError_ge_information_set, which gives only min(m/|F|,1). The construction plants r=min(min(m+1,d-1),|F|) distinct bad challenges on an information-set complement: each planted challenge agrees with the zero codeword on the complement plus its own coordinate, a set of size n-r+1 >= n-m >= (1-delta)n, while the second row is nonzero there and projection injectivity on the information set keeps it outside the projected code. Exact frontiers in the same statement: the improved bound equals 1 iff |F|<=m+1 and |F|<=d-1, in which case the MCA error itself is exactly 1; and the improved bound strictly exceeds the pinned bound min(m/|F|,1) iff m<|F| and m+2<=d. The root statement references only pinned ArkLib baseline declarations (mcaError, AffineLineGenerator, LinearCode, Code.dist), with no custom definitions and no match or if-let.",
+  "novelty": "New exact frontier for the pinned ArkLib information-set MCA lower bound: upstream proves mcaError >= min(floor(delta*n)/|F|,1) for linear codes below the relative distance, but the agreement set in its construction has one spare coordinate, so one extra bad seed can always be planted up to the distance cap d-1 and the field cap |F|. This theorem proves the improved bound min(min(m+1,d-1),|F|)/|F| for every linear code, classifies exactly when it saturates at 1 (forcing mcaError=1) and exactly when it strictly improves the pinned bound. Closest prior work is distinguished in prior_art: the upstream bound itself, caError/mcaError quantization and degree/radius frontiers, and zero-code amplification price different quantities or codes; none states the improved general linear-code lower bound or its saturation/improvement iff.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ProximityGap.linear_mcaError_ge_information_set: affine-line mcaError of a linear code at delta*n<dist is at least min(floor(delta*n)/|F|,1)",
+      "relationship": "Upstream bound improved here by one bad seed: the agreement set has size n-r+1, so r=min(min(m+1,d-1),|F|) challenges can be planted instead of min(m,|F|). This theorem also adds the exact saturation iff (bound=1, forcing mcaError=1) and strict-improvement iff over the upstream expression, neither stated upstream."
+    },
+    {
+      "reference": "pq-theory open PR #2438: exact quantization and saturation frontier of pinned ArkLib caError, zero or at least 1/|S|, equals 1 iff non-joint stack",
+      "relationship": "Prices caError quantization/saturation for arbitrary generators and codes. Here the quantity is a lower bound on affine-line mcaError for linear codes below the distance, with the improvement, saturation and strict-improvement frontiers in (m,d,|F|); no caError statement is made."
+    },
+    {
+      "reference": "pq-theory closed PR #2290: exact degree and radius frontier of pinned ArkLib mcaError, degree monotone, line at zero code exactly 1/|F|",
+      "relationship": "Degree monotonicity and the zero-code line value at delta*n<1. This result is for every linear code at every radius below the relative distance and improves the general information-set lower bound; the zero code is only the extreme case d=n of the distance cap."
+    },
+    {
+      "reference": "pq-theory closed PR #2356: zero-code MCA error equals zero-evading error at radius 0, exact amplification min(floor(nd),n-1)+1",
+      "relationship": "Zero code only, arbitrary generator, upper amplification over the zero-evading error. Here the code is an arbitrary linear code, the generator is the affine line, and the statement is a lower bound with distance cap d-1 plus saturation/improvement iff; no zero-evading quantity appears."
+    },
+    {
+      "reference": "pq-theory credited PR #2164: exact frontier of ArkLib affineMcaError and scalarMcaError, vanish iff no exceptional candidate",
+      "relationship": "Vanishing/quantization of affine and scalar combiner MCA errors. Different quantity and direction: a positive lower bound on line MCA error for linear codes below the distance, exact in (m,d,|F|), not a vanishing classification."
+    }
+  ],
+  "research_direction": "Summit T5 linear-code affine-line MCA information-set lower bound exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Observed that in the pinned ArkLib information-set construction the agreement set insert x D^c has size n-r+1 while the radius only needs n-m, so one extra bad seed fits whenever r<=m+1, subject to the information-set complement cap d-1 and the field cap |F|. Prior-art check 2026-12-20: credited ledger (1041 entries) and bricks index grep for information set, linear_mcaError, mcaError_ge give 0 hits (mcaError hits are credited #2141/#2164 combiner frontiers); GitHub pq-theory search for linear_mcaError_ge_information_set, information-set MCA, linear_mca_information_set_exact_frontier and information-set-mca gives 0; screened neighbours: caError quantization #2438 open, mcaError degree/radius #2290 closed, zero-code amplification #2356 closed, correlated-midpoint #2515 open (different threshold), curve MCA #2486/#2309 open."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/linear-mca-information-set-exact-frontier.json",
+    "reproduce": "Check Contribution.linear_mca_information_set_exact_frontier in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally against ArkLib@08dd9464 InformationSetLowerBound module and its pinned dependency closure compiled from the pinned commits (exit 0); #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide, bv_decide or decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the spare agreement coordinate in the pinned ArkLib information-set MCA construction, derived the one-extra-bad-seed improved lower bound with distance and field caps, proved its exact saturation and strict-improvement frontiers, and formalised all parts in Lean."
+  },
+  "limitations": "Lower bound only, for affine-line MCA of linear codes at radius delta*n<dist(C); it does not determine mcaError exactly in general, and when d-1<=m or |F|<=m it coincides with the pinned bound (classified exactly by the strict-improvement iff). The distance cap d-1 is the information-set complement size and is not claimed optimal for every code."
+}
