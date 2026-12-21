@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi differential-uniformity exact frontier - DDT square-sum equals quadruple count, APN minimum iff uniformity 2 (formal)",
+  "claim": "Contribution.keccak_chi_ddt_quadruple_apn_exact_frontier proves the exact square-sum frontier of the difference distribution table (DDT) governing Keccak chi differential trails: for f on a finite exponent-2 group A (the chi row is |A|=32), with DDT(a,b)=#{x: f(x+a)+f(x)=b}, the DDT square-sum over all a,b equals the quadruple count Q=#{ (x,y,z): f x+f y+f z+f(x+y+z)=0 }, via the bijection (a,b,x,y) -> (x,y,x+a) on equal-derivative pairs. Moreover Q+2|A| >= 3|A|^2, i.e. Q >= 3|A|^2-2|A|, with equality iff f is APN: every DDT(a,b) with a!=0 is at most 2. Uniformity 2 is the minimum possible because no DDT entry with a!=0 equals 1 (the derivative is invariant under x -> x+a, so nonempty fibres contain a distinct pair), and each nonzero row square-sum is at least 2|A| with equality iff that row is APN. For the chi row this gives an exact two-sided gauge: its known uniformity 8 forces Q strictly above the APN floor 3*32^2-64=3008, and Q measures total differential clustering across all trails. Lean 4.36.0, axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Checked 2026-12-21 against open and closed pq-theory PRs by keyword (DDT square, APN characterization, quadruple differential, differential uniformity APN minimum, fourth moment Walsh APN, chi APN) plus local contrib-pq-theory slugs: no competing PR states the DDT square-sum = quadruple-count identity or the APN-minimum equality characterization. Nearest prior work computes chi-specific values (differential uniformity = 8, #14 open; full DDT spectrum, #583 closed) or APN for a different S-box (Xoodoo chi layer, #1642 closed); none gives the exact identity linking total DDT clustering to the quadruple count, the universal floor 3|A|^2-2|A|, or the iff APN attainment. The equal-derivative-pair bijection and the no-entry-equals-1 row argument are the mechanisms here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/14",
+      "relationship": "Open: exact Keccak chi-row differential uniformity = 8, the maximum DDT entry. Here the whole DDT square-sum is identified with the quadruple count and bounded below with APN iff attainment; no maximum-entry value is claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/583",
+      "relationship": "Closed: exact Keccak chi-row DDT spectrum census. A finite census of entry values; here a structural identity and exact minimum frontier for arbitrary f on an exponent-2 group, with chi as the |A|=32 instance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1642",
+      "relationship": "Closed: Xoodoo chi layer APN frontier with differential count. Different S-box and a count formula; here the APN property itself is characterized exactly as attainment of the DDT square-sum / quadruple-count floor."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Almost_perfect_nonlinear",
+      "relationship": "Background definition of APN functions and differential uniformity 2; this formalizes the exact square-sum/quadruple characterization of APN attainment."
+    }
+  ],
+  "research_direction": "T2 Keccak differential trails: chi DDT square-sum / quadruple count exact frontier and APN minimum",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step, whose row DDT governs differential trail weights on the T2 ladder.",
+        "priority_evidence": "Published as FIPS 202 in 2015."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Almost_perfect_nonlinear",
+        "title": "Almost perfect nonlinear",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "APN / differential-uniformity background for the equality case.",
+        "priority_evidence": "Standard reference summary of Nyberg's APN notion."
+      }
+    ],
+    "discovery_basis": "DDT(a,b)^2 counts pairs (x,y) with equal derivative at shift a; summing over a,b counts triples (a,x,y) with f(x+a)+f(x)=f(y+a)+f(y), which bijects to quadruples (x,y,x+a) with f x+f y+f(x+a)+f(x+y+(x+a))=0. For a!=0 no DDT entry is 1 by x -> x+a invariance, so each row square-sum is at least twice the row sum |A|, equality iff all entries are 0 or 2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-ddt-quadruple-apn-exact-frontier.json",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/keccak-chi-ddt-quadruple-apn-exact-frontier.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89",
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The theorem is for an arbitrary function f on a finite exponent-2 group; the Keccak chi row enters as the |A|=32 instance, and its concrete uniformity value 8 is not re-derived here. The frontier characterizes total DDT clustering (square-sum / quadruple count) and APN attainment exactly, but does not by itself bound any single multi-round trail weight; combining it with theta branch-number and wide-trail arguments is left to the T2 ladder. No claim about APN existence in even dimension."
+}
