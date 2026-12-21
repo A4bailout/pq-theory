@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: RS tensor batching one step past at radius one, every number of variables M: exact maximum s^M - (s-2)^(M-1)(s-n) (#352's open)",
+  "claim": "Selected theorem RSTensorAll.result (Lean 4.36.0, Mathlib only, no dependency; axioms propext, Classical.choice, Quot.sound; statement uses only Mathlib constants, pp.all 17.1 KB). Setting of credited #352 at radius t = 1: Reed-Solomon codewords of degree < k on a domain D of n points of a field F, 2^M words u_b (b in {0,1}^M) batched as sum_b (prod_i z_i^{b_i}) u_b, seeds z in S^M; a seed is close if the batched word agrees with a codeword off at most one point; no joint fit means no single point off which every u_b agrees with a codeword. One step past k + 3t <= n is k = n - 2. (1) Upper bound, every field and domain, k + 2 <= n, |S| = s >= n, every M >= 1: a family without joint fit has at most s^M - (s - 2)^(M-1) (s - n) close seeds. (2) Attainment at k = n - 2 for every M >= 1, n >= 3, s >= n + 1, over every field with a primitive (s - 2)-th root of unity w and some g with (-g)^(s-2) != 1: there are D (|D| = n), S (|S| = s) and words with no joint fit and exactly that many close seeds. (3) Such fields exist for every n, s (prime fields p = 1 mod (s - 2), p > s). Hence the exact maximum over seed sets of size s is s^M - (s-2)^(M-1)(s-n), for every number of variables. #352 proves s^M - (s - n)^M and leaves the exact value for larger S open; #1243's refined bound s^M - (s-2)(s-n)^(M-1) is strictly larger for M >= 3, n >= 3, s > n, so it is not attained there. M = 1 gives the line count n, M = 2 gives (n + 2)s - 2n (the case of our open PR #2934, here re-derived without #1243). Proof of (1) (new). Slice in the first variable: a slice whose words jointly fit has at most s^(M-1) close seeds, any other at most the (M-1)-variable bound. If three slices in the first variable and two in the second are full, their error sets are pairwise distinct (two full slices with one error set give a joint fit), each double slice fits off two distinct points and hence is a codeword (two polynomials of degree < n - 2 agreeing on n - 2 points coincide), and affine interpolation in each variable gives a joint fit. So, after exchanging the first two variables if needed, at most two slices are full: B_M = 2 s^(M-1) + (s - 2) B_(M-1). For M = 1, two close seeds with one error point give a joint fit, so B_1 = n. Construction (2): words supported on the domain points 0 and 1 with batched word lam (1 - z_0) prod_{i>0} z_i 1_{0} + z_0 prod_{i>0} (1 - z_i) 1_{1}, lam = g^(1-m); D = {0, 1} and 1/(1 - w^j), 1 <= j <= n - 2; S = {0, 1} and y/(1 + y), y in g H, H the (s - 2)-th roots of unity. The s^M - (s-2)^M seeds with a coordinate in {0, 1} are close (error at 0 or 1); for each other domain point x the coefficient ratio must equal a fixed rho_x in H, which fixes the first coordinate from the others: (s - 2)^(M-1) seeds per point, all distinct.",
+  "novelty": "#352's limitations leave the exact one-step-past tensor value open for larger S (exhaustive t = 1, M = 2 data over F_5). Our credited #1243 gives a refined plane bound without claiming it sharp, and our open #2934 settles M = 2 only, through #1243. This record settles radius one for every number of variables M: a new self-contained upper bound (slice recursion with the two-axis full-slice lemma), strictly below #1243's bound for M >= 3, and a matching family for every M (two-point-supported words with a multiplicative torus action on the seed coordinates), all formal in Lean with no dependency.",
+  "limitations": "Radius t = 1 only; one step past means k = n - 2 (the upper bound holds for every k <= n - 2, but for k <= n - 3 the smaller credited #143 threshold s^M - (s - 2)^M applies). Square grids S^M; heterogeneous sides are not treated. Attainment needs s >= n + 1 and a field with a primitive (s - 2)-th root of unity (prime fields p = 1 mod (s - 2) are given); over a prescribed field or for a prescribed seed set the maximum can be smaller (for S = F_5, n = 4, M = 2 it is 21 < 22). For M = 2 the value coincides with our open PR #2934; this record does not depend on it. Radius t >= 2 is not treated. Hamming correlated agreement over Mathlib polynomials; no mutual form, no protocol soundness, not ArkLib.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds for Reed-Solomon tensor batching one step past the line condition.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/352 (research/submissions/rs-tensor-batching-one-step-past.json, credited)",
+      "relationship": "Source of the setting, of the bound s^M - (s - L)^M one step past and of the open question (exact value for larger S). Not a dependency: the proof here is self-contained."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1243 (research/submissions/rs-tensor-heterogeneous-grid-bound-not-attained.json, credited, ours)",
+      "relationship": "Refined plane-slicing bound s^M - (s-2)(s-n)^(M-1) at t = 1; not claimed sharp. This record shows it is not attained for M >= 3 and gives the exact value. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2934 (open, ours)",
+      "relationship": "Exact value (n + 2)s - 2n for M = 2 through #1243. This record covers every M with a different, self-contained upper-bound proof; it agrees with #2934 at M = 2 and does not depend on it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/143",
+      "relationship": "Credited. Tensor threshold s^M - (s - t - 1)^M under k + 3t <= n; the one-step-past regime here is beyond it. Not a dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/352",
+        "title": "Reed-Solomon tensor batching one step past k + 3t <= n (PR #352)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the open exact-value question settled here at radius one for every number of variables.",
+        "priority_evidence": "Credited and merged into the research branch before this record."
+      }
+    ],
+    "discovery_basis": "At k = n - 2 and t = 1 a slice of the grid can be entirely close only by jointly fitting, and full slices in two different directions force codewords on their intersections. Counting full slices along the better of two axes gives the recursion B_M = 2 s^(M-1) + (s - 2) B_(M-1) with B_1 = n. The plane family of #2934 extends by multiplying the two coefficients by products over the extra variables and rescaling one of them by a power of g so that every ratio stays in the torus H; a script over F_7 and F_13 (M = 1..4) confirmed the counts before the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-tensor-radius-one-every-dimension-exact.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-tensor-radius-one-every-dimension-exact.json --lean, or submit a claim for hosted Lean. Selected theorem: RSTensorAll.result (no dependency)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the slice recursion and the two-axis full-slice lemma for the upper bound, extended the extremal family to every number of variables, and proved everything in Lean from Mathlib alone. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
