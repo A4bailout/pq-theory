@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact VCVio Merkle treeLog length frontier - bound attained iff inputs and non-root labels present, full spectrum (formal)",
+  "claim": "For every node hash, skeleton, partial labelled tree, leaf inputs and externally supplied root, the pinned VCVio MerkleTreeHashing.treeLog query log has length exactly 2*leafCount-1 iff every leaf input is present and every non-root node label is present; the root label itself is not required, since it is supplied externally and treeLog only matches the two child roots. Moreover the length spectrum is exact: for every skeleton, root and k, some partial tree and leaf inputs give treeLog length k iff k <= 2*leafCount-1, so every length below the vertex bound is attained and none above it.",
+  "novelty": "Upstream pinned VCVio proves only the one-sided bound length_treeLog_le (at most one query-log entry per vertex). No existing work characterizes when that bound is attained or which lengths occur. The equality frontier has a sharp root dichotomy: a missing root label does not block attainment, while any missing leaf input or non-root label does; and the spectrum part shows the bound is the exact maximum with no gaps below it. This is the query-log size frontier for labelled Merkle openings in the T1 leanXMSS/QROM territory, where treeLog enumerates the prescribed hash checks of a partial tree.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio MerkleTreeHashing.length_treeLog_le (LabelledPath)",
+      "relationship": "One-sided vertex bound only; does not state the equality condition or the length spectrum proved here."
+    },
+    {
+      "reference": "Open pq-theory PR #2595 (Merkle recovery half-preimage frontier)",
+      "relationship": "Recovery/half-preimage support for pinned VCVio Merkle trees; does not state treeLog length equality or spectrum."
+    },
+    {
+      "reference": "Closed pq-theory PR #2422 (ordered Merkle resolvers) and #2343 (level-Merkle tweak locality)",
+      "relationship": "Resolver selection and tweak locality families; neither characterizes the labelled treeLog query-log length."
+    },
+    {
+      "reference": "Closed pq-theory PR #2508 (SHA-256 round/sigma, merit rejected as post-quantum-signatures territory)",
+      "relationship": "Disclosed: this submission is a different family in T1 Merkle territory, not a hash-round result."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS/QROM Merkle labelled openings: exact query-log length frontier of pinned VCVio MerkleTreeHashing.treeLog",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-20: pq-theory PR search treeLog/readPath/pathLog 0 hits, slug 0, theorem name merkle_tree_log_length_exact_frontier 0, own open theory PRs 0, cap=1 slot free after #2508 merit rejection (SHA-256 family abandoned as sibling-track territory). Pinned VCVio@27feb655 LabelledPath.lean and IndexedBinaryTree Basic/Lemmas verified byte-identical to local copies by git blob sha. Assembled proof compiled locally against verbatim pinned definitions with Lean 4.36.0 --trust=0, axioms [propext, Classical.choice, Quot.sound], triviality grind 0/2 components."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-merkle-tree-log-length-exact-frontier.json",
+    "reproduce": "Lean 4.36.0 against pinned VCVio@27feb655: assemble import VCVio.CryptoFoundations.MerkleTree.LabelledPath + artifact source and run lean --trust=0; axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF337D2e8d58CfE71DaAc88bD0cB440b717Dd0bd5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the exact equality condition with the root-label dichotomy and the full length spectrum for pinned VCVio treeLog, and proved both by skeleton induction."
+  },
+  "limitations": "Characterizes only the length of the pinned treeLog query log, not its entries, pathLog subset relation, or any security bound. The root label is externally supplied, so attainment does not require it to be present in the partial tree."
+}
