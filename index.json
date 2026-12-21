@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T1.4: phase diagonal exact frontier, identity and exponent-2 dichotomy, 0 hypotheses",
       "targets": "SubNegMonoid.toAddMonoid AddGroup.toSubNegMonoid AddCommGroup.toAddGroup Semiring.toMonoid Quantum.Database Quantum.phaseDiagonal AddChar.instDecidableEq InvolutiveStar.toStar StarAddMonoid.toInvolutiveStar AddCommMonoid.toAddMonoid",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2839-57e2b69d1f96-034284a6580f.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50700521672",
-      "updatedAt": "2026-12-21T02:29:16.536Z",
+      "updatedAt": "2026-12-21T02:29:20.802Z",
       "commentId": 7898729567,
       "githubAuthorId": 283517229,
       "prCreatedAt": "2026-12-20T13:54:50Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T02:29:20.802Z"
     },
     {
       "id": "pr-2876-22284db8f4af-de5d8ee93b51",
