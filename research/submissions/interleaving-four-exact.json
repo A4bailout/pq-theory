@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact mutual correlated agreement under row-wise interleaving for every two-coefficient generator over the four-element field",
+  "claim": "InterleaveFour.exact_four uses ArkLib definitions throughout. Let F have four elements. Let C be any F-module code of finite length over any F-module alphabet, κ any nonempty finite row index and δ any real number. For each pair U of interleaved words there is one pair V of base words such that every coefficient vector g in F² satisfying IsMCA for U also satisfies it for V at the same radius. The first clause uses the identity generator to quantify over all g simultaneously, including zero. In particular, for every G : Generator S (Fin 2) F with any SampleableType S, mcaError G (C^⋈κ) δ = mcaError G C δ. There is no restriction on the number of seeds, the number of distinct directions or the multiplicities.",
+  "novelty": "There are five projective directions, one more than the bound in the submodule avoidance lemma. Take one large witness set for each active direction. Project onto that set modulo the projected code. Each resulting pair of residue maps lies along the prescribed direction. If their common-zero kernels cover the row functional space, choose v and w that vanish only at zero and infinity respectively. The line v−kw must visit each remaining kernel once, giving a permutation p of the three units. In the quotient for p(k), the four columns L(v), R(v), L(w), R(w) are proportional to (p(k)k, k, p(k), 1).\n\nWhen the products p(k)k are distinct, the outer columns realize all five directions by reassigning the witness sets. Otherwise all products equal a unit a. Choose e outside the three possible roots of 1+e p(k)+k. For columns A,B,C,D in that order the pair (A+C+(e/a)B, D+eC+B) has the required ratio in every quotient, using p(k)³=1. This proves the simultaneous event inclusion before any probability comparison.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2368",
+      "relationship": "Closest equality. Its statement and two-functional construction use ZMod 2 and three directions. Here five directions require a different construction over an arbitrary field of order four. The final probability comparison follows the same ArkLib pattern."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2807",
+      "relationship": "The open submission at 03c1a68e gives strict gain for even q ≥ 8 and identifies q = 4 as unresolved. Its finite search over particular codes does not settle all module codes. The proof here does not assume its claimed result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2535",
+      "relationship": "Credited strict gain for odd q with two coefficients. Its construction and conclusion are separate from the order-four equality."
+    }
+  ],
+  "research_direction": "T5 • Determine when interleaving preserves the mutual correlated agreement error beyond the field-size bound on the seed space.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2026/891",
+        "title": "Interleaving Stability for Mutual Correlated Agreement and Curve Decodability",
+        "authors": [
+          "Sunghyeon Jo"
+        ],
+        "relationship": "Theorem 4.2 and the question about preservation for larger seed spaces motivate the result. We treat every generator with two output coefficients over the four-element field.",
+        "priority_evidence": "IACR ePrint 2026/891, also cited as Jo26 in the pinned ArkLib module."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean",
+        "title": "ArkLib mutual correlated agreement under row-wise interleaving",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Provides the reverse inequality and the seed-count-limited equality. The proof uses Code.goodRowFunctionals_eq_top_iff, Code.mem_goodRowFunctionals_iff and the row projection lemmas imported here.",
+        "priority_evidence": "Commit 08dd9464 is pinned in the track verifier."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2368",
+        "title": "Exact row-wise interleaving for two-coefficient binary generators",
+        "authors": [
+          "misaka-eth"
+        ],
+        "relationship": "The binary equality and event proof motivate the four-element case. No binary hypothesis is present here and the binary theorem is not used as a dependency.",
+        "priority_evidence": "Credited as pr-2368-8243a52d8a84-8ec07e0f0333."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2807",
+        "title": "Strict gain for even fields with at least eight elements",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "The discussion of the order-four exception motivated a direct construction in the five projected quotients.",
+        "priority_evidence": "Public PR at revision 03c1a68e726ced9b5908567d32202e2d06bf1b0c, open when checked on 20 December 2026."
+      }
+    ],
+    "discovery_basis": "Checked the pinned ArkLib transfer proofs, pnp bricks for interleaving, the credited and open T5 lists, and public searches for mutual correlated agreement, interleaving and q=4. The closest binary equality is specialized to ZMod 2. The odd and larger even examples concern different orders. No claim of exhaustive literature coverage."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/interleaving-four-exact.json",
+    "reproduce": "Run pnp check research/submissions/interleaving-four-exact.json --lean with the pinned theory verifier. The root is InterleaveFour.exact_four."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "Codex",
+      "effort": "persistent"
+    },
+    "contributions": "With Codex, developed the five-quotient construction and unit-permutation argument, proved simultaneous event transfer and error equality in Lean, and independently checked the two-dimensional scalar configurations over GF(4)."
+  },
+  "limitations": "The generator has exactly two output coefficients and the field has order four. The result requires nonempty finite rows for equality. The base pair can change the witnessing coordinate set for a given direction. It need not come from a single common row functional. This gives no general characterization for three or more output coefficients."
+}
