@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: scalar extension of a Reed-Solomon code is the Reed-Solomon code over the extension field - exact code identification",
       "targets": "Semifield.toCommSemiring Field.toSemifield CommSemiring.toSemiring CodingTheory.ExtensionFieldPresentation Function.Embedding CodingTheory.extensionCode SetLike.coe Pi.addCommMonoid Semiring.toAddCommMonoid Pi.Function.module",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2841-8e1026a50ab1-a261fc6846b9.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50697875166",
-      "updatedAt": "2026-12-21T01:08:01.557Z",
+      "updatedAt": "2026-12-21T01:08:06.685Z",
       "commentId": 7888094004,
       "githubAuthorId": 279929159,
       "prCreatedAt": "2026-12-20T14:03:50Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T01:08:06.685Z"
     },
     {
       "id": "pr-2842-0ee78bbddb61-fb161f867cd8",
