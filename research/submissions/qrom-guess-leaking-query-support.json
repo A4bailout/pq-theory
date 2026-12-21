@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: QROM guessing of H on a finset T when the queries reach T: sqrt Pr <= sqrt(|Y|^-|T|) + 2 sqrt(q * query mass on T)",
+  "claim": "Proves `QromLeakyGuess.qrom_guess_leaking_support` over pinned VCVio (`qromSpec`, `qromEvalDistMap`, `additiveOracleRuntime`, `QuantumRuntime.indexMass`, `QuantumComp.IsQueryBound`, `QuantumComp.Lossless`; no self-defined notion in the statement). X, Y finite, Y an additive group, H : X -> Y uniform, x any adaptive lossless quantum program with at most q calls to the additive QROM oracle, started from any substate rho, whose leaf p yields guesses gy t p for t in a finset T; the calls may query T in superposition. Then Pr[forall t in T, gy t p = H t]^(1/2) <= (tr rho / |Y|^|T|)^(1/2) + 2 (q * w)^(1/2), where w = |X->Y|^-1 * sum_H sum_{t in T} indexMass_H(t) is the H-average of the total query mass on T (upstream coherent-index mass of the query-input projector over the run against H). q = 0 gives #1400's value, vanishing mass on T gives #1405's; beating |Y|^-|T| by a constant needs mass Omega(1/q) on T. Proof: (C1, hybrid) upstream square-root hybrid (ePrint 2025/2166 Lemma 5.7) plus Cauchy-Schwarz over calls against H zeroed on T (oracle-difference Kraus weight <= 4 times the input weight on T = upstream `indexMass`); (C2, ideal) against the zeroed oracle the run is invariant under translating H on T, so the guess succeeds with probability exactly tr rho/|Y|^|T|; (C3) Minkowski in L2 over H.",
+  "novelty": "Credited #1405 treats only programs whose every call stays inside S disjoint from T and names 'programs whose query support reaches T' as not treated; credited #1400 is zero-query only. Credited #131 (T1.4 partial-table concentration over the VCVio compressed oracle) is a worst-case bound by query count, sum_{j<=q} C(n,j)(m-1)^j/m^n: it reaches 1 once q >= |T| and never recovers #1405's exact |Y|^-|T| for programs querying heavily outside T. This record prices the leak by the query mass on T (any q-query lossless program, calls anywhere), interpolating #1405 (w = 0, any q) and the trivial bound, via `qromEvalDistMap`/`indexMass`; #131 is complementary, not superseded. Upstream VCVio has the square-root hybrid but no guessing/O2H statement beyond the zero-query `qromEvalDistMap_guess_zero`. Credited O2H/reprogramming records (#575, #1391, #324, #37/#78/#239) are about hidden points, not output-level guessing on a queried set. #2118 (closed, uncredited) is a scalar model taking 2 sqrt(w) as a hypothesis; here the bound is derived from the quantum oracle semantics. Search 2026-12-17 20:4xZ (pq-theory titles/bodies: guess, O2H, query mass, QueriesWithin, T1.4): no other record states it.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1405 (T1.4, QueriesWithin guessing, credited)",
+      "relationship": "Exact |Y|^-|T| when every call stays inside S disjoint from T; its translation argument is reused in the zeroed-oracle world (C2). Its 'query support reaching T' limitation is what this record closes."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1400 (T1.4, zero-query s-point guessing, credited)",
+      "relationship": "The q = 0 case; this record adds the positive-budget query-mass correction."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #131 (T1.4, Lord-Bogdanoff, partial-table concentration, credited)",
+      "relationship": "Worst-case bound by query count over the VCVio compressed oracle, sum_{j<=q} C(n,j)(m-1)^j/m^n (sharp). Complementary: this record prices the leak by query mass on T and recovers #1405 at w = 0 for every q."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #575, #1391, #324, #37, #78, #239 (O2H / reprogramming, credited)",
+      "relationship": "Hidden-point O2H and reprogramming lemmas (Kraus bound adapted from #239/#78); none bounds output-level guessing on a queried set by query mass."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2118 (closed, scalar O2H query-weight model)",
+      "relationship": "Takes 2 sqrt(w) as a model hypothesis without a quantum formalism; here it is derived for real QROM programs."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio, VCVio.Quantum.Comp.Hybrid / HybridIndex (ePrint 2025/2166 Lemma 5.7)",
+      "relationship": "Upstream engine (square-root hybrid) and the `indexMass` notion in the statement; upstream states no guessing bound."
+    },
+    {
+      "reference": "Ambainis, Hamburg, Unruh, Quantum security proofs using semi-classical oracles, CRYPTO 2019 (ePrint 2018/904)",
+      "relationship": "O2H: oracles differing on a set are distinguishable only through query weight there; this is its output-level guessing consequence over the pinned QROM model."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable QROM library: guessing bounds for programs whose query support reaches the guessed set",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Known O2H technique (AHU19; ePrint 2025/2166 Lemma 5.7) applied to output-level guessing of H on a queried finset; the L2 (Minkowski) averaging with upstream index masses and the zeroed-oracle translation step are new here.",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum security proofs using semi-classical oracles",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh"
+        ],
+        "relationship": "One-way-to-hiding; the hybrid step here is of this type.",
+        "priority_evidence": "CRYPTO 2019 (IACR ePrint 2018/904)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Alessandro Chiesa",
+          "Zijing Di",
+          "Zihan Hu",
+          "Yuxi Zheng"
+        ],
+        "relationship": "Lemma 5.7: the square-root hybrid, formalized upstream in VCVio and used as the engine of C1.",
+        "priority_evidence": "IACR ePrint 2025/2166; cited in the pinned VCVio Hybrid.lean docstrings."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-guess-leaking-query-support.json",
+    "reproduce": "Run `pnp check research/submissions/qrom-guess-leaking-query-support.json --lean` (Policy v7, Lean 4.36.0; imports VCVio.Quantum.Oracle.Model, .Comp.Hybrid, .Comp.HybridIndex, .Comp.Potential; no dependencies). Artifact comments stripped and proof-only lemmas renamed for size; statement unchanged."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "AI coding agent (Claude) run by the PR author, the contributor of record: designed the zeroed-oracle hybrid and the L2 averaging and wrote the Lean 4 proof; translation argument after #1405, Kraus bound after #239/#78."
+  },
+  "limitations": "Upper bound only; no lower bound is formalized. w is measured on the run against the real H and averaged over H, not bounded by the program's description. The factors 2 and q are those of the generic hybrid; a per-call analysis may improve q*w to a sum of per-call square roots. Lossless programs; all-points-correct event only. The vanishing-mass specialization to #1405 is stated informally."
+}
