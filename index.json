@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: exact saturation frontier of ArkLib random-linear pstar, uniform iff a factor is uniform (formal)",
       "targets": "CodingTheory.RandomLinearInternal.pstar DivInvMonoid.toDiv",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2933-cf2c10929ba5-e54fcfa85816.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50712404914",
-      "updatedAt": "2026-12-21T05:48:27.172Z",
+      "updatedAt": "2026-12-21T05:48:32.227Z",
       "commentId": 7899952061,
       "githubAuthorId": 280330806,
       "prCreatedAt": "2026-12-20T17:42:04Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T05:48:32.227Z"
     },
     {
       "id": "pr-2931-4ae7dce561e3-4c87f80d0520",
