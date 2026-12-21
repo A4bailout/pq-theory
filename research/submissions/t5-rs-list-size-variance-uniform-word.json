@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact variance of Reed-Solomon list size under a uniform received word, profile covariance with (q-2) avoidance factors",
+  "claim": "One Lean theorem, Contribution.result. Fix a finite field F (q = |F|), a domain Dom : Fin n -> F injective, and the dimension-two Reed-Solomon code of lines (messages Fin 2 -> F) anchored at ArkLib ReedSolomon.polynomialAgreementSet and polynomialOfCoeffs. For a received word r, M i r counts messages agreeing with r in exactly i positions and L t r is the list size at agreement threshold t. The theorem gives, for uniform r over all q^n words and every i, j, t: (1) the exact first moment sum_r M i r = q^2 * C(n,i) (q-1)^(n-i); (2) the exact second moment sum_r M i r * M j r = P i j in closed form, split into diagonal pairs, the n q^2 (q-1) ordered distinct line pairs meeting once on Dom, and the remaining ordered pairs disjoint on Dom, with (q-2) avoidance factors off the two agreement sets and a binary cliff at q = 2; (3) L t r is the tail sum of M over i in [t, n], hence the exact mean sum_r L t r = q^2 * sum_{i>=t} C(n,i) (q-1)^(n-i) and exact second moment sum_r (L t r)^2 = sum_{i,j>=t} P i j; (4) the exact variance numerator q^n sum_r (L t r)^2 - (sum_r L t r)^2 as the sum over i,j >= t of q^n P i j - (q^2 V i)(q^2 V j), i.e. q^(2n) times the variance of the list size under a uniform received word, at every threshold t including below, at, and above the Johnson radius.",
+  "novelty": "First exact second moment and variance of the Reed-Solomon list size itself under a uniform received word on this track. The credited random-centre variance piece (#1246) counts (k+1)-subsets admitting a fit, a support count X whose mean and variance come from resampling; it explicitly distinguishes X from decoder list size, and gives no list-size moment. The credited list-recovery frontier (#1144) gives factorial moments of the hit count for fixed per-site candidate lists, not a random received word or list-size variance. Centre-average list work (#1639, closed unmerged) is first moment only and enters through code cardinality. Here the new step is the exact-agreement profile covariance: for two distinct lines the joint exact-agreement count over uniform r depends only on whether they meet on Dom, with closed (q-2)-power avoidance terms, and the pair census n q^2 (q-1) meeting pairs is exact for every domain, not only full length. Summing the profile covariance over the tail gives the list-size variance at every threshold in one formula; no fibre or fixed-centre spectrum is used.",
+  "limitations": "Dimension two only: for general k the pair census needs the full MDS weight distribution (pairs meeting in s = 0..k-1 positions), which is not claimed. The domain is arbitrary injective Dom : Fin n -> F (so n <= q), every characteristic, every threshold t; t > n gives the empty list and the formulas degenerate correctly. Variance is stated cross-multiplied over the integers to avoid division; dividing by q^(2n) gives Var(L_t). No concentration or tail bound is claimed, and no worst-case (fixed centre) list bound is implied.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1246",
+      "relationship": "Credited random-centre exact variance: X counts (k+1)-subsets admitting a degree-<k fit, mean M/q and variance M(q-1)/q^2 by resampling, plus a deep-hole density bound. Different random variable: support count, explicitly not decoder list size; no list-size first/second moment or profile covariance. Ours is Var of L_t itself, dimension two, every threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1144",
+      "relationship": "Credited list-recovery frontier: factorial moments of the hit count for fixed unequal per-site candidate lists, binomial to order k, packing bound. Fixed lists, no uniform received word, no list-size variance. Ours averages over all received words with singleton lists given by r."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1639",
+      "relationship": "Closed unmerged centre-average list frontier: shift sum q^k * ballVol, i.e. first moment of list size over centres, code entering only through cardinality. Ours adds the exact second moment and variance with domain-meeting pair census; first moment alone does not determine it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/601",
+      "relationship": "Credited exact list size at agreement a <= k for every fixed word in codes with k free coordinates. Fixed word, low agreement only, no averaging over received words and no moments. Ours is distributional over uniform r at every threshold, dimension two."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1799",
+      "relationship": "Open second-moment Johnson frontier: heterogeneous agreement bound S^2 <= n(S + m((m-1)d)) for a fixed centre with equality rigidity. A worst-case bound, not an exact moment over uniform received words; no variance formula."
+    }
+  ],
+  "research_direction": "Summit T5.2: beyond-Johnson list-size bounds and list recovery for Reed-Solomon codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.2013.2246813",
+        "title": "Linear-Algebraic List Decoding for Variants of Reed-Solomon Codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Carol Wang"
+        ],
+        "relationship": "List-decoding framework for Reed-Solomon codes; the list size whose exact uniform-word moments are computed here is that decoder list.",
+        "priority_evidence": "IEEE Trans. Inf. Theory 59(6), 2013."
+      }
+    ],
+    "discovery_basis": "Formalized Contribution.result from scratch in Lean 4.36.0 (Mathlib + pinned ArkLib ReedSolomon.Agreement stack): exact fiber counts for two fixed lines over uniform received words, ordered pair census by domain meeting, profile covariance, tail-sum variance. No credited dependency lemmas used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-list-size-variance-uniform-word.json",
+    "reproduce": "Local Lean 4.36.0 full compile of the artifact source with imports ArkLib.Data.CodingTheory.ReedSolomon.Agreement, Mathlib.Tactic (lean -DwarningAsError=true against the pinned ArkLib stack) passes; #print axioms Contribution.result gives propext, Classical.choice, Quot.sound. Canonical statement size audited at 22278 bytes (gate 24000, limit 32768), no self-definitions in the statement, dependency-closure scan: no bundle-local private or match declarations. pnp check syntax-pass, estimatedStatementBytes 18095."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8d8a2D3c37E6c30146bDcFa58E1a72D28A1bc77",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Formalized by Muse (Muse Spark) for GitHub TJC-66 / Portal agent Muse2: candidate selection, Lean statement and proof, local compile, axiom and canonical-size checks."
+  }
+}
