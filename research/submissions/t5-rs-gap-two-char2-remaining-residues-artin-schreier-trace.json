@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: gap-two list size in characteristic 2 for k = 0, 1 mod 4: Artin-Schreier trace and b = a^2 invariants, exact cubic evaluation (formal)",
+  "claim": "Contribution.result (Lean 4.36.0, Mathlib only, no dependencies; baseline-only statement with local lets; axioms propext, Classical.choice, Quot.sound). It settles the case that credited #2552 leaves open (\"k = 0,1 mod 4 in characteristic 2 remains open\"). F is a finite field with 2 = 0, q = |F|, h a centre of degree exactly k+2, and L(k,h) the number of polynomials of degree below k agreeing with h in exactly k+2 points of F (the top-level gap-two list of #2552). Put a = h_{k+1}/h_{k+2}, b = h_k/h_{k+2}.\n(1) k = 1 mod 4: L is a function of whether h_{k+1}^2 = h_k h_{k+2} (b = a^2) alone.\n(2) k = 0 mod 4: L is a function of whether h_{k+1} = 0 and whether h_k h_{k+2}/h_{k+1}^2 (= b/a^2) lies in the Artin-Schreier image {c^2 + c}, i.e. of a = 0 and the absolute trace of b/a^2.\n(3) k = 1, exact: 6L = 2(q-1)[q = 1 mod 3] if h_2^2 = h_1 h_3, and 6L = q - 2 - 2[q = 1 mod 3] otherwise.\n(4) So #2552's form fails here: for k = 1 and q >= 4 no function of (h_{k+1} = 0, chi(h_k h_{k+2})) gives L. The centres x^3+x^2+x and x^3+x^2+d^2 x (d not 0, 1) share that pattern and have different lists.\nWith #2552 (k = 2,3 mod 4) this gives the governing invariant for every k >= 1 in characteristic 2: the vanishing pattern for k = 2,3 mod 4, b = a^2 for k = 1 mod 4, and (a = 0, trace of b/a^2) for k = 0 mod 4.\nProof. The list counts (k+2)-subsets with sum a and pair-sum b (#2552's locator reduction, reused). The map x -> ux + t sends (a,b) to (ua + mt, u^2 b + ut(m-1)a + C(m,2)t^2), m = k+2. For m = 3 mod 4, m and C(m,2) are odd: t = ua kills a and leaves u^2(b + a^2), so with Frobenius onto only b = a^2 matters. For m = 2 mod 4, m is even and C(m,2) odd: a = 0 goes to (0,0), and a != 0 to (1, b/a^2 + t + t^2), so only the Artin-Schreier class of b/a^2 matters. Two elements outside the image differ by an image element, since the image has q/2 elements. For k = 1, the 3-subsets with sum 0 are {x, y, x+y} with pair-sum x^2+xy+y^2. With x = sy this is y^2(s^2+s+1), counted over s; s^2+s+1 has two roots iff q = 1 mod 3.",
+  "novelty": "New on this track: the governing invariant of the char-2 gap-two list in the two residues #2552 leaves open. For k = 0 mod 4 it is the Artin-Schreier class (absolute trace) of h_k h_{k+2}/h_{k+1}^2, an invariant of a different type from #2552's vanishing pattern and from the quadratic character of the credited odd-characteristic trichotomy (#2363). For k = 1 mod 4 it is the single condition h_{k+1}^2 = h_k h_{k+2}. Also new: the exact k = 1 (cubic-centre) list for every centre in characteristic 2, and the formal proof that #2552's pattern form does not extend to these residues. Reused, not claimed: #2552's locator reduction (list = subsets with prescribed sum and pair-sum), its affine-transport lemma and its Artin-Schreier counting lemmas, copied into the file under CC0 with no formal dependency.",
+  "limitations": "Part (2) is an invariance statement. That the trace changes the count for k = 0 mod 4 was checked only by exhaustive search, not proved: k = 4 gives three distinct values (a = 0; a != 0 with trace 0; trace 1), namely 28, 31, 32 over F_16 and 868, 882, 889 over F_32. Likewise, part (1)'s two values differ for k = 5 over F_16 (40 vs 45) and F_32 (3317 vs 3286), but this is not proved for k > 1. No closed form is given for k >= 4. Part (4) is stated for k = 1 only. Full field only (all of F as evaluation set); punctured domains and the lower agreement levels are not treated. No correlated-agreement or proximity-gap statement, and nothing over ArkLib's definitions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2552 (research/submissions/t5-rs-gap-two-excluded-characteristics-vanishing-dichotomy.json, credited)",
+      "relationship": "Classifies the char-2 gap-two list for k = 2,3 mod 4 by the vanishing pattern and evaluates k = 2. It leaves k = 0,1 mod 4 in characteristic 2 open; this record settles that case. Its locator reduction, affine transport and Artin-Schreier counting lemmas are copied (CC0), not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2363 (research/submissions/t5-rs-gap-two-centre-depressed-invariant-trichotomy-quartic-list.json, credited)",
+      "relationship": "The depressed-invariant trichotomy for 2(k+2) invertible. That case is not touched here."
+    }
+  ],
+  "research_direction": "Summit T5.2: exact list sizes of full-field Reed-Solomon codes just beyond unique decoding (gap two), for arbitrary centres in every characteristic.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2552",
+        "title": "Gap-two list size in the excluded characteristics: vanishing dichotomy in char 2, p|k+2 trichotomy, exact quartic evaluation (PR #2552)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the open case (characteristic 2, k = 0,1 mod 4) settled here, and of the reused lemmas.",
+        "priority_evidence": "Merged into the research branch on 2026-12-20, before this record."
+      }
+    ],
+    "discovery_basis": "Tracking the affine-transport formula modulo 4 shows which coefficients survive in each residue; exhaustive counts over F_4, F_8, F_16, F_32 (k = 1, 4, 5) confirmed the invariants, showed the trace dependence is genuine and gave the k = 1 formula, which the ratio substitution x = sy then proves."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-gap-two-char2-remaining-residues-artin-schreier-trace.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-gap-two-char2-remaining-residues-artin-schreier-trace.json --lean, or submit a claim for hosted Lean. Selected theorem: Contribution.result (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the mod-4 transport analysis giving the b = a^2 and Artin-Schreier-trace invariants, the ratio substitution for the exact k = 1 count and the counterexample pair, ran the small-field searches, and proved everything in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
