@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: exact polynomial gcd frontier over every field: Bezout, monic uniqueness, coprime iff, Euclid, lcm, common roots",
       "targets": "lambda ite",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2661-8bf2a79d41a4-51609d0ffd95.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50746155320",
-      "updatedAt": "2026-12-21T08:53:38.571Z",
+      "updatedAt": "2026-12-21T08:53:47.282Z",
       "commentId": 7905359996,
       "githubAuthorId": 158763048,
       "prCreatedAt": "2026-12-20T04:31:03Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T08:53:47.282Z"
     },
     {
       "id": "pr-2981-e5f8cba905fc-d6fb396df08a",
