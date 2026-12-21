@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: ArkLib affine-line MCA error epsMca exact frontier: vanishes iff code is top, quantization gap 1/|F|, saturation iff a pair bad at every seed",
       "targets": "CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Semiring.toAddCommMonoid Semiring.toModule ProximityGap.epsMca ENNReal.instZero Top.top Submodule.instTop Pi.addCommMonoid Pi.Function.module ENNReal.instLE Inv.inv",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2876-22284db8f4af-de5d8ee93b51.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50700521672",
-      "updatedAt": "2026-12-21T02:34:07.413Z",
+      "updatedAt": "2026-12-21T02:34:12.115Z",
       "commentId": 7888959785,
       "githubAuthorId": 280226651,
       "prCreatedAt": "2026-12-20T15:01:43Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T02:34:12.115Z"
     },
     {
       "id": "pr-2875-5732c8ccf3cd-4e78002625ee",
