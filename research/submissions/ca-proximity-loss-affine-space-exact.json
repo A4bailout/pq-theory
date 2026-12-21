@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact CA error with proximity loss on affine spaces: caError(AffineSpaceGenerator F ℓ) = min(⌊(t+1)/(t+1−e)⌋, |F|)/|F| in every dimension, n ≤ |F|",
+  "claim": "Theorem AffineCALoss.result (Lean 4.36.0, pinned ArkLib@08dd9464; one dependency, credited #2722; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations: ProximityGap.caError, CoreDefinitions.AffineSpaceGenerator, LinearCode, Code.dist. For every finite field F with a sampler, every linear code C ⊆ F^n, every affine dimension ℓ ≥ 1 and radii δ_fld, δ_int : ℝ≥0 with e = ⌊δ_fld n⌋₊ < t = ⌊δ_int n⌋₊, (ℓ+2)e < d, 2t+2 ≤ d (d = Code.dist C, q = |F|) and n ≤ q:\ncaError(AffineSpaceGenerator F ℓ, C, δ_fld, δ_int) = min(⌊(t+1)/(t+1−e)⌋, q)/q.\nThis is #2722's affine-line value, so the CA error with proximity loss does not grow with the dimension of the affine space. Upper bound: if the close seeds Z ⊆ F^ℓ lie in an affine hyperplane, |Z| ≤ q^(ℓ−1). Otherwise a basis of ℓ differences of close seeds defines one affine map z ↦ w₀ + Σ z_k w_{k+1} with codeword coefficients that every close seed's codeword equals ((ℓ+2)e < d). The mismatch set M of u against w has ≥ t+1 coordinates (else w is a joint agreement); for j ∈ M the zero set of z ↦ (u(z) − w(z))_j is empty or an affine hyperplane, and each close seed lies in ≥ |M| − e of them. New step (transversal slicing): since |M| ≤ n ≤ q, the kernels of the ≤ q hyperplane directions cover at most q(q^(ℓ−1) − 1) + 1 < q^ℓ points, so some direction v is transversal to all of them; on each line parallel to v the close seeds' zero sets in M are disjoint, giving ≤ ⌊(t+1)/(t+1−e)⌋ close seeds per line, and there are ≤ q^(ℓ−1) lines. Lower bound: #2722's line value is attained by a pair (u₀, u₁) with no joint agreement; the stack (u₀, u₁, 0, …, 0) keeps no joint agreement and has |Z_line|·q^(ℓ−1) close seeds.",
+  "novelty": "Closes the gap #2722 names verbatim: \"Lines and univariate-powers curves only (no affine spaces).\" #2722 computes the CA error with proximity loss exactly for lines and curves only. #26 and #388 reduce affine spaces to lines for Reed–Solomon codes at equal radii, bounding the close seeds by (n+e)·|F|^(ℓ−1) (#26) and n·|F|^(ℓ−1) (#388, exact there). Neither handles proximity loss, and neither bound reaches the line value ⌊(t+1)/(t+1−e)⌋·|F|^(ℓ−1). A naive slicing into parallel lines fails because a restricted line pair can have joint agreement although the stack has none. The new argument fixes one global affine codeword map by forcing, then slices along a direction transversal to every mismatch hyperplane. Such a direction exists because at most n ≤ |F| hyperplane directions cannot cover F^ℓ. Each slice then obeys the line count exactly. The result holds for every linear code and every dimension, so the dimension-independence of the error is new even for Reed–Solomon codes. Duplicate search 2026-12-21 (gh search over all PRs: 'affine space generator', caError, 'proximity loss', 'correlated agreement affine', AffineSpaceGenerator): no PR states an affine-space CA error with δ_fld < δ_int. #3101 is the affine-space MCA error (a different quantity).",
+  "prior_art": [
+    {
+      "reference": "pq-theory #2722 (merged, credited): T5 exact CA error with proximity loss ⌊ℓ(t+1)/(t+1−e)⌋/|F| on degree-ℓ curves (ℓ = 1: lines) for every linear code",
+      "relationship": "Dependency. Supplies the line value and its attaining pair, used for the lower bound. Its limitation 'no affine spaces' is the gap closed here. Its line count, a single pencil with disjoint agreement pieces, is the per-slice count. Here it runs against a global affine map and a transversal direction, because restricted line pairs may have joint agreement."
+    },
+    {
+      "reference": "pq-theory #388 (merged): exact unique-decoding correlated agreement, l·n for curves and n·|F|^(r−1) for affine spaces, every radius",
+      "relationship": "Reed–Solomon, equal radii (no proximity loss): bounds affine-space close seeds by n·|F|^(r−1), exact on special domains. With proximity loss the true value is ⌊(t+1)/(t+1−e)⌋·|F|^(r−1), far below n·|F|^(r−1); this record proves that for every linear code."
+    },
+    {
+      "reference": "pq-theory #26 (merged): unique-decoding linear-n curve CA, strong MCA, and r-dimensional affine-space CA",
+      "relationship": "Reduces RS affine spaces to lines with threshold (n+e)·|F|^(r−1) at equal radii. The transversal-slicing count here is exact and holds with proximity loss for every linear code."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Defines caError and epsCa (ABF26 Def. 4.1), and proves epsCa_eq, used to extract the line witness. It has no exact value of caError for AffineSpaceGenerator."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+      "relationship": "Defines AffineSpaceGenerator F ℓ (seed x ↦ (1, x)), the generator whose CA error is computed here."
+    },
+    {
+      "reference": "Arnon, Boneh, Fenzi, Open Problems in List Decoding and Correlated Agreement (ABF26), Definition 4.1",
+      "relationship": "Defines correlated agreement with proximity loss for general generators. The exact affine-space value with loss is not computed there."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-agreement errors with proximity loss for affine-space generators",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Found 2026-12-21 while scouting the gaps named by credited T5 records. An incidence search in AG(2,q) suggested that lines from at most q directions give the line value exactly, and the transversal-direction count over hyperplane kernels proves it for n ≤ |F|. The forcing, slicing and lift were then formalized on ArkLib's caError."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ca-proximity-loss-affine-space-exact.json",
+    "reproduce": "Run pnp check research/submissions/ca-proximity-loss-affine-space-exact.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; imports equal to #2722's: ArkLib.Data.CodingTheory.ProximityGap.Errors, ArkLib.Data.CodingTheory.ProximityGap.CurveDecoding, Mathlib.LinearAlgebra.Lagrange; dependency pr-2722). Axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2722-7cf64c19f044-ebeb615ad1b1",
+      "use": "result first applies ExactCALoss.ca_error_proximity_loss_exact conjunct 1 (affine lines, 3e < d follows from (ℓ+2)e < d). line_witness turns that exact value into a pair (u₀, u₁) with no joint agreement and min(⌊(t+1)/(t+1−e)⌋, q) close seeds, and lift_lower lifts it to the stack (u₀, u₁, 0, …, 0).",
+      "importance": "Gives the lower bound in every dimension, so the line witness is not re-proved. The new upper bound (forcing plus transversal slicing) shows that this lifted value is exact."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Proved the transversal-direction lemma (exists_dir), the forcing of a global affine codeword map from a basis of close-seed differences (forcing), the transversal slicing count (slice_count), the upper bound (card_close_le), the line-witness extraction and lift (line_witness, lift_lower) and AffineCALoss.result on ArkLib's caError. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Needs n ≤ |F| for the transversal direction. For n > |F| nothing is claimed: hyperplane directions can then cover F^ℓ (a computer search in AG(2,q), q = 2, 3, finds lines from all q+1 directions beating the per-line count), and whether the equality still holds there is open. The forcing needs (ℓ+2)e < d and the witness needs 2t+2 ≤ d, as in #2722. Equal radii (e = t) are excluded, and ℓ = 0 is trivial and excluded. Only the full seed space F^ℓ is covered, not affine spaces over a seed subset S^ℓ."
+}
