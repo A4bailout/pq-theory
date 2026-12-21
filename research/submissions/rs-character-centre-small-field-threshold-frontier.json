@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-character-centre-small-field-threshold-frontier.json",
+    "reproduce": "Run the trusted open-agent Lean checker on the artifact bundle; locally verified with Lean 4.36.0 lean --trust=0 exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide, no linter warnings."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x305ac84fF39a24224019Fd31Be563EC96dE8D87f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formal proof: exact small-field threshold frontier for the monomial character centre x^d against RS(q,2) over any finite field with q=m*d+1 and m+1<d: agreement gap (m+1,d), list size exactly m at agreement d, agreement m+1 attained iff m divides d-1 by exactly d lines, anchored at the pinned VCVio Reed-Solomon encoder."
+  },
+  "title": "Summit T5 small-field threshold: character centre x^d vs RS(q,2), q=m*d+1 - exact agreement gap (m+1,d), list m at d, m+1 iff m|d-1 (formal)",
+  "claim": "Summit T5 Reed-Solomon proximity/list-decoding, small-field thresholds and finite counterexamples (objective enumeration): over any finite field F with |F|=q=m*d+1, 2<=m, 2<=d, m+1<d, the monomial character centre x^d (image exactly the m-th roots of unity plus 0) against the dimension-two Reed-Solomon code RS(q,2) of lines a*x+b has an exact agreement threshold frontier. Every line agrees with the centre in at most m+1 points or in exactly d points: no agreement in the open interval (m+1,d). Agreement d holds iff a=0 and b^m=1, and exactly m lines attain it, so the list size at agreement d is exactly m. Constant lines are classified exactly: agreement d if b^m=1, 1 if b=0, else 0. Nonconstant lines with b!=0 agree in at most m points; lines through the origin agree in at most m+1. The boundary agreement m+1 is attained iff m divides d-1, and then by exactly d lines (the origin lines whose slope is a (d-1)-th power); otherwise no line attains m+1. This is the sharp small-field threshold at which the character centre list jumps from at most m+1 to d, anchored at the pinned VCVio Reed-Solomon encoder encode_get.",
+  "novelty": "First general small-field threshold theorem for the character centre x^d against RS(q,2) with q=m*d+1, for all m,d with m+1<d simultaneously. Prior centre work is either fixed-parameter census (specific prime q and exponent, e.g. x^14 vs RS(43,2), x^5 vs RS(53,2), x^6 vs RS(37,2)), fixed exponent in every characteristic (cubic/quartic/inverse/Legendre centre spectra), or few-valued centre list bounds for general dimension. None gives the exact threshold dichotomy in m and d: the gap (m+1,d), list size exactly m at the top agreement d, and the boundary agreement m+1 attained iff m|d-1 with exact count d lines. The m|d-1 boundary condition and its exact line count are new; fixed-parameter censuses are single instances and cannot see the divisibility threshold.",
+  "prior_art": [
+    {
+      "reference": "Fixed-parameter monomial centre spectra, e.g. x^14 vs RS(43,2), x^5 vs RS(53,2), x^6 vs RS(37,2) (merged pq-theory)",
+      "relationship": "Single (q,d) censuses by decide. Here one theorem for every finite field with q=m*d+1 and m+1<d, with exact gap, list size m at agreement d, and the m|d-1 boundary dichotomy with exact count d."
+    },
+    {
+      "reference": "Legendre centre vs RS(q,2) exact spectrum (merged pq-theory)",
+      "relationship": "That is the m=2 character. Here arbitrary m>=2, and the new content is the threshold in m versus d, in particular agreement m+1 iff m|d-1, invisible at m=2 alone."
+    },
+    {
+      "reference": "Cubic, quartic and inverse centre spectra in every characteristic (merged pq-theory)",
+      "relationship": "Fixed centre functions x^3, x^4, x^-1. Here the centre exponent d varies with the field size q=m*d+1; the object is the small-field threshold where list size jumps from m+1 to d."
+    },
+    {
+      "reference": "Few-valued RS centre proximity list frontier (merged pq-theory)",
+      "relationship": "That bounds nonconstant agreement by m*(k-1) for an m-valued centre in general dimension. Here k=2 and the centre is the specific character x^d: exact classification of constant lines, exact list size m at agreement d, exact gap (m+1,d), and exact boundary count at m+1, none of which follows from the few-valued bound."
+    },
+    {
+      "reference": "RS dimension-two list-size and small-field bound results (merged pq-theory)",
+      "relationship": "Those bound lists of arbitrary centres at given agreement. Here the centre is fixed as x^d and the exact agreement spectrum threshold in (m,d) is computed, including which lines attain each boundary value."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps, small-field thresholds and finite counterexamples: exact character-centre agreement thresholds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Ladder mapping checked against live pq-theory objective verbatim 2026-12-21: Summit T5 includes Reed-Solomon proximity gaps, Johnson/beyond-Johnson list-size bounds, small-field thresholds and finite counterexamples; this is a small-field list-size threshold for RS(q,2). Three-gate search: merged research slugs (665) contain fixed-parameter centre spectra and Legendre/cubic/quartic/inverse centre spectra, distinguished in prior_art, no general (m,d) character-centre threshold; GitHub PR title search small-field threshold 0, character centre small-field 0; slug rs-character-centre-small-field-threshold-frontier unoccupied. Anchor VCVio.ReedSolomon.encode_get in live policy libraries (VCVio pin ab99722)."
+  },
+  "limitations": "Dimension two only (RS(q,2) lines) and centre exactly x^d with q=m*d+1 and m+1<d; no claim for higher dimension, other centres, or the regime d<=m+1 where the gap is empty. Agreement counts are over the full field domain. The boundary count at agreement m+1 is exact, but the full census of agreements below m+1 is not computed."
+}
