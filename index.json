@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T5: Reed-Solomon Helly common-agreement frontier exact: no common agreement coordinate has a witness of at most t+2 codewords (formal)",
       "targets": "CommSemiring.toSemiring CommRing.toCommSemiring Polynomial.eval Polynomial lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2869-679cb9e25d0c-66efbe381b8a.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50700521672",
-      "updatedAt": "2026-12-21T02:18:28.388Z",
+      "updatedAt": "2026-12-21T02:18:32.770Z",
       "commentId": 7888832125,
       "githubAuthorId": 280404402,
       "prCreatedAt": "2026-12-20T14:52:53Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T02:18:32.770Z"
     },
     {
       "id": "pr-2874-a58f94d58589-1796fad06d89",
