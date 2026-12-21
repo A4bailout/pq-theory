@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Five constant-term labels determine the sharp common projective modulus of a binary Reed–Solomon list",
+  "claim": "Let r = 2^k with k >= 0 and let F be a field of size 8r in characteristic two. On D = F minus zero take w(x) = x^(-2r). Let S consist of all polynomials of degree at most 2r agreeing with w at least 4r-1 times on D.\n\nFor any set T of at least five distinct labels, choose v(a) in S with v(a)(0) = a for each a in T. Let E,A,B,G,J be polynomials over F. Suppose gcd(E,AJ-BG) = 1 and\n  E divides v(a)(Ga+J) - (Aa+B)\nfor every a in T. Then E divides X^r, including multiplicities. This is attained with E = X^r and the identity map.\n\nMore precisely, S has 2(8r-1) elements. Each nonzero a has the pair p(a), p(a)+a^2 X^(2r), with scores 4r-1 and 4r, respectively. The first has degree at most 2r-1 and is congruent to a modulo X^r. For every U contained in D of size 7r the very same S consists exactly of the polynomials of degree at most 2r with nonzero constant term agreeing on at least 3r positions of U. At this threshold 7r(2r-r) < (3r)^2 < 7r(2r).",
+  "novelty": "The proposed increment is the sharp upper obstruction on E for any choice of branches with the prescribed labels. It complements the sufficient condition in #1619. The list persists at fixed ratios even though a Johnson calculation subtracting r from the degree would predict a constant bound. Five labels already force the entire common modulus to divide X^r.\n\nEach selected P satisfies P^2 + a^2 X^(2r) P = a^2 + X^(4r-1). Eliminating P gives a quartic in a whose cubic coefficient is X^(2r)(AJ-BG). Coefficient detection at five points first gives E dividing X^(2r). The same identity then works modulo E^2, giving the multiplicity bound without assuming squarefreeness. The basic trace construction, the full-score family and the saturation argument have precedents.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/pdf/2610.15815#page=7",
+      "relationship": "Proposition 2.1 relates the saturated binary square-root list to BCH words. Reversing our polynomials connects the two settings. Our question concerns common projective residues of representatives after reversal."
+    },
+    {
+      "reference": "https://arxiv.org/pdf/2611.07607#page=7",
+      "relationship": "Section 2 discusses trace and hyperplane constructions. The large family and the exponent gap that yields its easy congruence have classical antecedents."
+    },
+    {
+      "reference": "https://opencryptology.org/2026/2424.pdf",
+      "relationship": "Related binary trace families and agreement counts. Our question fixes the labels to be constant coefficients and asks which common moduli can realize them by a single fractional linear map."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1619",
+      "relationship": "Our projective-residue list bound assumes sufficient total modulus degree. Here the natural labels realize degree r and cannot realize any higher degree even on five distinct labels. At n=7r, d=2r and A=3r, its required total degree exceeds 3r."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1908",
+      "relationship": "Our force_space lemma gives a route to saturation after reversing P. The orbit count does not give the obstruction to a common projective representation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2639",
+      "relationship": "Our exact_hits implies full-domain saturation after reversal when the constant term is nonzero. The puncturing implication is included to specify which list has the obstruction. We claim no separate credit for that implication."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1951",
+      "relationship": "Our earlier work on inverse Frobenius words counts score layers on additive domains. We reuse elementary root-counting arguments. The present proof works directly with the prescribed inverse-power word."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1952",
+      "relationship": "Our earlier work counts hyperplane challenge witnesses. The elementary double-root and root-count helpers overlap with this and our other previous submissions."
+    }
+  ],
+  "research_direction": "Summit T5 — Beyond-Johnson Reed–Solomon lists with varying projective residues",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/pdf/2610.15815#page=7",
+        "title": "Superpolynomial Lists for Reed-Solomon Codes over Binary Extension Fields",
+        "authors": [
+          "Minshen Zhu"
+        ],
+        "relationship": "Proposition 2.1 relates the saturated binary square-root list to BCH words. Reversing our polynomials connects the two settings. Our question concerns common projective residues of representatives after reversal.",
+        "priority_evidence": "arXiv:2610.15815, Proposition 2.1."
+      },
+      {
+        "reference": "https://arxiv.org/pdf/2611.07607#page=7",
+        "title": "Combinatorial limitations of list-decoding Reed-Solomon codes",
+        "authors": [
+          "Omar Alrabiah",
+          "Rohan Goyal",
+          "Venkatesan Guruswami"
+        ],
+        "relationship": "Section 2 discusses trace and hyperplane constructions. The large family and the exponent gap that yields its easy congruence have classical antecedents.",
+        "priority_evidence": "arXiv:2611.07607, Section 2."
+      },
+      {
+        "reference": "https://opencryptology.org/2026/2424.pdf",
+        "title": "Counterexamples to Beyond-Johnson Proximity Gaps over Binary Fields",
+        "authors": [
+          "Quang Dao",
+          "Scott Duke Kominers",
+          "Justin Thaler",
+          "Kai Zhe Zheng"
+        ],
+        "relationship": "Related binary trace families and agreement counts. Our question fixes the labels to be constant coefficients and asks which common moduli can realize them by a single fractional linear map.",
+        "priority_evidence": "IACR ePrint 2026/2424, Theorem 4.7 and Appendix A.2."
+      }
+    ],
+    "discovery_basis": "We studied how much modulus degree the reversed binary trace family can support when each word is labelled by its constant term. The proof is self-contained over Mathlib. Our earlier related submissions and shared supporting arguments are acknowledged in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-binary-five-label-precision.json",
+    "reproduce": "With the pinned client and v7 verifier, run pnp check research/submissions/rs-binary-five-label-precision.json --lean. Inspect BinaryFiber.binary_fibres and the supporting lemma BinaryFiber.precision."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Zifan Yang (杨子凡, wuqingnoeyu-alt) directed this research and supplied mathematical context. OpenAI Codex assisted with mathematical arguments, Lean development, finite checks, prior-art review and writing. The author acknowledges shared supporting proofs with #1908, #1951, #1952 and #2639."
+  },
+  "limitations": "The word, degree, field family and labels are fixed. The implication concerns the constant-term labels and a single fractional linear map with determinant coprime to E. Arbitrary relabellings are outside the theorem. The punctured-list equivalence requires nonzero constant term. We make no formal assertion here about the least possible number of labels. The example lies outside the hypotheses of #1619. No universal list bound, protocol parameter, priority guarantee or enrolled milestone is claimed."
+}
