@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: char-2 additive centre x^4+x vs RS(q,3) exact spectrum {0,1,2,4} (never 3) and full census (formal)",
+  "claim": "Selected theorem Contribution.result. For every finite field F of characteristic two with q = |F|, consider the additive centre x*x*x*x+x (= x^4+x) against the full-length dimension-three Reed-Solomon code, with agreement counted by ArkLib's Code.agree. The theorem proves the exact census of quadratics c+x*(b+a*x) (= a*x^2+b*x+c) by agreement with the centre, in multiplied form: 24*N_4 = q(q-1)(q-2), 4*N_2 = q(q-1)(q+2) and 3*N_1 = q(q*q+2), where N_k is the Nat.card of the parameter triples (a,b,c) agreeing with the centre in exactly k positions; in particular agreement 4 occurs iff q > 2, with list size q(q-1)(q-2)/24 at agreement 4. It also proves the codeword spectrum: every codeword of ArkLib's pinned ReedSolomon.code over the full domain (Function.Embedding.refl F) at dimension 3 agrees with the centre in a number of positions in {0,1,2,4}, never 3 and never more than 4, because the root set of x^4+x = a*x^2+b*x+c is an affine subspace over F_2 (the sum of three roots is a root). The parametrized spectrum and the remaining census value 8*N_0 = q(q-1)(3q+2) follow from these conjuncts by the partition of the q^3 parameter triples, since every quadratic is such a codeword; they are not separate root conjuncts. The count is obtained from the first, second and fourth agreement moments: ordered distinct root quadruples are in bijection with ordered distinct triples, because the fourth root is forced to be the sum of the first three and the parameters (a,b,c) are forced by the elementary symmetric functions of the four roots. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Collision search 2026-12-20: 603 credited research slugs and 373 open pq-theory PR titles were searched for additive centre, dimension-three / RS(q,3) centre, quartic centre and x^4+x terms, with no hit for this centre against quadratics. Closest credited work is dimension two: #2034 is the additive centre exact list law against RS(q,2) lines, #2425 is additive ArkLib RS(q,2) centre slope subfield rigidity, and our own #2653 (credited, merged 2026-12-20) is the Artin-Schreier centre x^2+x against RS(q,2) with spectrum {0,1,2}; none determines agreement of x^4+x against quadratics, where the spectrum is {0,1,2,4} with agreement 3 impossible and the census above. Our earlier dimension-two submission #1946 was closed invalid (verifier lacked the CompPoly module) and is subsumed by #2034. The open quadratic centre #2641 is the dual pairing (quadratic centre against lines); the closed inverse-centre census #925 is RS(q,3) against 1/x in odd characteristic with spectrum {0,1,2,3,4}. Disclosure: this same slug was opened as PR #2668 and cap-closed as a reserve before any signing or claim; its original root statement, written with repeated filter-card expressions and an evalOnPoints conjunct, was measured locally at 11873 kernel Expr nodes and would exceed the 32768-byte canonical limit, so this revision restates the same result with ArkLib's Code.agree and ReedSolomon.code (2201 nodes) before reopening. No merit decision has been made on this slug.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2034",
+      "relationship": "Credited (merged 2026-12-19) additive centre exact list law against RS(q,2) lines. Dimension two only; it does not give agreement of x^4+x against quadratics, the {0,1,2,4} spectrum, or the dimension-three census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2641",
+      "relationship": "Open quadratic centre against RS(q,2) lines (discriminant spectrum). Dual pairing: quadratic centre versus lines, not additive quartic centre versus quadratics."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/925",
+      "relationship": "Closed (not credited) inverse centre 1/x against RS(q,3), q>=11, spectrum {0,1,2,3,4}. Different centre and characteristic; agreement 3 occurs there and is impossible here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1946",
+      "relationship": "Own earlier dimension-two Artin-Schreier centre x^2+x submission, invalid because the isolated verifier lacked the CompPoly ReedSolomon module, and since subsumed by the credited additive law #2034. Not resubmitted; this is the dimension-three quartic centre with an ArkLib anchor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2425",
+      "relationship": "Credited additive ArkLib RS(q,2) centre slope subfield rigidity result. Dimension two and a slope-set quantity; no dimension-three spectrum or census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2653",
+      "relationship": "Own credited (merged 2026-12-20) Artin-Schreier centre x*x+x against ArkLib RS(q,2), spectrum {0,1,2} with slope-one dichotomy and line census, stated with Code.agree and ReedSolomon.code. Different centre and dimension; this submission is the quartic centre x^4+x against RS(q,3) quadratics. The shortened Code.agree statement form follows the canonical-size repair that #2653 required before it was credited."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact centre spectra, list sizes and cliffs for additive centres in characteristic two",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2034",
+        "title": "RS(q,2) additive centre exact list law (spread equality)",
+        "relationship": "Closest credited neighbour; dimension-two additive law used only to delimit novelty, no proof dependency.",
+        "priority_evidence": "Credited slug rs2-additive-centre-exact-list-law-spread-equality is on the research branch (603 credited slugs at check).",
+        "authors": [
+          "MuncleUscles pq-theory contributors"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2641",
+        "title": "Quadratic centre vs RS lines discriminant spectrum",
+        "relationship": "Open dual-pairing neighbour; distinguished in novelty, no proof dependency.",
+        "priority_evidence": "Open PR #2641 (2026-12-20) is a quadratic centre against lines, not an additive centre against quadratics.",
+        "authors": [
+          "MuncleUscles pq-theory contributors"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/925",
+        "title": "Exact inverse-centre spectrum and census for RS(q,3)",
+        "relationship": "Closed dimension-three centre census in odd characteristic; distinguished in novelty, no proof dependency.",
+        "priority_evidence": "Closed PR #925 spectrum {0,1,2,3,4} for 1/x; no characteristic-two additive centre.",
+        "authors": [
+          "MuncleUscles pq-theory contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Collision search 2026-12-20 over 603 credited research slugs and 373 open PR titles: additive+rs3, quartic centre rs3 and x^4+x centre searches give no dimension-three additive centre; additive hits are dimension two (#2034 and #2425 credited, #2653 since credited, #2624 open puncturing), the RS(q,3) centre hit is the closed inverse centre #925. Derivation: the root set is an affine F_2-subspace (sum of three roots is a root), giving spectrum {0,1,2,4}; first/second moments by double counting and the fourth moment by the forced-fourth-root bijection with distinct triples give the exact census. Anchor and statement form: ArkLib.Data.CodingTheory.ReedSolomon and ArkLib.Data.CodingTheory.Basic.Distance are the modules used by credited #2653, so they are built in the verifier image; agreement is stated with Code.agree and the code with ReedSolomon.code at dimension 3, census counts as Nat.card of parameter subtypes, keeping the canonical theorem (2201 kernel Expr nodes locally) far below the 32768-byte limit that the original filter-card statement of this slug would have exceeded."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-char2-quartic-additive-centre-rs3-exact-census.json",
+    "reproduce": "Run pnp check research/submissions/t5-char2-quartic-additive-centre-rs3-exact-census.json on the pinned verifier; locally compiled with Lean 4.36.0 (lean --trust=0, exit 0) against signature-exact mirrors of ArkLib@08dd9464 ReedSolomon.code/mem_code_iff_eval and Code.agree (the ArkLib declarations used), in both the proof-file form and the assembled import Init + imports + namespace form; #print axioms Contribution.result gives only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E80A00d477c835aCD918B49B170F5e9De055b56",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the characteristic-two additive quartic centre against RS(q,3) after the collision search, derived the {0,1,2,4} spectrum and exact census via agreement moments and the forced-fourth-root bijection, and restated the root with ArkLib's Code.agree and ReedSolomon.code at dimension 3 after measuring that the original filter-card/evalOnPoints statement of this slug would exceed the canonical size limit; wrote the Lean proof and verified it locally with lean --trust=0 and axiom check. AI-assisted (Muse Spark agent) under the wallet owner's direction."
+  },
+  "limitations": "Full-length dimension-three code over a finite characteristic-two field and the single centre x^4+x only; punctured domains, other dimensions, other additive centres and odd characteristic have different spectra and censuses. The root states the N_4, N_2 and N_1 census values and the codeword spectrum; N_0 and the parametrized-quadratic spectrum follow by partition and are not separate conjuncts. The result is an exact finite census for this centre, not a general proximity-gap or correlated-agreement theorem for arbitrary received words."
+}
