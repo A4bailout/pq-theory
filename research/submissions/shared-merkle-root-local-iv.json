@@ -1,0 +1,105 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Shared Merkle multi-extractability with a root-local IV decoder",
+  "claim": "For every encoding, role assignment, round shape rule, IV validity check and response code of the enrolled T1 statement, assume RoundIVSound, the owner’s root-local IV invariance hypothesis and the per-tuple active-tree cap kc. The original multiExtract enc role rule satisfies ShapedIsMultiExtractableWith for the shared compressed and random oracles, with sharedMerkleErrors (Fintype.card Y) kc dmax. The statement retains both universe parameters and quantifies over the original message, metadata and answer types.",
+  "novelty": "A complete formal derivation of the newly enrolled original-rule statement from the earlier localization construction. The added step identifies the repaired rule with the supplied rule by applying the owner’s invariance condition to the reachable restriction of the database. Prior public work already gives the localized-extractor result and the owner suggested this fixed-point bridge. The claim is a formal integration, not a claim of a previously unknown security bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/issues/2302#issuecomment-7908715566",
+      "relationship": "Supplies the exact theorem, invariance premise, fixed-point interpretation, and enrolled statement hash. I use the owner’s formulation."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1567",
+      "relationship": "The earlier public VCVio PR proves security for a localized extractor. This submission reuses that construction and proves the enrolled claim for the supplied rule by deriving its fixed point."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+      "relationship": "The verifier overlays this branch on VCVio. The proof uses the actual shared interface, adapts single-database arguments, and rebuilds selected VCVio and QuantumFoundations proof terms."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2155",
+      "relationship": "Identifies the failure of an unrestricted IV decoder. No priority claim is made for that observation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/564",
+      "relationship": "The finite subgroup extension proof adapts halihalibt’s extend_addCircle argument with strict subgroup induction, a quotient order and coprod. No bundle dependency or use of the tagged binding conclusion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3229",
+      "relationship": "Concurrent proof of the simulation field P1. This standalone proof supplies the entire interface and does not import or copy that submission."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/tree/5ecbeec205ce3e9e4a5b7cb900c181884856ba19",
+      "relationship": "The pinned mathematical foundations provide the quantum runtime, matrix lemmas and five proof terms used in the size optimization."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779",
+      "relationship": "Upstream provides the Merkle extraction, compressed-oracle, recording, comparison and measurement arguments. The proof adapts these to the shared oracle and regenerates twenty terms with type-checked substitutions."
+    }
+  ],
+  "research_direction": "T1 shared-oracle Merkle multi-extractability under root-local IV invariance",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/issues/2302#issuecomment-7908715566",
+        "title": "Enrolled root-local Shared Merkle theorem",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Supplies the exact theorem, invariance premise, fixed-point interpretation, and enrolled statement hash. I use the owner’s formulation.",
+        "priority_evidence": "The owner published the replacement on 21 December 2026. The target appears in main and policy rotation #3201."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1567",
+        "title": "Shared Merkle security with a localized IV decoder",
+        "authors": [
+          "apoorvlathey",
+          "Shared Merkle contributors"
+        ],
+        "relationship": "The earlier public VCVio PR proves security for a localized extractor. This submission reuses that construction and proves the enrolled claim for the supplied rule by deriving its fixed point.",
+        "priority_evidence": "Public PR opened 19 December 2026. The relevant public head is 398ad52657425a94174d4446ce0aa0156cb8d379."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+        "title": "Quantum interfaces on the shared-oracle branch",
+        "authors": [
+          "aryaethn",
+          "VCVio Contributors",
+          "Quang Dao"
+        ],
+        "relationship": "The verifier overlays this branch on VCVio. The proof uses the actual shared interface, adapts single-database arguments, and rebuilds selected VCVio and QuantumFoundations proof terms.",
+        "priority_evidence": "The image pins VCVio 27feb655 and overlay 60ceac56. The PR precedes this submission and builds on #1509."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2155",
+        "title": "Counterexample to unrestricted shared Merkle extraction",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Identifies the failure of an unrestricted IV decoder. No priority claim is made for that observation.",
+        "priority_evidence": "Public PR opened 18 December 2026. The original milestone has been retired."
+      }
+    ],
+    "discovery_basis": "The public target, VCVio work and credited records supplied the starting point. AI-assisted work adapted our existing local proof. Public searches and the public ledger cannot establish priority over unpublished work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/shared-merkle-root-local-iv.json",
+    "reproduce": "Use the V7 FullLean verifier at ceda0fe12b5992bf8f0bbf29f02d2aa17a450074 with the pinned pq-theory Wave 2 image. Assemble the standalone v2 artifact, export the selected theorem, check the full serialized proof in all six kernels, then compare the trusted baseline audit with the enrolled semantic statement hash de7bed6d0a6efa6f7b66717753d1156c8a8a427c5d252af1acafbb6108d65d09."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x546F1D74F33b83B54EF5D2CB6220F35105B1B8F5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Apoorv Lathey coordinated the public VCVio work and requested this adaptation. OpenAI Codex and three parallel AI reviewers generated and reviewed Lean proof code, developed the fixed-point bridge, prepared verification scripts, analyzed provenance, and drafted the submission. The statement and fixed-point suggestion are the owner’s. The proof includes material by Quang Dao, VCVio Contributors and QuantumFoundations contributors, and adapts the finite extension argument from halihalibt in pq-theory #564. The license choice covers original contributions only. The identified third-party material retains its original licenses and attribution. Adaptations use Apache-2.0 VCVio 27feb655 with 60ceac56 and MIT OR Apache-2.0 QuantumFoundations 5ecbeec2. The command rebuilds 20 VCVio proofs and 5 QuantumFoundations proofs with same-type substitutions in fresh declarations. See the marked source sections and imported names. The Apache text is embedded at the end of this artifact. For the QuantumFoundations portions the Apache option is used. No blanket relicensing authority over upstream material is claimed.",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "OpenAI Codex",
+      "workflow": "AI-assisted Lean development with parallel review and local verification"
+    }
+  },
+  "limitations": "The theorem requires root-local invariance of the IV decoder. It does not cover the retired unrestricted claim, prove a whole signature scheme secure, or cover the separate permutation-oracle construction. No independent claim of priority is made for the counterexample, statement, earlier public construction or numerical bounds."
+}
