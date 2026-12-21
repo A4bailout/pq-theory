@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: tensor-code row-column proximity test exact frontier, bad columns 0 or at least d2, rank-one sharp (formal)",
+  "claim": "Contribution.tensor_row_column_test_exact_frontier proves the exact soundness endpoint of the row-column proximity test for tensor codes (the Brakedown/Ligero test shape): for linear codes P in F^m and Q in F^n given by membership predicates with closure laws, with d2 a lower bound on the weight of every nonzero word of Q (for a Reed-Solomon constituent d2 = n - dim + 1), any matrix whose rows all lie in Q either has every column in P, i.e. is a tensor codeword, or has at least d2 bad columns. The bound is sharp: for every u outside P and v in Q, the rank-one matrix u tensor v has all rows in Q and its bad columns are exactly the support of v, so minimum-weight v attains exactly d2 bad columns. Hence a uniformly random column query detects a row-passing non-tensor matrix with probability at least d2/n, and no better endpoint holds. Proof: a dual functional vanishing on P but not on a bad column maps the matrix to a nonzero word of Q supported inside the bad columns. Lean 4.36.0, axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Checked 2026-12-21 against open and closed pq-theory PRs by keyword (tensor code proximity, row-column test/soundness, Brakedown, Ligero, bad columns, matrix rows columns): no competing open PR states this bad-column count dichotomy. Nearest prior work is Polishchuk-Spielman robust tensor Reed-Solomon proximity (#1815, merged), which is agreement/distance based for bivariate RS codes, and Brakedown tensor distance results (#863 closed, #1447 open) giving the product minimum distance; neither gives the exact 0-or-at-least-d2 count of bad columns for arbitrary linear constituents, the random-column-query detection endpoint d2/n, or the rank-one extremal family attaining it. The dual-functional support argument is the new mechanism here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1815",
+      "relationship": "Merged: Polishchuk-Spielman bivariate test and robust tensor Reed-Solomon proximity, agreement-based. Here the statement is an exact count dichotomy (0 or at least d2 bad columns) for arbitrary linear constituents with rank-one sharpness, not a robust agreement bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/863",
+      "relationship": "Closed: Brakedown tensor Reed-Solomon code distance is exactly the product. Minimum distance only; no row-column query test, no bad-column count, no detection endpoint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1447",
+      "relationship": "Open: rectangular Reed-Solomon product code exact distance and row-column decoding frontier. Distance/decoding of the product code, not the exact bad-column count of a row-passing non-tensor matrix or its rank-one extremals."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2021/1043",
+      "relationship": "Brakedown (Golovnev et al.) introduces tensor-code based polynomial commitments whose proximity test samples rows/columns; this formalizes the exact soundness endpoint of that test shape."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: tensor-code (Brakedown/Ligero) row-column proximity test exact frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2021/1043",
+        "title": "Brakedown: Linear-time and post-quantum SNARKs for R1CS",
+        "authors": [
+          "Alexander Golovnev",
+          "Joseph M. Lee",
+          "Srinath Setty",
+          "Justin Thaler",
+          "Riad S. Wahby"
+        ],
+        "relationship": "Defines the tensor-code proximity test shape whose exact bad-column endpoint is formalized.",
+        "priority_evidence": "Published on ePrint in 2021."
+      },
+      {
+        "reference": "https://doi.org/10.1137/S0097539794276555",
+        "title": "Robustness of low-degree polynomial tests and short PCPs",
+        "authors": [
+          "Alexander Polishchuk",
+          "Daniel A. Spielman"
+        ],
+        "relationship": "Bivariate/tensor proximity testing background; the exact count dichotomy here is the sharp endpoint form.",
+        "priority_evidence": "Published in SIAM Journal on Computing, 1996."
+      }
+    ],
+    "discovery_basis": "If all rows lie in Q and one column lies outside P, a linear functional vanishing on P but not on that column, applied columnwise, is a linear combination of the rows, hence a nonzero word of Q supported inside the bad columns; its weight floor d2 bounds the bad-column count. Rank-one matrices u tensor v show the floor is attained exactly at the support of v."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tensor-row-column-test-exact-frontier.json",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/tensor-row-column-test-exact-frontier.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89",
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The codes are arbitrary linear codes given by membership predicates; the Reed-Solomon case enters through the weight floor d2 = n - dim + 1, which is a hypothesis here, not derived. The statement is the exact one-sided endpoint (rows passing, columns sampled); robust agreement versions, multiple-query amplification, and the symmetric row-sampling statement (obtained by transposing) are not separately formalized. No claim about concrete Brakedown/Ligero parameter sets."
+}
