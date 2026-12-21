@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: cyclotomic centre x/(x^2+x+1) vs RS(n,2) exact agreement spectrum, all characteristics (formal)",
+  "claim": "For every finite field F with q = |F|, Contribution.result gives the complete agreement spectrum of the dimension-2 Reed-Solomon code RS(n,2) of affine lines u+v*x on the domain E = {x : x*x+x+1 != 0} of size n = q-s, where s = #{a : a^2+a+1 = 0} in {0,1,2} counts the primitive cube roots of unity in F, against the cyclotomic centre x |-> x/(x*x+x+1), with no characteristic or field-size restriction. The Lean statement is fully inlined (no local definitions): it quantifies over g pinned by g = fun x => x*x+x+1, the domain E = {x : g x != 0}, the agreement-count function f with f(u,v) = #{x in E : u+v*x = x/g x}, over q = |F|, n = |E|, and the single correction k = 3*b+2*c from b = #{a in E : a*a = 1} and c = #{a in E : a*a*a = 3*a+1}. Every line agrees with the centre in at most 3 positions. The numbers N3, N2, N1, N0 of lines at agreements 3, 2, 1, 0 satisfy exactly 6*N3 + 4*n = n*n + 1 + k, 2*N2 + 1 + k = 3*n, 2*N1 + n*(n+2) = 2*n*q + 1 + k and 6*(N0 + n*q) + 1 + k = 6*q*q + 2*n*n + n. The proof bounds agreement by the roots of the cubic v*X^3 + (u+v)*X^2 + (u+v-1)*X + u and uses the first three factorial moments: three distinct centre points x, y, z are collinear exactly when x*y*z = x+y+z+1, the forced third point (x+y+1)/(x*y-1) always lies back in E (pole norm (x^2+x+1)(y^2+y+1)), and the three pairwise disjoint degeneracy loci x*y = 1, y*(x^2-1) = 2*x+1, x*(y^2-1) = 2*y+1 contribute exactly k = 3*b+2*c.",
+  "novelty": "Summit T5 Reed-Solomon proximity: exact list sizes at every agreement level for a concrete centre against RS(n,2) with n = q-s, rather than a generic bound. The obstacle is the top level, one past the dimension: the list is governed by collinear triples, and for this cyclotomic centre collinearity is x*y*z = x+y+z+1, so the triple count is governed by n = q-s (s = #{a^2+a+1 = 0}) plus the correction k = 3*b+2*c, where c = #{a in E : a^3 = 3*a+1} comes from the forced-third-point map a |-> (2*a+1)/(a^2-1), whose pole locus is exactly (a^2+a+1)^2 = 0. That single k propagates through all four levels and the census is characteristic-free once n and k are parameters, including characteristic 3 (poles coalesce at a = 1) and 2. Swept 2026-12-20: 621 submission and 621 artifact slugs, credited-slug and bricks indexes, and PR title search for cyclotomic centre / cube-root centre / x/(x^2+x+1) (no cyclotomic-centre spectrum); nearest are the credited sine-centre spectrum, the merged cosine-centre frontier in the pole-free regime, and the credited two-pole spectrum, none giving this four-level census.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2741 (merged, credited 475), sine centre x/(x^2+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Nearest neighbour: poles at square roots of -1, collinearity x*y*z = x+y+z, correction from a^2 = 1 and a = 0 or a^2 = 3. Here poles are primitive cube roots of unity (coalescing in characteristic 3), collinearity x*y*z = x+y+z+1, forced third point (x+y+1)/(x*y-1), correction k = 3*b+2*c with c counting a^3 = 3*a+1: different centre, domain and correction."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2608 (merged), cosine centre (1-x^2)/(1+x^2) vs RS(q,2) exact agreement frontier",
+      "relationship": "Complementary centre (1-x^2)/(1+x^2) only in the pole-free regime q = 3 mod 4, an agreement-3 classification via Vieta resonance u*v+v*w+w*u = 1, not a census. Here x/(x^2+x+1) over every finite field including split-pole and characteristic 2/3 regimes, all four levels N0..N3 in q, n, k."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2698 (merged, credited 900), t5-two-pole-centre-rs2-exact-spectrum",
+      "relationship": "Two simple poles at 0 and 1 on F\\{0,1}, collinearity (1-x^-1)*(1-y^-1)*(1-z^-1) = -1 with square- and cube-root corrections. Here poles at primitive cube roots of unity, domain size q-s depending on whether they lie in F, collinearity x*y*z = x+y+z+1, correction k = 3*b+2*c."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2298 (merged), t5-inverse-plus-inverse-square centre x^-1+x^-2 vs RS(q-1,2) exact spectrum",
+      "relationship": "Double pole at 0 on F\\{0}, reciprocal-sum collinearity, characteristic 2/3 corrections. The cyclotomic centre is regular at 0, poles at primitive cube roots of unity, degeneracy loci x*y = 1 and y*(x^2-1) = 2*x+1 rather than reciprocal degeneracies."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2482 (closed, merit-rejected), square-plus-inverse centre x^2+x^-1 vs RS(q-1,2) exact agreement spectrum",
+      "relationship": "Laurent centre with quadratic part and one pole at 0, collinearity x*y*z = -1 governed by cube roots of -1. Here no polynomial part, no pole at 0, collinearity x*y*z = x+y+z+1, corrections from a^2 = 1 and a^3 = 3*a+1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #665 (merged), inverse centre x^-1 vs RS(q,2) exact agreement spectrum",
+      "relationship": "Single-pole centre x^-1 on the full domain, governed by a quadratic with a characteristic-two gap at agreement 3. Here a cubic governs, agreement 3 is attained in every characteristic for q large enough, and the domain is punctured at the primitive cube roots of unity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2561 (open), pole-quadratic RS line exact bad-seed frontier",
+      "relationship": "Integer-interval domain {0,...,n-1}, received words i^2 + t*i/(i+1), triple-product bad-seed condition (x+1)*(y+1)*(z+1); not a finite-field centre census. Here a finite field punctured at a^2+a+1 = 0 with all four agreement levels counted exactly."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory rs-rational-pole-sieve-list (credited)",
+      "relationship": "General characterization of RS lists at agreement at least s for rational words with prescribed poles, via an interpolating polynomial. It does not enumerate any concrete centre's spectrum; the exact N0..N3 for x/(x^2+x+1), collinearity x*y*z = x+y+z+1, correction k = 3*b+2*c, is a centre-specific census not implied by the sieve."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(n,2)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 instance on the domain {x : x^2+x+1 != 0} is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Centre-spectrum records on this track (inverse, inverse-plus-inverse-square, two-pole, sine) plus the cyclotomic collinearity identity x*y*z = x+y+z+1: the forced third point (x+y+1)/(x*y-1) always lies back in the domain since its pole norm factors as (x^2+x+1)(y^2+y+1), so the factorial-moment census closes with the single correction k = 3*b+2*c."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cyclotomic-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the cyclotomic-centre spectrum proof: cubic agreement cap, collinearity x*y*z = x+y+z+1, forced third point (x+y+1)/(x*y-1) staying in the domain via the (x^2+x+1)(y^2+y+1) pole-norm factorisation, three disjoint degeneracy loci giving k = 3*b+2*c, and the exact four-level spectrum in every characteristic; verified locally, exact axioms."
+  },
+  "limitations": "Dimension exactly 2, domain exactly {x : x*x+x+1 != 0} of size n = q-s; the spectrum is stated through n and k = 3*b+2*c rather than split into closed forms by q mod 3, the splitting of a^3 = 3*a+1, and characteristic. Exact centre spectrum at agreement at most 3 only; no Johnson-regime, capacity, or general list-decoding claim, and no sine/cosine centres or higher dimensions."
+}
