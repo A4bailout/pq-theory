@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Summit T2.5: alternating two-permutation sponge squeeze exact advantage, blind iff q<=2, positive iff 3<=q<r (formal)",
       "targets": "NPow.toPow Monoid.toNPow Equiv.Perm Function.Injective DFunLike.coe EquivLike.toFunLike Equiv.instEquivLike lambda ite Even",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-2825-58045a3e1054-bdc8a1dc17fc.json",
       "run": "https://github.com/MuncleUscles/pq-theory/actions/runs/50697872730",
-      "updatedAt": "2026-12-21T00:06:45.864Z",
+      "updatedAt": "2026-12-21T00:06:50.563Z",
       "commentId": 7887029054,
       "githubAuthorId": 282222864,
       "prCreatedAt": "2026-12-20T12:50:52Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T00:06:50.563Z"
     },
     {
       "id": "pr-2594-68f28349e919-e42699fc3d6c",
