@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Wave 2: Frobenius lower bound on UM line mcaError in characteristic p; over GF(2^12) it exceeds the #2154 bound, so its characteristic hypothesis is needed",
+  "claim": "UmSmallCharMcaListCollapse.result is stated with the pinned ArkLib names used by credited #2154 (mcaError, univariatePowersGenerator, umCode) and has two parts. (1) For every finite field F of prime characteristic p, every domain : ι ↪ F, and k, s with p ∣ k and p ≤ s, at every radius δ with |ι|(1 − δ) ≤ k/p + 1: #{(−Σ_{x∈T} domain x)^p : T ⊆ ι, |T| = k/p + 1} / |F| ≤ mcaError (univariatePowersGenerator F 1) (umCode domain k s) δ. The witness is the line U0 = jets of X^(k+p), U1 = jets of X^k. For each such T the seed γ_T = (−Σ_T x)^p is bad: X^(k+p) + γ_T X^k − (∏_T (X − x))^p has degree < k, and every ordinary derivative of a p-th power vanishes, so U0 + γ_T U1 agrees with a codeword on T. U1 does not: matching derivatives of order < p at each x ∈ T force (X − x)^p ∣ X^k − q, which needs degree ≥ k + p. (2) For every field K of characteristic 2 with |K| = 4096 there is a domain D : Fin 12 ↪ K (an F₂-basis) with ENNReal.ofReal ((1·12·3 + 3·1²·3³)/4096) < mcaError (univariatePowersGenerator K 1) (umCode D 16 37) (1 − 16/(37·12) − 2/3). Here n = 12, k = 16, s = 37, ℓ = 1, t = 3 (s > 4ℓt² = 36) meet every hypothesis of #2154's um_curve_mcaError_le except ringChar K = 0 ∨ k ≤ ringChar K, and the left side is exactly its bound 117/|K|. The proof shows the error is at least 220/4096: the 220 sums over 9-subsets of a basis are distinct and squaring is injective. So the characteristic hypothesis of #2154 cannot be dropped.",
+  "novelty": "New argument: the p-th power of a nodal polynomial gives an explicit family of bad seeds for a UM line, and the seed count becomes a lower bound on the pinned mcaError. Credited #2154 proves the UM curve MCA upper bound only when ringChar F = 0 or k ≤ ringChar F, and no credited record bounds UM mcaError from below or shows that this hypothesis is needed. The open #3163 shows ArkLib's UM subspace-design property fails without the hypothesis, but says nothing about mcaError, and a failed design route does not by itself make the MCA bound false. Here the GF(2^12) instance contradicts the #2154 inequality itself. The credited RS line (x^(k+1), x^k) of #722 gets its bad seeds from agreement counting on full-length RS in any characteristic. Here the cause is different: ordinary derivatives of p-th powers vanish, so it needs no full length (any n ≥ k/p + 1), and it is specific to multiplicity codes in small characteristic.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2154",
+      "relationship": "Credited lxyyz26-um-curve-mca: mcaError (univariatePowersGenerator F ℓ) (umCode domain k s) (1 − k/(sn) − 2/t) ≤ (ℓnt + 3ℓ²t³)/|F| under ringChar F = 0 ∨ k ≤ ringChar F. Part (2) here violates this inequality at n = 12, k = 16, s = 37, ℓ = 1, t = 3 in characteristic 2, with all other hypotheses met. This shows the characteristic condition is necessary for that bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/722",
+      "relationship": "Credited RS analogue: on full-length RS(F_q, k) the line (x^(k+1), x^k) has all q seeds bad at agreement k+1. The UM line here is (X^(k+p), X^k), and its bad seeds come from vanishing derivatives of p-th powers rather than from full-length agreement counting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3163",
+      "relationship": "Open (same author): umCode has ArkLib's sharp subspace-design profile iff ringChar F = 0 or k ≤ ringChar F. That shows the design route fails, not that MCA fails. This record gives the mcaError lower bound and an explicit violation of the #2154 bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/116",
+      "relationship": "Closed, uncredited: a Hasse-jet agreement budget for RS, noting that ordinary-derivative budgets collapse via (∏(X − x))^p. It is about distance and agreement budgets only, with no line, generator or mcaError statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3174",
+      "relationship": "Open: exact distance and dimension of the char-2 multiplicity code at s = 3, k = 5. It has no mcaError, line or correlated agreement statement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory",
+      "relationship": "Pinned definitions used in the statement: CoreDefinitions.mcaError, IsMCA, univariatePowersGenerator (ProximityGenerator/Basic) and ReedSolomon.Multiplicity.umCode, umEvalOnPoints (ReedSolomon/Multiplicity). The probability step uses VCVio's SampleableType.prEvent_uniformSample."
+    }
+  ],
+  "research_direction": "T5 Wave 2: univariate-multiplicity MCA bounds in small characteristic; lower bound and necessity of the #2154 characteristic hypothesis",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Frobenius observation: in characteristic p the p-th power of the nodal polynomial of T has zero ordinary jets on T, and its coefficient of X^k is (−Σ_T x)^p. The scout check tracks/pq-theory/runs/scout-2026-12-21b/checks/um_char2_mca.py brute-forced GF(16), n = 6, k = 4, s = 3: the bad seeds of this line are exactly the predicted 14 of 16. We compared against credited records and the open PR list only and make no general priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/um-small-char-mca-list-collapse.json",
+    "reproduce": "Verify UmSmallCharMcaListCollapse.result with the pinned Policy v7 full-Lean checker and the pq-theory Wave 2 image (ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c). Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted (Claude Code). The scout supplied the target. The agent wrote the Frobenius bad-seed argument, the probability lower bound on ArkLib's mcaError, the GF(2^12) basis instance and the Lean formalization."
+  },
+  "limitations": "Part (1) concerns one explicit line (the degree-1 powers generator with U = jets of X^(k+p), X^k). It holds only at radii with n(1 − δ) ≤ k/p + 1, that is δ ≥ 1 − (k/p + 1)/n, and says nothing about curves of degree ℓ ≥ 2 or about smaller radii. The seed count is stated as the size of the image of T ↦ (−Σ_T x)^p. Its value (distinct sums) is proved only in the GF(2^12) basis instance, where it is 220. Part (2) quantifies over every field of characteristic 2 and order 4096, and does not name GaloisField 2 12. It only shows the #2154 bound fails at one parameter point. It gives no upper bound in small characteristic and no list-size statement. Only ArkLib's ordinary-derivative umCode is covered."
+}
