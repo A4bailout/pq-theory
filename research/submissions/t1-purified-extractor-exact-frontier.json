@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: purified extractor frontier - shift-permutation powers/inverse, unitary powers, identity/involution iff, trace census (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.extractUnitary, Quantum.extractPerm, Quantum.MultiExtractor and Quantum.TpDCode (the purified extractor U_MultiExtract of ePrint 2025/2166 section 7, Summit T1 multi-extractable vector commitments), for finite commitment/state/output types and an additive group Z of output encodings. Contribution.t1_purified_extractor_exact_frontier proves: (1) for every n, the n-th power of the purified extractor is exactly the basis matrix of the n-th power of the underlying shift permutation extractPerm, and that permutation power shifts the output register by exactly the n-fold encoded extraction n . enc(MultiExtract(tic,s)), fixing tuple and state; (2) the inverse shift permutation shifts the output register back by exactly the encoded extraction; (3) the extractor is the identity iff every encoded extraction vanishes; (4) it is an involution iff every encoded extraction is 2-torsion; (5) its trace is exactly |Z| times the number of tuple/state pairs whose encoded extraction is zero. This is the exact frontier of the purified extractor as a function of the encoded extraction: permutation power and inverse shift laws, unitary powers, identity and involution classifications, and trace census.",
+  "novelty": "New structural axis: the exact operator frontier of the pinned purified extractor U_MultiExtract itself as a function of the encoded extraction. Upstream defines extractPerm/extractUnitary, proves the entry formula and unitarity, and the label-controlled block form. It does not state the permutation power/inverse shift laws, the unitary power basis-matrix form, the identity and involution iff classifications, or the trace census, all proved here. Searches found no credited slug, artifact, open PR title or PR mentioning extractUnitary, extractPerm or MultiExtractor.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.extractPerm, Quantum.extractUnitary, Quantum.extractUnitary_apply, Quantum.extractUnitary_mem_unitaryGroup, Quantum.extractUnitary_eq_sum_labelControlled (VC/Unitaries module); Quantum.MultiExtractor, Quantum.TpDCode.",
+      "relationship": "Upstream gives the definition as a basis matrix of the shift permutation, its entries, unitarity, and the block-diagonal label-controlled form. It does not state permutation powers/inverse, unitary powers, identity/involution iff, or trace."
+    },
+    {
+      "reference": "Credited slugs qrom-shared-merkle-multi-extractable-counterexample, qrpm-perm-merkle-multi-extractable-counterexample, salted-merkle-multi-extractable-error-frontier.",
+      "relationship": "Counterexamples and error frontiers for multi-extractable Merkle binding games. Different objects; no purified extractor unitary, encoded-extraction shift, or operator classification."
+    },
+    {
+      "reference": "Credited t1-table-oracle-translation-exact-frontier (#2375) and t1-phase-cell-character-exact-frontier (#2374).",
+      "relationship": "Translation/phase operators of the compressed-oracle table and cell registers. Different pinned declarations and registers; no multi-extractor, commitment tuples, or encoded decommitments."
+    }
+  ],
+  "research_direction": "Summit T1 multi-extractable vector commitments: exact frontier of the purified extractor U_MultiExtract (ePrint 2025/2166 section 7).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate duplicate search on MuncleUscles/pq-theory: research-branch tree 1186 submission/artifact files, 365 open PR titles, and GitHub PR search for extractUnitary, extractPerm, MultiExtractor and recordUnitary (0 hits each) and TpDCode (1 closed counterexample PR #2159, different statement). Adjacent compressAt/compressAll/cellCompress/sizeProjector/oracleUnitary families were checked and rejected as already credited or attempted."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-purified-extractor-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.VC.Unitaries] (Wave 2 pin VCVio@27feb655; local checkout de1c84d6): timeout 180 lean --trust=0 on the artifact source with the import prepended exits 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate duplicate search, proved the exact purified extractor frontier over the pinned Quantum.extractUnitary/extractPerm/MultiExtractor/TpDCode declarations (shift-permutation powers/inverse, unitary powers, identity/involution iff, trace census), and verified it with lean --trust=0 and pnp check."
+  },
+  "limitations": "Finite commitment, state and output types with decidable equality; the output encoding type is an additive group (not assumed commutative). The result classifies the purified extractor operator itself; it does not prove admissibility of any concrete multi-extractor, extractable binding, or any Merkle multi-extraction bound that consumes it, and it does not improve constants."
+}
