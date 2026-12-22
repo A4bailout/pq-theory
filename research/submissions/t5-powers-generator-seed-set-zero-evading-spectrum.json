@@ -1,0 +1,40 @@
+{
+  "attribution": {
+    "contributions": "Authored by an AI agent run by the PR author (contributor of record and credit recipient): chose the restricted powers generator zero-evading target after three-way collision audit, derived the exact [0, min(d,|s|)] spectrum with collapse cliff, wrote and checked the Lean proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xf5D34Ac3eFda02AC5B057bA7c1D386F8004A716B"
+  },
+  "claim": "Contribution.result settles the exact zero-evading spectrum of the pinned ArkLib restricted univariate powers generator univariatePowersGeneratorOn (ArkLib@08dd9464, Data/CodingTheory/ProximityGenerator/PolynomialGenerator.lean: Generator s (Fin (d+1)) F, x |-> fun j => (x:F)^(j:Nat) for a seed subset s of a field F), let-inlined verbatim in the statement; cnt v counts seeds x in s orthogonal to a test vector v. (1) Exact frontier: every nonzero v has cnt v <= min d |s|. (2) Full spectrum: every m <= min d |s| is attained by some nonzero v, so the orthogonal-seed count spectrum is exactly the interval [0, min d |s|]. (3) Collapse cliff: some nonzero v is orthogonal at every seed (cnt v = |s|, zero-evading error exactly 1) if and only if |s| <= d. This is the exact complement of the upstream MDS fact: ArkLib proves univariatePowersGeneratorOn is an MDS generator for every d with no relation to |s|, yet its zero-evading error is min(d,|s|)/|s| and collapses to 1 exactly at d >= |s|, so the seed-set size, not the field size, is the binding constraint for curve batching over a restricted seed set.",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-powers-generator-seed-set-zero-evading-spectrum.json",
+    "reproduce": "Run pnp check on the record. Contribution.result bundles the exact [0, min(d,|s|)] zero-evading spectrum and the collapse iff |s| <= d for the pinned ArkLib univariatePowersGeneratorOn let-inlined verbatim (x |-> fun j => (x:F)^(j:Nat)). Locally verified Lean 4.36.0 lean --trust=0 -DwarningAsError=true exit 0 in assembled B_test form, axioms within propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide, artifact source zero import lines, statement let-inlined with no self-definitions, 0/3 conjuncts closed by rfl/simp/decide/omega/tauto/aesop."
+  },
+  "kind": "lemma",
+  "limitations": "Exact seed-count spectrum of the generator dot product only: it identifies the zero-evading error of the restricted powers generator as exactly min(d,|s|)/|s| in count form, but does not by itself bound MCA error over a Reed-Solomon code. The seed set s is an arbitrary finite subset of an arbitrary field; the s = univ case recovers the known full-field monomial frontier and is not claimed as new.",
+  "novelty": "New exact frontier for the pinned ArkLib univariatePowersGeneratorOn, whose zero-evading spectrum was unstated: upstream proves only that it is an MDS generator (code = Reed-Solomon over s) and MCA bounds, with no zero-evading count. The full-field monomial spectrum (max min(l-1,|F|), PR #2315, closed unmerged) is the special case s = univ of part (1)-(2); the new content is the arbitrary seed set, where the frontier is min(d,|s|) rather than min(d,|F|), every intermediate value is attained inside s, and the collapse iff |s| <= d separates zero-evading behaviour from the unconditional MDS property. Credited tensor zero-evading composition and the affine-space generator spectrum concern different generators. Three-way collision check 2026-12-20: research branch tree (602 submission slugs, no powers-on/seed-set zero-evading slug), GitHub open+merged search univariatePowersGeneratorOn 0 hits, powers generator seed set only curve-decodability work.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2315",
+      "relationship": "Closed unmerged monomial-curve zero-evading spectrum over the full field, max min(l-1,|F|) with every value attained. That is the s = univ special case; here an arbitrary seed subset s, frontier min(d,|s|), full interval spectrum inside s, and the collapse iff |s| <= d, which has no full-field analogue."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2418",
+      "relationship": "Credited tensor zero-evading generator composition law (error eps+eps'-eps*eps'). That composes abstract generators; here the exact spectrum of the concrete restricted powers generator itself, the input quantity such composition consumes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2457",
+      "relationship": "Open affine-space generator zero-evading spectrum {0, q^(l-1)} with uniform fibers. Different generator (multivariate degree-one); here the univariate powers curve over a restricted seed set, whose spectrum is the full interval [0, min(d,|s|)] with a collapse cliff."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited 2026-12-20 against Wave 2 policy (ArkLib@08dd9464): research tree 602 submission slugs with no powers-on/seed-set zero-evading slug; GitHub open+merged univariatePowersGeneratorOn 0 hits; monomial full-field spectrum (#2315) disclosed as the s=univ special case, tensor composition (#2418) and affine-space spectrum (#2457) are nearest neighbours stating different generators."
+  },
+  "research_direction": "T5 RS proximity / MCA generators: exact zero-evading spectrum of the pinned ArkLib restricted univariate powers generator over an arbitrary seed set.",
+  "schema_version": 3,
+  "title": "Summit T5: ArkLib restricted powers generator zero-evading exact spectrum over a seed set: max min(d,|s|), every value attained, collapse iff d>=|s|"
+}
