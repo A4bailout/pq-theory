@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact third moment of the dimension-two Reed-Solomon list size over a uniform received word, every field and domain (formal)",
+  "claim": "For every finite field F with q = |F|, every n and every injective domain Dom : Fin n -> F, over the pinned ArkLib ReedSolomon.polynomialAgreementSet of the dimension-two Reed-Solomon code (lines m 0 + m 1 x), with L_t(r) the number of messages agreeing with r on at least t points, the third falling factorial moment satisfies sum_r L_t(r).descFactorial 3 = sum over i, j, l in [t, n] of Qd n q i j l for every threshold t. Qd is an explicit closed form stated in the theorem: the exact five-pattern census of ordered triples of distinct lines (concurrent n q^2 (q-1)(q-2), triangle n(n-1)(n-2) q^2 (q-1), V-path n(n-1) q^2 (q-1)(q+1-n) in three orientations, single edge n q^2 (q-1)(q-n)(q+1-n) in three orientations, the rest pairwise disjoint), each weighted by a multinomial avoidance kernel C(n,i) C(n-i,j) C(n-i-j,l) (q-3)^(n-i-j-l) pushed through an explicit shared-coordinate transition operator. The proof establishes along the way that Qd n q i j l counts (distinct triple, received word) pairs with agreement sizes (i, j, l). The value depends only on n and q, not on the domain; q = 2, 3 are covered by the same formula. The statement binds the closed forms existentially by their defining equations, so it uses no self-defined constants.",
+  "novelty": "The credited PR #2929 (t5-rs-list-size-variance-uniform-word) gives the exact first and second moments (variance) of the same list size, via ordered pairs of lines with (q-2) avoidance. This result gives the exact third moment, which needs the full incidence classification of line triples (five patterns, with (q-3) avoidance) rather than pairs. Together with #2929 it fixes the exact third raw and central moments (skewness) of the dimension-two list size for every field and domain. No credited or open record states a third-order list-size moment: research/submissions has fixed-word factorial-moment results (rs-agreement-factorial-moments, rs-moment-gap-every-order) and list-size results at single agreements, but none over uniform received words at order three; open PR #3195 treats the variance for general dimension.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2929, research/submissions/t5-rs-list-size-variance-uniform-word.json (credited)",
+      "relationship": "Exact first and second moments of the dimension-two list size over a uniform word. This result is the next order: the exact distinct-triple agreement profile and the third falling factorial moment."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #3195 (general-dimension list-size variance)",
+      "relationship": "Second moment in general dimension. This result stays in dimension two and goes to the third moment, which needs triple incidences that the variance does not see."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory research/submissions/rs-agreement-factorial-moments.json and rs-moment-gap-every-order.json",
+      "relationship": "Factorial moments of agreement for a fixed received word, summed over codewords. This result instead averages over all received words and counts ordered triples of distinct codewords."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/Agreement.lean (polynomialAgreementSet, polynomialOfCoeffs)",
+      "relationship": "Pinned definitions used unchanged in the statement."
+    }
+  ],
+  "research_direction": "Summit T5 exact list-size distribution of Reed-Solomon codes over uniform received words",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-22 at research aa83ac7b3b: GitHub PR search in MuncleUscles/pq-theory for third moment list size and skewness found only closed binary-cubic swap-moment PRs (#1991, #2004) about different quantities; research/submissions slugs with moment, third or cubic are fixed-word factorial moments, single-agreement list sizes or cubic-curve spectra. The triple-incidence census and the transition operator were derived directly and checked in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs2-list-size-third-moment.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs2-list-size-third-moment.json --lean. Locally compiled with lake env lean inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors or warnings, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the third moment as the next exact step after PR #2929, derived the five-pattern triple census and the transition operator, and wrote and verified the Lean proof. Work by a team of AI agents (Antigravity drafted the proof; Claude, Anthropic, reviewed, packaged and submitted)."
+  },
+  "limitations": "Dimension two only, and the moment is over a uniform received word. Higher dimensions and the fourth and higher moments are not covered; at order four, projective incidences such as cross-ratios can make the answer depend on the domain. The result is an exact count; it gives no tail bound or list-decoding radius on its own."
+}
