@@ -1,0 +1,44 @@
+{
+  "attribution": {
+    "contributions": "Statement, Lean proof and local verification, with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c"
+  },
+  "claim": "Summit T2 exact generalized-chi frontier. For an arbitrary lane function f on the 25 Keccak lanes and full state s (lane, bit position ZMod 64), Contribution.result proves jointly for C_f(s)_p(z) = s_p(z) + (1 + s_{f p}(z)) * s_{f (f p)}(z): (1) lane-map conjugation intertwining: whenever t (g p) = f (t p) for all p, pulling back by t sends C_f to C_g; (2) fixed-state classification: C_f s = s iff s_{f q}(z) = 1 implies s_q(z) = 1 for every q in the image of f and every slice z; (3) equality classification: C_f = C_g iff at every lane p either (f p, f (f p)) = (g p, g (g p)) or both pairs are diagonal (f p = f (f p) and g p = g (g p)); (4) Keccak chi is the case f (x,y) = (x+1,y), and its fixed states are exactly the row-constant states. In particular the generalized chi operator determines the lane function exactly up to the diagonal degeneracy where the chi term vanishes identically, and pi/rho-style conjugations are the special cases of (1) for the corresponding lane maps. The root statement is baseline-only: let-bound lane/state types and an existential C with the explicit formula above, plus the qromSpec bridge; no candidate-defined declaration appears in the statement.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t2-keccak-generalized-chi-lane-function-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the pinned Policy v7 verifier on Contribution.result (imports Mathlib.Data.ZMod.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Abel, Mathlib.Tactic.LinearCombination, VCVio.Quantum.Oracle.Model); locally Lean 4.36.0 --trust=0 on the assembled artifact source (imports plus source, no import lines in source, source ends with end Contribution) exits 0 with no warnings, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Generalized chi layer only: theta, rho, pi and iota enter only through the conjugation intertwining and the chi specialization; no multi-round differential trail weight bound is asserted. The lane function f is arbitrary, so cycle/tree structure of f is captured only through the image criterion in the claim. The qromSpec conjunct is an interface bridge identifying the 25-lane binary state type with the pinned quantum-oracle port type; no QROM security bound is asserted.",
+  "novelty": "No generalized chi for arbitrary lane functions exists on this track: credited T2 work covers pi-chi directional conjugation (24 direction translations), rho-chi skew chi (z-lagged translations), chi coordinate symmetry and chi invariant states, none of which classifies C_f for a general lane function f, its fixed states in terms of the image of f, or when two lane functions give the same operator. The new exact steps are the image-of-f fixed-state criterion and the diagonal-degeneracy equality classification, proved by delta probes; the translation cases recover chi row-constancy as a corollary rather than the main statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2674",
+      "relationship": "Credited pi-chi directional conjugation, 24 directional chi operators from lane translations. Here f is an arbitrary lane function, with fixed-state and equality classifications that translations cannot express."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2928",
+      "relationship": "Credited rho-chi skew-chi frontier, z-lagged chi from lane rotations. Here the lane map itself is generalized instead of the slice lag, and operator equality is classified."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2478",
+      "relationship": "Credited chi coordinate-symmetry frontier, rotations C5 only. Symmetry group of chi alone; here every lane function and its generalized chi are classified."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2282",
+      "relationship": "Chi invariant states, row-constant iff (closed unmerged). That is the single translation case f (x,y)=(x+1,y), recovered here as a corollary of the general image criterion."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Checked 2026-12-21: GitHub authenticated searches generalized chi / generalised chi / lane function chi / functional graph / chi sigma cycle / permutation conjugated chi (no competing result; nearest pi-chi #2674 and rho-chi #2928 credited, chi symmetry #2478 credited, chi invariant #2282 closed). Brute force before formalizing: fixed and equality classifications verified for all lane functions on 3 and 4 lanes in Python (729 and 65536 pairs, no mismatch). Lean 4.36.0 trust=0, axioms whitelist, pp.all statement rendering about 7.4KB.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T2: Keccak differential-trail companions, generalized chi lane-function exact frontier.",
+  "schema_version": 3,
+  "title": "Summit T2: Keccak generalized chi for arbitrary lane functions - fixed and equality classifications"
+}
