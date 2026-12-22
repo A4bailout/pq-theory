@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib foldingMcaError exact value 1-(1-1/q)^r in the boundary strip, the case left open by the credited frontier (formal)",
+  "claim": "For the pinned ArkLib ReedSolomon.foldingMcaError at ArkLib@08dd9464, with block length n = |ι|, field size q = |F|, r rounds, base degree d and agreement threshold A: (1) if A + r <= min n (d + r), the folding error is at least ENNReal.ofReal (1 - (1 - 1/q)^r). Every challenge tuple with some round beta = 0 is exceptional for every family of received words: the candidate interpolates the folded word on min n (d + r) points plus a monic nodal multiple, so it has exact degree d + r, while a beta = 0 round does not raise the degree and no witnesses of degree <= d can fold to it. This covers the whole boundary strip n <= d + r with A + r <= n, and every threshold A <= d. (2) If n <= d and A + r <= n, the folding error equals ENNReal.ofReal (1 - (1 - 1/q)^r) exactly. When every beta is nonzero, any candidate of degree <= d + r is recovered round by round: each round output H of degree <= d + 1 splits uniquely as G + (alpha + beta X)(F + theta G) with deg F, deg G <= d (Lagrange interpolation at the n nodes plus the root -alpha/beta, then exact division by X + alpha/beta), and the split loses at most one point per round (the node equal to -alpha/beta). So the exceptional challenges are exactly those with some beta = 0, counted as q^(3r) - (q^2 (q - 1))^r.",
+  "novelty": "The credited frontier arklib-folding-mca-error-frontier-exact (PR #2215) proves vanishing for r = 0 and n < A + r, antitonicity in A, and the lower bound 1/q^(3r) for d + r + 1 < n, and its limitations state that the boundary strip d + r + 1 >= n is not classified and that no exact value is claimed. The credited badFoldingRoundError frontier (PR #2541) gives quantization and saturation, also with no exact value. This result classifies the strip: a closed-form exact value of foldingMcaError for n <= d, independent of A and of the received words, and the matching lower bound 1 - (1 - 1/q)^r (about r/q, far above 1/q^(3r)) on all of n <= d + r and for every A <= d. It is the first exact nonzero value of the CWYZ26 folding error, and it shows that below the threshold A <= d the error cannot drop under 1 - (1 - 1/q)^r.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2215, research/submissions/arklib-folding-mca-error-frontier-exact.json (credited)",
+      "relationship": "Closest credited work on the same function. It leaves the strip d + r + 1 >= n unclassified and claims no exact value; this result gives the exact value for n <= d and the lower bound 1 - (1 - 1/q)^r on n <= d + r and on A <= d."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2541, research/submissions/arklib-bad-folding-round-error-exact-frontier.json (credited)",
+      "relationship": "Characterizes badFoldingRoundError (vanishing, quantization, saturation) and foldingMcaError <= badFoldingRoundError. It does not compute any value of foldingMcaError; this result does, in the strip."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean (foldingMcaError, IsFoldingExceptional, foldRoundPolynomials, le_foldingMcaError)",
+      "relationship": "Pinned definitions used unchanged. Upstream proves only one-way upper bounds (<= bad-round error, <= 1, <= r * epsilon); the round-inversion and exact counting here are new."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory Wave 2 milestone cwyz26-folding-mca-bound (CWYZ26 Theorem 5.2 as formalized in ArkLib AffineCombiner.Folding)",
+      "relationship": "The milestone bounds the same error in the Johnson regime. This result does not prove that bound; it computes the error exactly in the complementary high-degree strip and shows a threshold A > d is needed for any bound below 1 - (1 - 1/q)^r."
+    }
+  ],
+  "research_direction": "Summit T5 exact values of the CWYZ26 Reed-Solomon folding MCA error at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-22 at research aa83ac7b3b: research/submissions and research/artifacts mention foldingMcaError only in the CWYZ26 milestone, PR #2215 (frontier, strip left open), PR #2541 (bad-round error) and three unrelated exact-frontier records; GitHub PR search for foldingMcaError and folding in MuncleUscles/pq-theory found no open or closed PR on the strip or on an exact value (open #2144 and #2183 target the milestone upper bound). The proof idea (beta = 0 rounds do not raise degree; beta != 0 rounds invert by interpolation at the n nodes plus -alpha/beta) was worked out directly from the pinned definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-folding-mca-error-strip-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/arklib-folding-mca-error-strip-exact.json --lean. Locally compiled with lake env lean inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the strip left open by PR #2215, worked out the beta = 0 degree obstruction and the beta != 0 round inversion, and wrote and verified the Lean proof over the unchanged pinned ArkLib definitions with no self-defined constants in the statement. AI assistance: Claude (Anthropic)."
+  },
+  "limitations": "The exact value is proved only for n <= d; for d < n <= d + r (and for A <= d) only the lower bound 1 - (1 - 1/q)^r is proved, and the exact value there is open. The column n = d + r + 1 with A > d is not covered. The result concerns the formalized worst-case folding error only; it does not prove or refute the CWYZ26 milestone bound in the Johnson regime."
+}
