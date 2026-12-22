@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: exact worth of choosing the second fork absorb after seeing the first branch output, closing #1552: nil only at r=3, c=1",
+  "claim": "Selected theorem sponge_adaptive_fork_absorb_value, in exactly the sponge state-fork model of the credited record sponge-state-fork-twin-branch-frontier (#1552), extended on the one point its limitations leave open: rate alphabet of size r >= 3, capacity of size c >= 1, uniform permutation of the r*c states, known start (0,0), first squeeze a with hidden capacity k, a checkpoint forked into two branches, the first absorbing a known block with resonance value s, and squeezes x and y from the branches; the exact weighted outcome count has denominator r*c*(r*c-1)*(r*c-2) per rate triple and resonant outcomes carry weight r*c-2. Here the second branch's absorb is chosen after the first branch's output is seen: an adaptive rule f with f x != s. ADV f D is the scaled signed advantage r^2*real - c*(r*c-1)*(r*c-2)*|D| of a Boolean test D on (a,x,y), written out as the sum over the experiment. With gd = c*(3cr-2), g1 = c*(c*r^3-2c*r^2+3cr-r^2-2), ga = c*(r-1)*(c*r^2-3cr-r^2+2r+2), P = (r-2)^2*gd + r*g1 + max 0 ga, Q = (r-2)^2*gd + max 0 ga and R = (r-3)*(r-2)*gd + g1, the theorem proves six things. (1) Every adaptive rule and every test satisfy ADV f D <= P + (r-1)*max Q R. (2) That optimum is attained, by an explicit rule and test. (3) For every fixed second absorb t != s, every test satisfies ADV <= P + Q + (r-2)*R, and that optimum is attained too. (4) The value of adaptivity is exactly R - Q when avoiding the observed output wins and (r-2)*(Q-R) when repeating it wins. (5) R - Q equals c*(r^3-4r^2+2r-4-r*(r-6)*c) when 4 <= r and 2 <= c, and c*(c*r^3-5c*r^2+9cr-r^2+2r-6) otherwise. (6) The adaptive optimum equals the fixed optimum exactly when r = 3 and c = 1, so adaptivity is worth something for every other shape. Past r >= 7 with large capacity the optimal adaptive rule flips from avoiding the observed output to repeating it, which (4) and (5) make exact.",
+  "novelty": "The credited #1552 fixes both branch absorbs as known distinct blocks and states in its limitations that it makes 'no claim for ... adaptive branch absorbs chosen from branch outputs'. This record answers that point exactly. New content: the per-output decomposition, which reduces the optimum over all adaptive rules to one independent choice per observed output and so to the three slice values P, Q and R; closed forms for those three values, proved from the cell weights of the forked experiment; the resulting exact value of adaptivity in both regimes, including the flip at large rate and capacity where repeating the observed output beats avoiding it; and the frontier, that the gain vanishes at r = 3, c = 1 and nowhere else, whose only hard case is settled by a divisibility argument on r^3-4r^2+2r-4 = r*(r-6)*c. The cell gains agree with the values published in #1552 for the cell classes the two models share, which is the check that the extended model is the credited one.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-state-fork-twin-branch-frontier.json",
+      "relationship": "Credited #1552: the twin-branch state-fork frontier with two fixed known absorbs, whose limitations leave adaptive branch absorbs chosen from branch outputs unclaimed. Its model, weighting and scaling are restated here and extended to an adaptive second absorb; none of its lemmas or Lean source is imported or reused, and this development is written from scratch."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-preimage-probe-exact-frontier.json",
+      "relationship": "Credited T2.5 probe frontier in the one-block sponge preimage game. Different game and different quantity; cited as the neighbouring exact-frontier result on the same track."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-preimage-indirect-probe-frontier.json",
+      "relationship": "Credited #2047 on indirect probes in the one-block sponge preimage game. Different game; cited because it is the other credited record about the worth of a probe that is chosen differently."
+    }
+  ],
+  "research_direction": "Summit T2.5: sponge state-fork distinguisher budgets -- the worth of adapting the second absorb to what the first branch revealed.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-state-fork-twin-branch-frontier.json",
+        "title": "T2.5: exact sponge state-fork frontier - twin-branch squeezes, unique optimal test, triple-equality cells iff r>=4 and c>=2",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The record whose open point this answers; its model is restated and extended, and its theorem is not imported.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-22."
+      }
+    ],
+    "discovery_basis": "Enumerating the forked experiment outcome by outcome for every (r,c) with r = 3..5 and c = 1..3 reproduced the cell gains published in the credited record and showed that the optimum over adaptive rules splits by observed output. The three slice values and the gain were then computed exactly for r = 3..20 and c = 1..20 and matched the closed forms with no exception, and the flip to repeating the observed output was confirmed at r = 7..12 with large capacity before formalization. Proof written from scratch against the pinned Mathlib, verified locally with Lean 4.36.0: exit 0, no warnings, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-adaptive-fork-absorb-value.json",
+    "reproduce": "pnp check research/submissions/t2-sponge-adaptive-fork-absorb-value.json --lean with the track-pinned tools (Policy v7). No dependencies. Imports: Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith. Selected theorem sponge_adaptive_fork_absorb_value; the development also proves AdFork.wcell_eq, AdFork.slice_s, AdFork.slice_Q, AdFork.slice_R, AdFork.Rval_sub_Qval and AdFork.Rval_eq_Qval_iff. Local Lean 4.36.0 against the pinned Mathlib: exit 0, no warnings, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Read the open point in the credited record's limitations, built the adaptive extension of its model, found the per-output decomposition and the three slice values, derived the exact gain in both regimes and the frontier, checked everything by exact enumeration, and wrote the Lean development from scratch.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Two branches from one checkpoint, with the second absorb adapted to the first branch's output only, a known start state (0,0), a uniform random permutation in the exact weighted counting model, r >= 3 and c >= 1; no claim for deeper fork trees, for adapting both absorbs, for adapting to the second branch's own output, for unknown or random absorbs, for keyed or secret-IV variants, for quantum adversaries or for concrete Keccak parameters. The optimal test and the optimal adaptive rule are exhibited and shown to attain the optimum; uniqueness is not claimed here, unlike the credited record's fixed-absorb statement. The result is a distinguisher frontier for state forking, not a security proof for any deployed sponge or duplex construction."
+}
