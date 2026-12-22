@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: tensor MCA errors compose as e+e'-ee' (not e+e'), and exact tensor-curve MCA for every linear code in the unique-decoding branch (formal)",
+  "claim": "Theorem `tensor_mca_product_rule_and_exact` (Lean 4.36.0, pinned ArkLib@08dd9464; no dependencies; axioms propext, Classical.choice, Quot.sound). (1) Product rule: for any generators G : S -> F^l, G' : S' -> F^l' (finite seed sets), any module code MC and radius delta, if every G-family fires the MCA event on at most a <= |S| seeds and every G'-family for the l-fold interleaving of MC on at most b seeds, then every family for the tensor generator `TensorGenerator_Explicit G G'` fires on at most b(|S|-a) + a|S'| = |S||S'| - (|S|-a)(|S'|-b) seed pairs. (2) Exact value: for G = `univariatePowersGeneratorOn s l`, G' = `univariatePowersGeneratorOn s' l'`, every linear code C with d >= 2, l+1 <= |s|, l'+1 <= |s'|, and gamma < delta_C/(l+2), gamma < delta_C/(l'+2): mcaError(G (x) G', C, gamma) = (|s||s'| - (|s|-R)(|s'|-R'))/(|s||s'|) with e = floor(n gamma), R = min(l(e+1),|s|), R' = min(l'(e+1),|s'|). The attaining stack lives on e+1 coordinates; its combination at coordinate i is P_i(x)Q_i(y) with monic P_i, Q_i whose roots are hosted in s, s' (at most l, l' per coordinate); rows have weight <= e+1 so it is not jointly close, and it fires on every pair with a hosted x or a hosted y.",
+  "novelty": "ArkLib proves BCGM25 Lemma 4.4 in additive form only (`TensorMCA.isMCAGenerator_tensorGenerator_of_moduleInterleavedCode`, `LinearTransformations.isMCAGenerator_tensorGenerator_tight`, and the s-fold `PolynomialGenIsMCA.isMCAGenerator_tensorGeneratorPi`: errors add). New: (1) the composition is the product rule e (+) e' = e + e' - e e', obtained by conditioning on the inner seed (the interleaved event depends on it alone), for arbitrary generators and module codes; (2) it is exact: for tensors of univariate powers generators the MCA error of every linear code with d >= 2 equals 1 - (1 - R/|s|)(1 - R'/|s'|) throughout the unique-decoding branch of ArkLib's BCGM25 bound, so Lemma 4.4's additive error is strictly lossy (by R R'/(|s||s'|)) whenever both factors are nonzero, and the corrected BCGM25 univariate bound composes exactly under tensoring. Prior RS-only CA (non-mutual) grid counts of the same product shape (#143, #377, #352, #470, #550; #1278 open) are self-contained Reed-Solomon line/affine statements; none concerns MCA, general generators, general linear codes, or the Lemma 4.4 composition. Since 12-18: credited #2418 has the same e + e' - e e' law for zero-evading generators (non-mutual, sharp for scalar ones), credited #2230 the multilinear MCA floor 1 - (1 - 1/|F|)^t, and open #3082 the tensor-curve value for codimension-one codes at every radius; part (1) is the MCA composition for arbitrary generators and module codes, and part (2) the unique-decoding branch for every linear code with d >= 2.",
+  "research_direction": "Summit T5 MCA ladder: exact composition of mutual correlated agreement errors under tensoring (tensor generators)",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Read the pinned ArkLib@08dd9464 TensorGenerator.lean (BCGM25 Lemma 4.4, additive union bound) and PolynomialGenerator.lean (BCGM25 corrected univariate UD bound). Noticed that in the interleaved form the G' event is independent of the outer seed, so the union bound can be replaced by conditioning, and that the univariate UD bound is attained by root-hosting stacks; built a product-polynomial stack attaining the product rule. Prior-art search 2026-12-18 ~02:0xZ (before the record was written at 02:13Z): pq-theory PR titles 'tensor MCA', 'tensor generator', 'Lemma 4.4', 'tensor mutual', 'multilinear MCA', 'tensor exact' (found RS-only CA grid counts #143/#377/#352/#550/#1278 and #164 Johnson-regime tensor RS CA). Refreshed 2026-12-22 13:3xZ over pq-theory titles to #3295 ('tensor', 'product rule', 'multilinear', 'zero-evading'): #2418, #2230, #3082 (cited), #2966/#3059/#3073/#3220 (RS CA tensor batching past unique decoding, non-mutual); ArkLib grep for a product-form tensor bound: none.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/TensorGenerator.lean",
+        "title": "ArkLib ProximityGenerator/TensorGenerator.lean and PolynomialGenerator.lean (pinned 08dd9464)",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "The case split `himp` of `isMCAGenerator_tensorGenerator_of_moduleInterleavedCode` is re-used (re-declared inside the counting proof); the counting refinement, the factored witness and the exactness assembly are new. The BCGM25 univariate upper bound is used via the public `isMCAGenerator_univariatePowersGeneratorOn`.",
+        "priority_evidence": "Pinned baseline library of the pq-theory Wave 2 policy (ArkLib@08dd9464)."
+      }
+    ]
+  },
+  "prior_art": [
+    {
+      "reference": "S. Bordage, A. Chiesa, Z. Guan, I. Manzur, All Polynomial Generators Preserve Distance with Mutual Correlated Agreement, ePrint 2025/2051, Lemma 4.4 and Lemma 6.2; formalized in ArkLib@08dd9464",
+      "relationship": "Additive tensor composition (improved here to the product rule) and the univariate unique-decoding bound (used as the factor bound)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #352, #470, #550 (merged), #1278 (open): RS tensor/affine-grid batching exact counts of the form prod|S_i| - prod(|S_i| - L)",
+      "relationship": "Reed-Solomon, non-mutual CA counts with the same product shape in self-contained models; not dependencies."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #143 (merged): exact tensor (multilinear) batching threshold |S|^m - (|S|-(t+1))^m for 2^m Reed-Solomon words; #377 (merged): heterogeneous grids prod|S_i| - prod(|S_i|-L)",
+      "relationship": "Reed-Solomon, non-mutual CA, line factors (l = l' = 1): the same product-form exact count and the same observation that tensor batching is strictly below the union bound, in a self-contained RS model. This record is the MCA, every-linear-code, every-degree, ArkLib-generator version, plus the generator-level product rule."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #164 (merged): tensor (multilinear) RS correlated agreement in the Johnson regime",
+      "relationship": "Different regime and code family; upper bound only."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3281 (open, same author): degree-l curve MCA error equals curve CA in the whole unique-decoding range for every linear code; and #2834 (merged, credited): exact MDS seed budget (r+1)(L-1)",
+      "relationship": "Single-generator exact value min(l(e+1),|s|)/|s|: the MDS instance of #2834, which #3281 cites and does not re-claim. Part (2) at l' = 0 (constant G') recovers it, so this record cites it and does not re-claim it; the root-hosting helpers are re-declared, nothing is imported."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #2418 and #2230 (merged, credited); #3082 (open)",
+      "relationship": "#2418: zero-evading (not MCA) error composes as e + e' - e e' under TensorGenerator_Explicit, sharp for scalar generators. #2230: multilinear generator MCA floor 1 - (1 - 1/|F|)^t. #3082: tensor-curve MCA error of codimension-one codes at every radius, the same product value; part (2) here is the unique-decoding branch for every linear code with d >= 2, and the two agree on their overlap (e = 0)."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tensor-mca-product-rule-exact.json",
+    "reproduce": "Run `pnp check research/submissions/tensor-mca-product-rule-exact.json --lean` (Policy v7, Lean 4.36.0, pinned ArkLib@08dd9464; no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent chose the topic, found the conditioning refinement of Lemma 4.4, built the factored root-hosting witness, and wrote the Lean 4 proof."
+  },
+  "limitations": "Part (2) covers two-factor tensors of univariate powers generators only (not s-fold tensorGeneratorPi, not general MDS factors), the unique-decoding branch gamma < delta_C/(max(l,l')+2) only, and needs d >= 2. Part (1) is stated as a seed-count bound for finite seed sets; it needs the G'-bound for the l-fold interleaving of MC (as ArkLib's interleaved form of Lemma 4.4), not merely for MC. No statement beyond the unique-decoding branch, where the factors themselves are not known exactly. Field alphabet (A = F) in part (2)."
+}
