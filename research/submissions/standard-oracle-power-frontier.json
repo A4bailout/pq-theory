@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: exact power frontier of the VCVio standard oracle - trace counts k-torsion, order is the exponent of Y (formal)",
+  "claim": "Theorem StandardOraclePower.standardOracle_power_frontier: for finite nonempty X with DecidableEq X and finite Y with DecidableEq Y and AddCommGroup Y, writing N = |Y|, n = |X|, S for the pinned Quantum.standardOracle X Y on (X x Y) x Quantum.Database X Y, P k = S^k, tr k = trace(P k), O = 1, and Z_k = #{u : Y | k*u = 0} (k-torsion count): (1) entry law: (S^k) ((x,y),D) ((x',y'),D') = 1 iff x = x', D = D' and y = y' + k*(D.lookup x), else 0 - the k-th power translates the response register by k times the recorded answer; (2) trace formula: trace(S^k) = N*n*(1+Z_k)*(N+1)^(n-1); (3) order law: S^k = 1 iff k annihilates every u : Y, so the order of S is exactly the additive exponent of Y; (4) diagonal law: (S^k) p p = 1 iff k annihilates the answer recorded at p's queried cell; (5) involution law: S^2 = 1 iff u + u = 0 for every u : Y; (6) k = 1 boundary: trace(S) = 2*n*N*(N+1)^(n-1) and S = 1 iff every u : Y is 0.",
+  "novelty": "Pinned VCVio@27feb655 (Quantum/Oracle/Compressed/Oracle.lean) defines Quantum.standardOracle X Y as the table oracle of Quantum.Database.lookup and proves one-step facts (standardOracleEquiv_of_eq_none/some, unitarity, block conjugation), but it never iterates the oracle. This submission computes the exact spectral data of all powers: S^k is the per-block translation by k times the recorded answer, its trace counts the fixed basis states and equals N*n*(1+Z_k)*(N+1)^(n-1) where Z_k is the k-torsion count of Y, and S^k = 1 exactly when k annihilates Y, i.e. the order of the standard oracle is the additive exponent of the answer group. The involution criterion (Y 2-torsion) and the k = 1 boundary (trace 2nN(N+1)^(n-1), S = 1 iff Y trivial) follow. The nearest credited neighbour, #2407, concerns entries of the compressed oracle (a different operator); the open purified-extractor frontier (#2569) concerns a shift-action extractor operator, and #2932 a basis-read repeatability operator; none states standard-oracle powers, trace, or order.",
+  "research_direction": "T1 QROM purified model: exact powers, trace and order of the standard oracle unitary",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Gap found by inspecting the pinned Oracle.lean: upstream proves the one-step permutation lemmas and unitarity of Quantum.standardOracle but no power, trace, or order statement. The frontier was computed by identifying S with the basis matrix of standardOracleEquiv (basisMatrix_comp), iterating the one-step translation to y + k*(D.lookup x), counting fixed basis states by the queried-cell fiber (1 + Z_k favourable cell values, (N+1)^(n-1) free completions), and reading the order off the diagonal law. Dedup 2026-12-21: novelty_index.db 0 hits for standardOracle/tableOracle on pq-theory; GitHub code search standardOracle total 0; no credited or open PR states standardOracle powers, trace, or order; nearest neighbours #2407 (compressed-oracle entries, credited) and #2569/#2932 (extractor / basis-read operators), all different operators.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio Quantum/Oracle/Compressed/Oracle.lean, Basic.lean (pinned)",
+        "relationship": "Pinned upstream source of Quantum.standardOracle, Quantum.standardOracleEquiv, Quantum.Database.lookup and the basisMatrix calculus, from which the power, trace and order laws are computed; upstream proves only one-step equiv lemmas and unitarity.",
+        "priority_evidence": "Pinned checkout VCVio@27feb655 inspected 2026-12-21: standardOracle/standardOracleEquiv and one-step lemmas in Oracle.lean; Database.lookup in Basic.lean; no power, trace, or order statement for the standard oracle in Oracle.lean.",
+        "authors": [
+          "Quang Dao (VCVio)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/issues/2407",
+        "title": "Credited compressed-oracle entry frontier (pq-theory #2407)",
+        "relationship": "Nearest credited neighbour in the same module; distinguished in prior_art: entries of the compressed oracle, not powers/trace/order of the standard oracle.",
+        "priority_evidence": "PR #2407 credited on MuncleUscles/pq-theory before 2026-12-21; its statement concerns compressedOracle entries, with no standardOracle power, trace, or order claim.",
+        "authors": [
+          "pq-theory contributor (PR #2407)"
+        ]
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "Compressed-oracle security framework: purified QROM model",
+        "relationship": "Framework whose purified model is built on the standard oracle acting on a purified database; the exact order (exponent of Y) and power traces of that unitary are the spectral data underlying repeated-query arguments, formalized here exactly for the pinned operator.",
+        "priority_evidence": "Compressed-oracle framework (Zhandry-style purified QROM); its standard oracle is the same per-block translation unitary, stated here in the pinned VCVio formalization.",
+        "authors": [
+          "Compressed-oracle framework authors"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/standard-oracle-power-frontier.json",
+    "reproduce": "Lean 4.36.0: compile the artifact source with imports VCVio.Quantum.Oracle.Compressed.Oracle and Mathlib.Tactic in the pinned VCVio@27feb655 lake environment (lake env lean --trust=0). Expected: exit 0, no sorry/native_decide/bv_decide, #print axioms StandardOraclePower.standardOracle_power_frontier = [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x183D76A7882334550E80f3A09E54b27306e800F6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the power/trace/order gap over the pinned standardOracle (upstream gives only one-step equiv lemmas and unitarity); proved the power entry law by basis-matrix composition and iterate translation, the trace formula N*n*(1+Z_k)*(N+1)^(n-1) by queried-cell fiber counting (empty cell plus k-torsion values), the order law S^k = 1 iff k annihilates Y (order = additive exponent of Y), the diagonal k-torsion detection law, the involution criterion, and the k = 1 boundary, in hypothesis-pinned root form."
+  },
+  "limitations": "Finite nonempty cell set X with DecidableEq X and finite answer type Y with DecidableEq Y and AddCommGroup Y, over the pinned VCVio@27feb655 standardOracle. The result is the exact power/trace/order data of the standard oracle unitary itself; it does not address the compressed oracle's spectrum, post-query states, or distinguishability bounds. The order law uses a queried cell, hence Nonempty X. No assumption-free security claim for any real hash or signature is made.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Pinned upstream library (VCVio@27feb655). Quantum.standardOracle and Quantum.standardOracleEquiv are defined in Compressed/Oracle.lean with one-step lemmas (standardOracleEquiv_of_eq_none/some) and unitarity. This submission iterates that permutation to all powers and computes the trace and order, which upstream does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/issues/2407",
+      "relationship": "Credited exact entry frontier for the compressed oracle in the same module. Different operator: it states compressed-oracle entries, not powers, trace, or order of the standard oracle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/issues/2569",
+      "relationship": "Open purified-extractor exact frontier (shift action, powers, adjoint, trace census of an extractor operator). Different operator and quantity: it states no standard-oracle power entry law, torsion trace, or exponent order law."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Compressed-oracle framework whose purified model queries through the standard oracle on a purified database; the order of that unitary (the additive exponent of Y) and its power traces are the exact repeated-query spectral data formalized here."
+    }
+  ]
+}
