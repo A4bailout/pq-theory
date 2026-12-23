@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 unflipped-phase Pareto frontier: coefficient pair exact iff (A-1)(B-1) >= 1",
+  "claim": "On Summit T1 (reusable compressed-oracle library theorems), over VCVio@27feb655 Quantum.unflippedPhase and Quantum.phaseCell, UnflippedPhaseParetoFrontier.result proves that a coefficient pair (A,B) satisfies ||unflippedPhase chi fl psi||^2 <= A*||(phaseCell psi) none||^2 + B*(|fl|/|Y|)*sum_a ||psi a||^2 for every finite abelian answer group Y, nontrivial character chi, flip set fl and cell vector psi if and only if A>1, B>1 and (A-1)(B-1)>=1. The upstream Young family (1+s, 1+1/s) is therefore exactly optimal: the phase-coefficient inflation and the flipped-proportion error coefficient in the phase-restriction drop cannot both be improved below this frontier.",
+  "novelty": "Pinned VCVio norm_unflippedPhase_sq_le gives only the sufficient Young family (1+s, 1+1/s) for replacing the unflipped phase component by the full empty-coordinate component, with no necessity or coefficient lower bound. No credited or open pq-theory record mentions unflippedPhase (full-text search, snapshot fetched 2026-12-22); the nearest credited neighbour #2612 classifies local-potential leak rates, a different coefficient problem. Necessity here uses a coupled two-coordinate family on bit strings: singleton flip set, unflipped amplitude spread evenly with conjugate-character phases so the unflipped component is maximal, flipped amplitude t free, and N=2^(s+1) sent to infinity at the optimal ratio t=-A/(A+B), forcing AB/(A+B)>=1.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/LocalPotential.lean (norm_unflippedPhase_sq_le, norm_phase_flipped_sq_le)",
+      "relationship": "Pinned upstream sufficient Young family (1+s, 1+1/s) and flipped-component bound; no necessity, no exact coefficient region."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/LocalPotential.lean (sum_norm_flipCommutator_sq_le_drop)",
+      "relationship": "Downstream consumer: dropping the phase restriction inflates the phase coefficient by (1+s) and adds error (1+1/s)*lam*d*beta; this frontier prices that trade-off exactly."
+    },
+    {
+      "reference": "Credited pq-theory #2612 (local-potential leak-rate exact frontier)",
+      "relationship": "Nearest credited neighbour: least feasible leak rate for LeakBound conditions; does not bound unflippedPhase coefficients."
+    }
+  ],
+  "research_direction": "Summit T1: reusable compressed-oracle library theorems, unflipped-phase coefficient Pareto frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio LocalPotential: unflippedPhase Young bound and flip-commutator drop",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream unflipped phase component, sufficient Young coefficient family and its downstream drop theorem; upstream states no necessity or exact coefficient region.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the Wave 2 stack; duplicate search over credited and open pq-theory records (snapshot fetched 2026-12-22T21:50Z) found no unflippedPhase result."
+      }
+    ],
+    "discovery_basis": "The upstream Young family (1+s, 1+1/s) traces the hyperbola (A-1)(B-1)=1; spreading unflipped amplitude evenly over a large bit-string alphabet with a singleton flip set makes the flipped-proportion term vanish relative to the phase term, and optimizing the flipped amplitude ratio shows every feasible pair lies on or above that hyperbola."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/unflipped-phase-pareto-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/unflipped-phase-pareto-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact unflipped-phase coefficient region, including the bit-string necessity family and ratio optimization, over the pinned VCVio compressed-oracle vocabulary."
+  },
+  "limitations": "The frontier is for one cell and the stated two-term form with flipped-proportion error coefficient; it does not price multi-cell accumulation, truncated-oracle commutators directly, or duplex-sponge/QROM probability bounds. Necessity uses arbitrarily large finite alphabets, so no single finite Y attains the boundary obstruction."
+}
