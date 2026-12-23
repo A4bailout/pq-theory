@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact punctured quartic-centre list size for RS(q-1,2) on F*, with degenerate-stratum jump",
+  "claim": "Punctured Reed-Solomon top-level list at gap two, k=2. Let F be a finite field of characteristic not 2 or 3, q = |F|, and h a centre of degree exactly 4 against dimension-2 codewords, with agreement counted only on the primitive domain F*. Write a, l, b for the coefficients of x^3, x^4, x^2 in h, D = 3a^2 - 8lb, u = chi(a^2 - 4lb), v = chi(a^2 - 3lb), w = chi(-3), e = chi(-2), and base for the full-field value 24L_full of the same centre (q^2-6q+5-6e(q-1) if D=0, else q^2-6q+11+q chi(-D)+6e+3 chi(D)+8 chi(3D)). The theorem evaluates 24L* in closed form for every centre: if v = 0 (the degenerate stratum a^2 = 3lb) then 24L* = base when w = -1, and 24L* = base - 8(q-4) - 24(1-chi(a)^2) when w = 1; otherwise 24L* = base - 4(q-6-3u-w-3v+3(1-u^2)+6(1-chi(b)^2)). So the punctured list size is governed by the multiplicative scaling invariants u and v, not by the affine depressed character alone, and the correction jumps on the degenerate stratum according to chi(-3).",
+  "novelty": "On the full field the gap-two list size depends only on chi of the depressed invariant D, because affine maps x -> ux+t transport the agreement fibre. Puncturing at zero destroys translation: only scaling x -> ux preserves F*, so the fibre invariants change type, from the affine character chi(D) to the multiplicative ratio invariants u = chi(a^2-4lb) and v = chi(a^2-3lb). The new step is the exact evaluation for an arbitrary quartic centre: the punctured fibre is the full-field fibre minus the triple fibre through zero, and that triple count is evaluated in closed form by an ordered-triple character sum (quadratic character sum with discriminant 8(3C-s^2)) plus inclusion-exclusion over repetitions and zero coordinates. On the degenerate stratum v = 0 the character sum degenerates and the correction jumps by 8(q-4) (plus 24 when a = 0) exactly when chi(-3) = 1, and vanishes when chi(-3) = -1; this jump is not visible from the monomial slice. The monomial centre a = b = 0 recovers the previously credited punctured spectrum as a special case and is not claimed as new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/689",
+      "relationship": "Credited gap-one list size on the primitive domain F* for degree-(d+1) centres: one power-sum condition, two values, scaling argument. The present result is gap two (two conditions) at k=2 with a triple-fibre correction and degenerate jump."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1114",
+      "relationship": "Credited exact punctured spectrum of the monomial quartic centre x^4 against RS(q-1,2), four regimes by chi(-2), chi(-3). This is the a=b=0 slice of the present arbitrary-centre evaluation, acknowledged and not reclaimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/663",
+      "relationship": "Credited punctured cubic-centre spectrum RS(q-1,2) with puncture-location dichotomy. Monomial and gap-one; different centre class and invariant type."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2363",
+      "relationship": "Credited (this contributor) full-field gap-two classification by chi of the depressed invariant with exact quartic evaluation. Supplies the base term; puncturing changes the invariant type from affine to multiplicative."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2552",
+      "relationship": "Credited (this contributor) gap-two excluded characteristics on the full field. Different domain and strata; no punctured evaluation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2782",
+      "relationship": "Credited (this contributor) gap-two second-level exact agreement spectrum on the full field. Different agreement level and domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3044",
+      "relationship": "Gap-three arbitrary-centre classification by the j-invariant on the full field (this contributor). Different gap, domain, and invariant; no punctured count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3228",
+      "relationship": "Open gap-r centre coefficient census and counting identity for a general domain D, without evaluating the count. The present result evaluates the punctured k=2 count in closed form."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list decoding: exact punctured list size at gap two for arbitrary centres",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Agreement exactly 4 on F* forces h-p to be the leading coefficient times the locator of its 4-point agreement set S in F*, so the top two coefficients fix the sum s and sum of squares C of S. Splitting the full-field fibre by whether 0 lies in S gives L* = L_full - T with T the triple fibre in F*. Ordered triples with given (s,C) are counted by fibering over the first coordinate into pair counts and evaluating the resulting quadratic character sum; inclusion-exclusion over equal coordinates and zero coordinates then gives 6T in closed form, with a degenerate case at 3C = s^2. Brute-force verified for all normalized centres over prime fields q=11..73 and GF(25), GF(49) before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-punctured-quartic-centre-exact-list.json",
+    "reproduce": "Compile the bundle source with its listed imports prepended under Lean 4.36.0 and the pinned Mathlib. Contribution.result compiles with no sorry/admit and #print axioms reports exactly [propext, Classical.choice, Quot.sound]. The root statement uses only Mathlib/baseline constants (no self-defined constants); a local canonical Expr-renderer estimate is 29,461 bytes, under the 32,768-byte limit. Brute-force checks (verification aid only): the closed form for all normalized centres over prime fields q=11..73 and over GF(25) and GF(49), with no mismatch."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9D9C48F3037645f0495DB329F4454892cE9b5a3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and locally verified by Sky's agent (Aira) under Sky's direction; brute-force scouting and Lean proof by the agent."
+  },
+  "limitations": "k=2 only and characteristics 2 and 3 excluded; the general-k punctured classification by the scaling ratio invariant is not claimed here (canonical-size limit). The formula is stated relative to the full-field value base of the same centre, whose evaluation is prior credited work; the new content is the puncture correction and its degenerate-stratum jump. Agreement is counted on F* only; centres are arbitrary quartics, but no statement is made for punctures at other points or for higher gap."
+}
