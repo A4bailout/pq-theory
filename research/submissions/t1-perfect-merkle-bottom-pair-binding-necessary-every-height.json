@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: perfect Merkle bottom-pair binding is necessary at every height; height-1 injectivity alone does not bind height 2",
+  "claim": "Summit T1 (leanXMSS / multi-extractable Merkle), stated directly over the pinned VCVio declarations PerfectMerkleTree.merkleRoot and Function.Injective2. First, bottom-level binding is necessary at every height and is never healed by upper levels: for any value type Y, any address-indexed node hash, any bottom address k and any two distinct leaf pairs (a,b) != (a',b') with nodeHash 1 k a b = nodeHash 1 k a' b', there are two leaf assignments that take exactly these values on the bottom pair {2k, 2k+1}, agree on every other leaf, and whose ancestor roots merkleRoot _ nodeHash (z+1) (k / 2^z) agree for every z, i.e. at every height above the colliding bottom node. So a single height-1 collision at address (1,k) breaks position binding of that leaf pair in every taller perfect tree containing it, no matter how the upper node hashes behave. Second, the converse direction is a strict dichotomy: height-1 injectivity alone does not bind height 2. There is a node hash on Nat whose height-1 maps are injective in the pair (Injective2 at every address k) yet two leaf assignments differing inside the right bottom pair {2,3} have the same height-2 root. Together: Merkle position binding is a per-level property - each level's collision resistance is necessary, and no single level's injectivity is sufficient for the levels above it. The proof is a locality lemma (a subtree root depends only on its leaf interval) plus induction transporting the bottom collision up the ancestor chain, and an explicit pairing-function counterexample for the insufficiency side.",
+  "novelty": "Upstream VCVio proves the sufficient side: climb_binding / findCollision_oriented extract a node-hash collision from a forged opening, and opening uniqueness follows from per-level injectivity. It does not state the necessary side proved here: that one height-1 collision at (1,k) yields two assignments differing only on that bottom pair with equal ancestor roots at every height, nor the matching insufficiency that height-1 Injective2 at every address still allows a height-2 binding failure in the sibling subtree. Credited and open neighbours are the collision-extractor iff (extractor trigger condition), Merkle grafting (root decomposition under shifted addressing), authPath cache repair, and a closed leaf-support sharpness iff for additive hashes; none states necessity / non-healing of a bottom collision at arbitrary height or the per-level dichotomy. Operation-name searches (merkleRoot, PerfectMerkleTree) and title-concept searches (Merkle binding necessary, position binding Merkle, height-1 collision Merkle, bottom pair Merkle, Injective2 Merkle) over open, closed and merged pq-theory PRs on 2026-12-21 return no same statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean",
+      "relationship": "Pinned upstream VCVio perfect Merkle engine: merkleRoot recursion, climb_binding and findCollision_oriented (sufficient-side extraction). The present result is the necessary side - a bottom collision is never healed at any height - plus height-1 injectivity insufficiency for height 2, neither stated upstream."
+    },
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+      "relationship": "FIPS 205 (SLH-DSA) defines the XMSS/FORS perfect Merkle trees and authentication paths whose root recursion merkleRoot formalizes; per-level hash binding is the assumption this dichotomy isolates."
+    }
+  ],
+  "research_direction": "Summit T1: per-level necessity dichotomy for perfect Merkle position binding over pinned VCVio merkleRoot.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library supplying PerfectMerkleTree.merkleRoot and the sufficient-side climb_binding extraction; the necessity / non-healing transport and the injectivity-insufficiency counterexample are the new steps.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; no discovery claimed for the Merkle engine itself."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "title": "Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines XMSS/FORS perfect Merkle trees (Algorithms 9/11/15/17) whose per-level node-hash binding this result shows is necessary level by level.",
+        "priority_evidence": "Classical standard; the formal per-level necessity dichotomy over pinned VCVio is the contribution."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-21: operation-name searches (merkleRoot, PerfectMerkleTree) and title-concept searches (Merkle binding necessary, position binding Merkle, height-1 collision Merkle, bottom pair Merkle, Injective2 Merkle) over open/closed/merged pq-theory PRs, near neighbours (collision extractor iff, grafting, cache repair, leaf-support iff) read at statement level; none states bottom-collision necessity at every height or height-1 injectivity insufficiency."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-perfect-merkle-bottom-pair-binding-necessary-every-height.json",
+    "reproduce": "Run the pinned Policy v7 verifier on MerkleBottomBinding.main; Lean 4.36.0 compile against pinned VCVio (VCVio.CryptoFoundations.MerkleTree.Addressed.NatIndexed) is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Perfect binary trees with (height, index)-addressed node hashes only, as in XMSS/FORS. The necessity side transports a single height-1 collision at a fixed address k to ancestor roots; it does not quantify collision-finding probability, multi-target extraction, or non-perfect / unbalanced trees. The insufficiency side is an explicit Nat counterexample showing height-1 injectivity alone cannot bind height 2; it does not claim any concrete hash is weak."
+}
