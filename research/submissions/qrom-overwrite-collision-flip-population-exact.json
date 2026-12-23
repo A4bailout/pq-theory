@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: exact overwrite collision flip population in the compressed QROM, flip+1 <= size, restoring flips iff collision solely through cell (formal)",
+  "claim": "Exact overwrite frontier for the compressed-oracle collision event in pinned VCVio (Summit T1): overwriting an occupied cell of a compressed database, with erased database E and original answer y0, flips the binary collision label exactly on the answers stored elsewhere in E (empty if an external bad event holds or E already collides); the flip population plus one is at most the overwritten database size, with equality iff no bad event and E is collision-free; and restoring the original answer y0 flips the label iff E is collision-free and y0 is already stored elsewhere, i.e. the collision was solely through the overwritten cell. This is the unrecording/state-restoration direction of the collision potential charge: an overwrite query is charged at most size-1 answers, strictly below the filling bound, with an exact equality criterion.",
+  "novelty": "New exact classification in the overwrite/unrecording direction, not a restatement of upstream VCVio: upstream proves only the filling-direction inclusion collisionFlipSet_subset_values and card_collisionFlipSet_le (|flip| <= size). This computes the flip set exactly for overwriting an occupied cell, sharpens the charge to size-1, and characterises both equality and the restoring-answer flip iff the collision was solely through the overwritten cell (state-restoration criterion, in the direction of the 2026-12-18 duplex state-restoration milestone at the collision-label layer).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2477",
+      "relationship": "Our credited k-fold collision flip population: filling an empty cell, k-fold event, (k-1)|flip| <= size. Different operation (overwrite of an occupied cell with erased-database baseline), binary label, size-1 bound and restoring-answer iff; disclosed as the closest family member."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1648",
+      "relationship": "Closed unmerged filling-direction exact flip dichotomy (proof verification failed, never credited). Overwrite direction and conclusions differ."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2023",
+      "relationship": "Open multi-target preimage flip (filling direction, target set): different event."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Upstream pinned VCVio Compressed/Collision.lean: filling-direction subset and size bound only; no overwrite direction, no exact flip set, no size-1 bound, no restoring criterion."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library theorems for leanXMSS QROM unforgeability.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-20, incremental rescan 2026-12-20 13:xx CST: binaryFlipSet hits only #2477 (ours, credited), #2023 (open, multi-target), #1648 (closed); overwrite collision flip zero hits; bricks/dedup base zero for binaryFlipSet/collisionLabel/Database.values."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-overwrite-collision-flip-population-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/qrom-overwrite-collision-flip-population-exact.json --lean. Locally verified Lean 4.36.0 --trust=0 exit 0, axioms [propext, Classical.choice, Quot.sound], triviality probe fallen 0/4."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8D48C6E0025341cf3efbC29A7126738dA53f0f08",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design (exact overwrite flip set, size-1 charge, equality and restoring-answer iff) and Lean proof over pinned VCVio Quantum.Database/binaryFlipSet."
+  },
+  "limitations": "Scope is the binary collision label flip population for overwriting one occupied cell of a recorded database; it does not itself bound QROM distinguishing advantage or handle k-fold overwrite events."
+}
