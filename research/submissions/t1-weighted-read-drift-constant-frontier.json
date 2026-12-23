@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: weighted classical-read drift constant frontier - coherence constant 2 is optimal with exact finite threshold (formal)",
+  "claim": "Summit T1 reusable compressed-oracle library: the coherence constant 2 in the pinned VCVio classical-read drift bound Quantum.weighted_read_drift (VCVio@27feb655, Quantum.readMass/readMass_eq/cellCompress) is exactly optimal, with a finite failure threshold. For a finite nonempty answer type Y, N=|Y|, any fallback, and any balanced sign s:Y->R with s y = +/-1 and sum s = 0, take w y=(1+s y)/2 (uniform mean 1/2, variance 1/4) and psi_t none=1, psi_t (some y)=t*s y/2 (occupied mass N t^2/4, total mass 1+N t^2/4). One 4-part conjunction: (1) exact weighted read sum_y w y * readMass fallback {y} psi_t = 1/2 + N t^2/8 + t*sqrt(N)/2 for all real t, via pinned readMass_eq and the exact cellCompress action; (2) for t>0 and any constant K, the K-version of the drift right-hand side mu*total + K*sqrt(Var*||psi none||^2)*sqrt(occupied) + occupied (with mu=1/2, Var=1/4, occupied and total substituted) is strictly below the weighted read sum iff t < (2-K)/sqrt(N), a complete finite threshold; (3) every K<2 admits a counterexample t>0 with occupied mass N t^2/4 < (2-K)^2/4, so no smaller constant works even at arbitrarily small occupied mass; (4) the pinned Quantum.weighted_read_drift itself gives the K=2 bound on this family. Hence 2 is the optimal coherence constant in the classical-read drift inequality consumed by compressed-oracle QROM analyses, and the extremal mechanism is exact coherence between the empty sector and a balanced occupied sign pattern. Resubmission repair of PR #3062, whose 11-part statement exceeded the 32768-byte canonical pilot limit (checker-limit terminal, 0 penalty, not judged on merit); the statement is compressed to the four core frontier components, locally measured pp.all rendering 25275 bytes.",
+  "novelty": "First optimality result for the pinned weighted_read_drift bound: the constant 2 is shown best possible by an explicit balanced-sign extremal family with the weighted read sum computed exactly, the exact finite threshold t<(2-K)/sqrt(N) for failure of any K-version, and counterexamples for every K<2 at occupied mass below (2-K)^2/4, together with the pinned K=2 bound on the same family. Prior compressed-oracle cards treat fallback leakage, pinching and commutator constants, phase-cell characters/spectra and Kraus Gram structure of basis reads; none addresses sharpness of the classical-read drift coherence constant. This is a compressed-statement repair resubmission of own PR #3062 (canonical-size checker-limit terminal, not merit-judged), disclosed here.",
+  "prior_art": [
+    {
+      "reference": "credited t1-cell-read-fallback-dependence",
+      "relationship": "Dependence of classical read mass on the fallback value; here the singleton readMass is fallback-independent on the extremal family and the drift constant itself is proved optimal."
+    },
+    {
+      "reference": "credited compressed-oracle-pinching-constant",
+      "relationship": "Sharp constant for a pinching inequality, a different operator inequality; not the weighted classical-read drift bound or its coherence term."
+    },
+    {
+      "reference": "credited classical-read-commutator-constant",
+      "relationship": "Operator-norm commutator constant for classical reads; no weighted drift expectation, variance term, or optimality threshold."
+    },
+    {
+      "reference": "credited t1-phase-cell-character",
+      "relationship": "Character structure of phase cells; does not evaluate readMass drift or the constant 2."
+    },
+    {
+      "reference": "credited qrom-phase-cell-spectrum",
+      "relationship": "Spectrum of phase cells; no classical-read weighted drift frontier."
+    },
+    {
+      "reference": "pq-theory PR #2805 exact Kraus Gram frontier of compressed basis reads (open)",
+      "relationship": "Gram orthogonality/completeness/trace of basis-read Kraus operators; no weighted drift bound, variance coherence term, or constant optimality."
+    },
+    {
+      "reference": "own pq-theory PR #3062 (checker-limit terminal) and #2870 (bundle-check terminal)",
+      "relationship": "Same weighted-read-drift frontier result; #2870 died on isolated-verifier notation, #3062 on canonical statement size over the 32768-byte pilot limit before merit judging. This repair compresses the root statement from 11 components to the 4 core frontier components."
+    }
+  ],
+  "research_direction": "Summit T1 reusable compressed-oracle library: sharp constants and exact frontiers for classical reads on one compressed cell",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "2026-12-20 dedup, re-scanned 2026-12-24 before repair resubmission: GitHub search weighted read drift / readMass drift in pq-theory returns only own #3062 (open, checker-limit terminal) and #2870 (closed); weighted_read_drift code search 0. Credited neighbours t1-cell-read-fallback-dependence, compressed-oracle-pinching-constant, classical-read-commutator-constant, t1-phase-cell-character, qrom-phase-cell-spectrum none state weighted_read_drift constant optimality. Cap: theory credited=1, cap=2, undecided=0 after #3062 terminal, headroom>=1; checker-limit failure is 0 penalty."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-weighted-read-drift-constant-frontier.json",
+    "reproduce": "Lean 4.36.0 imports [VCVio.Quantum.Oracle.Compressed.CellRead, Mathlib.Tactic]: Contribution.result, 0 self-defs in statement, no import lines in source, binders annotated, triviality 0/4. Repair of PR #3062 canonical-size checker-limit terminal (tracker 8010637618): root compressed 11->4 components, local pp.all root rendering 25275 bytes (old 49613), definition closure ~4KB, under 32768 pilot limit. Local stub compile 2026-12-24 vs pinned Mathlib oleans, stub mirrors pinned cellAmp/cellCompress/readBranch/readMass defs (readMass_eq/weighted_read_drift stub axioms, pinned statements), lean --trust=0 exit 0; leanexport 52.8MB/12198 decl, leanchecker/paranoid/lean4lean/nanoda rc0, con-leche/con-ron decline only on stub axioms. Hosted compile pending worker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE53B6A9E9e37AcF32Fe49De1a9bed1A4cc9Da973",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formalization and proof of the exact optimality frontier for the coherence constant 2 in the pinned VCVio classical-read drift bound Quantum.weighted_read_drift, on the balanced sign extremal family, with prior-art differentiation against the credited fallback-dependence, pinching-constant, commutator-constant, phase-cell character and QROM phase-cell spectrum cards; compressed-statement repair of own PR #3062."
+  },
+  "limitations": "Optimality is for the coherence constant in the stated drift form mu*total + K*sqrt(Var*||psi none||^2)*sqrt(occupied) + occupied, witnessed on one balanced-sign family; it does not claim the occupied-mass term or the variance factor is separately optimal, nor a full equality-case classification of weighted_read_drift."
+}
