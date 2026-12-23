@@ -1,0 +1,71 @@
+{
+  "attribution": {
+    "contributions": "Searched local novelty index and GitHub open/closed PRs for collisions and read the closest open PR bodies (#2867 path refresh, #2831 graft); designed the sibling-opening consistency-or-collision statement with sharpness examples; wrote the proof (leaf-up fold characterization of the addressed engine, climb splitting under shifted addresses, parent-level case split feeding upstream findCollisionBetween extraction) and verified it against pinned VCVio oleans.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x41562fea8d28f4Ae94410079733594E3FE1a44D6"
+  },
+  "claim": "Anchored in pinned VCVio (Verified-zkEVM/VCVio@27feb655, PerfectMerkleTree.climb): for every leaf type with decidable equality, position-indexed node hash h, index t, leaf values y1 y2, first sibling values a b and upper paths p q of equal length, if the sibling openings climb to one root, climb h (2t) y1 (a::p) = climb h (2t+1) y2 (b::q), then either they are mutually consistent (a = y2, b = y1 and p = q) or there is a node-hash collision at an address (k, (2t)/2^k) on their common ancestor chain with 1 <= k <= p.length+1: distinct child pairs c1 c2 with h k ((2t)/2^k) c1.1 c1.2 = h k ((2t)/2^k) c2.1 c2.2. No honest tree or honest root is assumed. This is the deterministic two-opening extraction base case for multi-opening (multi-extractable) Merkle binding on the leanXMSS T1 ladder.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-perfect-merkle-sibling-openings-consistency-collision.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-perfect-merkle-sibling-openings-consistency-collision.json --lean. Locally verified in verifier-assembled form (import Init + VCVio.CryptoFoundations.MerkleTree.Addressed.NatIndexed + bundle namespace) against the pinned VCVio@27feb655 oleans built locally, Lean 4.36.0 --trust=0, exit 0, axioms exactly propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Sibling leaves only (indices 2t and 2t+1) and equal upper-path lengths; openings at arbitrary distinct indices, the quantitative QROM multi-target bound, and target-collision resistance of the node hash are separate ladder rungs. The collision target height k is existential, not computed by a named extractor function, though the proof extracts it via upstream findCollisionBetween above the parent.",
+  "novelty": "Crowding check 2026-12-21: GitHub search on MuncleUscles/pq-theory (open and closed) for findCollisionBetween returned 0, sibling+consistency 0, climb 10 and authPath 12 (closest open #2867 cached-path refresh after leaf writes and our graft #2831, both read and disjoint), merkleRoot 5 (only #2831 open, #2867 open, #2432/#2623/#2342 closed), multi-extractable 7 (milestone/counterexample pieces in other modules, no sibling-opening dichotomy on PerfectMerkleTree.climb). Local novelty index (docs=763): authPath/findCollisionBetween only our credited extractor, two-openings/sibling-opening/multi-opening 0 hits. Upstream NatIndexed proves single-opening completeness and honest-root binding (climb_authPath, climb_binding) but no two-opening consistency-or-collision dichotomy without an honest root. Race rescan 2026-12-21: open #3038 (bottom-pair binding necessity + height-2 counterexample) and #2867 read clause-by-clause, both disjoint from this two-opening consistency-or-collision dichotomy.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio PerfectMerkleTree.climb_authPath / climb_binding / findCollisionBetween_sound (pinned 27feb655)",
+      "relationship": "Single-opening completeness, honest-root oriented binding, and soundness of the between-openings extractor at one index. None states a two-opening dichotomy for sibling leaves with no honest root; this result combines climb splitting at the parent with that extractor to get consistency-or-collision on the common ancestor chain."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2623 perfect Merkle extractor exact frontier (ours, credited 475)",
+      "relationship": "Classifies when findCollision succeeds against the honest opening of one leaf. Different mechanism: one adversarial opening versus honest, not two sibling openings versus each other, and it assumes the honest root; no consistency alternative is stated there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2831 perfect Merkle grafting exact frontier (ours, in judging)",
+      "relationship": "Root layer-composition identity across heights. This result is about verifier-side openings at sibling leaves and collision extraction, not root composition; the climb-splitting lemma proved here is internal and not the grafting identity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2867 addressed Merkle path refresh (one-slot cache repair)",
+      "relationship": "Maintains cached honest authentication paths through leaf-write streams. It assumes honest initial paths and gives no collision extraction or consistency dichotomy for two arbitrary sibling openings climbing to one root."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PR #25 adaptive two-opening Merkle path binding in the QROM (credited)",
+      "relationship": "Probabilistic QROM bound for two openings along one adversarially chosen addressed route, over a different VCVio module with a dependency brick. This result is deterministic, sibling-indexed, on pinned PerfectMerkleTree.climb, with an exact consistency alternative and no query bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PR #2432 perfect Merkle root leaf-support frontier (ours, merit-rejected)",
+      "relationship": "Classified which leaf positions influence merkleRoot. This result does not restate support: it is a two-opening binding dichotomy with collision extraction, a different frontier on the same pinned tree."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched GitHub issues/PRs (open and closed) on MuncleUscles/pq-theory for findCollisionBetween (0), sibling+consistency (0), climb/authPath/merkleRoot (closest open #2867/#2831 read, disjoint), multi-extractable (milestone pieces, other modules); local novelty index docs=763 (two-openings 0). Read pinned NatIndexed source: upstream has single-opening completeness/binding only, so formulated and proved the sibling two-opening consistency-or-collision dichotomy with sharpness examples.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 in pq-theory open-policy.json libraries.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean",
+        "relationship": "Pinned upstream declarations this result is about.",
+        "title": "Perfect Merkle trees with heap-style natural-number addressing (PerfectMerkleTree.climb)"
+      },
+      {
+        "authors": [
+          "NIST"
+        ],
+        "priority_evidence": "Published 2024, predates this submission.",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "relationship": "XMSS/XMSS^MT specification whose authentication paths PerfectMerkleTree formalizes.",
+        "title": "FIPS 205 Stateless Hash-Based Digital Signature Standard"
+      }
+    ]
+  },
+  "research_direction": "Summit T1 leanXMSS QROM ladder: deterministic two-opening (multi-extractable) binding base case for pinned VCVio perfect-tree Merkle openings.",
+  "schema_version": 3,
+  "title": "Summit T1: perfect Merkle sibling openings exact frontier - consistent or addressed collision on common ancestor chain"
+}
