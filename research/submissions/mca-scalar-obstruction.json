@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp scalar seed threshold for linear MCA transfer with two inputs, two rows and three erasures",
+  "claim": "ScalarLift.result. Fix a finite field of size q, coordinate count n, seed count s and real radius δ. Put t = ⌊nδ⌋₊ and b = ⌊t/2⌋ + 2. If s ≤ q, every scalar linear code, generator, finite input count, finite row count and input family admit one linear row functional preserving every active IsMCA event at every real radius simultaneously.\n\nIf either (t ≥ q and n ≥ q+1) or (t ≥ 3 and n ≥ (q+1)b), this universal property is equivalent to s ≤ q. In particular three erasures and n ≥ 3(q+1) suffice for every field. When s > q, two rows and two input words suffice for failure: all seeds are nonzero and cover every projective direction. All seeds are jointly active at δ. Each linear functional loses a seed at every radius ε ≤ δ, even allowing a different witness set.",
+  "novelty": "The converse needs scalar coordinates and fixed arity two. Put a two-component symbol at each projective point. Its scalar block consists of affine evaluations with the slope vanishing precisely in that point’s direction. Each nonzero block costs at least b−1 erasures. The outer syndrome sums products of two linear forms, one fixed by the point and one from its symbol. At a seed x each generated row has an alternative representative supported at x by symmetry. Deleting that block makes the joint event active.\n\nFor any nonzero mixture take its own direction x as seed. Its syndrome is a nonzero scaled square. A matching codeword differs on at most t coordinates, so by 2(b−1)>t its residual occupies a single block. Evaluating the square identifies x. The remaining evaluations force the local symbol parallel to x, hence every letter of the block is nonzero. Any witness must now erase the entire block and therefore extends both mixed inputs. When t ≥ q a separate zero-code construction handles even very short lengths.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean#L98-L223",
+      "relationship": "The small-seed proof supplies the row-functional avoidance and projection lemmas. A maximal witness per seed makes this direction simultaneous over all radii. The scalar converse is the main result."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/891",
+      "relationship": "The field-size condition in the stability question motivates the seed threshold. I give a sharp scalar obstruction to the linear selection step, with no assertion of a gap in optimal probabilities."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3042",
+      "relationship": "My earlier optimal width result gives a converse with an unrestricted module alphabet, independent parity components and variable arity. Those components are unavailable for scalar words. Here the converse already works over the field itself, with two inputs, two rows and three erasures for every q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3046",
+      "relationship": "My single-row criterion and pair selection transfer every scalar family for fewer than two errors. The new theorem constructs a family resisting every linear functional from three errors onward under explicit length conditions. The two-error case in general remains open here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2853",
+      "relationship": "Earlier two-input scalar stability at one erasure. Here all directions occur and every linear mixture loses a seed in a larger erasure regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2535",
+      "relationship": "Strict optimal-error gain over module alphabets by projective syndromes. I instead give an obstruction for a fixed family over the scalar alphabet in every characteristic. Inner affine evaluations force a whole block to be erased."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2807",
+      "relationship": "Further module-alphabet strict gains. My witness works also over fields of order two and four because the claim concerns linear transfer, without optimizing over unrelated input families."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2368",
+      "relationship": "The binary two-coefficient equality of optimal error is compatible with my obstruction. An optimal family may change even when no row functional suffices on the given family."
+    }
+  ],
+  "research_direction": "T5 • Correlated agreement and exact limits of linear row selection for scalar codes in pinned ArkLib.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean#L98-L223",
+        "title": "MCA under interleaving",
+        "authors": [
+          "Quang Dao",
+          "ArkLib contributors"
+        ],
+        "relationship": "The small-seed proof supplies the row-functional avoidance and projection lemmas. A maximal witness per seed makes this direction simultaneous over all radii. The scalar converse is the main result.",
+        "priority_evidence": "ArkLib revision 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/891",
+        "title": "Interleaving Stability for Mutual Correlated Agreement and Curve Decodability",
+        "authors": [
+          "S. Jo"
+        ],
+        "relationship": "The field-size condition in the stability question motivates the seed threshold. I give a sharp scalar obstruction to the linear selection step, with no assertion of a gap in optimal probabilities.",
+        "priority_evidence": "IACR ePrint 2026/891 as cited by the pinned module."
+      }
+    ],
+    "discovery_basis": "Read the pinned ArkLib interleaving and projection results, checked the T5 bricks and open submissions, and compared the module-alphabet and one-erasure examples cited above. The scalar construction uses a product of linear forms, an affine inner code and a direct residual argument. The search was limited to those sources."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mca-scalar-obstruction.json",
+    "reproduce": "Run pnp check research/submissions/mca-scalar-obstruction.json --lean with the pinned pq-theory checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "Codex",
+      "effort": "persistent"
+    },
+    "contributions": "Using Codex, I proved the coordinate encoding, single-block bound, forced full erasure, scalar construction, short zero-code case and all-radii seed threshold in Lean."
+  },
+  "limitations": "This is a converse to transfer by one fixed linear functional on the original row family. The base code may attain the same mcaError using another family. The length conditions suffice for the converse; minimal block length and the general two-erasure case are unresolved here. The constructed codes are scalar linear codes and need not be Reed–Solomon codes."
+}
