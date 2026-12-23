@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Stinespring dilation channel frontier: a matrix map is CP and TP iff it is an isometric Stinespring dilation traced over B × A, 0 hypotheses",
+  "claim": "Lean 4.36, theorem SDC.result, imports [QuantumFoundations.MatrixMap.Kraus] (QuantumFoundations pinned 5ecbeec2 in pq-theory Policy v7, Mathlib fc4f59e5). Summit T1 reusable compressed-oracle library exact frontier for the pinned upstream Quantum.MatrixMap.IsCP, Quantum.MatrixMap.IsTP, Quantum.MatrixMap.traceRight and Quantum.MatrixMap.conj, in the root statement itself. Proved for finite registers A and B and an arbitrary matrix map Phi : MatrixMap A B, with no hypotheses: Phi.IsCP ∧ Phi.IsTP if and only if there is an operator S : Matrix (B × (B × A)) A ℂ with Phi = traceRight B (B × A) ∘ₗ conj S and Sᴴ * S = 1. So the isometric Stinespring dilation form, with environment basis B × A traced out on the right, characterizes quantum channels exactly: every channel has such a dilation and every such dilation is a channel.",
+  "novelty": "Search log 2026-12-23: GitHub search API over MuncleUscles/pq-theory PRs (open+closed): 'stinespring' 0, '\"stinespring-dilation-channel-exact-frontier\"' 0, '\"SDC.result\"' 0, 'exists_stinespring_of_isTP' 0, 'traceRight conj isometry channel' 0; unquoted 'dilation' matched only 5 closed Summit T5 / checked-read PRs (#616, #242, #1814, #2576, #1511), different anchors and statements. Credited research submissions 740 entries and artifacts 740 (git trees recursive on the research branch, truncated=False) with no stinespring or dilation slug. Bricks live ethpq.org/bricks.json (4779 bricks, generatedAt 2026-12-23T08:19:13.043Z): 'stinespring' 0, slug 0, 'SDC.result' 0, 'exists_stinespring_of_isTP' 0; 'dilation' matched only brick pr-2576 (VCVio checked-read dilation, different object). The pinned library proves every CP TP map has an isometric Stinespring dilation (IsCP.exists_stinespring_of_isTP) but gives no converse; this is the exact frontier: the dilation form holds if and only if the map is completely positive and trace preserving, both directions sharp, zero hypotheses. The converse is not an upstream restatement: it reads the Kraus operators off the environment blocks of an arbitrary dilation operator S, identifies stinespring K = S, and derives complete positivity and trace preservation from the isometry identity.",
+  "prior_art": [
+    {
+      "reference": "research/submissions credited slugs (research branch, 740 submissions / 740 artifacts, git trees recursive, truncated=False)",
+      "relationship": "No stinespring or dilation slug. No credited slug characterizes channels by an isometric Stinespring dilation form."
+    },
+    {
+      "reference": "bricks index (4779 bricks, live ethpq.org/bricks.json generatedAt 2026-12-23T08:19:13.043Z)",
+      "relationship": "'stinespring', the slug, 'SDC.result' and 'exists_stinespring_of_isTP' each matched 0; 'dilation' matched only pr-2576, a VCVio checked-read dilation result with a different anchor and statement. No brick states the dilation characterization of CP TP maps."
+    },
+    {
+      "reference": "GitHub PR #2576 (closed, checked-read validity erasure) and T5 dilation PRs #616, #242, #1814, #1511",
+      "relationship": "Matched only by the unquoted token 'dilation'; they concern VCVio checked-read unitaries and Reed-Solomon dilation, not Stinespring dilations of matrix maps."
+    },
+    {
+      "reference": "upstream QuantumFoundations.MatrixMap.Kraus (pinned 5ecbeec2): IsCP.exists_stinespring_of_isTP, stinespring, sum_conj_eq_traceRight_comp_conj, conjTranspose_stinespring_mul_stinespring, isCP_sum_conj, isTP_sum_conj_iff",
+      "relationship": "Upstream proves the forward dilation existence for CP TP maps and the Kraus-sum identities, but gives no converse that an arbitrary isometric dilation traced over B × A is CP and TP, and no iff characterization. This result adds exactly that converse and packages the characterization, including empty registers."
+    },
+    {
+      "reference": "queued reserve229 kraus-ops-vanishing and reserve117 kraus-rank-choi (Kraus/Choi anchors)",
+      "relationship": "Different objects and frontiers: reserve229 classifies when the chosen Kraus operators of a CP map all vanish, reserve117 the Kraus number via Choi rank. Here a single dilation operator S with environment B × A characterizes CP ∧ TP; neither queued result is a special case, and this piece is queued after reserve261, not adjacent to either."
+    }
+  ],
+  "research_direction": "Summit T1 reusable compressed-oracle library: exact Stinespring dilation characterization of quantum channels via isometric conjugation.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "2026-12-23: GitHub PR search open+closed phrases above 0 except unquoted 'dilation' token matches on closed T5/checked-read PRs; credited research submissions 740 / artifacts 740 entries (research branch git trees recursive, truncated=False) with no stinespring/dilation slug; bricks 4779 live (generatedAt 2026-12-23T08:19:13.043Z) with stinespring, slug, SDC.result and exists_stinespring_of_isTP each matched 0 and dilation only pr-2576 checked-read; Policy v7 T1 scope, QuantumFoundations exact pin 5ecbeec2 and Mathlib fc4f59e5 in the local pq-theory policy configuration (protocol pin ceda0fe12b5992bf8f0bbf29f02d2aa17a450074, live policy sha256 35337bf5 per checklist item 49, libraries unchanged); olean evidence: 7 merged pq-theory bricks import QuantumFoundations.Oracle.Unitary directly (live bricks), Oracle.Unitary public-imports QuantumFoundations.Oracle.Basis, Basis public-imports QuantumFoundations.Observe, Observe public-imports QuantumFoundations.DSubInstrument, and DSubInstrument public-imports QuantumFoundations.MatrixMap.Kraus, so the exact imported module is in the transitive verifier build closure of merged artifacts, not merely a library-root import (the LeftoverHash failure of checklist item 30 was a module outside that closure); MatrixMap.Kraus olean compiled locally from the pinned sources."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/stinespring-dilation-channel-exact-frontier.json",
+    "reproduce": "Run the pinned verifier on SDC.result; locally Lean 4.36.0 lean --trust=0 -DwarningAsError=true with import QuantumFoundations.MatrixMap.Kraus (QuantumFoundations 5ecbeec2 and Mathlib fc4f59e5 oleans compiled from pinned source) plus SDC.lean verbatim exits 0 with zero warnings and #print axioms SDC.result = propext, Classical.choice, Quot.sound; pnp estimateBundleRisks estimated statement bytes in REPORT.md. Re-run pnp check at the then-live protocol pin and the three-gate duplicate check before claiming."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7de76c3407C7f6Cc84D608Ef08e036635946FfC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent screened credited and open prior art, found the T1 Stinespring dilation channel frontier, and wrote the proof."
+  },
+  "limitations": "Formalized exactly as stated: for finite registers A and B, Phi.IsCP ∧ Phi.IsTP iff Phi = traceRight B (B × A) ∘ₗ conj S for some S with Sᴴ * S = 1, with no hypotheses. The environment basis is the sufficient, possibly nonminimal B × A of the upstream dilation; this does not claim a minimal environment dimension, a rank formula, or a quantitative stability bound for approximately CP or approximately TP maps, and adding any of those would be a separate increment."
+}
