@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Oracle.Compressed.CheckedReadBound",
+    "VCVio.Quantum.Oracle.Compressed.CommutatorSharp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.GCongr"
+  ],
+  "source": "/-!\nSummit T1 (reusable compressed-oracle library theorems): the checked-read\nsigned phase cell residual row bound\n`∑ a, ‖checkedReadPhaseCell χ ε (some u) a - (if a = some u then ε * χ u\nelse 0)‖² ≤ 6 / |Y|` has exact constant `6`: a constant `c` works for every\nfinite abelian answer group, character, unit sign `ε = ±1` and filled row\n`u` if and only if `6 ≤ c`.  This residual row mass is the local input to\nthe checked-read commutator pinch bound, so its constant cannot be\ndiscounted in downstream extraction budgets.\n-/\n\nnamespace CheckedReadResidualRowFrontier\n\nopen Matrix Quantum\nopen scoped BigOperators\n\ntheorem result :\n    ∀ c : ℝ,\n      (∀ {Y : Type} [Fintype Y] [DecidableEq Y] [AddCommGroup Y]\n        (χ : AddChar Y ℂ) {ε : ℂ} (hε : ε = 1 ∨ ε = -1) (u : Y),\n        ∑ a, ‖checkedReadPhaseCell χ ε (some u) a -\n            if a = some u then ε * χ u else 0‖ ^ 2 ≤\n          c / Fintype.card Y) ↔\n      6 ≤ c := by\n  intro c\n  constructor\n  · intro h\n    have hχ : signChar ≠ 0 := by\n      intro h0\n      have := congrFun (congrArg DFunLike.coe h0) 1\n      rw [signChar_one] at this\n      norm_num at this\n    have h1 := h (Y := ZMod 2) signChar (ε := 1) (Or.inl rfl) 1\n    rw [sum_norm_checkedReadPhaseCell_sub_sq hχ (by norm_num)] at h1\n    simp [signChar_one] at h1\n    linarith\n  · intro hc Y _ _ _ χ ε hε u\n    have hN : (0 : ℝ) < Fintype.card Y := Nat.cast_pos.mpr Fintype.card_pos\n    exact (sum_norm_checkedReadPhaseCell_sub_sq_le χ hε u).trans\n      (by gcongr)\n\nend CheckedReadResidualRowFrontier\n",
+  "theorem": "CheckedReadResidualRowFrontier.result",
+  "dependencies": []
+}
