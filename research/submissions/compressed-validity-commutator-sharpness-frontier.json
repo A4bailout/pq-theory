@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 compressed-oracle validity commutator: constant 16 is optimal (every c<16 fails on bit strings)",
+  "claim": "On Summit T1 (reusable compressed-oracle library theorems and commutator bounds), over VCVio@27feb655 Quantum.truncatedValidity, CompressedValidityCommutatorSharpnessFrontier.result proves the constant 16 in the upstream label-controlled commutator bound for the truncated validity operation is optimal. For every real c with 0<=c<16, every nonempty finite X and every query bound t>=1, there are bit strings Y=Fin(s+1)->ZMod 2 for some s, a point x0 and an answer y0 such that, under every uniform answer measure, c times the instability of the labelling by whether D x0 = y0 is strictly below the squared operator norm of the commutator of the scalar control V=P_A-P_B with truncatedValidity t. The proof uses the exact finite-N column lower bound 16/N-16/N^2 in the phase basis at a character with chi(0,1)=-1, the upstream instability bound I<=1/N, and amplification over bit-string lengths.",
+  "novelty": "The pinned VCVio source proves the upper bound 16*I for the truncated validity commutator (l2_opNorm_commutator_validity_sq_le_sixteen_mul) and proves sharpness of the constant 24 for the truncated compressed oracle, but states no lower bound or optimality for the validity constant 16. Credited and open pq-theory records contain no checked-read or truncatedValidity result (full-text search: checkedread, checked read, truncatedvalidity and validity commutator all zero hits). This submission supplies the missing optimality frontier: an exact finite-N lower bound 16/N-16/N^2 and the resulting failure of every constant c<16 on bit strings.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/CheckedReadBound.lean (truncatedValidity, l2_opNorm_commutator_validity_sq_le_sixteen_mul, sum_norm_checkedReadPhaseCell_zero_neg_one_sub_sq)",
+      "relationship": "Pinned upstream validity operation and its 16*I commutator upper bound, used directly; upstream states no lower bound, sharpness, or optimality for the constant 16."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/CommutatorSharp.lean (instability_decide_eq_some_le, exists_mul_instability_lt_l2_opNorm_commutator_truncatedOracle_sq)",
+      "relationship": "Upstream instability bound I<=1/N for the same labelling and the analogous sharpness theorem for the truncated oracle constant 24; the validity operator and its constant 16 are not treated there."
+    },
+    {
+      "reference": "ePrint 2025/2166 Theorem 5.4 and Corollary 5.6 (compressed-oracle commutator bounds), as cited in the pinned VCVio source",
+      "relationship": "Origin of the commutator-bound framework refined upstream to constants 24 and 16; optimality of the validity constant 16 is not in that argument."
+    }
+  ],
+  "research_direction": "Summit T1: reusable compressed-oracle library theorems, validity commutator constant 16 optimality",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio CheckedReadBound: truncatedValidity and the 16*I commutator bound",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream definitions and upper bound proved about; upstream states no validity sharpness or lower bound.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the Wave 2 stack; duplicate search over credited and open pq-theory records found no checked-read or truncatedValidity result."
+      }
+    ],
+    "discovery_basis": "Gap between the pinned upstream 16*I upper bound for the truncated validity commutator and the sharpness theorem upstream proves only for the truncated oracle constant 24: the negative-trivial-character validity cell has exact residual column norm giving 16/N-16/N^2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/compressed-validity-commutator-sharpness-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/compressed-validity-commutator-sharpness-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of optimality of the constant 16 for the truncated validity commutator bound over the pinned VCVio compressed-oracle vocabulary."
+  },
+  "limitations": "Optimality is for the instability-normalized commutator constant of the truncated validity operation only, witnessed by scalar controls on bit-string answer types; no new upper bound, no duplex-sponge or state-restoration bound, and no QROM probability bound is claimed."
+}
