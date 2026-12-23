@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "kind": "lemma",
+  "problem": "pq-theory",
+  "title": "Summit T1.1 exact frontier: collision probability of basis-query sequences to the compressed oracle is prod_{i<d}(1-i/N) with thresholds d<=1 and d>N (formal)",
+  "claim": "Work with the VCVio compressed oracle Quantum.compressedOracle on finite input type X and finite output group Y, N = |Y|. For a basis-query sequence xs : Fin q -> X let d be the number of distinct inputs. The artifact proves, for every amplitude family satisfying the compressed-oracle recursion (empty initial database; one-step kernel the oracle entry): (1) oracle-entry faithfulness: the one-step kernel equals the pinned oracle entry compressedOracle X Y ((x, v), D') ((x, 0), D), namely sum_u cellCompress (D' x) u * cellCompress u (D x) * [u.getD 0 = v] when D' differs from D only at x, else 0; (2) per-output law: P(outs) = N^(-d) if outs is consistent with xs (xs i = xs j -> outs i = outs j), else 0; (3) normalization: the output probabilities sum to 1; (4) no-collision product law: P(no collision) = prod_{i<d} (1 - i/N); (5) zero-collision threshold: P(collision) = 0 iff d <= 1; (6) certain-collision threshold: P(collision) = 1 iff N < d; (7) incremental query law: appending one query multiplies P(no collision) by 1 if the input was already queried and by 1 - d/N if it is new; (8) union bound with sharp equality case: P(collision) <= d(d-1)/(2N), equality iff d <= 2; (9) two-query dichotomy: collision probability 0 for equal inputs, exactly 1/N for distinct inputs.",
+  "novelty": "The new content is the exact output-side birthday law of the compressed oracle for arbitrary basis-query sequences: the full collision-probability frontier as a function of the number of distinct inputs, with the repeat-versus-new incremental factor, both sharp thresholds, and the union bound with its exact equality case. The proof composes actual compressedOracle queries: the query-sequence amplitude is identified with a compressAll image of an explicitly decompressed database vector by cell-wise orthogonality, unitarity gives the per-output law by counting database extensions, and the no-collision count is the falling factorial N.descFactorial d, counted by finset induction; the strictness past d = 2 uses a Weierstrass product inequality proved in the artifact. Credited #1793 counts injective assignments on the unqueried set (falling factorial) but has no query sequence, no output distribution, no repeat law, and no thresholds; credited amplitude identities (#1792/#2148/#2219/#2204/#2167/#2131/#2255/#1452) fix single databases or single queries and do not compute sequence collision probabilities. Rejected #2324 composed basis changes rather than oracle queries; this submission composes the oracle itself.",
+  "limitations": "Basis (computational-basis) queries only: each query fixes a classical input x and measures the output register; superposition queries and entangled query registers are outside the statement. The probability is over the measured outputs of the full sequence with the database traced out; adversary-side post-selection on the database is not covered. Y is a finite additive group with 0 (the oracle's output register model); the thresholds are exact but the product law is stated for the distinct-input count d, not the raw query count q.",
+  "research_direction": "T1.1 compressed-oracle query dynamics: exact collision (birthday) frontier for basis-query sequences, with incremental repeat/new factors and sharp thresholds.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #1793 (credited): unqueried-set injectivity falling-factorial count",
+      "relationship": "Closest credited neighbour: counts injective assignments (falling factorial) for the unqueried set. No query sequence, no output distribution, no repeat-query law, no thresholds, no union bound. The falling factorial appears here only as an intermediate count converted into the full collision-probability law."
+    },
+    {
+      "reference": "pq-theory PRs #1792/#2148/#2219/#2204/#2167/#2131/#2255/#1452 (credited): compressAll projector/amplitude identities and database normalization",
+      "relationship": "Amplitude-level identities for fixed databases or single queries; none computes the collision probability of a query sequence's outputs, the incremental factor, or the d<=1 / d>N thresholds."
+    },
+    {
+      "reference": "pq-theory PR #809 (open): exact one-query QROM near-total collision probability",
+      "relationship": "Single-query endpoint quantity. This submission covers arbitrary basis-query sequences: the full product law in the distinct-input count d, repeat-versus-new incremental factor, both thresholds, and the union bound equality case, none of which a one-query statement gives."
+    },
+    {
+      "reference": "pq-theory PR #2324 (rejected): two-query basis-change composition frontier",
+      "relationship": "Composed basis changes, not oracle queries (jury 0). This submission composes actual compressedOracle queries and derives the output distribution."
+    },
+    {
+      "reference": "pq-theory PR #3007 (open): T1.1 compressed-oracle collision potential exact slack / optimal uniform charge t/2",
+      "relationship": "Closest same-rung neighbour, different quantity: it classifies the slack and charge optimality of the collisionPotential Phi proof device behind an adversarial bound. It does not compute the measured-output collision probability of a query sequence; the product law prod(1-i/N), the d<=1 / d>N thresholds, the incremental factor, and the union-bound equality case are not potential-slack statements and are not implied by charge optimality."
+    },
+    {
+      "reference": "pq-theory pr-2566 (credited): Parallel-QROM/QRPM MAXDEPTH collision BHT tightness (parallel-qrom-maxdepth-collision-bht-tight)",
+      "relationship": "Adversarial parallel-query collision-finding bounds (BHT tightness under depth limits). This submission is not an adversary bound: it computes the exact output-collision probability of a fixed sequential basis-query sequence, with repeat/new incremental factors and sharp d<=1 / d>N thresholds."
+    },
+    {
+      "reference": "pq-theory pr-2571 (credited): sponge joint rate-capacity collision spectrum / duplex orbit frontier",
+      "relationship": "Sponge distinguisher quantity over duplex orbits and rate/capacity splits. Disjoint from compressed-oracle query-sequence output distribution; no basis-query sequence, no distinct-input-count law."
+    },
+    {
+      "reference": "pq-theory PR #3108 (closed unmerged): conditional guessing vs collision frontier (collisionProb/guessProb bounds)",
+      "relationship": "Abstract inequalities between guessing and collision probabilities of a joint distribution with classical side information. No oracle, no query sequence, no distinct-input-count law; the bounds relate two distribution functionals, whereas this submission computes the exact collision probability of compressed-oracle outputs as prod(1-i/N) with sharp thresholds."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-compressed-oracle-collision-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, lake env lean --trust=0 exit 0 against pinned VCVio 27feb655; imports VCVio.Quantum.Oracle.Compressed.Basic and VCVio.Quantum.Oracle.Compressed.Action; #print axioms gives propext, Classical.choice, Quot.sound only; no sorry/native_decide. Every clause was spot-checked by exact rational arithmetic for N=2..5 before formalization."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6Ec81A108BB9244F7e972d354502E70BD7d25EA2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean formalization, and proof by the submitting agent; no external code beyond the pinned VCVio/Mathlib libraries."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "pq-theory empty-slot scout of 2026-12-19 (work/pqtheory-next7-scout-2026-12-19.md): on the T1.1 compressed-oracle ladder, credited work fixes single-query amplitudes and unqueried-set counts but no result computes the output collision probability of a query sequence; three-gate rescan over the credited ledger (1616 evidence entries), bricks index, and open/merged PRs found no same-quantity competitor; rescan refreshed 2026-12-21 before signing (724 credited submissions; closest neighbours #3007 collision-potential slack, #3108 guessing-vs-collision bounds, #809 one-query endpoint, all distinguished above)."
+  }
+}
