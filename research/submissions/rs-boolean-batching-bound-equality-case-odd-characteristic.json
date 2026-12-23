@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS Boolean batching with bad challenges, 2 != 0: bound N t/(N-2^(m-1)) of #2130 attained iff the bad set is a quarter-cube of two short parity checks",
+  "claim": "Selected theorem OddEq.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations; the proposition (b) below enters as a variable 'quarter' bound by its defining equivalence, which keeps the canonical statement small. Setting: F a field, D a finite subset of F (n = |D|), the Reed-Solomon code of polynomials of degree < k evaluated on D, words u_0, ..., u_m : F -> F. A Boolean challenge is a subset S of {0, ..., m-1}; the batched word is u_0 + sum_{i in S} u_{i+1}. Bad is a nonempty set of challenges with 2 |Bad| < 2^m; the other N = 2^m - |Bad| challenges are good. A joint fit of size J is a family of polynomials c_0, ..., c_m of degree < k such that the set of points of D where some u_i differs from c_i has at most J points. (1) Equality case (iff), every field with 2 != 0. If 2 (m+1) + 6 + k <= n, the following are equivalent. (a) The bound of #2130 is attained for this bad set: there are t >= 1 with 2 (m+1) t + k <= n and words u such that every good challenge is t-close to the code and every joint fit has size J with 2 N t <= J (2N - 2^m), that is J >= N t / (N - 2^(m-1)). (b) There are subsets T1, T2, a of {0, ..., m-1} with T1, T2 nonempty, T1 != T2, |T1| <= 2, |T2| <= 2, |T1 sym-diff T2| <= 2, such that Bad is the set of challenges S for which (S sym-diff a) meets T1 in an even number of points and meets T2 in an even number of points. (2) Every field. For T1, T2, a as in (b) the set Bad of (b) has exactly 2^m / 4 elements, and if 6 s + k <= n there are words u such that every good challenge is s-close while every joint fit has size at least 3 s. Since N = 3 * 2^(m-2), the bound of #2130 at t = s is 3 s, so the joint radius of these words is exactly 3 t. Consequences when 2 != 0: the bound of #2130 can only be attained with exactly a quarter of the challenges bad and with value 3t; it is not attained for a bad affine subspace of codimension >= 3, nor for any bad set of another size, for any t >= 1. In characteristic 2 every affine subspace of codimension >= 2 attains it (#3320).",
+  "novelty": "Credited #2130 (ours) proved the joint radius N t / (N - 2^(m-1)) for N > 2^(m-1) good Boolean challenges and noted that in odd characteristic it is not always attained; our open #3259 computed the exact radius for one bad challenge (3t, 11t/5, 2t, ...) and its limitations leave general bad sets open. Our open #3320 classifies the equality case in characteristic 2 (affine subspaces of every codimension >= 2). This record gives the answer when 2 != 0, and it is different: the bound is attained only for bad sets that are a quarter of the cube cut out by two parity checks of weight at most 2 whose sum also has weight at most 2, and then the radius is 3t. No bad set of another size or shape attains the bound: in particular no affine subspace of codimension >= 3, and no single bad challenge once m >= 3, in agreement with the exact values of #3259. Proof ingredients that are new here: (a) a rigidity lemma: an affine form on the Boolean cube whose zero set is a full half of the cube is constant on the cosets of one parity check, and when 2 != 0 it depends on at most two coordinates; (b) a Fourier extraction: if the error positions cover every good challenge exactly t times, every parity check that is constant on the bad set must itself occur among the positions, so the sum of two occurring checks occurs; (c) a pairing on checks of weight <= 2 (weight-one checks get a point at infinity) that equals -1 on any two distinct occurring checks and is bilinear, which excludes a fourth check. Checked before proving by the linear program of #2130 over F_3 (all bad sets for m <= 3; all bad sets containing the origin for m = 4, 9,949 sets) and over F_5 (m = 3): the optimum equals the bound exactly for the sets of the stated shape. Checked on 2026-12-23 against the 3,310 pq-theory PR titles, the merged artifacts and the judge reports: no record classifies the equality case.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2130",
+      "relationship": "Credited (ours). The bound N t / (N - 2^(m-1)), the threshold 1/2, attainment in characteristic 2 for one bad challenge; its limitations report non-attainment in odd characteristic at m = 3 from a non-formal search. This record classifies when the bound is attained for 2 != 0. Its decoding step (poly_eq, flip, edge and the first half of the proof of the bound) is copied into this bundle (same author, CC0; single-namespace rule); its theorem is not invoked, so it is cited and not declared as a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3320",
+      "relationship": "Open, ours. The same question in characteristic 2, where the answer is every affine subspace of codimension >= 2. The lemmas decode, tight and the parity-character lemmas (sgn, sum_cube) are shared with that bundle and copied here. The classification, the rigidity lemma, the Fourier extraction and the pairing argument of this record are not in #3320, and its statements are not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3259",
+      "relationship": "Open, ours. Odd characteristic, one bad challenge: exact radius 3t (m = 2), 11t/5 (m = 3), 2t (m >= 4). Consistent with this record: a single bad challenge has the shape (b) only for m = 2. #3259 gives exact radii for one family of bad sets; this record decides attainment of the bound for every bad set. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2913",
+      "relationship": "Credited (not ours). The same bound under distance > 4t for every m; does not discuss which bad sets attain it. Not used: necessity here runs under the distance hypothesis of #2130."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970",
+      "relationship": "Credited (not ours). All challenges good: joint radius exactly 2t. That is the excluded case Bad empty."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon correlated agreement with Boolean challenges): which sets of bad challenges make the joint-radius bound sharp, odd characteristic",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Continuation of #3320. The linear program behind the bound of #2130 was run over F_3 and F_5 for all bad sets with m <= 4; the optimum equals the bound for 16 bad sets at m = 3 (the 12 faces of codimension 2 and 4 pairs of opposite-type points) and for the corresponding quarter-cubes at m = 4, and for no other set. The characterization of half-size zero sets when 2 != 0 (a Littlewood-Offord type rigidity) explains the weight restriction, and the Fourier coefficients of the covering identity give the closure of the occurring checks under sums. No literature search beyond the repository was done."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-boolean-batching-bound-equality-case-odd-characteristic.json",
+    "reproduce": "pnp check research/submissions/rs-boolean-batching-bound-equality-case-odd-characteristic.json --lean with the track-pinned tools. Selected theorem OddEq.result; no dependencies; Mathlib only. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace OddEq; no recursive definitions, no native_decide. The selected statement references no bundle-defined declaration."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "The statement and the Lean development: the equality analysis of the double count with exact error counts (tight), the coordinate-flip lemmas (phi_fl, sgn_fl, toggle), the shape of half-size zero sets in every field (half_form) and the two-coordinate rigidity when 2 != 0 (supp_le_two), the Fourier extraction (sum_cube_shift, extract), the homogenized pairing on short parity checks (pf, q, q_sd, q_neg), necessity (nec), the count of the quarter-cube (card_shape), the three-block extremal words in every field (wit) and the equivalence (main_iff). The lemmas poly_eq, degree_sum_lt, fl, flip, edge and decode come from the bundle of #2130, and sgn, sgn_sd, sum_cube from the bundle of #3320 (same author). Work done by an AI coding agent (Claude) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "This is the odd-characteristic companion of our open #3320 (characteristic 2); the two answers are different and are stated in separate records because the proofs share only the decoding step and the equality analysis. As in #2130, the proofs use only the minimum distance of the code: necessity holds for every linear code with distance > 2 (m+1) t, and nothing specific to Reed-Solomon codes (no list decoding, no field-size effect) enters; all radii are inside unique decoding. The distance hypothesis 2 (m+1) t + k <= n is the one of #2130, not the weaker > 4t of #2913. The bad set is fixed, nonempty and has fewer than half of the challenges; Bad empty (#1970) and |Bad| >= 2^(m-1) (#2130, part 2) are excluded. For bad sets that are not of the stated shape the theorem says only that the bound is not attained; the exact joint radius is not determined here (for one bad challenge it is in #3259), and no stability statement is given. Attainment is shown for every t = s >= 1 with the zero codeword as nearest codeword. The shape is stated with explicit parity checks, not as a Mathlib AffineSubspace over ZMod 2. The equivalence (1) needs n >= 2 (m+1) + 6 + k so that the witness fits. The statement is a deterministic count over a fixed set of good challenges; no soundness error of a sampled protocol is formalized. Words are functions F -> F and only their values on D matter. The linear-program check covers F_3 (m <= 4) and F_5 (m = 3) only and is not part of the formal artifact. This is not an enrolled milestone of the track."
+}
