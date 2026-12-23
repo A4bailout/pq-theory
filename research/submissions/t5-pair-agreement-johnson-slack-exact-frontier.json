@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: pair-agreement Johnson bound gap n(n-A), equality only degenerate (formal)",
+  "claim": "For a finite family T of L words on n coordinates, each agreeing with a received word in at least A positions and distinct words agreeing in at most r positions (r <= n), the pinned ArkLib Johnson bound L*(A^2-n*r) <= n*(n-r) is never tight in the Johnson regime: for nonempty T its slack n*(n-r)-L*(A^2-n*r) is at least n*(n-A), and the slack equals 0 iff either L=0 with n=0 or r=n, or L=1 with A=n. In particular every family with at least two words has strictly positive slack, so the diagonal terms agree c c = n force a universal gap that the upstream inequality does not state; 0 extra hypotheses.",
+  "novelty": "Upstream ArkLib Code.card_mul_sq_minAgreement_sub_pairAgreement_le proves only the inequality L*(A^2-n*r) <= n*(n-r), calling it the exact Cauchy-Schwarz form, with no slack identity, no quantitative gap and no equality classification. Here the exact slack decomposition into Cauchy-Schwarz, pairwise-deficit and agreement-excess terms shows the diagonal terms agree c c = n force a universal gap of at least n*(n-A) for every nonempty family: equality in the Johnson bound is possible only in the degenerate regimes L=0 (with n=0 or r=n) and L=1, A=n, so no two-word family ever attains it. This closes that LIMITATIONS gap in the T5 pairwise-agreement Johnson list-size argument.",
+  "prior_art": [
+    {
+      "reference": "ArkLib Code.card_mul_sq_minAgreement_sub_pairAgreement_le (pinned baseline)",
+      "relationship": "Johnson-type inequality L*(A^2-n*r) <= n*(n-r) from pairwise agreement; no gap or equality classification upstream"
+    },
+    {
+      "reference": "Pairwise-agreement unique-decoding threshold exact (closed PR #2766)",
+      "relationship": "sharpness of the companion card_le_one_of_pairwise_agree_le threshold n+r<2A; different bound, no Johnson gap or equality classification"
+    },
+    {
+      "reference": "Interleaved RS pair-list Johnson equality rigidity (open PR #2936)",
+      "relationship": "equality classification for ReedSolomon pairList common-agreement Johnson count, where the diagonal is the common agreement a; here the generic word bound has diagonal n, forcing the n*(n-A) gap and degenerate-only equality"
+    },
+    {
+      "reference": "Pairwise Johnson list bound value classification and Lambda sharpness (closed PR #2439)",
+      "relationship": "value classification of pairwiseJohnsonListBound and Lambda sharpness at D=0 block codes; no gap or equality classification for the absolute-agreement bound"
+    }
+  ],
+  "research_direction": "Summit T5 pair-agreement Johnson gap and equality classification",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate sweep 2026-12-21 (credited research slugs, bricks index, open/closed PR titles) and fresh GitHub rescan before claim found no competing open/merged PR for t5-pair-agreement-johnson-slack-exact-frontier, PairAgreementJohnsonSlack, card_mul_sq_minAgreement_sub_pairAgreement_le or pair-agreement Johnson slack; nearest prior work disclosed in prior_art. Wave 2 policy libraries only (ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly + Mathlib), live open-policy rechecked 2026-12-21; statement uses baseline constants only, no self definitions in statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-pair-agreement-johnson-slack-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-pair-agreement-johnson-slack-exact-frontier.json for static diagnostics. Lean source verified locally under Lean 4.36.0 --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide; hosted verification imports ArkLib.Data.CodingTheory.ListDecodability.PairAgreementBound, Mathlib.Tactic, Mathlib.Algebra.Order.Chebyshev."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x78ec357ab18001adA7aB3DB985e7bcdaAdB86b91",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the universal n*(n-A) gap and the degenerate-only equality classification of the ArkLib pair-agreement Johnson bound, in Lean 4.36.0, and swept credited slugs, bricks and open/closed PR titles for prior art before submission."
+  },
+  "limitations": "Exact gap and equality classification for the generic absolute-agreement pairwise Johnson bound only; no Reed-Solomon-specific list-size bound and no attainability claim for the gap n*(n-A) is made. Local verification used a shim replicating the pinned Code.agree definition, because ArkLib is not built in the local lake cache; hosted verification imports the pinned modules directly."
+}
