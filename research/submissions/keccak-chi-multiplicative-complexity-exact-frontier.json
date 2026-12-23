@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi multiplicative complexity exactly 5 - no affine map plus 4 AND gates computes the chi row (formal)",
+  "claim": "Summit T2 (Keccak-f[1600] sponge chi-layer nonlinear gate budget / masking territory): what is the exact multiplicative complexity of the 5-bit Keccak chi row, i.e. the minimum number of AND gates in an AND-XOR circuit computing it? Root theorem, 0 hypotheses, baseline-only let-bound statement (no candidate-defined declarations in root), two leaves. A gate is a packed Nat g: the AND of the two linear forms pp(g&x) and pp((g>>>5)&x) in the row bits, XORed into the output bits selected by the mask g>>>10; dc l R x is an affine row map (R packs five 5-bit columns and a constant) plus the gates in list l. This homogeneous-gate-plus-affine model has the same optimum as the usual affine-gate model, since an affine gate (l+s)(m+t) expands to the homogeneous gate l*m plus affine terms s*m+t*l+s*t that absorb into the affine map. Leaf 1 anchors to the pinned VCVio Keccak State.chi lane-0 formula and states cc^4=id on rows, where cc is defined by the explicit 5-gate decomposition dc [1154,2308,4616,8240,16449] 21304905: the gates are x_{i+1}x_{i+2} into bit i and the affine part is x_i+x_{i+2} in bit i, so cc_i=x_i+(1+x_{i+1})x_{i+2} is the chi row (bridge cc=c on all 32 rows is proved in the artifact). Leaf 2: for every gate list l of length at most 4 and every affine parameter R, some row x<32 has cc x != dc l R x. Hence exactly 5 AND gates are necessary and sufficient per chi row: no gate sharing or affine preprocessing inside a row beats the standard 5-gate circuit, which is the per-row nonlinear budget that masking and algebraic-attack cost models for the sponge chi layer must charge.",
+  "novelty": "Rescanned 2026-12-20: 374-375 open pq-theory PR titles fetched in full (multiplicative / AND gate / gate complexity zero hits; bilinear only #1146 Reed-Solomon batching, polar only #2054 Arikan), credited-slug ledger 352 lines and merged research submissions ledger (multiplicative zero hits; bilinear only two RS slugs), GitHub all-state search multiplicative complexity / AND gates keccak / gate complexity / bilinear complexity / tensor rank chi all zero relevant hits; slug contents API 404 for both research/submissions and research/artifacts paths. Algebraic-immunity, XL/Macaulay linearization, monomial-threshold masking, linear-structure and division-property axes are occupied and disclosed in prior_art; none of them states a gate-count lower bound. The lower bound here is by polarization of the decomposition plus a pigeonhole kernel argument, not by annihilator, linearization or spectrum computation.",
+  "prior_art": [
+    {
+      "reference": "Open PR #2672: exact XL/Macaulay linearization threshold of the Keccak chi row - degree 2 non-unique, degree 3 unique",
+      "relationship": "Algebraic-system linearization degree for chi equations. This submission bounds AND-gate count in AND-XOR circuits; no linearization threshold is stated and no gate lower bound is stated there."
+    },
+    {
+      "reference": "Open PR #717: Keccak chi monomial threshold masking exact frontier: non-interfering assignment iff d>=3",
+      "relationship": "Masking share assignment for the standard chi circuit. This submission proves the underlying 5-gate count itself is optimal; share non-interference is not addressed here."
+    },
+    {
+      "reference": "Closed PR #651: Keccak chi component algebraic immunity exactly 2; closed #673: inverse chi higher-order nonlinearity 4, algebraic immunity 2, fast algebraic immunity 3",
+      "relationship": "Annihilator-degree parameters of chi components. Multiplicative complexity is a different cost measure (gate count, not annihilator degree); the polarization/kernel argument here does not compute annihilators."
+    },
+    {
+      "reference": "Open PR #655: Keccak chi masked components have exactly 8 or 2 linear structures; open #2694: chi row division-property frontier",
+      "relationship": "Derivative/linear-structure and division-property properties of chi components. Neither states an AND-gate lower bound; this submission does not classify linear structures or division trails."
+    },
+    {
+      "reference": "Open PR #2772: Keccak chi multidimensional-linear joint frontier (this pipeline's preceding bench)",
+      "relationship": "Joint two-approximation linear cell identity. Unrelated axis: no linear approximations or Walsh counts are used here."
+    }
+  ],
+  "research_direction": "Summit T2 multiplicative complexity of the Keccak chi row: exact AND-gate optimum 5 by polarization and pigeonhole kernel, with explicit 5-gate decomposition.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Rescanned 2026-12-20: open pq-theory PR titles in full (multiplicative/AND-gate/gate-complexity zero hits), credited and merged ledgers, GitHub all-state search for multiplicative complexity, bilinear complexity, tensor rank and AND gates (zero relevant hits), slug double-404. Algebraic immunity (#651/#673), XL linearization (#2672), monomial threshold masking (#717), linear structures (#655) and division property (#2694) were checked and found occupied, so the gate-complexity axis was chosen. Polar form, component nonvanishing and the 5-gate decomposition were computed directly, then proved in core Lean by polarization of a hypothetical 4-gate decomposition and a pigeonhole kernel argument."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-multiplicative-complexity-exact-frontier.json",
+    "reproduce": "Bundle imports [VCVio.Algorithms.Keccak.Lanes] under Policy v7 pins (Lean 4.36.0). Baseline-only root: anchor plus let-bound gate/affine decoders, no candidate-defined root declarations, reachableDefinitions [] expected, root type Expr repr 32124<32768 measured on stub assembly. Stub lean --trust=0 passes (~20s), axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65B6599f5afa83eaff02f81367F2Cbe01C97fE85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the multiplicative-complexity axis after rescanning open/merged pq-theory work and finding algebraic immunity, XL linearization, threshold masking, linear structures and division property occupied; designed the packed homogeneous-gate plus affine decoder model whose optimum equals the affine-gate optimum by expansion/absorption; proved the 4-gate impossibility by polarization and a pigeonhole kernel argument and the explicit 5-gate decomposition in core Lean; verified locally with lean --trust=0 on a stub anchor and measured root repr 32124."
+  },
+  "limitations": "Root formalizes the homogeneous-gate-plus-affine-map model; equivalence with the usual affine-gate multiplicative complexity is by the expansion (l+s)(m+t)=l*m+s*m+t*l+s*t absorbing into the affine map, stated in the claim but not as a separate root leaf. The bound is per 5-bit chi row for AND-XOR circuits; it does not address gate sharing across different rows of the full 1600-bit chi layer, AND-depth, or non-AND nonlinear gates. Anchor is stub-verified locally, not compiled against pinned VCVio olean."
+}
