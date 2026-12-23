@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: shuffled Reed-Solomon dimension<=3 exact fiber classification - list sizes 1, p(p-1), p(p-1)/2, identifiable iff constant",
+  "claim": "For prime p>2, consider the dimension<=3 Reed-Solomon code over the full domain ZMod p: codewords are evaluations of f(x)=a*x^2+b*x+c. The shuffled (permutation-channel / unlabeled) observation obs(a,b,c) is the multiset of the p values f(x), with all coordinate labels erased. Exact count spectrum: if a=b=0, the value c occurs p times and every other value 0 times; if a=0 and b!=0, every value occurs exactly once; if a!=0, with vertex value v=c-b^2/(4a), the value v occurs exactly once, a value y occurs exactly twice iff y-v=a*u^2 for some u!=0 (the a-square-class directions), and 0 times otherwise. Exact fiber classification: obs(a,b,c)=obs(a',b',c') iff either both are the same constant, or both are nonconstant linear (a=a'=0, b,b'!=0, intercepts arbitrary), or both are quadratic with equal vertex value v=v' and a'/a a nonzero square. Hence the shuffled decoder list size is exactly 1 for constant codewords, exactly p*(p-1) for nonconstant linear codewords, and exactly p*((p-1)/2) for quadratic codewords; a codeword is identifiable from its shuffle iff it is constant. In particular shuffling destroys all information about a nonconstant linear codeword, and for quadratics retains exactly the vertex value and the square class of the leading coefficient.",
+  "novelty": "New structural family for T5: list decoding under coordinate permutation (shuffled/unlabeled observation), as opposed to Hamming-agreement, erasure, indel and centre-spectrum results that retain coordinate labels. Re-sweep 2026-12-21: slug submissions+artifacts contents 404 on research; GitHub search shuffled_rs and quadratic fiber classification 0 hits; nearest neighbours disclosed in prior_art (unlabeled RS(n,2) recovery, RS indel proximity, cyclic-rotation channel) are different channels/dimensions, none gives the dimension<=3 full-domain exact spectrum, fiber iff, list sizes 1 / p(p-1) / p((p-1)/2), or identifiability iff constant.",
+  "prior_art": [
+    {
+      "reference": "Permutation-insdel Reed-Solomon codes and fully anonymous Shamir secret sharing (Con 2025; Zhang, Sun, Zhang, Ge, random RS codes correcting permutations, insertions and deletions)",
+      "relationship": "Closest literature: RS codewords under adversarial coordinate permutation, but asymptotic/random-code robustness bounds over large alphabets with insdel errors; no exact full-domain dimension<=3 fiber, spectrum or list-size classification."
+    },
+    {
+      "reference": "Unlabeled sensing / permuted linear regression (Zhang, Slawski, Li, IEEE Trans. Inf. Theory 68(4), 2022)",
+      "relationship": "Real-valued shuffled-label regression; the finite-field RS multiset-of-values observation and its exact fibers are different objects."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #908: RS indel proximity, known erasures iff s<=n-k, one unknown indel gives d+1 disjoint codewords",
+      "relationship": "Nearest in-track neighbour: position loss via insertions/deletions (subsequence observation). Shuffling is a different channel: all values retained, labels erased; exact fibers here vs worst-case indel collapse there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #536: exact RS erasure threshold, fibre size and perfect privacy; open PR #1169: deletion-channel list frontier for RS(p,2)",
+      "relationship": "Erasure/deletion fibres with surviving coordinates labelled; neither states the permutation-channel spectrum or the 1 vs p(p-1) vs p(p-1)/2 list trichotomy."
+    },
+    {
+      "reference": "Credited pq-theory RS(q,2) centre-spectrum family (cubic/quartic/quintic/sextic/Legendre/Frobenius/norm/trace/inverse centres) and few-valued centre proximity frontier",
+      "relationship": "Agreement spectra of a fixed centre word against labelled codewords; here there is no centre and no labels - the observation is the codeword's own value multiset."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #1841 exact unlabeled CompPoly RS(n,2) triple recovery",
+      "relationship": "Dimension-2 unlabeled recovery with ambiguity; here dimension<=3 over full ZMod p with exact spectrum/fiber/list-size classification for constant, linear and quadratic codewords."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #1509 RS indel proximity (open)",
+      "relationship": "Insertion/deletion subsequence channel; shuffling retains all values and erases labels, a different observation with different fibers."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #2783 RS cyclic-rotation channel frontier (merged)",
+      "relationship": "Cyclic shifts of coordinates; arbitrary permutation (multiset) observation is strictly coarser and its fibers are classified here."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps: list decoding under coordinate permutation (shuffled/unlabeled RS)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://par.nsf.gov/servlets/purl/10384334",
+        "title": "The Benefits of Diversity: Permutation Recovery in Unlabeled Sensing From Multiple Measurement Vectors",
+        "authors": [
+          "Hang Zhang",
+          "Martin Slawski",
+          "Ping Li"
+        ],
+        "relationship": "Unlabeled-sensing permutation recovery over the reals; motivates the shuffled observation model, contains no finite-field Reed-Solomon fiber classification.",
+        "priority_evidence": "IEEE Trans. Inf. Theory 68(4):2509, April 2022: observes linear measurements with incomplete or missing information about their ordering, modelled by an unknown permutation."
+      }
+    ],
+    "discovery_basis": "Three-check sweep 2026-12-14: research-branch credited slugs (355), live bricks index, and 584 open + 354 merged pq-theory PR titles all return 0 for shuffled/unlabeled/permutation-channel/multiset; GitHub issue body search returns only #908 recording a 0-hit body search for the same terms."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-shuffled-rs-quadratic-fiber-classification.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-shuffled-rs-quadratic-fiber-classification.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDb77a532c41D155bD011cFb56ea8Aeee11994D1A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wave2 form: root statement let-inline observation/vertex (zero candidate-defined declarations reachable from root), imports listed separately, no import lines in artifact source. Assembled lean --trust=0 exit 0, axioms [propext, Classical.choice, Quot.sound]. Proved exact count spectrum, fiber iff classification, decoder list sizes and identifiability iff constant in one conjunction."
+  },
+  "limitations": "Full domain ZMod p with p prime >2 and dimension at most 3 only; noiseless shuffling (no substitutions, insertions or deletions on top of the permutation), and no claim for higher dimension, proper subsets of the field, or extension fields. Parameter triples are codewords here because degree <=2 < p, so distinct triples give distinct evaluation functions. Two self-definitions (obs, vtx) formalize the observation and vertex value."
+}
