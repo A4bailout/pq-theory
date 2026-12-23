@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 weighted query cap exact truncation frontier: capped law is uncapped law cut at budget, refusal mass exactly over-budget mass",
+  "claim": "For the pinned VCVio weighted query cap OracleComp.WeightedCap.capCompOpt and any handler impl into StateT S ProbComp whose state reports cost exactly (ReportsCost: each query t grows the reported cost by exactly weight t), the capped run is exactly the uncapped run truncated at the budget, with no loss term: for every event on the returned value and final state, the capped some-event probability equals the uncapped probability of the event together with final cost at most initial cost plus limit; the refusal (none) probability equals exactly the uncapped probability that final cost exceeds initial cost plus limit; and capped some-event mass plus uncapped event-and-over-budget mass equals the full uncapped event mass. This holds for every oracle computation, every weight function, every limit (including zero, where zero-weight queries still run), and every initial state, with no hypothesis on the computation.",
+  "novelty": "Upstream WeightedCap proves one-way facts only: capped final cost grows by at most the limit, a capped some-event is at most as likely as the same uncapped event (prEvent_run_capCompOpt_some_le, no cost premise), the capped law equals the wrapped uncapped law when every uncapped run already fits the budget, and a domination comparison between two caps. It never identifies the capped law when the budget actually binds. The new step is the exact truncation identity under the exact-cost-reporting premise: the some-event mass is precisely the uncapped mass of the event inside the budget, the refusal mass is precisely the uncapped over-budget mass, and the two account for the whole uncapped event mass with zero slack. So a query-budget cap used to bound a QROM adversary loses exactly the over-budget probability and nothing else; the upstream inequality is upgraded to an equality with an exact refusal term.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/WeightedCap.lean at pinned VCVio@27feb655 (capCompOpt, ReportsCost, cost_capCompOpt_le, evalDist_capCompOpt, prEvent_run_capCompOpt_some_le, isQueryBoundP_capCompOpt)",
+      "relationship": "Pinned upstream layer this result characterizes. Upstream gives the cost ceiling, the some-event domination inequality, and equality of laws only in the never-binding regime; it does not give the exact some-event/refusal masses when the cap binds, which is the identity proved here."
+    },
+    {
+      "reference": "VCVio OracleComp/QueryTracking/WeightedCap/Domination.lean at pinned VCVio@27feb655 (prEvent_cap_le_cap_of_preserves)",
+      "relationship": "Upstream comparison of two caps (tight versus loose weights/budget with a persistent bad event). It is an inequality between two capped runs, not an exact identification of one capped law against the uncapped law or of the refusal mass."
+    },
+    {
+      "reference": "pq-theory track search 2026-12-21: WeightedCap, capCompOpt, ReportsCost, theorem name and slug all total=0 open+closed; weighted cap / weighted query phrase hits are Reed-Solomon proximity and BBBV/compressed-oracle items on different objects",
+      "relationship": "No prior track submission occupies the weighted-cap family; nearest phrase hits are disclosed here and concern different objects."
+    }
+  ],
+  "research_direction": "T1 QROM query-budget enforcement: exact truncation law of the pinned VCVio weighted query cap for cost-reporting handlers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "WeightedCap/capCompOpt/ReportsCost family absent from track PR search (all total=0 open+closed, theorem name and slug total=0; research-branch grep over 353 submissions and artifacts = 0 files). Read pinned WeightedCap.lean and WeightedCap/Domination.lean at VCVio@27feb655 via GitHub contents API: upstream proves cost ceiling, some-event domination, never-binding law equality and two-cap domination, but no exact binding-regime identity or refusal mass. Proof is induction on the oracle computation through capCompOpt_query_bind, splitting affordable versus refused first query, with cost monotonicity (cost_run_ge) forcing over-budget final cost exactly on refused paths."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-weighted-cap-exact-truncation-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-weighted-cap-exact-truncation-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact truncation frontier of pinned VCVio WeightedCap.capCompOpt under ReportsCost: capped some-event probability equals uncapped event-and-within-budget probability, refusal probability equals uncapped over-budget probability, and the two exactly account for the full uncapped event mass, for every computation, weight, limit and initial state. AI-assisted (Muse)."
+  },
+  "limitations": "The identity needs the handler to report cost exactly (ReportsCost: every query grows the reported cost by exactly its weight); without that premise only the upstream domination inequality holds. It is a statement about the classical ProbComp semantics of the handler, not a quantum query lower bound, and it does not by itself bound any adversary advantage: it identifies the exact mass a budget cap removes, which a concrete-bound argument then has to estimate. Weights and limits are natural numbers, so fractional or real-valued query costs are out of scope."
+}
