@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: arity-m FRI fold challenge extraction exact frontier - m challenges determine, m-1 bad challenges sharp",
+  "claim": "Summit T5 FRI folding soundness at arbitrary arity. Over a finite field F and arity m >= 1, the arity-m fold coefficient H r p i = sum_{j<m} r^j * p.coeff (m*i+j) is the evaluation at challenge r of the i-th coefficient block polynomial of p, of degree below m. Hence m distinct challenges determine p exactly: if two polynomials have equal arity-m folds at every challenge in a set S with |S| >= m, they are equal. The threshold is sharp: every prescribed set S of m-1 challenges is attained exactly as the bad-challenge set {r : fold of p at r equals fold of 0} for a nonzero polynomial p, namely the product of X-a over a in S, so m-1 challenges never suffice in general. The fold also has the exact degree frontier: fold coefficients vanish at every index i with natDegree p < m*i, and the monomial X^m has fold coefficient exactly 1 at index 1 for every challenge, so the degree drop by the arity factor is sharp.",
+  "novelty": "First arity-m FRI fold challenge-extraction frontier on this track: novelty index (5925 entries) and GitHub search for arity fold extraction, fold challenges determine, and the slug return 0 hits, rechecked 2026-12-20. Nearest work is distinguished in prior_art: polyFold composition (two-step fold equals product-arity fold iff the second challenge is r^n), the m-fold orbit agreement criterion, additive-subspace folding masking, RS batch-opening prescribed bad sets, and coset-folding agreement soundness. None states the extraction threshold for the coefficient-block arity-m fold: m challenges determine the polynomial, every (m-1)-set is attained exactly as a bad-challenge set against zero, and the degree frontier is sharp at the monomial X^m. The proof is blockwise: each coefficient block is a polynomial of degree below m evaluated at the challenges.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2327",
+      "relationship": "Exact ArkLib polyFold composition: two-step fold is product-arity fold iff second challenge is r^n. Composition law for iterated folds; here the single arity-m fold challenge-extraction threshold and bad-challenge census."
+    },
+    {
+      "reference": "research slug pq-fri-m-fold-product-criterion-exact-iff",
+      "relationship": "Credited m-fold FRI agreement criterion on split cyclic orbits for a special form. Agreement of a special centre form; here extraction and bad sets for arbitrary polynomials under the coefficient-block arity-m fold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/906",
+      "relationship": "Additive subspace s-to-1 folding masking frontier: s-1 challenges mask a bad coset, prescribed sets attained. Additive-coset folding masking; here multiplicative challenge powers weighting coefficient blocks, with determination at m challenges and exact bad-set attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2022",
+      "relationship": "RS batch opening exact challenge frontier with prescribed bad sets. Evaluation-opening challenges for Reed-Solomon words; here FRI arity-m fold coefficients, block-polynomial evaluation, and the m versus m-1 extraction threshold."
+    },
+    {
+      "reference": "research slug fri-coset-folding-soundness",
+      "relationship": "Credited coset folding soundness: agreement preservation under FRI folding. Proximity/agreement soundness; here exact algebraic extraction, bad-challenge bound and attainment, and degree frontier for the arity-m fold."
+    }
+  ],
+  "research_direction": "Summit T5: FRI folding soundness, arity-m fold challenge extraction and bad-challenge frontier.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked 2026-12-20: local novelty index 5925 entries (arity-fold, fold-extraction, bad-challenge, challenge-extraction, fri-arity, slug all 0 hits); GitHub search in MuncleUscles/pq-theory for slug, arity fold extraction and fold challenges determine (0 results), bad challenges fold polynomial (only additive-folding masking #906/#1382 and RS batch opening #2022/#1565, distinguished in prior_art)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-fri-arity-fold-challenge-extraction-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on FriFold.result; locally compiled in artifact-assembled form with Lean 4.36.0 lean --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound, source has no import lines, no sorry/native_decide/bv_decide/decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3E42F3e39e73766D716687257B9dED93774649b7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local compile/axiom check, with AI assistance."
+  },
+  "limitations": "Exact extraction/bad-challenge/degree frontier for the coefficient-block arity-m fold over a finite field, every arity m >= 1 and every polynomial, with no degree or domain restriction. This is the algebraic challenge-extraction layer of FRI folding soundness; it does not by itself bound proximity/agreement error on a specific evaluation domain, which needs the domain folding analysis."
+}
