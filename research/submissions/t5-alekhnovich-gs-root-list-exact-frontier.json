@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Alekhnovich GS root-list exact frontier: output is exactly the bounded roots, size at most Y-degree, sharp at every degree",
+  "claim": "For every field, complete field-root backend, bivariate Q and degree bound k, the pinned CompPoly Alekhnovich backend alekhnovichRootsYDegreeLt outputs exactly the degree-<k roots of Q when Q is nonzero and nothing when Q is zero; its output size is at most the Y-degree of Q with no hypothesis on k; and this cap is attained at every Y-degree d (witness product over i<d of Y-X^i at bound k=d).",
+  "novelty": "Upstream CompPoly proves Alekhnovich soundness and completeness separately but no bound on how many candidates the backend can return. This adds the exact output characterization with the zero-input dichotomy, the Y-degree list-size cap via product divisibility of the monic root factors (which are not coprime over F[X], so the usual coprime-factor argument does not apply), eraseDups size accounting, and sharpness at every degree. It is the list-size frontier of the pinned GS root backend used for Reed-Solomon list decoding, not a centre spectrum or interpolation-budget restatement.",
+  "prior_art": [
+    {
+      "reference": "CompPoly Alekhnovich correctness (pinned ab99722d): alekhnovichRootsYDegreeLt_sound/_complete",
+      "relationship": "Upstream soundness/completeness are composed for the membership conjunct; the size bound, nodup accounting, zero dichotomy in iff form and sharpness are new."
+    },
+    {
+      "reference": "pq-theory closed #2003 Roth-Ruckenstein list census; closed #2856 backend repeat dichotomy; closed #1709 GS decoder contract replication/no-list-size-bound",
+      "relationship": "Same GS root-finding stage but Roth-Ruckenstein backend census, repeat dichotomy, and decoder-contract replication respectively; this is the Alekhnovich backend's exact output size frontier, a different pinned object with eraseDups semantics."
+    },
+    {
+      "reference": "pq-theory closed #650 GS list decoding up to Johnson; closed #2509/#2521 gsCore output/filter frontier",
+      "relationship": "Abstract Johnson-radius list decoding and gsCore candidate filtering; neither bounds the Alekhnovich backend output by Y-degree nor proves sharpness."
+    },
+    {
+      "reference": "Guruswami-Sudan list decoding; Alekhnovich soft decoding (IEEE Trans. Inf. Theory 2005)",
+      "relationship": "Classical list-size intuition (roots bounded by Y-degree) formalized here for the pinned executable backend with exact membership and attainment; no abstract radius theorem is restated."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity / GS list decoding: exact output-size frontier of the pinned Alekhnovich root backend",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Alekhnovich/alekhnovichRootsYDegreeLt/theorem/slug family absent from pq-theory PR search (all total=0 open+closed, rechecked 2026-12-23; title-family Guruswami-Sudan root list size total=4 nearest closed #2003 Roth-Ruckenstein census, #1709 decoder-contract replication, #2856, #116, all different objects; natDegreeY total=1 closed #2003). Local research clone grep alekhnovich = 0 files. Upstream CompPoly proves soundness/completeness separately but no output-size bound, nodup accounting or sharpness; monic root-factor product divisibility (factors not coprime over F[X]) gives the cap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-alekhnovich-gs-root-list-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-alekhnovich-gs-root-list-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact output frontier of pinned CompPoly alekhnovichRootsYDegreeLt: membership iff Q nonzero, degreeLt and composeY root; output size at most natDegreeY Q for every k; sharp at every Y-degree. AI-assisted (Muse)."
+  },
+  "limitations": "The bound is in terms of Y-degree only; it does not improve the Johnson-radius agreement guarantee, does not bound candidate generation before eraseDups/filtering, and sharpness is attained at degree bound k=d, not for every k. Completeness of the field-root backend is assumed via FieldRootContext, as upstream."
+}
