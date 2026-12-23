@@ -1,0 +1,48 @@
+{
+  "attribution": {
+    "contributions": "Selected uncovered hyperbola-centre frontier from duplicate search over pq-theory research and open/closed PRs, stated the exact two-level agreement spectrum, resonance equality classification and vertical-fibre law, wrote Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  },
+  "claim": "HyperbolaFrontier.t5_hyperbola_centre_exact_frontier proves in Lean 4.36, for every finite field F with q = Fintype.card F and every affine word a*x+b*y+c on F x F, stated over baseline field/Finset operations as a 4-part conjunction: the agreement count with the product centre x*y is exactly 2*q-1 if c+a*b=0 and exactly q-1 otherwise; hence agreement is at most 2*q-1 with equality iff c+a*b=0; both spectrum levels q-1 and 2*q-1 are attained; and every vertical line x=const carries exactly one agreement point except the line x=b, which carries all q points under resonance and none otherwise. The distance from the product monomial to the affine plane (total-degree-one tensor/Reed-Muller) code is thus exactly (q-1)^2, with nearest codewords exactly the resonant words a*x+b*y-a*b.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-hyperbola-centre-affine-plane-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-hyperbola-centre-affine-plane-exact-frontier.json --lean with the pinned Policy v7 verifier (Lean 4.36.0)."
+  },
+  "kind": "lemma",
+  "limitations": "Affine plane code only: the full bilinear tensor code contains the centre itself, and higher total-degree codes, rectangular grids F x G with |F| != |G|, and multivariate product monomials in three or more variables are not determined here. The field is finite; the analogous real hyperbola agreement is infinite in both regimes.",
+  "novelty": "Searched 2026-12-21: all 700 pq-theory research submissions at upstream/research f727e93 contain no hyperbola slug and no product-monomial-versus-affine-plane spectrum (the three files mentioning 'hyperbola' treat the inverse centre x^-1, the quartic centre x^4, and a dimension-two list bound, none of which determines this spectrum); no open PR by this author besides the decided #2835. Credited neighbours treat bivariate divisibility, bilinear correlated agreement, total-degree grid zero budgets and tensor batching thresholds, none of which determines the exact two-level agreement spectrum {q-1, 2q-1}, the resonance equality classification, or the vertical-fibre all-or-nothing law for the product centre against the affine plane code.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited polishchuk-spielman-bivariate-divisibility",
+      "relationship": "Bivariate divisibility lemma for total-degree proximity; does not compute the exact agreement spectrum of the product monomial against the affine plane code or its resonance classification."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited rs-bilinear-exact-correlated-agreement-threshold",
+      "relationship": "Correlated-agreement threshold for bilinear RS word families; the present result is the exact proximity spectrum of the single deleted monomial x*y to the total-degree-one subcode, with fibre law."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited rs-total-degree-grid-zero-budget",
+      "relationship": "Zero budget min(nm, d*max(n,m)) for total-degree polynomials on grids; gives an upper bound regime, not the exact two-level spectrum {q-1, 2q-1} or equality iff resonance for the hyperbola family."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited rs-tensor-batching-exact-threshold",
+      "relationship": "Tensor batching threshold for multilinear RS words; no product-centre agreement count, degenerate-cross equality case, or vertical-line fibre classification."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2641 quadratic centre vs RS lines exact discriminant spectrum (not credited)",
+      "relationship": "Univariate quadratic centre against RS lines over a field; the present centre is bivariate x*y on F_q^2 against affine plane words, with spectrum jump of size q at the resonance hypersurface c+a*b=0."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Slot opened 2026-12-20 when pq-theory #2526 (Plotkin) reached final jury rejection as classical formalisation without proximity transfer. Duplicate search over 620 research submissions at origin/research 139cd62, 200 most recent open PR titles, and GitHub PR search for hyperbola/xy-centre found no credited or open hyperbola-centre entry; sawtooth (#830), Gray-code and popcount (#1810) centre families were found already jury-rejected in closed PRs and avoided. Root stated over baseline field/Finset operations (no candidate-defined declarations in the root statement); proof by factorisation (x-b)(y-a)=c+a*b, degenerate-cross union count, graph-of-rational-function image count, and fibre singleton/all-or-nothing classification; lean-local run-check clean before submit.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact hyperbola-centre spectrum against the affine plane tensor code, resonance classification and fibre law",
+  "schema_version": 3,
+  "title": "Summit T5: hyperbola centre x*y vs affine plane code over F_q^2 exact frontier - spectrum {q-1, 2q-1}, resonance iff, fibre classification (formal)"
+}
