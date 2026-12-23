@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: purified measurement hypothesis exact frontier - isometry iff Q+Q* = Q*Q+Q*Q, projector not necessary (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.Hybrid.purifiedMeas and Quantum.Hybrid.bitFlip (the purified measurement of ePrint 2025/2166 Cor 5.8, HybridMeasure module, Wave 2 pin VCVio@27feb655; HybridMeasure.lean verified byte-identical to the local checkout used for compilation), Contribution.t1_purified_measurement_hypothesis_exact_frontier proves, for every matrix Q on a nonempty finite register D, the exact hypothesis frontier of the purified measurement M = purifiedMeas Q: (1) M is an isometry (M* M = 1) iff Q + Q* = Q*Q + Q*Q; (2) M is a co-isometry (M M* = 1) iff Q + Q* = QQ* + QQ*; (3) M is an involution (M M = 1) iff Q Q = Q; (4) M is Hermitian iff Q is Hermitian; (5) Hermitian Q with M an isometry iff Q is an orthogonal projector (Q* = Q and Q Q = Q); and (6) separation: some Q0 has M both an isometry and a co-isometry while Q0 is neither Hermitian nor idempotent, so the orthogonal-projector hypothesis under which upstream proves purifiedMeas_isometry is sufficient but not necessary.",
+  "novelty": "New structural axis: necessity. Upstream proves only sufficiency (purifiedMeas_isometry and conjTranspose_purifiedMeas assume Q an orthogonal projector). It does not prove the converse characterizations: the exact single equations governing isometry, co-isometry, involution and Hermiticity of the purified measurement for arbitrary Q, nor that isometry plus Hermiticity recovers exactly the projector condition, nor the separation showing a non-Hermitian, non-idempotent Q (a scalar (1+i)/2) whose purified measurement is nevertheless unitary. The proof extracts the two Kronecker blocks (identity and bit-flip) of each Gram/involution/Hermitian defect, which collapse to a single defect matrix.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.Hybrid.purifiedMeas, Quantum.Hybrid.bitFlip, Quantum.Hybrid.purifiedMeas_isometry, Quantum.Hybrid.conjTranspose_purifiedMeas (Quantum/Comp/HybridMeasure.lean, Wave 2 pin VCVio@27feb655; file verified byte-identical to the local checkout used for compilation).",
+      "relationship": "Upstream defines the purified measurement and proves sufficiency under the orthogonal-projector hypothesis. It does not state any converse, the exact defect equations, the involution/Hermitian characterizations, or a separation example."
+    },
+    {
+      "reference": "Merged purified-measurement-sequential-commutator-budget-frontier (research branch artifact).",
+      "relationship": "That card bounds sequential commutators of purified measurements; it does not characterize when a single purified measurement is an isometry/co-isometry/involution/Hermitian, and does not give the projector-necessity separation."
+    }
+  ],
+  "research_direction": "Summit T1 reusable library: exact hypothesis frontier for the Cor 5.8 purified measurement.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on MuncleUscles/pq-theory: research-branch tree 1496 entries / 743 merged artifact slugs (purified hits: purified-measurement-sequential-commutator-budget-frontier and t1-purified-extractor-exact-frontier only, neither on hypothesis necessity), local bricks/proofs grep for purifiedMeas/measComm (0), open PR titles (498 open; purified 0, Cor 5.8 0), and GitHub PR search for GradedRuntime/HybridMeasure/BinaryPartition/ProjectorEvent/ClassicalRepeatability/GoodEvent/HybridProjected (0 each) before selecting HybridMeasure. Nearest merged card distinguished in prior_art. GitHub PR search (open+closed) for purifiedMeas (0) and HybridMeasure (0)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-purified-measurement-hypothesis-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Comp.HybridMeasure] (Wave 2 pin VCVio@27feb655; pinned HybridMeasure.lean byte-identical to the local checkout, compiled against the already-built pinned dependency oleans plus a locally built HybridMeasure olean from that identical source): timeout 170 lean --trust=0 on the artifact source with the import prepended exits 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact hypothesis frontier of the pinned Quantum.Hybrid.purifiedMeas (isometry/co-isometry/involution/Hermitian characterizations for arbitrary Q, projector recovery under Hermiticity, and the scalar separation example), and verified it with lean --trust=0 and pnp check."
+  },
+  "limitations": "This characterizes the purified measurement operator itself; it does not reprove Cor 5.8, does not bound any commutator or leaving probability, and does not claim the weaker isometry hypothesis suffices for the hybrid argument, whose proof may use Hermiticity/idempotence elsewhere. D is assumed nonempty only for the separation example; the four characterizations hold as stated in that setting."
+}
