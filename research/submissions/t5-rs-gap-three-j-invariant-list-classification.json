@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: gap-three Reed-Solomon list size classified by the j-invariant and boundary strata, with pair-counting bound",
+  "claim": "Full-field Reed-Solomon top-level list at gap three. Let F be a finite field, k>=1, 2, 3 and k+3 nonzero in F, and h a centre of degree exactly k+3 against dimension-k codewords. Write m=k+3 and alpha,beta,gamma for the three normalized top coefficients of h. The depressed invariants are a=(m-1)alpha^2-2m beta and b=-(m-1)(m-2)alpha^3+3m(m-2)alpha beta-3m^2 gamma. Part (A): the number of codewords agreeing with h on exactly k+3 points is f(b^2/a^3, chi(a), b^e) for a single function f, where chi is the quadratic character and e=(q-1)/3 if 3 divides q-1, else e=q-1 (so the third component is the cubic character of b, detecting b=0 when the cubic class is trivial). In particular: in the interior a,b nonzero the list size depends only on the j-invariant b^2/a^3; on the stratum b=0, a nonzero only on chi(a); on a=0, b nonzero only on the cubic class of b; and a=b=0 is a single class. Part (B): for every k and every degree-(k+3) centre over any finite field, L * C(k+3,3) <= C(q,k), since each k-subset of an agreement set determines its codeword.",
+  "novelty": "At gap two the depressed modulus is one-dimensional and the list size is governed by a single quadratic character chi(Delta). At gap three the modulus becomes two-dimensional: affine transport x -> ux+t scales the depressed invariants by a -> u^2 a, b -> u^3 b, so the orbit invariant is the j-invariant b^2/a^3 in the interior, with genuinely different boundary invariants chi(a) on b=0 and the cubic class of b on a=0. The interior transport parameter is forced explicitly, u = b'a/(ba'), from equality of j; the b=0 stratum uses the square class; the a=0 stratum needs the cubic-character kernel computation (generator of F^x when 3 | q-1, bijectivity of cubing otherwise). This is the first arbitrary-centre classification at gap three; monomial quintic/sextic evaluations do not classify arbitrary centres, and no closed form in j exists in general: already at k=2 the strata values fluctuate at elliptic-trace scale (e.g. a=b=0 gives L=18 over F_41 but L=0 over F_43), so the classification by invariant triple, not an elementary formula, is the exact statement. Part (B) is the accompanying pair-counting bound valid in all characteristics, including those excluded from (A).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2363",
+      "relationship": "Credited (this contributor) gap-two top-level list classified by chi of the depressed invariant, exact quartic evaluation. One-dimensional modulus; the present result is the two-dimensional gap-three modulus with j-invariant and cubic stratum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2552",
+      "relationship": "Credited (this contributor) gap-two list in excluded characteristics. Different gap and invariant."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2782",
+      "relationship": "Credited (this contributor) gap-two second-level exact agreement census. Second level at gap two, not top level at gap three."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/784",
+      "relationship": "Credited monomial quintic centre x^5 vs RS(q,2), agreement four. Monomial centre only, agreement k+2 for k=2; no arbitrary-centre gap-three classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/897",
+      "relationship": "Credited monomial sextic centre agreement-five classification for RS(q,2). Monomial centre only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/703",
+      "relationship": "Open finite RS(13,3) degree-five centres classified by depressed invariant square class. That is a gap-two finite instance (degree k+2, k=3), not gap three."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2578",
+      "relationship": "Credited gap-two lower-level agreement. Neighbouring family, different level and invariant."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2832",
+      "relationship": "Open gap-two list in characteristic 2. Characteristic-2 gap two, not gap three; part (A) here excludes characteristic 2, part (B) covers it only as a bound."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list decoding: exact list-size classification at gap three for arbitrary centres",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Agreement exactly k+3 forces h-p to be the leading coefficient times the locator of its (k+3)-point agreement set S, so the top three coefficients fix the first three power sums of S. Affine maps transport this three-power-sum fibre and scale the depressed invariants (a,b) by (u^2,u^3); equality of the invariant triple (b^2/a^3, chi(a), cubic character of b) is shown to give such a transport in each stratum, with u explicit in the interior. Brute-force verification of the triple classification for (q,k)=(13,1),(17,2),(19,2),(23,3),(29,2),(31,4) over all normalized top coefficients, and of strata values at k=2 for prime q up to 43, preceded formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-gap-three-j-invariant-list-classification.json",
+    "reproduce": "Compile the bundle source with its listed imports prepended under Lean 4.36.0 and the pinned Mathlib. Contribution.result compiles with no sorry and #print axioms reports exactly [propext, Classical.choice, Quot.sound]. The root statement uses only Mathlib/baseline constants (no self-defined constants); a local canonical Expr-renderer estimate is 30,304 bytes, under the 32,768-byte limit. Brute-force checks (verification aid only): the invariant-triple classification for (q,k)=(13,1),(17,2),(19,2),(23,3),(29,2),(31,4) over all centres, with no mismatch."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9D9C48F3037645f0495DB329F4454892cE9b5a3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and locally verified by Sky's agent (Aira) under Sky's direction; brute-force scouting and Lean proof by the agent."
+  },
+  "limitations": "Full field only. Part (A) requires 2, 3 and k+3 nonzero in F; characteristics 2 and 3 and p | k+3 are not classified here (part (B) bound still applies). No closed form for the list size as a function of j is claimed: at k=2 the values already fluctuate at elliptic-trace scale, so classification by the invariant triple is the exact content. The bound in (B) is a pair-counting bound and is not sharp in the main regime (asymptotically about 6x the mean list size); equality is attained in special cases such as the characteristic-5 zero class at k=2, which is not formalized here."
+}
