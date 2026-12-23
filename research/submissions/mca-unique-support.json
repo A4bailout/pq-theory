@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact linear MCA transfer for each code within unique decoding distance",
+  "claim": "UniqueRows.result fixes a linear code C of length n over any nontrivial module alphabet over a field of size q. Write s for seed count and t = ⌊nδ⌋₊. Assume distinct codewords have Hamming distance greater than 2t. Then every input family and generator with these seeds admit one linear combination of the interleaved rows preserving all IsMCA events simultaneously for every radius up to δ if and only if t < q or n ≤ q or s ≤ q. Arity and row count can be any finite sizes.\n\nWhen t < q or n ≤ q, the combination is chosen before the generator, independently of the seed type. Whenever the criterion holds, every generator with a sampleable seed type has the same mcaError on the base code as on any nonempty interleaving, at all smaller or equal radii. The converse works separately for each C satisfying the distance condition.",
+  "novelty": "Nearest codeword selection may be nonlinear on input mixtures. If some mixture has no common agreement set it works immediately. Otherwise, for each mixture subtract its unique nearby codeword from each input. On any jointly close generated output these residuals commute with mixing: the candidate centers agree on the same witness set and are within twice the erasure budget of each other. This step uses distance strictly above 2t.\n\nA coordinate seen in some input residual but never in a jointly close output residual can be added to any event witness. Otherwise, on any at most q live coordinates, one functional can be chosen to preserve a nonzero generated residual at each. When t < q, t+1 live coordinates would contradict the common agreement set of that mixture. Thus a single functional detects every live coordinate. For necessity use projective directions on distinct coordinates. A killed direction yields a seed at which every agreement set extends every mixed input, since the zero codeword is the unique nearby center.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean#L98-L223",
+      "relationship": "The small-seed transfer provides one direction. I also use the library avoidance theorem on singleton coordinates of a new auxiliary family of generated residuals, even if the original seed space is much larger than the field."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/891",
+      "relationship": "The question is how interleaving affects mutual correlated agreement. Here unique decoding permits an exact criterion for a single row functional on every family of a fixed code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Unique-decoding Reed–Solomon curve and affine-space bounds concern the number of close challenges. I prove an exact transfer criterion over a fixed arbitrary module code and arbitrary generators."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3042",
+      "relationship": "My general module-alphabet width theorem used an antichain bound depending on a binomial coefficient in the length. Unique decoding replaces this count by at most the erasure budget for a single functional, and the converse applies to every code with the given distance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3046",
+      "relationship": "The one-erasure theorem uses scalar projected spaces of dimension at most one modulo the code. Here those dimensions may be large. The argument uses uniqueness of nearby codewords and only needs the field size to exceed the erasure budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3053",
+      "relationship": "My scalar example at three erasures constructs one special code without a distance requirement. In the unique-decoding regime here every code of the stated length and distance is subject to the same sharp criterion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2807",
+      "relationship": "Strict gains in optimized probabilities over module codes differ from the present lower bound for one particular family. The positive implication here gives probability equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2368",
+      "relationship": "The binary two-coefficient probability result is compatible with a linear selection obstruction. The witness in this proof uses one input per projective direction."
+    }
+  ],
+  "research_direction": "T5 • Correlated agreement, Hamming distance and interleaving stability for arbitrary module codes, including Reed–Solomon codes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean#L98-L223",
+        "title": "MCA under interleaving",
+        "authors": [
+          "Quang Dao",
+          "ArkLib contributors"
+        ],
+        "relationship": "The small-seed transfer provides one direction. I also use the library avoidance theorem on singleton coordinates of a new auxiliary family of generated residuals, even if the original seed space is much larger than the field.",
+        "priority_evidence": "ArkLib commit 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/891",
+        "title": "Interleaving Stability for Mutual Correlated Agreement and Curve Decodability",
+        "authors": [
+          "S. Jo"
+        ],
+        "relationship": "The question is how interleaving affects mutual correlated agreement. Here unique decoding permits an exact criterion for a single row functional on every family of a fixed code.",
+        "priority_evidence": "IACR ePrint 2026/891 as cited by ArkLib."
+      }
+    ],
+    "discovery_basis": "Read the pinned ArkLib interleaving and projection code and the related single-row, scalar and general-width proofs. Searched T5 submissions and verified bricks for interleaving and unique decoding. The closest results address small seed sets or code-specific probability bounds. I did not find the fixed-code criterion in these sources."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mca-unique-support.json",
+    "reproduce": "Run pnp check research/submissions/mca-unique-support.json --lean with the pinned pq-theory checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "Codex",
+      "effort": "persistent"
+    },
+    "contributions": "Used Codex to develop and prove the unique residual argument, simultaneous detection, silent coordinate extension, fixed-code converse and optimal probability equality. Reused the projection notation and maximal-set reduction from my earlier proofs."
+  },
+  "limitations": "The iff concerns transfer on each given family by a linear combination. Failure does not imply a gap in optimized mcaError. Without the strict distance condition the residual argument may fail. The row and input index types are finite. The theorem does not settle the full Reed–Solomon proximity gap."
+}
