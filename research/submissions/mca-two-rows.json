@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exactly when a single row preserves MCA events, and why a pair always suffices at one erasure",
+  "claim": "TwoRows.result fixes any scalar linear code C of length n over any field, and any real radius δ. Call a selection successful on an input family if at every ε ≤ δ, for every generator of the given arity and every seed, an interleaved IsMCA event implies the base-code event on the selected family. The choice precedes the generator, seed and radius. The row set can be infinite and nonempty and the arity is any finite type.\n\nEvery family admits a successful choice of one of its original rows iff nδ < 1 or n ≤ dim C + 1. This criterion is valid at every radius. When nδ < 2, one original row or the sum of two with coefficient one always succeeds. Consequently mcaError G (C^⋈κ) δ = mcaError G C δ for every such generator with sampleable seed type, with no restriction between field size and seed count. In particular at one erasure and redundancy at least two, two is the sharp worst-case support for a single linear output.",
+  "novelty": "The exact single-row test depends only on redundancy and the integer erasure threshold. At redundancy at least two choose coordinate axes independent modulo C. Place them on a diagonal of two inputs and two rows. Each selector seed is jointly bad by dropping its own coordinate, while its namesake row loses that seed on every possible witness set.\n\nFor sufficiency the choice is independent of the number of inputs. If a sparse sum has no common admissible agreement set, it preserves every witness directly. Otherwise each sparse sum has some common agreement set. Distinct agreement spaces for one erasure meet only in C. At a joint event, any sparse sum failing on the event set must therefore generate an actual codeword. Subtract the failing row from its sum with each compatible row. Every generated row is now in C. A fixed row carrying a non-code input works with the entire coordinate set.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean#L98-L223",
+      "relationship": "The pinned proof transfers up to field-size many seeds by avoiding a union of submodules. I use the projection equivalence and reverse probability bound. The forward proof below imposes no bound on seed or row count."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/891",
+      "relationship": "Jo gives the general field-dependent comparison that motivates interleaving stability. I treat scalar one-erasure geometry and the exact support needed by one map uniform over generators."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2853",
+      "relationship": "Closest related submission. This two-coefficient result uses a rank-one pencil. Here the main question is whether one original row always suffices, or a sum is necessary. The selection works for all generators at once and for any finite arity. The proof uses no pencil, determinant or seed count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3042",
+      "relationship": "My earlier width theorem treats all module alphabets using an unrestricted matrix and fixed generator. Its one-output threshold can fail at one erasure when both n and the seed count exceed the field size. Here I fix an arbitrary scalar code and obtain unit coefficients and support at most two independently of these sizes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3033",
+      "relationship": "My earlier work on syndrome-space bounds provides background for working with preimages of projected codes. Here one needs the intersections of pairs of agreement spaces and a minimal support converse, rather than a dimension bound on the whole family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2807",
+      "relationship": "Strict interleaving gains use a module alphabet. A scalar agreement subspace at one erasure has dimension at most one modulo C, so that construction does not apply here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2368",
+      "relationship": "The binary two-coefficient probability theorem does not state the one-row iff or a generator-independent sparse selection for arbitrary arity."
+    }
+  ],
+  "research_direction": "T5 • Interleaving stability and correlated agreement for scalar linear codes in pinned ArkLib, including Reed–Solomon codes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean#L98-L223",
+        "title": "MCA under interleaving",
+        "authors": [
+          "Quang Dao",
+          "ArkLib contributors"
+        ],
+        "relationship": "The pinned proof transfers up to field-size many seeds by avoiding a union of submodules. I use the projection equivalence and reverse probability bound. The forward proof below imposes no bound on seed or row count.",
+        "priority_evidence": "ArkLib commit 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/891",
+        "title": "Interleaving Stability for Mutual Correlated Agreement and Curve Decodability",
+        "authors": [
+          "S. Jo"
+        ],
+        "relationship": "Jo gives the general field-dependent comparison that motivates interleaving stability. I treat scalar one-erasure geometry and the exact support needed by one map uniform over generators.",
+        "priority_evidence": "IACR ePrint 2026/891, also cited in the pinned ArkLib module."
+      }
+    ],
+    "discovery_basis": "Read the pinned ArkLib IsMCA and interleaving proofs, compared the posted two-coefficient argument in #2853 and the width and strict-gain submissions, and searched the live T5 brick index and open PR titles. The closest work does not provide this support criterion. This was a targeted search, not a claim of exhaustive literature coverage."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mca-two-rows.json",
+    "reproduce": "Run pnp check research/submissions/mca-two-rows.json --lean with the pinned pq-theory checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "Codex",
+      "effort": "persistent"
+    },
+    "contributions": "Used Codex to prove the common-set dichotomy, one-erasure transfer, sharp diagonal construction, dimension test and equality of optimal MCA probabilities in Lean."
+  },
+  "limitations": "The lower bound concerns a universal choice of one original row for a given family. It says nothing about an unrelated family attaining the same optimum. The two-row guarantee and equality use a scalar alphabet and fewer than two allowed errors. Arbitrary module alphabets and higher erasure radii remain outside that guarantee. This does not resolve the full Reed–Solomon proximity gap."
+}
