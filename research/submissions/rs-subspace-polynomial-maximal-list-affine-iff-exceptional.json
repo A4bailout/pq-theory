@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: the maximal-agreement RS list around x^(q^u) at degree <= q^(u-1) is all affine F_q-subspaces iff u = 1 or (q,u) = (2,2); closes the gap of #2101",
+  "claim": "Selected theorem SubGap.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations. Setting: K a finite field with q elements, u >= 1, L a field that is a K-algebra. The received word is x -> x^(q^u) on L and the code is Reed-Solomon of degree at most q^(u-1) (polynomials c over L with natDegree c <= q^(u-1)). A polynomial of degree < q^u agrees with x^(q^u) on at most q^u points, so q^u is the maximal agreement. A finite set S of L is an affine K-subspace when a + t (b - z) is in S for all a, b, z in S and t in K. The theorem is the conjunction of two statements. (1) Exceptional parameters. If u = 1, or q = 2 and u = 2, then for every field L over K (finite or not), every polynomial c of degree at most q^(u-1) and every set S of q^u points of L on which c agrees with x^(q^u), the set S is an affine K-subspace. With parts (2) and (4) of #2101 this says that the list at maximal agreement is exactly the set of codewords X^(q^u) - van A, A a u-dimensional affine K-subspace. (2) All other parameters. If u >= 2 and (q, u) != (2, 2), there are a finite field L that is a K-algebra, a polynomial c over L of degree at most q^(u-1), and a set S of exactly q^u points of L such that S is exactly the agreement set of c with x^(q^u) (x in S iff c(x) = x^(q^u)), c = X^(q^u) - prod_{a in S}(X - a), and S is not an affine K-subspace. Together: 'every maximal-agreement codeword around x^(q^u) has an affine F_q-subspace as agreement set, over every finite extension of F_q' holds if and only if u = 1 or (q, u) = (2, 2). In particular the list of #2101 (q^((u+1)(m-u)) codewords from affine subspaces) does not exhaust the maximal-agreement list in general; the first cases are (q, u) = (2, 3) (word x^8, degree <= 4) and (3, 2) (word x^9, degree <= 3).",
+  "novelty": "Credited #2101 (ours) formalized the Ben-Sasson-Kopparty-Radhakrishnan subspace-polynomial list: around the word x^(q^u) the Reed-Solomon code of degree at most q^(u-1) has a codeword at the maximal agreement q^u for every u-dimensional affine F_q-subspace. Its limitations state the open point: the list at agreement q^u is in bijection with the q^u-sets A such that X^(q^u) - van A has degree at most q^(u-1), and 'whether such sets can fail to be affine subspaces is not decided here'. This record decides it, for every q and u: the maximal-agreement list consists of affine F_q-subspaces only when u = 1 or (q, u) = (2, 2); for all other parameters there is a finite extension L of F_q and a codeword at maximal agreement whose agreement set is not an affine F_q-subspace, so the subspace-polynomial list of #2101 is a proper part of the list there. The mathematics is short and is stated as such: the degree bound leaves a window of free coefficients in degrees 0..q^(u-1), which contains a non-q-power exponent exactly outside the two exceptional cases; the witness is the set of roots of X^(q^u) - X^e - 1 (e = 2 in odd characteristic, e = 3 in characteristic 2) in its splitting field, which is separable because its derivative is a nonzero monomial. The classification step is the coset iff q-polynomial equivalence of #2101. Checked on 2026-12-23 against the 3,310 pq-theory PR titles (subspace, linearized, additive, q-polynomial, Frobenius, BKR, affine subspace) and the merged artifacts: #849, #924, #643, #514 treat u = 1 (centre x^p, Frobenius lines) in specific extensions, #1951 and open #3212 inverse-Frobenius lists, open #3252 the BKR lower bound for real exponents, open #1924 a characteristic-2 Frobenius line. None decides whether the maximal-agreement list is exhausted by affine subspaces.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2101",
+      "relationship": "Credited (ours). The subspace-polynomial list and the equivalence 'A is an affine K-subspace iff van A is an affine q-polynomial' for |A| = q^u; its limitations leave open whether maximal-agreement codewords can have non-affine agreement sets. This record answers that question. The lemmas from IsCoset to coset_of_support are copied from that bundle (single-namespace rule; same author); its theorem is not invoked, so it is not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/849",
+      "relationship": "Credited (not ours). Exact spectrum {0,1,p} of the centre x^p against RS(q,2) and the list p(p+1) over F_(p^2): the case u = 1, q = p, m = 2. Consistent with part (1); not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/924",
+      "relationship": "Credited (not ours). Centre x^p against RS(p^2,k): list p(p+1) at agreement p. Case u = 1 again; not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/643",
+      "relationship": "Credited (not ours). A Frobenius line in a cubic extension (u = 1, m = 3), correlated-agreement count. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1924",
+      "relationship": "Open (not ours). Characteristic-2 Frobenius line, existence of subspace witnesses. Does not classify the maximal-agreement list. Not used."
+    }
+  ],
+  "research_direction": "Summit T5.2 (Reed-Solomon list sizes beyond Johnson): complete description of the maximal-agreement list of the subspace-polynomial centre x^(q^u)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The gap is declared in the limitations of our credited #2101. A count suggested the answer: for q = 2, u = 3 the conditions e1 = e2 = e3 = 0 on 8 points of F_(2^m) have about q^5/8! solutions against about q^4/2^12 affine 3-spaces, so non-affine sets must exist for large m. The explicit witness X^(q^u) - X^e - 1 was then found by asking for a separable polynomial with a monomial outside the q-powers inside the degree window. Checked by brute force in characteristic 2: the roots of x^8 + x^3 + 1 in its splitting field F_(2^15) are 8 distinct points not closed under a + b + c; over F_16 exactly 140 words of degree <= 2 agree with x^4 on 4 points and all 140 agreement sets are affine planes (140 is the number of affine planes of F_2^4)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-subspace-polynomial-maximal-list-affine-iff-exceptional.json",
+    "reproduce": "pnp check research/submissions/rs-subspace-polynomial-maximal-list-affine-iff-exceptional.json --lean with the track-pinned tools. Selected theorem SubGap.result; no dependencies; Mathlib only. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace SubGap; no recursive definitions. The selected statement references no bundle-defined declaration. Estimated canonical statement size about 18599 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "The statement and the new part of the Lean development: eq_van_of_agree (a word of degree < N agreeing with x^N on N points is X^N - van S, for any field), van_coeff_cases (the support of van S lies in [0, q^(u-1)] and {q^u}), partA (the two exceptional cases), sep_aux (X^N - X^e - 1 is separable when N = 0 and e != 0 in K, by an explicit Bezout identity), witness (its root set in the splitting field, a finite field, has N points and vanishing polynomial X^N - X^e - 1), partB (choice of e = 2 or 3 inside the degree window and outside the q-powers; non-affinity from the equivalence of #2101) and result. The lemmas from IsCoset to coset_of_support are copied from the bundle of #2101 (same author). Work done by an AI coding agent (Claude) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "A short result that settles one declared question; most of the Lean text is the coset iff q-polynomial equivalence copied from #2101, and the new arguments are a coefficient-window observation and one explicit separable witness. Part (2) is an existence statement over one finite extension L of K (the splitting field of X^(q^u) - X^e - 1, whose degree over K is not computed); it does not say for which extension degrees m non-affine agreement sets exist, how many there are, or what the exact size of the maximal-agreement list is. Part (1) does not restate the number of affine subspaces (q^(m-u) times a Gaussian binomial; #2101 proves only the lower bound q^((u+1)(m-u))). Only the centre x^(q^u), the degree bound q^(u-1) and the single agreement value q^u are treated; the rate is small, as in #2101. This is a statement about list members, not a proximity-gap or correlated-agreement bound. Not an enrolled milestone of the track."
+}
