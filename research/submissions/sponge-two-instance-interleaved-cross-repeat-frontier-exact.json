@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: two-instance interleaved sponge squeeze - cross-repeat exactly equals self-repeat, both-repeat suppressed",
+  "claim": "One Lean theorem, result, core-only (imports []), no dependencies. Summit T2.5 sponge distinguisher with two instances sharing one uniform permutation P on N=r*c states (rate alphabet r, capacity alphabet c, rate of z is z/c, 3<=N), started from distinct pre-permutation states x!=y. Interleaved squeezing gives a=P x, b=P y and the second state of the first instance d=P a. The statement gives the exact joint law of (a,b,d) as weighted counts over the concrete triple range, scaled by N*(N-1)*(N-2): the branch a=x forces d=x and the branch a=y forces d=b (the cross-instance hit), each with weight N-2 per admissible b!=a, and every other triple a not in {x,y}, b!=a, d not in {a,b} has weight 1, exactly the permutation-path probabilities with no enumeration hypothesis assumed. The theorem states exactly: the self-repeat count rate d=rate a and the cross-repeat count rate d=rate b are both c*(N-1)*(N-2), hence exactly equal, each with probability exactly 1/r, so interleaving a second instance is exactly blind to first-repeat tests; the joint both-repeat count is c*(c-1)*(N-2), probability (c-1)/(N*(N-1)), which is 0 iff c=1 and strictly below the independence value 1/r^2 iff r>=2 with equality iff r=1; and the total weight is N*(N-1)*(N-2), so exactly-one-repeat has probability 2*c*(N-c)/(N*(N-1)) and neither-repeat count (N-2)*(N-c)*(N-c-1).",
+  "novelty": "Credited and open sponge frontiers on this track squeeze one instance, compare two queries of one instance, key the sponge per user, or feed an output back into the next input. None interleaves two instances sharing one permutation and compares the second block of the first instance against both first blocks. Here the cross-instance repeat rate d=rate b, whose forced branch is the cross-hit a=y, has exactly the same mass c*(N-1)*(N-2) as the self-repeat rate d=rate a, whose forced branch is a=x: an exact blindness identity, not an inequality. The joint both-repeat mass c*(c-1)*(N-2) is simultaneously exact, with degenerate boundary c=1 and strict suppression below independence iff r>=2. Three-gate search 2026-12-21: bricks index cross-instance/two-instance zero hits (interleaved hits are RS/XMSS/quantum, not sponge); GitHub PR search open+merged+closed for interleaved squeeze, cross-instance, two sponge instances, cross repeat and multi-instance sponge all zero; slug absent.",
+  "prior_art": [
+    {
+      "reference": "PR #1633, two-user keyed sponge, distinct public blocks, exact transcript law via collision-free test (closed)",
+      "relationship": "Keyed two-user transcripts and a collision-free optimal test; here two unkeyed instances sharing one permutation, interleaved squeezing, and the exact self- versus cross-repeat identity with joint both-repeat mass."
+    },
+    {
+      "reference": "PR #2987, sponge squeeze lag autocorrelation, lag-1 spectrum flat and lag-2 zero excess (open)",
+      "relationship": "Difference spectrum within one squeeze sequence; here two instances, repeat events against two different first blocks, and equality of self- and cross-repeat masses rather than a difference spectrum."
+    },
+    {
+      "reference": "PR #2778, sponge rate-feedback probe, adaptivity reverses same-rate test (credited)",
+      "relationship": "Second input chosen adaptively from the first output rate; here no adaptivity and no feedback, the second instance is fixed in advance and only the squeezing order interleaves."
+    },
+    {
+      "reference": "PR #1711, sponge output-difference distinguisher, zero suppressed and nonzero amplified (open)",
+      "relationship": "Output differences between two queries; here repeat events of a second squeeze block against two first blocks of distinct instances, with exact equality rather than suppression/amplification."
+    },
+    {
+      "reference": "PR #2209, hidden-start sponge squeeze every-length law, blind iff q<=2 (closed)",
+      "relationship": "One hidden-start squeeze sequence and its length law; here two known distinct starts sharing the permutation and the cross-instance repeat channel, which a single sequence does not have."
+    },
+    {
+      "reference": "PR #513, output-collision test optimal for aligned sponge queries (closed)",
+      "relationship": "Collision tests between aligned queries of one sponge; here the compared blocks come from different instances and different squeeze depths, and the result is an exact identity plus joint mass, not test optimality."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact self- versus cross-repeat law of two-instance interleaved sponge squeezing.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Rescanned 2026-12-21 before drafting: bricks index (generated 2026-12-20T20:51Z) cross-instance and two-instance zero hits, interleaved hits only RS/XMSS/quantum; GitHub PR search open+merged+closed for interleaved squeeze, cross-instance sponge, two sponge instances shared permutation, sponge cross repeat, multi-instance sponge and two-user sponge squeeze repeat all zero; nearest neighbours distinguished in prior_art. No proof source copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-two-instance-interleaved-cross-repeat-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on result (core-only, imports [], root inlined over List.range sums, no self-defined declarations in the root statement); locally Lean 4.36.0 --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1cCF32BeF7Dca3fA4446e51935f2070c478ffA8E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof, exact two-instance interleaved squeeze derivation, and local verification."
+  },
+  "limitations": "Classical ideal-permutation model: two instances share one uniform permutation on N=r*c>=3 states with distinct starts x!=y, and only the first two blocks of the first instance and the first block of the second are observed through their rates. It does not cover adaptive inputs, keyed instances, longer interleavings, or a concrete Keccak-f[1600] instantiation."
+}
