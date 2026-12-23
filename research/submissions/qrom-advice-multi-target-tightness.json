@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 advice tightness: d-block classical advice plus Grover finds an S-preimage with probability >= d|S|q^2/(32|Y|), matching the entangled-advice bound",
+  "claim": "AdviceTight.qrom_multi_target_advice_tight machine-checks a matching lower bound for the credited T1 result qrom-entangled-advice-multi-target (EntangledAdvice.qrom_multi_target_with_entangled_advice, success <= (|C| |D|) 8 |S| (q+1)^2/|Y|). For finite X, finite additive group Y, S ⊆ Y, and every d >= 1, q >= 1 with q^2 d <= |X| and 2 |X| |S| <= |Y|, there exist a trace-1 tau on R = Unit, an oracle-dependent trace-1 advice state rho(H) on Unit × Fin d, a one-colour colouring, proofs of both hypotheses of the credited theorem (the marginal domination tau - Tr_D rho(H) PSD and the colour-class off-diagonal vanishing), and a program p : QuantumComp₂ LocalSig.instruments (qromSpec X Y) (QReg.of (Unit × Fin d)) (QReg.of Unit) X with p.IsQueryBound (fun _ => q), such that the same averaged expression as the credited theorem, |Y|^(-|X|) sum_H evalDist₂ (p.map (H · ∈ S)) (rho H) {True} under additiveOracleRuntime H and the instruments interpreter, is at least d |S| q^2 / (32 |Y|). With one colour the credited bound is 8 d |S| (q+1)^2/|Y| <= 32 d |S| q^2/|Y|, so the d |S| q^2 shape is tight up to a factor 1024. Also proved: side_conditions_satisfiable and qrom_multi_target_advice_tight_instance (X = Fin (q^2 d), Y = ZMod (2 q^2 d + 1), S = {0}), where the bound is strictly positive.",
+  "novelty": "The credited entangled-advice bound states in its limitations that it does not claim tightness, and no credited result shows that the advice dimension d actually buys a factor d: the credited T1 tightness results (qrom-preimage-grover-tightness, qrom-collision-bht-tightness, qrom-second-preimage-grover-tightness, wots-c-qrom-forgery-tightness) are all advice-free. This result shows the linear factor d in the upper bound is real, already for classical advice of log d bits and one colour, so the advice term cannot be improved beyond a constant. New content: a d-block layout of X with advice pointing at a block that holds a point landing in S; the advice state and its proofs of both credited hypotheses; measurement of the advice register followed by Grover restricted to the advised block; the exact-one-hit event via 1[M = 1] >= 2M - M^2 with first and second moments of the covered hit count M under uniform H; and the cancellation of the block size, giving d |S| q^2/(32|Y|) with no dependence on |X|.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-entangled-advice-multi-target.json",
+      "relationship": "Credited T1 upper bound (|C| |D|) 8 |S| (q+1)^2/|Y| with entangled advice; this result proves the matching lower bound on the same averaged expression, oracle spec, runtime and event, and discharges both of its hypotheses. Statement shape only; its theorem is not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/wots-c-qrom-forgery-tightness.json",
+      "relationship": "Credited T1.5 forger. Its Grover search restricted to a set, bridge and algebra lemmas, glue lemmas and the act/bind measurement pattern are copied with credit and adapted to an advice-selected block; no dependency pinned."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-preimage-grover-tightness.json",
+      "relationship": "Credited T1.2 Grover tightness |S| q^2/(32|Y|) without advice. Its Grover recurrence bounds and oracle-averaging lemmas are copied with credit; this result adds the factor d from advice."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-collision-bht-tightness.json",
+      "relationship": "Credited T1.1 BHT tightness. Its hit-count moment lemmas (hitCount, avg_hit, avg_hit_sq) are copied with credit and used for the exact-one-hit event."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-second-preimage-grover-tightness.json",
+      "relationship": "Credited T1.3 Grover tightness. Parts of its Grover dynamics and averaging glue are copied with credit; no dependency pinned."
+    }
+  ],
+  "research_direction": "Summit T1: concrete QROM budgets for leanXMSS -- optimality of the advice term in the multi-target preimage bound (linear in advice dimension).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-entangled-advice-multi-target.json",
+        "title": "Summit T1: QROM multi-target search bound with oracle-dependent entangled quantum advice",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The upper bound this result matches; its statement shape and both hypotheses are restated and discharged.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-14."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/wots-c-qrom-forgery-tightness.json",
+        "title": "Summit T1.5 tightness in q: a q-query QROM forger against one WOTS+C signature with success at least q^2/(128|Y|), in the game of wots_c_qrom_unforgeability",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Grover restricted to a search set and the measurement pattern, copied with credit and adapted to an advice-selected block.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-14."
+      }
+    ],
+    "discovery_basis": "The credited entangled-advice bound grows linearly in the advice dimension d, and its limitations leave the constant open. Splitting the domain into d blocks and letting a classical advice index point to a block that holds a preimage of the target set S turns the problem into a Grover search restricted to one block of size |X|/d, so the advice buys a d-fold larger marked fraction and Grover's quadratic gain in q gives d|S|q^2/(32|Y|), the same order as the upper bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-advice-multi-target-tightness.json",
+    "reproduce": "pnp check research/submissions/qrom-advice-multi-target-tightness.json with the track-pinned tools (Policy v7). No dependencies. Import: VCVio.Quantum.Oracle.Model. Selected theorem AdviceTight.qrom_multi_target_advice_tight; also side_conditions_satisfiable and qrom_multi_target_advice_tight_instance. Local Lean 4.36.0 compile against VCVio@de1c84d6 + Mathlib: exit 0 in about 8 s, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Chose the missing lower bound for the credited entangled-advice multi-target bound, designed the d-block advice and advised-block Grover finder, proved both credited hypotheses for the advice state, the exact-one-hit moment bound and the block-size cancellation, and wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Covers classical advice only (R = Unit, one colour): tightness in the colour count c, and in regimes where genuinely quantum advice could beat d, stays open. Requires q^2 d <= |X| and 2 |X| |S| <= |Y|; the factor 1024 to the upper bound is not optimized. The program uses the instruments interpreter; the upper bound covers all interpreters. The advice block is chosen noncomputably (Classical.choose). The Grover core is restated with credit rather than imported, so the artifact duplicates that machinery."
+}
