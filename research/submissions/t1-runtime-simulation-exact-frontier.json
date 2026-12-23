@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: runtime-simulation exact frontier - step intertwining iff all programs intertwine, one-query probes detect it, V recovery (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.QuantumRuntime.run, Quantum.QuantumRuntime.queryStep, Quantum.QuantumRuntime.step, Quantum.MatrixMap.amplifyLeft and the pinned branchwise intertwining predicate DSubInstrument.Intertwines (Summit T1 emulated-oracle runtime model, ePrint 2025/2166 sections 4.1-4.2), for a signature spec : QuantumOracleSpec.{0,0} (covering the QROM and emulated unitary-port signatures), local signature L, interpretation I, runtimes R1 R2 and a linear map V between their private registers. Contribution.t1_runtime_simulation_exact_frontier proves: (1) the step intertwining through id (x) V at every port i (branchwise: (R2.step i).branch r after id (x) V equals id (x) V after (R1.step i).branch r for every result r) holds if and only if every program run intertwines through id (x) V on every leaf; (2) the same step intertwining holds if and only if the single-query probe programs (one call of port i with a unit remainder, returning the result as leaf) intertwine at every port, so one-query probes already detect simulation failure; (3) V is recovered from its left amplifications id_A (x) V over all A. Composition and identity of simulations follow immediately from the branchwise form of (1) and are not separate components.",
+  "novelty": "New structural axis: necessity and exact detection of runtime simulation. Upstream proves sufficiency (step intertwining implies all program runs intertwine, QuantumRuntime.intertwines_run/simulation) and indistinguishability corollaries, but no converse: it does not show the step condition is necessary, that single-query probes suffice to test it, or that V is determined by its amplifications. The probe reduction identifies the obstruction exactly at one call of each port, which is the reusable form needed when replacing one emulated oracle/runtime by another in the T1 hybrid arguments: checking all programs and checking one query per port are the same condition. Searches found no credited slug, artifact, open PR title or PR mentioning QuantumRuntime.simulation, intertwines_run or ForallQueries.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.QuantumRuntime.simulation, intertwines_run, intertwines_queryStep, simulation2, reducedPost_eq_of_simulation, evalDist_eq_of_simulation, queryStep_branch_apply, MatrixMap.amplifyLeft/amplifyLeft_comp/amplifyLeft_id and DSubInstrument.Intertwines (Quantum/Comp/Simulation module, Wave 2 pin VCVio@27feb655).",
+      "relationship": "Upstream gives sufficiency of step intertwining for program simulation and indistinguishability under trace-preserving V. It does not prove necessity, single-query probe detection, composition of simulations, or recovery of V from its amplifications."
+    },
+    {
+      "reference": "Open PR #2581 quantum-comb trace-loss frontier and the emulated tensor-interface card #2586.",
+      "relationship": "Those concern comb trace loss and the tensor-product interface projectors; this card is the runtime-simulation relation itself in the Simulation module, a different operator family and statement shape (an iff classification)."
+    }
+  ],
+  "research_direction": "Summit T1 emulated oracles: exact frontier of runtime simulation / intertwining (ePrint 2025/2166 sections 4.1-4.2).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate duplicate search on MuncleUscles/pq-theory: research-branch tree 1204 entries (comb/interleave hits are Reed-Solomon interleaving and affine combiner; simulation hits are sponge simulation cards; no runtime-simulation/intertwining slug), 373 open PR titles (comb hit #2581 quantum-comb trace-loss, distinguished and avoided; simulation/intertwine/ForallQueries 0 hits), and GitHub PR search for QuantumRuntime.simulation (0), intertwines_run (0), ForallQueries (0), simulation (17, all sponge/keccak/QROM-bound cards, none runtime intertwining). Pinned VCVio@27feb655 contains VCVio/Quantum/Comp/Simulation.lean; local checkout de1c84d6 used for compilation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-runtime-simulation-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Comp.Simulation] (Wave 2 pin VCVio@27feb655; local checkout de1c84d6, module compiled against the already-built pinned dependency oleans): timeout 180 lean --trust=0 on the artifact source with the import prepended exits 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate duplicate search, proved the exact runtime-simulation frontier over the pinned Quantum.QuantumRuntime.run/queryStep/step, Quantum.MatrixMap.amplifyLeft and DSubInstrument.Intertwines declarations (necessity of step intertwining, single-query probe detection, recovery of V), and verified it with lean --trust=0 and pnp check."
+  },
+  "limitations": "Signature and local signature are at universe {0,0}, covering the QROM and emulated unitary-port signatures used on this ladder; leaf families are Type-valued. The result classifies the simulation relation itself; it does not prove any hybrid bound, indistinguishability for a specific pair of runtimes, or an unforgeability bound, and it does not improve constants."
+}
