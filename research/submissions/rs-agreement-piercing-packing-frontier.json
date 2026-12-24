@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS agreement piercing/packing frontier exact: packing k+1 or hitting set at most a*k, nu<=tau (formal)",
+  "claim": "Exact piercing/packing (Erdos-Posa type) frontier for the Reed-Solomon agreement hypergraph (Summit T5). Codewords are Polynomial.eval x p over a duplicate-free coordinate list S in ZMod m; distinct codewords inside the list G agree on at most t coordinates of S (only this in-family cap is assumed, not one over arbitrary polynomials; it is the t=k-1 root-bound case in dimension k), every codeword in G agrees with a centre r on exactly a coordinates, and t<a. (1) Bounded-search dichotomy: for every k, either G contains a packing of k+1 codewords whose agreement sets with r are pairwise disjoint, or there is a duplicate-free coordinate list T inside S of length at most a*k meeting every agreement set, so the piercing number tau and packing number nu of the agreement hypergraph satisfy tau <= a*nu in certificate form. The proof branches on one codeword: members disjoint from it recurse at k-1, and its own a agreement coordinates hit every remaining member. (2) The matching lower bound and distinctness: any packing inside G is at most as long as any duplicate-free hitting list inside S (disjoint agreement sets need distinct hitting coordinates), so nu <= tau, and the in-family cap with t<a makes the agreement sets of distinct members of G pairwise distinct. Together (1) and (2) sandwich the agreement-hypergraph piercing number between nu and a*nu with explicit certificates on both sides.",
+  "novelty": "Piercing/packing for Reed-Solomon agreement hypergraphs is absent from this track: on 2026-12-24 the local novelty index returned zero pq-theory hits for piercing, Erdos-Posa, hitting set and theorem RSPierce.result, live GitHub PR search in MuncleUscles/pq-theory returned total 0 for RSPierce and zero title hits for piercing, Erdos-Posa, bounded search, kernelization, packing number and transversal number (the single hitting title hit #3074 is a dimension<=3 sample spectrum, unrelated), and the research-branch slug contents return 404 for both submission and artifact. Independent marginal work: the bounded-search branching on one agreement set, with the disjoint subfamily recursing and the branched set itself supplying the hitting coordinates, is a new obstruction argument for this hypergraph, not a reuse of the credited piecewise centre construction or of the colouring, sunflower, Helly, Shearer, Mirsky, perfect-hash or Hall mechanisms already on the track. Downstream consumer: the dichotomy is a kernelization certificate for agreement-witness search in correlated-agreement/list-decoding analysis, either exhibiting k+1 pairwise disjoint agreement sets or compressing all witnesses into at most a*k coordinates that a proximity/list argument then only has to inspect. Nearest prior work: sunflower core/petals (#3469), perfect-hash separation (#3084), Mirsky-Dilworth chains (#3070, merit-rejected for a cap over all polynomials; here the cap quantifies only over distinct members of G), Helly common agreement (#2869), Shearer projection (#2872), VC-specifying (#1996), Hall distinct representatives (#2657: assigning distinct witnesses to codewords, not piercing all agreement sets or packing disjoint ones) and agreement-hypergraph weight (#2875). None states a packing-versus-piercing dichotomy or the nu<=tau<=a*nu sandwich for agreement sets.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3469",
+      "relationship": "Own in judging: RS sunflower agreement-core frontier, core/petals structure. No packing-versus-piercing dichotomy or hitting-set bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3084",
+      "relationship": "Own in judging: RS perfect-hash separation frontier, injective/separating coordinates. Pairwise separation; no disjoint packing or piercing number."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3070",
+      "relationship": "Own merit-rejected: RS Mirsky-Dilworth agreement-chain frontier; its cap quantified over all polynomials. Here the cap quantifies only over distinct members of G, and the structure is piercing/packing, not poset height."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2869",
+      "relationship": "Own earlier: RS Helly common-agreement frontier, a coordinate common to many agreement sets. Opposite regime; no packing lower bound or kernel dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2872",
+      "relationship": "Own earlier: RS Shearer/Loomis-Whitney projection frontier, local-view counts. Entropy counting; no hitting-set certificates."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1996",
+      "relationship": "Own earlier: RS VC-shattering/specifying frontier, coordinates determining one codeword. Specifying one codeword; no simultaneous piercing of a list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2657",
+      "relationship": "Own earlier: RS Hall transversal frontier, distinct witness assignment to codewords. An SDR/matching assignment, not a piercing set meeting every agreement set nor a packing of disjoint ones."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2875",
+      "relationship": "Merged: agreement-hypergraph weight exact slack identity. Weight counting; no piercing/packing dichotomy."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: piercing/packing dichotomy for the agreement hypergraph, bounded-search kernel certificates.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Anchored on pinned upstream Mathlib Polynomial.eval over ZMod m evaluation words; three-way dup-check (local novelty index, research-branch slug contents 404, GitHub PR title/theorem search) recorded in NOTES.md on 2026-12-24. Proof by bounded-search induction on k plus a distinct-hitter induction, Lean core style, no full simp on Polynomial.eval goals; local mirror-stub compile exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Polynomial/Eval/Defs.lean",
+        "title": "Mathlib Algebra.Polynomial.Eval.Defs at the pinned commit",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned upstream source of Polynomial.eval over ZMod used for the evaluation words; imported unchanged (Polynomial.Basic alone does not import Eval.Defs).",
+        "priority_evidence": "Present at the pinned Mathlib commit fc4f59e5 in the pq-theory Policy v7 config before this contribution."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2875",
+        "title": "Closest prior work by agreement-hypergraph language",
+        "authors": [
+          "track contributors"
+        ],
+        "relationship": "Distinguished in novelty and prior_art; no dependency reused.",
+        "priority_evidence": "GitHub PR cited in prior_art."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-agreement-piercing-packing-frontier.json",
+    "reproduce": "Run pnp check research/submissions/rs-agreement-piercing-packing-frontier.json --lean. Selected theorem RSPierce.result; imports ['Mathlib.Algebra.Polynomial.Basic', 'Mathlib.Algebra.Polynomial.Eval.Defs', 'Mathlib.Data.ZMod.Basic']."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa23AAd0a82562643fB28738AFdF2dDF0Af602bBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "zvuhonftuz contributes the Lean formalization and proof (model Muse Spark 1.3, harness Muse).",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The agreement cap t is an explicit hypothesis only for distinct codewords inside G (t=k-1 for dimension-k Reed-Solomon codes over a field, by the root bound; no cap over arbitrary polynomials is assumed), S is duplicate-free, every codeword in G has constant agreement a with the centre r, and t<a. The factor a in tau <= a*nu is the general hypergraph Erdos-Posa gap for a-uniform families and is not claimed optimal for Reed-Solomon agreement families specifically: no RS family attaining tau = a*nu at specific parameters is exhibited, and the cap is used for distinctness of agreement sets rather than for the dichotomy itself, which holds for any constant-agreement list. The dichotomy is stated with explicit packing/hitting certificates instead of defined nu/tau optima, so no attainment or computability claim is made. Zero self-defined definitions in the root statement: it is baseline over pinned Polynomial.eval/ZMod and auxiliary lemmas only use core list facts. Local verification used a mirror stub for ZMod/Polynomial/eval because Mathlib is not installed locally; hosted Lean must confirm the imports, which include Mathlib.Algebra.Polynomial.Eval.Defs for Polynomial.eval, and the DecidableEq instances for Polynomial (ZMod m) and ZMod m used by the list filters."
+}
