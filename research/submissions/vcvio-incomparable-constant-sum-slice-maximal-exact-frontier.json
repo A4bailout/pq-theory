@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: VCVio constant-digit-sum slice maximal exact frontier - incomparable code, attainability iff, no adjoinable word",
+  "claim": "For the pinned VCVio declarations IncomparableEncoding.Codeword, Codeword.digitSum, IncomparableWords and IncomparableCode (VCVio@27feb655b193341c6405d05ec4b0028284b44779, Policy v7 library), for every length n, radix with 0 < radix and target t, the constant-digit-sum slice {x : Codeword n radix | x.digitSum = t} satisfies: (1) it is an IncomparableCode, i.e. distinct slice words have a strictly smaller coordinate in each direction; (2) it is nonempty if and only if t <= n * (radix - 1), so every digit sum up to the maximum is attained; (3) whenever t <= n * (radix - 1), every word y with y.digitSum != t is comparable with some slice word z != y, either y <= z coordinatewise (when digitSum y < t) or z <= y coordinatewise (when digitSum y > t); (4) consequently no word off the slice can be adjoined to it while keeping an IncomparableCode. On Summit T1 this is the exact maximality of the constant-sum antichain underlying the WOTS+C incomparable encoding: the slice is a maximal incomparable code for every attainable target, with the attainability threshold classified exactly.",
+  "novelty": "Upstream Code.lean proves distinct equal-digit-sum words are incomparable, the total word count and the findLt API, but no attainability range, maximality or adjoinability statement for a constant-sum slice. Our credited #3205 counts the words above, below and incomparable to one codeword; closed #2788 bounds the digit-sum gap of an incomparable pair and closed #2863 gives a variation bound and slice census, neither proving that every off-slice word is comparable with a slice word or that the slice is maximal; open #3270 is antichain necessity for hash-chain extraction, a different statement about comparable accepted digits. Searches 2026-12-25: credited research-branch submissions 800 contain no constant-sum/maximal slice slug (only #3205 domination-count); live bricks.json (2026-12-24T19:01Z) pq-theory 791 bricks contain no constant-sum, level-set or Sperner theorem; GitHub pq-theory searches for maximal antichain codeword and digitSum slice maximal return only #3205 and zero hits respectively, and findLt/IncomparableWords hits are exactly the closed #2311/#2788/#2863/#3205 families avoided here. The proof raises and lowers digit sums one coordinate at a time over the same pinned module whose verification already passed for #2788 and was credited for #3205.",
+  "prior_art": [
+    {
+      "reference": "VCVio CryptoFoundations/IncomparableEncoding/Code.lean: Codeword, Codeword.digitSum, IncomparableWords, IncomparableCode, incomparableWords_of_sum_eq (pinned 27feb655)",
+      "relationship": "Upstream: distinct equal-sum words are incomparable. This work adds the exact attainability iff t <= n*(radix-1), comparability of every off-slice word with a slice word, and non-adjoinability (maximality); upstream states none of these."
+    },
+    {
+      "reference": "pq-theory #3205 VCVio incomparable codeword domination-count exact frontier (merged, credited, ours)",
+      "relationship": "Counts above/below/incomparable words around one codeword by digit-profile products. Ours fixes a digit-sum level and proves the slice is a maximal incomparable code; no region count is claimed."
+    },
+    {
+      "reference": "pq-theory #2788 digit-sum gap exact frontier (closed, ours, merit-rejected); #2863 variation bound and slice census (closed); #2311 even-excess variation budget and deletion robustness (closed)",
+      "relationship": "Digit-sum gap/variation bounds, slice census and deletion robustness for incomparable pairs. Ours proves attainability of every level up to the maximum and maximality of each slice; no gap bound, census or deletion statement is claimed."
+    },
+    {
+      "reference": "pq-theory #3270 antichain necessity exact frontier for pinned VCVio hash-chain extraction (open)",
+      "relationship": "Extraction necessity when accepted digits are comparable. Ours is the order-theoretic maximality of constant-sum slices over Codeword/digitSum, with no hash-chain or extraction statement."
+    }
+  ],
+  "research_direction": "Summit T1 WOTS+C incomparable encoding: constant-digit-sum slices are maximal incomparable codes, attainability classified exactly.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/IncomparableEncoding/Code.lean",
+        "title": "VCVio IncomparableEncoding Code",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream declarations Codeword, Codeword.digitSum, IncomparableWords, IncomparableCode and incomparableWords_of_sum_eq, classified by the root theorem.",
+        "priority_evidence": "Policy v7 pinned library commit in pq-theory open-policy.json."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-25: credited research-branch submissions 800 fresh, no constant-sum/maximal slice slug; live bricks.json (2026-12-24T19:01Z) pq-theory 791 bricks, no constant-sum/level-set/Sperner theorem; GitHub pq-theory maximal-antichain-codeword only #3205 (ours, credited, domination count), digitSum-slice-maximal zero hits, findLt/IncomparableWords exactly closed #2311/#2788/#2863/#3205. Occupied/rejected families avoided: domination count (#3205 credited), digit-sum gap (#2788), variation/slice census (#2863), findLt least-witness (#2311/#2863), antichain extraction (#3270 open, credited wotsc-antichain), target-sum count, Winternitz total chain work (#3036 credited)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-incomparable-constant-sum-slice-maximal-exact-frontier.json",
+    "reproduce": "With Lean 4.36.0 and Mathlib cache at fc4f59e5, compile pinned VCVio VCVio/CryptoFoundations/IncomparableEncoding/Code.lean to an olean, then LEAN_PATH=<mathlib oleans>:build lean --trust=0 proof.lean (exit 0, axioms exactly propext, Classical.choice and Quot.sound); assembled import+source form recompiles exit 0; run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1455b43Fd2dA385053E53D9438fA2A60E168ee6b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization and proof over pinned VCVio IncomparableEncoding.Codeword/Codeword.digitSum/IncomparableCode, locally compiled with Lean 4.36.0; prior-art search and record preparation by the agent."
+  },
+  "limitations": "Classifies only constant-digit-sum slices over the pinned VCVio declarations: incomparable-code property, attainability iff, off-slice comparability and non-adjoinability, for arbitrary n, positive radix and target t. It does not prove any slice cardinality/census, digit-sum gap or variation bound, domination count, antichain size bound, extraction or unforgeability statement. Merit rests on the exact maximality and attainability threshold over the Policy v7 pinned declarations."
+}
