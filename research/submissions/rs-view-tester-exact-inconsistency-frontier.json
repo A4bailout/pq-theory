@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS local-view adjacent-pair test, exact rejection count 2d(Δ+1-d), equality iff star/top clique, frontier max(n-k,k+2) (formal)",
+  "claim": "Theorem ViewIso.result (Lean 4.36.0, Mathlib only, no dependencies; the statement names Mathlib constants only). Setting of credited #1919: F a field with decidable equality, D ⊆ F with |D| = n, k ≥ 1, sites the (k+1)-subsets of D (N = C(n,k+1) of them), a view assignment giving each site a message views T : Fin k → F (a polynomial of degree < k), sites adjacent when they share k points. An ordered adjacent pair (T,T') is rejected when the two views disagree at a shared point. Let Δ = (k+1)(n−k−1) and, for any message a, let d be the number of sites whose view is not a.\n\n1. Bound. There are exactly NΔ ordered adjacent pairs, and at least 2d(Δ+1−d) of them are rejected. So the test that samples a uniform ordered adjacent pair and reads its two views rejects with probability at least 2d(Δ+1−d)/(NΔ), for every message a, in particular the best one.\n2. Equality. If d ≤ Δ+1, the number of rejected pairs equals 2d(Δ+1−d) if and only if the d off-message sites are pairwise adjacent and all carry the same view.\n3. Clique number. Every family of pairwise adjacent sites has at most max(n−k, k+2) members (it lies in the star of a k-set or among the (k+1)-subsets of a (k+2)-set).\n4. Strictness. If max(n−k, k+2) < d ≤ Δ+1, more than 2d(Δ+1−d) pairs are rejected.\n5. Attainment. If n ≥ k+2, then for every d ≤ max(n−k, k+2) there is a family of d pairwise adjacent sites (inside a star or a top). Put a second message on it and the message a everywhere else: by part 2 exactly 2d(Δ+1−d) pairs are rejected. The bundle also proves this assignment explicitly (ViewIso.attain), outside the root statement to keep it under the size cap.\n\nSo the bound is exact precisely up to d = max(n−k, k+2).",
+  "novelty": "Credited #1919 (1200) says of its part 3: 'Part 3 counts inconsistent adjacent pairs; it is not a probability statement over a sampling distribution, gives no query complexity, and its factor 2 is not shown optimal.' Its bound is 2|E| ≥ min(d, Δ). This record gives the rejection probability of the uniform adjacent-pair test (two view reads per test) as 2d(Δ+1−d)/(NΔ). That is larger than #1919's count by a factor 2(Δ+1−d) for d ≤ Δ. It also settles exactly when the bound is attained.\n\nNew in this bundle:\n- The equality characterisation (part 2). Rejections split into twice the edge boundary of the off-message set A plus the rejected pairs inside A. The boundary is a sum of per-site deficits that are tight exactly when A is a clique, and the inside term vanishes exactly when A carries one message.\n- The clique classification of J(n, k+1) that turns part 2 into the threshold max(n−k, k+2) (parts 3 and 4). Two sites T1, T2 fix K = T1 ∩ T2 and U = T1 ∪ T2. Every other member contains K or lies in U, and the two cases cannot mix.\n- The attaining family (part 5): a star or a top carrying a second message.\n\nThe lower bound in part 1 is the elementary degree count, and the clique classification is classical (see prior art). What is new is their combination into an exact frontier for the #1919 tester.",
+  "limitations": "The bound holds for every message a, and d is the number of sites off a. The attainment in part 5 is stated as the existence of the clique; the attaining assignment itself is proved in ViewIso.attain, with respect to the message 0. It is not proved that d is the distance to the nearest message there; that holds when 2d ≤ N but is not formalised.\n\nParts 2 and 4 need d ≤ Δ+1. Beyond that the bound 2d(Δ+1−d) is vacuous, and #1919's min(d, Δ) bound is the stronger one. Between max(n−k, k+2) and Δ+1 only strictness is shown, not the exact minimum.\n\nThe probability is the ratio of rejected to all NΔ ordered adjacent pairs (the uniform distribution on those pairs), stated as two cardinalities rather than through a probability monad. Repeated or adaptive testing is not analysed.\n\nAs in #1919, views are coefficient vectors over a field with decidable equality, so a view is already a local codeword. Rejection is disagreement at some shared point, which for adjacent sites is the same as having different messages.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1919",
+      "relationship": "Credited (pyggie, 1200): robust agreement testing for (k+1)-local Reed-Solomon views, with the exact bad-view threshold (k+1)(n−k−1). Its part 3 gives 2|E| ≥ min(d, Δ) and its limitations ask for a probability statement and the optimal factor. This record answers that for the uniform adjacent-pair test, with an exact frontier. The setting is #1919's. Its interpolation lemma and neighbourhood count (CC0) are re-proved here, because the record needs only those helpers, not #1919's theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1571",
+      "relationship": "Credited: the noiseless case (pairwise consistent (k+1)-local views force one codeword). It has no soundness count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3106",
+      "relationship": "Open (another account): a (k+1)-point consistency tester for Reed-Solomon codes. It samples points of one word rather than adjacent pairs of local views, so it is a different test."
+    },
+    {
+      "reference": "C. Godsil and K. Meagher, Erdős–Ko–Rado Theorems: Algebraic Approaches, Cambridge University Press, 2015 (Johnson graph chapter); also A. E. Brouwer, A. M. Cohen, A. Neumaier, Distance-Regular Graphs, Springer, 1989, §9.1",
+      "relationship": "Classical: the maximal cliques of the Johnson graph J(n, m) are the stars of an (m−1)-set and the m-subsets of an (m+1)-set. Part 3 is this fact, proved from scratch, and is not claimed as new. Cited from memory."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity): exact rejection probability of the adjacent-view agreement tester for local views",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Before the Lean proof, the minimum edge boundary of d-sets of sites in J(n, k+1) was brute-forced in Python (scout check view_tester_boundary.py). At (n,k) = (5,1), (6,2) and (7,2) it equals d(Δ−d+1) for every d up to the clique number. At (5,1) and (6,2) it is strictly larger at the next d: 14 > 10 and 29 > 25. Duplicate search on 2026-12-21 over all 3,224 pq-theory PR titles (view, tester, inconsistent, Johnson, adjacent, consistency) found only #1159, #1571, #1919 and the different tester #3106."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-view-tester-exact-inconsistency-frontier.json",
+    "reproduce": "Verify ViewIso.result with the pinned Policy v7 full-Lean checker and the pq-theory image (ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c). Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted (Claude Code). The scout supplied the target and the numerical check. The agent wrote the equality characterisation, the clique classification, the attaining family and the Lean formalization. The interpolation lemma and neighbourhood count are adapted from credited #1919 (CC0)."
+  }
+}
