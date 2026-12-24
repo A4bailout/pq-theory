@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Direct Sum-Set and Characteristic-2 Additive-Subgroup Near-Capacity Correlated Agreement Lower Bounds for Reed-Solomon Codes",
+  "claim": "For RS on an embedding D of length n = d h, write floor(k,t,h,T) for T/|F| <= epsCa at both radii 1 - t/h, with exclusive degree bound k and uniform field sampling. The theorem proves four statements. (1) For every smooth D over ZMod q with q prime, d = 2^a, a >= 1, h = 2^b, 1 <= t <= h/2 and q > h^(h/2), floor((t-1)d+1,t,h,2^t choose(2^(b-1),t)). (2) On any smooth finite field domain with h even, t < h, k positive, (t-2)d <= k and k+1 < td, floor(k,t,h,T) holds for real T with n + 2kT <= |F| and 2T+1 <= choose(h/2 - (t mod 2), floor(t/2)). Natural subtraction truncates at zero. (3) In characteristic two let D enumerate an additive subgroup V containing W of size d = 2^a, a >= 1. For 1 <= t < h let N count distinct sums of t-element subsets of the image of D under the subspace polynomial of W. Then h-1+(t mod 2) <= N <= h, with N <= h-1 for pairs, and floor((t-1)d+1,t,h,N). (4) There exist a smooth length-32 domain over ZMod 4129 and an ordering of GF(2^5) with dimension below 12 at degree bound 9. At radius 5/8 both codes are strictly below capacity. Their certified floors are 32/4129 and 8/32 respectively, with the first strictly smaller by cross multiplication.",
+  "novelty": "The pinned power template stops at (t-1)d. At the requested next dimension its direction is a codeword. For smooth domains I use fibers of size d/2 and pad subsets of a scaled index-two subgroup by a fixed disjoint set. This keeps the signed-sum field threshold at h^(h/2) while fitting the direct template without the list transfer. For binary domains I instead multiply both projected rows and the Vieta remainder by X. Exact fiber counts and transport of subset sums by linear automorphisms give the parity-sensitive numerator. The separate antipodal transfer uses both list bounds at dimension k+1 over the full indicated interval.",
+  "limitations": "These are finite lower bounds, not exact values of epsCa. The concrete comparison orders the certified floors, not the unknown errors. The prime bound needs the stated field size. The binary count is exact for odd sizes and pairs, with a one-unit interval for other even sizes. No asymptotic prime supply or general proximity conjecture is proved.",
+  "research_direction": "Summit T5: finite near-capacity correlated agreement bounds on smooth and binary additive Reed-Solomon domains",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/KKH26.lean",
+      "relationship": "Provides the power sum-set template, regular smooth projection, Vieta decomposition and two antipodal list bounds. The direct template cannot take the requested degree on the original fibers."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/KKH26SumSet.lean",
+      "relationship": "Counts signed sums on a prime-field subgroup. The proof transports its count to larger subsets of a smooth coset image."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/NearCapacity.lean",
+      "relationship": "The smooth lower bound there uses the vanilla list at one higher dimension and concludes at (t-1)d with field slack. Here the signed result concludes at (t-1)d+1."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Connections/ListDecodingAndCA/CS25.lean",
+      "relationship": "Supplies the integer-radius list transfer used only for the antipodal bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/SubspacePolynomial.lean",
+      "relationship": "Supplies the linearization, degree and root criteria. The binary argument counts projected subset sums and converts them to an error floor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8f052f0c82ddeab44339f6cc27ecd608980655c2/research/submissions/rs-beyond-johnson-proximity-breakdown.json",
+      "relationship": "Gives other field and dimension families using subspace methods. Here the binary statement applies to every nested additive pair and counts restricted sums of its quotient image."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/10cb209d6e19b2b456ad33c6dd642f775f806c13/research/submissions/rs-line-bad-seeds-every-domain-restricted-sumset-floor.json",
+      "relationship": "Treats agreement k+1 on arbitrary evaluation sets. Here the direct bounds use td agreements at k = (t-1)d+1, a gap of d-1, and exploit regular projections."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "I derived two ways to keep the direction outside the code after increasing its dimension, by refining the smooth partition or weighting the subspace projection. I formalized these arguments against the pinned declarations without importing any contribution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-kkh26-direct-sumset-antipodal-char2-epsca.json",
+    "reproduce": "Run pnp check research/submissions/t5-kkh26-direct-sumset-antipodal-char2-epsca.json --lean with the pinned pq-theory v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The contributor developed the projection arguments, Lean proofs, concrete domains and submission with AI assistance."
+  }
+}
