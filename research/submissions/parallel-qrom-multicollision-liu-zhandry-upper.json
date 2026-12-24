@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Arbitrary-r Liu-Zhandry Quantum Multi-Collision Upper Bound in Parallel-QROM and Exact 0-Query Tightness",
+  "claim": "Proves the non-asymptotic arbitrary-r Liu-Zhandry quantum multi-collision resistance upper bound for all parallel and sequential QROM algorithms directly in VCVio@27feb655 / QuantumFoundations@5ecbeec2 (`qromBatchSpec`, `parallelOracleRuntime`, `compressedRuntime`; theorem `ParallelQromMultiCollisionLiuZhandry.result`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Arbitrary-r Liu-Zhandry Multi-Collision Upper Bound: for every finite `X`, finite additive group `Y`, every `r >= 2`, every `d, Q : Nat`, and every depth-`d`, `Q`-point-bounded `qromBatchSpec` quantum algorithm `x` over arbitrary `LocalSig` with mixed input state `ρ` and output map `guess`, the average r-way collision probability over uniform `H : X -> Y` satisfies `avgProb(r-coll) <= min 1 (4^r / |Y|^(r - 1) + 50176 * 6^r * (Q^(2^r - 1) / |Y|^(2^(r - 1) - 1))^(2^(2 - r)))`. This recovers the optimal Liu-Zhandry (CRYPTO 2019) query-complexity hierarchy `Omega(|Y|^((2^(r-1)-1)/(2^r-1)))` across all `r >= 2` (including `O(Q^3/|Y|)` at `r = 2`, `O(Q^(7/2)/|Y|^(3/2))` at `r = 3`, and `O(Q^(15/4)/|Y|^(7/4))` at `r = 4`) for both sequential and adaptive variable-width parallel QROM algorithms; (2) Exact 0-Query Arbitrary-r Multi-Collision Tightness Witness: for every `r >= 2` with `r <= |X|`, explicitly constructs a 0-query `qromBatchSpec` algorithm over `LocalSig.instruments.{0}` achieving exact r-way collision probability `|Y|^{-(r - 1)}`.",
+  "novelty": "First machine-checked Lean 4 formalization of the Liu-Zhandry (CRYPTO 2019) arbitrary-r quantum multi-collision resistance bound `O((Q^(2^r - 1) / |Y|^(2^(r - 1) - 1))^(2^(2 - r)))` for all `r >= 2` directly over `VCVio@27feb655`'s adaptive variable-width `qromBatchSpec` model, together with the exact `|Y|^{-(r - 1)}` zero-query tightness witness. Key proof innovations: (i) a CategoryTheory-free parallel compressed-oracle Fourier-block engine (`parPhaseBlock`, `conjTranspose_fourierMatrix_mul_local`) and linear-potential query-step induction (`linPot_queryStep_le`, `tsum_linPot_run_le`); (ii) a single-cell Lipschitz multiplicity-count commutator bound (`norm_commutator_phaseCell_projS_sq_le`, `norm_cellAction_lipschitz_MCount_step`) driving the iterative `betaLZ` potential recursion (`phiLZ_single_cell_step`, `phiLZ_parPhaseBlock_step`, `compressed_MCount_liu_zhandry_le`) across all multiplicities `2 <= j <= r`; and (iii) an arbitrary-r multi-cell compressed-to-standard output decompression theorem (`multiCell_compress_diag_le`, `leaf_multicoll_decompress_le`, `multicoll_avg_prob_le_decomp`) bounding unrecorded coordinates without losing the optimal exponent.",
+  "prior_art": [
+    {
+      "reference": "Q. Liu, M. Zhandry (CRYPTO 2019), 'On Finding Quantum Multi-Collisions'",
+      "relationship": "Established the tight `Theta(|Y|^((2^(r-1)-1)/(2^r-1)))` quantum query complexity for finding r-way collisions in the sequential QROM via compressed oracles. Here formalized with explicit non-asymptotic constants for every `r >= 2` over arbitrary variable-width parallel `qromBatchSpec` quantum algorithms in Lean 4."
+    },
+    {
+      "reference": "M. Zhandry (CRYPTO 2019), 'How to Record Quantum Queries, and Applications to Quantum Indifferentiability'",
+      "relationship": "Introduced the compressed random oracle technique used here via `VCVio.Quantum.Oracle.Compressed.Parallel` and our linear-potential multi-cell decompression framework."
+    },
+    {
+      "reference": "Prior pq-theory PR #2582 (Parallel-QROM MAXDEPTH 2-collision bound O(d Q^2 / |Y|))",
+      "relationship": "PR #2582 treated only 2-way collisions (`r = 2`). This submission establishes the arbitrary-r (`∀ r >= 2`) Liu-Zhandry multi-collision potential hierarchy and arbitrary-r multi-cell output decompression."
+    }
+  ],
+  "research_direction": "Summit T1 arbitrary-r Liu-Zhandry quantum multi-collision resistance upper bound in QROM/parallel-QROM",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalized to establish the non-asymptotic arbitrary-r (`∀ r >= 2`) Liu-Zhandry quantum multi-collision resistance upper bound and exact 0-query arbitrary-r witness directly in VCVio@27feb655 (`qromBatchSpec`) with zero self-definitions in the public theorem statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-multicollision-liu-zhandry-upper.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-multicollision-liu-zhandry-upper.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromMultiCollisionLiuZhandry.result has statement_hash baddf89b129aa74001bf2a1265be5bfa30945cc95c6d0401d21ecb7977774d6b, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the parallel compressed-oracle phase-block core, linear-potential engine, iterative Liu-Zhandry multiplicity-count recursion for all `r >= 2`, arbitrary-r multi-cell output decompression, exact 0-query arbitrary-r witness, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Conjunct 1 holds unconditionally in the QROM (`qromBatchSpec` / `parallelOracleRuntime`) for all finite `X`, finite `AddCommGroup Y`, `r >= 2`, `d, Q : Nat`, arbitrary `LocalSig`, mixed input states `ρ`, and output maps `guess`; it captures total query-point budget `Q` (optimal in the sequential/high-depth regime) with explicit non-asymptotic constants. Conjunct 2 holds for all `r >= 2` with `r <= |X|`."
+}
