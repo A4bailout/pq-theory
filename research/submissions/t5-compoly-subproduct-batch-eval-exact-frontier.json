@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: pinned CompPoly subproduct-tree batch evaluation is exact for every backend, polynomial and point array",
+  "claim": "Contribution.result proves the exact frontier of the pinned CompPoly subproduct-tree batch evaluator CompPoly.CPolynomial.evalBatchSubproduct (CompPoly.Univariate.BatchEval.SubproductTree at CompPoly@ab99722d, the remainder-descent evaluator of the T5 Reed-Solomon stack): for every field F, every multiplication backend MulContext F, every remainder backend ModContext F, every polynomial p and every array xs of points, with repetitions and the empty array included, evalBatchSubproduct M D p xs = evalBatch p xs, the direct pointwise evaluation array. Upstream defines the tree construction, the remainder descent and the backend contexts but states no correctness theorem for evalBatchSubproduct; the build always succeeds on nonempty input at the stated fuel, every stored node polynomial is monic and vanishes at its leaf points, and remainder descent preserves values at those points, which together give the exact equality proved here.",
+  "novelty": "Duplicate sweep 2026-12-24, all searches status 200 incomplete_results false: pq-theory search evalBatchSubproduct total 0; SubproductTree CompPoly total 0; subproduct tree batch evaluation total 0; evalBatch CompPoly total 0; buildArray SubproductTree total 0. No open, closed or merged PR states correctness of the pinned subproduct-tree evaluator. Upstream BatchEval/SubproductTree.lean defines SubproductTree, combinePairs, buildFromTrees, buildArray, evalList and evalBatchSubproduct with no correctness theorem; Vanishing.lean proves only that the subproduct context returns the vanishing polynomial, a different statement about one construction, not batch evaluation of an arbitrary polynomial.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/BatchEval/SubproductTree.lean",
+      "relationship": "Pinned upstream defines SubproductTree, leafFor, combine, combinePairs, buildFromTrees, buildList, buildArray, evalList and evalBatchSubproduct. It states no correctness theorem for the evaluator; exact equality with direct batch evaluation for every backend, polynomial and point array is proved here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/Vanishing.lean",
+      "relationship": "Pinned upstream proves the subproduct-tree vanishing-polynomial context returns vanishingPolynomialArray. Different statement: one construction polynomial, not remainder-descent evaluation of an arbitrary polynomial at arbitrary points."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3482",
+      "relationship": "Closed by the author under the guide-v2 audit: vanishing-polynomial root, degree and leading-coefficient frontier, classical packaging with triviality parts 2 of 5. This lemma is about the subproduct-tree batch evaluator, a different pinned declaration and statement, with a single anchor equality and no dependencies."
+    }
+  ],
+  "research_direction": "T5 subproduct-tree batch evaluation frontier: exact correctness of pinned CompPoly evalBatchSubproduct for every backend",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/CompPoly contributors"
+        ],
+        "priority_evidence": "Pinned Policy v7 CompPoly commit ab99722d732540d50314d07589c202266ed0b845; BatchEval/SubproductTree.lean, BatchEval/Naive.lean, Context.lean and DivisionCorrectness.lean read at the pin, full 40-module import closure compiled at the pin against Mathlib fc4f59e5. CompPoly root public-imports CompPoly.Univariate.Vanishing, which public-imports BatchEval.SubproductTree, and CompPoly.Univariate.ToPoly.Degree.",
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/BatchEval/SubproductTree.lean",
+        "relationship": "Defines evalBatchSubproduct, the subproduct tree construction and remainder descent, and the MulContext and ModContext backend records quantified over in the root statement.",
+        "title": "CompPoly.Univariate.BatchEval.SubproductTree: subproduct-tree batch evaluation"
+      }
+    ],
+    "discovery_basis": "Duplicate sweep 2026-12-24 (evalBatchSubproduct 0, SubproductTree CompPoly 0, subproduct tree batch evaluation 0, evalBatch CompPoly 0, buildArray SubproductTree 0, all status 200 incomplete false) plus exact-pin compile: assembled imports plus source exit 0 in about 3.3 seconds, axioms propext/Classical.choice/Quot.sound, canonical pp.all root 855 bytes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-compoly-subproduct-batch-eval-exact-frontier.json",
+    "reproduce": "Local Lean 4.36.0 against pinned CompPoly@ab99722d (40-module closure compiled at the pin) with Mathlib fc4f59e5 oleans: assembled imports plus source exit 0, axioms propext/Classical.choice/Quot.sound, no sorry/admit/native_decide. Canonical pp.all root statement 855 bytes, no local definitions in the root. Hosted: pnp preflight after opening the PR."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): chose the pinned CompPoly evalBatchSubproduct target after duplicate sweep, formulated the single-anchor exact equality over every backend, polynomial and point array, proved and locally verified it over the pinned declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Honest scope: exact functional correctness of the pinned CompPoly evalBatchSubproduct over a field, for every MulContext and ModContext backend, arbitrary polynomial and arbitrary point array with repetitions. No claim about asymptotic complexity, gas, or Reed-Solomon proximity or list-decoding bounds; the T5 connection is that this is the executable batch evaluator of the RS stack."
+}
