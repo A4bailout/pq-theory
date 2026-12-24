@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: gap-three RS top-level list when p | k+3: complete classification in every characteristic (Artin–Schreier and additive-cubic invariants; #3044's open case)",
+  "claim": "Selected theorem RSGap3Divides.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound; statement over Mathlib constants only, 29,867 bytes canonical). Setting of credited #3044: F a finite field with q elements, k >= 1, a centre h of degree exactly k + 3, and L(h) the number of polynomials of degree < k agreeing with h on exactly k + 3 points of F. #3044 classifies L(h) when 2, 3 and k + 3 are nonzero in F and leaves p | k + 3 open; there the centre cannot be depressed, since translations no longer move alpha = h_(k+2)/h_(k+3). Write beta = h_(k+1)/h_(k+3), gamma = h_k/h_(k+3), C2 = C(k+3,2), C3 = C(k+3,3) in F, chi the quadratic character and cub(x) = x^e (e = (q-1)/3 if 3 | q-1, else q-1). Theorem: assume k + 3 = 0 in F. Then on centres of degree k + 3 the list size L(h) is a function of: (1) if C2 = 0 and alpha != 0: gamma'/alpha^3, where gamma' is the normalized coefficient k of the centre shifted by beta/alpha; (2) if C2 != 0 (characteristic 2, k + 3 = 2 mod 4) and alpha != 0: whether s^2 + s = beta/alpha^2 is solvable (the Artin-Schreier class) and gamma/alpha^3; (3) if C3 = 0, 2 != 0 and alpha = 0: chi(beta) and, when beta = 0, cub(gamma); (4) if C3 != 0 (characteristic 3, k + 3 = 3 or 6 mod 9) and alpha = 0: chi(-beta/C3) and whether some shift t makes the normalized coefficient k vanish (gamma + beta t + C3 t^3 = 0 has a root); (5) if alpha = 0: (gamma^2/beta^3, chi(beta), cub(gamma)) (this covers characteristic 2 with 4 | k + 3); (6) if C2 != 0 and alpha = 0: cub(gamma). Every characteristic p | k + 3 falls in these cases, so together with the companion record (p ∤ k + 3) the gap-three top-level list is classified over every finite field. Proof: L is invariant under affine substitutions and under subtracting codewords. When k + 3 = 0, a translation by t fixes alpha and acts on (beta, gamma) through an additive map: beta -> beta + C2 t^2 and gamma -> gamma + (k+1) beta t + ... ; in characteristic 2 this is s -> s^2 + s, whose image has index 2, and in characteristic 3 it is t -> beta t + C3 t^3, whose kernel {0, s, -s} gives index 3. Counting image times kernel (card_image_mul_ker) and an index argument (index_two, index_three) matches two centres with equal invariants by a translation and a scaling.",
+  "novelty": "First classification of the gap-three top-level list when the characteristic divides k + 3, the case #3044 explicitly leaves open. New phenomena appear: the j-invariant is unavailable because the centre cannot be depressed, and the invariants become an Artin-Schreier class in characteristic 2 (k + 3 = 2 mod 4) and the solvability of an additive cubic gamma + beta t + C(k+3,3) t^3 in characteristic 3 (k + 3 = 3, 6 mod 9); for p >= 5 dividing k + 3 a single scalar gamma'/alpha^3 or the pair (chi(beta), cubic class) suffices. The proof replaces #3044's depression step by additive-map index arguments on F (image size times kernel size, index 2 and 3). With the companion record (p ∤ k + 3, all characteristics) this completes the gap-three classification over every finite field. Dedup checked 2026-12-24: the research branch and open PRs up to #3467 contain no gap-three result for p | k + 3.",
+  "limitations": "Full field only. No closed form of L as a function of the invariants is claimed: the content is that the stated invariants determine L (verified by brute force to be constant on every invariant class over GF(5), GF(7), GF(8), GF(9) and GF(16)). Minimality of the invariants (that distinct invariant values can give distinct list sizes) is not claimed. Case (5) is stated for every field with alpha = 0 and is used only where cases (3), (4), (6) do not apply. #3044's cube_ratio lemma is copied verbatim (CC0) with credit, not imported.",
+  "research_direction": "Summit T5 Reed-Solomon proximity/list decoding: exact list-size classification at gap three for arbitrary centres",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3044 (research/submissions/t5-rs-gap-three-j-invariant-list-classification.json, credited)",
+      "relationship": "Same quantity. Classifies it by (b^2/a^3, chi(a), b^e) when 2, 3 and k+3 are nonzero in F and leaves characteristics 2, 3 and p | k+3 open. Its lemma cube_ratio (CC0) is copied verbatim with credit; not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2832 (credited, ours)",
+      "relationship": "Gap two in characteristic 2 (Artin-Schreier trace classification); the s^2 + s index argument is the gap-two analogue of case (2) here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2552 (credited)",
+      "relationship": "Gap-two top-level list classification by one quadratic character; the gap-three problem is its next step."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3044",
+        "title": "Summit T5: gap-three Reed-Solomon list size classified by the j-invariant and boundary strata, with pair-counting bound",
+        "authors": [
+          "PR 3044 contributors"
+        ],
+        "relationship": "Problem setting and the excluded case, which this record answers.",
+        "priority_evidence": "Credited earlier record on the research branch."
+      }
+    ],
+    "discovery_basis": "Brute force (exhaustive over all normalized centres X^(k+3) + alpha X^(k+2) + beta X^(k+1) + gamma X^k, lists counted by enumerating (k+3)-subsets of F through their elementary symmetric functions) over GF(5) (m = k+3 = 4, 5), GF(7) (m = 4..7), GF(8) (m = 4..8), GF(9) (m = 4..9) and GF(16) (m = 4..6): grouping centres by the stated invariants, every invariant class in every case (I, II.1-II.6) had a constant list size (0 non-constant classes)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-gap-three-char-divides-k3.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-gap-three-char-divides-k3.json --lean, or submit a claim for hosted Lean. Selected theorem: RSGap3Divides.result (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Classified the gap-three top-level list for p | k + 3 in every characteristic: found the invariants (Artin-Schreier class in characteristic 2, additive-cubic solvability in characteristic 3), proved the additive-map index lemmas and the translation/scaling matching, and formalized everything in Lean over Mathlib. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
