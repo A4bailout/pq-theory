@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: weighted phase-cell error constant 6 is exactly optimal (formal)",
+  "claim": "Summit T1 reusable compressed-oracle library: the constant 6 in the pinned VCVio weighted phase-query bound Quantum.phaseCell_weighted_le (VCVio@27feb655) is exactly optimal for its underlying weighted error term. For a finite abelian answer group Y, N=|Y|, a character chi:AddChar Y C and a point y0 with chi y0=-1 (satisfiable, e.g. Y=ZMod 2 with the sign character), take the delta weight w=Pi.single y0 1 and the explicit extremal cell vector psi with psi none=-cellAmp Y and psi (some w)=N^-1*(2-(chi w)^-1), the conjugate row of the phase-cell error at y0. One 4-part conjunction: (1) exact weighted error sum_y w y*||(phaseCell Y chi psi)(some y)-chi y*psi(some y)||^2 = 36/N^2, via the pinned phaseCell_some_none/phaseCell_some_some entry formulas and character orthogonality; (2) exact total mass sum_u ||psi u||^2 = 6/N; (3) threshold iff: for every real K, weighted error <= K*(E w)*(total mass) iff 6<=K, so every K<6 fails on this family and 6 is best possible; (4) the pinned phaseCell_weighted_le bound with constant 6 on the same family. Root statement uses only baseline names (phaseCell/cellAmp/AddChar/Pi.single/Matrix.mulVec), no self definitions in the statement.",
+  "novelty": "First optimality result for the constant 6 in the pinned weighted phase-cell bound: the row-error estimate ||error_y||^2 <= (6/N)*total behind phaseCell_weighted_le is shown sharp by an explicit conjugate-row extremal vector at a point where chi y0=-1, with the weighted error, total mass and mean weight all computed exactly and the iff threshold 6<=K. Prior phase-cell cards treat character group law, trace/character sums, spectrum/order and support classification; none addresses the weighted phase-query error constant.",
+  "prior_art": [
+    {
+      "reference": "credited unflipped-phase-pareto-frontier",
+      "relationship": "Pareto frontier for unflippedPhase norm vs phaseCell empty mass and flip density; no weighted filled-mass error term or constant 6."
+    },
+    {
+      "reference": "credited t1-phasecell-character-sum-trace-exact-frontier",
+      "relationship": "Trace and character-sum readout of phaseCell; no weighted error bound or optimality threshold."
+    },
+    {
+      "reference": "credited qrom-phase-cell-spectrum-order-classification",
+      "relationship": "Powers, order and eigenvalues of phaseCell; no weighted phase-query drift/error constant."
+    },
+    {
+      "reference": "credited compressed-validity-commutator-sharpness-frontier",
+      "relationship": "Optimality of commutator constant 16 for truncatedValidity; different operator and bound, not phaseCell weighted error."
+    },
+    {
+      "reference": "credited t1-weighted-read-drift-constant-frontier (own PR #3062)",
+      "relationship": "Optimality of coherence constant 2 in classical-read weighted_read_drift; here the phase-query error constant 6 for phaseCell, a different pinned bound and extremal family."
+    },
+    {
+      "reference": "open pq-theory PR #3348 sharp phase-cell coefficient two (stateful recording)",
+      "relationship": "Stateful recording charge with phase-cell coefficient two; not the weighted filled-mass error term of phaseCell_weighted_le or its constant 6."
+    }
+  ],
+  "research_direction": "Summit T1 reusable compressed-oracle library: sharp constants and exact frontiers for phase queries on one compressed cell",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "2026-12-24 dedup: GitHub search in pq-theory for phaseCell_weighted_le = 0 hits, 'phase cell' weighted = 0; phaseCell = 15 hits (nearest open #3348/#3438, closed character/trace/support cards) none stating weighted error constant optimality; live research tree 770 submission slugs, no phase-weighted slug, nearest credited unflipped-phase-pareto-frontier, t1-phasecell-character-sum-trace, qrom-phase-cell-spectrum, compressed-validity-commutator-sharpness distinguished in prior_art. Cap: theory creditedOnTrack=2, cap>=2 by min(50,2+round(credited14d^2/decided14d)), own open theory PRs=0, headroom>=2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-phasecell-weighted-error-constant-frontier.json",
+    "reproduce": "Lean 4.36.0 imports [VCVio.Quantum.Oracle.Compressed.CellRead, Mathlib.Tactic]: Contribution.result, 0 self-defs in statement, no import lines in source, binders annotated, triviality 0/4. Local stub compile 2026-12-24 vs pinned Mathlib oleans, stub mirrors pinned cellAmp/cellCompress/phaseCell defs (cellAmp_mul_self/phaseCell_some_none/phaseCell_some_some/phaseCell_weighted_le stub axioms with pinned statements), lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound plus the four pinned stub theorems; pp.all root rendering 13848 bytes + small definition closure, under 32768 pilot limit. Hosted compile pending worker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE53B6A9E9e37AcF32Fe49De1a9bed1A4cc9Da973",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formalization and proof of the exact optimality frontier for the constant 6 in the pinned VCVio weighted phase-cell error bound, on the explicit conjugate-row extremal family, with prior-art differentiation against credited unflipped-phase Pareto, phase-cell trace/spectrum and validity-commutator sharpness cards."
+  },
+  "limitations": "Optimality is for the constant in the weighted error form sum_y w y*||out_y-chi y*psi_y||^2 <= K*(E w)*(total mass) underlying phaseCell_weighted_le, witnessed on one delta-weight extremal family at a point with chi y0=-1; it does not claim the triangle-inequality step in phaseCell_weighted_le itself is simultaneously tight, nor an equality-case classification for general weights."
+}
