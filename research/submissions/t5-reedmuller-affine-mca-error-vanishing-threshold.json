@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Muller affine-combiner MCA error vanishes iff loss reaches covering radius, k=1 threshold q0-d exact (formal)",
+  "claim": "Root theorem over pinned ArkLib ReedMuller.affineMcaError (CWYZ26 Section 7 epsilon_RM, ArkLib@08dd9464): for finite fields K0 subset F, dimension k, degree bound d, agreement threshold A and loss s, affineMcaError K0 F k d A s = 0 iff either A exceeds the grid size |K0|^k or every word g on the grid K0^k is within s disagreements of some polynomial G0 with G0 = 0 or totalDegree G0 < d (the covering radius of the degree-<d Reed-Muller code on the grid); and in dimension k = 1 with d <= |K0|, affineMcaError K0 F 1 d A s = 0 iff |K0| < A or |K0| - d <= s, so the vanishing loss threshold is exactly |K0| - d and the error is strictly positive for every smaller loss.",
+  "novelty": "Upstream proves only the A > |K0|^k vanishing case, error <= 1, monotonicity, and (Separation) positivity at one loss value s = |K0|^(k-1) under d + 2 <= |K0|. No covering characterization of vanishing exists upstream: this eliminates f, alpha and P entirely, showing vanishing depends only on approximability of g alone, and gives the explicit numeric threshold |K0| - d in dimension 1 with positivity below it and no d + 2 <= |K0| hypothesis. Fresh dedup 2026-12-24: ReedMuller.affineMcaError 0 pq-theory PRs, affineMcaError 2 PRs (PR2164 merged ReedSolomon vanishing-iff, PR3490 open loss-one lower bound; neither ReedMuller covering threshold), slug 404 on research submissions+artifacts, 440 open PRs / 786 research slugs scanned.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedMuller/AffineCombiner/Basic.lean",
+      "relationship": "Defines affineMultiplier/combinedWord/IsAffineExceptional/affineMcaError (CWYZ26 Section 7), proves affineMcaError_eq_zero_of_card_lt (A > grid size), le_affineMcaError, affineMcaError_le_of_forall_exists, not_isAffineExceptional_of_eval. This result proves the full vanishing iff via covering radius and the k=1 numeric threshold, which upstream does not state."
+    },
+    {
+      "reference": "pq-theory PR2164 (merged)",
+      "relationship": "ReedSolomon affine/scalar MCA errors vanish iff no exceptional candidate, with quantization. Different quantity (ReedSolomon namespace) and RHS restates exceptionality over (f,g,alpha,P); this is the multivariate ReedMuller error with a covering condition on g alone plus explicit |K0|-d threshold."
+    },
+    {
+      "reference": "pq-theory PR3490 (open) and PR2527 (closed unmerged)",
+      "relationship": "Loss-one / below-loss-n/q0 quantitative lower bounds for affine MCA error in the Separation regime. This is the exact zero-vs-positive dichotomy for all k,d,A,s, not a magnitude bound at a specific loss."
+    },
+    {
+      "reference": "pq-theory PR3486 (open, ours) and PR3153 (closed merit-rejected)",
+      "relationship": "Extension-code Lambda sandwich and Code.dist frontier; different quantity and genus (list size / minimum distance vs MCA error vanishing threshold)."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon/Reed-Muller proximity gaps and correlated agreement bounds; CWYZ26 affine combiners",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Built 2026-12-24 as same-run refill after PR3153 codedist merit rejection; reserves multilinearweight/maxagreementdomain re-audited and dead (B-class + rejected-family duplicates PR2319/PR3060). Chosen because ReedMuller.affineMcaError had no vanishing characterization upstream or in pq-theory PRs, and the covering-radius iff plus k=1 numeric threshold is cross-genus vs in-flight PR3486 Lambda and dead codedist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-reedmuller-affine-mca-error-vanishing-threshold.json",
+    "reproduce": "Lean 4.36 --trust=0 exit 0 on assembled imports+source, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc63021383cBCe556b5241804A5D1875b0e05627B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and proof by AI agent operated by account holder."
+  },
+  "limitations": "Exact vanishing dichotomy only; no quantitative upper bound on the error when positive (CWYZ26 Theorem 7.1 territory) and no covering-radius value for general k beyond the covering characterization (explicit number only at k = 1)."
+}
