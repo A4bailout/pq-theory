@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib Code.possibleDists exact frontier - spectrum iff, union/insert decomposition, Hamming sInf = minDist = dist attained iff nontrivial",
+  "claim": "Anchored on pinned ArkLib@08dd9464 Code.possibleDists (ArkLib/Data/CodingTheory/Basic/Distance.lean), the general-distance spectrum of a code: the set of values df u v over ordered pairs of distinct codewords, defined upstream with no accompanying lemma. Root theorem Contribution.possible_dists_exact_frontier proves jointly for every code, distance function into any type, and received structure: (1) a value lies in the spectrum iff some ordered pair of distinct codewords attains it; (2) the spectrum is nonempty iff the code is nontrivial and empty iff it is a subsingleton; (3) the spectrum of a union is exactly the two spectra plus the two directed cross spectra; (4) inserting one word adds exactly its two directed cross spectra against the old code; (5) swapping the distance arguments leaves the spectrum unchanged; (6) enlarging the code only enlarges the spectrum; and (7) for Hamming distance the spectrum is finite, contained in [1, block length], and its infimum equals both pinned Code.minDist and pinned Code.dist, with Code.dist itself lying in the spectrum iff the code is nontrivial, and Code.dist below every spectral value. This is the exact frontier specification of the pinned pairwise-distance spectrum underlying the T5 minimum-distance and proximity ladder.",
+  "novelty": "The pinned library defines Code.possibleDists (offDiag-pair spectrum for an arbitrary distance function) and states no lemma about it; quoted PR searches on the pq-theory ledger for possibleDists, possible_dists_exact_frontier and 'possibleDists exact' all return 0, the local novelty index returns 0, and no credited slug contains 'possible'. New content is the complete exact specification: attainment iff, nonempty/empty iff nontrivial/subsingleton, exact union and insert decompositions with directed cross terms, swap invariance, code-enlargement monotonicity, and the Hamming bridge identifying sInf of the spectrum with both Code.minDist and Code.dist plus attainment iff nontrivial. Distinct from the credited distToCode frontier (distance from a received word to the nearest other codeword), from minRelHammingDistCode (relative distance), and from Code.dist-only work: here the object is the full general-distance spectrum of distinct ordered pairs and its exact algebra under union and insertion.",
+  "prior_art": [
+    {
+      "reference": "ArkLib/Data/CodingTheory/Basic/Distance.lean (Verified-zkEVM/ArkLib@08dd9464)",
+      "relationship": "Upstream pinned definitions Code.possibleDists, Code.minDist and Code.dist supply the anchored vocabulary; possibleDists has no upstream lemma, and the exact spectrum specification, union/insert algebra and sInf attainment bridge are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2763",
+      "relationship": "Credited Code.distToCode exact frontier: WithTop distance from a received word to the nearest other codeword under a general distance function. Different quantity: possibleDists is the full spectrum over distinct ordered codeword pairs inside one code, with union/insert decomposition and minDist/dist infimum attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2544",
+      "relationship": "Merged minRelHammingDistCode exact frontier: minimum relative Hamming distance between distinct codewords. Different quantity: no relative normalisation here, arbitrary distance function, full spectrum rather than its minimum alone."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3153",
+      "relationship": "Open Code.dist exact frontier (zero iff subsingleton direction). Different object: this submission centres on the general-distance possibleDists spectrum and its exact union/insert/swap algebra; the Code.dist value appears only as the Hamming spectrum infimum with attainment iff nontrivial."
+    }
+  ],
+  "research_direction": "Summit T5 exact frontier: pinned ArkLib Code.possibleDists spectrum algebra and Hamming sInf attainment",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/commit/08dd9464aa25b80202f3877103676d59f24aa013",
+        "title": "ArkLib Code.possibleDists / Code.minDist / Code.dist (ArkLib/Data/CodingTheory/Basic/Distance.lean)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines the pinned general-distance code spectrum specified exactly in the claim.",
+        "priority_evidence": "Pinned Policy v7 library commit cited in the claim text; same Distance.lean import as the credited distToCode frontier."
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-21: GitHub PR searches on MuncleUscles/pq-theory - possibleDists 0, possible_dists_exact_frontier 0, 'possibleDists exact' 0; novelty_index.py possibledists 0; credited-slugs.txt contains no 'possible' slug. Nearest neighbours distToCode #2763 credited, minRelHammingDistCode #2544 merged, Code.dist #3153 open distinguished in prior_art; same-file hammingBall #2959 closed and disagreementCols #2960 open are different pinned definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-possible-dists-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact-frontier formulation, Lean 4.36 proof over pinned ArkLib declarations, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Exact specification of the pinned possibleDists spectrum only; it proves no list-decoding, proximity-gap, or correlated-agreement bound, and the general-distance spectrum carries no order structure until specialised to Hamming distance. Stub-verified locally against verbatim same-signature ArkLib definitions (possibleDists/minDist/dist) and Mathlib@fc4f59e5 (Lean 4.36.0 --trust=0 -DwarningAsError, axioms propext/Classical.choice/Quot.sound); real-import compile against the pinned ArkLib build remains to be confirmed by preflight/hosted Lean."
+}
