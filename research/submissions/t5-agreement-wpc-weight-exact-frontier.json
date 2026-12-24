@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: weakly partition-connected subfamily exists iff a subfamily is heavy, AGL24 budget sharp by one",
+  "claim": "For the pinned ArkLib@08dd9464 weakly partition-connected agreement hypergraph (ListDecodability/PartitionConnected.lean, the AGL24 large-list lemma behind Johnson-regime list decoding of Reed-Solomon codes), with H : iota -> Finset V an arbitrary hypergraph (in particular the agreement hypergraph H i = {j | c j i = y i} of a family of words c around a received word y) and integer k: (1) exact weight characterization -- some subfamily S with |S| >= 2 induces a k-weakly partition-connected hypergraph if and only if some subfamily S with |S| >= 2 is heavy, k * (|S| - 1) <= sum_i (|H i cap S| - 1); so the weight hypothesis of the AGL24 extraction is necessary as well as sufficient, not merely a convenient sufficient condition. (2) The distance budget is sharp by exactly one: upstream, sum_j hammingDist y (c j) <= (|V| - 1) * (n - k) forces such a subfamily; for every 1 <= k <= n there are two Boolean words on Fin n with total distance exactly n - k + 1 from the all-false word (one word equal to it, the other agreeing in exactly k - 1 coordinates) whose agreement hypergraph is (k - 1)-weakly partition-connected but not k-weakly partition-connected, hence (the only subfamily of size >= 2 being both words) no k-weakly partition-connected subfamily exists one past the budget, while the same family attains the budget n - (k - 1) at level k - 1. The two-word threshold used is exact: a two-vertex hypergraph is k-weakly partition-connected iff at least k edges are full.",
+  "novelty": "Upstream ArkLib@08dd9464 proves only the sufficient direction: exists_isWeaklyPartitionConnected_subtype (heavy whole family induces a weakly partition-connected subfamily) and Code.exists_isWeaklyPartitionConnected_agreement_of_sum_hammingDist_le / exists_isWeaklyPartitionConnected_agreement_of_lt_Lambda (distance budget / large Lambda gives a weakly partition-connected agreement subfamily), plus IsWeaklyPartitionConnected.le_sum_card_sub_one (a weakly partition-connected hypergraph is heavy) as a standalone inequality. It does not state that heaviness of some subfamily is also necessary, i.e. the exact characterization in (1) (transporting the extracted sub-subfamily back to the original vertex type), nor any sharpness for the distance budget. Nearest credited record t5-agreement-hypergraph-slack-exact-frontier (#2875) is different: it computes the exact slack (uncovered coordinates) in the weight lower bound and weakens the sufficient budget by that slack; it does not characterize existence by heaviness and does not show the budget cannot be raised, and the witness here has zero uncovered coordinates, so even the slack-weakened budget is sharp by one. Dedup 2026-12-25: research tree (1592 paths, 791 submission records, not truncated) has no wpc/partition-connected slug except the credited slack record; GitHub PR search in MuncleUscles/pq-theory for IsWeaklyPartitionConnected, exists_isWeaklyPartitionConnected_subtype, le_sum_card_sub_one, the slug and the theorem name all returned 0 hits (weakly partition-connected / AGL24 searches return only credited #2875).",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ListDecodability/PartitionConnected.lean: exists_isWeaklyPartitionConnected_agreement_of_sum_hammingDist_le, exists_isWeaklyPartitionConnected_agreement_of_lt_Lambda, sum_agree_le_sum_card_filter_sub_one_add",
+      "relationship": "Pinned AGL24 agreement-hypergraph extraction whose distance budget is shown sharp by one here; upstream proves sufficiency only."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ToMathlib/Combinatorics/Hypergraph/PartitionConnected.lean: IsWeaklyPartitionConnected, exists_isWeaklyPartitionConnected_subtype, IsWeaklyPartitionConnected.le_sum_card_sub_one, isWeaklyPartitionConnected_of_forall_ssubset, isWeaklyPartitionConnected_map_equiv",
+      "relationship": "Pinned hypergraph notions combined here into the exact heaviness characterization; upstream states the two directions separately for a fixed family, not as an existence iff over subfamilies."
+    },
+    {
+      "reference": "Credited t5-agreement-hypergraph-slack-exact-frontier (#2875, pq-theory research branch)",
+      "relationship": "Nearest credited record: exact uncovered-coordinate slack weakening the sufficient budget. No necessity characterization and no sharpness witness; the present witness has zero uncovered coordinates."
+    },
+    {
+      "reference": "Alrabiah-Guruswami-Li 2024, randomly punctured Reed-Solomon codes achieve list-decoding capacity (AGL24), weakly partition-connected agreement hypergraph lemma",
+      "relationship": "Source of the extraction lemma formalized upstream; integer parameter k as in the original."
+    }
+  ],
+  "research_direction": "Summit T5 Johnson-regime list decoding: exact thresholds for the AGL24 weakly partition-connected agreement hypergraph extraction.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib weakly partition-connected agreement hypergraphs",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (ListDecodability/PartitionConnected.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6e34c17741299fb0226976b187af38eb8cc6bcf1."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from umCode/folded-RS after #3174/#3178 checker-stopped on canonical size: PartitionConnected had zero PR hits for its key declarations, simple Nat/Finset types keep the statement small, and the necessity direction plus budget sharpness were open next steps past the credited slack record #2875."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-agreement-wpc-weight-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-agreement-wpc-weight-exact-frontier.json; locally the B_test-wrapped assembly (import Init + imports + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact heaviness characterization of weakly partition-connected subfamily existence and sharpness by one of the AGL24 agreement-hypergraph distance budget, via the exact two-vertex threshold."
+  },
+  "limitations": "The characterization is stated for integer k (the original AGL24 parameter and the form used for list-decoding extraction); the real-kappa analogue of part (1) follows by the same argument but is not claimed. Sharpness is witnessed at family size two, which already shows the budget constant cannot be raised in general; no claim is made that the budget is sharp for every fixed family size |V| >= 3."
+}
