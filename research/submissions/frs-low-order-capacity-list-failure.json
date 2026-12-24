@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the order condition ord(omega) >= k of FRS capacity lists cannot be dropped: ord 24 < k = 49 breaks frs_lambda_le_capacity over F_193",
+  "claim": "Over ZMod 193 with omega = 5^8 (orderOf omega = 24 = s < k = 49, so omega is not a generator: 24 != 192 = |F|-1), the folded Reed-Solomon code frsCode with domain i -> 5^i (i : Fin 8), fold s = 24 and message length k = 49 satisfies every other hypothesis of ArkLib's frs_lambda_le_capacity (Admissible, n = 8 < 193, k <= s*n, 0 < eta, 1/eta < s for eta = 3/20), yet Lambda(frsCode, delta) >= 6 while the theorem's bound is ENNReal.ofReal(293/66) < 6 at delta = 1 - rho*s/(s - 1/eta + 1) - eta = 227/440. Witness: the received word is the fold of X^96; the six codewords from q_{c1,c2}(X) = (c1+c2)X^2 - c1*c2 (pairs from the 4th roots of unity {1,112,192,81}) lie in frsCode as q_{c1,c2}.comp(X^24) (degree 48 < 49), are block-constant because omega^24 = 1, and each agrees with the received word on exactly 4 of 8 blocks. Together with #3163 (k <= orderOf omega suffices for the bound over any field) this shows the order condition of the capacity list bound is necessary in general, not only for the subspace-design property.",
+  "novelty": "#3163 replaces the generator hypothesis of frs_lambda_le_capacity by k <= orderOf omega and proves that condition necessary for the subspace-design property (regime 2(k-1) < n(s-1)), but leaves open whether the list-decoding bound itself fails below it; ArkLib's docstring only notes the unguarded design form is false. This record gives the first failure of the list bound itself, in the same regime (2(k-1) = 96 < n(s-1) = 184), with all other pinned hypotheses intact. It includes the general transfer lemma frsCode_block_constant_of_pow_eq_one (omega^s = 1 implies q.comp(X^s) folds to a block-constant codeword), the mechanism behind the list blow-up. It does not re-prove #3163 or any credited result.",
+  "prior_art": [
+    {
+      "reference": "ArkLib CodingTheory.frs_lambda_le_capacity (pinned ArkLib@08dd9464, ListDecodability/Bounds/SubspaceDesign.lean)",
+      "relationship": "The pinned theorem whose generator hypothesis necessity for the list bound is tested; this record gives a concrete counterexample when that hypothesis is removed while all other hypotheses hold."
+    },
+    {
+      "reference": "pq-theory #3163 (FRS subspace design/capacity lists/GG25 MCA need only ord(omega) >= k; exact iffs for FRS order and UM characteristic)",
+      "relationship": "Proves k <= orderOf omega suffices for the capacity list bound and is necessary for the design; this record shows the list bound itself fails at orderOf omega = 24 < k = 49, so the order condition cannot be removed from the list statement."
+    },
+    {
+      "reference": "ArkLib ReedSolomon.Folded.frsCode / Admissible and Code.Lambda / closeCodewordsRel (pinned ArkLib@08dd9464)",
+      "relationship": "Pinned definitions used as-is for the code, admissibility, and list-size witness."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and correlated/list-decoding bounds (FRS capacity-list hypothesis frontier)",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Computed the small ZMod 193 / omega^24=1 / X^96 instance by hand and with a local exhaustive check (checks/frs_low_order_instance.py in the run dir); then formalized the witness against pinned ArkLib definitions.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/frs-low-order-capacity-list-failure.json",
+    "reproduce": "Run the pinned full Lean verifier on the artifact (pq-theory track, open-math-pq-theory-v7 image) or `lake env lean` with the bundle source in the ArkLib environment; it proves Contribution.result with only standard axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "Selected the low-order FRS counterexample target, constructed and checked the ZMod 193 witness, and formalized the general block-constant transfer lemma and concrete Lambda lower bound in Lean 4 against pinned ArkLib definitions.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "One finite counterexample (F_193, n = 8, s = 24, k = 49, eta = 3/20). It shows the order condition of the list bound cannot be dropped, not that k <= orderOf omega is the exact threshold: the range 24 < k < 49 at this order is not analysed, and other low-order regimes (omega^s != 1) are not treated. The statement carries the Mathlib instance hypothesis [Fact (Nat.Prime 193)], which is true and needed for the field structure."
+}
