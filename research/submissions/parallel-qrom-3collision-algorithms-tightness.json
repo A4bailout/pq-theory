@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM & Sequential Liu-Zhandry 3-Collision Quantum Algorithms and 0-Query Multi-Collision Tightness",
+  "claim": "Constructs explicit, non-asymptotic quantum multi-collision finding algorithms in the adaptive variable-width Parallel-QROM (`MAXDEPTH`) model directly over VCVio@27feb655 / QuantumFoundations@5ecbeec2 (`qromBatchSpec`, `parallelOracleRuntime`, `LocalSig.instruments.{0}`; theorem `ParallelQrom3CollisionWitnesses.result`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`), matching BOTH branches of the parallel 3-collision phase transition at `d = sqrt(|Y|/Q)` as well as the sequential Liu-Zhandry `Omega(|Y|^(3/7))` frontier: (1) Exact 0-Query Arbitrary-r Multi-Collision Witness: for every `r >= 2` with `r <= |X|`, a 0-query algorithm achieves exact r-collision probability `|Y|^{-(r - 1)}`; (2) Low-Depth Parallel 3-Collision Quantum Algorithm: for every `d, k >= 1` with `2 * d^3 * k <= |Y|` and `d * k + 16 * k * |Y| <= |X|`, an explicit 3-stage parallel quantum algorithm with depth `<= 3 * d`, width `<= k`, and total query points `<= 3 * d * k` achieves 3-collision probability `>= 2^(-18) * min 1 (d^2 * (d * k)^3 / |Y|^2)`; (3) High-Depth & Sequential Liu-Zhandry 3-Collision Quantum Algorithm: for every `d, k >= 1` with `2 * d * k <= |Y| <= d^3 * k` and `d * k + 8 * (d + 1) * k * |Y| <= |X|`, an explicit 3-stage parallel quantum algorithm with depth `<= 3 * d`, width `<= k`, and total query points `<= 3 * d * k` achieves 3-collision probability `>= 2^(-24) * min 1 (d * (d * k)^(5/2) / |Y|^(3/2))` (at `k = 1`, this gives the sequential Liu-Zhandry `Omega(min 1 (d^(7/2) / |Y|^(3/2)))` lower bound, succeeding with constant probability at `Q = Theta(|Y|^(3/7))`).",
+  "novelty": "First machine-checked Lean 4 formalization of explicit 3-stage parallel and sequential quantum 3-collision algorithms over `VCVio@27feb655`'s `qromBatchSpec` runtime achieving both regimes of the parallel 3-collision complexity frontier (`Omega(min(1, d^2 Q^3 / |Y|^2))` for `d <= sqrt(|Y|/Q)` and `Omega(min(1, d Q^(5/2) / |Y|^(3/2)))` for `sqrt(|Y|/Q) <= d <= Q`, recovering Liu-Zhandry's optimal `Theta(|Y|^(3/7))` 3-collision algorithm at `k = 1`). Key proof innovations: (i) an explicit 2D Grover rotation recurrence (`groverRot`) and tensor-product parallel Grover loop over `LocalSig.instruments.{0}` with exact width-`k` batch query accounting; (ii) a unified 3-stage construction (classical table sampling, `m`-batch parallel Grover search for table-colliding 2-collisions, and final parallel Grover search for a third distinct preimage) analyzed unconditionally over uniform `H : X -> Y` via independent Bernoulli tail inequalities; and (iii) regime-splitting parameter selection proving both the low-depth `d^2 Q^3 / |Y|^2` and high-depth/sequential `d Q^(5/2) / |Y|^(3/2)` non-asymptotic bounds with explicit constants.",
+  "prior_art": [
+    {
+      "reference": "Q. Liu, M. Zhandry (CRYPTO 2019), 'On Finding Quantum Multi-Collisions' & A. Hosoyamada, Y. Sasaki, K. Xagawa (ASIACRYPT 2017)",
+      "relationship": "Introduced the optimal `O(|Y|^(3/7))` sequential quantum 3-collision algorithm via nested BHT/Grover search. Here formalized as an explicit `VCVio@27feb655` quantum program in both sequential (`k = 1`) and arbitrary-width parallel (`k >= 1`) regimes with explicit non-asymptotic success-probability lower bounds."
+    },
+    {
+      "reference": "Prior pq-theory PR #2582 (Parallel-QROM MAXDEPTH 2-collision bound and parallel-BHT witness)",
+      "relationship": "PR #2582 formalized a 2-stage parallel-BHT witness for 2-way collisions (`r = 2`). Here we formalize a 3-stage nested parallel Grover witness for 3-way collisions (`r = 3`) capturing the exact two-regime phase transition at `d = sqrt(|Y|/Q)`."
+    }
+  ],
+  "research_direction": "Summit T1 parallel-QROM and sequential Liu-Zhandry 3-collision quantum algorithm lower bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalized to construct explicit non-asymptotic 3-stage parallel and sequential quantum 3-collision algorithms in VCVio@27feb655 (`qromBatchSpec`, `LocalSig.instruments.{0}`) matching both the low-depth `d^2 Q^3 / |Y|^2` and high-depth/sequential Liu-Zhandry `d Q^(5/2) / |Y|^(3/2)` frontiers."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-3collision-algorithms-tightness.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-3collision-algorithms-tightness.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQrom3CollisionWitnesses.result has statement_hash 80661535116c98f22f32113d9ef3e95f60af2ec5b42c6e358622a3d33588a13a, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the exact 2D Grover rotation inequalities, independent Bernoulli sum bounds, parallel Grover tensor subroutines over `LocalSig.instruments.{0}`, unified 3-stage 3-collision algorithm, low-depth and high-depth/sequential Liu-Zhandry witness theorems, exact 0-query arbitrary-r witness, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Conjunct 1 holds for all `r >= 2` with `r <= |X|`. Conjunct 2 holds for all `d, k >= 1` satisfying `2 * d^3 * k <= |Y|` and `d * k + 16 * k * |Y| <= |X|`. Conjunct 3 holds for all `d, k >= 1` satisfying `2 * d * k <= |Y| <= d^3 * k` and `d * k + 8 * (d + 1) * k * |Y| <= |X|`. All algorithms are concrete `QComp` programs over `LocalSig.instruments.{0}` and `qromBatchSpec X Y`."
+}
