@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: affine-space MCA error equals affine-line MCA error for every module code, radius and dimension, and is invariant under row-wise interleaving",
+  "claim": "Proves `AffineLineSpaceExact.affine_space_mca_error_equals_line` over ArkLib `CoreDefinitions.IsMCA` / `mcaError` (ArkLib@08dd9464). For every finite field `F` (`q = |F|`), `F`-module alphabet `A`, module code `MC ⊆ ι → A`, radius `δ : ℝ` and dimension `s ≥ 1`:\n(a) if every pair `W : Fin 2 → ι → A` has at most `B` MCA-bad seeds for the affine line generator `t ↦ (1, t)`, every family `U : Fin (s + 1) → ι → A` has at most `B · q^(s−1)` MCA-bad seeds for the affine space generator `x ↦ (1, x)` on `F^s`;\n(b) for every pair `W` some family (the padding `(W₀, W₁, 0, …, 0)`) has exactly `q^(s−1)` times as many bad space seeds as `W` has bad line seeds;\n(c) `mcaError (AffineSpaceGenerator F s) MC δ = mcaError (AffineLineGenerator F) MC δ`;\n(d) for every nonempty `κ`, `mcaError (AffineSpaceGenerator F s) (MC^⋈κ) δ = mcaError (AffineSpaceGenerator F s) MC δ`.\nProof of (a): `x` is bad iff some agreement-set preimage `S_T` contains `aff x = u₀ + Σ xᵢ u_{i+1}` but not all `u_j`. A good direction gives `q · #bad ≤ q^s B` (shift double counting); all directions bad and a good point `p` give `(q − 1) #bad ≤ (q^s − 1)(B − 1)` (pencil through `p`, `B ≤ q`); if every point is bad, a witnessing `S_T` contains `lin b` for at most `q^(s−1)` directions, forcing `B ≥ q`. (c) follows from (a) and (b); (d) is (c) for `MC^⋈κ` and `MC` plus upstream `mcaError_moduleInterleavedCode_eq_of_card_le`. Axiom-clean (propext, Classical.choice, Quot.sound).",
+  "novelty": "BCGM25 Lemma 7.1 and its ArkLib formalization prove the line-to-space transfer only with the loss `(1 − 1/|F|)⁻¹` (`card_filter_isMCA_affineSpaceGenerator_div_le`: density `≤ B/(|F| − 1)`), and the docstring presents this scaling as the cost of passing from lines to spaces. The paper states the two errors equal only informally; its Appendix C is lossless only for CA under a list-size condition. This record removes the loss for every module code, radius and dimension: bad-seed density `≤ B/|F|`, hence exact equality (the padding gives the reverse). Consequence (d): upstream Interleaving.lean (Jo26 Thm 4.2) has interleaving invariance only for seed spaces of size ≤ |F|, else the factor (q^|κ| − 1)/(q^(|κ|−1)(q − 1)); for the affine space generator the factor is removed in every dimension. Cases 1–2 are the counts of our credited CA record #2688; new is Case 3 (every point bad forces `B ≥ q`), the step that fails for CA (#2688: Hamming line CA 0, plane CA 1), so MCA needs no condition. Credited #2834 implies (c) only in its small-radius range (a+2r+1, a+(L+1)r ≤ n). Search 2026-12-21 (3,275 PRs): RS affine-space counts (#76/#388/#1611), #2164, open #3101 (≥ 1/|F| only) and interleaving PRs #2853/#3028/#3046/#3058 state no general line-equals-space MCA identity.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/AffineGenerator.lean",
+      "relationship": "Line-to-space transfer with error scaled by (1 − 1/|F|)⁻¹ (count form B/(|F| − 1)); this record removes the scaling and proves equality."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/LineToAffine.lean",
+      "relationship": "RS line bounds give affine-space MCA error ≤ B/(|F| − 1) via the upstream transfer; with this record, B/|F|."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+      "relationship": "Defines IsMCA, mcaError, AffineLineGenerator and AffineSpaceGenerator, used verbatim in the root statement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean",
+      "relationship": "Interleaving equality for seed spaces of size ≤ |F|, a factor otherwise; gives the line step of (d)."
+    },
+    {
+      "reference": "Bordage, Chiesa, Guan, Manzur, All Polynomial Generators Preserve Distance with Mutual Correlated Agreement (BCGM25), Lemma 7.1",
+      "relationship": "Lemma 7.1 (lines to affine spaces) carries (1 − 1/|F|)⁻¹·ε_MCA, formalized upstream; here the two MCA errors are equal."
+    },
+    {
+      "reference": "Bordage, Chiesa, Guan, Manzur (BCGM25), ePrint 2025/2051 (version 2026-09-15): toolbox summary (p. 16), Appendix C.1 Lemmas C.1–C.3 and Remark C.4, Corollary 8.4",
+      "relationship": "The toolbox summary states the equality informally; the only proof (Lemma 7.1) is lossy. Lemma C.3 is lossless only for CA under a list-size condition; Corollary 8.4 avoids the factor only for unique decoding. Here the MCA equality is unconditional."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2688 (merged 2026-12-20; same team)",
+      "relationship": "CA counterpart: caError(space_s) ∈ {caError(line), 1} for every module code, with a Hamming separation (line CA 0, plane CA 1). Its parallel-class and pencil counts are Cases 1–2 here; Case 3 (every point bad ⇒ B ≥ q) closes the case where CA fails."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2834 (merged 2026-12-21)",
+      "relationship": "MaximumCover.exact_cover: for codes determined by a agreements with a+2r+1 ≤ n and a+(L+1)r ≤ n, MCA bad events are pullbacks of unions of r+1 hyperplanes, giving (c) in that range. This record needs no distance, radius or determinacy condition."
+    }
+  ],
+  "research_direction": "Generator transfer for mutual correlated agreement: exact line-to-affine-space MCA error",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found 2026-12-18 scouting ArkLib AffineGenerator.lean, whose docstring calls the (1 − 1/|F|)⁻¹ factor the cost of passing from lines to spaces; small exhaustive searches suggested no loss; the proof and formalization were written for this record.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/AffineGenerator.lean",
+        "title": "Mutual correlated agreement for affine space generators",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "Supplies the lossy transfer improved here to an equality.",
+        "priority_evidence": "`card_filter_isMCA_affineSpaceGenerator_div_le`: bad affine-space seed density ≤ B / (|F| − 1) from at most B bad line seeds per pair."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/affine-space-mca-error-equals-line-exact.json",
+    "reproduce": "Run `pnp check research/submissions/affine-space-mca-error-equals-line-exact.json` (Policy v7, Lean 4.36.0, ArkLib@08dd9464; no record dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record; the agent wrote the proof and its formalization."
+  },
+  "limitations": "The statement is for the affine space generator x ↦ (1, x) over the whole field (seed space F^s); other polynomial generators and subset seed spaces S^s are not treated. The alphabet is an F-module. The result is a transfer identity: it does not bound the line MCA error itself for any code."
+}
