@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: symmetric Laurent centre x^2+(x^2)^-1 vs RS dimension two exact agreement spectrum, extremal sets classified (formal)",
+  "claim": "Theorem T5SymLaurent.t5_symmetric_laurent_centre_rs2_exact_spectrum (Lean 4.36.0, Mathlib only, baseline-only statement with zero submission-defined symbols; only Finset counting and Polynomial.eval/natDegree/coeff) determines the exact agreement spectrum of the symmetric Laurent centre x |-> x^2+(x^2)^-1, invariant under x |-> -x and x |-> x^-1, against Reed-Solomon decoders of degree < 2 on distinct nonzero evaluation points, over every field with no characteristic or length hypothesis: (1) every decoder agrees with the centre in at most 4 positions; (2) agreement 4 forces the product of the agreement points to be 1 and the sum of their reciprocals to be 0; (3) conversely every 4-subset of positions with product 1 and reciprocal sum 0 is exactly the agreement set of some decoder, an exact extremal classification; (4) a constant value attains agreement 4 if and only if the domain contains a full orbit {r, r^-1, -r, -(r^-1)} with r^2 != 1, r^2 != -1, r != -r, and the constant equals r^2+(r^2)^-1.",
+  "novelty": "Laurent and rational centres are a standard source of extremal Reed-Solomon list/agreement examples beyond the Johnson radius, but the symmetric Laurent centre x^2+(x^2)^-1 has a two-fold symmetry (negation and inversion) that no credited centre spectrum exploits: the agreement quartic X^4-aX^3-bX^2+1 has vanishing linear coefficient, which forces the exact extremal constraints product=1 and reciprocal-sum=0, and both constraints are shown sufficient, giving a complete classification of maximum-agreement sets rather than only a bound or a count. The constant-decoder case collapses further to a single orbit condition {r,r^-1,-r,-(r^-1)} with explicit exclusions r^2=1, r^2=-1 and characteristic 2 (r=-r). This is the exact frontier for this centre in every characteristic and every domain length.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/chebyshev-t4-centre-spectrum.json",
+      "relationship": "Credited Chebyshev T4 centre spectrum: a polynomial centre of degree 4. This centre is Laurent (pole at 0, domain punctured), dimension two, and the extremal classification is by product/reciprocal-sum constraints and inversion-negation orbits, not Chebyshev root structure."
+    },
+    {
+      "reference": "research/submissions/t5-joukowski-level3-rs3-char23.json",
+      "relationship": "Credited Joukowski x+1/x centre at level 3 over RS3 in characteristic 23. Different centre (x^2+(x^2)^-1, the square of the Joukowski variable up to constant), dimension two, every field and characteristic, with iff extremal classification."
+    },
+    {
+      "reference": "research/submissions/t5-inverse-plus-inverse-square-centre-rs2-exact-spectrum.json",
+      "relationship": "Credited centre x^-1+x^-2 vs RS2: purely polar, no positive-degree part, no negation/inversion symmetry. The present centre mixes x^2 and (x^2)^-1 symmetrically; the agreement quartic and orbit classification are different."
+    },
+    {
+      "reference": "research/submissions/t5-two-pole-centre-rs2-exact-spectrum.json",
+      "relationship": "Credited two-pole centre vs RS2. Different centre family; no product=1/reciprocal-sum extremal classification or constant-decoder orbit dichotomy."
+    },
+    {
+      "reference": "research/submissions/t5-arklib-reciprocal-word-agreement-sharp-iff.json",
+      "relationship": "Credited reciprocal-word agreement iff in ArkLib. That is a word-level reciprocity criterion, not the exact agreement spectrum/extremal-set classification of the symmetric Laurent centre against dimension-two decoders."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectrum and extremal-set classification for symmetric Laurent centres",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned Policy v7 T5 objective and credited centre-spectrum results (Chebyshev T4, Joukowski, inverse-plus-inverse-square, two-pole); symmetric Laurent centre x^2+(x^2)^-1 absent from research slugs (707), bricks live index (698, laurent/symmetric-centre queries 0) and GitHub search (theorem name/slug 0; nearest open Laurent x^(k+1)+x^-1 #2594 and Chebyshev T4 vs RS3 #2186 disclosed as distinct). Resubmission 2026-12-24 after PR #3079 invalid (missing end T5SymLaurent, worker wrapper namespace mismatch, merit not judged): statement and proof unchanged except closing the namespace; slug/theorem rechecked free on research before reopening."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-symmetric-laurent-centre-rs2-exact-spectrum.json",
+    "reproduce": "Lean 4.36.0 lean --trust=0 on artifact imports plus source, and in verifier wrapped form (imports plus fresh outer namespace wrapping the source): both exit 0, zero warnings; #print axioms T5SymLaurent.t5_symmetric_laurent_centre_rs2_exact_spectrum gives propext, Classical.choice, Quot.sound only. Source closes namespace T5SymLaurent explicitly (fix for #3079 wrapper mismatch)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8cF6Aae069f861a1D4F2eAdE2f72297aA6c3B217",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact symmetric Laurent centre agreement spectrum vs RS dimension two: maximum agreement 4, extremal agreement sets classified exactly by product 1 and reciprocal sum 0, constant-decoder orbit iff with r^2=1/r^2=-1/characteristic-2 exclusions."
+  },
+  "limitations": "Dimension two and the single symmetric Laurent centre x^2+(x^2)^-1 only; it does not determine the spectrum for higher dimension, other Laurent exponents, list sizes below maximum agreement, or MCA/proximity-gap bounds for curves through this centre."
+}
