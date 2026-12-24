@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 exact frontier: forgetting the final register preserves every query budget exactly",
+  "claim": "Over pinned VCVio@27feb655 Quantum.QuantumComp₂.forgetReg, for every local signature, oracle spec, registers A and B, result type, fixed-register program x and per-port budget b: the register-forgotten program x.forgetReg is within budget b if and only if x itself is within budget b. So sequencing a fixed-register challenger after a general adversary by forgetting its final register neither gains nor loses any query budget on any port: the exact budget frontier is unchanged, including zero-weight branches.",
+  "novelty": "Wave2 T1 ladder over the VCVio baseline: upstream Classical proves only the forward direction, that forgetting the register keeps every query budget (isQueryBound_forgetReg) and losslessness. No upstream result proves the converse, so the exact iff frontier stated here, where no budget is gained by forgetting, is not stated upstream. Dedup shows forgetReg has no prior pq-theory submission.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Classical.lean: Quantum.QuantumComp₂.forgetReg, Quantum.QuantumComp₂.isQueryBound_forgetReg, Quantum.QuantumComp₂.lossless_forgetReg, QuantumRuntime.run_forgetReg",
+      "relationship": "Upstream baseline definition and the forward budget/losslessness preservation laws; the converse, hence the exact iff frontier, is not stated upstream."
+    },
+    {
+      "reference": "pq-theory T1 oracle families in judging or held (classical parallel round, tensor/coherent emulated oracle, lift instruments) and credited parallel-reprogramming family",
+      "relationship": "Near T1 neighbours by ladder only, different mechanisms: parallel rounds, emulated-oracle interfaces, universe lifting and reprogramming. None concerns forgetting a fixed final register. Dedup 2026-12-21: GitHub forgetReg search 0 hits open+closed+merged; slug and theorem-name searches 0 hits and research submissions+artifacts slug contents 404 (rechecked pre-sign)."
+    }
+  ],
+  "research_direction": "Summit T1 program composition: exact query-budget frontier for register forgetting",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Dedup 2026-12-21: GitHub pq-theory key-function, slug and theorem-name searches 0 hits open+closed+merged; research submissions+artifacts slug contents 404 (rechecked pre-sign). Statement references only pinned baseline constants, no self-defined constants, match or if-let; source has no match term and no pattern-matching declarations, and does not unfold any upstream match definition.",
+    "sources": [
+      {
+        "title": "VCVio Classical (pinned 27feb655)",
+        "authors": [
+          "Quang Dao"
+        ],
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Oracle/Classical.lean",
+        "relationship": "Pinned baseline module defining forgetReg and its forward query-budget preservation law",
+        "priority_evidence": "The forward preservation law is upstream; the exact iff frontier is not stated upstream"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-forgetreg-query-budget-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-forgetreg-query-budget-exact-frontier.json --lean with the pinned verifier (protocol da044c0f, client da044c0f). Locally assembled Lean 4.36 --trust=0 exit0, axioms only propext/Classical.choice/Quot.sound; proof_gate and pnp format/check recorded pre-sign."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeaf2A8479d54E0B7FC33593E598527b443983142",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup against GitHub search and research-slug check, authored the exact frontier statement over pinned baseline constants only (no self-defined constants, match or if-let in the statement) and the complete Lean proof, and prepared this submission record locally; no credited dependency is reused."
+  },
+  "limitations": "Exact per-port query-budget frontier for forgetting the final register of a fixed-register program; it does not address losslessness, outcome laws or joint post-states. Wave2 baseline-only statement (pinned VCVio constants only, no self-defined constants, match or if-let)."
+}

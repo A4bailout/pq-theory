@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Oracle.Classical"
+  ],
+  "theorem": "Contribution.t1_forgetreg_query_budget_exact_frontier",
+  "source": "namespace Contribution\n\nopen Quantum\n\nuniverse u v u₁ v₁ w\n\ntheorem forgetReg_boundAt_iff_aux {L : LocalSig.{u, v}} {spec : QuantumOracleSpec.{u₁, v₁}}\n    {B : QReg} {α : Type w} {A : QReg} (x : QuantumComp L spec (QuantumComp₂.Leaf B α) A)\n    (i : spec.Port) (n : ℕ) :\n    (QuantumComp.bind x fun _ p => QuantumComp.pure p.2).IsQueryBoundAt i n ↔\n      x.IsQueryBoundAt i n := by\n  induction x using QuantumComp.inductionOn generalizing n with\n  | pure C y => exact Iff.rfl\n  | primBind C o next ih =>\n    rw [QuantumComp.primBind_bind, QuantumComp.isQueryBoundAt_primBind_iff,\n      QuantumComp.isQueryBoundAt_primBind_iff]\n    exact forall_congr' fun b => ih b n\n  | queryBind C j E ℓ next ih =>\n    rw [QuantumComp.queryBind_bind, QuantumComp.isQueryBoundAt_queryBind_iff,\n      QuantumComp.isQueryBoundAt_queryBind_iff]\n    constructor\n    · rintro ⟨h1, h2⟩\n      refine ⟨fun hj => ⟨(h1 hj).1, fun r => (ih r (n - 1)).mp ((h1 hj).2 r)⟩,\n        fun hj r => (ih r n).mp (h2 hj r)⟩\n    · rintro ⟨h1, h2⟩\n      refine ⟨fun hj => ⟨(h1 hj).1, fun r => (ih r (n - 1)).mpr ((h1 hj).2 r)⟩,\n        fun hj r => (ih r n).mpr (h2 hj r)⟩\n\ntheorem t1_forgetreg_query_budget_exact_frontier {L : LocalSig.{u, v}}\n    {spec : QuantumOracleSpec.{u₁, v₁}} {A B : QReg} {α : Type w}\n    (x : QuantumComp₂ L spec A B α) (b : spec.Port → ℕ) :\n    x.forgetReg.IsQueryBound b ↔ x.IsQueryBound b :=\n  forall_congr' fun i => forgetReg_boundAt_iff_aux x i (b i)\n\nend Contribution\n",
+  "dependencies": []
+}
