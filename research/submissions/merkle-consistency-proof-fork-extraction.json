@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Merkle consistency-proof fork extraction: accepted perfect-tree prefix proof yields agreement or addressed collision",
+  "claim": "For perfect Merkle trees over the pinned PerfectMerkleTree API, an accepted consistency proof between an old head of height a and a new head of height b >= a (acceptance is the inline shifted climb equation from the old root to the new root, proof length b-a) either proves prefix consistency on all 2^a old leaves or the pinned findCollision extractor, run on the forked leaf's old authentication path followed by the proof, returns an explicit node-hash collision at a determined address (h, idx/2^h) with 0 < h <= b whose first endpoint is the honest child pair of the new tree. An honest proof exists with nodes exactly the sibling subtree roots merkleRoot leaf (a+j) 1. The root value alone does not bind tree size: the old head is also a height-0 root (node-as-leaf relabelling), concretely one head value is realised at heights 0 and 1 by leaf functions disagreeing on the first leaf with the empty proof accepted, so a signed tree head must bind the size/height.",
+  "novelty": "First consistency-proof / append-only-log fork-extraction statement in this corpus over the pinned PerfectMerkleTree merkleRoot/climb/authPath/findCollision API: the two-size prefix structure, the adversarial opening assembled as old authPath ++ consistency proof, extraction at a determined address with the honest child pair as first endpoint, the explicit honest proof nodes, and the size-binding necessity half are new here. No credited brick states two-size prefix consistency; single-opening path binding and the collision extractor itself are upstream/credited and are reused, not re-claimed.",
+  "prior_art": [
+    {
+      "reference": "https://www.rfc-editor.org/rfc/rfc6962.html (Laurie, Langley, Kasper, Certificate Transparency, RFC 6962, 2013, Section 2.1.2 consistency proofs)",
+      "relationship": "Classical consistency-proof soundness for append-only logs; the idea is classical and no priority is claimed. This submission formalises the perfect-tree form over the pinned API with explicit collision extraction and size-binding necessity."
+    },
+    {
+      "reference": "https://www.cs.rice.edu/~sc40/pubs/history.pdf (Crosby and Wallach, Efficient Data Structures For Tamper-Evident Logging, USENIX Security 2009)",
+      "relationship": "History trees: the classical append-only authenticated data structure behind consistency proofs; disclosed as prior art, not reused as code."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio (pinned VCVio PerfectMerkleTree: merkleRoot, climb, authPath, findCollision, climb_binding)",
+      "relationship": "Pinned upstream definitions and single-opening binding/extraction lemmas used unchanged; the two-size consistency statement is new here."
+    }
+  ],
+  "research_direction": "Quantum strong unforgeability of leanXMSS in the QROM (T1): Merkle tree binding for hash-based signatures",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio PerfectMerkleTree addressed perfect Merkle trees",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned executable definitions (merkleRoot/climb/authPath/findCollision) and oriented extraction lemmas used unchanged; consistency-proof fork extraction, completeness nodes and size-binding necessity are new here.",
+        "priority_evidence": "Repeated title/metadata searches of the pq-theory corpus (3,067 PRs on 2026-12-21 plus a same-day delta to #3121) found zero consistency-proof, append-only, transparency-log, signed-tree-head, split-view or inclusion-proof submissions; nearest Merkle work is single-opening path binding and the upstream extractor."
+      }
+    ],
+    "discovery_basis": "Derived from the pinned PerfectMerkleTree API by composing the old authentication path of a forked prefix leaf with an accepted consistency proof into a single adversarial opening of the new tree and applying the pinned oriented extractor; completeness by induction on the height gap using climb_concat; necessity by node-as-leaf relabelling plus a concrete two-height fork."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-consistency-proof-fork-extraction.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/merkle-consistency-proof-fork-extraction.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7088d6D01B15ba5C62529A20C9120E60c6ecfc5A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the two-size consistency-proof statement with inline shifted-climb acceptance (no candidate-defined verifier in the root), proved fork extraction via the assembled adversarial opening and pinned findCollision, proved honest-proof completeness with explicit sibling-subtree nodes by induction on the height gap, and proved size-binding necessity by relabelling plus a concrete fork instance."
+  },
+  "limitations": "Perfect-tree sizes 2^a <= 2^b only, matching the pinned upstream and XMSS/FORS shape; RFC 6962 unbalanced tree shapes are not claimed. The result is a deterministic extraction (accepted proof plus prefix fork yields a collision), not a QROM probability bound, and it does not reprove single-opening path binding, which is upstream. Domain separation between leaf and node hashing is not assumed; the necessity half shows size/height binding in the signed head is required, it does not by itself give a domain-separation theorem."
+}
