@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 quantum comb exact frontier: budget q minimal, query mass exactly q times trace",
+  "claim": "Exact frontier for the pinned VCVio quantum comb program embedding on the T1 ladder, anchored to Quantum.QuantumComb.toComp, QuantumComb.isQueryBound_toComp and Quantum.QuantumRuntime.queryMass (VCVio@27feb655). For every q-query comb c, port i exposed through equivalences ell and ell', every runtime R with lossless steps, and basis points m and d: the embedded program c.toComp i E ell ell' is within the per-port budget Pi.single i q (q calls of port i, none of any other); its total query mass on port i against R from every positive semidefinite input rho is exactly q times the trace of rho; and every budget n on port i containing the embedded program satisfies q <= n, so q is the exact minimal budget. The comb is the fixed-slot normal form of a quantum query algorithm, so this classifies its query count and query mass exactly rather than bounding them.",
+  "novelty": "Upstream VCVio proves only the one-sided budget bound isQueryBound_toComp: the embedded comb program makes at most q calls of port i and none of any other. It never computes the query mass of the embedded program, never shows the budget q is attained or minimal, and never excludes a smaller budget. This bundle proves the mass is exactly q times the input trace against every lossless-step runtime, by exact mass accounting over the interleaved steps and calls, and derives minimality of q from the mass identity at a basis input. Delete the upstream bound and the exact mass identity and minimality remain: they are the sharp query-count boundary of the comb normal form itself.",
+  "prior_art": [
+    {
+      "reference": "VCVio upstream Quantum.Oracle.Comb: QuantumComb, QuantumComb.toComp, isQueryBound_toComp, interleaveCompLift, lossless_toComp (VCVio@27feb655)",
+      "relationship": "Closest prior work and the anchor: upstream embeds a q-query comb as a program and bounds its per-port budget by Pi.single i q. It does not compute the embedded program's query mass or prove the budget q minimal, which is the exact frontier proved here."
+    },
+    {
+      "reference": "VCVio upstream Quantum.Comp.QueryMass: QuantumRuntime.queryMass, queryMass_bind, queryMass_queryBind_self, queryMass_le_of_isQueryBoundAt (VCVio@27feb655)",
+      "relationship": "Mass recursion and the budget-to-mass bound used here. Upstream states no mass identity for comb programs and no minimal-budget classification."
+    },
+    {
+      "reference": "Closed pq-theory PR #2604 query-mass exact frontier: port partition, zero classification, finite budget support, sharp total bound (merged)",
+      "relationship": "Nearest credited neighbour, disclosed: it classifies query mass for general programs. It is not stated over QuantumComb.toComp and does not give the comb program's exact mass q times trace or minimality of the comb budget q."
+    },
+    {
+      "reference": "Open pq-theory PR #3012 exact quantum-comb ancilla-frame frontier and closed PR #2581 quantum-comb trace-loss exact frontier",
+      "relationship": "Comb neighbours, disclosed: ancilla framing and trace loss of comb runs. Neither computes the embedded program's query mass nor its minimal port budget."
+    },
+    {
+      "reference": "Credited qrom-compressed-database-size-support-exact (this account, pq-theory #2338) and merged t1-oracle-disagreement-classical-factor-two-exact-frontier (this account, pq-theory #2981)",
+      "relationship": "Different T1 families: compressed-oracle database size and oracle-disagreement weight. No comb embedding, query mass identity or budget minimality is shared."
+    }
+  ],
+  "research_direction": "T1 quantum query comb normal form: exact minimal port budget and exact total query mass",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Wave-2 Policy v7 pin VCVio@27feb655 predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "relationship": "Pinned declarations Quantum.QuantumComb.toComp, QuantumComb.isQueryBound_toComp and Quantum.QuantumRuntime.queryMass that the theorem is stated over and proved from.",
+        "title": "VCVio Quantum Oracle Comb and Comp QueryMass at 27feb655"
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-21: GitHub issue/PR search in MuncleUscles/pq-theory for toComp, interleaveComp, isQueryBound_toComp and comb query budget returned 0 hits; QuantumComb returned open #3012 ancilla-frame and closed #2581 trace-loss (both disclosed, different families); queryMass returned 0 and query mass returned merged #2604 general-program classification (disclosed). Local credited pq-theory slugs (405) and open PR titles (693) have no comb budget or comb mass entry. Bricks index check to be re-run before claiming."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-quantum-comb-exact-budget-mass-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-quantum-comb-exact-budget-mass-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact minimal budget and exact query mass q times trace for the pinned VCVio QuantumComb.toComp embedding, from upstream isQueryBound_toComp and queryMass recursion by exact mass accounting over the interleaved steps. Axioms propext/Classical.choice/Quot.sound only. Agent-assisted formalization."
+  },
+  "limitations": "Exact budget and mass of the embedded comb program against lossless-step runtimes: no converse embedding of arbitrary programs as combs, no hybrid or security bound, and no claim about combs whose query step loses trace, where the mass identity can drop below q times the trace."
+}
