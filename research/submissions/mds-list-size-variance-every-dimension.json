@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact variance of the Reed-Solomon list size of a uniform word in every dimension k, joint agreement law depending only on agreement size (formal)",
+  "claim": "Proves RSListVariance.result over pinned ArkLib (ReedSolomon.polynomialAgreementSet, polynomialOfCoeffs; no dependencies) for every finite field F (q = |F|), every injective domain Dom : Fin n -> F and every dimension k (messages Fin k -> F). For a received word r, L t r = #{msg : t <= |agreement set|} is the list size at threshold t, the same random variable as credited #2929. With V i = C(n,i)(q-1)^(n-i), J s i j = sum_{a <= min(i,j)} C(s,a)(q-1)^(s-a) C(n-s,i-a) C(n-s-(i-a),j-a)(q-2)^(n-s-(i-a)-(j-a)) and W s = number of nonzero messages whose polynomial vanishes at exactly s domain points, with the tails T t = sum_{i in [t,n]} V i and P s t = sum_{i,j in [t,n]} J s i j, it proves for every t: (1) the exact variance numerator q^n sum_r L_t(r)^2 - (sum_r L_t(r))^2 = q^n q^k (T t + sum_{s<k} W s P s t) - (q^k T t)^2, over the integers; (2) the second moment sum_r L_t^2 = q^k (T t + sum_{s<k} W s P s t) and the mean sum_r L_t = q^k T t; (3) the joint exact-agreement law: for ANY two messages, the number of r agreeing with them in exactly i and j positions equals J(s, i, j) where s is the number of domain points where the two polynomials agree, so it depends only on s; (4) the root bound W s = 0 for s >= k. Proof: the set of r with prescribed agreement sets (A, B) is a product set, nonempty iff A and B meet the pair agreement set E in the same subset and are disjoint off E; summing over such pairs by a = |A cap E| gives J. Translating the second message by the first maps the pair census onto the zero-set census of the difference, and the zero codeword gives the diagonal term since J(n, i, j) = [i = j] V i.",
+  "novelty": "Closes the named gap of credited #2929 (RS list size variance, dimension two only), whose limitations read: \"Dimension two only: for general k the pair census needs the full MDS weight distribution (pairs meeting in s = 0..k-1 positions), which is not claimed.\" New here: the general joint exact-agreement law J(s, i, j) for two codewords meeting in any number s of positions (#2929 proves only s in {0, 1}, with case-specific fiber counts), proved for every pair at once by a compatible-agreement-set decomposition; and the reduction of the ordered pair census to the zero-set census by translation, which gives the exact second moment and variance of the list size at every threshold for every k, every domain and every field. The variance needs only the k census numbers W 0..W k-1; the root bound shows no other s contributes. #1246 is a different random variable (support count of (k+1)-subsets at agreement k+1), not the list size at every threshold.",
+  "limitations": "The zero-set census W s is stated as a count (nonzero messages vanishing at exactly s domain points), not in closed form: the inclusion-exclusion formula W s = C(n,s) sum_j (-1)^j C(n-s,j)(q^(k-s-j)-1) (the MDS weight distribution, open PR #2248) is not formalized here, so plugging numbers in needs that census. Moments are over a uniform received word (all q^n words); no concentration, tail bound or worst-case list bound is claimed. The variance is stated cross-multiplied over the integers (divide by q^(2n) for Var L_t). Reed-Solomon only as stated; the proof uses the MDS property only through translation invariance and the root bound, but general linear MDS codes are not formalized.",
+  "research_direction": "Summit T5.2: Reed-Solomon list size distribution under random received words",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2929 (credited, TJC-66): RS list size variance under a uniform received word, dimension two",
+      "relationship": "Gap source. Same model and random variables (M, L via polynomialAgreementSet and polynomialOfCoeffs). Its pair census covers lines meeting in 0 or 1 points only; this record proves the joint law for every agreement size s and the variance for every k. Its fiber-count lemma pattern is reused for the two-codeword fiber; not a dependency."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2248 (open, gqzy1): Reed-Solomon weight distribution in every dimension, exact A_w probability law",
+      "relationship": "Open, not credited: gives the closed-form weight distribution, i.e. the census W s = A_{n-s}. This record does not depend on it and does not claim the weight distribution; it keeps W s as a count and is the moment/variance computation that the census feeds."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1246 (credited): Reed-Solomon proximity of a random centre via exact variance and a deep-hole density bound",
+      "relationship": "Variance of the number of (k+1)-subsets admitting a degree-<k fit (agreement k+1 only), a support count explicitly distinct from the decoder list size. This record computes the variance of the list size L_t itself at every threshold t."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2207 (credited, Lachesis44): minimum-weight classification of Reed-Solomon codes",
+      "relationship": "Classifies only the minimum weight; higher weights are not determined. Here only the root bound (fewer than k zeros) is needed, proved directly."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "From #2929's limitation. A scout checked the closed formula against brute force over F_5 and F_7 ((q,n,k) = (5,4,2), (5,4,3), (5,5,3), (7,4,3)) at every threshold; the Lean proof (compatible agreement-set sum, translation to the zero-set census) was then written directly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mds-list-size-variance-every-dimension.json",
+    "reproduce": "Run pnp check research/submissions/mds-list-size-variance-every-dimension.json --lean (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ReedSolomon.Agreement and Mathlib.Tactic; no dependencies). Locally: pinned image open-math-pq-theory-v7@f6831fe2; #print axioms RSListVariance.result gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Designed and proved the compatible agreement-set decomposition (compat_iff, prodE, count_split, count_inner, sum_compat), the general joint law (pair_count), the translation to the zero-set census (diff_sum, zero_split, Jv_full), the root bound (Wcount_eq_zero_of_le) and the moment and variance assembly (cross_moment, second_moment, RSListVariance.result). Work done by an AI coding agent (Claude, Anthropic) operated by the account holder."
+  }
+}
