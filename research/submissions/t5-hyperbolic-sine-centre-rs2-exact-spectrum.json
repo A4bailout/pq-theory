@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: hyperbolic-sine centre x/(x^2-1) vs RS(n,2) exact agreement spectrum, all characteristics (formal)",
+  "claim": "For every finite field F with q = |F|, Contribution.result gives the complete agreement spectrum of the dimension-2 Reed-Solomon code RS(n,2) of affine lines u+v*x on the domain E = {x : x*x != 1} of size n = q-s, where s = #{a : a^2 = 1} in {1,2} counts the poles +-1 in F (coalescing in characteristic 2), against the hyperbolic-sine centre x |-> x/(x*x-1), with no characteristic or field-size restriction. The Lean statement is fully inlined (no local definitions in the statement): it quantifies over the domain E, the agreement-count function f defined by f(u,v) = #{x in E : u+v*x = x/(x*x-1)}, over q = |F|, n = |E|, and over the single correction k = 3*b+2*c built from b = #{a in E : a*a+1 = 0} and c = #{a in E : a = 0 or a*a+3 = 0}. Every line agrees with the centre in at most 3 positions. The numbers N3, N2, N1, N0 of lines at agreements 3, 2, 1, 0 satisfy exactly 6*N3 + 4*n = n*n + 1 + k, 2*N2 + 1 + k = 3*n, 2*N1 + n*n + 2*n = 2*n*q + 1 + k and 6*N0 + 6*n*q + 1 + k = 6*q*q + 2*n*n + n. The proof bounds agreement by the roots of the cubic v*X^3 + u*X^2 - (v+1)*X - u and determines the spectrum from the first three factorial moments: a line through two centre points is unique, and three distinct centre points x, y, z are collinear exactly when x*y*z = -(x+y+z). For an ordered pair of distinct domain points the third collinear point is forced to be -(x+y)/(x*y+1), which always lies back in E because its pole norm factors as -(x^2-1)(y^2-1); the three degeneracy loci x*y = -1, y*(x^2+1) = -2*x and x*(y^2+1) = -2*y are pairwise disjoint and contribute exactly the correction k = 3*b+2*c, where b counts the square roots of -1 inside E and c counts a = 0 and the square roots of -3 inside E.",
+  "novelty": "Summit T5 Reed-Solomon proximity: exact list sizes at every agreement level for a concrete centre against RS(n,2) with n = q-s, rather than a generic bound. The quantitative obstacle is the top level, one past the dimension: the list is governed by collinear triples of centre points, and for this hyperbolic-sine centre the poles +-1 always lie in F (coalescing in characteristic 2, unlike the sine centre whose poles need sqrt(-1) in F), the collinearity condition is x*y*z = -(x+y+z), and the triple count is governed by the domain size n = q-s together with the correction k = 3*b+2*c, where b = #{a in E : a^2+1 = 0} and c = #{a in E : a = 0 or a^2+3 = 0} come from the forced-third-point map a |-> -2*a/(a^2+1) and the antipodal locus x*y = -1. That single correction k propagates through all four spectrum levels, and the census is characteristic-free once n and k are carried as parameters, including characteristic 2 where the two poles coalesce at a = 1. Swept 2026-12-21: 673 research-branch submission slugs and 673 artifact slugs, the credited-slug index, the bricks index, and GitHub PR title search for hyperbolic-sine / sinh / tanh centre (no hyperbolic-sine-centre spectrum); nearest records are the credited sine-centre spectrum, the open cyclotomic-centre spectrum, and the credited two-pole centre spectrum, none of which gives this four-level census.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2741 (merged, credited 475), sine centre x/(x^2+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Nearest neighbour: poles at the square roots of -1 (absent when -1 is a non-residue), collinearity x*y*z = x+y+z, correction from a^2 = 1 and a = 0 or a^2 = 3. Here the poles are +-1, always in F and coalescing in characteristic 2, collinearity is x*y*z = -(x+y+z), the forced third point is -(x+y)/(x*y+1), and the correction is k = 3*b+2*c with b counting a^2+1 = 0 and c counting a = 0 or a^2+3 = 0 inside E, a different centre, domain and correction term."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2939 (merged, credited 900), cyclotomic centre x/(x^2+x+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Poles at the primitive cube roots of unity, collinearity x*y*z = x+y+z+1, correction from a^2 = 1 and a^3 = 3*a+1. Here the poles are +-1, collinearity is x*y*z = -(x+y+z) with no constant term, and the degeneracy loci are x*y = -1 and y*(x^2+1) = -2*x rather than the cyclotomic loci."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2608 (merged), cosine centre (1-x^2)/(1+x^2) vs RS(q,2) exact agreement frontier",
+      "relationship": "Complementary centre (1-x^2)/(1+x^2) only in the pole-free regime q = 3 mod 4, giving an agreement-3 classification via the Vieta resonance u*v+v*w+w*u = 1, not a census. Here the centre is x/(x^2-1) over every finite field including split-pole and characteristic 2 regimes, and all four levels N0..N3 are given in closed form in q, n, k."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2698 (merged, credited 900), t5-two-pole-centre-rs2-exact-spectrum",
+      "relationship": "Two simple poles at 0 and 1 for x^-1+(x-1)^-1 on F\\{0,1}, collinearity (1-x^-1)*(1-y^-1)*(1-z^-1) = -1 with square- and cube-root corrections. The hyperbolic-sine centre is regular at 0, its poles are +-1, its domain size n = q-s depends only on the pole count s in {1,2}, and collinearity is x*y*z = -(x+y+z) with correction k = 3*b+2*c."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2298 (merged, credited 150), t5-inverse-plus-inverse-square centre x^-1+x^-2 vs RS(q-1,2) exact spectrum",
+      "relationship": "Double pole at 0 on F\\{0} with a reciprocal-sum collinearity condition and characteristic 2/3 corrections. The hyperbolic-sine centre has no pole at 0, poles at +-1, and degeneracy loci x*y = -1 and y*(x^2+1) = -2*x rather than reciprocal degeneracies."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2482 (closed, merit-rejected), square-plus-inverse centre x^2+x^-1 vs RS(q-1,2) exact agreement spectrum",
+      "relationship": "Laurent centre with a quadratic part and one pole at 0, collinearity x*y*z = -1 governed by cube roots of -1. The hyperbolic-sine centre has no polynomial part, no pole at 0, collinearity x*y*z = -(x+y+z), and corrections from a^2+1 = 0 and a^2+3 = 0 instead of cube roots of -1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1602 (closed, unmerged), Cauchy pole-spike centre 1/(x^2+1) vs RS(q,2), q = 1 mod 4",
+      "relationship": "Reciprocal-quadratic centre 1/(x^2+1) on the full domain including its poles (spike convention), only in the regime q = 1 mod 4, giving an agreement cap and a four-agreement classification, not a spectrum. Here the centre is x/(x^2-1) on the punctured domain {x : x*x != 1} in every characteristic, with the exact four-level census in q, n, k."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3045 (open), split-Cauchy centre 1/(x^2-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Same punctured domain {x : x^2 != 1} but the reciprocal centre 1/(x^2-1), collinearity x*y+x*z+y*z+1 = 0, correction from cube roots of unity. Here the centre is x/(x^2-1), regular and zero at 0, collinearity is x*y*z = -(x+y+z), the forced third point is -(x+y)/(x*y+1), and the correction is k = 3*b+2*c from a^2+1 = 0 and a = 0 or a^2+3 = 0; a different centre, identity and census."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(n,2)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 instance on the domain {x : x^2 != 1} is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Centre-spectrum records on this track (inverse, inverse-plus-inverse-square, two-pole, sine and cyclotomic centres) plus the hyperbolic-sine collinearity identity: three distinct points of x/(x^2-1) are collinear exactly when x*y*z = -(x+y+z), and the forced third point -(x+y)/(x*y+1) always lies back in the domain since its pole norm factors as -(x^2-1)(y^2-1), so the factorial-moment census closes with the single correction k = 3*b+2*c."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-hyperbolic-sine-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the hyperbolic-sine-centre agreement-spectrum proof: cubic agreement cap, unique line through two centre points, collinearity criterion x*y*z = -(x+y+z), forced third point -(x+y)/(x*y+1) staying in the domain via the -(x^2-1)(y^2-1) pole-norm factorisation, three pairwise disjoint degeneracy loci giving the k = 3*b+2*c correction with b counting a^2+1 = 0 and c counting a = 0 or a^2+3 = 0 inside the domain, and the exact four-level spectrum in every characteristic; verified locally with exact axioms."
+  },
+  "limitations": "The dimension is exactly 2 and the domain is exactly {x : x*x != 1} of size n = q-s; the spectrum is stated through n and the single correction k = 3*b+2*c rather than split into closed forms by the splitting of a^2+1 = 0 and a^2+3 = 0 and characteristic. This is an exact centre spectrum at agreement at most 3; it makes no Johnson-regime, capacity, or general list-decoding claim, and it does not treat the sine, cyclotomic or cosine centres or higher dimensions."
+}
