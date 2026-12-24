@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The ternary repetition witness shows #2834's two distance conditions cannot both be dropped for the exact MCA hyperplane-cover conclusion",
+  "claim": "McaHyperplaneCoverDistanceNecessity.mca_hyperplane_cover_distance_necessity gives a concrete witness in the ArkLib/ETHPQ MCA setting. Let C be the length-3 repetition ModuleCode over ZMod 3 (constant words), let G be the identity Generator on S = Fin 2 -> ZMod 3 (L = 2), let delta = 1/3 so r = floor(delta * 3) = 1 and a = 1. Then DeterminedByAgreement C 1 holds and the two distance hypotheses of MaximumCover.exact_cover (#2834) both fail: 1 + 2*1 + 1 <= 3 is false and 1 + (2+1)*1 <= 3 is false. For the explicit input family U with columns (0,0),(0,1),(1,0) (U 0 = (0,0,1), U 1 = (0,1,0)), the exact-cover conclusion of #2834 fails: there are no two nonzero linear forms v0,v1 : Fin 2 -> ZMod 3 such that every seed x with IsMCA G C x U (1/3) lies on ker(v0) union ker(v1). The proof checks the real ArkLib IsMCA witness (a size-2 agreement set where the combined word is constant but some input is not) and a finite cover argument on the seven bad seeds.",
+  "novelty": "Credited #2834 (mca-hyperplane-cover) proves the exact hyperplane-cover/MCA conclusion under the two integer distance conditions a + 2*r + 1 <= n and a + (L+1)*r <= n and states, as a prose limitation only, the ternary length-3 repetition example with r=1, L=2 and columns (0,0),(0,1),(1,0) where seven of nine coefficient vectors are bad while two hyperplanes cover at most five. This record closes that named limitation by formalizing that exact witness against the pinned ArkLib definitions (Generator, ModuleCode, DeterminedByAgreement, IsMCA) and showing the #2834 cover conclusion fails while hδ, hr, and DeterminedByAgreement hold. It is a necessity/counterexample witness for the distance conditions, not a port of #2834's proof.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2834",
+      "relationship": "Credited result whose small-radius hyperplane-cover conclusion is witnessed here as not droppable in its distance conditions; #2834 names this ternary repetition case only as a prose limitation, which this record formalizes under the real IsMCA definition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2714",
+      "relationship": "One-form zero-evading/threshold context used by #2834; this record addresses the converse necessity of #2834's two distance conditions rather than a one-form bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2550",
+      "relationship": "Affine-line information-set lower bound in the same MCA setting; orthogonal to the necessity of #2834's distance conditions."
+    }
+  ],
+  "research_direction": "T5 • MCA/proximity-generator exactness: necessity of the distance conditions in #2834's small-radius hyperplane cover.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2834",
+        "title": "Exact small-radius MCA via hyperplane covers",
+        "authors": [
+          "kakolibissas03-sys"
+        ],
+        "relationship": "Source of the named prose counterexample and of the exact cover conclusion whose distance conditions are shown necessary here.",
+        "priority_evidence": "Credited pq-theory record/artifact mca-hyperplane-cover (#2834), inspected 2026-12-21."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+        "title": "ArkLib proximity-generator basic definitions",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned definitions of Generator and IsMCA used by the witness; the bad-seed computation was checked against this definition (combination constant on a large agreement set while some input is not projectable).",
+        "priority_evidence": "ArkLib commit 08dd9464 pinned by the pq-theory verifier."
+      }
+    ],
+    "discovery_basis": "Inspected #2834's artifact/limitations and recomputed the named example under the pinned ArkLib IsMCA definition with a small Python check; also exhaustively checked the scout's L=3,n=4 (ha holds, hb fails) and algebraically checked the L=1 (ha fails, hb holds) separation candidates under real IsMCA."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mca-hyperplane-cover-distance-necessity.json",
+    "reproduce": "Run the pinned pq-theory full-Lean verifier on the bundle (or factory/probe-item.sh pq-theory mca-hyperplane-cover-distance-necessity). The selected theorem is McaHyperplaneCoverDistanceNecessity.mca_hyperplane_cover_distance_necessity."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-5.4",
+      "harness": "opencode"
+    },
+    "contributions": "Formalized #2834's named ternary repetition counterexample against the pinned ArkLib IsMCA/Generator/ModuleCode/DeterminedByAgreement definitions in Lean, proved the seven bad seeds and the no-two-lines cover failure, and checked the proposed separation witnesses under the real IsMCA definition."
+  },
+  "limitations": "This is a concrete necessity witness (both distance conditions fail in the example) formalizing #2834's named prose case; it does not give a general necessary-and-sufficient condition. The scout's two separation examples were rechecked under the real ArkLib IsMCA definition: the L=1 (ha fails, hb holds) shape is algebraically impossible for a cover-conclusion counterexample because hb∧¬ha forces L<=1 and for L=1 every nonzero seed is not MCA-bad (a unit-scaled input cannot be constant on a witness set while the input is not), so only the zero seed can be bad and it is always covered; an exhaustive search over all U for L=3,n=4,a=1,r=1 (ha holds, hb fails) found no real-IsMCA cover failure. No larger-radius or general separation theorem is claimed."
+}
