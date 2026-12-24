@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "contributions": "Chose this family after credited/bricks/open-merged and closed-face collision scans on 2026-12-23, wrote the proof and packaged the submission as a cap-full reserve (no PR opened, nothing signed).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xE45819947B9888B023696C915321B9370bc695e2"
+  },
+  "claim": "Lean 4.36 formalization for the pinned ArkLib folding layer (ArkLib 08dd9464, ReedSolomon.foldPolynomials / ReedSolomon.foldWords, MutualCorrelatedAgreement.AffineCombiner.Folding). For every field F, finite domain embedding domain : iota -> F, round count r, parameters c : Fin r -> F x F x F and family P : Fin (2^r) -> F[X]: (1) eval transport: (foldPolynomials r c P).eval (domain i) = foldWords domain r c (fun k j => (P k).eval (domain j)) i for every i; (2) degree bound: if every (P k).degree <= d then (foldPolynomials r c P).degree <= d + r; (3) map transport: for every ring hom phi : F ->+* K, (foldPolynomials r c P).map phi = foldPolynomials r (fun j => (phi (c j).1, phi (c j).2.1, phi (c j).2.2)) (fun k => (P k).map phi). Root statement references only the pinned foldPolynomials/foldWords declarations (no candidate-defined defs or match in the statement).",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-arklib-folding-eval-degree-map-transport-exact.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/t5-arklib-folding-eval-degree-map-transport-exact.json; local lean --trust=0 on an exact-signature stub of the pinned declarations with the artifact source, axioms propext/Classical.choice/Quot.sound"
+  },
+  "kind": "lemma",
+  "limitations": "The theorem characterizes the pinned foldPolynomials/foldWords pair only. It does not assert any MCA/FRI soundness bound, list-decoding radius, or that a concrete protocol's folding step is secure; the bad-round error analysis remains upstream's.",
+  "novelty": "Upstream Folding.lean proves only foldRows_zero/succ recursion equations and bad-round / foldingMcaError bounds; it states no eval transport, no fold degree bound and no map commutation. Credited fold-family records (17 of 353 credited slugs scanned 2026-12-23) are FRI/coset/basefold faces, none on this declaration surface; bricks (741 indexed, live) match foldWords/foldPolynomials/foldRows 0 times; GitHub PR search in MuncleUscles/pq-theory for the three quoted declaration names returns 0 each. The CompPoly FoldingComputable toPoly transport and the Basic.lean affineMultiplier eval/degree/map lemmas are disclosed as foundation, not as this statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean",
+      "relationship": "Pinned upstream module defining foldRows/foldRoundWords/foldRoundPolynomials/foldWords/foldPolynomials with only recursion equations and bad-round/foldingMcaError bounds; the eval transport, degree bound and map commutation proved here are absent upstream."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Basic.lean",
+      "relationship": "Pinned foundation lemmas eval_affineMultiplier / degree_affineMultiplier_le / map_affineMultiplier for a single affine multiplier; disclosed as groundwork, they do not state the r-round fold transport."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Reserve refill 2026-12-23 (cap full, package only): screened Wave 2 T1/T5 milestone-adjacent declaration surfaces at ArkLib pin 08dd9464 against credited slugs (353; 17 fold-family all FRI/coset/basefold), live bricks (741 indexed; foldWords/foldPolynomials/foldRows 0 matches) and quoted PR searches (0 each); avoided Affine/interleaved-cardinality/Database-endpoint/textbook-core closed faces. Proof verified locally by lean --trust=0 rc0 on an exact-signature stub replicating the pinned definitions, axioms propext/Classical.choice/Quot.sound.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "priority_evidence": "Pinned upstream code predates this submission; the frontier proved here is original to this record.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean",
+        "relationship": "Pinned ReedSolomon.foldPolynomials and ReedSolomon.foldWords declarations imported and proved over directly; no transcription.",
+        "title": "Pinned ArkLib folding declarations foldPolynomials/foldWords (T5 territory)"
+      }
+    ]
+  },
+  "research_direction": "Wave 2 T5 folding milestone territory: exact eval/degree/map transport frontier of the pinned ArkLib affine-combiner folding layer.",
+  "schema_version": 3,
+  "title": "Summit T5: ArkLib ReedSolomon folding transport - eval equals foldWords, degree grows by rounds, ring-hom map commutes (formal)"
+}
