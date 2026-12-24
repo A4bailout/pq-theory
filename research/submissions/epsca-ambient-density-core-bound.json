@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact ambient-density core bound for epsCa - ceil((q-1)G/(N-1))/q below covering radius, sharpening pinned DG25 bound (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps and correlated agreement bounds): for a linear code C of length n>=1 over a finite field F, q=|F|, radius delta, G the number of ambient words within relative distance delta of C and N=q^n the ambient size, the pinned ArkLib@08dd9464 bound CodingTheory.linear_close_probability_le_epsCa (DG25 Theorem 2.5) gives epsCa C delta delta >= ((q-1)/q)*(G/N) below the covering radius. This theorem sharpens it to the exact integer bound epsCa C delta delta >= ceil((q-1)G/(N-1))/q whenever some ambient word is not delta-close to C; since G>=1 (the zero word is always close), the new right-hand side is numerically strictly larger than the pinned ((q-1)/q)*(G/N) for every linear code and radius. The mechanism is the pinned double count with its one wasted term removed: lines through a fixed non-close origin z in direction d contain good points only at nonzero scalars, the counts over all directions sum to (q-1)G, and the zero direction contributes exactly 0, so averaging over the N-1 nonzero directions (not all N) gives a direction whose line has at least ceil((q-1)G/(N-1)) good points; that line is not jointly close since its origin is not close, so it prices epsCa. This is the single-conjunct core-bound form of the same result previously packaged with five further conjuncts in closed PR #3204, whose hosted verification was stopped before merit because the canonical theorem+definitions rendering exceeded the 32,768B pilot limit (epsCa and the close-word filter repeated across conjuncts); here epsCa and the filter each occur once. The root statement references only pinned ArkLib baseline declarations (epsCa, relDistFromCode, LinearCode), with no custom definitions, no candidate-defined instances, and no match or if-let.",
+  "novelty": "New exact form of the pinned ambient-density lower bound for correlated agreement: upstream linear_close_probability_le_epsCa averages line good-point counts over all N ambient directions, but the zero direction through a non-close origin contributes exactly zero good points, so the average over the N-1 nonzero directions is strictly larger and integrality of the line count gives ceil((q-1)G/(N-1))/q in place of ((q-1)/q)*(G/N). This theorem proves that bound below the covering radius as a single core conjunct. It is a compressed reopening of our own closed PR #3204 (same core bound, previously packaged with strictness/attainment/necessity conjuncts; verification stopped on canonical statement size before any merit judgement, 0 penalty), not a new claim over other prior work and not a duplicate of any credited or open result. Closest prior work is distinguished in prior_art: the upstream DG25 bound itself, caError quantization, and the information-set MCA lower bound price different quantities or use the weaker N-direction average; none states the N-1 exact integer bound.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory.linear_close_probability_le_epsCa (DG25 Theorem 2.5): below the covering radius, ((q-1)/q)*Pr[u close to C] <= epsCa C delta delta",
+      "relationship": "Upstream bound sharpened here: its double count averages over all N directions including the zero direction, which contributes 0 good points through a non-close origin. Averaging over the N-1 nonzero directions and using integrality gives ceil((q-1)G/(N-1))/q, numerically strictly larger for every linear code and radius (G>=1)."
+    },
+    {
+      "reference": "pq-theory closed PR #3204 (our own): exact ambient-density frontier for epsCa, ceil((q-1)G/(N-1))/q below covering radius, six-conjunct packaging",
+      "relationship": "Same core bound, compressed reopening: #3204 packaged this bound with strictness, zero-code attainment and whole-space necessity conjuncts, repeating epsCa/filter across conjuncts, and hosted verification stopped before merit because the canonical theorem+definitions rendering exceeded 32,768B (0 penalty, proactively closed). This submission states only the core bound as a single conjunct (epsCa and the close-word filter once each) so the canonical rendering is far below the limit; no merit verdict was ever reached on #3204."
+    },
+    {
+      "reference": "pq-theory closed PR #2438: exact quantization and saturation frontier of pinned ArkLib caError",
+      "relationship": "Prices caError quantization (zero or at least 1/|S|) and saturation. This result is a lower bound on epsCa in terms of the ambient close-word count G with the exact N-1 denominator and ceiling; no quantization statement is made."
+    },
+    {
+      "reference": "pq-theory merged PR #2550: linear MCA information-set exact frontier (mcaError >= min(min(m+1,d-1),|F|)/|F|)",
+      "relationship": "Lower-bounds affine-line MCA error by planting bad seeds on an information-set complement. Here the quantity is epsCa (correlated agreement) lower-bounded by ambient close-word density via direction averaging through a non-close origin; different error, mechanism and exact constants."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGap.epsCa_eq: epsCa as supremum over stacks of the close-combination probability, zero on jointly close stacks",
+      "relationship": "Definitional unfolding used to price the exhibited non-joint line; the ambient-density bound itself is not stated upstream."
+    }
+  ],
+  "research_direction": "Summit T5 correlated-agreement ambient-density lower bound exact integer core bound below covering radius",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned ArkLib CapacityBounds/Sampling proof of linear_close_probability_le_epsCa: it sums line good-point counts over all ambient directions d to (q-1)G and averages over N=q^n directions, but the d=0 line through the fixed non-close origin z has count 0, so the average over the N-1 nonzero directions is exact and integrality gives the ceiling. First packaged as our PR #3204 with six conjuncts; hosted verification stopped 2026-12-25 on canonical theorem+definitions size >32,768B before merit (0 penalty), PR proactively closed; this is the single-conjunct core-bound compression (epsCa/filter once each; pp.all statement rendering measured 9,529B vs 42,362B for the six-conjunct form). Prior-art recheck 2026-12-25: credited ledger and 6e34 bricks grep for linear_close_probability/ambient/epsCa give 0; GitHub pq-theory search for linear_close_probability gives 0 and epsCa ambient gives only our closed #3204; neighbours distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/epsca-ambient-density-core-bound.json",
+    "reproduce": "Check Contribution.epsCa_ambient_density_core_bound in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally against ArkLib@08dd9464 CapacityBounds.Sampling module and its pinned dependency closure compiled from the pinned commits (lean --trust=0 exit 0), assembled form included; #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide, bv_decide or decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the wasted zero-direction term in the pinned DG25 ambient-density double count, derived the exact ceil((q-1)G/(N-1))/q bound, formalised it in Lean, and compressed the statement to the single core conjunct after the six-conjunct packaging exceeded the canonical statement-size pilot limit."
+  },
+  "limitations": "Lower bound only, for affine-line epsCa of linear codes below the covering radius; it does not determine epsCa exactly in general. The statement is the single core bound: strictness over the pinned bound is the elementary numerical comparison noted in the claim (G>=1), and attainment/necessity endpoints from the earlier packaging are not restated, to keep the canonical statement rendering far below the 32,768B pilot limit."
+}
