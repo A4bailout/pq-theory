@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 radius-three list of RS[q,q-5] in characteristics 2 and 3: exact for every word of degree ≤ q-3 (#2069 open), packing bound q/3 attained in char 3",
+  "claim": "Selected theorem RSq5.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). Setting of credited #2069: F a finite field with q = n + 6 elements, the code RS[q, q-5] = polynomials of degree at most n on all of F, and L(w) the number of codewords agreeing with the received word w in at least q-3 points (radius 3). Let c, a, b be the coefficients of w at degrees q-3, q-4, q-5. (1) Every characteristic: if deg w ≤ q-4, then L = 1 when w is a codeword, else 0. (2) Characteristic 2, deg w = q-3: 6L = 2(q-1)[q ≡ 1 mod 3] if b = 0, and 6L = q - 2 - 2[q ≡ 1 mod 3] if b ≠ 0. (3) Characteristic 3, deg w = q-3: 6L = q - 3 if a ≠ 0; L = 0 if a = b = 0; 6L = q(1 + χ(cb)) if a = 0 and b ≠ 0, with χ the quadratic character. (4) Characteristic 3: 3L ≤ q for every word of degree at most q-3, with equality for X^(q-3) + X^(q-5). So the boundary packing bound 3L ≤ q of credited #1496 is attained exactly, which #2069's maximum (q-1)/3 does not reach in other characteristics. With #2069 the radius-three list of every word of degree at most q-3 is now exact over every finite field.",
+  "novelty": "#2069 needs characteristic other than 2 and 3 in both its reduction and its count. #1538's reduction uses the second power sum, which carries no information in characteristic 2. #2069's conic count x^2 + xy + y^2 = D degenerates when 3 = 0. Here the reduction is made characteristic-free with elementary symmetric functions: the list is in bijection with 3-subsets s of F with e1(s) = a/c and e2(s) = (a/c)^2 - b/c. In characteristic 2 the translation x -> x + a/c moves the sum to 0 and the pair sum to b/c, and #2832's exact cubic count applies. So only b = 0 matters, and the answer depends on q mod 3 through cube roots of unity. This differs from #2069's formula: q - 2 - 2[q ≡ 1 mod 3] instead of q - χ(-3) - 6. In characteristic 3 the ordered triples (x, x - d, a - 2x + d) have pair sum a(2x - d) - d^2, because x^2 + xy + y^2 = (x - y)^2. Distinctness is d ∉ {0, a, -a}. For a ≠ 0 every admissible d gives one x, so 6L = q - 3 independently of b. For a = 0 the pair sum is -d^2 with x free, so 6L = q·#{d ≠ 0 : d^2 = b/c}. This reaches q/3, the packing maximum.",
+  "limitations": "Full-length RS[q, q-5] (all of F as domain) and radius 3 only. Words of degree q-2 or q-1, other radii, other dimensions and punctured domains are not treated, as in #2069. The characteristic-2 formula is stated with q mod 3. That q ≡ 1 mod 3 exactly when q is an even power of 2 is standard and not formalized. No list maximum is stated for characteristic 2. #1538's reduction, #2832's characteristic-2 triple count and #2069's word normalization are copied and adapted (cited), not imported. No correlated-agreement or proximity-gap statement is claimed.",
+  "research_direction": "Summit T5.2 exact list sizes of high-rate Reed-Solomon codes at small radius",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2069 (credited)",
+      "relationship": "Same quantity for characteristic other than 2 and 3, which it explicitly excludes. This record covers characteristics 2 and 3 and finds different closed forms. In characteristic 3, the maximum q/3 exceeds #2069's (q-1)/3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1538 (credited)",
+      "relationship": "Omitted-triple reduction via power sums (needs 2 ≠ 0). Adapted here to elementary symmetric functions so that it holds in every characteristic."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2832 (credited)",
+      "relationship": "Exact count of 3-subsets of a characteristic-2 field with prescribed sum and pair sum (its k = 1 case), reused for the characteristic-2 list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1496 (credited)",
+      "relationship": "Boundary packing bound 3L ≤ q, shown here to be attained in characteristic 3."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2069",
+        "title": "Exact radius-three list of full-length RS[q,q-5] for every word of degree at most q-3",
+        "authors": [
+          "PR 2069 contributors"
+        ],
+        "relationship": "Problem setting and the excluded characteristics 2 and 3, which this record answers.",
+        "priority_evidence": "Credited earlier record on the research branch."
+      }
+    ],
+    "discovery_basis": "Brute force over GF(8) and GF(9) of all codewords of degree ≤ n for every normalized word confirmed the lists: GF(8) gives 1 if b ≠ 0 and 0 if b = 0. GF(9) gives 1 if a ≠ 0, 3 if a = 0 and b is a nonzero square, and 0 otherwise. The closed forms then follow from the characteristic-free triple reduction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-q5-radius-three-char23.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-q5-radius-three-char23.json --lean, or submit a claim for hosted Lean. Selected theorem: RSq5.result (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Made the omitted-triple reduction characteristic-free, derived and proved the characteristic-2 and characteristic-3 closed forms, and the attained maximum q/3 in characteristic 3. Formalized everything in Lean over Mathlib. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
