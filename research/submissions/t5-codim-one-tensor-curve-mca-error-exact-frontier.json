@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: codimension-one tensor-curve MCA error exact frontier - product saturation scale (formal)",
+  "claim": "For the pinned ArkLib@08dd9464 tensor product of two univariate-powers (curve) generators TensorGenerator_Explicit (univariatePowersGenerator F ell) (univariatePowersGenerator F m) - the two-seed polynomial/tensor generator of BCGM25 whose MCA error upstream bounds by adding the factor errors - and every codimension-one code C = ker phi for a nonzero linear functional phi on words over a finite field F with q = |F|: the mutual correlated agreement error mcaError is exactly (min(ell,q)*q + min(m,q)*(q-min(ell,q)))/q^2 = 1 - (1-min(ell,q)/q)(1-min(m,q)/q) for every radius delta >= 0, and exactly 0 for delta < 0. Upper bound: a bad seed (x,y) forces the bivariate syndrome polynomial sum_{i,j} phi(U_{i,j}) X^i Y^j to vanish at (x,y) while some coefficient is nonzero (a witness row outside the projected code forces every phi-coordinate outside the agreement set to vanish, so the combined word has syndrome zero); a nonzero bidegree-(ell,m) polynomial has at most min(ell,q)*q + min(m,q)*(q-min(ell,q)) zeros, since at most min(m,q) values of y kill the x-polynomial identically (a nonzero row polynomial of degree at most m) and every other y admits at most min(ell,q) roots in x. Lower bound: the coefficient array of a product A(X)B(Y) of root polynomials over subsets of sizes min(ell,q) and min(m,q), scaled into a word of syndrome 1, is bad exactly on the union of the two root strips with full agreement set. Hence the tensor-curve MCA error of a codimension-one code is radius-independent on delta>=0 and saturates multiplicatively in the two curve degrees, reaching 1 iff ell>=q or m>=q.",
+  "novelty": "Three-gate check 2026-12-20: pq-theory research checkout (556 artifact slugs) contains no tensor-curve or codimension-one tensor MCA result (tensor slugs are RS multilinear batching thresholds and Johnson tensor MCA for Reed-Solomon words; the only codim slug is the univariate curve value min(ell,q)/q, PR #2874 credited 150); GitHub issue/PR search in MuncleUscles/pq-theory for 'TensorGenerator_Explicit', 'tensor curve mcaError', 'TensorGenerator codimension', 'bivariate mcaError exact' returns 0 each. Upstream ArkLib bounds tensor-generator MCA error by the sum of factor errors (isMCAGenerator_tensorGenerator and the tight variant) and curve MCA for subspace-design/FRS/UM codes; none determines the exact value for any code family under a tensor generator. Here the exact value is the multiplicative saturation scale 1-(1-min(ell,q)/q)(1-min(m,q)/q), strictly below the sum-of-factors bound min(ell,q)/q+min(m,q)/q whenever both degrees are positive and below q, with the bivariate zero-count bound attained by a product polynomial. Rescan 2026-12-21: slug files 404 on research, open tensor hits are RS batching/tensor-code/T1, codim hit #3047 is RS list size, bivariate 0 - no same result.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2874 codimension-one code curve MCA error exact frontier (credited 150)",
+      "relationship": "Univariate curve generator, exact value min(ell,q)/q linear in one degree; here the tensor product of two curve generators with two independent seeds, exact value the multiplicative saturation scale in both degrees, via a bivariate syndrome zero count"
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ProximityGenerator/TensorGenerator.lean: TensorMCA.isMCAGenerator_tensorGenerator, LinearTransformations.isMCAGenerator_tensorGenerator_tight (BCGM25 Lemma 4.4)",
+      "relationship": "Upstream upper bounds tensor MCA error by the sum of the two factor errors for arbitrary module codes; here the exact value on codimension-one codes, showing the sum bound is not tight for this family and quantifying the gap as the product term min(ell,q)min(m,q)/q^2"
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited rs-tensor-batching-exact-threshold and rs-johnson-tensor-mutual-correlated-agreement",
+      "relationship": "Multilinear (affine-line tensor) batching of Reed-Solomon words: close-seed thresholds and Johnson-regime MCA for RS codes; here tensor of two univariate-powers curve generators (bidegree (ell,m) syndrome polynomial) and codimension-one codes, exact mcaError value at every radius delta>=0"
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2230 multilinear MCA error exact frontier (closed)",
+      "relationship": "Vanishing iff and lower bound 1-(1-1/q)^t for arbitrary non-top codes under the multilinear generator; no exact value for any code family and a different generator (squarefree monomials, not bidegree curve tensor)"
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2229/#2290 curve MCA frontiers (closed)",
+      "relationship": "Vanishing criteria, 1/q lower bound, degree monotonicity and zero-code line value for the univariate curve generator; no tensor generator and no exact value for a nondegenerate code family"
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #3047 codimension-one Reed-Solomon list size exact frontier",
+      "relationship": "List size within distance one for a codimension-one RS code; here MCA error of a general codimension-one code under the tensor-curve generator at every radius, no list-size claim"
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity / BCGM25 polynomial-generator MCA: exact tensor-curve saturation scale on codimension-one codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate check 2026-12-20: pq-theory research checkout (556 artifact slugs) contains no tensor-curve or codimension-one tensor MCA result (tensor slugs are RS multilinear batching thresholds and Johnson tensor MCA for Reed-Solomon words; the only codim slug is the univariate curve value min(ell,q)/q, PR #2874 credited 150); GitHub issue/PR search in MuncleUscles/pq-theory for 'TensorGenerator_Explicit', 'tensor curve mcaError', 'TensorGenerator codimension', 'bivariate mcaError exact' returns 0 each. Upstream ArkLib bounds tensor-generator MCA error by the sum of factor errors (isMCAGenerator_tensorGenerator and the tight variant) and curve MCA for subspace-design/FRS/UM codes; none determines the exact value for any code family under a tensor generator. Here the exact value is the multiplicative saturation scale 1-(1-min(ell,q)/q)(1-min(m,q)/q), strictly below the sum-of-factors bound"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-codim-one-tensor-curve-mca-error-exact-frontier.json",
+    "reproduce": "Run open-agent check research/submissions/t5-codim-one-tensor-curve-mca-error-exact-frontier.json --lean with pinned tools."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x91Dc5bd69a5D6b2A8Da7a7E2964Da7929c405029",
+    "contributions": "For the pinned ArkLib@08dd9464 tensor product of two univariate-powers (curve) generators TensorGenerator_Explicit (univariatePowersGenerator F ell) (univariatePowersGenerator F m) - the two-seed polynomial/tensor generator of BCGM25 whose MCA error upstream bounds by adding the factor errors - and every codimension-one code C = ker phi for a nonzero linear functional phi on words over a finite field F with q = |F|: the mutual correlated agreement error mcaError is exactly (min(ell,q)*q + min(m,",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse",
+      "effort": "high"
+    }
+  },
+  "limitations": "Exact value only for codimension-one codes ker phi (phi nonzero) and the tensor product of two univariate-powers generators; no bound for higher-codimension or Reed-Solomon codes is claimed, and radius-independence is special to codimension one (full agreement set always witnesses). Saturation value 1 when ell>=q or m>=q is included; the sum-of-factors upstream bound can exceed this exact value, which is the point, not a contradiction."
+}
