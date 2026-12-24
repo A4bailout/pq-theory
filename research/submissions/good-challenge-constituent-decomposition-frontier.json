@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: good-challenge constituent decomposition frontier - exists iff generator has a nonzero coefficient or candidate vanishes (formal)",
+  "claim": "Fix a generator challenge x outside the MCA bad event for a Reed-Solomon code (CoreDefinitions.IsMCA G (ReedSolomon.code domain k) x U delta, ArkLib@08dd9464), and a polynomial p of degree < k whose agreement set with the generated word sum_j G x j * U j meets the radius threshold. Then constituent polynomials P j of degree < k with p = sum_j G x j * P j and exact common agreement set (p agrees at i iff every P j agrees with U j at i) exist if and only if some generator coefficient G x j is nonzero or p = 0. In particular the decomposition holds at every agreement count for a nondegenerate challenge, with no agreement >= k threshold.",
+  "novelty": "First exact frontier for the good-challenge constituent decomposition bridge (BCHKS25 Theorem 4.6 form): pinned upstream exists_polynomials_full_agreement_of_not_isMCA requires agreement at least k for polynomial uniqueness. This shows that threshold is entirely removable whenever the generator row has a nonzero coefficient -- small agreement is absorbed by interpolating all but one constituent on the agreement set and letting the remaining constituent carry the residual, keeping the common agreement set exact -- and that the only obstruction is the degenerate all-zero generator row, where decomposition exists exactly for p = 0. A two-sided classification of when MCA good challenges yield constituent polynomials, coupling generator support, agreement count and message length k.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/FullAgreement.lean (exists_polynomials_full_agreement_of_not_isMCA, projectedWord_mem_code_iff_exists_polynomial) and ProximityGenerator/Basic.lean (IsMCA, not_isMCA_iff_forall_exists_codewords)",
+      "relationship": "Pinned bridge with the agreement >= k hypothesis and the good-challenge characterization used here; no support classification, no small-agreement decomposition, and no degenerate-row obstruction there."
+    },
+    {
+      "reference": "pq-theory dedup 2026-12-25: credited slugs 805 constituent/full-agreement/good-challenge 0; bricks constituent/full_agreement/polynomialAgreementSet 0; PR search exists_polynomials_full_agreement 0, constituent decomposition 0, polynomialAgreementSet 7 (nearest closed #2404 d-disjunct agreement sets, #3135 close-polynomial list frontier, open #3305 list-size third moment -- all different objects)",
+      "relationship": "No prior constituent-decomposition result on the track; agreement-set neighbours concern list size / disjunctness, not the existence frontier for constituent polynomials at a good challenge."
+    },
+    {
+      "reference": "BCHKS25 Theorem 4.6 (mutual correlated agreement), via pinned ArkLib module headers",
+      "relationship": "Source of the good-challenge constituent formulation; the coefficient-support frontier and zero-row obstruction are not stated in the pinned formalization."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps / mutual correlated agreement: exact frontier of the good-challenge constituent decomposition bridge.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Dedup 2026-12-25: credited slugs 805, bricks and PR searches as in prior_art. Selected after #3223 Poseidon2 equality-rigidity merit rejection as a non-equality-rigidity fresh family on the T5 MCA ladder core; proof compiled assembled --trust=0, axioms propext/Classical.choice/Quot.sound (gate values in state file)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/good-challenge-constituent-decomposition-frontier.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 --trust=0 against ArkLib@08dd9464 imports ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.FullAgreement + Mathlib.Tactic; axioms propext/Classical.choice/Quot.sound. Then pnp check on the submission record with the pq-theory .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the good-challenge constituent decomposition frontier after four-gate dedup, proved the coefficient-support classification (large-agreement uniqueness, small-agreement interpolation absorption, zero-row obstruction) in Lean under the pinned toolchain."
+  },
+  "limitations": "Classifies existence of constituent polynomials at a fixed good challenge; it does not bound the MCA error or the number of bad challenges, and constituents are not claimed unique below agreement k. Radius delta >= 0 and the agreement set meeting the radius threshold are assumed, as in the pinned bridge."
+}
