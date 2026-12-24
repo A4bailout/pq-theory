@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact root, degree and leading-coefficient frontier of pinned CompPoly vanishingPolynomialArray",
+  "claim": "Contribution.result proves the exact frontier of the pinned CompPoly array vanishing polynomial CompPoly.CPolynomial.vanishingPolynomialArray (CompPoly.Univariate.Vanishing at CompPoly@ab99722d, the computable nodal/locator polynomial of the T5 Reed-Solomon stack), over every field F and every array xs of nodes, with repetitions allowed: (1) eval x (vanishingPolynomialArray xs) = product over y in xs of (x - y); (2) eval x (vanishingPolynomialArray xs) = 0 iff x is one of the listed nodes; (3) natDegree (vanishingPolynomialArray xs) = xs.size; (4) leadingCoeff (vanishingPolynomialArray xs) = 1 and coeff at index xs.size is 1. Upstream proves only that listed nodes are roots; the product formula, the converse root classification, and the exact degree and leading coefficient for arbitrary arrays with repetitions are proved here.",
+  "novelty": "Duplicate sweep 2026-12-24, all searches status 200 incomplete_results false: pq-theory search vanishingPolynomialArray total 1 (closed unmerged #2241, RS encode kernel as vanishing-polynomial multiples, stopped at proof check before merit review, different statement about encode/messagePoly); linearFactor total 0; eval_vanishing total 0; quoted vanishing polynomial CompPoly total 5, all encode/genMatrix/agreement statements, none the root/degree/leading-coefficient frontier of vanishingPolynomialArray itself. Credited research submissions on live research head contain no compoly-vanishing slug. Upstream Vanishing.lean proves only eval_vanishingPolynomialArray_eq_zero_of_mem, one direction; it does not state the product formula, converse, natDegree, or leadingCoeff.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/Vanishing.lean",
+      "relationship": "Pinned upstream defines vanishingPolynomialArray and proves listed nodes are roots (eval_vanishingPolynomialArray_eq_zero_of_mem). It does not prove the product formula, converse root classification, exact natDegree, or leading coefficient; those are proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2241",
+      "relationship": "Closed unmerged, stopped at proof check before merit review. RS encode kernel classified as vanishing-polynomial multiples for a domain array; different declaration and statement (encode/messagePoly kernel and threshold k=n), not the root/degree frontier of vanishingPolynomialArray for arbitrary arrays with repetitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3480",
+      "relationship": "Open CompPoly divX kernel/fiber/iteration frontier. Different operator (shift-down) and statement; this lemma is about the vanishing-polynomial array construction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2762",
+      "relationship": "Closed primitive-root domain vanishing frontier, nodal product X^n-1 for roots of unity. Special domain and closed form; this lemma covers arbitrary node arrays with repetitions over any field."
+    }
+  ],
+  "research_direction": "T5 computable nodal polynomial frontier: exact roots, degree and leading coefficient of CompPoly vanishingPolynomialArray",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/CompPoly contributors"
+        ],
+        "priority_evidence": "Pinned Policy v7 CompPoly commit ab99722d732540d50314d07589c202266ed0b845; CompPoly/Univariate/Vanishing.lean and ToPoly/Degree.lean read at the pin, full 40-module import closure fetched at the pin and compiled locally against Mathlib fc4f59e5. CompPoly root CompPoly.lean public-imports both CompPoly.Univariate.Vanishing and CompPoly.Univariate.ToPoly.Degree.",
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/Vanishing.lean",
+        "relationship": "Defines vanishingPolynomialArray and proves listed nodes are roots.",
+        "title": "CompPoly.Univariate.Vanishing: vanishing polynomials for array nodes"
+      }
+    ],
+    "discovery_basis": "Duplicate sweep 2026-12-24 (vanishingPolynomialArray total 1 closed proof-failed #2241 different statement, linearFactor 0, eval_vanishing 0, all status 200 incomplete false) plus exact-pin closure compile: 40 CompPoly modules compiled exit 0, then assembled imports+source exit 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-compoly-vanishing-array-exact-frontier.json",
+    "reproduce": "Local Lean 4.36.0 against pinned CompPoly@ab99722d (40-module closure compiled at the pin) with Mathlib fc4f59e5 oleans: assembled imports+source exit 0, axioms propext/Classical.choice/Quot.sound, no sorry/admit/native_decide. Canonical pp.all statement about 3.9 KB. Hosted: pnp preflight after opening the PR."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): chose the pinned CompPoly vanishingPolynomialArray target after duplicate sweep, formulated the exact product/root/degree/leading-coefficient frontier, proved and locally verified it over the pinned declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Honest scope: exact frontier of the pinned CompPoly vanishingPolynomialArray over a field, arbitrary node arrays with repetitions. No claim about Reed-Solomon proximity/list-decoding bounds or decoder security; the T5 connection is that this is the computable nodal/locator polynomial of the RS stack."
+}
