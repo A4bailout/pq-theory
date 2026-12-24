@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib constrained-code MCA is dominated by the ABF26 split bound ε_mca(C,δ)+|Λ(C^⋈2,δ)|/|F| whenever agreement budgets match, e.g. every δ = e/n",
+  "claim": "Proves `ConstrainedSplit.constrained_mca_le_split_bound` over ArkLib `mcaError`, `AffineLineGenerator`, `ToyProblem.constrainedCode`, `Code.Lambda` and the interleaved code `C ^⋈ Fin 2` (pin ArkLib@08dd9464), proving the positive direction of the question that `ToyProblem/ConstrainedCode.lean` leaves open. With `n = |ι|`, the root is the conjunction of (1) and (2):\n(1) for every finite `ι`, finite field `F`, injective linear encoder `enc : F^k → F^ι` with code `C = range enc`, constraint vector `v` and `δ < δ_min(C)` such that the integer agreement budgets match (`∀ t ∈ ℕ, (n+1)(1−δ) ≤ t → n(1−δ) ≤ t − 1`): `ε_mca(C_v, δ) ≤ ε_mca(C, δ) + |Λ(C^⋈2, δ)| / |F|`, where `C_v = constrainedCode enc v` (all MCA errors for the affine-line generator);\n(2) the budgets match whenever `nδ ∈ ℕ` and `δ < 1` (the natural radius grid `δ = e/n`);\nProof of (1): for a bad challenge `γ` of `C_v` with agreement set `T'` and data part `T`, either `γ` is a bad challenge of `C` on `T` (if `T'` omits the constraint coordinate or a row does not extend from `T`; the budget condition gives `|T| ≥ n(1−δ)`), or the rows extend by messages `(m₀, m₁)` forming a close pair of `C^⋈2`, the combined word extends uniquely (`δ < δ_min`) by `m₀ + γm₁`, and `⟨m₀,v⟩ + γ⟨m₁,v⟩ = U₀(*) + γU₁(*)` is a nontrivial affine equation (a row fails at the constraint coordinate): at most one `γ` per close pair, so `#bad(C_v) ≤ #bad(C) + |Λ|`. Axiom-clean (propext, Classical.choice, Quot.sound).",
+  "novelty": "`ConstrainedCode.lean` proves `toy γ-event ≤ ε_mca(C_v, δ)` and says explicitly that whether this single quantity is ≤ the paper's split bound `ε_mca(C, δ) + |Λ(C^⋈2, δ)|/|F|` (`gamma_transition_prob_le`) \"is not proved here, and is non-trivial … Treat the relationship to the paper bound as open.\" This record proves the positive direction: the constrained bound is never worse than the split bound when the integer agreement budgets of the two codes match, in particular at every radius `δ = e/n`. The negative direction is credited #2519 (parity code: constrained bound n/|F|, split bound ≤ 2/|F|); its window [1/(n+1), 1/n) is a budget-mismatch window. The two records are complementary halves, kept separate by the 32,768-byte statement cap. The domination proof reuses the upstream split-bound counting (close pairs of `C^⋈2`, one root per nontrivial affine equation) for the constraint-pinned branch and shows the unpinned branch is a base-code MCA event. Brute force before formalizing (all codes, all v, F₂/F₃/F₅, n ≤ 5): violations occur only in budget-mismatch windows. Search 2026-12-18 over the 2,166 pq-theory PR titles: constrained/toy/split bound: only WHIR constrained RS batching (#854, #1461), a different object; lane records: the question is listed as an open lead (k34) and not attempted; decision toy-winning-set-density (k34) concerns the winning-set density, not this comparison.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/ConstrainedCode.lean",
+      "relationship": "Defines `constrainedCode`, `constrainedEncoder`; proves `gamma_transition_prob_le_constrained` and states the comparison with the split bound as open; this record proves its positive direction."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/SoundnessBounds.lean",
+      "relationship": "Proves the split bound `gamma_transition_prob_le` and supplies `encStack`, `encStack_injective`, `encStack_mem_closeCodewordsRel_iff`, `codeword_eq_of_agree_on_large_set`, `affine_solution_card_le_one`, used in the proof of (1)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+      "relationship": "Defines `IsMCA`, `mcaError`, `AffineLineGenerator`."
+    },
+    {
+      "reference": "G. Arnon, D. Boneh, G. Fenzi, Open Problems in List Decoding and Correlated Agreement (ABF26), §6 toy problem",
+      "relationship": "Source of the toy reduction and of the split bound ε_mca(C,δ) + |Λ(C^{≡2},δ)|/|F|; the constrained-code reformulation is G. Fenzi's observation recorded in ArkLib."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2519 (merged; parity-constrained-code-mca-exceeds-split-bound)",
+      "relationship": "The negative direction: for the ABF26 toy reduction over the parity code the constrained-code MCA bound reaches n/|F| while the split bound stays ≤ 2/|F|, in the budget-mismatch window [1/(n+1), 1/n). Complementary half of the same question; separate records because of the 32,768-byte statement cap."
+    }
+  ],
+  "research_direction": "T5 correlated agreement: constrained-code MCA vs the ABF26 split bound for the toy reduction",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found while scouting ArkLib ToyProblem/ConstrainedCode.lean, whose caveat leaves the comparison open. A brute-force search located the budget-mismatch violations; the domination proof under matching budgets was written for this record.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/ConstrainedCode.lean",
+        "title": "The toy-protocol soundness experiment is the MCA experiment of the constrained code",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "States the open comparison; this record proves its positive direction.",
+        "priority_evidence": "\"Whether ε_mca(C_v, δ) ≤ ε_mca(C, δ) + |Λ|/|F| … is not proved here, and is non-trivial … Treat the relationship to the paper bound as open.\""
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/constrained-mca-dominated-by-split-bound-matching-budgets.json",
+    "reproduce": "Run `pnp check research/submissions/constrained-mca-dominated-by-split-bound-matching-budgets.json` (Policy v7, Lean 4.36.0; imports ArkLib.ProofSystem.ToyProblem.ConstrainedCode and ArkLib.Data.CodingTheory.ProximityGenerator.ExceptionalSet at ArkLib@08dd9464; no accepted-record dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent ran the brute-force search, found the budget dichotomy, wrote the domination proof and formalized it."
+  },
+  "limitations": "Scalar alphabet A = F only (the case ConstrainedCode.lean formalizes). Part (1) bounds the constrained quantity; it does not show that it is ever strictly smaller than the split bound. Without matching budgets the domination can fail (e.g. the repetition code F → F², v = 1, δ ∈ [1/3, 1/2), |F| ≥ 3: split bound ≤ 2/|F|, constrained ≥ 3/|F|); this is not proved here (#2519 proves a budget-mismatch separation for the parity code)."
+}
