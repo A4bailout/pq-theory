@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: RS batching at distance 4t with three batched words (#2896's open m = 3): joint radius exactly 3t whenever n < 8t, i.e. k <= 4t",
+  "claim": "Selected theorem CubeRS.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound; statement uses only Mathlib constants, error sets as Set.ncard of {a | a in D and ...}, the four joint codewords as one family v : Fin 4 -> F[X] (result_poly names them separately); pp.all 17 KB). Setting of credited #2896 and #1970: F any field, D a finite subset of F (n = |D|), the Reed-Solomon code of polynomials of degree < k on D, minimum distance d = n - k + 1; a word is t-close if some codeword differs from it on at most t points of D; a tuple is jointly J-close if codewords exist whose disagreement sets have a union of at most J points. #2896 proves that at d = 4t all-good Boolean batching can have joint radius 3t (for every m >= 2, every k >= 1, every domain) and leaves open whether the maximum exceeds 3t for m >= 3 (it lies between 3t and d - 1 = 4t - 1). Theorem: assume 4t + k <= n + 1 (d >= 4t) and let w, x, y, z : F -> F be such that all eight combinations w + a x + b y + c z (a, b, c in {0,1}) are t-close, to codewords c0, cx, ..., cxyz. Then w, x, y, z are jointly 3t-close, or n >= 8t. Corollary (with #2896's lower bound): for m = 3 batched words at distance exactly d = 4t, the maximum joint radius is exactly 3t whenever n < 8t, i.e. whenever k <= 4t; this settles #2896's open question for m = 3 in that whole range, for every field and every evaluation domain. Proof. View the eight combinations as a cube. (1) A consistent face (curl of its four codewords zero) makes its error function affine, so three of its corners carry at most 2t error points by halving; with the star of codewords at the vertex 0 (faces through 0) or at x + y + z (the other three faces), the fourth word adds at most t: joint <= 3t. (2) If every face has nonzero curl, the curl is a codeword of degree < k vanishing off the face's error union, so each face has >= 4t error points and its four error sets are pairwise disjoint; hence any two vertices except antipodal ones have disjoint error sets. (3) If an antipodal pair, say 0 and x + y + z, shares an error point, then c0 + cxyz - cy - cxz is a codeword vanishing off fewer than 4t points, hence zero; with the disjointness of (2) this gives e0 + exyz = 0 pointwise, and the codewords c0, cx - c0, cy - c0, cxyz - cx - cy + c0 leave only the 3t error points of 0, x, y (the other three antipodal pairs reduce to this one or to the pair x, y + z). (4) Otherwise the bottom and top faces, each with >= 4t error points, are disjoint, so n >= 8t.",
+  "novelty": "Resolves #2896's open question for m = 3 in the range k <= 4t: the joint radius at distance exactly 4t is exactly 3t, not more, although only the trivial bound 4t - 1 was known. The cube argument (consistent faces halve; inconsistent faces are minimum-weight; antipodal overlaps force e_P + e_P' = 0) is new and uses only the minimum distance, so the upper bound holds for any code with d >= 4t written as polynomials of degree < k. Supersedes our open #3258 (one-face dichotomy), which this record strictly contains. Not formal: for n >= 8t, an all-disjoint cube for Reed-Solomon codes reduces to two pencils of degree-2t polynomials plus one scalar condition; exhaustive search finds none for t = 1 over F_11..F_23 and none for t = 2 in the dihedral family over F_17, F_29, F_37, F_41 or in random searches over F_101 and F_199, supporting max = 3t for all k. Dedup checked 2026-12-21: research branch and open PRs up to #3258 contain no other result on joint radius at d = 4t beyond #2896 and our #3258.",
+  "limitations": "Exact value 3t is proved for m = 3 and n < 8t (k <= 4t at d = 4t); the lower bound 3t is #2896's construction, cited and not re-proved. For n >= 8t the theorem leaves the all-disjoint cube, not excluded formally (only computationally, see novelty). m >= 4 is not treated: faces of a 4-cube bound only part of the words. Deterministic, all-good batching; no bad challenges, no sampled-challenge soundness, no list decoding.",
+  "research_direction": "Summit T5: exact joint radii of Reed-Solomon batching at the unique-decoding boundary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896 (research/submissions/t5-rs-subset-sum-batching-distance-4t-sharp.json, credited)",
+      "relationship": "Source of the open question and of the matching lower bound 3t. Cited, not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970 (credited)",
+      "relationship": "Joint radius 2t for distance > 4t; the halving step on a consistent face is its argument restricted to one face. Cited, not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 (open, ours)",
+      "relationship": "One-face dichotomy; strictly contained in this record. Not a dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896",
+        "title": "Reed-Solomon subset-sum batching at distance d <= 4t has joint radius exactly d - t (PR #2896)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the open m >= 3 question at d = 4t, settled here for m = 3 and k <= 4t.",
+        "priority_evidence": "Credited and merged into the research branch before this record."
+      }
+    ],
+    "discovery_basis": "Exhaustive C searches for the constant code showed the maximum stays at 3t; analysing why gave the face dichotomy, then the antipodal-pair argument, which closes every case except an all-disjoint cube needing n >= 8t; pencil characterisation and searches for that remaining case."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-batching-distance-4t-three-words-exact-3t.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-batching-distance-4t-three-words-exact-3t.json --lean, or submit a claim for hosted Lean. Selected theorem: CubeRS.result (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Ran the searches, found the cube argument, and proved it in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
