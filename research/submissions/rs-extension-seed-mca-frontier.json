@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact extension-seed MCA frontier: conjugate-seed recovery plus Galois descent to the base field, converse, and fixed-seed sharpness at agreement k+1.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "RsExtensionSeedMca.extension_seed_mca_frontier and extension_seed_mca_sharp. Let F,K be fields, K an F-algebra, sigma an F-algebra automorphism of K, involutive, whose fixed field is exactly the image of F (the quadratic-extension situation, e.g. Frobenius on F_{q^2} over F_q), k>0, u v received words F->F, S a finite agreement set, alpha a seed in K. If sigma alpha != alpha, then the line word u+alpha*v agrees on S with a Reed-Solomon codeword over K (polynomial of natDegree<k) if and only if u and v jointly agree on S with codewords over the base field F of natDegree<k: one extension seed gives exact joint correlated agreement, with no hypothesis on S. The condition sigma alpha != alpha is sharp: at a fixed seed sigma alpha = alpha and agreement level |S|=k+1 there are words whose seed word agrees on S with a codeword while no joint base-field codeword pair exists.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-extension-seed-mca-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/rs-extension-seed-mca-frontier.json --lean under Policy v7. Select RsExtensionSeedMca.extension_seed_mca_frontier: one seed alpha with sigma alpha != alpha, sigma an involutive F-algebra automorphism of K with fixed field exactly F, gives agreement of u+alpha*v with a K-codeword on S iff joint correlated agreement of u,v over F on S; companion theorem extension_seed_mca_sharp gives fixed-seed insufficiency at |S|=k+1. Root uses only Mathlib declarations, no auxiliary definitions."
+  },
+  "kind": "lemma",
+  "limitations": "The automorphism is involutive with fixed field exactly the base field (quadratic-extension case); higher-degree extensions need more conjugate seeds. Sharpness is at agreement level k+1, the first level above the code dimension.",
+  "novelty": "Line MCA on this track recovers joint agreement from two base-field seeds on a shared support, and extension-valued centres are treated as erasures for list size. None gives the extension-seed frontier: a single seed outside the fixed field already forces exact joint correlated agreement over the base field for every agreement set S, by conjugate-seed recovery and Galois descent of the recovered codewords, and a fixed seed provably does not suffice at agreement k+1. This is the exact threshold at which one extension seed collapses line proximity to correlated agreement.",
+  "prior_art": [
+    {
+      "reference": "Summit T5: exact 2-seed shared-support correlated-agreement recovery for linear codes (pq-theory PR 741, closed)",
+      "relationship": "Two base-field seeds recover a line u+t*v on a shared support. Here one seed in a quadratic extension suffices, the conjugate seed is free, and the recovered codewords descend to the base field; a fixed seed is sharp-insufficient."
+    },
+    {
+      "reference": "Summit T5: extension-valued centres are exact erasures for Reed-Solomon list size (pq-theory PR 518, closed)",
+      "relationship": "Extension-valued centres do not enlarge the agreement-k list. The present result is about seeds, not centres: one non-fixed seed is equivalent to joint base-field correlated agreement on any shared set."
+    },
+    {
+      "reference": "Summit T5: extension-field monomial line seeds, bad seeds exactly base-rational subset sums (pq-theory PR 2774, closed)",
+      "relationship": "Classifies bad seeds for monomial lines over extension fields. The present result is for arbitrary received words and characterizes when one extension seed is joint correlated agreement, with descent to F."
+    },
+    {
+      "reference": "Summit T5: quadratic-curve MCA seed frontier exact, three shared-agreement seeds iff joint correlated agreement (pq-theory PR 2951, credited)",
+      "relationship": "Three base-field seeds are exact for the quadratic curve u+t*v+t^2*w. Here the line u+alpha*v needs only one seed once the seed leaves the fixed field, a different seed-count frontier in the extension direction."
+    },
+    {
+      "reference": "Reed-Solomon error correction (background)",
+      "relationship": "Background on Reed-Solomon codes and list decoding; the extension-seed frontier is proved here from first principles by conjugate-seed interpolation and Galois descent."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched open and closed pq-theory PR titles for extension seed correlated agreement (0), conjugate seed (0), Galois seed MCA (0), extension MCA (0), Frobenius correlated agreement (0), single seed MCA (0), and the theorem name extension_seed_mca (0). Nearest neighbours: PR 741 two-seed line recovery, PR 518 extension-valued centres, PR 2774 extension-field monomial line seeds, PR 2951 quadratic-curve three-seed frontier. None states the one-extension-seed iff with base-field descent and fixed-seed sharpness.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for Reed-Solomon codes.",
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "relationship": "Background on Reed-Solomon codes and list decoding; the extension-seed MCA frontier is proved here from first principles.",
+        "title": "Reed-Solomon error correction"
+      }
+    ]
+  },
+  "research_direction": "T5 Reed-Solomon proximity / MCA: exact extension-seed frontier, one non-fixed seed iff joint correlated agreement over the base field",
+  "schema_version": 3,
+  "title": "Summit T5: extension-seed MCA frontier exact - one non-base seed iff joint correlated agreement over the base field, fixed seed sharp-insufficient at k+1"
+}
