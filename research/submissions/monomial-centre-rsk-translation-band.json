@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: every monomial centre x^e vs RS(q,k) - exact translation band e - p^v_p(e) < k, period groups, q | gcd(q,t)L_t, edge free slice (formal)",
+  "claim": "MonomialTranslate.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). The theorem statement is self-contained: ev, agree, tr, per, orb, level, edgeMap and Band are written out as local let-bindings inside the statement (no file-local definitions appear in it). Let F be any finite field, p = char F, q = |F|, k > 0, codewords of RS(q,k) on all of F given by c : Fin k -> F (f(x) = sum c_i x^i), agree e c = #{x : x^e = f(x)}. Translation by v in F is tr e v c, the first k coefficients of f(X - v) + X^e - (X - v)^e, written out explicitly: (tr e v c)_i = sum_j c_j C(j,i) (-v)^(j-i) + [i = e] - C(e,i) (-v)^(e-i). Band F e k means C(e,j) = 0 in F for all k <= j < e. For every F, e and k at once, under Band: (1) tr e v c really is the translate: ev (tr e v c) y = f(y - v) + y^e - (y - v)^e for all y; (2) transport agree e (tr e v c) = agree e c (the agreement set moves by v); (3) tr e 0 = id and tr e v o tr e w = tr e (v + w), an action of (F,+); (4) orbit-stabiliser |orb e c| * |per e c| = q, where per e c = {v : tr e v c = c} is the period group; (5) |per e c| divides gcd(q, agree e c) (the agreement set is a union of cosets of the period group); (6) |per e c| is a power of p; (7) if k <= e then |per e c| <= e; (8) level law: for every t, q divides gcd(q,t) * L_t where L_t = #{c : agree e c = t}; (9) in particular q | L_t whenever p does not divide t; (10) free slice: if k <= e and edgeMap v = C(e,k-1) v^(e-k+1) is a bijection of F, then L_t = q * #{c : agree e c = t, c_(k-1) = 0} for every t. Exact frontier: (11) writing e = p^v s with p not dividing s and s > 0, Band F e k iff e - p^v < k (Lucas); (12) at the band edge k = e - p^v + 1 edgeMap is automatically bijective, so the free slice always holds there. Inside the Lean proof Band is also shown equivalent to deg(X^e - (X - v)^e) < k for all v, i.e. to every translate of x^e differing from x^e by a codeword. So every monomial centre x^e has the full translation group as a list-preserving symmetry in the exact band e - p^v_p(e) < k, and at the edge its whole agreement spectrum is q copies of a codimension-one slice. Examples: x^k with p not dividing k (v = 0, the deep hole) gives L_t = q * #{c_(k-1) = 0} for every t; Frobenius-type centres x^(p^v) satisfy the band for every k >= 1, so q | L_t for p not dividing t.",
+  "novelty": "Our credited #1599 gives the multiplicative (scaling) half of the affine symmetry of x^e against RS(q,k). This submission proves the other half, the additive translation group, which is a different group with a different existence condition: it acts only inside the exact Lucas band e - p^v_p(e) < k, which we characterise for all e, k, F in one statement. Inside the band we give the period-group stabiliser (a p-group dividing gcd(q, agreement)), orbit-stabiliser, the level law q | gcd(q,t) L_t and an exact free slice c_(k-1) = 0, automatically valid at the band edge. Independence from #1599: #1599 is about the scaling group F* (c -> codeword of f(ax)), whose orbits always exist, fix the point 0 and yield (q-1)-type divisibility; nothing in it involves translations, binomial coefficients or the Lucas band. Here the acting group is (F,+), it exists only under the band condition proved exact in (11), its stabilisers are p-groups, and its laws are q- and p-power laws. Neither theorem's statement implies the other's, and no lemma of #1599 is used. This is not a corollary of #1599 (scalings fix 0 and give (q-1)-divisibility; translations give q-divisibility and need the band) nor a split of it. It explains, uniformly, why Frobenius-centre spectra on this track come in multiples of q or p (merged #849, #924, #643, open #1804 for x^p or x^(2^j) at fixed k), and gives the deep hole x^k its exact q-fold slice. Track searches found no submission stating a translation band, Lucas criterion, period group or affine-orbit level law for monomial centres. The nearest translation items are #818 (quadratic translate lists, a different object) and #1658 (RS translation operator as a Jordan block on the code, no centre or agreement spectrum).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1599 (credited: every monomial centre x^e vs RS(q,k), scaling-orbit decomposition, stabiliser gcd law, free slice)",
+      "relationship": "The multiplicative group F* acting by scaling. This submission treats the additive group F acting by translation: a different action, valid only in the Lucas band proved here, giving q- and p-power laws instead of (q-1)-laws. Together they cover the affine group AGL(1,q); no statement of #1599 is reused or restated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1078 (credited: monomial centre x^e vs RS(q,2), free-orbit reduction)",
+      "relationship": "k = 2 scaling reduction; no translation symmetry. By (11), at k = 2 the band holds exactly when p^v_p(e)(s - 1) <= 1 (e = p^v, or e = 2 with p odd); for those centres this adds the q-divisibility layer that the scaling reduction does not see."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/849 (merged: Frobenius-centre spectrum {0,1,p} for RS(q,2), list p(p+1) at q = p^2) and #924 (merged: x^p vs RS(p^2,k))",
+      "relationship": "Fixed Frobenius instances. x^p satisfies the band for every k >= 1 by (11), so (5)-(9) give the period-group and q-divisibility structure of these spectra uniformly; the exact instance counts are not recomputed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/643 (merged: cubic-extension Frobenius line in RS(s^3,2)) and #1804 (open: characteristic-2 linearized RS Frobenius line, gap 2^k)",
+      "relationship": "Specific Frobenius-line instances; the translation band and level law here are general and do not compute their thresholds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1658 (open: RS translation operator is a single Jordan block)",
+      "relationship": "Studies translation acting on the code itself (linear algebra of the operator). Here translation acts on codewords relative to a fixed monomial centre and we study agreement levels, stabilisers and the band where this is possible."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/818 (merged: quadratic translate lists in RS(q,2))",
+      "relationship": "Different object (lists of translated quadratics at k = 2); no group-action or level law for monomial centres."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: affine symmetry of monomial-centre RS(q,k) agreement spectra - exact translation band and free slice",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Lucas%27s_theorem",
+        "title": "Lucas's theorem",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background for binomial coefficients mod p; the band criterion (11) is proved here directly from Frobenius on (X - v)^(p^v) and the prime-power choose lemma.",
+        "priority_evidence": "Classical background; no priority claimed for Lucas's theorem, orbit-stabiliser or Lagrange."
+      }
+    ],
+    "discovery_basis": "On 2026-12-16 searched the local research branch (465 merged submissions) and all pq-theory PR titles (200 recent merged, 348 open, 167 closed) for translation-invariant centres, Lucas, AGL, affine group, Burnside, period groups and Frobenius-centre spectra; found only fixed Frobenius instances (#849, #924, #643, #1804), the scaling results #1078/#1599 and the code-side translation operator #1658. Before formalising, the band criterion, transport, orbit*period = q, period | gcd(q, agree), period <= e, the level law and the free slice were brute-force checked over GF(2,3,4,5,7,8,9,16), e <= 9, k <= 3: 185 cases, 0 failures; the frontier (11) was checked for p in {2,3,5,7}, e < 60: 0 mismatches. Search is not exhaustive. Re-checked on 2026-12-21 against all 3,097 pq-theory PRs and 714 merged submissions on research 879edb00f: no translation band / Lucas criterion / period group / affine level law for monomial centres has been claimed. This is a resubmission of the theorem from closed PR #1875, which was stopped only by the no_self_defs_in_statement check before any merit review; the statement now inlines its definitions as let-bindings, and the mathematics is unchanged."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/monomial-centre-rsk-translation-band.json",
+    "reproduce": "Run pnp check research/submissions/monomial-centre-rsk-translation-band.json --lean under Policy v7 and audit MonomialTranslate.result (Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). Twelve conjuncts: translate evaluation identity, transport, group action, orbit-stabiliser, period | gcd(q, agree), p-power period, period <= e, level law, coprime level law, free slice, exact Lucas frontier, band-edge bijectivity. The statement-level tr is an explicit coefficient formula, proved equal to the polynomial translate (trP_eq). Statement definitions are inlined as let-bindings (no_self_defs_in_statement); the proof bridges them to the file-local definitions by refine/simp."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x318845423d544183fC850B8b5186A5595DD0671F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "cursor"
+    },
+    "contributions": "AI-assisted (agent run for cruzlxyz): chose the statement, brute-force checked it over small fields, and wrote the Lean 4.36.0 formalization (polynomial translate f(X - C v) + X^e - (X - C v)^e truncated via degree_lt_iff_coeff_zero and matched to an explicit coefficient formula, period group as an additive subgroup with orbit-stabiliser by an explicit fibre count, coset partition for the gcd and level laws, Frobenius add_pow_char_pow and Nat.Prime.dvd_choose_pow for the Lucas frontier, iterated-Frobenius injectivity for band-edge bijectivity)."
+  },
+  "limitations": "Full evaluation domain F only. Outside the band (e - p^v_p(e) >= k) translations do not preserve the code coset and nothing is claimed. The theorem gives the symmetry, stabiliser and divisibility structure of every agreement level and an exact q-fold free slice at the band edge (or whenever the stated map is bijective), but does not evaluate the slice counts in closed form; combining it with the scaling action of #1599 into a full AGL(1,q) orbit count is left open. No claim for proper evaluation domains or other centres."
+}
