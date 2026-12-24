@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Wave 2: FRS subspace design, capacity lists and GG25 curve MCA need only ord(omega) >= k, not a generator; exact iffs for FRS order and UM characteristic",
+  "claim": "Selected theorem FrsOrd.result (Lean 4.36, pinned ArkLib@08dd9464 names only: frsCode, umCode, Admissible, IsSubspaceDesign, alphabetRate, Code.Lambda, mcaError, univariatePowersGenerator). Let tau be ArkLib's sharp (k-1)-level profile tau r = (s*rho - 1/n)/(s - r + 1) on 1 <= r <= s, else 1. (1) For admissible omega with k <= orderOf omega (generator or not), mcaError (univariatePowersGenerator F l) (frsCode domain k s omega) (1 - tau((l+1)t) - 3/(2t)) <= (l*t*n + 4*l^2*t^3)/|F| for all l >= 1, t > 0: the GG25 curve MCA bound (credited #2313) for FRS. (2) Over any field, for admissible omega with k <= orderOf omega and k <= s*n, the list-decoding-to-capacity display of ArkLib frs_lambda_le_capacity holds: |Lambda(C, 1 - rho*s/(s - 1/eta + 1) - eta)| <= (s(1-rho) + 1 - 1/eta)/(eta(s + 1 - 1/eta)), rho = k/(s n), with no generator and no n < |F| hypothesis. (3) Over any field, for admissible omega != 0 with omega^0, ..., omega^(k-1) pairwise distinct, frsCode is a subspace design for tau. (4) Over a finite field, for admissible omega != 0, s >= 2, k <= s*n and 2(k-1) < n(s-1): frsCode has the tau-design iff k <= orderOf omega. (5) For s >= 2, n >= 2 and 2(k-1) < n(s-1): umCode has the tau-design iff ringChar F = 0 or k <= ringChar F. So ArkLib's generator hypothesis on isSubspaceDesign_frsCode_sub_one, frs_lambda_le_capacity and the subspace-design MCA route is replaced by the exact condition ord(omega) >= k, and the characteristic hypothesis of isSubspaceDesign_umCode_sub_one is shown necessary. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "ArkLib uses the generator hypothesis once: a Moore-matrix argument in F[X]/(X^(q-1) - omega) showing that the omega-folded Wronskian of a basis of the message subspace B is nonzero. This record replaces it with a degree argument that needs only distinct powers omega^d, d < k. The coefficient map at the set of degrees attained by nonzero elements of B is injective on B (a nonzero polynomial is detected by its leading coefficient), so B contains dim B nonzero polynomials with pairwise distinct degrees (exists_distinct_degrees). By credited #2880 the coefficient of their folded Wronskian at the degree sum is the product of leading coefficients times the Vandermonde product of the omega^(d_j), nonzero here; base change to any basis multiplies by a nonzero determinant (foldedWronskian_basis_ne_zero). The negative direction is new too. If e = ord(omega) < k then (x omega^j)^e = x^e, so X^e acts on every FRS block as a scalar; in characteristic p < k the ordinary derivative kills X^p, so X^p acts on every multiplicity block as a scalar. So span{C(1), C(X^e)} (resp. X^p) is a 2-dimensional subcode meeting every block kernel, which breaks the design at r = 2 whenever 2(k-1) < n(s-1) (not_design_of_pair). ArkLib's docstrings only name the omega = -1 counterexample over F_101 and give no proof; no record treats either hypothesis.",
+  "limitations": "The iff statements (4), (5) need the regime 2(k-1) < n(s-1) of the r = 2 witness; outside it the order (resp. characteristic) condition is proved sufficient, not necessary. The FRS iff assumes omega != 0 and a finite field; ArkLib's FRS dimension and injectivity lemmas need omega != 0. The UM iff needs two evaluation points: with one point every subcode has design sum 0. Only the sharp (k-1)-level profile is treated; for the relaxed ABF26 profile the order condition is sufficient via mono_tau, but necessity is not shown. The positive proof reuses ArkLib's private root-count bookkeeping (isSubspaceDesign_sub_one_of_count, foldedWronskian_of_linearComb, pow_dvd_foldedWronskian) and the bodies of isSubspaceDesign_frsCode_sub_one and frs_lambda_le_capacity from the pinned source, with the one generator step replaced. The LXYYZ26 FRS milestone (frs_curve_mcaError_le) is not re-derived; corollary (1) is the GG25 route.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464, ArkLib/Data/CodingTheory/SubspaceDesign.lean (isSubspaceDesign_frsCode_sub_one, isSubspaceDesign_umCode_sub_one) and ListDecodability/Bounds/SubspaceDesign.lean (frs_lambda_le_capacity)",
+      "relationship": "The pinned theorems whose hypotheses (omega generates F*, ringChar F = 0 or >= k) this record settles. Their private root-count bookkeeping and proof bodies are reused with the generator step replaced; their docstrings mention the F_101, omega = -1 example without proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2880",
+      "relationship": "Credited: top and bottom coefficients of the ArkLib folded Wronskian as Vandermonde products. Declared dependency; its top-coefficient identity is the nonvanishing certificate here once the basis is replaced by elements of distinct degrees."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2313",
+      "relationship": "Credited GG25 subspace-design curve MCA bound for any tau-subspace-design code. Declared dependency; applied to frsCode with the profile proved here for every omega of order >= k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2450",
+      "relationship": "Closed (0 points): the first FRS profile value tau(1). This record does not compute profile values; it determines when the sharp design holds at all."
+    },
+    {
+      "reference": "V. Guruswami and S. Kopparty, Explicit subspace designs, Combinatorica 2016; Goyal-Guruswami 2025 (GG25); Chen-Zhang 2025 (CZ25)",
+      "relationship": "Folded Wronskian method and the subspace-design list-decoding and MCA consequences, stated there for a primitive fold element."
+    }
+  ],
+  "research_direction": "Summit T5 Wave 2: exact order and characteristic frontier of ArkLib FRS/UM subspace designs, feeding FRS capacity list decoding and curve MCA",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2880",
+        "title": "Summit T5: ArkLib folded Wronskian exact two-ended degree frontier: Vandermonde top/bottom coefficients, degree iff distinct omega powers (formal)",
+        "authors": [
+          "tanyinan66"
+        ],
+        "relationship": "Supplies the Vandermonde top-coefficient identity used for nonvanishing.",
+        "priority_evidence": "Credited on research as pr-2880-fd046bc3dff5-435a8d7a1cfe."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2313",
+        "title": "GG25 subspace-design curve MCA bound",
+        "authors": [
+          "ujfbeohmtahl"
+        ],
+        "relationship": "Supplies the GG25 curve MCA bound applied in corollary (1).",
+        "priority_evidence": "Credited on research as pr-2313-e7cff7c447c5-c0a8777304f4."
+      }
+    ],
+    "discovery_basis": "Reading the hypotheses of the Wave 2 ArkLib FRS and UM design theorems: the generator hypothesis is used once and the characteristic hypothesis is never shown necessary. An exhaustive search over all 1- and 2-dimensional message subspaces over GF(13) and GF(29), s = 2, matched the predicted threshold (ord 2 < k = 3, 4 fails at n = 7). Duplicate searches on 2026-12-21 (folded Reed-Solomon subspace design, subspace design, FRS generator, multiplicity code characteristic, Wronskian, isSubspaceDesign, and #2880's author's PRs) found no PR on this frontier."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/frs-um-subspace-design-order-char-frontier.json",
+    "reproduce": "Run the pinned full Lean verifier (pq-theory image open-math-pq-theory-v7@f6831fe2, protocol da044c0f) on research/artifacts/frs-um-subspace-design-order-char-frontier.json, root FrsOrd.result, with dependencies pr-2313-e7cff7c447c5-c0a8777304f4 and pr-2880-fd046bc3dff5-435a8d7a1cfe. #print axioms gives propext, Classical.choice, Quot.sound. No sorry, native_decide, axioms, macros or notation."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2313-e7cff7c447c5-c0a8777304f4",
+      "use": "Conjunct (1) applies _root_.B_2578c16f...CodingTheory.subspace_design_curve_mcaError_le to frsCode domain k s omega with the sharp profile, using the design proved here for k <= orderOf omega.",
+      "importance": "Gives the GG25 curve MCA bound for folded Reed-Solomon codes at every fold element of order >= k, the MCA consequence of the design frontier, without re-proving curve pinning and boosting."
+    },
+    {
+      "id": "pr-2880-fd046bc3dff5-435a8d7a1cfe",
+      "use": "foldedWronskian_basis_ne_zero applies _root_.B_c87cec9f...FoldWron.result (top coefficient) to dim B polynomials of distinct degrees in B, giving a nonzero folded Wronskian when the omega^d, d < k, are distinct.",
+      "importance": "The nonvanishing certificate that replaces ArkLib's generator-only Moore-matrix argument; every positive conjunct (1)-(4) rests on it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic) gap analysis of the ArkLib hypotheses, the distinct-degree replacement of the generator step, the scalar-block witnesses for the FRS order and UM characteristic failures, Lean formalization and verification; human-directed submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
