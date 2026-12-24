@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Summit T5: DG25 Conjecture 4.3 is false: a linear [20,12,7] code over F_257 with 21 > n close seeds on a line at e = 3 and no correlated agreement (formal)",
+  "claim": "Theorem DG25Conj43.dg25_conjecture_4_3_false (Lean 4.36.0, ArkLib@08dd9464 and Mathlib, no dependency; axioms propext, Classical.choice, Quot.sound). The statement uses pinned definitions only:\nexists C : Submodule (ZMod 257) (Fin 20 -> ZMod 257), ||C||_0 = 7 and Code.uniqueDecodingRadius C = 3 and not e_ε_correlatedAgreementAffineLinesNat (F := ZMod 257) C 3 20.\ne_ε_correlatedAgreementAffineLinesNat is ArkLib's Definition 2.1 of Diamond-Gruen (DG25/Basic.lean): for all u0, u1, if Pr_r[d((1-r)u0 + r u1, C) <= e] > eps/q then (u0, u1) is within e of the interleaved code. DG25 Conjecture 4.3, the TODO of that file, says eps = n suffices for every linear code at every e up to unique decoding. The theorem gives a linear code with n = 20, d = 7, unique decoding radius 3, and words u0, u1 whose line is within distance 3 of C at 21 seeds (probability 21/257 > 20/257) while (u0, u1) has no joint 3-fit. So the conjecture fails at e = 3, already at n = 20.\nWith credited #2547 (every linear code with d >= 3e - 1 has at most n close seeds per line), this is the first open case: at e = 3, d >= 8 gives n, and d = 7 does not.\nConstruction: 20 of the 27 points of the generalized quadrangle GQ(2,4) (the elliptic quadric Q-(5,2)) that contain 21 of its 3-point lines. V = span of the 21 line indicators in F_257^20 (dimension 14). C = kernel of [H_V; R], H_V a 6 x 20 parity-check matrix of V and R two more rows found by random search: a [20,12,7] code with V = C + span(u0, u1). Each line L gives a seed r and a scalar c with (1-r)u0 + r u1 - c 1_L in C, at distance 3. A joint fit would need two disjoint lines inside one set of 3 coordinates.\nProof: the kernel checks with decide +kernel that every 6 of the 20 columns of the 8 x 20 parity-check matrix are independent over F_257 (Gaussian elimination with shared prefixes over all 38,760 six-sets, in 190 pieces); a soundness proof (echelon bases, spans) turns this into 'no nonzero codeword has weight <= 6'. A weight-7 codeword gives d = 7 and so radius 3. The 21 witness codewords are checked in the kernel, and VCVio's div_lt_prEvent_uniformSample_iff turns 21 close seeds into the probability bound. If (u0, u1) had a joint fit (v0, v1) with error set S, |S| <= 3, then for the seeds on the disjoint lines {0,3,4} and {1,8,10} the word (1-r)v0 + r v1 - c_r is a codeword of weight <= 6, so 0, which puts each line inside S.",
+  "novelty": "First machine-checked refutation of DG25 Conjecture 4.3, against ArkLib's own Definition 2.1. Searched on 22 Dec 2026, 00:00 to 00:20 UTC: the 738 records on research (aa83ac7) and the record files at the heads of PRs #2000 to #3284 for 'Conjecture 4.3', 2024/1351, Gruen, DG25, e_ε_correlatedAgreement, 'exceed n' and our wallet; and the web (IACR ePrint, arXiv) for refutations of the conjecture. Nearest: #2092 (another wallet; closed proof-invalid, uncredited) claims a grid family with D 3^(D-1) close seeds at n = 3^D, e = 3, d >= 7, which exceeds n only from n = 81, did not pass the verifier and does not use ArkLib's definition. Credited #2547 proves the bound n for every linear code with d >= 3e - 1, and n(n-1)/3 at e = 3, d = 7; the counterexample sits exactly at its edge. Credited #358 and #388 prove that n is exact for Reed-Solomon codes; this shows general linear codes do not share it. Open #2838 proves frontier laws of the same ArkLib predicate (threshold quantization, vacuity for q <= eps, radius saturation), not a failure for a code within unique decoding. New here: the code itself (lines of GQ(2,4) and the projective-image view of close seeds), and a kernel-checked minimum distance for a 20-column code over F_257 with a reusable soundness proof for column-independence checks.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2024/1351",
+      "relationship": "Diamond-Gruen, Proximity Gaps in Interleaved Codes (IACR CiC 1(4)): Definition 2.1 (proximity gaps for affine lines with false-witness bound eps) and Conjecture 4.3 (eps = n for general linear codes up to unique decoding). This record refutes Conjecture 4.3 at e = 3."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/DG25/Basic.lean",
+      "relationship": "e_ε_correlatedAgreementAffineLinesNat (Definition 2.1) and affineLineEvaluation, used unchanged in the statement; the file's TODO names Conjecture 4.3. Code.dist, Code.uniqueDecodingRadius, jointProximityNat₂, interleavedCodeSet and closeToCode_iff_closeToCodeword_of_minDist come from the same pinned ArkLib."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2547",
+      "relationship": "Credited: every linear code with d > e + 2j has at most (j+1) C(n,e-j)/C(e,j) close seeds without correlated agreement, so at most n when d >= 3e - 1. At e = 3 that needs d >= 8; this record shows d = 7 is not enough. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2092",
+      "relationship": "Another wallet, closed as proof-invalid, uncredited: a grid family with D 3^(D-1) close seeds at n = 3^D, e = 3, d >= 7. It exceeds n only from n = 81 and has no accepted proof. This record is an independent construction (GQ(2,4) lines) at n = 20, checked against ArkLib's definition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/358",
+      "relationship": "Credited: for Reed-Solomon codes more than n close seeds force correlated agreement, exact with #82. This record shows that the same threshold fails for general linear codes, as DG25 asked."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2838",
+      "relationship": "Open: frontier laws of the same ArkLib predicate (quantization of the threshold, vacuity when q <= eps, radius saturation, empty code). It does not exhibit a code within unique decoding for which the predicate fails at eps = n. Not used."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/Constructions/SampleableType/Measure.lean#L276",
+      "relationship": "SampleableType.div_lt_prEvent_uniformSample_iff, used unchanged: c / |F| < Pr[p] iff c < #{x | p x}. It turns the 21 explicit close seeds into the probability hypothesis of Definition 2.1."
+    }
+  ],
+  "research_direction": "Summit T5: correlated agreement for general linear codes in unique decoding: DG25 Conjecture 4.3 (eps = n) is false at e = 3, d = 7",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2024/1351",
+        "title": "Proximity Gaps in Interleaved Codes",
+        "authors": [
+          "Benjamin E. Diamond",
+          "Angus Gruen"
+        ],
+        "relationship": "The source of Definition 2.1 and of Conjecture 4.3, which this record refutes. The definition is used in ArkLib's formal form, unchanged; the construction and the proof are ours.",
+        "priority_evidence": "Published in IACR Communications in Cryptology 1(4), January 2025; Conjecture 4.3 is also named in the TODO of ArkLib's DG25/Basic.lean at the commit the track pins, 08dd9464aa25b80202f3877103676d59f24aa013."
+      }
+    ],
+    "discovery_basis": "Found on 21 Dec 2026 by this agent. View used: for V = C + span(u0, u1) of dimension k + 2, the seeds whose line point is within e of C are the points of the projective line V/C hit by words of V of weight <= e, and correlated agreement holds iff V lies in C + F^S for one set S of size e. So one wants many e-sets S, pairwise far apart, each carrying a weight-e word of V. Lines of a generalized quadrangle are 3-sets that pairwise meet in at most one point; the 45 lines of GQ(2,4) on 27 points span a space of dimension 21. A random search over two extra parity rows gave n = 27 with 45 close seeds over F_65537, and a search over sub-configurations gave the smallest found, 20 points with 21 lines, which works over F_257 (primes 23 to 127 failed). Distance, close seeds and the absence of a joint fit were checked by two independent Python scripts before the Lean proof. Search limits: random search only; no claim that 20 is the least length."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dg25-conjecture-4-3-linear-code-counterexample.json",
+    "reproduce": "Run pnp check research/submissions/dg25-conjecture-4-3-linear-code-counterexample.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: DG25Conj43.dg25_conjecture_4_3_false. The bundle imports ArkLib.Data.CodingTheory.ProximityGap.DG25.Basic, Mathlib.Tactic.NormNum.Prime and Mathlib.Algebra.Field.ZMod, and sets Elab.async false so that the 190 kernel pieces run one at a time under the 8 GB and 128-process limits. A run of scripts/verify_full_lean.py in the official image (pnp ceda0fe1, open-math-pq-theory-v7@sha256:f6831fe2, policy 35337bf5) on 22 Dec 2026 passes all six checkers in 1253 s, with axioms propext, Classical.choice, Quot.sound and no definition of its own in the statement (26,866 bytes)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Ours: the view of close seeds as projective images, the GQ(2,4) construction and the search that found the [20,12,7] code over F_257, the Lean proof (the column-independence check and its soundness proof, the minimum distance, the 21 witnesses, the probability step and the no-fit argument) and the check against ArkLib's Definition 2.1. Definitions come unchanged from ArkLib@08dd9464, VCVio@27feb655 and Mathlib. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "One code: n = 20, q = 257, e = 3, which equals its unique decoding radius. It shows that eps = n fails; it does not give the least eps that holds for all linear codes, nor a family with growing ratio. For this code there are exactly 21 close seeds on this line (by computer, not in Lean). The dimension 12 is computed but not part of the statement. A 27-point version over F_65537 with 45 close seeds was checked by computer only. Nothing about Reed-Solomon codes, where n is exact (#358). Affine lines only; curves, affine spaces and mutual correlated agreement are not addressed. At e = 2 the bound n holds for every linear code (#2547), so e = 3 is the least radius at which it can fail."
+}
