@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Phase-sensitive compressed database collision bounds with leading constants 1.729 and 1.6699",
+  "claim": "For adaptive programs with call budget t >= 1, query mass at most w and N answers, set m = min(w,t). Starting empty, compressedRuntime has final database collision weight at most (1.729 t^2 + t)m/N without phase credit and ((1+s)(1.6699 t^2 + t)/N + (1+1/s)10^13 t^2/N^2)m for every s > 0. At s = 0.01 the latter beats (7t+5)t m/(4N) for N >= 10^17 and w > 0. The operator result lifts PhaseLeakBound with uniform error E for any binary database label.",
+  "novelty": "For Phi_j(c) = u_j c^2/2 take u_0 = 1000t and u_j = (1-x)(0.996004+0.29904x)/x at x = j/t. A discriminant pays slopes b-u_j and b for b = 0.998/x + 0.14x. The exact phase marginal u_j(c+1/2) times the flip fraction costs at most 2000t/N times the empty drop at every population. This absorbs the error before telescoping. A first-call mass cap controls small N.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CollisionPotential.lean",
+      "relationship": "Replaces the 7/4 calibration and discharges the trace conditions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/LocalPotential.lean",
+      "relationship": "Supplies the local estimate but not the population reserve."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CollisionBlocks.lean",
+      "relationship": "The earlier block lift discards phase credit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/04b745efafcc567991d2edf081ede5b8b4b2ddd3/research/submissions/t1-local-potential-leak-rate-exact-frontier.json",
+      "relationship": "Classifies local rates, not runtime schedules."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle collision estimates for T1.1",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the curvature, rational rate envelopes and phase reserve directly from the pinned one-cell inequalities."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-phase-drop-collision-potential-sub-167.json",
+    "reproduce": "Run pnp check research/submissions/t1-phase-drop-collision-potential-sub-167.json --lean under the pinned pq-theory policy."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the calibration and formalized the operator lift and runtime estimates with AI assistance."
+  },
+  "limitations": "This estimates collisions in one ideal database, not an output pair. It excludes extraction ports and does not claim an optimal threshold."
+}
