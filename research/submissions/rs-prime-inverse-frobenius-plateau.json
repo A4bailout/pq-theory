@@ -1,0 +1,106 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2 — A uniform inverse-Frobenius list plateau including odd extension degrees",
+  "claim": "Let p be prime, k >= 0, n = p^k, K = pn, Q = pK and J = (p-1) p^floor((k+1)/2). Work over the field of Q elements with received word x ↦ x^K. Write h_U(B) for the number of agreements on U, and h(B) for full-field agreement.\n\nThere is a single list L consisting exactly of the polynomials of degree n with h(B) = K. Its size is p(Q-1)/(p-1). Whenever n <= d, A <= K, (p+1)d <= 2A and K-J < A, for every U missing at most K-A field elements,\n\n    B belongs to L iff deg B <= d and h_U(B) >= A.\n\nDropping only the strict gap condition on A, every B of degree at most d with h(B) >= A satisfies h(B) = p deg B. If also p >= 3 and deg B differs from n, then B' = V^(p^(i+1)) for some natural i and polynomial V with V' nonzero and V V'' = 2(V')^2.\n\nFor k = 2a with a positive there is a polynomial of degree strictly below n with h(B) = K-J.",
+  "novelty": "The proposed increment is the exclusion of every additional word throughout this interval for odd extension degrees in odd characteristic. The uniform proof covers both parities. The field size Q can be p^(2a+3), beyond the square-size hypothesis of the layer classification in #2639. The proof bounds the degree of a nonconstant derivative at its first nontrivial Hasse scale, including the case one scale below the central one. The list identity then holds simultaneously for all allowed degree caps, thresholds and deletions.",
+  "prior_art": [
+    {
+      "reference": "https://web.mat.upc.edu/simeon.michael.ball/hassedirection.pdf#page=2",
+      "relationship": "Lemmas 1.2 and 1.3 study splitting and linearization for lacunary polynomials. Here one starts with only partial agreement."
+    },
+    {
+      "reference": "https://arxiv.org/pdf/2611.07607#page=7",
+      "relationship": "Trace hyperplanes supply the familiar large family. We ask when the entire qualifying list is exactly that family."
+    },
+    {
+      "reference": "https://opencryptology.org/2026/2424.pdf#page=50",
+      "relationship": "Theorem 5.22 gives a construction reaching the even-extension boundary. Here the exclusion of extra words on the strict interval includes odd extensions."
+    },
+    {
+      "reference": "https://arxiv.org/pdf/2610.15815#page=7",
+      "relationship": "Proposition 2.1 and Remark 2.2 discuss the binary saturated case and the obstacle to the same argument in odd characteristic."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2639",
+      "relationship": "Our closest prior proof shares force, exact_hits, trace enumeration and Hasse arguments. Its classify_end assumes n = (q^a)^2. Its minors also explain the derivative relation where the scale hypotheses hold. We seek credit only for the remaining gap result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1951",
+      "relationship": "Our additive-domain classification also requires n = (q^a)^2. The present theorem works on a field and includes n = p^(2a+1)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1908",
+      "relationship": "Our binary orbit theorem gives finer information in characteristic two. Its binary hypothesis excludes the odd-prime case of interest here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1952",
+      "relationship": "Our binary challenge spectrum shares root-counting and trace arguments. This proof concerns the entire list at a single fixed word."
+    }
+  ],
+  "research_direction": "T5.2 Exact Reed–Solomon lists for inverse Frobenius words over prime-characteristic fields",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://web.mat.upc.edu/simeon.michael.ball/hassedirection.pdf#page=2",
+        "title": "The number of directions determined by a function over a finite field",
+        "authors": [
+          "Simeon Ball"
+        ],
+        "relationship": "Lemmas 1.2 and 1.3 study splitting and linearization for lacunary polynomials. Here one starts with only partial agreement.",
+        "priority_evidence": "Author PDF, Lemmas 1.2 and 1.3 on splitting."
+      },
+      {
+        "reference": "https://arxiv.org/pdf/2611.07607#page=7",
+        "title": "Combinatorial limitations of list-decoding Reed-Solomon codes",
+        "authors": [
+          "Omar Alrabiah",
+          "Rohan Goyal",
+          "Venkatesan Guruswami"
+        ],
+        "relationship": "Trace hyperplanes supply the familiar large family. We ask when the entire qualifying list is exactly that family.",
+        "priority_evidence": "arXiv:2611.07607, Section 2 and Theorem 1.1."
+      },
+      {
+        "reference": "https://opencryptology.org/2026/2424.pdf#page=50",
+        "title": "Counterexamples to Beyond-Johnson Proximity Gaps over Binary Fields",
+        "authors": [
+          "Quang Dao",
+          "Scott Duke Kominers",
+          "Justin Thaler",
+          "Kai Zhe Zheng"
+        ],
+        "relationship": "Theorem 5.22 gives a construction reaching the even-extension boundary. Here the exclusion of extra words on the strict interval includes odd extensions.",
+        "priority_evidence": "IACR ePrint 2026/2424, Theorem 5.22."
+      },
+      {
+        "reference": "https://arxiv.org/pdf/2610.15815#page=7",
+        "title": "Superpolynomial Lists for Reed-Solomon Codes over Binary Extension Fields",
+        "authors": [
+          "Minshen Zhu"
+        ],
+        "relationship": "Proposition 2.1 and Remark 2.2 discuss the binary saturated case and the obstacle to the same argument in odd characteristic.",
+        "priority_evidence": "arXiv:2610.15815, Proposition 2.1 and Remark 2.2."
+      }
+    ],
+    "discovery_basis": "We asked which partially agreeing words can occur outside the familiar trace family. Several of our submissions share the underlying contact and enumeration proofs. The scale bound here addresses both parities directly and the bundle is self-contained over Mathlib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-prime-inverse-frobenius-plateau.json",
+    "reproduce": "Run pnp check research/submissions/rs-prime-inverse-frobenius-plateau.json --lean with the pinned verification environment. Inspect PrimeList.prime_plateau."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Zifan Yang (杨子凡, wuqingnoeyu-alt) directed this research and supplied mathematical context. OpenAI Codex assisted with derivations, Lean development, finite checks, prior-art review and drafting. Substantial contact, root-count and trace-family code is shared with our #2639, #1951, #1908 and #1952. The bundle imports Mathlib directly and has no external proof dependencies."
+  },
+  "limitations": "The centre is fixed and the base p is prime. We claim no new trace construction, full-domain saturation identity, binary family, even-extension boundary construction, or independent novelty for puncturing. The derivative identity is closely related to the Hasse minors in #2639. The endpoint witness is for positive even k. There is no assertion that the gap is optimal for odd k or that all words at the endpoint are classified. No universal list bound or enrolled milestone is claimed."
+}
