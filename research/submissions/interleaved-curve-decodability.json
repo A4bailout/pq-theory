@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: curve decodability survives row-wise interleaving: (l,delta,a,b)-curve-decodable C with C(a,b) <= q gives C^kappa with the same (l,delta,a,b)",
+  "claim": "Proves `K6CurveInterleave.interleaved_isCurveDecodable` over pinned ArkLib@08dd9464 (`CodingTheory.IsCurveDecodable`, GG25 Definition 3.1; `Code.ModuleCode.moduleInterleavedCode`; no self-defined notion in the statement). Let F be a finite field (q = |F|), A a finite F-module, C a submodule of the words iota -> A, kappa any finite row index, and l, delta, a, b with b <= a and binom(a, b) <= q. If C is (l, delta, a, b)-curve-decodable (for every u_0..u_l and every codeword family U: whenever Pr_gamma[dist(sum_j gamma^j u_j, U gamma) <= delta] >= a/q there are codewords c_0..c_l with Pr_gamma[close and U gamma = sum_j gamma^j c_j] >= b/q), then the row-wise interleaved code C^kappa, over the alphabet kappa -> A, is (l, delta, a, b)-curve-decodable with the SAME parameters, for every kappa. This is Jo (ePrint 2026/891) Theorem 5.7. Proof, all formal: (1) counting form of the definition; (2) Lemma 5.2: at most l+1 values in C lie on one codeword curve (Lagrange basis, coefficients in C); (3) Lemma 5.4: if C != 0, b > l+1 and a <= q, every word has a codeword farther than delta (else gamma^(l+1) v would equal a degree-l codeword curve at b > l+1 points); (4) Theorem 5.5: the close set A0 (|A0| = a) can be fixed in advance with the b matches inside it (replace U off A0 by far codewords); (5) Lemma 5.6: a row combination lambda.U does not increase distance, commutes with the curve and maps C^kappa into C; (6) Lemma 3.2: at most q proper subspaces of F^kappa do not cover it; (7) for each b-subset B of A0 the lambda with lambda.U on a codeword curve on B form a subspace V_B; by (4) for C they cover F^kappa; there are binom(a,b) <= q of them, so one is all of F^kappa, and its witnesses at the unit vectors are the rows of an interleaved codeword curve through U on B.",
+  "novelty": "Pinned ArkLib's Jo26 port formalizes only the MCA half (mcaError_moduleInterleavedCode_eq_of_card_le) and lists as open 'Introduce the marked curve-decodability definition. Prove the equivalence and interleaving-transfer results for curve decodability' (docs/kb/papers/Jo26.md). This record proves the transfer over the upstream GG25 definition, with the marked form (Theorem 5.5, the direction needed) as bundle lemma `marked`; the new content is that marked form and the transfer (Theorem 5.7). Lemma 3.2 is upstream `Submodule.exists_forall_notMem_of_card_le`, re-proved here in a special case; Lemma 5.4 follows the non-covering argument of open ArkLib #1838 (`exists_relHammingDist_gt_of_isCurveDecodable`). Curve decodability is the GG25 route to curve MCA (upstream IsCurveDecodable.mcaError_le); with this record it applies to interleaved codes (trace columns, batched constraints) with no loss in a, b and no interleaving-width factor. Dup search 2026-12-18 before 01:59Z over pq-theory PR titles (curve, interleav, Jo26, decodab), plus an artifact grep of #2120–#2172: no `moduleInterleavedCode`, `marked` or `Jo26`; `IsCurveDecodable` only in #2146/#2149/#2154/#2161 (base codes, no interleaving). Sibling lane k2 works on CurveDecoding's n < |F| hypothesis (a different statement).",
+  "prior_art": [
+    {
+      "reference": "Sunghyeon Jo, Interleaving Stability for Mutual Correlated Agreement and Curve Decodability, IACR ePrint 2026/891, Lemmas 3.2, 5.2, 5.4, 5.6, Theorems 5.5 and 5.7",
+      "relationship": "Paper source of the theorem and proof, formalized here; the field-size-weighted variant (Theorem 5.8) is not formalized."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGap/CurveDecoding.lean (IsCurveDecodable, card_le_of_curve_roots, IsCurveDecodable.mcaError_le)",
+      "relationship": "Upstream definition used in the statement; the root-count lemma is used in Lemma 5.4; mcaError_le is the consumer for interleaved codes."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/Interleaving.lean (mcaError_moduleInterleavedCode_eq_of_card_le)",
+      "relationship": "The MCA half of Jo26 (Theorem 4.4), already upstream; this record is the curve-decodability half, which upstream lists as open."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2146 (closed, gg25-subspace-design-curve-mca milestone)",
+      "relationship": "Curve MCA for base subspace-design codes; different object. This record transfers curve decodability (the GG25 premise) to interleavings."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ToMathlib/LinearAlgebra/Submodule/Union.lean (`Submodule.exists_forall_notMem_of_card_le`)",
+      "relationship": "Upstream Lemma 3.2, used in specialised form."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/pull/1838 (open; `exists_relHammingDist_gt_of_isCurveDecodable`)",
+      "relationship": "Lemma 5.4 non-covering, same statement; no marked form or interleaving."
+    }
+  ],
+  "research_direction": "Summit T5: proximity gaps for interleaved codes via curve decodability without interleaving loss",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Formalizes Jo26 Theorem 5.7 (with Lemmas 3.2, 5.2, 5.4 and the needed direction of Theorem 5.5) over the upstream GG25 definition; closes the open item on the pinned ArkLib Jo26 paper page.",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2026/891",
+        "title": "Interleaving Stability for Mutual Correlated Agreement and Curve Decodability",
+        "authors": [
+          "Sunghyeon Jo"
+        ],
+        "relationship": "Theorem 5.7 and its supporting lemmas, formalized here.",
+        "priority_evidence": "IACR ePrint 2026/891; cited as Jo26 in pinned ArkLib (docs/kb/papers/Jo26.md, ProximityGenerator/Interleaving.lean)."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/interleaved-curve-decodability.json",
+    "reproduce": "Run `pnp check research/submissions/interleaved-curve-decodability.json --lean` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGap.CurveDecoding, ArkLib.Data.CodingTheory.InterleavedCode, Mathlib.LinearAlgebra.Lagrange; no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the open item, followed Jo26's proof, and wrote the Lean 4 proof over pinned ArkLib (counting forms, Lagrange interpolation in a module, marked form, main transfer; the subspace-cover and far-codeword steps re-prove upstream Lemma 3.2 and ArkLib #1838's Lemma 5.4 in the needed special form)."
+  },
+  "limitations": "Upper-transfer only (base to interleaved); the converse direction and the field-size-weighted variant (Jo26 Theorem 5.8, larger b0 to smaller b) are not formalized, and the marked definition appears only as a bundle lemma, not as a definition. Requires C to be a submodule (F-additive) and binom(a, b) <= q; this holds automatically for b in {a-1, a} whenever the property is non-vacuous (a <= q), but excludes the GG25 regime b = l n + 1 << a unless q is large. No new curve-decodability result for a concrete code is proved here."
+}
