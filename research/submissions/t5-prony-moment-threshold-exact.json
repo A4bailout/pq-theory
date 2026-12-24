@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Prony moment threshold exact - 2t syndrome moments determine a weight-t error pattern, 2t-1 do not (formal)",
+  "claim": "PronyMoments.result (Summit T5, Reed-Solomon syndrome decoding / Berlekamp-Massey infrastructure). Distinct sites D : Fin n -> F over a field F, t >= 1, error patterns e e' of Hamming weight at most t (pinned Mathlib Polynomial.eval/natDegree, Finset sums), syndrome moments s_j(e) = sum_i e i * (D i)^j. Packaged as 4 quantified conjuncts: (1) uniqueness: equal moments for all j < 2t force e = e'; (2) sharpness: for any two disjoint site sets A B of size t there are distinct exact-weight-t patterns supported on A resp. B whose moments agree for all j < 2t-1 and first differ at j = 2t-1, so 2t is the exact moment threshold; (3) vanishing of the 2t syndrome moments forces e = 0; (4) locator classification: a monic polynomial of degree the weight whose roots are exactly the support sites and which divides every annihilator of the pattern. Proof core: Lagrange basis extraction on the joint support for uniqueness, and comparison of the top coefficient in the interpolation identity for the inverse-derivative weights split across A and B for sharpness. Root statement references no candidate-defined declaration.",
+  "novelty": "Collision scout 2026-12-21 on MuncleUscles/pq-theory: research-branch slug tree and open-PR title list (300) have no prony, berlekamp-massey, moment-threshold or syndrome-moment entry. Nearest neighbours disclosed: our open #2977 Welch-Berlekamp key-equation locator classification (key equation N = E*f for a received word, not the syndrome-moment threshold), merged ark-rs-checkmatrix-syndrome-exact-frontier (parity-check syndrome fibres/cosets, not moment-count determination of sparse patterns), open #2916 interleaved power-decoding key equations (syndrome order under powering), merged rs-moment-gap-every-order (agreement moments of a centre word, not error-pattern syndrome moments), our credited #2775/#2555 MCA seed classifications and rejected #2774 (seed mechanism, deliberately not repeated). Re-scout on posting day.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2977 (open): Welch-Berlekamp key equation classified, locator pairs exactly (E, E*f)",
+      "relationship": "Our open key-equation classification for a received word in the unique-decoding regime. This record is the syndrome-moment (Prony/Berlekamp-Massey) threshold: exactly 2t power-sum moments determine a weight-t pattern and 2t-1 do not, with explicit sharp witnesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/ark-rs-checkmatrix-syndrome-exact-frontier.json (merged): checkMatrix syndrome fibres are code cosets",
+      "relationship": "Parity-check syndrome frontier for the pinned ArkLib code. Here the question is how many syndrome moments determine a sparse error pattern, with the exact threshold and sharpness witnesses, which a coset-fibre statement does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2916 (open): interleaved RS power-decoding key equations, syndrome order preserved iff power prime to characteristic",
+      "relationship": "Power-decoding syndrome-order frontier. Distinct mechanism: single-pattern Prony moment determination and its sharp threshold, no interleaving or powering."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-moment-gap-every-order.json (merged): RS agreement-moment spectrum above the dimension",
+      "relationship": "Agreement moments counting m-subsets where a centre word agrees with codewords. Unrelated moment notion: here moments are power sums of a sparse error pattern over its support sites."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon syndrome decoding: exact Prony/Berlekamp-Massey moment threshold 2t for weight-t error patterns",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "For two weight-t patterns with equal moments below 2t, Lagrange basis extraction on the joint support (size at most 2t, basis degree below 2t) writes each coordinate difference as a coefficient combination of the moment differences, hence zero. Sharpness: the inverse-derivative weights of a 2t-site locator have weighted power sums 0 below degree 2t-1 and 1 at degree 2t-1 by comparing top coefficients in the interpolation identity; splitting those weights across two disjoint t-sets gives distinct exact-weight-t patterns agreeing below 2t-1 and differing at 2t-1. Collision scout 2026-12-21: no prony/berlekamp-massey/moment-threshold slug or open PR; nearest open #2977 key equation, merged checkMatrix syndrome fibres, open #2916 power decoding.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-prony-moment-threshold-exact.json",
+    "reproduce": "pnp format + pnp check research/submissions/t5-prony-moment-threshold-exact.json at the current protocol pin, then hosted preflight before signing. Locally the exact artifact source (with its four pinned Mathlib imports prepended) compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true against pinned Mathlib fc4f59e5, axioms exactly [propext, Classical.choice, Quot.sound]; pp.all root statement 13517 non-whitespace bytes; triviality self-test 0 (decide/rfl/omega/simp all fail on the whole root); no candidate-defined declaration referenced in the root statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: Prony moment-threshold packaging (2t uniqueness, sharp 2t-1 witnesses from split inverse-derivative weights, vanishing-syndrome corollary, locator classification), proof route via Lagrange extraction and top-coefficient interpolation comparison, canonical-size control (pp.all 13517B), and duplicate check against key-equation #2977, checkMatrix syndrome fibres and power-decoding #2916."
+  },
+  "limitations": "Single error pattern over distinct sites in a field, weight at most t, moments indexed from j = 0; no claim about noisy/approximate moments, interleaved patterns, or list decoding beyond the unique-decoding weight regime."
+}
