@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM (MAXDEPTH) Collapsing & Height-h Merkle-Chain Collapsing Bounds, Unruh Reduction, and Tightness",
+  "claim": "Proves a unified, non-asymptotic characterization of quantum collapsing for random hash functions and height-h Merkle authentication chains in the adaptive variable-width Parallel-QROM (`MAXDEPTH`) model directly in VCVio@27feb655 / QuantumFoundations@5ecbeec2 (`qromBatchSpec`, `parallelOracleRuntime`, `compressedRuntime`; theorem `ParallelQromCollapsingTight.parallel_qrom_maxdepth_collapsing_merkle_tight`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Single-Hash Parallel-QROM Collapsing (`h = 1`): for any finite `X`, finite additive group `Y`, arbitrary `LocalSig.{1, 0}` two-stage parallel-QROM algorithms `(A_1, A_2)` with stage-1 depth `d_1` and total queries `Q_1`, stage-2 total queries `Q_2`, mixed state `ρ`, and predicate `E`, the coherent vs collapsed post-measurement advantage satisfies `|a_0 - a_1| <= tr(ρ) * ((10*sqrt 3*(Q_1 + 1)*sqrt(d_1 + 1) + (4*sqrt 6*Q_2 + 5*sqrt 2)) / sqrt |Y|)` — optimal `O((Q_1*sqrt d_1 + Q_2)/sqrt |Y|)` depth-aware scaling strictly improving on naive `O(Q_1^(3/2)/sqrt |Y|)` sequentialization — plus exact `p_0 H = p_1 H` for every injective `H`; (2) Height-`h` Merkle-Chain Parallel-QROM Collapsing (`∀ h >= 1`, arbitrary `nextDigest : Fin h -> X -> Y`): proves `|a_0 - a_1| <= tr(ρ) * ((10*sqrt 3*(Q_1 + h)*sqrt(d_1 + 1) + (4*sqrt 6*Q_2 + 5*sqrt 2)*sqrt h) / sqrt |Y|)` with exact `p_0 H = p_1 H` for injective `H`; (3) Unruh's Exact `p_coll / 2` Collision-to-Collapsing Reduction & Converse: lifts any `(d_1, Q_1)` parallel-QROM collision-finding algorithm `C` to a `(d_1 + 1, Q_1 + 1, 0, 0)` collapsing distinguisher over `LocalSig.instruments.{0}` with exact pointwise `p_0 H - p_1 H = p_coll H / 2` for every `H`; conversely, any non-injective `H` admits a `(0, 0, 0, 0)` distinguisher with `p_0 H = 1` and `p_1 H = 1/2`; (4) Constructive Tightness & Stage-2 Amplification Witnesses over `LocalSig.instruments.{0}`: (a) `(1, 1, 0, 0)` uniform-superposition witness with exact `avg_H p_0 = 1/|X| + (|X|-1)/(|X|*|Y|)` and `avg_H p_1 = 1/|X|`; (b) `(1, k, 0, 0)` parallel-batch birthday witness (`2 <= k <= |X|`) with exact `avg_H p_0 - avg_H p_1 = (1 - prod_{i<k} (1 - i/|Y|)) / 2`; (c) `(1, 1, 2, 2)` stage-2 reverse-Grover amplification witness with exact fiber-polynomial formulas and `avg_H p_0 - avg_H p_1 >= 4 / |Y|` whenever `12 <= |Y|` and `12 * |Y| <= |X|`.",
+  "novelty": "First machine-checked Lean 4 formalization of quantum collapsing and height-h Merkle-chain collapsing in the adaptive variable-width Parallel-QROM (`MAXDEPTH`) model, unified with Unruh's exact `p_coll / 2` collision-to-collapsing reduction, non-injective zero-query converse, parallel-batch birthday tightness, and stage-2 reverse-Grover amplification in a single baseline-only `VCVio@27feb655` theorem. Key proof innovations: (i) a direct parallel Fourier-block compressed-oracle collision-weight engine achieving the depth-aware `O((Q_1 + h) * sqrt(d_1 + 1) / sqrt |Y|)` bound (avoiding the `Q_1^(3/2)` sequentialization loss) via a CategoryTheory-free finite-Abelian Pontryagin duality proof (`conjTranspose_fourierMatrix_mul_local`) and Cauchy-Schwarz splitting over external and internal active coordinates; (ii) a deterministic backward database chain-walker `walkChain` with instability `<= h / |Y|` and purified-to-compressed unrecorded chain-weight bound `<= 2 * h / |Y|`; (iii) a sequential XOR-register commutator induction on the good collision-free recorded subspace paired with a two-game gentle-measurement projection replacement lemma; and (iv) explicit CPTNI/isometry implementations over `LocalSig.instruments.{0}` for all five reductions and tightness witnesses.",
+  "prior_art": [
+    {
+      "reference": "D. Unruh (EUROCRYPT 2016), 'Computationally Binding Quantum Commitments' & 'Collapse-Binding Quantum Commitments without Random Oracles' (ASIACRYPT 2016)",
+      "relationship": "Introduced collapsing hash functions, the collision-to-collapsing reduction (`p_coll / 2`), and Merkle-tree collapsing. Here formalized directly in Lean 4 in the adaptive variable-width Parallel-QROM (`MAXDEPTH`) model with explicit non-asymptotic constants and constructive witnesses."
+    },
+    {
+      "reference": "M. Zhandry (CRYPTO 2019), 'How to Record Quantum Queries, and Applications to Quantum Indifferentiability' & J. Don, S. Fehr, C. Majenz, C. Schaffner (EUROCRYPT 2022), 'Online-Extractability in the Quantum Random-Oracle Model'",
+      "relationship": "Developed compressed-oracle collision recording and collapsing/extractability proofs in the sequential QROM. Here we build a parallel batch compressed-oracle collision-weight engine in VCVio@27feb655 achieving depth-aware `O((Q_1 + h)*sqrt(d_1 + 1)/sqrt |Y| + Q_2*sqrt h/sqrt |Y|)` bounds for height-h Merkle chains."
+    },
+    {
+      "reference": "Q. Liu, M. Zhandry (CRYPTO 2019), 'Revisiting Post-Quantum Fiat-Shamir' / Y.-H. Chou, K.-M. Chung, T. Hsin, M. Zhandry (2025) & prior pq-theory PRs #2582, #3103, #3155",
+      "relationship": "Prior pq-theory PRs formalized parallel-QROM collision bounds (#2582), parallel-QROM/QRPM iterated-chain sequentiality (#3155), and sequential QROM Fiat-Shamir (#3103). None formalized parallel-QROM (`MAXDEPTH`) collapsing, height-h Merkle-chain collapsing, Unruh's exact `p_coll / 2` reduction, or stage-2 reverse-Grover collapsing amplification."
+    }
+  ],
+  "research_direction": "Summit T1 parallel QROM (MAXDEPTH) collapsing, height-h Merkle-chain collapsing, Unruh reduction, and tightness witnesses",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to formalize non-asymptotic adaptive variable-width Parallel-QROM (`MAXDEPTH`) collapsing and height-h Merkle-chain collapsing bounds together with Unruh's exact `p_coll / 2` reduction, non-injective zero-query converse, parallel-batch birthday tightness, and stage-2 reverse-Grover amplification directly in VCVio@27feb655 with zero self-definitions in the public theorem statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-maxdepth-collapsing-merkle-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-maxdepth-collapsing-merkle-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromCollapsingTight.parallel_qrom_maxdepth_collapsing_merkle_tight has statement_hash 57cb3f98f12b3f8504a6308a2f570a8d2b30d30e32e979c0ff71e9dcb4e69652, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the parallel compressed-oracle collision-weight engine, deterministic backward chain-walker and instability bound, XOR-register commutation induction, single-hash and height-h Merkle-chain Parallel-QROM collapsing bounds, Unruh collision-to-collapsing reduction, non-injective zero-query converse, constructive tightness and reverse-Grover amplification witnesses, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Parts 1 and 2 hold unconditionally for all finite `X`, finite `AddCommGroup Y`, `h >= 1`, arbitrary `nextDigest : Fin h -> X -> Y`, arbitrary `LocalSig.{1, 0}` two-stage parallel-QROM algorithms, mixed input states `ρ`, and predicates `E`. Part 3 holds unconditionally for all `(d_1, Q_1)` parallel-QROM collision algorithms and all non-injective `H`. Part 4 witnesses hold unconditionally over `LocalSig.instruments.{0}` (with `2 <= k <= |X|` for the batch birthday witness, and `12 <= |Y|` and `12 * |Y| <= |X|` for the `>= 4 / |Y|` stage-2 amplification corollary)."
+}
