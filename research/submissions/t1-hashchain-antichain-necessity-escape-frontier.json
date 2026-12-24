@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: antichain necessity exact frontier for pinned VCVio hash-chain extraction - comparable accepted digits escape with no collision or earlier coordinate",
+  "claim": "Directly over the pinned VCVio@27feb655 declarations HashChain.FirstMerge and HashChain.same_payload_or_first_merge_or_earlier (VCVio/CryptoFoundations/HashChain/Antichain.lean), Contribution.result proves the exact necessity frontier of antichain hash-chain extraction on Summit T1. Fix addressed partial hash chains (height, address, step, honest) whose honest values settle step by step, and a bounded accepted set of digit functions. Then the accepted set is an antichain in the pointwise order if and only if every accepted candidate payload reaching all honest terminals is exact (same digits and canonical values), first-merging (HashChain.FirstMerge), or canonical at a strictly decreased digit. Sufficiency is the pinned extraction theorem. Necessity is sharp: if two distinct accepted digit functions are comparable, the canonical forward-walk payload at the larger digits reaches every honest terminal yet is none of the three -- not exact, no first merge (every canonical prefix is honest), and no earlier coordinate. So checksum incomparability is the exact security boundary of WOTS/WOTS+C-style extraction, not a convenience hypothesis: any comparable accepted pair admits an extraction-escaping payload with no collision and no preterminal coordinate.",
+  "novelty": "Upstream VCVio@27feb655 and the merged wotsc-antichain-extraction-frontier (#2206) prove only the sufficiency direction: antichain accepted digits extract as exact, first-merge, or earlier. Neither states that antichain is necessary, nor exhibits the escaping payload when accepted digits are comparable. This result closes the characterization to an exact iff over the pinned HashChain.FirstMerge predicate, with the canonical forward-walk at the larger comparable digits as the sharp witness. It is distinct from the open single-chain first-merge frontier #2403 (reaching iff same-start or unique first merge, no accepted set), from the concrete leanXMSS checksum antichain #2026 (fixed 64 chains, no necessity), and from #478 (checksum incomparability iff a parameter inequality for one encoding family, no extraction predicate).",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@27feb655 VCVio/CryptoFoundations/HashChain/Antichain.lean (HashChain.FirstMerge, HashChain.same_payload_or_first_merge_or_earlier)",
+      "relationship": "Pinned declarations the root statement names and constrains; upstream proves sufficiency of antichain for extraction, not its necessity or the comparable-pair escape witness proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2206 (merged) wotsc-antichain-extraction-frontier",
+      "relationship": "Merged sufficiency extraction for checksum antichain payloads over the same pinned module (imports HashChain.Antichain.StrongPayload); does not characterize when extraction holds for an arbitrary accepted set, and gives no escaping payload for comparable accepted digits."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2403 (open) t1-hashchain-first-merge-exact-frontier",
+      "relationship": "Open single-chain first-merge frontier over HashChain.Extraction; no accepted digit set, no antichain condition, no multi-chain payload trichotomy."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2026 (open) leanXMSS WOTS checksum antichain exact frontier",
+      "relationship": "Concrete checksum antichain over 64 pinned leanXMSS chains; does not state necessity of incomparability for extraction over arbitrary accepted sets."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #478 (closed, unmerged) Winternitz checksum incomparability frontier",
+      "relationship": "Parameter inequality characterizing incomparability of one checksum encoding family; no HashChain.FirstMerge extraction predicate and no escaping payload."
+    }
+  ],
+  "research_direction": "Summit T1 WOTS/WOTS+C hash-chain extraction: exact necessity of checksum antichain acceptedness over pinned VCVio HashChain.FirstMerge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HashChain/Antichain.lean",
+        "title": "VCVio.CryptoFoundations.HashChain.Antichain at 27feb655 (HashChain.FirstMerge, same_payload_or_first_merge_or_earlier)",
+        "relationship": "Pinned declarations the root statement names and constrains; local VCVio package copy of Antichain.lean and Extraction.lean verified byte-identical to this pin.",
+        "priority_evidence": "pq-theory open-policy.json Policy v7 library table pins VCVio@27feb655b193341c6405d05ec4b0028284b44779; objective Summit T1 includes WOTS+C unforgeability and reusable extraction library theorems.",
+        "authors": [
+          "Alexander Hicks"
+        ]
+      }
+    ],
+    "discovery_basis": "Collision check 2026-12-19: pq-theory research tree 566 submission slugs, antichain only wotsc-antichain-extraction-frontier, hashchain/hash-chain/first-merge/escape/comparable 0; GitHub issue search (open+closed) antichain 17 hits reviewed (merged #2206 sufficiency, open #2026/#2403, closed #478/#547), antichain necessary 0, comparable digits forgery 0, same_payload_or_first_merge 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-hashchain-antichain-necessity-escape-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-hashchain-antichain-necessity-escape-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact iff characterizing antichain acceptedness by hash-chain extraction over pinned VCVio HashChain.FirstMerge, including the sharp canonical forward-walk escape witness for any comparable distinct accepted digit pair."
+  },
+  "limitations": "Abstract addressed partial hash chains only: no QROM/QRPM probability bound, no concrete leanXMSS checksum instantiation, and no secrecy claim for the earlier coordinate. Settled honest chains and bounded accepted digits are hypotheses, exactly as in the pinned extraction theorem."
+}
