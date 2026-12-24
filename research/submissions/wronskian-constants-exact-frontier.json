@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib classical and folded Wronskians vanish iff dependent over the operator constants, any field; exact classical top coefficient",
+  "claim": "Selected theorem WronConst.result (Lean 4.36, pinned ArkLib@08dd9464 names only: Polynomial.classicalWronskian, Polynomial.foldedWronskian). Over every field F, for every sigma and every family P : Fin sigma -> F[X], with no degree bound, finiteness, characteristic or generator hypothesis: (a) classicalWronskian sigma P = 0 iff there is c : Fin sigma -> F[X], c != 0, with derivative (c j) = 0 for all j and sum_j c j * P j = 0, i.e. P is dependent over the kernel of the derivative (F in characteristic 0, F[X^p] in characteristic p). (b) The coefficient of classicalWronskian sigma P at sum_j deg P_j - C(sigma,2) equals prod_j lc(P_j) * prod_{i<j} (d_j - d_i), degrees d cast to F. (b') If every P_j != 0, the degree of classicalWronskian sigma P equals sum_j deg P_j - C(sigma,2) iff the degrees are pairwise distinct in F. (c) For omega != 0, foldedWronskian sigma omega P = 0 iff there is c != 0 with (c j).comp (C omega * X) = c j for all j and sum_j c j * P j = 0, i.e. P is dependent over the omega-invariant polynomials (F[X^ord(omega)], or F for infinite order). So the hypotheses of ArkLib's classicalWronskian_ne_zero_of_basis / _of_natDegree_injective (ringChar F = 0 or k <= ringChar F) and of foldedWronskian_ne_zero_iff_linearIndependent ([Fintype F], omega a generator of F*, k <= |F| - 1) are replaced by exact criteria valid everywhere. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "ArkLib proves only one direction of each certificate, and only where the constants are F and degrees stay below the characteristic or the order: the classical case by a Vandermonde top coefficient that needs the characteristic guard, the folded case by a Moore matrix in F[X]/(X^(q-1) - omega) that needs a generator of a finite field. Neither says what a vanishing Wronskian means outside those regimes; ArkLib's docstring only notes that X^p breaks the classical guard. Here one induction on sigma handles both operators over F[X] itself, without fraction fields: with a nonsingular leading minor, a kernel vector v and its image D v (resp. v(omega X)) lie in the kernel of a (sigma-1) x sigma matrix with nonsingular first columns, so D u * v_j = u * D v_j with u = v_last != 0 (resp. u(omega X) v_j = u v_j(omega X)). The constants are then produced explicitly: c_j = v_j u^(p-1) in characteristic p; c_j = v_j prod_{0<i<e} u(omega^i X) for ord omega = e; and in characteristic 0 or infinite order a top-coefficient comparison (X u' w = u X w', resp. omega^deg u = omega^deg w) forces v_j = a_j u with a_j in F. Part (b) evaluates the Leibniz expansion with the bounds deg D^i P_j <= d_j - i only, so it holds in every characteristic, and (b') is the exact degree frontier. No credited record treats the vanishing locus of either Wronskian; credited #2880 computed only folded coefficients.",
+  "limitations": "The kernels are stated as operator kernels (derivative c = 0, c(omega X) = c); their identification with F[X^p] and F[X^ord(omega)] is elementary and not formalized. Part (c) needs omega != 0, and this is necessary: for omega = 0, 1, X, X^2 have vanishing folded Wronskian but are independent over the invariants F. The record does not re-derive the subspace-design theorems that use these certificates. Disclosure: our own open #3163 contains a private helper (foldedWronskian_basis_ne_zero, via #2880's top coefficient) showing nonvanishing for a basis of polynomials of degree < k when omega^0..omega^(k-1) are distinct; that conclusion follows from (c) by a short block argument, so (c) subsumes that helper (our own work, no port). (b) is the classical counterpart of #2880's folded top coefficient and reuses ArkLib's descending-Pochhammer Vandermonde evaluation.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464, ArkLib/Data/Polynomial/ClassicalWronskian.lean (classicalWronskian_ne_zero_of_natDegree_injective, classicalWronskian_ne_zero_of_basis)",
+      "relationship": "The pinned classical certificates with the guard ringChar F = 0 or k <= ringChar F. This record gives the exact vanishing criterion and the exact top coefficient in every characteristic; the Pochhammer evaluation of the Vandermonde determinant follows ArkLib's proof."
+    },
+    {
+      "reference": "ArkLib@08dd9464, ArkLib/Data/Polynomial/FoldedWronskian.lean (foldedWronskian_ne_zero_iff_linearIndependent, foldedWronskian_eq_zero_of_not_linearIndependent)",
+      "relationship": "The pinned folded certificate for a generator of a finite field and k <= |F| - 1; its hypothesis-free easy direction is the model of the easy direction of (c). This record gives the exact criterion for every omega != 0 over every field."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2880",
+      "relationship": "Credited: top and bottom coefficients of the folded Wronskian and its degree frontier. Part (b) is the classical analogue; coeff_prod_top follows its lemma. Not a dependency: (a)-(c) do not use folded coefficients."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3163",
+      "relationship": "Our own open PR (FRS/UM subspace design order and characteristic frontier). Its private helper foldedWronskian_basis_ne_zero is subsumed by (c); disclosed in limitations."
+    },
+    {
+      "reference": "M. Bocher, Certain cases in which the vanishing of the Wronskian is a sufficient condition for linear dependence, Trans. AMS 2 (1901); V. Guruswami and S. Kopparty, Explicit subspace designs, Combinatorica 2016",
+      "relationship": "Classical Wronskian theory over C and the folded Wronskian certificate of subspace designs; the positive-characteristic and arbitrary-order statements are the standard differential/difference-algebra versions, formalized here for ArkLib's definitions."
+    }
+  ],
+  "research_direction": "Summit T5: exact linear-independence certificates behind ArkLib UM/FRS subspace designs, removing characteristic and generator guards",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2880",
+        "title": "Summit T5: ArkLib folded Wronskian exact two-ended degree frontier: Vandermonde top/bottom coefficients, degree iff distinct omega powers (formal)",
+        "authors": [
+          "tanyinan66"
+        ],
+        "relationship": "Folded coefficient frontier; part (b) is its classical counterpart and coeff_prod_top follows its lemma.",
+        "priority_evidence": "Credited on research as pr-2880-fd046bc3dff5-435a8d7a1cfe."
+      }
+    ],
+    "discovery_basis": "Reading the hypotheses of the ArkLib Wronskian certificates behind isSubspaceDesign_umCode_sub_one and isSubspaceDesign_frsCode_sub_one. Exhaustive checks before formalizing: classical iff and top-coefficient formula over GF(2), GF(3), GF(5) for sigma = 2, 3 (up to 82k families), folded iff over GF(3), GF(5), GF(7) with ord omega 2 and 6 and degrees above the order (up to 4.9M pairs); 0 failures. Duplicate searches on 2026-12-21 over all PR titles (Wronskian, Casoratian, linearly independent, folded) found only #2880 (folded degree) and closed #1269, #1670 (unrelated)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wronskian-constants-exact-frontier.json",
+    "reproduce": "Run the pinned full Lean verifier (pq-theory image open-math-pq-theory-v7@f6831fe2, protocol da044c0f) on research/artifacts/wronskian-constants-exact-frontier.json, root WronConst.result, no dependencies. #print axioms gives propext, Classical.choice, Quot.sound. No sorry, native_decide, axioms, macros or notation."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic) gap analysis of the ArkLib Wronskian hypotheses, the uniform kernel-proportionality induction and explicit constants in each characteristic and order, exhaustive finite-field checks, Lean formalization and verification; human-directed submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
