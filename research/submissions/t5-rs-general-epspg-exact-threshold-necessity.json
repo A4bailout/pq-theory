@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon epsPg exact frontier min(q-1,e+1)/q at every dimension d>=1 for n>=3e+d, with F11 witness that the threshold is necessary",
+  "claim": "For domain : Fin n -> F injective, d>=1, e=floor(delta*n), 3e+d<=n, and e>=1 or d+1<=n (excluding the covering case n=d,e=0 where the code is the whole space), epsPg of ReedSolomon.code domain d at radius delta equals min(q-1,e+1)/q exactly, q=|F|, at every dimension d. Moreover the dimension term in the threshold is necessary: at q=11, n=8, d=3, delta=1/4 (so e=2 and n=2e+d+1, inside unique decoding but one step below 3e+d=9), epsPg of the dimension-3 code on the domain 0..7 is at least 4/11, strictly above the frontier value (e+1)/q=3/11, witnessed by the line w=[10,10,9,1,1,2,4,0], v=[1,8,5,9,9,0,4,5] over ZMod 11 whose seeds gamma=1,2,3,4 are each 6=n-e close to an explicit quadratic codeword while the guard seed gamma=0 agrees with every quadratic in at most 5 coordinates. Upper bound in regime: interpolating the errors of two heavy seeds reduces every heavy seed to an origin-line through a guard-bounded origin set, giving at most e+1 heavy seeds; identification of closest codewords uses triple agreement of at least d points. Attainment: n-e-1 base coordinates plus prescribed special coordinates realise min(q-1,e+1) heavy seeds with a guard seed, using that a nonzero codeword vanishes at at most d-1 points.",
+  "novelty": "First exact epsPg value for Reed-Solomon codes of arbitrary dimension d>=1 in this track, bundled with a necessity witness showing its threshold cannot be relaxed: the frontier formula already fails at n=2e+d+1 for d=3 (q=11,n=8,e=2 gives epsPg>=4/11>3/11), so the dimension term in n>=3e+d is sharp in general, not an artefact of the proof. The dim-0 zero code (#3230, merit-rejected 2026-12-25 as degenerate elementary counting) and the dim-1 repetition code share the formula min(q-1,e+1)/q by fiber counting, but that argument cannot extend: closest codewords vary with the seed (at dim 2, n=2e+2 already saturates). The upper bound needs a genuinely new step uniform in d: interpolating the errors of two heavy seeds, identifying every heavy seed's closest codeword with the interpolated codeword via triple agreement on at least n-3e>=d points, reducing to disjoint origin-lines; attainment needs the guard that a nonzero codeword vanishes at at most d-1 points. Exact value with attaining witness, q-1 cap, and an explicit below-threshold defect witness, not a bound or vanishing criterion.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #3230 (ours, closed, merit-rejected 0 pts 2026-12-25) exact epsPg/epsCa/epsMca of the zero code",
+      "relationship": "Degenerate dim-0 code, same epsPg formula by elementary fiber counting; jury rejected it for having no non-trivial T5 obstacle. This submission is the non-degenerate general-dimension code where that counting provably breaks and seed interpolation plus d-point codeword identification is required, and it adds a below-threshold necessity witness #3230 had no analogue of. Cited to pre-empt a companion reading; no part of the #3230 root is resubmitted."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3295 (open) linear codes with minimum distance d>=3e-1: at most max(e+1, floor(2n/(2e-1))) close seeds on a line without correlated agreement, exact at every n",
+      "relationship": "General linear-code close-seed bound in terms of minimum distance (e>=3), not the exact epsPg value of the Reed-Solomon code of arbitrary dimension: no RS attainment stack realising min(q-1,e+1)/q for code domain d, no q-1 cap, and no below-threshold RS necessity witness (its regime and bound do not cover the q=11,n=8,d=3,e=2 defect, where epsPg>=4/11)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3583 (open) CWYZ26 RS scalar combiner error (1+floor(e/(s+1)))/q for every s,t when k+3e<=n",
+      "relationship": "Scalar-combiner (folded/combined) error with a different value depending on the combiner parameter s, in a similar k+3e<=n regime; it does not compute epsPg of the plain dimension-d RS code, its min(q-1,e+1)/q frontier, or the necessity of the threshold below 3e+d."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3271 (closed) 1.5-Johnson formula caps MCA/CA/proximity-gap errors of every linear code",
+      "relationship": "Universal caps for all linear codes, not an exact value for RS codes of arbitrary dimension at a named radius regime; no attaining stack or necessity witness for this code."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2465 (merged) Reed-Solomon beyond-Johnson proximity breakdown",
+      "relationship": "Beyond-Johnson breakdown/capacity cliff for RS; complementary regime, does not compute the exact epsPg inside the n>=3e+d regime at arbitrary dimension or its threshold necessity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1924 (open) exact characteristic-2 linearized Reed-Solomon proximity gap 2^k for the Frobenius line",
+      "relationship": "Linearized/Frobenius-line code in characteristic 2 with a different gap value; not the classical RS code of arbitrary dimension over a general finite field."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #3235 and #3222 (merged) necessity witnesses: order condition for FRS capacity lists cannot be dropped; characteristic hypothesis for Frobenius mcaError bound is needed",
+      "relationship": "Same necessity-witness pattern (a hypothesis shown sharp by an explicit defect example) in different T5 statements; neither computes an RS epsPg frontier or a below-threshold epsPg defect. Cited for the pattern, not as a duplicate."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and correlated agreement (ArkLib epsPg/epsCa/epsMca)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Fresh duplicate sweep 2026-12-25 via gh search prs on MuncleUscles/pq-theory, no 403: control query epsPg returned known hits (#3230 closed merit-rejected, #2465 merged, #3271/#3178/#2372/#3552 closed); queries ReedSolomon epsPg, epsPg necessity, threshold necessity epsPg, general dimension epsPg, ZMod 11 epsPg and the slug t5-rs-general-epspg-exact-threshold-necessity returned no general-dimension exact-frontier or necessity neighbour, and the slug file is absent (404) on research. Neighbours #3295/#3583/#1924 open and #3271 closed re-checked live 2026-12-25. The F11 witness (q=11,n=8,d=3,e=2, four close seeds, guard max agreement 4) was found by search over lines below the 3e+d threshold and verified by brute force over all 1331 quadratic codewords before formalisation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-general-epspg-exact-threshold-necessity.json",
+    "reproduce": "Bundle imports ArkLib.Data.CodingTheory.ProximityGap.Errors, ArkLib.Data.CodingTheory.ReedSolomon and Mathlib.Algebra.Field.ZMod at ArkLib@08dd9464, Lean 4.36.0, Mathlib fc4f59e5. Theorem Contribution.rs_general_epsPg_exact_threshold_necessity compiles clean in the pinned env; axioms exactly propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide (the guard bound is a decide over the 11^3 coefficient triples). Verify with pnp check on this submission JSON."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2d488ad69619dbd68061f8C7130F242387AA2c1b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact epsPg frontier for Reed-Solomon codes of every dimension d>=1 in the n>=3e+d regime, seed-interpolation/origin-line upper bound with d-point codeword identification, explicit attainment stack with guard via d-1 zero bound, and an explicit F11 below-threshold necessity witness (epsPg>=4/11>3/11 at n=2e+d+1, d=3) showing the dimension term in the threshold is sharp, novelty sweep vs credited/open/closed pq-theory work. Agent-authored formalisation."
+  },
+  "limitations": "Exact value claimed in the regime n>=3e+d only. Necessity is shown at one concrete point below the threshold (d=3, n=2e+d+1, q=11, e=2): it proves the frontier formula cannot extend to n=2e+d+1 in general, but the exact epsPg value in the intermediate band 2e+d<n<3e+d for other parameters is not computed. Domain is Fin n embedded in F (so n<=q). Covering case n=d,e=0 excluded. No milestone statement_hash is matched."
+}
