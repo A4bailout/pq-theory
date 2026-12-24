@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 oracle disagreement exact coherent constant: 4 at even-order differences, 4cos^2(pi/2o) at odd order o, attained by characters; 4 sharp iff |Y| even",
+  "claim": "Selected theorem CoherentDisagreement.result (imports VCVio.Quantum.Oracle.OracleDisagreement and Mathlib's finite-abelian Pontryagin duality and ZMod circle characters; no dependencies), stated only with pinned constants: Quantum.oracleUnitary, MatrixMap.conj, the Kronecker product, Matrix.PosSemidef, addOrderOf, AddMonoid.exponent, Real.cos. It determines the constant in VCVio's re_trace_oracle_disagreement_le (squared Kraus difference of two additive oracle gates at most 4 times the input weight on the disagreement set) exactly, in the coherent regime. Let c(o) = 4 if o is even and c(o) = 4cos^2(pi/(2o)) if o is odd (so c(1) = 0). (a) For every finite X, finite additive group Y, spectator D, tables f g : X -> Y and positive semidefinite rho: Re tr conj((O_f - O_g) (x) 1_D) rho <= sum over basis states b of c(addOrderOf(f x_b - g x_b)) * Re rho_bb. (b) For every f, g and address x (D nonempty) there is a positive semidefinite rho of trace 1, with zero diagonal off address x, whose weight is exactly c(addOrderOf(f x - g x)). So the per-address constant is exact for every pair of tables, including the XOR oracle on bit strings (order 2, constant 4). (c) For every finite additive group Y and real C: the bound weight <= C * (input weight on S) holds for all X, D, tables agreeing outside S and positive semidefinite inputs iff C >= 4 when |Y| is even, and iff C >= 4cos^2(pi/(2 exp Y)) when |Y| is odd. So the upstream 4 is optimal exactly over even-order answer groups and is never attained over odd-order ones; for ZMod 3 the best constant is 3, for ZMod 5 it is (5+sqrt 5)/2. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "New argument: the coherent constant is a spectral quantity of translations on the answer register, and characters diagonalize it. At address x the operator (O_f - O_g)^dagger (O_f - O_g) is 2 - T_d - T_-d with T_d translation by d = f x - g x. A Parseval identity for the form u -> <u, rho u> over AddChar Y C (parseval_form) rewrites the weight as |Y|^-1 sum_psi |psi(f x) - psi(g x)|^2 <chi_psi, rho chi_psi> with character states chi_psi, so positivity of rho is used only on those vectors and no spectral decomposition of rho is needed. psi(d) is an o-th root of unity, and for odd o its argument 2 pi n/o has 2|n| <= o - 1, which gives |psi(d) - 1|^2 <= 2 + 2cos(pi/o) = 4cos^2(pi/(2o)). The matching witness pulls ZMod.stdAddChar back along ZMod o -> Y, j -> j d, at frequency floor(o/2): a translation eigenvector on the cyclic subgroup of d with eigenvalue exp(2 pi i floor(o/2)/o). Cauchy (an element of order 2) and an element of order exp Y turn the per-address law into the classification (c). Gaps closed: credited #2981 classifies only diagonal states, verbatim: \"Only the classical (diagonal) regime is classified; no coherent witness, full-value characterization, or equality conditions for general non-diagonal rho beyond the Gram identity are claimed.\" This record gives the coherent witness and the exact coherent value for every pair of tables. Our credited #2801 limits phase oracles, verbatim: \"the standard XOR oracle is covered only after the Fourier change of basis, which is not formalized.\" Here the character change of basis on the answer register is formalized for the disagreement weight of the standard additive (XOR) oracle. Not covered by #3196 (open: the generic isometry constant 4 is sharp) or #2777/#2345 (one ZMod 2 instance of 4): none states the dependence on the order of f x - g x or that 4 fails over odd |Y|.",
+  "limitations": "One oracle query with an arbitrary spectator register: no multi-query hybrid, compressed-oracle or QROM security bound is derived. Attainment (b) is per address: a trace-one state supported on one address reaches the constant there; equality conditions for general rho (which states attain the refined bound (a) with equality) are not classified, and attainment needs a nonempty spectator type. The constant is in terms of the additive order of each difference; for differences of different orders at several addresses the right side of (a) weights each address by its own constant; equality cases of (a) for general inputs are not classified. #2801's gap is closed only for the disagreement weight: its BBBV hybrid identity and angle frontier for phase oracles are not transported to the XOR oracle here. The cyclic-shift eigenvalue fact behind the constant (eigenvalues of a cycle are 2cos(2 pi k/o)) is classical; the record's content is its exact transfer to the pinned VCVio oracle-disagreement bound, the attaining witness inside the pinned model and the group classification (c).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2981",
+      "relationship": "Credited classical frontier (Gram identity, diagonal factor exactly 2, zero iff). Its limitations leave the coherent regime open; this record determines the coherent constant exactly with a witness. Its Gram identity is not used or re-proved: the proof here goes through character states."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/OracleDisagreement.lean: Quantum.re_trace_oracle_disagreement_le",
+      "relationship": "The pinned bound with constant 4 for every finite additive answer group. This record refines it to the per-address constant c(order of the difference), shows it exact, and shows 4 itself is optimal iff |Y| is even. The upstream proof (operator norm of an isometry difference) is not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3196",
+      "relationship": "Open, not credited: the generic constant 4 for supported isometry differences is sharp (U = 1, V = -1). Its limitations say sharper constants for restricted oracle families are not classified; this record classifies them for additive oracles over every finite abelian answer group."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2777",
+      "relationship": "Open, invalid on statement size: one coherent witness on Unit x ZMod 2 with weight 4 times the input weight. That is the order-2 case of (b); the odd-order constants and the classification are not in it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2345",
+      "relationship": "Closed without verdict: claimed sharpness of 4 on the bit-answer instance. Same order-2 case; no group dependence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2801",
+      "relationship": "Our credited BBBV phase-oracle frontier, whose limitations name the missing Fourier change of basis for the XOR oracle; formalized here for the disagreement weight."
+    },
+    {
+      "reference": "A. E. Brouwer and W. H. Haemers, Spectra of Graphs, Springer 2012, Section 1.4.3 (the cycle C_n)",
+      "relationship": "Classical fact used: the cyclic shift has the n-th roots of unity as eigenvalues, so the cycle Laplacian has eigenvalues 2 - 2cos(2 pi k/n), largest 4 for even n and 2 + 2cos(pi/n) for odd n. Applied here inside the pinned oracle model through characters of the whole answer group."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3019",
+      "relationship": "Credited power frontier of VCVio standardOracle (order equals the exponent of Y). Different operator and quantity: it does not bound or classify the oracle-disagreement weight; here the exponent enters only through the best constant over odd-order answer groups."
+    }
+  ],
+  "research_direction": "Summit T1 reusable QROM library theorem: exact coherent constant of VCVio's one-query oracle-disagreement (reprogramming) charge.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2981",
+        "title": "T1 oracle-disagreement classical frontier: Gram identity, diagonal factor exactly 2, zero iff",
+        "authors": [
+          "hiramoni54644995-hue"
+        ],
+        "relationship": "States the gap closed here (coherent regime of the same pinned bound).",
+        "priority_evidence": "Credited on research (merged 2026-12-21)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio Quantum.Oracle.OracleDisagreement at 27feb655",
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "relationship": "The pinned theorem re_trace_oracle_disagreement_le whose constant is determined here.",
+        "priority_evidence": "Wave 2 Policy v7 pin VCVio@27feb655 predates this contribution."
+      }
+    ],
+    "discovery_basis": "The coherent gap in credited #2981 and the Fourier gap in our #2801. Translations by d = f x - g x are the only coherent ingredient, and their spectrum depends on the order of d, so the upstream 4 should fail for odd orders: for ZMod 3 the largest eigenvalue of 2 - T - T^-1 is 3. Searched PRs in all states on 2026-12-24 for OracleDisagreement, oracle_disagreement, oracle disagreement, coherent, XOR oracle, oracleUnitary, odd order, translation, cyclic shift, Kraus difference and disagreement: only #2345, #2777, #2981 and #3196 treat this bound, none with a group-dependent constant."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/coherent-oracle-disagreement-constant.json",
+    "reproduce": "Run the pinned full Lean verifier (pq-theory image open-math-pq-theory-v7@f6831fe2, protocol 6e34c177) on research/artifacts/coherent-oracle-disagreement-constant.json, root CoherentDisagreement.result, no dependencies. The local compile in the pinned image takes about 40 s with zero warnings; #print axioms gives propext, Classical.choice, Quot.sound. No sorry, native_decide, axioms, macros or notation."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic) gap analysis, character Parseval argument on the pinned oracle model, odd-order root-of-unity bound, cyclic-subgroup character witness, group classification and Lean formalization and verification; human-directed submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
