@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: CWYZ26 RS scalar combiner (and WHIR interleaved scalar fold) with loss s: exact error (1 + floor(e/(s+1)))/q for every s, t when k + 3e <= n",
+  "claim": "Proves `ScalarExact.rs_scalar_combiner_error_exact` about ArkLib's Reed–Solomon scalar-combiner error `ReedSolomon.scalarMcaError domain d A s` ([CWYZ26], pin ArkLib@08dd9464: the worst-case fraction of challenges `α ∈ F` for which some candidate of degree `≤ d` agrees with `f + α g` on `≥ A` of the `n` domain points while no witness pair `(F₀, G₀)` of degrees `≤ d` explains it with at most `s` lost agreements). For every finite field `F` (`q = |F|`), every injective domain `ι ↪ F` of `n` points, and every `d, A, s`, writing `e = n − A`: (1) if `2n + d + 1 ≤ 3A` (equivalently `3e + d + 1 ≤ n`, the line condition `k + 3e ≤ n` with `k = d + 1`), then `scalarMcaError domain d A s ≤ (1 + ⌊e/(s+1)⌋)/q`; (2) if moreover `d + s + 1 < A ≤ n`, then `scalarMcaError domain d A s = (1 + ⌊e/(s+1)⌋)/q`; (3)–(4) the same upper bound, and for every `t ≥ 1` the same exact value, hold for the interleaved scalar combiner with `t` rows and shared loss, `Whir.interleavedScalarMcaError domain t d A s` (the error of WHIR's scalar folding round). Proof of (1), for one word pair with exceptional challenge set `E`, `|E| ≥ 2`: two exceptional challenges `α₁ ≠ α₂` with candidates `P₁, P₂` agree on `T₁ ∩ T₂`, of size `≥ 2A − n ≥ d + 1`, which defines one polynomial pair `(F, G) = ((α₁P₂ − α₂P₁)/(α₁ − α₂), (P₁ − P₂)/(α₁ − α₂))` with `(f, g) = (F, G)` there. For every `α ∈ E` the candidate `P_α` agrees with `F + αG` on `T₁ ∩ T₂ ∩ T_α` (`≥ 3A − 2n ≥ d + 1` points), so `P_α = F + αG`, and `(F, G)` is a witness whose loss is exactly `|T_α ∖ Z|`, `Z = {(f, g) = (F, G)}`; exceptionality forces `|T_α ∖ Z| ≥ s + 1`. Two challenges cannot share a point outside `Z` (subtracting the two agreement equations gives `g = G`, then `f = F`), so the private sets `T_α ∖ Z` are pairwise disjoint and those with `α ≠ α₁` avoid `T_α₁`: `n ≥ A + (|E| − 1)(s + 1)`. (2) is (1) together with the upstream Proposition 6.1 lower bound. With `t` rows the argument runs row by row with one shared `Z` (a shared point outside `Z` forces `g_r = G_r`, `f_r = F_r` in every row); the lower bound pads a one-row pair with zero rows. Axiom-clean (propext, Classical.choice, Quot.sound).",
+  "novelty": "Upstream ArkLib proves only the Proposition 6.1 lower bound `(1 + ⌊(n − A)/(s + 1)⌋)/q` for the scalar combiner with loss `s` (`le_scalarMcaError_of_degree_add_loss_add_one_lt`) and no upper bound at any `s`; CWYZ26 uses it to show scalar combiners are worse than affine ones. This record determines the error exactly in the whole line-condition regime `k + 3e ≤ n`, for every loss: allowing `s` lost agreements divides the number of bad challenges, `e + 1` at `s = 0`, to exactly `1 + ⌊e/(s + 1)⌋`. For WHIR's interleaved scalar fold, upstream proves only `interleavedScalarMcaError ≤ scalarMcaError` at loss `0` (`interleavedScalarMcaError_le_scalarMcaError`); here the interleaved error equals the one-row value for every row count `t ≥ 1` and every loss `s`. At `s = 0` the scalar error is the line MCA error (`scalarMcaError_zero_eq_mcaError` upstream) and the bound `e + 1` below the line condition is the classical close-seed count that the credited RS-line family (#293/#685/#697) starts from when it goes past `k + 3t ≤ n`; the loss-`s` value for `s ≥ 1`, the private-set packing argument and the exactness of Proposition 6.1 are new. Search 2026-12-22 over the pq-theory PR titles to #3295 ('scalar', 'combiner', CWYZ26): merged #2164 (structural laws of the affine/scalar errors, no value), open #2452 (loss zero, A ≤ d + 2), #2853/#3053 (scalar-alphabet interleaving transfer, a different object); none gives a value of the scalar combiner error. The affine combiner in the same regime is a separate record (#3284); the two share only the single-pair forcing step.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Separation.lean",
+      "relationship": "CWYZ26 Proposition 6.1 (le_scalarMcaError_of_degree_add_loss_add_one_lt): the lower bound used verbatim for (2); this record proves the matching upper bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/FoldingRound/Scalar.lean",
+      "relationship": "Whir.interleavedScalarMcaError and interleavedScalarMcaError_le_scalarMcaError (loss 0 only); this record gives its exact value at every loss and row count below the line condition."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Basic.lean",
+      "relationship": "Definitions used verbatim: IsScalarExceptional, IsLossWitness, agreementLoss, scalarMcaError; scalarMcaError_zero_eq_mcaError identifies s = 0 with the line MCA error."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/697",
+      "relationship": "Credited RS-line close-seed counts s steps past k + 3t <= n (CA/close-seed form, no loss parameter). At loss s = 0 this record's value e + 1 is the count below that condition; the loss-s values are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2164",
+      "relationship": "Merged (credited) 2026-12-19: structural laws (vanishing, quantization, antitonicity, scalar <= q*affine) of the same errors; no exact value. Complementary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3284",
+      "relationship": "Sibling record (same author) on the affine combiner (challenge (α, β)) below the line condition: exact value 1/q at loss ≥ 1 via CWYZ26 Lemma 4.4's line-or-pairs dichotomy. Shared first step only (triple intersections force all candidates onto one pair (F, G)); this record treats the scalar combiner (challenge α, witness degrees ≤ d), whose value 1 + ⌊e/(s+1)⌋ grows with e and comes from packing disjoint private sets of size ≥ s + 1, a count that has no analogue in the affine case."
+    },
+    {
+      "reference": "Chiesa, Weissenberg, Yogev, Zheng, Affine combiners for Reed-Solomon proximity gaps (CWYZ26), ePrint revision of 13 November 2026, Proposition 6.1",
+      "relationship": "Source of the scalar combiner with agreement loss and of its lower bound."
+    }
+  ],
+  "research_direction": "Reed-Solomon combiners with agreement loss: exact scalar and interleaved scalar (WHIR fold) error below the line condition",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found 2026-12-18 while scouting ArkLib's CWYZ26 AffineCombiner modules: Proposition 6.1 is the only bound on the scalar error with loss. The private-set packing proof of the matching upper bound and its formalization were written for this record.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Separation.lean",
+        "title": "Lower bounds for scalar and affine combiner errors",
+        "authors": [
+          "Thomas Coratger",
+          "ArkLib Contributors"
+        ],
+        "relationship": "Supplies the lower bound shown exact here.",
+        "priority_evidence": "`le_scalarMcaError_of_degree_add_loss_add_one_lt (hdA : d + s + 1 < A) (hAn : A ≤ Fintype.card ι) : ENNReal.ofReal (((1 + (Fintype.card ι - A) / (s + 1) : ℕ) : ℝ) / (Fintype.card F : ℝ)) ≤ scalarMcaError domain d A s`."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-scalar-combiner-error-exact-line-condition.json",
+    "reproduce": "Run `pnp check research/submissions/rs-scalar-combiner-error-exact-line-condition.json` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.AffineCombiner.Separation and ArkLib.ProofSystem.Whir.FoldingRound.Scalar at ArkLib@08dd9464; no accepted-record dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the private-set packing argument, proved the exact value and formalized it."
+  },
+  "limitations": "Exact only below the line condition (2n + d + 1 <= 3A); between it and the unique-decoding radius the scalar error at loss s can exceed 1 + floor(e/(s+1)) (at s = 0 the credited close-seed counts past k + 3t <= n grow up to n). The affine combiner (challenge (α, β)) with loss is not treated."
+}
