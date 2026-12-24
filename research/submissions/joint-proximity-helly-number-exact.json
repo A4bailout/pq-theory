@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: joint proximity has Helly number ≤ m⌊δn⌋+1 for every module code, attained for every m, ⌊δn⌋ (RS: only ≤ e+1); there CA jumps 0→1, MCA is 1",
+  "claim": "Proves `JointHelly.joint_proximity_helly_number_exact` over ArkLib's `Code.jointProximity`, `ProximityGap.caError` and `mcaError` (pin ArkLib@08dd9464). Joint proximity is the consequent of correlated agreement: the rows agree with codewords on one common set of at least (1−δ)n coordinates. Let n = |ι| and e = ⌊δn⌋. (1) Upper bound. Let C ⊆ ι → A be a module code over a finite-dimensional F-module A, with m = finrank F A. For every δ and every h ≥ m·e + 1, a stack U is jointly δ-close if and only if every stack of h words from the row span of U is. Reed–Solomon codes (`ReedSolomon.code domain deg`, A = F) are the case m = 1 (an instance, not a formal conjunct), so e + 1 words suffice for them at every radius and length; this is only an upper bound for RS. (2) Sharpness for every m ≥ 1, e ≥ 0 and finite field. Some module code with alphabet of dimension m has, at radius e/n, every stack of m·e words jointly close and some stack of m·e + 1 words not. So the Helly number of that code is exactly m·e + 1, and the bound in (1) cannot be improved for all module codes. (3) CA on the same code. For every generator G : S → F^ℓ and every fold radius δ ≥ 1/n, `caError G C δ (e/n)` is 0 when |ℓ| ≤ m·e and 1 when |ℓ| > m·e. Lines, affine flats and polynomial curves therefore have perfect CA below m·e + 1 coefficients and total failure from there on. (4) MCA on the same code: for e ≥ 1, every generator with at least two coefficients has `mcaError G C (e/n)` = 1. So lines at me ≥ 2 have CA 0 and MCA 1, the largest possible separation. Proof of (1): let π map onto (ι → A)/C. On a common agreement set T, words from the span differ from codewords by words supported off T, which span at most m·|ι∖T| ≤ me dimensions modulo C. So π(span U) has dimension at most me. A stack of lifts of a basis is then jointly close on some T, and every row of U agrees with a codeword on that T. Witness for (2)–(3): coordinates are all m-tuples i of vectors of F^(me+1), and C = {x : Σ_i Σ_k x_i(k)·i(k) = 0}. Grouping me syndromes into e tuples covers any me words with e coordinates. Every word is within distance 1. For MCA, a coordinate carrying the fold syndrome alone puts the fold in the code off one position while two independent rows stay outside. The me + 1 unit words with standard-basis syndromes are not jointly close. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "CA for flats and curves reduces to a Helly question: if every small sub-stack of a span is jointly close, is the whole span? Credited #2688 (ours) proves pairwise suffices with fewer than q²+q+1 agreement sets. Open #3202 (filipmm) shows that count is exact at one error for module codes. Open #3294 (brilliantnodes) proves pairwise suffices below d/2 for scalar codes and leaves Reed–Solomon at or above d/2 open. None bounds the Helly number at every radius. Here m·e + 1 is an upper bound for every module code at every radius and length, and it is exact for some module code of every (m, e). For Reed–Solomon only the upper bound e + 1 follows; it also holds at or above d/2, where #3294 leaves the question open, but it does not answer that question. At one error, pairwise suffices for every scalar code, so the length threshold of #3202 needs a module alphabet. Part (3) makes the witnesses a CA obstruction in every dimension. #2688 (B) has line CA 0 with plane and degree-2 curve CA 1 (scalar, e = 2). #3202 (3) has line CA 0 with CA 1 for s ≥ 2 and ℓ ≥ 2 (m = 2, e = 1). Here this holds for every (m, e) and every generator: CA is perfect up to me coefficients and fails completely beyond. MCA is 1 for every generator with two or more coefficients, so CA 0 against MCA 1 for lines. Inside unique decoding MCA equals CA (open #3281, #3307), so this gap needs e ≥ d/2, and there it is maximal. ArkLib's Separation.lean has only a positive-MCA repetition example. Title search 2026-12-23 over 3,280 PRs (Helly, pairwise, jointly close, sub-stack, joint proximity) finds only these and the rejected #2869, which treats a different object.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2688 (credited, ours)",
+      "relationship": "`CaHelly.helly`: pairwise sufficiency with fewer than q²+q+1 agreement sets. For RS (n ≤ q) at e = 2 this gives 2, which is better than the e + 1 = 3 of (1). Its projective Hamming full-flat witness is the scalar e = 2 analogue of (2)–(3). Nothing is imported."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3294 (open, brilliantnodes)",
+      "relationship": "Helly number 2 for scalar codes when d > 2e. Below d/2 that is stronger than (1) for scalar codes. This record covers every radius and module alphabets, with a bound attained by some code for every (m, e). For RS at or above d/2 it gives only the upper bound e + 1 and leaves #3294's question open."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3202 (open, filipmm)",
+      "relationship": "Count threshold is exact at one error, via a plane module code (m = 2). That code matches m·e + 1 = 3. Its CA jump is the m = 2, e = 1 case of (3)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode.lean",
+      "relationship": "Defines `jointProximity` and `jointAgreement` with the bridge `jointAgreement_iff_jointProximity`. No Helly-type statement is in ArkLib."
+    }
+  ],
+  "research_direction": "Summit T5: Helly numbers of joint proximity, the consequent of correlated agreement for flats and curves (module and RS codes)",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found 2026-12-23 while refining #2688's agreement-set count. Joint closeness on T means span(U) ⊆ C + (words supported off T), which has dimension at most m·|ι∖T| modulo C. The extremal code needs every me-dimensional syndrome subspace to be covered by e coordinates. Searched 2026-12-23: PR titles, the evidence index and our lane records.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode.lean",
+        "title": "jointProximity, jointAgreement",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "Defines the objects of the statement, jointProximity and jointAgreement, and the bridge between them.",
+        "priority_evidence": "jointAgreement C δ W := ∃ S, S.card ≥ (1-δ)·n ∧ ∃ v, ∀ i, v i ∈ C ∧ S ⊆ {j | v i j = W i j}."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3294",
+        "title": "Pairwise CA forces flat CA below d/2 (open)",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Nearest prior result: Helly number 2 below half the minimum distance, scalar codes only.",
+        "priority_evidence": "Limits: for Reed–Solomon at or above half the minimum distance the question stays open."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/joint-proximity-helly-number-exact.json",
+    "reproduce": "Run `pnp check research/submissions/joint-proximity-helly-number-exact.json --lean` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.InterleavedCode and ArkLib.Data.CodingTheory.ProximityGap.Errors). Root theorem `JointHelly.joint_proximity_helly_number_exact`; axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-6",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. It found the quotient argument and the witnesses, formalized the result in Lean against pinned ArkLib, and drafted this record."
+  },
+  "limitations": "For Reed–Solomon only the upper bound e + 1 is claimed. It is not sharp for RS at e = 2, where #2688 gives 2. The exact Helly number of RS codes beyond d/2 is not determined here. RS parity-check columns form an arc, so a witness of the shape in (2) does not exist for RS. The witness is long, n = q^(m(me+1)), and Lean states it existentially. Parts (3) and (4) are about the witness codes, with (3) at fold radius at least 1/n and (4) needing e ≥ 1. For general codes, (1) bounds only the consequent and says nothing about `caError` or `mcaError`."
+}
