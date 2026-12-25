@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: powers generator zero-code MCA error exact frontier - min(1, min(floor(n*gamma)+1, n)*d/|s|), attained by block-root family (formal)",
+  "claim": "For the pinned ArkLib restricted univariate powers generator PolynomialGenIsMCA.univariatePowersGeneratorOn s d (ArkLib@08dd9464), seed set s in a field F, degree d >= 1, block length n >= 1 and radius gamma >= 0, the MCA error at the zero code is exactly min 1 (min (floor(n*gamma)+1) n * d / |s|): every word family has at most min |s| (min (floor(n*gamma)+1) n * d) bad seeds, that count is attained by an explicit block-root family. In the unique-decoding regime this is the corrected (floor(n*gamma)+1)*d/|s| value capped at 1, at the boundary code whose pinned relative-distance convention makes the upstream MDS unique-decoding branch vacuous.",
+  "novelty": "First exact value of the powers-generator MCA error at the zero code for general degree, radius and seed set, with attainment. Pinned upstream proves the MDS/powers error bound powersMCAError only through the relative distance of the code, which is 0 by convention at the zero code, so its unique-decoding branch does not apply there; credited zero-evading spectra are the radius-0 single-coordinate case, and the closed amplification bound was one-sided for a general generator with no exact value, no attainment and no block-length cap. The proof couples the radius through floor(n*gamma), the degree d, the block length n and the seed-set size |s| in one frontier.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGenerator/PolynomialGenerator.lean (univariatePowersGeneratorOn, powersMCAError, isMCAGenerator_univariatePowersGeneratorOn) and MDSGenerator.lean (mdsMCAError, card_filter_isMCA_le_of_isMDSGenerator) and ProximityGenerator/Basic.lean (IsMCA, mcaError)",
+      "relationship": "Pinned generator, error primitive and MDS bound used as anchors; the bound is stated through minRelHammingDistCode, which is 0 by convention for the subsingleton zero code, so no exact zero-code value or attainment is given there."
+    },
+    {
+      "reference": "pq-theory credited t5-powers-generator-seed-set-zero-evading-spectrum (#2631) and t5-mds-generator-zero-evading-exact-threshold",
+      "relationship": "Exact zero-evading spectra: a single test vector orthogonal at at most d seeds. That is the radius-0, one-coordinate shadow; it does not give the MCA error at positive radius, the floor(n*gamma)+1 block factor, the block-length cap, or attainment by a word family."
+    },
+    {
+      "reference": "pq-theory closed #2356 zero-code MCA amplification bound and closed #2290 degree/radius frontier; credited t5-codim-one-curve-mca-error-exact-frontier (#2874)",
+      "relationship": "#2356 gave only a one-sided amplification factor for a general generator (merit-rejected, no exact powers value); #2290 treated the line at small radius and stopped at a proof check; codimension-one codes have radius-independent error min(ell,|F|)/|F|, a different code family whose syndrome argument does not apply to the zero code."
+    },
+    {
+      "reference": "pq-theory dedup 2026-12-26: credited slugs 893 (zero-code 0, univariate 0; powers 2 zero-evading spectra), bricks live 878 indexed (powersMCAError/mdsMCAError/zero-code/powers_zero_code matchedCount 0), PR search powersMCAError 0 / mdsMCAError 0 / univariatePowersGeneratorOn 1 (merged #2631 zero-evading) / theorem name 0",
+      "relationship": "No prior exact zero-code powers MCA error on the track; nearest neighbours are distinguished above."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity / mutual correlated agreement: exact MCA error frontier of the powers generator at the zero code",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Dedup 2026-12-26 as in prior_art. Reserve candidate after #3576 good-challenge credited; proof compiled assembled --trust=0, axioms propext/Classical.choice/Quot.sound (gate values in state file refill-20261226-0006-candidateA.json)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/powers-zero-code-mca-error-exact-frontier.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 --trust=0 against ArkLib@08dd9464 imports ArkLib.Data.CodingTheory.ProximityGenerator.PolynomialGenerator + Mathlib.Tactic; axioms propext/Classical.choice/Quot.sound. Then pnp check on the submission record with the pq-theory .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the zero-code powers MCA exact frontier after four-gate dedup, proved the block-root upper bound and attainment construction, and verified the assembled artifact locally under --trust=0."
+  },
+  "limitations": "Exact value is for the zero code over the field alphabet and the restricted powers generator; it does not bound the MCA error for a general code of positive dimension, where the pinned MDS/powers bound applies through the relative distance. Radius gamma >= 0 and degree d >= 1 are assumed; at d = 0 the pinned error is 0."
+}
