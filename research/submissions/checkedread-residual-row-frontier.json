@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 checked-read residual row frontier: constant 6 is exact iff c >= 6",
+  "claim": "On Summit T1 (reusable compressed-oracle library theorems), over VCVio@27feb655 Quantum.checkedReadPhaseCell, CheckedReadResidualRowFrontier.result proves that a constant c satisfies sum_a ||checkedReadPhaseCell chi eps (some u) a - (if a = some u then eps * chi u else 0)||^2 <= c/|Y| for every finite abelian answer group Y, character chi, sign eps in {1,-1} and filled row u if and only if 6<=c. The residual row constant in the upstream checked-read bound is therefore exactly optimal and cannot be discounted in downstream commutator pinch budgets.",
+  "novelty": "Pinned VCVio sum_norm_checkedReadPhaseCell_sub_sq_le gives the bound with constant 6 and sum_norm_checkedReadPhaseCell_sub_sq gives the exact nontrivial-character value (4-2(εχu).re)/|Y|, but neither states the constant frontier. No credited or open pq-theory record mentions sum_norm_checkedReadPhaseCell (full-text search, snapshot fetched 2026-12-22); nearest credited neighbour #1734 prices truncated-oracle commutator operator norms 24/16, a different quantity. Necessity is by an attaining witness: ZMod 2 sign character, eps=1, u=1, where eps*chi u=-1 and the residual row mass equals 6/|Y|=3.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/CheckedReadBound.lean (sum_norm_checkedReadPhaseCell_sub_sq_le)",
+      "relationship": "Pinned upstream residual row bound with constant 6; no necessity or exact constant frontier."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/CheckedReadBound.lean (sum_norm_checkedReadPhaseCell_sub_sq)",
+      "relationship": "Exact nontrivial-character residual value (4-2(εχu).re)/|Y| used for the attaining witness; upstream does not classify feasible constants."
+    },
+    {
+      "reference": "Credited pq-theory #1734 (exact commutator-constant frontier for classical reads)",
+      "relationship": "Nearest credited neighbour: truncated-oracle commutator operator-norm constants 24/16; does not bound the checked-read residual row mass."
+    }
+  ],
+  "research_direction": "Summit T1: reusable compressed-oracle library theorems, checked-read residual row constant frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio CheckedReadBound: checked-read residual row bound",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream residual row bound with constant 6 and exact nontrivial-character value; upstream states no constant frontier.",
+        "priority_evidence": "Pinned VCVio commit 27feb655; duplicate search over credited and open pq-theory records (snapshot fetched 2026-12-22T21:50Z) found no sum_norm_checkedReadPhaseCell result."
+      }
+    ],
+    "discovery_basis": "The exact residual value (4-2(εχu).re)/|Y| is maximised at εχu=-1, attained already on ZMod 2 by the sign character at u=1 with ε=1, so the constant 6 is exact."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/checkedread-residual-row-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/checkedread-residual-row-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact checked-read residual row constant frontier over the pinned VCVio compressed-oracle vocabulary."
+  },
+  "limitations": "The frontier is for one filled row of one checked-read phase cell and signs eps in {1,-1}; general unit-modulus eps classification and multi-row accumulation are not claimed."
+}
