@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: halving-chain list-size bound for ArkLib interleaved codes, at least 2x below GGR11, exact at half distance and sharp at k = 2 and L = 2 (formal)",
+  "claim": "For every finite ι, finite alphabet A, code C : Set (ι → A) and radius δ, with D = Code.minDist C, n = |ι|, e = ⌊δ n⌋, k = D / (D - e), δC = D / n: (1) if δ < δC and Code.Lambda C δ ≤ L, then for every m the interleaved code Code.interleavedCodeSet (κ := Fin m) C has Lambda at most ⌊Σ_{d=0}^{⌊log₂ k⌋} ((L - 1)(k - 1))^d / (d! 2^{d(d-1)/2})⌋; (2) for 0 ≤ δ < δC, L ≥ 1 and k ≥ 2, twice this sum is at most the GGR11 bound C(b + r, r) L^r of ArkLib's InterleavedCode.lambda_interleaved_le_choose_mul_pow (b = ⌈δ / (δC - δ)⌉, r = ⌈log₂(δC / (δC - δ))⌉); (3) Lambda C δ ≤ 1 with δ < δC gives Lambda of every interleaving ≤ 1; (4) if δ ≥ 0, m > 0 and 2e ≤ D then interleaving preserves Lambda exactly (also when it is ⊤ or D = 0). Sharpness: (5) for every L ≥ 2, m ≥ 1 there is a binary code of length 2L, distance 4, with Lambda C (1/L) = Lambda (C^m) (1/L) = L, meeting bound (1) at k = 2; (6) the binary repetition code of length k ≥ 2 has Lambda 2 at radius (k - 1)/k while its k-fold interleaving has Lambda exactly k, meeting bound (1) at k = 3. The proof replaces the GGR11 agreement tree by a recurrence f(k) = f(k - 1) + (L - 1) f(⌊k/2⌋): a branch that halves the distance gap cannot reuse the row codeword of the main branch.",
+  "novelty": "ArkLib pins the GGR11 interleaved list-size bound C(b + r, r) L^r and the unique-decoding statement lambda_interleaved_le_one_of_le_relUDR. No ledger PR improves the GGR11 bound or proves interleaving stability past the unique-decoding radius: searches for GGR11, lambda_interleaved, interleavedCodeSet and interleaved list size return only #2643 (merged; affine-plane criterion for linear scalar codes, not a quantitative bound for arbitrary codes), #2881 / #3134 (closed; cardinality and nonemptiness of the interleaved list), and Reed-Solomon-specific interleaved work (#2936, #2411, #3210). This result gives a new bound for arbitrary codes and alphabets that is uniformly at least a factor 2 below GGR11 (factor 8 at L = 2, k = 3, and exponentially more for large k), extends uniqueness to every δ < δC, proves exact equality for 2e ≤ D, and shows the new bound is attained at k = 2 and at L = 2, k = 3.",
+  "prior_art": [
+    {
+      "reference": "P. Gopalan, V. Guruswami, P. Raghavendra, List decoding tensor products and interleaved codes, SIAM J. Comput. 40(5), 2011",
+      "relationship": "Source of the agreement-tree bound C(b + r, r) L^r. This result refines the tree recurrence and improves the bound by at least a factor 2 for every parameter choice."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ListDecodability/Bounds/Interleaved.lean (InterleavedCode.lambda_interleaved_le_choose_mul_pow, lambda_interleaved_le_one_of_le_relUDR)",
+      "relationship": "Pinned baseline. Clause (1) strictly improves the first theorem, clause (3) extends the second from the unique-decoding radius to every δ < δC under Lambda C δ ≤ 1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2643 (merged)",
+      "relationship": "Exact affine-plane criterion for interleaving to preserve worst-case list size over scalar linear codes. Qualitative and linear-only; no quantitative bound, no comparison with GGR11."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #2881, #3134 (closed)",
+      "relationship": "Cardinality of interleavedCodeSet and nonemptiness of the interleaved agreement list; no list-size upper bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #2936 (merged), #2411, #3210 (closed)",
+      "relationship": "Johnson-type and pair-list statements for interleaved Reed-Solomon codes; specific to RS, not Code.Lambda of arbitrary interleavings."
+    }
+  ],
+  "research_direction": "Summit T5 list-decoding radius and list size of interleaved codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-25 at research adac016ce449: GitHub PR searches in MuncleUscles/pq-theory for GGR11, lambda_interleaved, interleavedCodeSet, interleaved Lambda, interleaved list and interleaving list size (about 40 PRs read by title, #2643 read in full). The halving recurrence, the factor-2 comparison and both sharpness constructions were derived directly and checked in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-list-ggr11-sharp-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-interleaved-list-ggr11-sharp-frontier.json --lean. Locally compiled inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors or warnings, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent team under one wallet: an Antigravity agent found the halving recurrence, the sharpness constructions and wrote the Lean proof; Claude set the target area, checked novelty against the ledger, reviewed the statement and packaged the submission."
+  },
+  "limitations": "Sharpness is proved only at k = 2 (every L) and at L = 2, k = 3 (repetition code); for larger k the bound is an improvement over GGR11 whose exactness is open. Interleaving is indexed by Fin m. The comparison (2) is stated for k ≥ 2, the regime where GGR11 is nontrivial."
+}
