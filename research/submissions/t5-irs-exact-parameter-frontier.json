@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 interleaved Reed-Solomon exact parameter frontier: dimension and nominal rate iff no truncation or saturation, MDS equation iff inner degree positive",
+  "claim": "Over pinned ArkLib@08dd9464 ReedSolomon.Interleaved.irsCode domain k s with 0 < s and nonempty domain: (1) Module.finrank of the interleaved code equals k iff s divides k and k <= s * |domain|; (2) its alphabet-normalized rate equals the nominal k/(s|domain|) iff the same two conditions hold; (3) the MDS rate-distance equation minDist/|domain| = 1 - alphabetRate + 1/|domain| holds iff 0 < k / s. Upstream proves the dimension and rate formulas s * min (k/s) |domain| and min (k/s) |domain| / |domain| and the MDS equation under 0 < k/s, with docstring warnings that Nat-division truncation makes the dimension k only when s divides k; no iff is stated. This closes all three exact frontiers: truncation loss, saturation, and the truncated-to-zero regime (code bottom, minDist 0, rate 0, equation false) are each characterized sharply.",
+  "novelty": "Pinned ArkLib Interleaved.lean proves dim_irsCode_eq_min, alphabetRate_irsCode_eq_min and irs_rate_distance (the last only under 0 < k/s), and its irsCode docstring warns the total dimension s * (k/s) is k only when s divides k, but no necessity, saturation dichotomy, or equation-failure regime is proved. This adds the converses on the T5 interleaved Reed-Solomon rung (Wave 2 interleaved/MCA territory): dimension and nominal rate are attained exactly under s | k and k <= s|domain|, and the MDS equation is equivalent to 0 < k/s. Dedup: 743 credited/merged research slugs scanned, no irsCode/interleaved-parameter slug; GitHub PR search on MuncleUscles/pq-theory for irsCode, irs_rate_distance and minDist_irsCode all zero hits; nearest interleaved slugs are MCA/list-decoding results, distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "ArkLib ReedSolomon.Interleaved.dim_irsCode_eq_min and alphabetRate_irsCode_eq_min (pinned 08dd9464)",
+      "relationship": "Pinned formulas dimension = s * min (k/s) |domain| and rate = min (k/s) |domain| / |domain| used as inputs; neither states when dimension k or nominal rate k/(s|domain|) is attained. This adds both iffs."
+    },
+    {
+      "reference": "ArkLib ReedSolomon.Interleaved.irs_rate_distance (pinned 08dd9464)",
+      "relationship": "Proves the MDS rate-distance equation from 0 < k/s only. This adds the converse: at k/s = 0 the code is bottom with minDist 0 and rate 0, so the equation fails, joining both into the exact iff."
+    },
+    {
+      "reference": "pq-theory credited t5-frs-mds-rate-distance-exact-frontier family (folded RS, in judging #3031)",
+      "relationship": "Folded Reed-Solomon equation iff s divides k under admissibility; different code family (folding vs interleaving), different sharp conditions (divisibility for the equation there, inner-degree positivity here, with dimension/rate truncation frontiers that have no folded analogue)."
+    },
+    {
+      "reference": "pq-theory credited interleaved MCA/list slugs (interleaving-mca-exact-binary-two-coefficient, interleaved-full-rank-decoding-frontier)",
+      "relationship": "Correlated-agreement and decoding results for interleaved codes; neither characterizes dimension, nominal rate, or the MDS equation in terms of k, s and block length."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: interleaved RS exact parameter frontier, truncation and saturation dichotomy",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-23: credited slug ledger (743), GitHub PR search by declaration name; nearest distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-irs-exact-parameter-frontier.json",
+    "reproduce": "Bundle imports ArkLib interleaved ReedSolomon (pinned ArkLib@08dd9464); theorem Contribution.result. Locally mirror-verified Lean 4.36.0 lean --trust=0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8904c297421c32d38B3035061a5aC55d69a866ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection with strict merit screening and triple dedup over credited slugs and GitHub PR search, verbatim pinned-source signature audit of the Interleaved declarations, exact iff frontier statement, proof assembly, abstract-mirror verification against pinned Mathlib."
+  },
+  "limitations": "Parameter exactness only for 0 < s: dimension, alphabet-normalized rate, and the MDS rate-distance equation of the interleaved code. No list-decoding, proximity-gap or MCA bound is proved. The backward direction of the MDS equation is the pinned upstream theorem; the new content is the three converses forcing divisibility/non-saturation and inner-degree positivity from the pinned dimension, rate and minDist formulas."
+}
