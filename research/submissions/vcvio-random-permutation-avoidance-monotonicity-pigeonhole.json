@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "VCVio RandomPermutation.Avoidance monotonicity, universal-hit zero, and pigeonhole exhaustion",
+  "claim": "Over pinned VCVio@27feb655 RandomPermutation.Avoidance, proves for any duplicate-free list xs of queries to a uniform random permutation Equiv.Perm α: (1) predicate monotonicity of prEvent_misses_le when C₁ implies C₂; (2) exact zero avoidance probability for any nonempty xs when C holds universally; and (3) exact zero avoidance probability by pigeonhole whenever Nat.card {y // ¬ C y} < xs.length.",
+  "novelty": "Composes monotonicity, universal-predicate vanishing, and finite pigeonhole exhaustion for VCVio random-permutation avoidance bounds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/OracleComp/Constructions/RandomPermutation/Avoidance.lean",
+      "relationship": "Pinned upstream module proving prEvent_misses_le."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2859",
+      "relationship": "Covers parallel QRPM Even-Mansour rather than permutation avoidance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2806",
+      "relationship": "Covers sequentialization budgets rather than permutation avoidance."
+    }
+  ],
+  "research_direction": "Exact probabilistic permutation-sampling bounds in VCVio (Summit T1).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/OracleComp/Constructions/RandomPermutation/Avoidance.lean",
+        "title": "VCVio.OracleComp.Constructions.RandomPermutation.Avoidance",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream module in pq-theory Policy v7 stack.",
+        "priority_evidence": "Pinned commit VCVio@27feb655."
+      }
+    ],
+    "discovery_basis": "Direct formal analysis over pinned VCVio RandomPermutation.Avoidance (VCVio@27feb655)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-random-permutation-avoidance-monotonicity-pigeonhole.json",
+    "reproduce": "open-agent check research/submissions/vcvio-random-permutation-avoidance-monotonicity-pigeonhole.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7106D7698fFeee0eC40F1368ac957295AFF713A1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized result with zero self-definitions in statement and verified across all six Lean 4.36.0 kernels plus IntakeProbe (fallen = 0)."
+  },
+  "limitations": "Covers uniform random permutations over finite types α and duplicate-free query lists xs."
+}
