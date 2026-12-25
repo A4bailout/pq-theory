@@ -1,0 +1,48 @@
+{
+  "attribution": {
+    "contributions": "Selected uncovered square-times-linear centre frontier from duplicate search over pq-theory research, stated the exact fibre trichotomy, root-pair agreement formula, frontier bound with equality classification and attained levels, wrote Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  },
+  "claim": "SquareLinearCentreFrontier.t5_square_linear_centre_exact_frontier proves in Lean 4.36, for every finite field F with q = Fintype.card F and every affine word a*x+b*y+c on F x F, stated over baseline field/Finset operations as a 4-part conjunction: (1) the vertical fibre at x for the degree-three centre x^2*y has exactly q points if x^2=b and a*x+c=0, exactly 0 if x^2=b and a*x+c<>0, and exactly 1 if x^2<>b; (2) the exact agreement count is q - r + t*q where r is the number of roots of x^2=b and t the number of resonant roots, both plain Finset.filter cardinalities on F; (3) agreement is at most 3*q-2, with equality iff a=0, c=0 and b is a nonzero square in characteristic different from two; (4) levels 2*q-1 and q-1 are attained in every characteristic and levels 3*q-2, 2*q-2 and q-2 are attained in characteristic different from two. Hence the distance from the centre x^2*y to the affine plane code is at least (q-1)*(q-2), with equality exactly for the resonant square codewords.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-square-linear-centre-affine-plane-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-square-linear-centre-affine-plane-exact-frontier.json --lean with the pinned Policy v7 verifier (Lean 4.36.0)."
+  },
+  "kind": "lemma",
+  "limitations": "Affine plane code only (total degree at most one on F x F): the full bilinear tensor code and higher total-degree codes contain or approach the centre differently, rectangular grids F x G with |F| <> |G| and centres x^i*y^j with i>=3 or j>=2 are not covered, and in characteristic two the frontier level 3*q-2 is unattainable because x^2=b has at most one root, which the equality classification records explicitly.",
+  "novelty": "Searched 2026-12-24: all 759 pq-theory research submissions at upstream/research 5148d26 contain no square-times-linear / x^2*y centre slug and no agreement formula for a degree-three monomial centre against the affine plane code (grep for x^2*y, square-times and quadratic-times-linear over research/submissions returned no files). The nearest credited entry is the author's own t5-hyperbola-centre-affine-plane-exact-frontier (PR #3041, centre x*y, two-level spectrum {q-1, 2*q-1} governed by one resonance hypersurface c+a*b=0); the present centre x^2*y is asymmetric, its fibres resonate on the root pair of x^2=b, the exact count is q-r+t*q with a characteristic dichotomy, and the frontier 3*q-2 with equality iff a=c=0 and b a nonzero square in characteristic <> 2 is a different spectrum and classification. The cubic monomial curve entry t5-1 is univariate against RS(F_p,k), not a bivariate centre against affine plane words.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-hyperbola-centre-affine-plane-exact-frontier (PR #3041)",
+      "relationship": "Product centre x*y against the same affine plane code: two-level spectrum {q-1, 2*q-1}, equality iff c+a*b=0. The present degree-three centre x^2*y has a fibre trichotomy on the root pair of x^2=b, exact count q-r+t*q, frontier 3*q-2 and a characteristic-two unattainability dichotomy that the hyperbola result does not state."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited polishchuk-spielman-bivariate-divisibility",
+      "relationship": "Bivariate divisibility lemma for total-degree proximity; does not compute the exact agreement count, fibre law or equality classification of the x^2*y centre against affine plane words."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited rs-total-degree-grid-zero-budget",
+      "relationship": "Zero budget for total-degree polynomials on grids; an upper-bound regime, not the exact root-pair formula q-r+t*q or the resonant-square equality classification for this centre."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited rs-bilinear-exact-correlated-agreement-threshold",
+      "relationship": "Correlated-agreement threshold for bilinear RS word families; no single-centre exact spectrum, vertical-fibre trichotomy or attained-level ladder for x^2*y."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-1-cubic-monomial-curve-exact-agreement-k3-joint-k",
+      "relationship": "Univariate cubic monomial curve against RS(F_p,k) in the Johnson regime; the present centre is bivariate on F_q^2 against total-degree-one words, with root-pair resonance rather than seed agreement k+3."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Slot opened 2026-12-24 when pq-theory #3041 (hyperbola centre) merged and credited 1200 points. Duplicate search over 759 research submissions at upstream/research 5148d26 found no x^2*y centre entry; the next deleted monomial past x*y against the affine plane code was selected because its vertical fibres resonate on the root pair of x^2=b, giving an exact formula and characteristic dichotomy rather than a rescaling of the hyperbola spectrum. Root stated over baseline field/Finset operations (no candidate-defined declarations, no subtype census, no classical basis in the root statement); proof by fibre trichotomy, fibrewise summation over vertical lines, root-pair bound r<=2 and equality analysis on resonant roots.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T5 RS proximity: exact x^2*y centre spectrum vs affine plane code, root-pair resonance and fibre law",
+  "schema_version": 3,
+  "title": "Summit T5: centre x^2*y vs affine plane code over F_q^2 exact frontier - count q-r+t*q, frontier 3*q-2, resonant-square equality (formal)"
+}
