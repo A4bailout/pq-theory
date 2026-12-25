@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact two-seed correlated-agreement frontier - extraction, uniqueness at k, sharp at k-1 (formal)",
+  "claim": "Contribution.rs_two_seed_correlated_agreement_exact_frontier proves the exact two-seed correlated-agreement frontier for Reed-Solomon proximity on Summit T5. Over any field F, let p, q have natDegree < k and explain f + a*g on S and f + b*g on T with a != b. Then f and g themselves have natDegree < k explanations pf, pg on the common agreement set S cap T, and p = pf + a*pg, q = pf + b*pg there. The threshold is exact: if k <= |S cap T| both explanations are unique among natDegree < k polynomials, while if |S cap T| + 1 = k a nonzero natDegree < k locator prod_{x in S cap T} (X - x) vanishes on all of S cap T, so uniqueness fails. Finally, for S, T subsets of a domain D, |D| + k <= |S| + |T| forces k <= |S cap T|, so two seeds agreeing past the dimension threshold extract a unique correlated explanation.",
+  "novelty": "Checked 2026-12-25: local contrib-pq-theory/research/submissions (309 records) has no two-seed extraction record; slug absent. GitHub search (gh.py /search/issues, open+closed, in:title) for 'correlated agreement extraction', 'pair of seeds', 'two challenges reed' found no two-seed extraction frontier; neighbouring families are Johnson/mutual/weighted correlated agreement, affine-space thresholds and concrete RS(7,2) spectra (prior_art). The new step is the exact dichotomy at common agreement k versus k-1: extraction with reconstruction, uniqueness at k via the root bound, sharpness at k-1 via the locator product, and the domain-size forcing criterion |D| + k <= |S| + |T|, in one statement over any field.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-1-rs-johnson-correlated-agreement.json",
+      "relationship": "Johnson-regime correlated agreement for Reed-Solomon codes over finite fields. That is the many-seed Johnson bound; here the exact two-seed extraction frontier with uniqueness threshold k and sharpness at k-1, over any field, with no Johnson hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-seven-sharp-correlated-agreement.json",
+      "relationship": "Lossless correlated agreement at two adjacent radii for the concrete RS(7,2) over F7. Concrete parameters only; here arbitrary field, dimension k and agreement sets S, T, with the exact k versus k-1 dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-affine-space-exact-correlated-agreement-threshold.json",
+      "relationship": "Exact correlated-agreement threshold for r-dimensional affine spaces of Reed-Solomon words under k + 3t <= n. Affine-space seed counting; here two distinct seeds, explicit extracted explanations pf, pg and reconstruction of both seed explanations on S cap T."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-johnson-mutual-weighted-correlated-agreement.json",
+      "relationship": "Mutual and weighted correlated agreement in the Johnson regime with a seed bound. Weighted Johnson setting; here unweighted two-seed extraction plus the locator-polynomial sharpness witness at common agreement k-1."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps and correlated agreement: exact two-seed extraction frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-1-rs-johnson-correlated-agreement.json",
+        "title": "Summit T5.1 Full Johnson-regime correlated agreement for Reed-Solomon codes over arbitrary finite fields",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Correlated-agreement background on this track; the two-seed extraction step isolated here is the elementary core underneath Johnson-regime arguments, made exact with its sharp threshold.",
+        "priority_evidence": "Record present in contrib-pq-theory/research/submissions, checked 2026-12-25."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-affine-space-exact-correlated-agreement-threshold.json",
+        "title": "Summit T5: exact correlated-agreement threshold for r-dimensional affine spaces of Reed-Solomon words",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Affine-space correlated-agreement threshold background; here the two-seed case with explicit pf, pg extraction and k-1 sharpness.",
+        "priority_evidence": "Record present in contrib-pq-theory/research/submissions, checked 2026-12-25."
+      }
+    ],
+    "discovery_basis": "Subtracting the two seed explanations gives (a-b)*g = p - q on S cap T, so pg = (a-b)^{-1}(p-q) and pf = p - a*pg explain g and f there with natDegree < k. Uniqueness at common agreement at least k is the polynomial root bound applied to the difference of two explanations. At common agreement exactly k-1 the locator product over S cap T is a nonzero natDegree k-1 polynomial vanishing on the whole common set, destroying uniqueness, so k is the exact threshold. Inclusion-exclusion on S, T inside D gives the forcing criterion."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-seed-correlated-agreement-exact-frontier.json",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/rs-two-seed-correlated-agreement-exact-frontier.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89",
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Two distinct seeds only; no Johnson-regime or many-seed bound, no list-size or proximity-gap error term, and no claim about seeds whose common agreement is below k beyond the sharpness witness. Agreement is exact equality on S and T; the field is arbitrary but the explanations p, q are assumed given."
+}
