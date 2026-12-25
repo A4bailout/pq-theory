@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact generalized Hamming weight spectrum of ArkLib univariate multiplicity codes - plateau n-(k-r)/s (formal)",
+  "claim": "For the pinned ArkLib@08dd9464 univariate multiplicity encoder umEvalOnPoints domain s (jets of the first s ordinary derivatives at n = |iota| domain points), every 1 <= r <= k <= s*n and characteristic zero or at least k (the LXYYZ26 UM milestone regime): n - (k-r)/s (integer division) is the greatest integer d such that the jets of every r linearly independent messages of degree < k are nonzero on at least d coordinates. Equivalently the r-th generalized Hamming weight of the UM code is d_r = n - floor((k-r)/s): a plateau spectrum in which s extra dimensions buy exactly one more vanishing coordinate, with d_1 = n - floor((k-1)/s) recovering the minimum distance. Lower bound: if all jets vanish on a coordinate set Z, every message in the span is divisible by the s-th power locator over Z (ordinary-derivative vanishing gives root multiplicity s in the stated characteristic), so the span lies in locator multiples of degree < k - s|Z| and r <= k - s|Z|. Sharpness: for any (k-r)/s coordinates, the locator multiples L, L*X, ..., L*X^(r-1) are linearly independent messages of degree < k whose jets vanish exactly on those coordinates. By injectivity of the encoder on degree-<k messages in this regime, this is the support spectrum of r-dimensional subcodes of umCode domain k s.",
+  "novelty": "Three-gate check 2026-12-23: pq-theory research tree (1504 paths) has no generalized-weight or subcode-support result for multiplicity codes (the only umCode artifact is the LXYYZ26 curve MCA bound lxyyz26-um-curve-mca); GitHub search for generalized Hamming weight multiplicity / generalized weight umCode / subcode support multiplicity returns 0, and the slug files return 404 on research. The mechanism is a vanishing-coordinate dimension budget for subcodes, not a seed-error count: it differs from the credited codimension-one curve MCA exact value (#2874), the in-adjudication tensor-curve value (#3082) and the UM MDS tensor reserve, which count bad MCA seeds via syndrome polynomials, and from interleaved/zero-code MCA, Stern ISD counting, combiner monotonicity packings and automorphism classification. Against the Reed-Solomon generalized weights d_r = n-k+r (slope one), the UM spectrum is a plateau: each vanishing coordinate costs s message dimensions because a full jet must vanish, so d_r stays constant on blocks of s consecutive r. The characteristic hypothesis is essential for ordinary derivatives, matching the UM milestone regime.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2874 codimension-one curve MCA (credited 150), PR #3082 codimension-one tensor-curve MCA (in adjudication), reserve27 UM MDS affine-space/curve tensor MCA exact value",
+      "relationship": "Exact MCA seed-error values via syndrome-polynomial root counts for codimension-one resp. saturated UM codes; here no generator or seed appears - the exact support spectrum of r-dimensional message subspaces of the UM code, a vanishing-coordinate dimension budget with plateau shape n-floor((k-r)/s)"
+    },
+    {
+      "reference": "MuncleUscles/pq-theory artifact lxyyz26-um-curve-mca (LXYYZ26 univariate multiplicity curve MCA bound, credited) and ArkLib@08dd9464 ReedSolomon/Multiplicity.lean dist_umCode_eq, dim_umCode, pow_dvd_of_eval_iterate_derivative_eq_zero",
+      "relationship": "Upstream gives the curve MCA upper bound in the capacity regime, the code dimension, and the minimum distance n-floor((k-1)/s) (the r=1 case); here the full spectrum for every 1<=r<=k, lower bound and locator-multiple sharpness, which neither the MCA bound nor the distance formula determines"
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #468 / #1985 exact generalized Hamming weights of Reed-Solomon codes d_r = n-k+r",
+      "relationship": "Plain RS generalized weights have slope one in r (one vanishing coordinate costs one dimension); for UM codes a vanishing coordinate is a full s-jet, costing s dimensions, giving the plateau spectrum n-floor((k-r)/s) and requiring the characteristic hypothesis for ordinary derivatives - a different formula, extremal family (locator powers times monomials) and proof budget"
+    },
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory.IsSubspaceDesign and isSubspaceDesign_umCode_sub_one (GG25 subspace-design profile used for curve MCA and list-decoding capacity)",
+      "relationship": "The subspace-design profile bounds average vanishing-subcode dimensions over coordinates; here the exact extremal support of a single r-dimensional message subspace, i.e. the sharp per-subspace vanishing budget floor((k-r)/s) that design-profile arguments consume, with equality classification by locator multiples"
+    }
+  ],
+  "research_direction": "Summit T5 LXYYZ26 univariate multiplicity codes: exact generalized Hamming weight (subcode support) spectrum and subspace-design vanishing budget",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate check 2026-12-23: pq-theory research tree (1504 paths) has no generalized-weight or subcode-support result for multiplicity codes (the only umCode artifact is the LXYYZ26 curve MCA bound lxyyz26-um-curve-mca); GitHub search for generalized Hamming weight multiplicity / generalized weight umCode / subcode support multiplicity returns 0, and the slug files return 404 on research. The mechanism is a vanishing-coordinate dimension budget for subcodes, not a seed-error count: it differs from the credited codimension-one curve MCA exact value (#2874), the in-adjudication tensor-curve value (#3082) and the UM MDS tensor reserve, which count bad MCA seeds via syndrome polynomials, and from interleaved/zero-code MCA, Stern ISD counting, combiner monotonicity packings and automorphism classification. Against the Reed-Solomon generalized weights d_r = n-k+r (slope one), the UM spectrum i"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-um-generalized-hamming-weight-spectrum-exact-frontier.json",
+    "reproduce": "Run open-agent check research/submissions/t5-um-generalized-hamming-weight-spectrum-exact-frontier.json --lean with pinned tools."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x91Dc5bd69a5D6b2A8Da7a7E2964Da7929c405029",
+    "contributions": "For the pinned ArkLib@08dd9464 univariate multiplicity encoder umEvalOnPoints domain s (jets of the first s ordinary derivatives at n = |iota| domain points), every 1 <= r <= k <= s*n and characteristic zero or at least k (the LXYYZ26 UM milestone regime): n - (k-r)/s (integer division) is the greatest integer d such that the jets of every r linearly independent messages of degree < k are nonzero on at least d coordinates. Equivalently the r-th generalized Hamming weight of the UM code is d_r = ",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse",
+      "effort": "high"
+    }
+  },
+  "limitations": "Basis form: the formal statement quantifies over r linearly independent degree-<k messages and their jet support, stated as an IsGreatest frontier; the subcode reading uses encoder injectivity on degree-<k messages under k <= s*n in the stated characteristic, which is not reproved in the artifact. Range 1 <= r <= k <= s*n only; no claim in small characteristic, where ordinary-derivative jets collapse, and no MCA error value is claimed."
+}
