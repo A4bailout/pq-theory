@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 exact theta-chi light-cone frontier: r rounds depend only on window [0,4r], both endpoints sharp at every round count",
+  "claim": "For the theta-chi row round in shifted Nat indexing (one round at index i is t_i xor ((not t_{i+1}) and t_{i+2}) with theta parities t_j = g_j xor g_{j+1} xor g_{j+2}, so one round reads exactly g_i..g_{i+4}; the r-fold iterate is written with Nat.rec to stay in the Lean-core baseline), the output at index 0 after r rounds depends only on the input window [0,4r]: any two inputs agreeing on that window give the same output. Both endpoints are sharp at every r: some input supported only at 0, and some input supported only at 4r, each force output true at index 0 after r rounds. Hence the dependency window of the theta-chi composition grows by exactly 4 columns per round and neither endpoint can be trimmed at any round count; in unshifted column coordinates this is the exact light cone [x-r, x+3r] for output column x (theta spreads one column each way, chi offsets +1/+2 add the extra reach on one side). Rho/pi lane mixing is not modelled: this is the column-direction theta-chi core that local/integral distinguishers and active-region propagation arguments consume.",
+  "novelty": "New structural family for this line: exact light-cone/locality frontier with both-endpoint sharpness at arbitrary round count, baseline-only root statement (Lean-core Nat.rec/Bool/Nat.succ constants only, no own defs, no match/if-let, no EthLib). Not a trail-weight bound (own merit-rejected #2236, cyclic-shift reserve), not a Walsh/linear correlation (AND-Walsh reserve), not a Hamming proximity classification (merit-rejected #2376), and not a dependency-count census: the content is the exact dependency interval and its endpoint attainability, proved by a generalized locality induction plus extremal impulse propagation (left endpoint is a fixed impulse, right endpoint propagates at maximal speed through the chi offset).",
+  "prior_art": [
+    {
+      "reference": "pq-theory open #1205 Keccak-f[1600] structural diffusion frontier, dependency cone 33 then 664-743 then full 1600 at three rounds",
+      "relationship": "Full 1600-bit Keccak-f dependency counts per output bit for 1-3 rounds including rho/pi. This candidate is the arbitrary-round exact dependency interval [0,4r] with both-endpoint sharpness for the theta-chi column core; no dependency count and no rho/pi claim. Disclose adjacency at topping; if #1205 credits first, re-evaluate merit before topping."
+    },
+    {
+      "reference": "pq-theory open #1912 theta differential branch number 4 and #2079 theta column-parity kernel / single-bit diffusion weight 11",
+      "relationship": "Theta-only weight/kernel quantities over the full state. This candidate composes theta with chi and bounds where influence can reach after r rounds, not how much weight theta creates."
+    },
+    {
+      "reference": "pq-theory closed #23 local diffusion around weight-five Keccak-f states; credited theta kernel/fixed-point slugs",
+      "relationship": "Fixed-weight local diffusion and theta-only structure at Keccak parameters. This candidate is an arbitrary-round, arbitrary-input locality interval with sharp endpoints in the row model."
+    },
+    {
+      "reference": "own pq-theory #2236 trail-weight cancellation (merit reject), #2376 hamming-geodesic (merit reject), reserves and-walsh-linear-trail and cyclic-shift-trail-weight",
+      "relationship": "Differential weight identity, Hamming proximity, linear Walsh correlation and single-shift trail weight families. This is the dependency-locality (light-cone) quantity, a different T2 axis; local reserve only, no PR."
+    }
+  ],
+  "research_direction": "T2 Keccak theta-chi locality: exact dependency light cone with sharp endpoints",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Exact dependency interval [0,4r] with both endpoints sharp at every round count, proved by generalized locality induction plus extremal impulse propagation; not a corollary of #1205 dependency counts or theta-only kernel/weight results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqtheory-theta-chi-light-cone-frontier.json",
+    "reproduce": "Lean 4.36.0: compile bundle source with imports [], lean --trust=0 exit 0, #print axioms Contribution.pqtheory_theta_chi_light_cone_frontier gives [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE7FB1E6E8904941EB1A1F626a2AEFbFb29ad3279",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Formalized exact light-cone frontier with both-endpoint sharpness; locality induction and extremal impulse propagation."
+  },
+  "limitations": "Row model omits rho/pi lane mixing; theta-chi column core only."
+}
