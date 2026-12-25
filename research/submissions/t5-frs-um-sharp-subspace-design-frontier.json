@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: sharp subspace-design profile of ArkLib folded RS and multiplicity codes for every order r <= s, exact at k = s + 1 (formal)",
+  "claim": "For the pinned ArkLib codes ReedSolomon.Folded.frsCode domain k s ω (under ArkLib's own admissibility, primitive ω, k ≤ |F| - 1, k ≤ s n) and ReedSolomon.Multiplicity.umCode domain k s (ringChar F = 0 or k ≤ ringChar F, k ≤ s n), with n = |ι|: (1) both codes satisfy CodingTheory.IsSubspaceDesign s τ with τ(r) = (k - r)/(n (s - r + 1)) for 1 ≤ r ≤ s < k and τ = 0 when k ≤ s, strictly improving ArkLib's isSubspaceDesign_frsCode_sub_one / isSubspaceDesign_umCode_sub_one profile (k - 1)/(n (s - r + 1)) for every 2 ≤ r ≤ s; (2) the profile is exact at k = s + 1: for 1 ≤ r ≤ min(s, n), every τ with IsSubspaceDesign s τ C has τ(r) ≥ 1/n, which the profile attains. The proof sharpens the Wronskian count for a σ-dimensional subcode A from σ (k - 1) to (s - σ + 1) Σ_i dim(A ∩ ker proj_i) ≤ σ (k - σ) via degree / trailing-degree pivot bases, and the exactness witnesses are explicit Vandermonde-type subspaces.",
+  "novelty": "ArkLib's pinned subspace-design profiles for frsCode and umCode use the coarse Wronskian degree bound σ (k - 1). Earlier ledger work covered only the first profile value τ(1): #2450 (folded RS, closed on merit) and #2692 / #2927 (multiplicity 2, closed), and #2300 / #2455 treat plain Reed-Solomon (s = 1). This result gives the full profile for every order r ≤ s in both families via degree / trailing-degree pivot bases and sharpened Wronskians, proves it is exact at k = s + 1 (the ArkLib bound s/(n (s - r + 1)) is off by up to a factor s). Open #3163 relaxes the primitive-root hypothesis on the old (k - 1) profile and #3197 characterises Wronskian vanishing; both are orthogonal.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/SubspaceDesign.lean (isSubspaceDesign_frsCode_sub_one, isSubspaceDesign_umCode_sub_one) (pinned profiles)",
+      "relationship": "Pinned baseline profile (k - 1)/(n (s - r + 1)); this result sharpens the profile to (k - r)/(n (s - r + 1)) and shows exactness at k = s + 1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2450 (closed)",
+      "relationship": "First profile value τ(1) for folded RS only. This result covers every r ≤ s for both code families, with exactness at k = s + 1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #2692, #2927 (closed), #2300, #2455 (closed)",
+      "relationship": "τ(1) for multiplicity 2, and the plain Reed-Solomon (s = 1) profile. Not the multi-order folded / multiplicity frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2880 (merged)",
+      "relationship": "Top and bottom coefficients of foldedWronskian; no subspace-design profile, frsCode or umCode statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PRs #3163, #3197, #3341",
+      "relationship": "#3163 relaxes ord(ω) on the (k - 1) profile; #3197 Wronskian vanishing iff dependence; #3341 curve MCA for FRS / multiplicity codes. Orthogonal to the sharp profile proved here."
+    }
+  ],
+  "research_direction": "Summit T5 exact subspace-design parameters of folded Reed-Solomon and multiplicity codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-24 at research d31d1233fa65+: GitHub PR searches in MuncleUscles/pq-theory for subspace design, frsCode, umCode, folded Reed-Solomon and multiplicity code (about 90 PRs read by title, closing reasons of #2450, #2692, #2300 read). The pivot-basis Wronskian sharpening and the Vandermonde exactness witnesses were derived directly and checked in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frs-um-sharp-subspace-design-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-frs-um-sharp-subspace-design-frontier.json --lean. Locally compiled inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors or warnings, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent team under one wallet: an Antigravity agent found the sharpened Wronskian count, the exactness witnesses and wrote the Lean proof; Claude set the target area, checked novelty against the ledger, reviewed the statement and packaged the submission."
+  },
+  "limitations": "The profile is proved sharp only at k = s + 1; for k > s + 1 it is an improved upper bound whose exactness is open. The folded case keeps ArkLib's primitive-root hypothesis ord(ω) = |F| - 1 (see #3163 for relaxing it)."
+}
