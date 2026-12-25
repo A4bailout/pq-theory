@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: scalar codes never fail line-to-flat CA transfer at one error: caError affine-space equals affine-line, every length and s>=1 (formal)",
+  "claim": "Theorem ScalarHelly.result (Lean 4.36.0, pinned ArkLib@08dd9464 ProximityGap/Errors; axioms propext, Classical.choice, Quot.sound). For every finite field F, every finite coordinate type, every scalar linear code C (a submodule of the function space over F), every dimension s >= 1, and every pair of radii delta_fld, delta_int in the one-error window 1 <= delta * n < 2 (n the length): caError (AffineSpaceGenerator F s) C delta_fld delta_int = caError (AffineLineGenerator F) C delta_fld delta_int, over the pinned ArkLib caError, AffineSpaceGenerator and AffineLineGenerator verbatim. In particular the equality holds at length |F|^2+|F|+1 and at every larger length, with no distance hypothesis (distance 2 included) and no field-size hypothesis (q = 2 included). Consequence: any proximity-gap or correlated-agreement argument over a scalar code, Reed-Solomon included, at one-error radius may replace affine-space challenges by affine-line challenges with no loss at every length; the module alphabet is exactly the boundary at which the q^2+q+1 threshold failure occurs. Proof: pass to syndromes in the quotient by C; at one-error radius closeness is the syndrome lying in the union S of the parity-check column lines and joint proximity is all row syndromes lying in one column line. For a non-joint stack, a direction outside S gives, by shift averaging over the seed space, a non-joint pair whose affine line has InS-density at least the affine-space density; if every direction combination lies in S, write W for the span of the direction rows, so W is contained in S: if the base syndrome is outside W any nonzero direction shift-averages to a non-joint pair (its base point lies outside W, the direction line inside W), and if the base syndrome lies in W the space density is 1 and two rows not in a common column line, which exist by non-jointness, give a non-joint pair of line density 1. The reverse inequality is padding a line stack with zero rows. Computational check before formalization: exact syndrome-model evaluation of both errors for q = 2, n = 7 over all column configurations with syndrome dimension at most 4 (16520 configurations) and random configurations in dimensions 5-7, and for q = 3, n = 13 over hundreds of random and locally searched configurations, found space minus line identically zero, suggesting the general theorem.",
+  "novelty": "Closes the limitation that credited #3202 states verbatim: 'The plane code is a tightness witness over the alphabet F^2 (a module code, not a scalar linear code); whether a scalar F-linear code of length q^2+q+1 already fails at one error is not decided.' The answer is no, in the strongest form: scalar transfer at one error holds at every length and every dimension s >= 1, so the exact module threshold q^2+q+1 of #3202 has no scalar analogue and the module alphabet is necessary for the failure. This is not the mcaError equality of credited #3282: that is a different functional (per-seed IsMCA exclusion), it holds for module codes at every radius, while caError (stack exclusion, two radii) strictly separates for module codes at one error by the #3202 witness (line 0, space 1); the present result shows caError equality is restored exactly by passing to a scalar alphabet. It is also not open #3294 (pairwise joint agreement forces flat joint agreement below half the minimum distance, q > e+1, in self-defined terms): here there is no distance hypothesis, distance 2 and q = 2 are included, and the conclusion is equality of the pinned ArkLib caError values, not a joint-agreement implication. The mechanism is new relative to both neighbours: syndrome column lines plus shift averaging, with the all-directions-in-S case split on whether the base syndrome lies in the direction span. Search 2026-12-25 over credited and open pq-theory records for Helly, line-to-flat, caError and scalar: only #2688, #3202, #3282, #3158 (proximity-loss exact formula, n <= |F|, different radius regime), open #3294 and the open #3586 (joint-proximity Helly number m*e+1 for module codes; its limitations state part (1) bounds only the joint-proximity consequent and says nothing about caError values) and the interleaving row-compression family (a different quantity), none of which states or implies scalar caError line-to-space equality at one error.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#3202 (credited): the q^2+q+1 Helly threshold of #2688 is exact at one error for module codes",
+      "relationship": "Closest neighbour. Its limitation leaves the scalar case at length q^2+q+1 undecided; this record decides it negatively and at every length. Its F^2 plane-code witness shows the module alphabet is essential."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2688 (credited): affine-flat CA of every module code equals line CA under fewer than q^2+q+1 agreement sets",
+      "relationship": "The transfer whose threshold #3202 makes exact for module codes. Here the scalar case needs no count condition at one error; mechanism is syndrome column lines, not the Helly induction."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3282 (credited): affine-space MCA error equals affine-line MCA error for every module code, radius and dimension",
+      "relationship": "Different functional: mcaError with per-seed IsMCA exclusion, where module equality holds at every radius. caError separates for module codes (#3202), and this record shows scalar alphabet restores caError equality at one error."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3294 (open): below half the minimum distance, pairwise correlated agreement forces flat correlated agreement",
+      "relationship": "Adjacent but distinct: distance greater than 2e and q > e+1 hypotheses, joint-agreement implication in self-defined terms. Here no distance or field-size hypothesis and equality of pinned caError values."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3158 (credited): exact CA error with proximity loss on affine spaces, n <= |F|",
+      "relationship": "Exact caError value in the proximity-loss regime delta_fld < delta_int at length at most |F|. Here both radii lie in the one-error window, every length, and the content is space equals line."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3586 (open): joint proximity has Helly number at most m*floor(delta n)+1 for every module code, exact for some code of each (m,e)",
+      "relationship": "Adjacent open neighbour: bounds the joint-proximity consequent (pairwise suffices for scalar codes at one error) and its limitations state it says nothing about caError. This record proves the caError density equality itself, via shift averaging, which pairwise jointness does not imply."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGap/Errors.lean: caError, AffineLineGenerator, AffineSpaceGenerator, jointProximity",
+      "relationship": "Upstream anchor: the equality is stated over these pinned definitions verbatim; no self-defined error functional."
+    }
+  ],
+  "research_direction": "Summit T5 correlated agreement bounds: exact line-to-flat CA transfer for scalar codes at one error",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3202",
+        "title": "T5: the q^2+q+1 Helly threshold of #2688 is exact: at one error, line-to-flat CA transfer holds for every module code of length n iff n <= q^2+q (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited result whose stated limitation (scalar case undecided) this submission closes.",
+        "priority_evidence": "Merged and credited in pq-theory research branch; limitations text read 2026-12-25 from research/submissions/ca-flat-helly-threshold-exact.json at research tip; live search 2026-12-25 for helly/line-to-flat/caError/scalar found no scalar caError equality record, open or closed."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2051",
+        "title": "Bordage, Chiesa, Guan, Manzur (BCGM25), Appendix C.1 Lemma C.3",
+        "authors": [
+          "Bordage",
+          "Chiesa",
+          "Guan",
+          "Manzur"
+        ],
+        "relationship": "Lossless CA line-to-space transfer under a list-size condition, the background transfer whose module threshold is exact by #3202; the scalar one-error case is unconditional by this record.",
+        "priority_evidence": "Cited as prior art in credited #3202; no scalar unconditional one-error equality is stated there."
+      }
+    ],
+    "discovery_basis": "Limitations mining 2026-12-25 over the 116 most recently merged pq-theory records: #3202 leaves the scalar case open. Exact syndrome-model computation for q=2 (exhaustive in syndrome dimension at most 4) and q=3 (random plus local search) found space minus line identically zero, including configurations where the line error is below 1. The pattern is explained by the column-line structure: a direction outside the union of column lines shift-averages to a non-joint pair of at least the space density, and if all directions lie in the union then either the base syndrome is outside the direction span (same averaging, pair automatically non-joint) or inside it (density 1, two rows off a common column line). Formalized over pinned ArkLib caError."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-scalar-line-to-flat-ca-transfer-one-error-exact.json",
+    "reproduce": "pnp check research/submissions/t5-scalar-line-to-flat-ca-transfer-one-error-exact.json --lean (Policy v7, Lean 4.36.0, ArkLib@08dd9464; import ArkLib.Data.CodingTheory.ProximityGap.Errors). Locally compiled against the pinned ArkLib stack; axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: limitations mining over recent credited records, exact syndrome-model computation search for q=2 and q=3, discovery of the column-line shift-averaging argument and its case split, Lean formalization over pinned ArkLib caError, submission record drafting."
+  },
+  "limitations": "One-error radius only: both radii lie in the window 1 <= delta * n < 2. At two or more errors the scalar threshold question remains open, as does the module threshold for e >= 2 left open by #3202; nothing here decides those. The alphabet is scalar (the field itself); module alphabets fail at length q^2+q+1 by #3202, so the scalar hypothesis cannot be relaxed. Dimension s >= 1 is needed: at s = 0 the affine-space error is degenerate. The result is an equality of errors, not a bound on the line error itself for any concrete code, and no Reed-Solomon-specific value is computed."
+}
