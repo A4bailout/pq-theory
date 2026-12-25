@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: compressed-query response-record joint law exact frontier - fresh cell 1/N^2, filled cell exact bias with interference (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.compressedOracle, Quantum.cellCompress and Quantum.Database (VCVio@27feb655), Contribution.t1_compressed_query_response_record_joint_law_exact_frontier computes the exact joint Born law of one compressed-oracle query: querying |x,y>|D> and measuring the response shift v together with the recorded cell at x, with N=|Y|. If the queried cell D x is empty, the recorded cell stays empty with weight 1/N^2 and becomes some w with weight (delta_{w,v}-1/N)^2/N. If D x = some u, the recorded cell becomes empty with weight (delta_{v,u}-1/N)^2/N and some w with weight (delta_{v,0}/N + (delta_{w,v}-1/N)(delta_{v,u}-1/N))^2, including the interference between the empty and filled intermediate cells. This is the one-query recording step of the T1.4 compressed-oracle library: the joint law is the exact quantity collision, instability and extraction bounds must pay for, and its fresh/filled asymmetry is an obstruction to any recording argument that treats the two cases symmetrically; upstream gives only the unaggregated basis-state amplitude sum, not this aggregated law.",
+  "novelty": "New structural axis: the aggregated joint Born law of (response shift, recorded cell) for one compressed query on a basis database, with the interference term between empty and filled intermediate cells and the exact fresh/filled asymmetry. Upstream Quantum.compressedOracle_mulVec_single gives only the unaggregated amplitude sum over intermediate cells; it does not sum over final databases, does not separate the recorded cell, and does not state the joint weights. The proof extracts entries, collapses the final-database sum to the single database agreeing off x, and evaluates the cellCompress amplitudes exactly.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.compressedOracle_mulVec_single, Quantum.cellCompress_none_none/some_none/none_some/some_some, Quantum.cellAmp_mul_self (VCVio@27feb655, VCVio/Quantum/Oracle/Compressed/Action.lean and Basic.lean)",
+      "relationship": "Upstream basis-state amplitude formula and one-cell compression entries; this submission aggregates them into the exact joint and marginal Born laws, which upstream does not state."
+    },
+    {
+      "reference": "Zhandry, How to Record Quantum Queries, and Make Pseudorandom States and Other Applications (Crypto 2019); Chiesa-Di-Hu-Zheng, ePrint 2025/2166, compressed-oracle recording",
+      "relationship": "The recording interpretation: fresh-cell uniformity and filled-cell bias are the one-query facts behind recording, collision and instability bounds on the T1.4 rung."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library: exact one-query recording law for collision and instability arguments.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search re-run 2026-12-25 on MuncleUscles/pq-theory: research-branch tree 1708 entries (no response/joint-law/born/uniform-response/record-joint/compressed-query slug); PR search compressedOracle_mulVec_single 0, compressed oracle response uniform 0, joint Born compressed 0; response-record hits are unrelated (nearest #2407 entry formula/support classification, closed, does not aggregate Born weights or state marginal dichotomy)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-compressed-query-response-record-joint-law-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.Action] (pin VCVio@27feb655). lean --trust=0 exit 0, axioms exactly [propext, Classical.choice, Quot.sound], pp.all statement 12,330 bytes (measured 2026-12-25)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the entry extraction, final-database collapse and exact amplitude aggregation, and verified locally with lean --trust=0."
+  },
+  "limitations": "This is the exact law of one query on a basis database; it does not reprove the multi-query recording theorem, the collision or instability bounds, or any extraction statement."
+}
