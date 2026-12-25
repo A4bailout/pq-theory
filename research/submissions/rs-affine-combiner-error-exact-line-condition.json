@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: CWYZ26 RS combiners below the line condition, any loss s>=1 and row count: affine (WHIR fold) error exactly 1/q, equal-degree fold exactly (2q-1)/q^2",
+  "claim": "Proves `AffineExact.rs_affine_combiner_error_exact` about ArkLib's Reed–Solomon affine-combiner errors ([CWYZ26], pin ArkLib@08dd9464): `ReedSolomon.affineMcaError domain d A s` (worst-case fraction of challenges `(α, β)` with a candidate of degree `≤ d` agreeing with `f + (α + βX) g` on `≥ A` points that no witness pair (`deg F₀ ≤ d`, `deg G₀ < d`) explains with `≤ s` lost agreements) and its `t`-row version `ReedSolomon.interleavedAffineMcaError domain t d A s` (the deployed leanVM WHIR affine fold at loss one, per ArkLib `ProofSystem/Whir/FoldingRound/Affine.lean`). For every finite field `F` (`q = |F|`), injective domain of `n` points, `e = n − A`: (1) if `s ≥ 1` and `2n + d + 2 ≤ 3A` (`3e + d + 2 ≤ n`), then for every `t` the interleaved error is at most `max(q, C(2e+1, 2))/q²`; (2) if moreover `s + d < n`, `A ≤ n` and `C(2e+1, 2) ≤ q`, then `interleavedAffineMcaError domain t d A s = 1/q` for every `t ≥ 1`; (3) under the hypotheses of (2), `affineMcaError domain d A s = 1/q`; (4)–(5) if moreover `n + d + 1 + 2s ≤ 2A`, the equal-degree combiner `g + (α + βX)(f + θg)` of CWYZ26 Theorem 5.1 has error exactly `(2q − 1)/q²`, both with `t ≥ 1` rows (`interleavedEqualDegreeMcaError domain t d A s`, the WHIR equal-degree fold) and with one row (`equalDegreeMcaError domain d A s`). Proof of (1), per row tuple: if all exceptional challenges share `β` there are at most `q`. Otherwise fix two, `c₁, c₂`, with `β₁ ≠ β₂`, and the root `r₀` of `L₂ − L₁`. For every exceptional `c` and row, `(P_c − P₁)(L₂ − L₁) = (L_c − L₁)(P₂ − P₁)` as polynomials (degree `≤ d + 1`, equal on `≥ 3A − 2n ≥ d + 2` common agreements). Case II: some row has `(P₂ − P₁)(r₀) ≠ 0`; evaluating at `r₀` forces `L_c(r₀) = L₁(r₀)` for all `c`, a line of `q` challenges. Case I: `G = (P₂ − P₁)/(L₂ − L₁)` has degree `< d`, every candidate is `F + L_c G` with `F = P₁ − L₁ G`, and `(F, G)` is an admissible witness losing exactly `T_c ∖ Z`, `Z = {(f, g) = (F, G)}`; so each exceptional `c` has two points of `Zᶜ` at which `L_c(xᵢ) = vᵢ` is pinned, two pinned values determine `L_c`, and `c` injects into the 2-subsets of `Zᶜ`, `|Zᶜ| ≤ 2e + 1` (as `Z ⊇ T₁ ∩ T₂` minus the point `r₀`). Lower bound: `f = 0`, `g = (xᵈ, 0, …)`; every `(α, 0)` is exceptional (candidate `α Xᵈ`; a witness `G₀ ≠ Xᵈ` misses `xᵈ` at `≥ n − d > s` points). (3) is (2) at `t = 1`. Proof of (4): by upstream `isInterleavedAffineExceptional_or_exists` an equal-degree exceptional `(θ, α, β)` is affine exceptional for `(g, f + θg)` unless `θ` is bad (a pair with `deg G₀ = d` agreeing on `≥ A − s` points fixes `θ`); two such pairs share `≥ 2(A − s) − n ≥ d + 1` points, so at most one `θ` is bad, it carries `≤ q²` challenges and every other `θ` at most `q` by (1): `≤ 2q² − q`; the lower bound takes `f = 0`, `g = (xᵈ, 0, …)` and all `2q² − q` challenges with `θβ = 0` (candidate `(1 + θα)Xᵈ`); (5) is (4) at `t = 1` via upstream `interleavedEqualDegreeMcaError_one`. Axiom-clean (propext, Classical.choice, Quot.sound).",
+  "novelty": "Upstream bounds the affine error only from above by Theorem 1.1 (and the equal-degree error by Theorem 5.1, `εaff + ℓ₀/q`) (`affineMcaError_le`, `4/(ηq) + 2¹⁴n²/(ρ³η¹⁰q²)` at `A = ⌈(√ρ + η)n⌉`, loss one) and its interleaved form by (5.7), and from below only at loss zero (Proposition 6.2, `(n − A + 1)(q − 1)/q²`). No exact value of either error is known upstream or in [CWYZ26] at any positive loss. This record determines it in the high-agreement regime `3e + d + 2 ≤ n`: exactly `1/q` at every loss `s ≥ 1` and every row count once `q ≥ C(2e+1, 2)` (always true for the deployed fields), and the equal-degree error exactly `(2q − 1)/q²` (the bad-θ term of Theorem 5.1 is attained once and only once). The line-or-pairs dichotomy is CWYZ26 Lemma 4.4. What is new is that below the line condition all exceptional challenges share one rational pair (triple intersections of size ≥ d + 2), which collapses Lemma 4.5's list factor to 1 and confines the pair count to the ≤ 2e + 1 points off the common agreement set; with the matching lower bound this gives the exact value. Together with Proposition 6.2 it shows the jump from `Ω(n/q)` at loss zero to exactly `1/q` at loss one in this regime. Search 2026-12-21 over the pq-theory PR titles up to #3275 (affine combiner, CWYZ26, affineMcaError, equal-degree, agreement loss, exceptional challenges): no PR states a value of these errors at positive loss. Merged #2164 (structural laws, no value), #2215 and #2541 (vanishing/quantization frontiers of the folding errors) and the #2141 milestone (upper bound) are complementary. Open #2452 gives lower bounds at loss zero with A ≤ d + 2 (a different regime). Closed #2320, #2540 and #2598 (equal-degree frontiers; agreement-loss coordinate dichotomy) were uncredited.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Theorem.lean",
+      "relationship": "CWYZ26 Theorem 1.1 (affineMcaError_le): upper bound at loss one in the Johnson regime; this record gives the exact value 1/q in the line-condition regime at every loss s >= 1."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/FoldingRound.lean",
+      "relationship": "CWYZ26 Theorem 5.1 for t rows: interleavedEqualDegreeMcaError, its reduction isInterleavedAffineExceptional_or_exists and badInterleavedEqualDegreeChallenges used for (4); upstream bounds the error only from above (interleavedEqualDegreeMcaError_le)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Separation.lean",
+      "relationship": "CWYZ26 Proposition 6.2 (le_affineMcaError_zero_loss): lower bound at loss zero only."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Interleaved.lean",
+      "relationship": "interleavedAffineMcaError, IsInterleavedAffineExceptional and interleavedAffineMcaError_one used verbatim; (5.7) upper bound for t rows."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/FoldingRound/Affine.lean",
+      "relationship": "States that the deployed leanVM WHIR affine fold's exceptional challenges are those of the interleaved affine combiner at loss one; this record evaluates that error exactly in the line-condition regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2164",
+      "relationship": "Merged (credited) 2026-12-19: structural laws of the same errors (vanishing iff no exceptional candidate, quantization, antitonicity, scalar <= q*affine), no value. Complementary: this record gives the exact value at positive loss."
+    },
+    {
+      "reference": "Chiesa, Weissenberg, Yogev, Zheng, Affine combiners for Reed-Solomon proximity gaps (CWYZ26), ePrint revision of 13 November 2026, Theorem 1.1, Proposition 6.2",
+      "relationship": "Source of the affine combiner with agreement loss and its bounds."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/RationalPair.lean",
+      "relationship": "CWYZ26 Lemma 4.4 (card_isAffineExceptional_add_mul_map_le, card_ratFunc_combination_map_le, card_isAffineExceptional_ratFunc_map_le): at loss one a polynomial witness pair has at most C(n,2) exceptional challenges (two lost points pin (α, β)), a non-polynomial rational pair at most q compatible challenges, so at most max(q, C(n,2)) per rational pair; Lemma 4.5 multiplies this by a Johnson list factor. Part (1) uses the same dichotomy. The new steps are that below the line condition every exceptional challenge comes from one rational pair (no list factor, no Johnson hypothesis), and that the pinned points lie in the ≤ 2e + 1 points off Z rather than all n."
+    }
+  ],
+  "research_direction": "Reed-Solomon combiners with agreement loss: exact affine (WHIR fold) and equal-degree errors below the line condition",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found 2026-12-18 while scouting ArkLib's CWYZ26 AffineCombiner modules and the WHIR affine folding round that uses them: only one-sided bounds exist at positive loss. The root dichotomy, the pair-injection count and their formalization were written for this record.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Theorem.lean",
+        "title": "The affine MCA error of Reed-Solomon codes",
+        "authors": [
+          "Thomas Coratger",
+          "ArkLib Contributors"
+        ],
+        "relationship": "Supplies the error whose exact value is determined here.",
+        "priority_evidence": "`ReedSolomon.affineMcaError_le`: upper bound `4/(η q) + 2^14 n^2/(ρ^3 η^10 q^2)` at loss one; no lower bound at positive loss upstream."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-affine-combiner-error-exact-line-condition.json",
+    "reproduce": "Run `pnp check research/submissions/rs-affine-combiner-error-exact-line-condition.json` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.AffineCombiner.Interleaved and .FoldingRound at ArkLib@08dd9464; no accepted-record dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the root dichotomy and the pair-injection count, proved the exact value and formalized it."
+  },
+  "limitations": "Exact only in the high-agreement regime 3e + d + 2 <= n (below the line condition), which lies above the Johnson-type threshold A = (sqrt(rho) + eta) n of Theorem 1.1; in the Johnson regime the exact error stays open. For q < C(2e+1, 2) only the bound max(q, C(2e+1, 2))/q^2 is proved (the C(2e+1, 2) term comes from the pair injection; its sharpness is not treated)."
+}
