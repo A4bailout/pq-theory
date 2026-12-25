@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: four constant-term labels do not determine the projective modulus of #3049: sharpness of the five-label hypothesis at r=1 (formal)",
+  "claim": "four_labels_do_not_determine_modulus. Merged PR #3049 (BinaryFiber.binary_fibres, final conjunct) proves that, for a field F of size 8r in characteristic two, if S is the set of polynomials of degree at most 2r agreeing with x -> (x^(2r))^-1 at least 4r-1 times on F \\ {0}, T has at least five labels, v a in S with (v a).eval 0 = a for a in T, E is coprime to A*J - B*G, and E divides v a * (G*C a + J) - (A*C a + B) for every a in T, then E divides X^r. This theorem proves the five-label hypothesis cannot be lowered to four, at r=1: for every field F with |F|=8 and CharP F 2 there exist a four-element label set T, polynomials v a of degree at most 2 agreeing with x -> (x^2)^-1 at least 3 times on F \\ {0} with (v a).eval 0 = a, and E,A,B,G,J with IsCoprime E (A*J - B*G) and E | v a * (G*C a + J) - (A*C a + B) for all a in T, yet not E | X^1. The witness is T = {1, omega, omega^2, omega^4} for omega^3+omega+1=0, v 1 = 1+X+X^2, v a = C a + C ((a^2)^-1) * X for the other labels, E = X+1, A=0, B=1, G=1, J=0. The statement is inlined in the r=1 specialization of #3049's hypotheses, so it is checkable without importing #3049.",
+  "novelty": "Necessity-of-hypothesis counterexample anchored to a specific merged theorem, the shape merged on 2026-12-24 in #3235 (order condition cannot be dropped) and #3222 (characteristic hypothesis needed). #3049 proves determination from five labels and does not discuss whether four suffice. Title searches on 2026-12-25 for 'four constant-term labels' and 'projective modulus' returned no follow-up (only #3049 itself for the latter), and '3049' returned only #3049 and the unrelated #3211. The witness is not a generic small-field search artifact: the three nontrivial labels are exactly the roots of X^3+X+1, each linear v a agrees with (x^2)^-1 at a, a^2 and a^-1, and the common modulus X+1 is detected by evaluation at 1, where (v a).eval 1 * a = 1 for every label. This closes the label-count sharpness question for #3049 in the smallest case r=1, which already refutes any general four-label version.",
+  "prior_art": [
+    {
+      "reference": "Merged PR #3049, T5: Five constant-term labels determine the sharp common projective modulus of a binary Reed-Solomon list (BinaryFiber.binary_fibres)",
+      "relationship": "The anchored theorem whose five-label hypothesis is shown sharp here. Its r=1 hypotheses are inlined verbatim in specialization; no proof is reused, and it makes no four-label claim."
+    },
+    {
+      "reference": "Merged PR #3235, order condition ord(omega) >= k cannot be dropped (frs_lambda_le_capacity over F_193)",
+      "relationship": "Same necessity-of-hypothesis shape: a small explicit witness showing a hypothesis of a merged theorem cannot be weakened. Different theorem, field and mechanism."
+    },
+    {
+      "reference": "Merged PR #3222, characteristic hypothesis needed (GF(2^12) exceeds the #2154 bound)",
+      "relationship": "Same necessity shape for a characteristic hypothesis. Different theorem and witness."
+    },
+    {
+      "reference": "Mathlib: finite fields, polynomials, CharTwo",
+      "relationship": "Library infrastructure only (FiniteField.pow_card_sub_one_eq_one, Polynomial.dvd_iff_isRoot, degree bounds)."
+    }
+  ],
+  "research_direction": "Summit T5: binary Reed-Solomon lists and projective moduli; necessity/sharpness of hypotheses of merged T5 theorems.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Merged PR #3049 contributors"
+        ],
+        "title": "T5: Five constant-term labels determine the sharp common projective modulus of a binary Reed-Solomon list",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3049",
+        "priority_evidence": "Merged 2026-12-23T21:05:33Z; statement read from its merged artifact.",
+        "relationship": "Anchored theorem; five-label sharpness question posed against it."
+      },
+      {
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "title": "Mathlib: FieldTheory.Finite.Basic, Algebra.Polynomial.Div/Degree.Lemmas, Tactic",
+        "reference": "https://leanprover-community.github.io/mathlib4_docs/",
+        "priority_evidence": "Pinned Mathlib in the Lean 4.36 toolchain.",
+        "relationship": "Library lemmas used in the proof (finite-field exponent, polynomial root divisibility, degree bounds); no source text copied."
+      }
+    ],
+    "discovery_basis": "Necessity hunt over explicit hypotheses of fresh merged pq-theory theorems: #3049's five-label hypothesis was tested at the smallest case r=1 (|F|=8) by constructing labels and a common modulus satisfying every other hypothesis; the roots of X^3+X+1 with linear interpolants and E=X+1 give the witness. Race re-verified by title search 2026-12-25 ('four constant-term labels': zero results; 'projective modulus': only #3049; '3049': only #3049 and unrelated #3211). Lean proof compiled clean (Lean 4.36), axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-four-labels-projective-modulus-3049.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-four-labels-projective-modulus-3049.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x058c609aB07AcA0D7088eda91d7B441c616a04da",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the five-label hypothesis of merged #3049 as the sharpness target, constructed the r=1 four-label witness over the field of 8 elements (labels 1 and the roots of X^3+X+1, common modulus X+1), and formalized it in Lean with the r=1 statement inlined. Work done by an AI agent operated by the account holder."
+  },
+  "limitations": "Sharpness is proved at r=1, which refutes any general lowering of five labels to four, but no classification of four-label configurations for r>1 is claimed, and no statement is made about whether extra side conditions could rescue four labels. The field is abstract of cardinality 8 in characteristic two; the root omega of X^3+X+1 is produced inside the proof, not assumed. The claim is the exact hypothesis-necessity witness for the merged theorem, not a new list-decoding bound."
+}
