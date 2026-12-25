@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib trace substitution exact frontier - degree-box injectivity iff m < q0, degree bound sharp at every total degree (formal)",
+  "claim": "Theorem TraceSubstitutionFrontier.result (Lean 4.36.0, pinned ArkLib@08dd9464 ReedMuller.PellikaanWu, baseline-only statement with zero submission-defined symbols): for a finite field K0 with q0 = |K0|, a field extension L with a basis b of Fin k elements over K0, k >= 2, and an L-algebra field F' with K0-algebra structure and scalar tower, the pinned Pellikaan-Wu trace substitution ReedMuller.traceSubstitution b satisfies the conjunction: (1) it is injective on the per-variable degree box MvPolynomial.restrictDegree (Fin k) F' m if and only if m < q0; (2) at every total degree d some polynomial attains substituted degree exactly d * q0^(k-1); (3) every polynomial has substituted degree at most totalDegree * q0^(k-1); (4) the substituted polynomial evaluated at x in L equals the original evaluated at the trace-coordinate grid point. Parts (3) and (4) are the pinned upstream bound and evaluation law; the new content is the exact injectivity threshold in (1) and the sharpness in (2). Necessity in (1) is the explicit Frobenius relation b_j*(X_i^q0 - X_i) - b_i*(X_j^q0 - X_j) with coefficients mapped into F', a nonzero polynomial of per-variable degree exactly q0 whose substitution vanishes because the trace polynomial satisfies T_c^q0 - T_c = c*(X^(q0^k) - X). This prices exactly how far the degree box of the Reed-Muller to Reed-Solomon trace reduction can be enlarged before distinct message polynomials collide under substitution.",
+  "novelty": "Pinned upstream ArkLib ReedMuller.injOn_traceSubstitution proves injectivity only on the box of per-variable degree at most q0-1, and natDegree_traceSubstitution_le only the one-sided degree bound; neither states that the box cannot be enlarged, nor that the degree bound is attained. This record proves both frontier directions: the Frobenius relation above is a concrete kernel element at per-variable degree exactly q0 for every basis with k >= 2 (so injectivity on restrictDegree m holds iff m < q0), and X_i^d attains substituted degree d*q0^(k-1) at every total degree d because the trace polynomial of a nonzero basis element has degree exactly q0^(k-1). Search 2026-12-23: GitHub PR search for traceSubstitution over pq-theory returned zero hits open, merged or closed; the nearest Reed-Muller records concern grid Johnson equality, affine sections and the affine-combiner loss, not the substitution degree box.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedMuller/PellikaanWu.lean: ReedMuller.traceSubstitution, injOn_traceSubstitution, natDegree_traceSubstitution_le, eval_traceSubstitution",
+      "relationship": "Pinned upstream substitution, one-sided injectivity at degree q0-1, degree bound and grid evaluation. This record adds the necessity direction at degree q0 and sharpness of the degree bound at every total degree."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ToMathlib/FieldTheory/Finite/TracePolynomial.lean: FiniteField.tracePolynomial, natDegree_tracePolynomial",
+      "relationship": "Trace polynomial definition and exact degree q0^(k-1) for nonzero c, used for the Frobenius defect T_c^q0 - T_c = c*(X^(q0^k)-X) and degree sharpness."
+    },
+    {
+      "reference": "Pellikaan-Wu list decoding of q-ary Reed-Muller codes; Chiesa-Weissenberg-Yogev-Zheng affine combiners for Reed-Solomon proximity gaps (as cited in the pinned module)",
+      "relationship": "The trace substitution is their reduction of Reed-Muller messages to univariate polynomials; the exact degree-box threshold is the formal frontier of that reduction, not a restatement of their proximity theorems."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Muller / affine-combiner trace reduction: exact degree-box frontier of the pinned ArkLib Pellikaan-Wu substitution",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Density-first sweep 2026-12-23 over pinned ArkLib@08dd9464 / VCVio@27feb655 declarations against pq-theory PR titles (3365 titles) plus GitHub PR search: traceSubstitution had zero hits; seven sibling leads were killed by covering twins or doc-stated routine results before this survivor was built."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-trace-substitution-degree-box-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-trace-substitution-degree-box-exact-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x49B84407d6a9a2434cc02B19811E5E8F16f93caD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact degree-box injectivity threshold via the Frobenius kernel relation and sharpness of the substituted-degree bound at every total degree, composing the pinned ArkLib trace substitution, its injectivity, degree bound and grid evaluation law."
+  },
+  "limitations": "The injectivity threshold needs k >= 2: for k = 1 the substitution is a single trace polynomial and the two-coordinate Frobenius relation does not exist, so no threshold is claimed there. Coefficients are in an L-algebra field F' with scalar tower over K0, as in the pinned upstream statements. This is the exact frontier of the substitution map itself; it does not prove a Reed-Muller list-decoding or proximity-gap bound, and the kernel relation shows collisions at degree q0 without classifying the full kernel."
+}
