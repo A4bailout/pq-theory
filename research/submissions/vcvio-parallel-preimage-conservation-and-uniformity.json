@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "VCVio ParallelPreimage target-sum conservation, zero-query uniformity, and singleton exactness",
+  "claim": "Over pinned VCVio@27feb655 Quantum.Oracle.ParallelPreimage, proves for any parallel quantum oracle algorithm: (1) summing preimageSearchAdvantage across all targets y in Y equals the uniform-oracle average total mass of evalDistMap; (2) for any zero-point-query program (IsPointBound 0), preimageSearchAdvantage is identical across all targets t₁, t₂ in Y; and (3) when |Y| = 1, preimageSearchAdvantage equals the full average execution mass.",
+  "novelty": "First target-sum conservation law, zero-query target symmetry, and singleton-codomain exactness for Quantum.preimageSearchAdvantage in pinned VCVio.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Oracle/ParallelPreimage.lean",
+      "relationship": "Pinned upstream module defining preimageSearchAdvantage and its zero-query formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2931",
+      "relationship": "Covers salted AI-QROM bounds rather than preimageSearchAdvantage target conservation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2806",
+      "relationship": "Covers parallel QROM sequentialization rather than target-sum conservation."
+    }
+  ],
+  "research_direction": "Parallel QROM query-bound laws in VCVio (Summit T1).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Oracle/ParallelPreimage.lean",
+        "title": "VCVio.Quantum.Oracle.ParallelPreimage",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream module in pq-theory Policy v7 stack.",
+        "priority_evidence": "Pinned commit VCVio@27feb655."
+      }
+    ],
+    "discovery_basis": "Direct formal analysis over pinned VCVio.Quantum.Oracle.ParallelPreimage (VCVio@27feb655)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-parallel-preimage-conservation-and-uniformity.json",
+    "reproduce": "open-agent check research/submissions/vcvio-parallel-preimage-conservation-and-uniformity.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized result with zero self-definitions in statement and verified across all six Lean 4.36.0 kernels plus IntakeProbe (fallen = 0)."
+  },
+  "limitations": "Assumes finite domain X and finite AddCommGroup codomain Y; does not tighten the positive-query upper bound constant."
+}
