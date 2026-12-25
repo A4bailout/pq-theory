@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact exceptional-challenge budget for Reed-Solomon half-gap line mutual correlated agreement, sharp in every regime k + n/2 <= A (formal)",
+  "claim": "Let F be any field, domain : ι ↪ F with n = |ι|, k, A natural numbers, e = n - A, and B = 0 if k = 1 and n = 1, B = e + 2 if k = 1, n ≠ 1 and n = 2e + 1, and B = e + 1 otherwise. (1) If k + n/2 ≤ A, then for all f, g : ι → F there are polynomials F₀, G₀ of degree < k and a finite exceptional set of at most B challenges (at most n - M when A ≤ M, M the size of ReedSolomon.commonPolynomialAgreementSet domain f g F₀ G₀) such that for every other challenge z, every degree < k polynomial P agreeing with f + z g on at least A coordinates equals F₀ + z G₀ and its ReedSolomon.polynomialAgreementSet is exactly the common agreement set. This sharpens the pinned ArkLib budgets 2n - k and 2n of ReedSolomon.exists_exactPair_of_messageDim_add_half_blockLength_le and exists_exceptionalSet_exactAgreement_of_messageDim_add_half_blockLength_le. (2) The budget is attained: whenever 1 ≤ A ≤ n and k + n/2 ≤ A there are f, g with exactly B bad challenges, each violating the conclusion for every pair (F₀, G₀). (3) The hypothesis k + n/2 ≤ A is sharp: at k = 1, n = 2A (A ≥ 2) there are A + 2 bad challenges, and at k = 1, A = 2, n = 4 with ringChar F ∉ {2, 3, 5} there are 6. Valid over finite and infinite fields of every characteristic, with no field-size hypothesis.",
+  "novelty": "The pinned ArkLib half-gap line theorems give exceptional budgets 2n - k and 2n. No ledger PR determines the exact budget: PR searches for half gap, exactPair, exceptional set exact agreement and mutual correlated agreement line return only results for k = 1 (#98) or k = 2 (#104) under a no-common-fit assumption over finite fields, the unique-decoding regime with a linear bound (#26), the small-radius MDS seed budget requiring k + 3e ≤ n (#2834), and general linear-code information-set bounds (#2550). This result gives the exact maximum for every k in the whole half-gap regime, including the odd cliff e + 2 at k = 1, n = 2e + 1, the refinement n - M, attainment in every case, and matching violations one step outside the regime.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/HalfGap/Line.lean (exists_exactPair_of_messageDim_add_half_blockLength_le, exists_exceptionalSet_exactAgreement_of_messageDim_add_half_blockLength_le)",
+      "relationship": "Pinned baseline with budgets 2n - k and 2n. This result proves the exact budget B(k, n, A) with matching constructions."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #98, #104 (merged)",
+      "relationship": "Exact close-seed counts for k = 1 and k = 2 over finite fields under a no-common-fit assumption, ordinary correlated agreement. No general k, no agreement-set equality, no ArkLib half-gap statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #26 (merged)",
+      "relationship": "Strong mutual correlated agreement in the unique-decoding regime k + 2e ≤ n with a linear bound; not the exact half-gap budget."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2834 (merged)",
+      "relationship": "Small-radius MDS seed budget under k + 3e ≤ n; does not cover 2e + 2k - 1 ≤ n < 3e + k or the odd cliff at k = 1, n = 2e + 1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #2550, #3328 (merged)",
+      "relationship": "Information-set MCA bound for general linear codes and capacity-regime pair counting on interleaved RS lines; different regimes and objects."
+    }
+  ],
+  "research_direction": "Summit T5 exact mutual correlated agreement budgets for Reed-Solomon lines",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-25 at research 68a9b3e46d0c: GitHub PR searches in MuncleUscles/pq-theory for half gap, halfgap, exactPair, exceptional set exact agreement, mutual correlated agreement line (about 60 PRs read by title; #98, #104, #26, #2834 read). The maximal common-agreement pair argument, the type-1/type-2 split and all constructions were derived directly and checked in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-halfgap-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-halfgap-exact-frontier.json --lean. Locally compiled inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors or warnings, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent team under one wallet: an Antigravity agent found the exact budget, the constructions and wrote the Lean proof; Claude set the target area, checked novelty against the ledger, reviewed the statement and packaged the submission."
+  },
+  "limitations": "Only affine lines f + z g (two words) are treated; curves and higher-dimensional batching are open. Outside k + n/2 ≤ A only two violation families are given, not the exact budget there."
+}
