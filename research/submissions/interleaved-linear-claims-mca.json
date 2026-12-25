@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: CWYZ26 (5.5) for t interleaved rows: linear-claim affine-combiner MCA error <= interleaved affine error + l0/q, no factor t",
+  "claim": "Proves `K6LinClaims.interleaved_linear_claims_mca` over pinned ArkLib@08dd9464 (`interleavedAffineMcaError`, `interleavedEqualDegreeAgreementSet`, `interleavedEqualDegreeAgreementLoss`, `linearClaim`, `HasCorrectLinearClaims`, `affineMultiplier`; no self-defined notion in the statement). Setting: field F (q = |F|), evaluation domain of size n, t rows f r, g r with per-row public weights v r in F^(d+1), claims gamma0 r, gamma1 r for <coef(F0 r), v r>, <coef(G0 r), v r>, and per-row prover messages msg theta r sent after the first challenge. A tuple P is exceptional at (theta, alpha, beta) if every row has degree <= d, P has at least A shared agreements with the rows g r + (alpha + beta x)(f r + theta g r), every row satisfies its combined claim gamma1 r + alpha(gamma0 r + theta gamma1 r) + beta msg theta r, and every witness tuple (F0, G0) of degree < d with P r = G0 r + (alpha + beta X)(F0 r + theta G0 r) whose claims are ALL correct loses more than one shared point. For every instance, with (theta, alpha, beta) uniform in F^3 (the root states (2) with the fraction written as Set.ncard / q^3; (1) is the bundle lemma `K6LinClaims.reduction`):\n(1) if n d < (A-1)^2: Pr[some P exceptional] <= interleavedAffineMcaError(t, d, A, 1) + l0/q, l0 = floor(n(A-1-d)/((A-1)^2 - n d));\n(2) if 1 <= d < n, 0 < eta < 1 - sqrt(rho), n eta^2 >= 4/rho (rho = d/n), at A = ceil((sqrt(rho)+eta) n): Pr <= (4/eta + l0)/q + 2^14 n^2/(rho^3 eta^10 q^2).\nThe bound has no factor t and equals the claim-free interleaved equal-degree bound: the linear claims cost nothing beyond the bad first challenges. Proof: (C1) an exceptional tuple is interleaved equal-degree exceptional (upstream split: interleaved affine exceptional, or theta is fixed by a tuple pair with a degree-d row), or a listed tuple pair (rows of degree < d, A-1 shared common agreements) has a false claim in some row r0 while EVERY row residual Delta_G + alpha(Delta_F + theta Delta_G) + beta Delta_X vanishes; (C2) the theta-fixing pairs and the listed pairs are distinct pairs of tuples with pairwise shared agreement <= d, so one Johnson count gives #B + #T <= l0; (C3) for fixed theta a listed pair with a false row r0 meets at most q pairs (alpha, beta), since its row-r0 residual is a nonzero affine form; triple counting gives q^3 E + (#T + #B) q^2; (C4) upstream interleavedAffineMcaError_le and affineThreshold_johnson.",
+  "novelty": "The ArkLib CWYZ26 port lists 'The interleaved extension of the linear-claims bound (5.5) has no Lean statement' under Open Formalization Gaps (docs/kb/papers/CWYZ26.md), and AffineCombiner/FoldingRound.lean says 'The linear-claims assertion (5.5) for t rows is not formalized here'. Pinned ArkLib has (5.5) for one row (linearClaimMcaError_le_affineMcaError_add) and (5.4) for t rows without claims (interleavedEqualDegreeMcaError_le_interleavedAffineMcaError_add). New here: the t-row linear-claim bound itself. The proof is upstream's one-row argument (`linearClaimMcaError_le_affineMcaError_add`, ArkLib #1587) carried to t-row tuples with upstream's t-row helpers (`card_inter_interleavedCommonAgreementSet_le`, `isInterleavedAffineExceptional_or_exists`). The one t-row step is that all row residuals vanish, so the first false row's line bounds the (alpha, beta) set, which gives no factor t: the result is l0/q for every t (l0/q for one row is upstream, #1587). Dup search 2026-12-18 03:0xZ: artifacts of all open pq-theory PRs #2120-#2172, 0 hits for linearClaim/HasCorrectLinearClaims; refreshed 2026-12-22 13:4xZ (titles to #3295; artifacts of merged research and open #2144/#2183/#3284): 0 hits. Folding PRs #2141 (merged), #2144/#2183 (open) have no claims.",
+  "prior_art": [
+    {
+      "reference": "Chiesa, Weissenberg, Yogev, Zheng, Affine Combiners for Reed-Solomon Proximity Gaps, IACR ePrint 2026/2863, Theorem 5.1 (5.4)-(5.5) and Theorem 5.2",
+      "relationship": "States the equal-degree and linear-claim combiner bounds; the linear-claim bound (5.5) is for one row with 2 l0/q. This record proves its t-row extension with l0/q and no factor t."
+    },
+    {
+      "reference": "ArkLib@08dd9464 AffineCombiner/LinearClaims.lean (linearClaimMcaError_le_affineMcaError_add, card_filter_linearClaimResidual_eq_zero_le) and EqualDegree.lean (card_badEqualDegreeChallenges_add_card_mul_le)",
+      "relationship": "One-row (5.5) with l0/q; its definitions linearClaim, HasCorrectLinearClaims, linearClaimResidual and the one-row residual count are used; the proof shape (C3) follows it."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib PR #1587 (one-row (5.5) with l0/q via the joint list)",
+      "relationship": "Proof template: this record ports its one-row proof to t-row tuples; the only new step is the all-rows residual argument."
+    },
+    {
+      "reference": "ArkLib@08dd9464 AffineCombiner/FoldingRound.lean (interleavedEqualDegreeMcaError_le_interleavedAffineMcaError_add, badInterleavedEqualDegreeChallenges)",
+      "relationship": "t-row (5.4) without claims; its exceptional split and bad-theta set are used in C1. Its Johnson count is for the bad theta alone; C2 is upstream's one-row joint list (EqualDegree.lean) run with the t-row intersection lemma."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #2141, #2144 (open, cwyz26-folding-mca-bound milestone)",
+      "relationship": "Multi-round folding MCA bound without linear claims (CWYZ26 Theorem 5.2); different object. This record supplies the per-round t-row claim bound such a folding with claims would need."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps for affine combiners with linear claims (WHIR/STIR-style), interleaved rows",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Closes the ArkLib CWYZ26 port's listed open formalization gap; upstream's one-row proof (ArkLib #1587) is ported to t rows; the all-rows-residual step that removes the factor t is worked out here.",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2026/2863",
+        "title": "Affine Combiners for Reed-Solomon Proximity Gaps",
+        "authors": [
+          "Alessandro Chiesa",
+          "Guy Weissenberg",
+          "Eylon Yogev",
+          "Kai Zhe Zheng"
+        ],
+        "relationship": "Theorem 5.1 (5.5), linear-claim combiner bound for one row; Theorem 5.2 interleaves rows by packing into F_{q^t}.",
+        "priority_evidence": "IACR ePrint 2026/2863; cited as CWYZ26 in the pinned ArkLib AffineCombiner modules."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/interleaved-linear-claims-mca.json",
+    "reproduce": "Run `pnp check research/submissions/interleaved-linear-claims-mca.json --lean` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.AffineCombiner.FoldingRound and .LinearClaims; no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the gap, ported upstream's one-row proof to t rows (all-rows residual step), and wrote the Lean 4 proof over pinned ArkLib."
+  },
+  "limitations": "Loss one only (s = 1), as upstream's one-row (5.5). Upper bound only; no lower-bound construction. The error is stated per instance (for all words, weights, claims and message functions), which is equivalent to a bound on the supremum but no named t-row error definition is introduced (statements may not use self-defined notions). The explicit part (2) inherits the hypotheses of upstream interleavedAffineMcaError_le (1 <= d < n, 0 < eta < 1 - sqrt(rho), n eta^2 >= 4/rho). Multi-round folding with claims (Theorem 5.2 with (5.5)) is not treated."
+}
