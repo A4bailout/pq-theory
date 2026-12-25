@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact frontier: optimal WHIR position-sampler miss floor choose(g,s)/choose(n,s) for arbitrary samplers, subset sharp",
+  "claim": "For pinned ArkLib@08dd9464 Whir.PositionSampler on a domain of n positions, a query budget s and an agreement set of size g with s <= g <= n: (1) every sampler reading at most s positions per challenge has some g-element agreement set it misses with fraction at least choose(g,s)/choose(n,s), an arbitrary-sampler lower bound by averaging over all g-element agreement sets; (2) the uniform-subset sampler attains the floor exactly on every g-element agreement set, so sampling without replacement is optimal; (3) no s-query sampler can certify a MissBound below the floor. Upstream proves only the weaker density upper bound (g/n)^s for its concrete samplers, with no lower bound or optimality.",
+  "novelty": "Non-routine component: an arbitrary-strategy lower bound plus sharpness for the pinned ArkLib WHIR position-sampler interface Whir.PositionSampler, the query-sampling layer of Reed-Solomon proximity testing. Upstream proves only upper bounds for three concrete samplers (iid, dedup, subset), all stated with the density bound (g/n)^s, and a union bound over candidates; it has no lower bound for an arbitrary sampler and no optimality statement. This result proves every sampler reading at most s positions per challenge misses some g-element agreement set with fraction at least choose(g,s)/choose(n,s), by averaging over all g-element agreement sets (each challenge misses for every agreement set containing its sample support, and smaller supports are contained in more agreement sets), that the uniform-subset sampler attains the floor exactly on every agreement set, and that no s-query sampler can certify a MissBound below the floor. Downstream consumer: the WHIR/FRI query phase of Reed-Solomon proximity testing, where the miss fraction against a candidate codeword's agreement set is charged per round; the floor is the exact query-sampling error no s-query sampler can beat, and without-replacement sampling is optimal. Prior-art search 2026-12-24: pq-theory PR full-text PositionSampler total 1 (closed #3388, exact hierarchy among the concrete subset/dedup/iid samplers and opening soundness, no arbitrary-sampler lower bound), missCount 0, densityPow 0, colloquial position sampler miss 0, subset sampler optimal 0, WHIR query positions lower bound 0, without replacement optimal sampler 0; pinned PositionSampler.lean contains only the three concrete upper bounds and the candidate union bound, no averaging lower bound. The averaging argument is classical; the exact floor, sharpness and MissBound necessity for the pinned interface are the contribution, disclosed as such.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/PositionSampler.lean",
+      "relationship": "Pinned upstream Whir.PositionSampler with missCount/MissBound/densityPow and miss upper bounds (g/n)^s for the iid, dedup and subset samplers plus a candidate union bound. This result does not restate those: it lower-bounds the worst-case miss fraction of an arbitrary s-query sampler by choose(g,s)/choose(n,s), proves the subset sampler attains it exactly, and derives that no s-query MissBound can certify below the floor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3388",
+      "relationship": "Closed WHIR openings result with an exact hierarchy and equality classification among the concrete subset/dedup/iid position samplers. Different observable: comparison of three named samplers versus a lower bound over all samplers with optimality of without-replacement sampling and MissBound necessity; no shared statement component."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3487",
+      "relationship": "Open WHIR batching evasion floor on this track. Different family: batching coefficient schedules versus query position sampling; no shared statement component."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity query sampling: exact miss floor for arbitrary position samplers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Arbitrary-sampler lower bound, sharpness and MissBound necessity for pinned ArkLib Whir.PositionSampler. Prior-art search 2026-12-24: pq-theory PR full-text PositionSampler total 1 (closed #3388 concrete-sampler hierarchy only), missCount 0, densityPow 0, position sampler miss 0, subset sampler optimal 0, WHIR query positions lower bound 0; pinned PositionSampler.lean has only concrete upper bounds and a union bound, no lower bound or optimality. Search limits: GitHub full-text may lag very recent PRs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-sampler-miss-floor-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, Mathlib pin fc4f59e5: artifact source has no import lines. Locally verified both ways against a verbatim stub of the pinned ArkLib Whir.PositionSampler definitions: declared-imports strength (the artifact Mathlib imports plus stub) and Mathlib.Tactic strength, lake env lean --trust=0 -DwarningAsError=true exit 0 both, #print axioms Contribution.result = [propext, Classical.choice, Quot.sound], no sorry/native_decide/bv_decide, pp.all rendered root type 3714 bytes. Hosted Lean is the final check of the real pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdfcaF7fA80a9565FcCE3AC2F3373BB7a8463211a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact miss floor choose(g,s)/choose(n,s) for arbitrary WHIR position samplers: lower bound by averaging over agreement sets, sharpness attained by the uniform-subset sampler, and necessity for any certified MissBound."
+  },
+  "limitations": "Query budget s at most agreement size g at most domain size n and a nonempty challenge space; a sampler reading more than s positions, or one whose agreement set is fixed before the sampler is chosen, can beat the floor. Local verification used a verbatim stub for the ArkLib definitions; the real pinned import is checked by hosted Lean. The averaging argument is classical."
+}
