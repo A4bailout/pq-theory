@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: linear codes with d >= 3e - 1, e >= 3: at most max(e+1, floor(2n/(2e-1))) close seeds on a line without correlated agreement, exact at every n",
+  "claim": "Theorem LinTwoStep.result (Lean 4.36.0, Mathlib only, no dependency; axioms propext, Classical.choice, Quot.sound). Any field F, length n, radius e, linear code C : Submodule F (Fin n -> F). The statement spells out, as local lets: Dist C (no nonzero word of C vanishes off 3e - 2 coordinates: minimum distance >= 3e - 1); Near C w (w agrees with a word of C off at most e coordinates); Joint C u v (one set of at most e coordinates off which u and v both agree with words of C: correlated agreement); M = max(e + 1, floor(2n/(2e - 1))).\nPart 1 (upper bound): if e >= 3, Dist C and not Joint C u v, every finite set S of seeds z with Near C (u + z v) has |S| <= M.\nPart 2 (attainment): if e >= 3 and n >= e + 1, then for every set T of exactly M field elements there are a linear code C with Dist C, which has a nonzero word on at most 3e - 1 coordinates when n >= 3e - 1 (minimum distance exactly 3e - 1), and u, v with not Joint C u v and Near C (u + z v) for every z in T.\nSo M is the exact maximum for linear codes of minimum distance 3e - 1 at every length n >= 3e - 1 over every field with at least M elements.\nProof of Part 1: three seeds whose error sets cover at most 3e - 2 coordinates have collinear decoders. If two error sets cover at most 2e - 2 coordinates, all decoders lie on one line c0 + z w; each of the at least e + 1 coordinates where (u, v) differs from (c0, w) is correct for at most one seed, so |S| <= e + 1. Otherwise two error sets meet in at most one coordinate and no error set meets two others, so at most |S|/2 coordinates are shared and e|S| <= n + |S|/2.\nPart 2: P = floor(n/(2e - 1)) pair blocks (left arm e - 1, hub, right arm e - 1), one single block of e coordinates if n mod (2e - 1) >= e, zeros elsewhere. With distinct slopes a_t, b_t, g_j from T, block t carries (y - b_t x, x, y - a_t x), block j carries l_j on all coordinates, and C = {sum p_t + sum l_j (1, g_j) = 0}. With u, v = block 0 at (1, 0), (0, 1), the seed a_t (b_t, g_j) leaves e errors in block t (block j). A weight count by blocks gives distance >= 3e - 1; seeds a_0, b_0 are close to the zero word, which rules out Joint. If M = e + 1 > 2P + m, u = -a and v = 1 on e + 1 coordinates, close to 0 at the seeds a.",
+  "novelty": "New compared with #2091 (the same bound, claimed but never verified): a proof that passes the verifier, attainment at every length n >= e + 1 instead of only n = P(2e - 1) with 2P >= e + 1, the e + 1 regime, any prescribed seed set of size M, and minimum distance exactly 3e - 1 once n >= 3e - 1. Closes the gap that credited #2547 names in its limitations: 'At d = 3e - 1 it gives n while open #2091 proves max(e + 1, floor(2n/(2e - 1)))'. #2091 (another author) was closed on 19 Dec 2026 by the worker's bundle check before any merit verdict and has no record; no open PR up to #3291 restates it (checked 22 Dec 2026). The new parts come from single blocks of size e for remainders >= e, zero padding, and a direct e + 1 construction. Comparison: for Reed-Solomon codes two steps past (d = 3e - 1) the credited maximum is max(e + 1, floor((n + 1)/e)) (#294, #295; #228 at e = 3). Since 2n/(2e - 1) > (n + 1)/e for n > 2e - 1, at this distance general linear codes have strictly more close seeds than Reed-Solomon codes (6 against 5 at e = 3, n = 15; about 2n/(2e - 1) against n/e). The statement uses only Mathlib (Submodule, Finset); its rendered form is 18,206 bytes.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2547",
+      "relationship": "Credited (LinUD.result): at most (j + 1) C(n, e - j)/C(e, j) close seeds when d > e + 2j; at j = e - 1 (d >= 3e - 1) this is n. Its limitations name the sharper max(e + 1, floor(2n/(2e - 1))) of #2091 as open. This record proves that bound and its attainment. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2091",
+      "relationship": "Another author, closed 19 Dec 2026 before merit, no record: the same upper bound at d = 3e - 1 (and max(e + 1, floor(n/e)) at d = 3e), attained by a paired-block code at n = P(2e - 1). The pair blocks here are that code; the single blocks, padding, e + 1 case, prescribed seeds and exact distance are added. Nothing imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/294",
+      "relationship": "Credited: Reed-Solomon lines two steps past k + 3t <= n have at most max(t + 1, floor((n + 1)/t)) close seeds, attained. At equal length and distance 3e - 1 this record's maximum for general linear codes is larger once floor(2n/(2e - 1)) > floor((n + 1)/e)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/295",
+      "relationship": "Credited: Reed-Solomon lines two steps past for all t >= 3, rectangular Hankel pencil bound and exact seed count. The Reed-Solomon side of the comparison; polynomial structure, not used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/228",
+      "relationship": "Credited: Reed-Solomon lines two steps past at t = 3, at most max(4, floor((n + 1)/3)), sharp from n = 14. At e = 3 this record gives max(4, floor(2n/5)) for every linear code, e.g. 6 > 5 at n = 15."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/184",
+      "relationship": "Credited: Reed-Solomon lines one step past (d = 3t), at most max(t + 1, floor(n/t)), attained. The neighbouring distance 3e, not treated in this record."
+    }
+  ],
+  "research_direction": "Summit T5: exact close-seed counts for lines of arbitrary linear codes two steps past d > 3e",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2547",
+        "title": "Summit T5: every linear code with d > e + 2j: more than (j+1) C(n,e-j)/C(e,j) close seeds on a line force correlated agreement",
+        "authors": [
+          "Asuka (commit author of PR #2547; wallet 0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2)"
+        ],
+        "relationship": "Gave the question: its limitations name the gap closed here ('At d = 3e - 1 it gives n while open #2091 proves max(e + 1, floor(2n/(2e - 1)))'), and its setting (Mathlib Submodule, near, joint near, minimum weight) is the one used. Its theorem is not used in the proof.",
+        "priority_evidence": "Credited pq-theory record (475 points); PR #2547 head commit dated 19 Dec 2026, merged on the research branch before 22 Dec 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2091",
+        "title": "Summit T5: line close seeds for every linear code one and two steps past d > 3e, exact two steps past",
+        "authors": [
+          "instasamer (commit author of PR #2091)"
+        ],
+        "relationship": "Gave the bound max(e + 1, floor(2n/(2e - 1))) as a claim and the paired-block code that attains it at n = P(2e - 1); the pair blocks of the extremal code here are that code. Its Lean files were not imported. The upper-bound proof, the extension to every length and the other additions listed in the novelty field are ours.",
+        "priority_evidence": "PR #2091 head commit d813ac77 dated 17 Dec 2026; closed on 19 Dec 2026 by the worker's bundle check before any merit verdict, no record in the ledger."
+      }
+    ],
+    "discovery_basis": "Started on 22 Dec 2026 from the gap named in the limitations of credited #2547 and from the closed #2091, whose title, claim and limitations were read. Upper bound: a triple-collinearity lemma and a pairwise double count, written for this record. Attainment: #2091's paired-block code, extended by single blocks of size e and zero padding to every length, plus a direct e + 1 construction inside any code of distance >= 3e - 1. Search: titles and record files of the open pq-theory PRs up to #3291 and the 737 records on research (aa83ac7) for 'linear code', '3e - 1', '2n/(2e-1)', 'two steps past'. No literature search beyond the cited records; the bound may appear elsewhere."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/linear-codes-line-close-seeds-distance-3e-minus-1-exact.json",
+    "reproduce": "Run pnp check research/submissions/linear-codes-line-close-seeds-distance-3e-minus-1-exact.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: LinTwoStep.result. The bundle imports ten Mathlib modules and sets Elab.async false. A run of scripts/verify_full_lean.py in the official image (pnp ceda0fe1, open-math-pq-theory-v7@sha256:f6831fe2, policy 35337bf5) on 22 Dec 2026 passes all six checkers in 69 s, with axioms propext, Classical.choice, Quot.sound and no definition of its own in the statement (18,206 bytes)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Ours: the upper-bound proof (collinear decoders, the e + 1 count on one line, the pairwise double count), the extension of the paired-block code by single blocks and padding to every length, the e + 1 construction, the exact-distance word, and the Lean proof of all of it over Mathlib Submodules. The pair blocks are #2091's code. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Only minimum distance 3e - 1 and e >= 3. The neighbouring distance 3e (one step past; #184 for Reed-Solomon codes) and d <= 3e - 2 (#2547's general bound) are not treated. Attainment needs n >= e + 1 and a field with at least M elements; for smaller fields the exact maximum is not determined here. Minimum distance exactly 3e - 1 is shown only for n >= 3e - 1 (shorter codes cannot have it). Lines u + z v only: no curves, affine spaces, interleaved codes or mutual correlated agreement. Hamming metric on Mathlib submodules of F^n, not ArkLib's definitions. The extremal codes are not MDS. The pair blocks are the code of #2091, which has no credited record; it is cited, not imported."
+}
