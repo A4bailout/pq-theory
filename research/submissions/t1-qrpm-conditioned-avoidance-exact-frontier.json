@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact QRPM conditioned avoidance law - falling-factorial probability after a missed trace, independent bound tight iff k<=1 or degenerate target",
+  "claim": "Over the pinned VCVio permutation-conditioning stack (VCVio@27feb655), let a uniform permutation of a finite type with N elements be conditioned on a trace recording d distinct outputs, all of which avoid a target predicate C, and let m be the number of outputs outside C. For k distinct fresh inputs, the exact probability that every fresh answer also avoids C is the falling-factorial ratio prod_{i<k} (m-d-i)/(N-d-i), stated over the pinned upstream uniformExtensions and Extensions declarations with no candidate definitions. This sharpens the upstream conditioned avoidance upper bound prEvent_uniformExtensions_misses_le, which gives only an inequality against independent sampling. Moreover the exact probability equals the conditioned independent-sampling bound ((m-d)/(N-d))^k if and only if k<=1, or m=d (every non-C output is already recorded in the trace), or m=N (C is empty); in every other case sampling fresh answers without replacement is strictly better than independent draws. This is the exact multi-query fresh-answer avoidance law underlying QRPM transcript programming and permutation-oracle unforgeability arguments.",
+  "novelty": "Closest prior: the credited QRPM transcript-conditioning frontier (#2628) characterizes when conditioning on a trace is possible, counts (n-d)! extensions, and computes the single fresh answer probability 1/(n-d); it does not compute the multi-input target-avoidance probability after a missed trace nor when it matches independent sampling. The credited duplex-orbit survival frontier (#2571) is a falling-factorial law for one orbit of the duplex sponge capacity, not conditioned permutation avoidance for an arbitrary target predicate and trace. The closed multi-target permutation-inversion budget (#527) counts adaptive inversion failure, not fresh-input avoidance under a recorded missed trace. The pinned upstream library states only the inequality prEvent_uniformExtensions_misses_le against the independent bound; the exact falling-factorial value and the necessary and sufficient tightness conditions k<=1, m=d, or m=N are not stated upstream. No open or merged pq-theory PR states this conditioned avoidance law.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2628",
+      "relationship": "Credited QRPM transcript-conditioning exact frontier: conditioning possible iff the trace is a partial bijection, (n-d)! extensions, fresh answer exactly 1/(n-d). This submission computes the exact probability that k fresh answers all avoid a target after a missed trace and characterizes exactly when it equals the independent-sampling bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2571",
+      "relationship": "Credited duplex-orbit survival falling-factorial law with birthday-bound tightness at two steps. This submission is about a uniform permutation conditioned on an arbitrary missed trace avoiding an arbitrary target predicate, with tightness iff k<=1, m=d, or m=N."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/527",
+      "relationship": "Closed adaptive multi-target permutation-inversion query budget with falling-factorial failure count. This submission is non-adaptive fresh-input avoidance under transcript conditioning, an exact probability law rather than an inversion budget."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/Constructions/RandomPermutation/Avoidance.lean",
+      "relationship": "Pinned upstream prEvent_uniformExtensions_misses_le proves only that conditioned avoidance is at most the independent-sampling bound. This submission proves the exact falling-factorial value and the necessary and sufficient conditions for equality with that bound."
+    }
+  ],
+  "research_direction": "Summit T1 QRPM transcript conditioning: exact fresh-answer avoidance law and independent-sampling tightness frontier",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/Constructions/RandomPermutation/Avoidance.lean",
+        "title": "VCVio RandomPermutation Avoidance and Conditioning (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines Extensions, UnusedInputs, UnusedOutputs, uniformExtensions and uniformAnswerFiber, proves the fresh answer is a uniform unused output, and proves the conditioned avoidance inequality prEvent_uniformExtensions_misses_le. The exact falling-factorial avoidance probability after a missed trace and the iff tightness frontier against independent sampling are new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its Avoidance module states only the upper bound prEvent_uniformExtensions_misses_le and no exact value or equality characterization."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-25 live: research-branch slugs 812 with no avoidance/falling/misses slug and candidate slug submission/artifact files 404; bricks index generated 2026-12-24T21:44Z (5251 bricks) with pq-theory avoidance/uniformExtensions hits only #2628 transcript conditioning; GitHub searches prEvent_misses (0), fresh-output avoidance (0), PermutationConditioning (0), uniformExtensions (0), conditioned avoidance (0), slug (0); near prior #2628/#2571 merged and #527 closed distinguished in prior_art. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream uniformExtensions/Extensions declarations, zero candidate definitions, no match in statement or private lemma types. Local canonical statement 9,882 bytes, triviality 0/2 against rfl/simp/simp_all/decide/omega/grind/tauto/aesop, assembled lean --trust=0 exit 0 in the true pinned environment, axioms propext/Classical.choice/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrpm-conditioned-avoidance-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.OracleComp.Constructions.RandomPermutation.Avoidance at VCVio@27feb655) and audit Contribution.qrpm_conditioned_avoidance_exact_frontier; local assembled lean --trust=0 exit 0 with only propext, Classical.choice and Quot.sound, canonical statement 9,882 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact QRPM conditioned avoidance law: after a trace of d distinct missed outputs, k fresh distinct inputs all avoid a target with m non-target outputs with exact falling-factorial probability prod_{i<k} (m-d-i)/(N-d-i), equal to the independent-sampling bound iff k<=1, m=d, or m=N, with self-contained Lean proof over the pinned VCVio declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Finite type, a satisfiable trace whose recorded outputs all avoid C, and distinct fresh inputs only, matching the pinned conditioning layer. The tightness comparison is against the conditioned independent-sampling bound ((m-d)/(N-d))^k; no adaptive-query, quantum-query, or concrete signature unforgeability claim is made."
+}
