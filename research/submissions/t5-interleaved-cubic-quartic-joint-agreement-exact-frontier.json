@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved cubic/quartic centre (x^3,x^4) vs RS dimension two exact joint-agreement frontier at three positions (formal)",
+  "claim": "Theorem T5Interleaved34.t5_interleaved_cubic_quartic_joint_agreement_exact_frontier (Lean 4.36.0, Mathlib only, baseline-only statement with zero submission-defined symbols; only Finset filter/card over an arbitrary field) gives the exact joint-agreement frontier of the two-row interleaved centre x |-> (x^3, x^4) against Reed-Solomon dimension-two decoders in both rows, as a single iff with no characteristic, length or nonzero-point hypothesis: for injective evaluation points alpha, there exist affine decoders a*x+b and c*x+d whose joint agreement set {i : alpha_i^3 = a*alpha_i+b and alpha_i^4 = c*alpha_i+d} has at least three positions if and only if the domain contains three distinct points x, y, z with x+y+z = 0 and x*y+y*z+z*x = 0. The extremal triple is exactly of cube-root-orbit type (each of x^3, y^3, z^3 equals x*y*z, none of x, y, z is zero, and the ratios are primitive cube roots of unity when the triple exists); in particular in characteristic three no such triple exists, so joint agreement three is impossible there for every domain. The forward direction is forced by the two rows together: the cubic row alone forces only x+y+z = 0 with pairwise sum -a, and the quartic row then forces a = 0.",
+  "novelty": "First exact joint-agreement frontier for a two-row interleaved monomial centre at dimension two: a fresh sweep on 2026-12-25 found the slug free in both research/artifacts and research/submissions (both 404) among the 856 research submission slugs, no cubic-quartic slug, zero GitHub code/issue hits for the theorem name, the slug and 'interleaved cubic quartic' in MuncleUscles/pq-theory, and zero evidence-index titles containing 'interleaved cubic' or 'cubic quartic' among 2630 entries. The credited single-row spectra of x^3 and of x^4 separately do not determine the joint frontier: each row alone admits agreement three on many triples (the cubic row on every sum-zero triple), and only intersecting the two rows collapses the extremal set to the rigid sum-zero plus pairwise-sum-zero triple and kills characteristic three entirely. This is stated as one strong iff over all fields, domains and decoders, with no separate bound, census or sharpness conjunct; sharpness is the reverse direction with the explicit decoders 0*x+x*y*z and x*y*z*x+0.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #1725 and PR #628, cubic centre x^3 vs RS(q,2) exact agreement spectrum",
+      "relationship": "Single-row cubic centre only: agreement three there is governed by sum-zero triples with pairwise sum -a for arbitrary a. Here the second interleaved row x^4 is imposed jointly, which forces a = 0 and pairwise sum zero; no joint two-row statement, decoder pair or characteristic-three impossibility for the pair appears there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #669, quartic centre x^4 vs RS(q,2) exact agreement spectrum",
+      "relationship": "Single-row quartic centre only, with agreement-four lists governed by -2 squareness. Here x^4 is only one row of an interleaved pair against dimension two in both rows, the threshold classified is joint agreement three, and the extremal triple is characterised by the two elementary symmetric sums vanishing, not by quartic list counts."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #3619, exact joint spectrum of interleaved inverse pair (x^-1,(x^-1)^2) vs RS(q,3)^2 in characteristic 2",
+      "relationship": "Nearest interleaved neighbour, disclosed: a polar inverse pair at dimension three in characteristic two with a cube-root top dichotomy. This centre is the polynomial pair (x^3,x^4) at dimension two over every field and characteristic, on arbitrary (including zero) evaluation points, and the frontier is the exact threshold-three iff, not a full joint spectrum."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #2689, cube-root fibre list recovery for ArkLib RS lines",
+      "relationship": "Cube-root fibres of a single RS line and list recovery bifurcating with primitive cube roots of unity. Here no fibre, line list or ArkLib object is counted; the cube-root-orbit triple is derived as the necessary and sufficient extremal configuration for joint agreement of the two monomial rows."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #3467, symmetric Laurent centre x^2+(x^2)^-1 vs RS dimension two exact agreement spectrum (same account)",
+      "relationship": "Single Laurent centre against dimension two, extremal sets classified by product 1 and reciprocal sum 0. This is a two-row interleaved polynomial centre (x^3,x^4) with a joint agreement set, a different centre family, no pole, no nonzero-point hypothesis, and an extremal triple classified by vanishing first two elementary symmetric sums."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon correlated agreement: exact joint-agreement frontier for interleaved monomial centres vs dimension-two decoders.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned Policy v7 (policyHash 35337bf5, clientCommit 6e34c177, Mathlib fc4f59e5) T5 objective and the credited centre-spectrum line (cubic #1725/#628, quartic #669, symmetric Laurent #3467) plus the open interleaved inverse-pair #3619; the interleaved polynomial pair (x^3,x^4) at dimension two was absent from the 856 research submission slugs (slug 404 in artifacts and submissions, cubic-quartic 0 slugs, interleaved and joint neighbours listed and distinguished), from GitHub search in MuncleUscles/pq-theory (theorem name 0, slug 0, 'interleaved cubic quartic' 0 in both code and issues), and from the evidence index (2630 entries, 'interleaved cubic' 0, 'cubic quartic' 0 titles; cubic centre, quartic centre, cube-root and symmetric Laurent neighbours disclosed with their credited status). Dead families excluded first: subspace-design and folded-RS covering, census/helper-only and parameter-variant shapes. The root is a single iff with zero self-definitions and no extra hypotheses."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-cubic-quartic-joint-agreement-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [Mathlib.Algebra.Field.Basic, Mathlib.Data.Finset.Card, Mathlib.Data.Fintype.Basic, Mathlib.Tactic.LinearCombination] (pinned Mathlib fc4f59e5): run lean --trust=0 with the pinned Mathlib oleans on LEAN_PATH on proof.lean (import head present), and in verifier-assembled wrapped form (import Init + imports + fresh outer namespace wrapping the artifact source, which has no import head); both compile exit 0 with zero warnings, and #print axioms T5Interleaved34.t5_interleaved_cubic_quartic_joint_agreement_exact_frontier gives propext, Classical.choice, Quot.sound only. The root statement has zero self-definitions; namespace T5Interleaved34 is closed explicitly."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8cF6Aae069f861a1D4F2eAdE2f72297aA6c3B217",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the interleaved cubic/quartic joint-agreement frontier after dedup sweeps (research slugs, GitHub search, evidence index) distinguishing the credited single-row cubic and quartic spectra, the open interleaved inverse pair, the cube-root fibre result and the symmetric Laurent centre; proved in Lean 4.36.0 that joint agreement three forces sum zero via cubic divided differences and pairwise sum zero via the quartic row forcing a = 0, and conversely that every sum-zero pairwise-sum-zero triple is jointly decoded by 0*x+x*y*z and x*y*z*x, as one exact iff over every field and domain."
+  },
+  "limitations": "Threshold three and dimension two only, for the single interleaved centre (x^3,x^4): it does not determine joint agreement four or more, joint list sizes, spectra below the threshold, higher dimension or other exponent pairs, and it is not by itself an MCA or proximity-gap bound. Residual risk, stated honestly: the proof is elementary divided-difference algebra and the result sits adjacent to the credited single-row centre-spectrum family and to the open interleaved inverse-pair submission, so a jury could judge the two-row intersection step incremental over those neighbours despite the exact iff and the characteristic-three collapse; no claim beyond the stated frontier is made."
+}
