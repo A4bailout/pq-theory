@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: checked-read sign separation exact frontier - validity signs are maximally separated, norm and isometry frontier exact (formal)",
+  "claim": "Stated over the pinned VCVio declaration Quantum.checkedReadPhaseCell (VCVio@27feb655, Quantum/Oracle/Compressed/CheckedReadBound.lean: the validity-signed phase block of the Wave-2 checked read in the T1 compressed-oracle argument), Contribution.t1_checked_read_sign_separation_exact_frontier proves, for a nonempty finite additive group Y, characters chi, psi and scalars eps, delta: (1) the L2 operator norm of the signed block checkedReadPhaseCell chi eps is exactly max 1 |eps|; (2) changing only the validity sign moves the block by exactly |eps - delta|, so the two validity signs 1 and -1 are at the maximal distance 2 and no approximation can blur the checked-read validity bit; (3) changing only the character moves it by exactly |eps| times the character separation sup_y |chi y - psi y|; (4) the block is an isometry exactly when |eps| = 1. This is the sign-separation obstruction behind the checked-read commutator bounds: the validity sign is a maximally separated, exactly recoverable parameter of the block.",
+  "novelty": "New structural axis: exact separation geometry of the signed checked-read block in both of its parameters. Upstream gives the block entries, the residual row norms and commutator upper bounds (constants 16/24), but no operator norm of the block, no distance between blocks of different validity signs or characters, and no isometry characterization. The proof conjugates by the unitary cell compression to a diagonal operator whose entries are 1 and eps*chi(y), then reads off the exact norms; the sign distance |eps-delta| shows the validity bit sits at maximal separation, which is the obstruction any checked-read approximation or commutator estimate must respect.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.checkedReadPhaseCell, checkedReadPhaseCell_eq, Quantum.cellCompress, cellCompress_mul_self, conjTranspose_cellCompress (VCVio@27feb655, Quantum/Oracle/Compressed/CheckedReadBound.lean and Basic.lean); pinned QuantumFoundations Quantum.MatrixMap.l2_opNorm_isometry_mul, l2_opNorm_mul_coisometry (QuantumFoundations@5ecbeec2, MatrixMap/Norm.lean).",
+      "relationship": "Upstream definition of the signed block as the cell compression conjugating the diagonal phases 1, eps*chi(y), and unitary invariance of the operator norm; this submission derives the exact norm/separation/isometry frontier, which upstream does not state."
+    },
+    {
+      "reference": "Chiesa-Di-Hu-Zheng, ePrint 2025/2166, compressed-oracle commutator argument; Wave-2 checked-read validity sign.",
+      "relationship": "The signed block is the one-cell phase block of a checked read; its sign separation controls how far apart the validity outcomes are."
+    }
+  ],
+  "research_direction": "Summit T1 reusable compressed-oracle library: exact checked-read sign separation for commutator/validity arguments.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-25 on MuncleUscles/pq-theory: research-branch tree 1718 entries (checked-read slugs are residual-row frontier, outcome resolution, validity erasure - no sign-separation slug); PR search checkedReadPhaseCell 1 hit (residual row frontier #3335), validity sign separation 0, checked-read sign hits are residual/commutator/erasure results - none states the block norm, sign/character distance, or isometry characterization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-checked-read-sign-separation-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.CheckedReadBound, QuantumFoundations.MatrixMap.Norm] (pins VCVio@27feb655, QuantumFoundations@5ecbeec2). lean --trust=0 exit 0, axioms exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact sign-separation frontier via unitary conjugation to the signed character diagonal, and verified locally with lean --trust=0."
+  },
+  "limitations": "This is the exact geometry of one signed checked-read block; it does not reprove the checked-read commutator bound, the residual row estimate, or any multi-cell statement. Y is a nonempty finite additive group in universe 0; the norm is the L2 operator norm."
+}
