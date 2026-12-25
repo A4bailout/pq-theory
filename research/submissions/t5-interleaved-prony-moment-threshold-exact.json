@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved Prony moment threshold exact - independent joint support t determined by t+1 syndrome moments, t do not, independence sharp (formal)",
+  "claim": "SELECTED THEOREM `InterleavedProny.result`. Differentiator first: this closes the interleaved-patterns limitation of merged #3181 (credited 650 points), whose limitations state verbatim: \"Single error pattern over distinct sites in a field, weight at most t, moments indexed from j = 0; no claim about noisy/approximate moments, interleaved patterns, or list decoding beyond the unique-decoding weight regime.\" The naive interleaved extension (coordinatewise #3181) still needs 2t moments and is not claimed. Here ell patterns share a joint support of size at most t and the value vectors on that support are linearly independent: then t+1 syndrome moments s_j(a) = sum_i e a i (D i)^j, j < t+1, already determine every pattern against any competitor of joint support at most t (competitor independence is NOT assumed) -- the moment threshold drops from 2t to t+1. Both axes are sharp in full generality: (2) t moments never suffice, even for an independent pattern with support exactly A: on any disjoint B of size t a competitor supported in B matches all t moments (square Vandermonde moment map is surjective); (3) independence cannot be dropped: for t >= 2, ell >= 1 and any disjoint A, B of size t there are distinct patterns of joint support at most t agreeing on all t+1 moments (kernel of the (t+1)-moment map on A union B, dimension 2t > t+1). Mechanism, in neither parent: the competitor-support locator polynomial annihilates the moment difference, so independence forces the true support inside the competitor support, and a Vandermonde kill on that support finishes; sharpness is by moment-map surjectivity and kernel dimension, not by concrete examples. Nearest neighbours disclosed: merged interleaved-full-rank-decoding-frontier (both errors full rank, unique decoding up to weight d-2 for a code of distance d, concrete repetition-code sharpness -- no syndrome moment count, competitor also full rank); open #846 rank-certified interleaved ambiguity radius (mask/degree competitor radius, no moments); merged #3181 single-pattern 2t threshold. Root statement is let-bound over Mathlib symbols only, no candidate-defined declaration. Audit criterion: the three quantified conjuncts as stated, for every field, injective site map D, and all ell, t.",
+  "novelty": "Checked live 2026-12-25 in pq-theory: all 433 open PR titles contain no Prony item (interleaved hits: #3431 sponge, #3419 dimension/rate, #3328 lines, #3300 CWYZ26, #3210 Johnson row-gcd, #846 mask ambiguity radius -- none is a syndrome-moment threshold); research tree (1612 paths) contains exactly one Prony slug, merged #3181 t5-prony-moment-threshold-exact, and this slug is absent. Interleaved neighbours in the tree disclosed in prior_art, in particular interleaved-full-rank-decoding-frontier (merged 2026-12-15): full-rank radius d-2 with both errors full rank and concrete sharpness; the present result is the syndrome-moment form with one-sided independence, exact moment count t+1 vs t, and general sharpness on arbitrary disjoint site sets.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3181",
+      "relationship": "Merged single-pattern Prony threshold (2t moments determine weight-t pattern, 2t-1 do not, locator classification), credited 650 points. Its limitations state verbatim 'no claim about noisy/approximate moments, interleaved patterns, or list decoding beyond the unique-decoding weight regime.' This closes the interleaved part in the regime where the threshold actually moves: joint support t with independent value vectors needs only t+1 moments, sharp in moment count and in the independence hypothesis. Coordinatewise application of #3181 (2t moments) is explicitly not the claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research/research/submissions/interleaved-full-rank-decoding-frontier.json",
+      "relationship": "Merged full-rank interleaved decoding frontier: both errors full rank (rank = joint weight), unique decoding up to weight d-2 for any linear code of distance d, sharpness by concrete repetition codes RS(F3,1) and RS(F5,1). Different formulation and strength: no syndrome-moment count, competitor must also be full rank, sharpness only in two concrete codes. Here the competitor is arbitrary of joint support at most t, the exact moment threshold t+1 vs t is proved, and both sharpness directions hold on arbitrary disjoint site sets over every field."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/846",
+      "relationship": "Open rank-certified interleaved Reed-Solomon mask ambiguity radius: competitor degree/mask radius formula with prescribed independent error columns. No syndrome moments and no moment-count threshold; different object (received-word competitor radius vs moment determination)."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon syndrome decoding: interleaved (burst) error patterns and exact moment thresholds beyond the unique-decoding radius.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3181",
+        "title": "Summit T5: Prony moment threshold exact - 2t syndrome moments determine a weight-t error pattern, 2t-1 do not (formal)",
+        "priority_evidence": "Merged #3181 limitations state verbatim: \"Single error pattern over distinct sites in a field, weight at most t, moments indexed from j = 0; no claim about noisy/approximate moments, interleaved patterns, or list decoding beyond the unique-decoding weight regime.\"",
+        "relationship": "This closes the interleaved-patterns part with a genuinely lower threshold: joint support t plus independent value vectors is determined by t+1 syndrome moments against any joint-support-t competitor, and t moments / dropped independence are both shown insufficient in general.",
+        "authors": [
+          "dwiky22"
+        ]
+      }
+    ],
+    "discovery_basis": "Scout 2026-12-25 from merged #3181 limitation (credited 650). Plain interleaved extension rejected as coordinatewise corollary of #3181 (still 2t moments); the rank/independence regime is where the threshold moves to t+1, via competitor-locator annihilation. Novelty live 2026-12-25: 433 open titles, zero Prony; research tree 1612 paths, one Prony slug (#3181); full-rank frontier neighbour disclosed. Python brute force GF(5)/GF(7), t=2, ell=2: 26896 checks bad 0 (uniqueness under independence, t-moment competitor existence, independence-essential pair)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-prony-moment-threshold-exact.json",
+    "reproduce": "Run pnp check research/submissions/t5-interleaved-prony-moment-threshold-exact.json for static diagnostics; hosted Lean verification of InterleavedProny.result. Python model check: 26896 checks bad 0 (see provenance). Lean 4.36.0 / Mathlib fc4f59e5 clean with -DwarningAsError=true in the isolated bundle (imports Mathlib.Tactic, Mathlib.LinearAlgebra.FiniteDimensional.Lemmas, Mathlib.LinearAlgebra.Dimension.Constructions), zero sorry, axioms [propext, Classical.choice, Quot.sound], no import/macro/syntax lines in source; constant audit bundle_decls=20 external=111 bad=[] missing=[] (no foreign _private/match/splitter/eq_); statement pp.all 10282 chars, well under 32768; triviality probe 3 conjuncts x rfl/simp_all/decide/omega/grind/aesop at 200k heartbeats fallen 0/18."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): interleaved Prony exact moment frontier (t+1 vs t, independence sharp), closing the interleaved-patterns limitation of merged #3181."
+  },
+  "limitations": "Independence of the value vectors on the joint support is essential and needs ell >= joint support size for a full-support pattern; without it the threshold returns to the single-pattern 2t regime (conjunct 3 shows t+1 moments fail for t >= 2, the full 2t lower bound is #3181 embedded and not reproved). Moments are exact, indexed from j = 0, sites distinct; no noisy/approximate moments, no decoding algorithm or list-decoding claim. Sharpness competitor in conjunct 2 is supported inside B but may have smaller joint support. Novelty is live open-title plus research-tree search 2026-12-25, not a full-text search of every open PR body."
+}
