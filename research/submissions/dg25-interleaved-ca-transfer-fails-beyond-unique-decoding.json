@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: DG25's interleaved affine-line proximity-gap transfer needs e ≤ unique-decoding radius: fails at e = UDR+1 over every odd field q ≥ 5",
+  "claim": "Proves `DGB.dg25_interleaved_ca_transfer_fails_beyond_unique_decoding` over pinned ArkLib@08dd9464 (`e_ε_correlatedAgreementAffineLinesNat`, `Code.uniqueDecodingRadius`, `ModuleCode`, `Code.ModuleCode.moduleInterleavedCode` = `C^⋈κ`; no self-defined notion in the statement): for every finite field F with ringChar F ≠ 2 and q = |F| ≥ 5 there are a finite F-module alphabet A (the witness is A = Fin 3 → F) and an F-module code C ⊆ A^(Fin (q+1)) with\n  uniqueDecodingRadius C = 0,  e_ε_correlatedAgreementAffineLinesNat C 1 ⌊(q+3)/2⌋,  ¬ e_ε_correlatedAgreementAffineLinesNat (C^⋈Fin 2) 1 ⌊(q+3)/2⌋.\nUpstream `affine_gaps_lifted_to_interleaved_codes` ([DG25] Thm 3.1) derives the interleaved statement from the scalar one under `he : e ≤ uniqueDecodingRadius C` and `ε ≥ e+1`; here ε = ⌊(q+3)/2⌋ ≥ 2 = e+1 and only `he` fails (e = 1 = UDR + 1), so that hypothesis cannot be dropped, already one step past unique decoding. C is nontrivial (it has weight-two codewords; shown in the proof, not stated in the root), so every other hypothesis of the upstream theorem holds (m = 2, ε = ⌊(q+3)/2⌋ ≥ e+1).\nConstruction: C = ker synd, synd w = Σ_x blk_x(w x) over the q+1 points (s:t) of P^1(F), blk_x : F^3 → F^4 injective onto the tangent hyperplane n_x^⊥, n_x = (t², −st, −st, s²), of the Segre quadric x0x3 = x1x2; a word is 1-close iff its syndrome lies in some n_x^⊥, a pair is jointly 1-close iff both syndromes lie in a common one; a weight-two codeword gives distance ≤ 2.\nScalar CA (count_close): for a pair not jointly close, Q_j(v) = n_v·synd u_j are binary quadratic forms without common zero; the line point r is close iff (1−r)Q0 + rQ1 has a zero on P^1(F); zero sets for distinct r are disjoint; a form with exactly one zero has zero discriminant; the discriminant is quadratic in r, and three roots force Q0, Q1 dependent and then ≤ 1 close point; so ≤ 2 singleton zero sets and 2·#close − 2 ≤ q+1, i.e. #close ≤ ⌊(q+3)/2⌋.\nInterleaved failure: rows with syndromes (e0,e1), (e2,e3); at r the combined rows (1−r,0,r,0), (0,1−r,0,r) lie in the tangent hyperplane of (1−r : r) (every point 1-close, probability 1 > ε/q), but the four rows span F^4 so the pair is not jointly 1-close.",
+  "novelty": "ArkLib formalizes [DG25] Thm 3.1 only below the unique-decoding radius (`he`); [DG25] states it in that regime and its Conjecture 4.3 (ε = n for general codes) is a different question. No pq-theory PR or ArkLib statement addresses whether the transfer survives beyond unique decoding. This record shows it fails at the first step past it, for every odd field size q ≥ 5, with the interleaved false-witness bound forced from ⌊(q+3)/2⌋ up to q. Mechanism: syndrome geometry of a tangent-plane module code — a scalar pair traces a degree-two pencil of binary quadratic forms, whose close points are bounded by a discriminant count, while an interleaved pair can put every line point in a different tangent hyperplane. Distinct object from pq-theory PR #2535 (same author; Jo26 MCA strict gain, same code family): different upstream theorem (DG25 Thm 3.1, correlated agreement, affine-line generator with |S| = |F|, where MCA is exactly preserved upstream) and a different property (necessity of the decoding-radius hypothesis).",
+  "prior_art": [
+    {
+      "reference": "B. E. Diamond, A. Gruen, Proximity Gaps in Interleaved Codes, IACR Communications in Cryptology 1(4), 2025, Theorem 3.1",
+      "relationship": "Interleaved codes inherit affine-line proximity gaps up to the unique-decoding radius; this record shows the radius restriction is necessary (fails at UDR + 1)."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464, ArkLib.Data.CodingTheory.ProximityGap.DG25.MainResults (affine_gaps_lifted_to_interleaved_codes) and DG25.Basic (e_ε_correlatedAgreementAffineLinesNat)",
+      "relationship": "Upstream statement whose hypothesis `he` is shown necessary; the predicates are used verbatim."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2535 (same author): row-wise interleaving strictly increases MCA error once |S| > |F| (same tangent-plane module code, Jo26 Thm 4.2 sharpness)",
+      "relationship": "Uses the same tangent-plane module code; that record concerns mutual correlated agreement and the seed-space hypothesis of the Jo26 transfer, this one correlated agreement and the decoding-radius hypothesis of DG25. The scalar side here needs the stronger ⌊(q+3)/2⌋ close-point count, which does not follow from that record."
+    }
+  ],
+  "research_direction": "Summit T5 (ArkLib proximity gaps): interleaved-code proximity-gap transfer beyond the unique-decoding radius",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Syndrome-geometry analysis of the tangent-plane module code (found for the Jo26 record) applied to DG25's correlated-agreement predicate; the discriminant count for base-point-free quadratic pencils gives the scalar bound.",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.62056/a0ljbkrz",
+        "title": "Proximity Gaps in Interleaved Codes",
+        "authors": [
+          "Benjamin E. Diamond",
+          "Angus Gruen"
+        ],
+        "relationship": "Source of Theorem 3.1 whose unique-decoding hypothesis is shown necessary here.",
+        "priority_evidence": "IACR CiC 1(4), 2025; cited as [DG25] in the pinned ArkLib DG25 module docstring."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dg25-interleaved-ca-transfer-fails-beyond-unique-decoding.json",
+    "reproduce": "Run `pnp check research/submissions/dg25-interleaved-ca-transfer-fails-beyond-unique-decoding.json --lean` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving, ArkLib.Data.CodingTheory.ProximityGap.DG25.Basic; no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the counterexample and the discriminant counting bound and wrote the Lean 4 proof; the predicates and distance API are upstream ArkLib."
+  },
+  "limitations": "Odd field size q ≥ 5 (at q = 3 the bound ⌊(q+3)/2⌋ = q leaves no gap); e = 1 with a module alphabet F^3, n = q+1, distance 2 (UDR 0); two rows (m = 2). It shows the hypothesis `he` cannot be dropped, not the exact interleaved threshold; scalar-alphabet linear codes and larger e are not addressed. The statement quantifies the alphabet existentially (∃ A with its instances) to stay within the canonical-size limit; the proof instantiates A = F^3."
+}
