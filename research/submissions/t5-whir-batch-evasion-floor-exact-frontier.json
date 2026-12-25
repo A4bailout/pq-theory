@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact frontier: WHIR batching evasion floor (q^(t-1)-1)/(q^t-1) for arbitrary schedules, sharp",
+  "claim": "For pinned ArkLib@08dd9464 Whir.BatchSchedule over a finite field F with q = Fintype.card F, a nonempty seed space, 1 <= t claims and every error vector reachable: (1) every zero-evading batching schedule has evasionProbBound at least (q^(t-1)-1)/(q^t-1), an arbitrary-schedule lower bound proved by averaging over all nonzero error vectors; (2) the floor is sharp, attained exactly by the schedule whose seeds are the nonzero coefficient vectors, which is zero-evading with evasionProbBound equal to (q^(t-1)-1)/(q^t-1). Upstream proves only upper bounds for three concrete schedules (power, independent, equality tensor); no arbitrary-schedule lower bound or optimality result exists in the pinned file.",
+  "novelty": "Non-routine component: an arbitrary-strategy lower bound plus sharpness for the pinned ArkLib WHIR batching-schedule interface Whir.BatchSchedule. Upstream proves only that three concrete schedules (power, independent coefficients, equality tensor) are zero-evading with upper bounds (t-1)/q, 1/q and kappa/q; it has no lower bound for an arbitrary schedule and no optimality statement. This result proves every all-reachable zero-evading schedule over a finite field with q elements and t >= 1 claims has evasionProbBound at least (q^(t-1)-1)/(q^t-1), by double counting seed/error pairs over all nonzero error vectors, and that the nonzero-coefficient-vector schedule attains the floor exactly, so even the independent-coefficient schedule at 1/q is not optimal. Downstream consumer: WHIR proximity/MCA batching soundness, where the evasion probability of combining t linear claims is charged per round; the floor is the exact error term no batching schedule can beat. Prior-art search 2026-12-24: pq-theory PR full-text BatchSchedule total 1 (open #3388, WHIR openings with repeated-batching upper bounds, no arbitrary-schedule lower bound), evasionProbBound 0, colloquial batching schedule lower bound 0, optimal batching WHIR evasion 0, zero-evading optimal 0; pinned BatchSchedule.lean contains only the three construction upper bounds, no averaging lower bound. The double-counting argument is classical; the exact floor and sharpness for the pinned interface are the contribution, disclosed as such.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/BatchSchedule.lean",
+      "relationship": "Pinned upstream Whir.BatchSchedule with combine/evasionCount/evasionProbBound/IsZeroEvading and zero-evasion upper bounds for the power, independent and equality-tensor schedules. This result does not restate those: it lower-bounds the evasion probability of an arbitrary all-reachable zero-evading schedule and proves the bound sharp by a fourth schedule (nonzero coefficient vectors) that upstream does not define."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3388",
+      "relationship": "Open WHIR openings result using BatchSchedule repeated batching with upper bounds and position-sampler hierarchy. Different observable: reply-conditioned opening soundness upper bounds versus an arbitrary-schedule evasion lower bound with sharpness; no shared statement component."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3475",
+      "relationship": "Open entQ data-processing gap frontier on this track. Different family: entropy of a push-forward versus WHIR batching evasion; no shared statement component."
+    }
+  ],
+  "research_direction": "T5 WHIR proximity batching: exact evasion floor for arbitrary batching schedules",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Arbitrary-schedule lower bound and sharpness for pinned ArkLib Whir.BatchSchedule. Prior-art search 2026-12-24: pq-theory PR full-text BatchSchedule total 1 (open #3388 upper bounds only), evasionProbBound 0, batching schedule lower bound 0, optimal batching WHIR evasion 0; pinned BatchSchedule.lean has only three construction upper bounds, no lower bound or optimality. Search limits: GitHub full-text may lag very recent PRs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-batch-evasion-floor-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, Mathlib pin fc4f59e5: artifact source has no import lines. Locally verified both ways against a verbatim stub of the pinned ArkLib Whir.BatchSchedule definitions: declared-imports strength (the artifact Mathlib imports plus stub) and Mathlib.Tactic strength, lake env lean --trust=0 -DwarningAsError=true exit 0 both, #print axioms Contribution.result = [propext, Classical.choice, Quot.sound], no sorry/native_decide/bv_decide, pp.all rendered root type 10991 bytes. Hosted Lean is the final check of the real pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdfcaF7fA80a9565FcCE3AC2F3373BB7a8463211a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact evasion floor for arbitrary WHIR batching schedules: lower bound (q^(t-1)-1)/(q^t-1) by double counting over nonzero error vectors, with sharpness attained by the nonzero-coefficient-vector schedule."
+  },
+  "limitations": "Finite field, nonempty seed space, 1 <= t and every error vector reachable; a schedule whose reachable set is restricted can beat the floor, and the floor is a probability bound, so a small seed space must pay with a proportionally larger evasion count bound. Local verification used a verbatim stub for the ArkLib definitions; the real pinned import is checked by hosted Lean. The averaging argument is classical."
+}
