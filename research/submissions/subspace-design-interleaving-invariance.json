@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: subspace designs are interleaving-invariant: C^⋈m is a τ-design iff C is (same profile, any field), so interleaved lists obey the design bound",
+  "claim": "Proves `SubspaceDesignInterleave.subspace_design_interleaving_invariant` over ArkLib `IsSubspaceDesign` and `Lambda` (pin ArkLib@08dd9464). For every finite `ι`, field `F`, `s, m`, profile `τ : ℕ → ℝ`, code `C ≤ (F^s)^ι` and every `C' ≤ (F^{m·s})^ι` that is the `m`-fold interleaving of `C` (`W ∈ C'` iff for every block `j : Fin m` the word `i, k ↦ W i (finProdFinEquiv (j, k))` lies in `C`), the conjunction:\n(a) `IsSubspaceDesign s τ C → IsSubspaceDesign (m·s) τ C'` — interleaving preserves the design property with the same profile, over every field and for every `m`;\n(b) for `m ≥ 1`: `IsSubspaceDesign (m·s) τ C' → IsSubspaceDesign s τ C` — so `C` and `C^⋈m` have exactly the same design profiles (the optimal profile is interleaving-invariant);\n(c) if `C` is a `τ`-design then for every `r ≥ 1`, `η > 0` with `r·η ≥ 1`: `Λ(C', 1 − τ(r) − η) ≤ (1 − τ(r))/η` — the arbitrary-profile list bound ([ABF26] Theorem 3.4 shape) holds for every interleaving with a list size independent of `m`.\nProof of (a): for `A ≤ C'` with `dim A ≤ r` and a block set `T` let `A_T` be the words of `A` vanishing outside `T`. Adding a block `j`, the block map `A_{T∪j} → C` has kernel `A_T` and image `G ≤ C`, `dim G ≤ r`; at each coordinate `i` it maps `A_{T∪j} ∩ ker_i` into `G ∩ ker_i` with kernel `A_T ∩ ker_i`. Rank–nullity gives `dim(A_{T∪j} ∩ ker_i) ≤ dim(A_T ∩ ker_i) + dim(G ∩ ker_i)` and `dim A_{T∪j} = dim A_T + dim G`; the design of `C` at level `r` bounds `Σ_i dim(G ∩ ker_i) ≤ n·dim G·τ(r)`; Finset induction from `A_∅ = 0` to `A_univ = A` gives `Σ_i dim(A ∩ ker_i) ≤ n·dim A·τ(r)`. (b): embed `A ≤ C` as block 0 (injective, kernels correspond). (c): the upstream arbitrary-τ bound (`subspaceDesign_lambda_le_of_radius_lt` form) applied to `C'` via (a), re-derived inline from `agreementWeight_lt_of_subspaceDesign`. Axiom-clean (propext, Classical.choice, Quot.sound).",
+  "novelty": "ArkLib's subspace-design layer (`SubspaceDesign.lean`) has the definition, profile monotonicity, profile lower bounds and the FRS / multiplicity-code constructions, but no closure property under interleaving, although interleaved codes are the objects of ArkLib's grand list-decoding challenge and of the MCA interleaving results. (a)+(b) show that the design profile itself is exactly invariant under interleaving. ArkLib's `subspaceDesign_lambda_le_of_radius_lt` (ArkLib #1383) and `subspace_design_mcaError_le` already hold at arbitrary `τ` for a design code; (a) makes them apply to every interleaving with the base code's profile (e.g. interleaved folded Reed–Solomon and multiplicity codes with their sharp Wronskian profiles), with no loss in `m`, and (c) records the list case as a direct corollary of (a) + that lemma. Credited #2643 gives the exact criterion (H < q and a planar-projection condition) under which interleaving preserves worst-case list size for every scalar linear code, and shows it fails for some linear codes otherwise; (c) is complementary: for a τ-design code the design list bound passes to every interleaving with no condition on q, because the profile itself is invariant. Credited #2269 and #2304 give width-independent list bounds for specific RS families. Search 2026-12-22 over pq-theory PR titles to #3295 (subspace design, interleaving, FRS, profile): merged #2279 (IsSubspaceDesign profile frontier, no interleaving), open #3163 and #3235 (FRS design and its order condition, no interleaving), our open #3256 (curve decodability under interleaving) and #3282 (affine-space MCA error under interleaving): different properties, complementary; no record relates a design profile to interleaving.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "Defines `IsSubspaceDesign` and the FRS/UM design profiles; has no interleaving closure, which this record proves in both directions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean",
+      "relationship": "Supplies `agreementWeight_lt_of_subspaceDesign`, used in (c)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean#L43 (`subspaceDesign_lambda_le_of_radius_lt`, ArkLib #1383)",
+      "relationship": "Upstream arbitrary-τ list bound for a τ-design code; (c) is (a) composed with it (its proof is re-derived inline)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode.lean",
+      "relationship": "ArkLib's interleaved-code layer (the `C^⋈κ` object of the grand challenges); (a)–(c) give its design profile and list bound."
+    },
+    {
+      "reference": "V. Guruswami, C. Xing, List decoding Reed-Solomon, Algebraic-Geometric, and Gabidulin subcodes up to the Singleton bound (GX13); V. Guruswami, S. Kopparty, Explicit subspace designs (GK16)",
+      "relationship": "Origin of subspace designs; the interleaving invariance and its list consequence are stated and machine-checked here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2643",
+      "relationship": "Merged (credited) 2026-12-20: exact criterion for interleaving to preserve worst-case list size over every scalar linear code (H < q plus a planar-projection condition; fails for some linear codes otherwise). Complementary: (c) transfers the design list bound to every interleaving of a τ-design code with no field condition."
+    }
+  ],
+  "research_direction": "List decoding of subspace-design codes beyond the Johnson radius: closure of subspace designs under interleaving",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found while scouting ArkLib SubspaceDesign.lean for closure properties relevant to the interleaved grand-challenge object; the block-filtration proof and the converse were derived for this record.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+        "title": "Subspace designs",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "Supplies `IsSubspaceDesign` and the design constructions this record extends to interleavings.",
+        "priority_evidence": "`IsSubspaceDesign s τ C : ∀ r A, A ≤ C → finrank A ≤ r → (Σ i, finrank (A ⊓ ker (proj i)))/n ≤ finrank A * τ r`."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/subspace-design-interleaving-invariance.json",
+    "reproduce": "Run `pnp check research/submissions/subspace-design-interleaving-invariance.json` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign at ArkLib@08dd9464; no accepted-record dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent identified the missing closure property, derived the block-filtration proof and the converse, and formalized both with the list consequence."
+  },
+  "limitations": "The interleaving is presented by its membership characterization over the `ι → Fin (m·s) → F` carrier (blocks via `finProdFinEquiv`), not through ArkLib's `Matrix`-valued `C^⋈κ` type; the two are related by currying. (c) is (a) composed with the upstream arbitrary-τ list bound; its proof re-derives that bound inline. No explicit FRS instantiation and no MCA statement is part of the root (the MCA transfer is a one-line composition left out for the canonical-statement size limit)."
+}
