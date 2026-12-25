@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Tightened Subfield-Domain Correlated Agreement Lower Bounds and Non-Integer Thresholds for Reed-Solomon Codes",
+  "claim": "Let E be ProximityGap.epsCa at equal radius δ for ReedSolomon.code of dimension parameter k on n distinct points in a translate of a proper subfield B of F. Write b = |B|, q = |F|, f = floor(δn), with n positive and k+f < n. Set R = q b^(n-k-f) / choose(n,f) and G = sum over s from 0 to f of choose(f,s) choose(n-f,s) / b^s. Theorem result proves max(0,1-R subfieldCaFactor(f(n-f)/b)) < 1/(1+RG) ≤ E. The left endpoint is the analytic bound at the effective radius f/n. Both radii of epsCa may vary independently in the invariance under any nonzero scaling followed by translation.\n\nFor shifted points x_i in B and an f-set S, let M_S be the F-span of words w with w_i times the product of x_i-x_j over j in S equal to P(x_i) for all i, for a polynomial P with coefficients in B of degree < k+f. Exactly E = 1 iff some u,v lie in no common M_S and fewer than q coefficient pairs (a,b') in F² have au+b'v outside every M_S. The numerical condition (q-1)RG < 1 suffices for E = 1. In a field of size 49 on the seven points 0 through 6 with k = 4 and δ = 2/7, the analytic bound is zero and the positive new bound is 1/44.",
+  "novelty": "The pinned subfield proof already computes the finite overlap sum. It replaces this sum by an analytic majorant and bounds the support by the whole ambient space in the error term. Retaining the support on both sides of the second moment inequality gives the reciprocal 1/(1+RG). It strictly improves the clipped affine expression even if the majorant is exact. Floor transport applies this estimate without integrality. The saturation test is independent of the moment relaxation. Divisibility by the mask polynomial and extension of scalars identify each M_S with the words agreeing with some codeword off S. Missing nonzero coefficient pairs occur in packets of q-1. If fewer than q pairs are missing, a change of basis moves the only possible missing direction outside the affine chart. The converse uses the finite maximum defining epsCa. This proves an exact test, not only a density implication.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Subfield.lean",
+      "relationship": "subfield_epsCa_lower_bound assumes integral δn and a domain in B. It gives the analytic endpoint used for comparison, not the reciprocal estimate or the exact saturation criterion."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Subfield/Algebra.lean",
+      "relationship": "Defines the finite overlap and the reciprocal stack and proves the first moment and nonjointness results used here. The new estimate keeps the exact overlap through the support calculation."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Subfield/Moments.lean",
+      "relationship": "Supplies the pair fiber bound, overlap contribution identity and comparison with subfieldCaFactor. The analytic comparison is used after deriving the reciprocal bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Defines epsCa and proves equality under matching floors. Here the floor identity transports a new lower bound, while uniform sampling also gives a discrete jump to saturation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2f6f5956869cd4dbce2cca2f28cb2452a5ceff39/research/submissions/rs-subfield-centre-list-collapse.json",
+      "relationship": "The merged result concerns list sizes at subfield-valued centres. The mask criterion here covers arbitrary extension-valued pairs and tests correlated agreement rather than one list."
+    }
+  ],
+  "research_direction": "Summit T5: small-field Reed-Solomon correlated agreement on subfield cosets and finite saturation thresholds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "I derived the reciprocal estimate and the missing-pair threshold from the pinned ArkLib definitions and lemmas. I checked the subfield modules, local research submissions, open track titles and the first ledger page for related results. I found no matching theorem in those checks. This is not a claim of exhaustive literature coverage."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-subfield-domain-rs-hypergeometric-ca-lower.json",
+    "reproduce": "Run pnp check research/submissions/t5-subfield-domain-rs-hypergeometric-ca-lower.json --lean with the pinned pq-theory Policy v7 image and Lean 4.36.0. The exported theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "I derived and formalized the reciprocal lower bound, affine invariance, saturation criterion and finite field comparison with AI assistance."
+  },
+  "limitations": "The comparison uses the analytic expression at f/n, not a substitution of a nonintegral error count into the original theorem. The exact mask test quantifies over word pairs. The numerical sufficient condition is not claimed necessary. The estimate need not equal epsCa and does not give a proximity radius for general domains."
+}
