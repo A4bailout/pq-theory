@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 arbitrary-shape addressed Merkle binding: exact range-restricted injectivity frontier",
+  "claim": "On Summit T1 (multi-extractable Merkle and leanXMSS variable-height trees), ShapeMerkle.result proves for every address type value type Y, stop-shape s : List Bool -> Bool, addressed hash h : List Bool -> Y -> Y -> Y and fuel n, with the root, frontier, internal addresses, binding and range-injectivity all expanded in the statement, that binding of the arbitrary-shape addressed Merkle tree (equal roots force equal leaves at every frontier address) holds if and only if at every internal address a the hash h a is injective on realizable child-root pairs, i.e. u,u' in the range of the left subtree root function and v,v' in the range of the right subtree root function with h a u v = h a u' v' force u = u' and v = v'. Full Function.Injective2 (h a) at every internal address is therefore sufficient but not necessary at upper addresses, while at bottom internal addresses (both children frontier) full Injective2 is necessary. The statement also gives the perfect-tree consequence over the pinned upstream PerfectMerkleTree.merkleRoot: range-restricted injectivity at every node binds every leaf of the height-z tree. This closes the non-perfect/unbalanced gap left open by credited #3038 and gives the exact per-address collision-resistance requirement for XMSS L-tree/FORS variable-length and leanXMSS variable-height parameter selection.",
+  "novelty": "Credited #3038 proves bottom-pair binding necessity for perfect Merkle trees and that height-1 injectivity is insufficient at height 2, with limitations stating perfect trees only and non-perfect/unbalanced shapes not covered; credited #2000 covers L-tree cross-length aliasing in the promotion model. Neither states an arbitrary-shape binding characterization, and neither identifies the exact range-restricted injectivity condition: at upper internal addresses full Injective2 is not necessary because a colliding pair may lie outside the realizable child-root ranges, so necessity requires realizability splicing of leaf assignments rather than a direct collision lift. Duplicate searches over credited and open pq-theory records (2026-12-25 corpus, credited 788/open 443) and closed PRs for unbalanced/arbitrary-shape/non-perfect Merkle binding found no matching result; nearest neighbours #3048 (sibling openings), #2831 (grafting), #2623 (collision extractor) and open #3542 (opening query list) prove different statements.",
+  "prior_art": [
+    {
+      "reference": "Credited pq-theory #3038 (perfect Merkle bottom-pair binding necessity)",
+      "relationship": "Closest precedent: perfect trees only, necessity direction at bottom pairs; limitations explicitly leave non-perfect/unbalanced shapes uncovered, and no range-restricted exact condition is stated."
+    },
+    {
+      "reference": "Credited pq-theory #2000 (L-tree cross-length aliasing)",
+      "relationship": "Variable-length L-tree aliasing in the promotion model with tweak addressing; does not characterize binding for arbitrary stop shapes or per-address injectivity requirements."
+    },
+    {
+      "reference": "Credited pq-theory #3048 (Merkle sibling openings)",
+      "relationship": "Opening-proof soundness for sibling paths; does not characterize whole-tree binding or per-address injectivity requirements for arbitrary shapes."
+    }
+  ],
+  "research_direction": "Summit T1: multi-extractable Merkle, arbitrary-shape addressed binding frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio addressed Merkle tree vocabulary (PerfectMerkleTree.merkleRoot)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream addressed-Merkle vocabulary for the Summit T1 multi-extractable Merkle territory; upstream states no arbitrary-shape binding characterization.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the live pq-theory open policy; duplicate search over credited/open/closed pq-theory records on 2026-12-25 found no arbitrary-shape binding iff."
+      },
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4",
+        "title": "Mathlib Function.Injective2 and Set.range",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "Statement anchors for injectivity and realizable child-root ranges; the frontier characterization itself is proved here.",
+        "priority_evidence": "Mathlib pinned in the pq-theory toolchain (Lean 4.36.0); no credited record states the range-restricted frontier."
+      }
+    ],
+    "discovery_basis": "Credited #3038 leaves non-perfect/unbalanced shapes uncovered; the exact condition is injectivity only on realizable child-root ranges, since upper-address collisions outside those ranges cannot be realized by any leaf assignment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/unbalanced-merkle-range-binding-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/unbalanced-merkle-range-binding-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the arbitrary-shape addressed Merkle binding frontier with exact range-restricted injectivity condition."
+  },
+  "limitations": "The characterization is for deterministic addressed hashing with a stop-shape frontier and full leaf assignments; probabilistic collision bounds, opening proofs, promotion-model aliasing and extractor constructions are not claimed. Upper-address full Injective2 is shown unnecessary in general, so parameter selection must check realizable child-root ranges rather than assume them."
+}
