@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact floor-and-budget frontier for subspace-design MCA - ((floor(delta n)+1)t+ceil((8t^3+6t)/3))/|F|, strict over pinned (tn+4t^3)/|F| (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps and correlated agreement bounds): for a nonzero tau-subspace-design code C over a finite field F, block length n=|iota| < |F|, t>=2, at radius delta = 1 - tau(2t) - 3/(2t), the pinned ArkLib@08dd9464 bound CodingTheory.subspace_design_mcaError_le (GG25 affine specialization) gives affine-line mcaError <= (t*n + 4*t^3)/|F|. This theorem sharpens it to mcaError <= ((floor(delta*n)+1)*t + ceil((8*t^3+6*t)/3))/|F|, strictly below the pinned bound for every such code and t. Two wasted terms in the pinned corollary are removed: its proof boosts strong line decodability to n+1 aligned challenges (term t*n), although the pinned floor conversion mcaError_le_of_strongLineDecodable_of_floor_add_two needs only floor(delta*n)+2 aligned challenges (term (floor(delta*n)+1)*t) under n<|F|; and its pinning budget a=4*t^3 is not the retain threshold, since (2t)(2t+3/(2t)) <= a*(3/(2t)) holds iff a >= ceil((8*t^3+6*t)/3) (exact retain threshold, proved in the bundle), and the statement proves the new numerator is strictly below t*n+4*t^3. The smaller budget still clears the floor-boost budget (t+1)^2 <= (floor(delta*n)+1)*t + a, and the endpoint radii delta<0 and delta=0 are separated using tau(2t)>=0 for nonzero C. The root statement references only pinned ArkLib baseline declarations (IsSubspaceDesign, mcaError, AffineLineGenerator), with no custom definitions, no candidate-defined instances, and no match or if-let.",
+  "novelty": "First exact floor-and-budget form of the pinned subspace-design affine-line MCA bound: upstream subspace_design_mcaError_le pays t*n for boosting to n+1 aligned challenges and 4*t^3 for pinning, but the pinned floor conversion needs only floor(delta*n)+2 challenges and the retain inequality (2t)(2t+3/(2t)) <= a*(3/(2t)) has exact least integer solution a=ceil((8*t^3+6*t)/3). This theorem proves mcaError <= ((floor(delta*n)+1)*t + ceil((8*t^3+6*t)/3))/|F| for nonzero tau-subspace-design codes with t>=2 and n<|F|, strict improvement over the pinned (t*n+4*t^3)/|F| in every case (numerator inequality in the statement), with the exact retain-budget threshold proved in the bundle. Closest prior work is distinguished in prior_art: the GG25 curve milestone prices a curve generator, the FRS floor bound is FRS-only with budget 4*t^3 retained, and the information-set and ambient-density bounds price different errors in the opposite direction; none states the floor term or the exact retain budget for general subspace-design codes.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory.subspace_design_mcaError_le: tau-subspace-design code, mcaError at radius 1-tau(2t)-3/(2t) <= (t*n+4*t^3)/|F|",
+      "relationship": "Upstream bound sharpened here: its proof boosts to n+1 aligned challenges and pins with budget 4*t^3. Boosting only to floor(delta*n)+2 challenges (pinned floor conversion, n<|F|) and using the exact least retain budget ceil((8*t^3+6*t)/3) gives ((floor(delta*n)+1)*t+ceil((8*t^3+6*t)/3))/|F|, strictly smaller for every t>=2 and nonzero code, with the budget iff proved."
+    },
+    {
+      "reference": "pq-theory PR #2313 (GG25 subspace-design curve MCA milestone): curve mcaError <= (ell*t*n+4*ell^2*t^3)/|F|",
+      "relationship": "Prices the degree-ell curve generator at the curve radius with the n-term and 4*ell^2*t^3 budget retained. Here the generator is the affine line, the code is a general subspace-design code, and both the floor term (floor(delta*n)+1)*t and the exact budget ceil((8*t^3+6*t)/3) are new; no curve statement is made."
+    },
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory.frs_mcaError_le_floor_add_two: FRS code MCA bound with floor(delta*n) term",
+      "relationship": "FRS-specific: the code is a folded Reed-Solomon code with its sharp subspace profile, and the pinning budget 4*t^3 is retained. This result is for every nonzero tau-subspace-design code and additionally replaces 4*t^3 by the exact least retain budget ceil((8*t^3+6*t)/3) with its iff."
+    },
+    {
+      "reference": "pq-theory merged PR #2550: linear MCA information-set exact frontier (mcaError >= min(min(m+1,d-1),|F|)/|F|)",
+      "relationship": "Lower-bounds affine-line MCA error for general linear codes by planting bad seeds. This is an upper bound for subspace-design codes at the GG25 radius, improving the pinned upper bound; opposite direction, different mechanism and constants."
+    },
+    {
+      "reference": "pq-theory PR #3204: exact ambient-density frontier for epsCa, ceil((q-1)G/(N-1))/q below covering radius",
+      "relationship": "Lower-bounds epsCa by ambient close-word density via direction averaging. Here the quantity is affine-line mcaError of subspace-design codes, upper-bounded via pinning and the floor boost; different error, direction and mechanism."
+    },
+    {
+      "reference": "pq-theory PR #3562 (own, closed 2026-12-25): same subspace-design floor-and-budget theorem, verification stopped before merit review",
+      "relationship": "Mechanical reopening only: #3562 artifact source omitted the closing end Contribution, so the isolated verifier wrapper failed to parse (Invalid name after end); merit was never judged and no points were credited. This PR adds only that closing line; statement and proof are otherwise identical."
+    }
+  ],
+  "research_direction": "Summit T5 subspace-design affine-line MCA upper bound exact floor-and-budget frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned ArkLib CapacityBounds/SubspaceDesign.lean: subspace_design_mcaError_le routes through mcaError_le_of_strongLineDecodable (boost to n+1 challenges, term t*n) although mcaError_le_of_strongLineDecodable_of_floor_add_two in the same file boosts to floor(delta*n)+2 (term (floor(delta*n)+1)*t) under n<|F|; and strongLineDecodable_two_mul_of_subspaceDesign retain hypothesis (2t)(2t+3/(2t))<=a*(3/(2t)) has exact least integer solution ceil((8*t^3+6*t)/3), not the pinned a=4*t^3. Prior-art check 2026-12-25: credited ledger grep subspace design/IsSubspaceDesign/strongLineDecodable/pinning = 0; bricks symbol subspace_design_mcaError_le matchedCount 0; GitHub pq-theory search subspace_design_mcaError_le 0, strongLineDecodable 0; neighbours distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/subspace-design-mca-floor-exact-frontier.json",
+    "reproduce": "Check Contribution.subspace_design_mca_floor_exact_frontier in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally against ArkLib@08dd9464 CapacityBounds.SubspaceDesign module and its pinned dependency closure (exit 0), assembled form included; #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide, bv_decide or decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the two wasted terms in the pinned subspace-design MCA corollary (n+1-challenge boost instead of floor(delta*n)+2, and pinning budget 4*t^3 instead of the exact retain threshold ceil((8*t^3+6*t)/3)), derived the strict improvement and exact retain threshold, and formalised all parts in Lean."
+  },
+  "limitations": "Upper bound only, for nonzero tau-subspace-design codes with t>=2 and block length n<|F| at the GG25 radius 1-tau(2t)-3/(2t); it does not determine mcaError exactly, and the exact budget is exact for the pinning retain step, not claimed optimal for the MCA bound itself. The zero code and n>=|F| cases keep the pinned bound."
+}
