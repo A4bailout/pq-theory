@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: zero-fold epsCa exact dichotomy - 1/|F| iff covering radius exceeds floor(delta n), else 0, every linear code (formal)",
+  "claim": "Contribution.epsCa_zero_fold_covering_dichotomy prices the pinned ArkLib correlated-agreement error epsCa at fold radius 0 exactly, for every linear code C over every finite field F, every nonempty length, and every interleaved radius delta, with e = floor(delta * n): epsCa C 0 delta equals 1/|F| if and only if some ambient word lies at Code.distFromCode greater than e from C (covering radius above e), and epsCa C 0 delta equals 0 if and only if every ambient word lies within distFromCode e of C (covering radius at most e). No minimum-distance hypothesis is imposed. The merged proximity-loss formula (PR #2722) gives the value 1/|F| at fold radius 0 only under 2e+2 <= dist; this dichotomy shows that hypothesis is sharp in form: outside that regime the exact threshold is the covering radius, and the error drops to exactly 0 precisely when the covering radius is at most e, as for parity and Hamming codes at e = 1.",
+  "novelty": "New exact frontier for the summit T5 quantity epsCa in the unequal-radii regime the merged proximity-loss formula (PR #2722, epsCa = min(floor((t+1)/(t+1-e)), q)/q under (ell+2)e < d and 2t+2 <= d) does not reach: at fold radius 0 with no distance hypothesis, epsCa is not merely bounded but takes exactly two values, 1/|F| or 0, decided by the covering radius against e = floor(delta n). The upper bound 1/|F| is a seed count: outside joint proximity an affine line meets a linear code in at most one seed. Attainment uses the stack (0, w) for a word w deeper than e. Vanishing is the distinct step: if every word is within e of C and a line point u0 + gamma u1 lies in C, covering u1 by a codeword c1 within e and shifting to the codeword (u0 + gamma u1) - gamma c1 gives joint agreement on the agreement set of u1 and c1, so no stack contributes. Nearest neighbours read in full and distinguished in prior_art (refreshed 2026-12-26): merged #2722 (proximity loss), merged #3573 (equal-radii ambient-density lower bound, core form of closed #3204), merged #3656 (length-2 repetition code, epsCa' < epsMca separation at radius 1/2 - a single code and the primed quantity, not arbitrary-code epsCa at fold radius 0), open #3294 (pairwise-to-flat CA below half distance), closed #3230 (zero code), closed #2438 (caError quantization/saturation). No merged or open result states the zero-fold covering-radius dichotomy for an arbitrary linear code. Import ArkLib.Data.CodingTheory.ProximityGap.Errors has merged precedent PR #2722.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2722",
+      "relationship": "Merged exact CA error with proximity loss under 2t+2 <= dist; at fold radius 0 it yields 1/|F| only in that distance regime. This bundle removes the distance hypothesis and shows the exact value is decided by covering radius versus t, dropping to 0 precisely in the complementary regime. Also the merged import precedent for ProximityGap.Errors."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3573",
+      "relationship": "Merged 2026-12-25 ambient-density core bound epsCa C delta delta >= ceil((q-1)G/(N-1))/q below covering radius: equal radii, lower bound only (core form of closed unmerged #3204). This bundle is the unequal-radii fold-radius-0 exact value, both 1/|F| and 0 cases with both iff directions, for every linear code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3656",
+      "relationship": "Merged/credited 2026-12-25 half-distance separation for the length-2 repetition code: epsPg = epsCa' = 0 < epsMca = 1/|F| at radius 1/2. Different code (one repetition code), different quantity (primed epsCa' and epsMca), different radius regime; this bundle prices unprimed epsCa at fold radius 0 for an arbitrary linear code by its covering radius."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3294",
+      "relationship": "Open: below half the minimum distance, pairwise correlated agreement forces whole-flat correlated agreement for any linear code. A structural Helly-type statement under a distance hypothesis; it does not compute epsCa at any radius, let alone the zero-fold exact dichotomy without distance hypotheses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3230",
+      "relationship": "Closed unmerged exact epsPg/epsCa/epsMca staircase of the zero code at every radius. This bundle is an arbitrary linear code at fold radius 0 with the covering-radius threshold; the zero code is one instance, not the statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2438",
+      "relationship": "Closed unmerged caError quantization (zero or at least 1/|S|) and saturation at fold radius at least 1. This bundle decides exactly which of 0 or 1/|F| occurs at fold radius 0 via covering radius; no quantization-only statement."
+    }
+  ],
+  "research_direction": "Summit T5: exact epsCa at zero fold radius, covering-radius threshold complementing the proximity-loss formula.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reviewed the pq-theory T5 territory on 2026-12-24 after the reserve downgrades (Johnson denominator, interleaved-affine, trace-substitution blocked by open PR #3415, MacWilliams blocked by open PR #3302), avoiding relDistFromCode (in-flight PR #3176) and the repetition half-distance first reserve. Plain-keyword dedup in MuncleUscles/pq-theory: epsCa unequal radii 0, epsCa distFromCode 0, covering radius epsCa 2 open (#3204 equal-radii lower bound, #3230 zero code, both read and distinguished), caError fold interleaved radius exact 1 closed (#2438). Local theory bricks/ledger grep found no epsCa covering dichotomy. Proof written from scratch in Lean 4.36.0 importing the pinned ArkLib@08dd9464 ArkLib.Data.CodingTheory.ProximityGap.Errors (merged import precedent PR #2722). Verified by replica compilation of the artifact verbatim (imports plus B_ outer wrapper plus source) in arklib-upstream: lake env lean --trust=0 exit 0, no warnings, axioms exactly propext, Classical.choice, Quot.sound. Claim-time refresh 2026-12-26 (plain unquoted keywords, open+merged+closed): epsCa covering radius 3 (merged #3573, closed #3204/#3230), epsCa zero fold 1 closed #2438, covering radius dichotomy 8 (nearest merged #3549 multiplicity-code covering radius, no epsCa), theorem name and slug 0, distFromCode epsCa 0; merged epsCa set is #3573/#3656/#2722/#2465/#2525, claims of #3573/#3294/#3656/#3549 read in full, none covers the core conjunction. Own theory open PRs 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-epsca-zero-fold-covering-radius-dichotomy-exact.json",
+    "reproduce": "True local compile 2026-12-24: in arklib-upstream (ArkLib@08dd9464) lake env lean --trust=0 on imports+B_ wrapper+source+#print axioms: exit 0, no warnings, axioms exactly propext/Classical.choice/Quot.sound. Also pnp check (syntax) on the submission record with the theory route (cfg-pq-theory + theory-tools)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1D455d22292785FDFcbb275c5d89B4c82F32C0Aa",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Selected the zero-fold epsCa covering-radius dichotomy after dated dedup review of the downgraded reserves; wrote the full Lean proof (seed count at most one outside joint proximity, deep-word attainment stack, covering shift to joint agreement, both iff directions)."
+  },
+  "limitations": "The dichotomy is at fold radius exactly 0 for linear codes; for positive fold radius the value depends on the proximity-loss term and minimum distance (merged PR #2722 regime), and no claim is made there. Covering radius is expressed through Code.distFromCode against floor(delta n), not as a separate named invariant."
+}
