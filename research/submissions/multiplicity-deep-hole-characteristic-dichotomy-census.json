@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: multiplicity-code deep-hole characteristic dichotomy - covering radius n-1 vs n, exact nearest list nq and agreement-0 census (q^s-q^p)^n (formal)",
+  "claim": "For the pinned univariate multiplicity code umCode domain (s+1) s with s>=2 and at least two domain points over a finite field F (n domain points, q=|F|), the covering radius jumps exactly at the characteristic threshold. In good characteristic (ringChar F = 0 or s <= ringChar F, boundary ringChar = s included) every centre agrees with some codeword in at least one position, the ordinary-derivative jet centre of X^(s+1) agrees with every codeword in at most one position, and exactly n*q codewords agree with that centre in exactly one position, so the covering radius is exactly n-1 and the centre is a deep hole with exact nearest list n*q. In bad characteristic (0 < p = ringChar F < s) agreement-0 centres exist, a centre agrees with no codeword anywhere if and only if at every domain point some forbidden derivative coordinate j with p <= j < s is nonzero, and the exact number of agreement-0 centres is (q^s - q^p)^n, so the covering radius is exactly n. The root theorem is stated for the code's underlying set C and the jet centre e of X^(s+1), in Hamming-distance form (agreement count plus Hamming distance equals n), which is the same dichotomy and censuses.",
+  "novelty": "New over the pinned ArkLib multiplicity-code API and absent from the pq-theory corpus (fresh title/metadata delta to #3121 on 2026-12-21; deep-hole titles 10 with none open, umCode 0): an all-s>=2 characteristic dichotomy for the covering radius at message degree s+1, with both exact censuses. The pinned upstream file warns that ordinary (non-Hasse) derivatives lose information below the characteristic bound and proves dimension/distance under ringChar = 0 or k <= ringChar; it does not determine the covering radius, deep holes, nearest lists, or the bad-characteristic agreement-0 census. Merged #587 is the s=2 Hermite deep-hole classification; this is not the next s value of that result but the radius jump n-1 to n exactly when p<s, the forbidden-coordinate characterization, and the exact counts on both sides, including the boundary p=s on the good side.",
+  "prior_art": [
+    {
+      "reference": "Kopparty, Saraf and Yekhanin, High-rate codes with sublinear-time decoding, STOC 2011",
+      "relationship": "Classical univariate multiplicity codes; no priority claimed for the code family."
+    },
+    {
+      "reference": "Guruswami and Wang, Linear-algebraic list decoding for variants of Reed-Solomon codes, IEEE Trans. Inf. Theory 2013",
+      "relationship": "Classical multiplicity-code list decoding framework; the pinned ArkLib definitions are used unchanged."
+    },
+    {
+      "reference": "Cheng and Murray / Wan, deep holes of Reed-Solomon and related codes (classical literature)",
+      "relationship": "Classical deep-hole theory for Reed-Solomon-type codes; no literature priority claimed, novelty is the exact pinned-umCode dichotomy and censuses in this track."
+    },
+    {
+      "reference": "pq-theory #587 (merged): multiplicity-2 Hermite RS(n,3) deep holes and census",
+      "relationship": "Adjacent s=2 classification. This submission covers every s>=2 at k=s+1, the characteristic threshold p<s versus p>=s including p=s, the covering-radius jump, and both exact censuses; it does not restate the s=2 obstruction classification."
+    },
+    {
+      "reference": "pq-theory #116 (open): Hasse-jet multiplicity budget and ordinary-derivative collapse",
+      "relationship": "Adjacent ordinary-derivative collapse territory. This submission is not a collapse/budget statement: it determines covering radius on both sides of the threshold with exact nearest-list and agreement-0 centre counts for umCode."
+    }
+  ],
+  "research_direction": "Reed-Solomon proximity and list-size bounds (T5): univariate multiplicity-code covering radius, deep holes and exact list/centre censuses",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib univariate multiplicity codes (ReedSolomon.Multiplicity.umCode, umEvalOnPoints)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned definitions used unchanged (ArkLib@08dd9464, Policy v7); the dichotomy, characterization and censuses are proved here. The upstream ordinary-derivative warning is the phenomenon quantified.",
+        "priority_evidence": "Fresh pq-theory title/metadata scan 2026-12-21: 3,067-PR corpus plus delta #3080-#3121, newest #3121; deep-hole 10 (open 0, merged #587/#621/#549), multiplicity open titles #2927/#2918/#2912/#2309/#116, covering-radius open 1 (Hamming), umCode 0. No multiplicity-code covering-radius dichotomy or census found. Private drafts cannot be searched."
+      }
+    ],
+    "discovery_basis": "Derived from the pinned umCode definition: in good characteristic Taylor coefficients (j! a unit for j<s) force multiplicity s at each agreement point, so X^(s+1) agrees at most once and nearest messages are exactly X^(s+1)-(X-a)^s(X-t); in bad characteristic derivative^[j] vanishes identically for j>=p, giving the forbidden-coordinate characterization and per-point count q^s-q^p. Small cases brute-forced over prime fields before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/multiplicity-deep-hole-characteristic-dichotomy-census.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/multiplicity-deep-hole-characteristic-dichotomy-census.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7088d6D01B15ba5C62529A20C9120E60c6ecfc5A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the characteristic-dichotomy statement (including the corrected bad-characteristic census (q^s-q^p)^n and the two-domain-point hypothesis) and proved it in Lean: jet interpolation, multiplicity-s agreement obstruction, exact nearest-message classification, forbidden-coordinate characterization and both censuses."
+  },
+  "limitations": "Finite fields only, s>=2 and at least two domain points (at n=1 the encoder is not injective and the nearest-list count n*q fails). Ordinary derivatives as pinned upstream, not Hasse derivatives. No milestone bonus, no new list-decoding radius or proximity-gap bound is claimed; the result is the exact covering-radius dichotomy and censuses at k=s+1."
+}
