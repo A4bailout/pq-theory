@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: biquadratic line x^4+r*x^2 vs RS dimension two: exceptional challenges at agreement 4 are exactly pairwise sums of zero-sum quadruples (formal)",
+  "claim": "Theorem T5BiquadLine.t5_biquadratic_line_mca_exceptional_challenge_exact_frontier (Lean 4.36.0, Mathlib only, root statement with zero submission-defined symbols, a single strong iff) classifies the exceptional challenges of the biquadratic line over the Reed-Solomon code of dimension two. For every field F, every length n, every injective evaluation domain alpha : Fin n -> F and every challenge r : F, the following are equivalent: some dimension-two decoder a*x+b agrees with the biquadratic centre x^4+r*x^2 on at least four domain points; and there are four distinct domain indices i,j,k,l with alpha i+alpha j+alpha k+alpha l = 0 whose pairwise sum alpha i*alpha j+alpha i*alpha k+alpha i*alpha l+alpha j*alpha k+alpha j*alpha l+alpha k*alpha l equals r. So the exceptional challenge set of the line {x^4+r*x^2 : r} at agreement at least four (the first agreement level past the dimension-two unique-decoding scale for this line) is exactly the set of pairwise sums over zero-sum quadruples of domain points, in every field and characteristic, with no length or characteristic hypothesis. Forward, four agreement points are distinct roots of the monic quartic X^4+r*X^2-a*X-b, whose difference from the expanded quartic on those roots is a cubic-form polynomial vanishing at four points, hence zero; its cubic and quadratic coefficients give sum zero and pairwise sum r. Reverse, a zero-sum quadruple with pairwise sum r is interpolated at all four points by the decoder with slope the triple sum and intercept minus the product.",
+  "novelty": "First biquadratic-line exceptional-challenge classification on this track: a fresh sweep on 2026-12-25 found the slug free in research artifacts and submissions (both 404, 1722-entry research tree), zero GitHub code and issue hits for biquadratic, the slug and the theorem name in MuncleUscles/pq-theory, and zero biquadratic entries in the evidence index. The object classified is new: not the agreement spectrum of one fixed centre, but the set of exceptional challenges r along the whole biquadratic line x^4+r*x^2, given exactly as pairwise sums over zero-sum quadruples. The depressed form (no cubic and no linear term in the centre) is what makes the frontier a clean two-condition quadruple criterion: vanishing cubic coefficient forces the zero-sum condition and the quadratic coefficient reads off r as the pairwise sum, and both conditions are sufficient by an explicit interpolating decoder. Stated as one iff over all fields, domains and challenges, with no separate sharpness conjunct.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #669 quartic centre x^4 vs RS(q,2) exact agreement spectrum",
+      "relationship": "Single fixed centre x^4 (the r=0 point of this line) and its agreement spectrum/list sizes. Here the whole line x^4+r*x^2 is swept and the exceptional challenge set itself is classified exactly by zero-sum quadruples and their pairwise sums; no spectrum or list size of a fixed centre is claimed."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #2951 quadratic-curve MCA seed frontier",
+      "relationship": "Seed-based correlated-agreement criterion for a quadratic curve. Here there are no seeds and no correlated agreement: the challenge parameter r of a biquadratic line is classified directly by an exact quadruple criterion at agreement four."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory rejected PR #3159 cubic-curve MCA seed frontier",
+      "relationship": "Rejected cubic-curve seed criterion. Different curve (biquadratic line, not cubic), no seeds, and the conclusion is the exact exceptional challenge set rather than a seed sufficiency threshold."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory rejected PR #2561 pole-quadratic RS line bad-seed frontier",
+      "relationship": "Rejected bad-seed frontier for a pole-quadratic (rational) line, characterised by a triple product. This line is polynomial biquadratic x^4+r*x^2 with no pole, and exceptional challenges are pairwise sums of zero-sum quadruples, not bad seeds."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #3467 symmetric Laurent centre x^2+(x^2)^-1 vs RS dimension two exact spectrum",
+      "relationship": "Single Laurent centre agreement spectrum with extremal sets classified by product and reciprocal sum. Here a polynomial biquadratic line is swept over its challenge parameter and the exceptional challenge set is classified; no Laurent centre, pole or spectrum appears."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #545 exact exceptional seeds for the quartic-cubic RS(n,3) line below Johnson",
+      "relationship": "Counts exceptional seeds (4n-15) for a quartic-cubic line at RS dimension three. Here dimension two, a biquadratic line, and the exceptional challenges are classified as a set by an exact quadruple criterion; no seed count is claimed."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #3328 counting exceptional challenge-message pairs on interleaved Reed-Solomon lines",
+      "relationship": "Counts exceptional challenge-message pairs for interleaved lines. Here a single non-interleaved biquadratic line against dimension two, with the exceptional challenge set determined exactly rather than counted."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory rejected PR #3003 power-curve exceptional challenges as curve-discrepancy roots",
+      "relationship": "Rejected power-curve exceptional-challenge characterisation via discrepancy roots outside a common agreement set. Here the biquadratic line frontier is a direct zero-sum-quadruple/pairwise-sum criterion with an explicit interpolating decoder, no discrepancy polynomial or common agreement set."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/MCA: exact exceptional challenge sets for polynomial lines against dimension-two decoders, biquadratic line frontier.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-25 swept the research tree of MuncleUscles/pq-theory (1722 entries, not truncated: slug absent, biquadratic 0, exceptional-challenge 0; slug 404 in both research/artifacts and research/submissions), GitHub search in the track repository (code and issues: biquadratic 0, slug 0, theorem name 0), and the evidence index (2630 entries: biquadratic 0; quartic, cubic-curve, pole-quadratic, quadratic-curve and exceptional-challenge neighbours disclosed in prior_art). Policy 35337bf5 and client 6e34c177 config copied from the credited symmetric Laurent candidate and verified against main. The root is a single iff with zero self-definitions; dead census/helper/parameter-variant shapes and the rejected cubic-curve seed and pole-quadratic line families were excluded by construction (no seeds, no pole, challenge set classified, not counted)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-biquadratic-line-mca-exceptional-challenge-exact-frontier.json",
+    "reproduce": "Lean 4.36.0 lean --trust=0 on artifact imports [Mathlib.Algebra.Polynomial.Roots, Mathlib.Tactic.LinearCombination] plus source (source has no import head), and in verifier wrapped form (imports plus fresh outer namespace wrapping the source): both exit 0 with zero warnings; #print axioms T5BiquadLine.t5_biquadratic_line_mca_exceptional_challenge_exact_frontier gives propext, Classical.choice, Quot.sound only. Source closes namespace T5BiquadLine explicitly."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8cF6Aae069f861a1D4F2eAdE2f72297aA6c3B217",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the biquadratic-line exceptional-challenge frontier after dedup sweeps (research tree, GitHub search, evidence index) excluding the credited quartic-centre spectrum, quadratic-curve seed, symmetric Laurent centre, quartic-cubic exceptional-seed and interleaved-line counting families and the rejected cubic-curve seed, pole-quadratic line and power-curve families; proved the forward direction by comparing the agreement quartic X^4+r*X^2-a*X-b with the expanded quartic on four agreement roots (cubic-form difference vanishing at four points, coefficient comparison), the reverse by the explicit triple-sum-slope/minus-product-intercept decoder, and stated the single-iff classification in Lean 4.36.0 with zero self-definitions in the root statement."
+  },
+  "limitations": "Dimension two and agreement at least four only: the statement classifies the exceptional challenge set of the biquadratic line x^4+r*x^2 but does not count exceptional challenges, bound list sizes, treat agreement above four separately, or give MCA/proximity-gap bounds for other lines, dimensions or centres. Residual risk: neighbouring credited centre-spectrum and exceptional-seed results mean merit judging may view the quadruple criterion as close to the quartic-centre family, although the classified object (the challenge set of a whole line) and the zero-sum/pairwise-sum criterion are not in any credited or rejected neighbour found."
+}
