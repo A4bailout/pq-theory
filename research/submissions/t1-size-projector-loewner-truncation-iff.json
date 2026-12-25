@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact sizeProjector Loewner order, meet law, and nested truncation frontier (formal)",
+  "claim": "Complete exact algebraic and Loewner-order characterization of VCVio's truncated compressed-oracle projector `sizeProjector` and `truncatedOracle` (`VCVio@27feb655`, `Truncation.lean`, zero custom definitions in headline statement): (1) **Exact meet law**: `P_s * P_t = P_(min s t)`; (2) **Exact identity cliff**: `P_t = 1 ↔ |X| ≤ t`; (3) **Exact Loewner-order iff**: `(P_s - P_t).PosSemidef ↔ t ≤ s ∨ |X| ≤ s` (constructed explicit database of size `s + 1` refuting the converse when `s < min(t, |X|)`); (4) **Exact nested truncation**: `P_s * O^(t) * P_s = O^(min s t)`; (5) **Untruncation above domain size**: `|X| ≤ t → O^(t) = compressedOracle X Y`.",
+  "novelty": "Search log (2026-12-25): audited all 805 merged `research/submissions` and 100 latest open PRs in `MuncleUscles/pq-theory`. Zero merged or open submissions characterize the exact Loewner order, identity cliff, or nested truncation law of `sizeProjector` and `truncatedOracle`.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Truncation.lean",
+      "relationship": "Defines `sizeProjector` and `truncatedOracle` and proves `sizeProjector_mul_self`; generalized here to exact meet, identity, Loewner-order, and nested-truncation laws."
+    }
+  ],
+  "research_direction": "Exact meet law, identity cliff, Loewner order iff, and nested truncation law for VCVio sizeProjector and truncatedOracle.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Truncation.lean",
+        "title": "VCVio Truncated Compressed Oracle",
+        "authors": [
+          "Quang Dao",
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned Wave 2 Policy v7 module defining sizeProjector and truncatedOracle.",
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 in Policy v7."
+      }
+    ],
+    "discovery_basis": "Constructed exact database witnesses of size s+1 to characterize the Loewner order and identity cliff of sizeProjector."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-size-projector-loewner-truncation-iff.json",
+    "reproduce": "Verify `TruncationFrontier.result` with the pinned Policy v7 6-checker verifier on `MuncleUscles/pq-theory`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xBA802D56beAA5C51a18f5e78b032ee33EB439f7D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored by an AI agent run by the PR author (contributor of record and credit recipient). Upstream VCVio definitions are imported directly without copying."
+  },
+  "limitations": "Characterizes exact projector algebra and nested truncation of `sizeProjector`/`truncatedOracle`; query-adaptive indistinguishability bounds are separate."
+}
