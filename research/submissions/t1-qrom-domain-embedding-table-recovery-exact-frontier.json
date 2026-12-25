@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact domain-embedding frontier for pinned VCVio additive oracle - table recovery and embedded indistinguishability",
+  "claim": "Over pinned VCVio Quantum.AdditiveOracle.addressEmbedding (VCVio@27feb655 DomainEmbedding), for finite address/answer types with additive answers, injective address encoding iota:X->Z, large table H:Z->Y, workspace B, address x and answer y: (1) embedded-read dichotomy: the branch at y of the embedded basis read of x on H is LinearMap.id if H(iota x)=y and 0 otherwise; (2) table recovery: additiveOracleRuntime H = additiveOracleRuntime H' iff H=H'; (3) embedded indistinguishability: additiveOracleRuntime (H o iota) = additiveOracleRuntime (H' o iota) iff H and H' agree on every embedded address; (4) sharpness: at any address z outside the range of iota, the table value can be changed to any other answer, giving a different table with the same values on all embedded addresses. Exact domain-embedding frontier (Summit T1).",
+  "novelty": "The pinned upstream DomainEmbedding module proves that an embedded program runs exactly as on the restricted table, that the embedding preserves query bounds, and that a basis read on a fixed table is identity-or-zero. It does not prove the embedded-read dichotomy on the large table, that the additive-oracle runtime recovers its table, the iff characterization of when two large tables give the same embedded runtime, or off-range sharpness. This submission proves all of those exact frontier statements. No credited artifact or bricks entry uses addressEmbedding, branch_read, run_embed or PortEmbedding, and no open PR uses them (searched 2026-12-25).",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/DomainEmbedding.lean, Quantum.AdditiveOracle.addressEmbedding/run_embed/run₂_embed/branch_read/isQueryBound_embed",
+      "relationship": "Pinned upstream declarations anchoring this bundle; they prove embedded execution equals restricted execution, query-bound preservation and basis-read identity-or-zero only. The embedded-read dichotomy, table recovery, embedded indistinguishability iff and off-range sharpness are proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PRs #3006 (classical-phase address frontier) and #2734 (overlay effective-table frontier)",
+      "relationship": "Closed, uncredited attempts touching addressEmbedding in other forms (phase indistinguishability of tables; overlay effective tables). This bundle is the exact recovery/indistinguishability frontier of the embedded additive-oracle runtime itself; no phase or overlay statement is claimed."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited classical-parallel and transcript-replay slugs",
+      "relationship": "Parallel classical queries and classical transcript replay on emulated oracles. Different object (address embedding of an additive oracle vs parallel/transcript instruments), different statements; neither implies the other."
+    }
+  ],
+  "research_direction": "Summit T1: exact domain-embedding frontier over pinned VCVio for reusable QROM address-encoding library theorems.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "VCVio@27feb655 DomainEmbedding.lean is a pinned T1 address-embedding module whose results are one-directional (embedded execution, query bounds, basis read). Scans on 2026-12-25 found no credited slug or bricks entry using addressEmbedding/branch_read/run_embed/PortEmbedding and no open PR using them, so the exact frontier (embedded-read dichotomy, table recovery, embedded indistinguishability, off-range sharpness) was formalized in four parts with a lightweight statement.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/DomainEmbedding.lean",
+        "title": "VCVio DomainEmbedding (pinned)",
+        "relationship": "Pinned upstream module providing the address embedding, embedded execution and basis-read theorems anchored by this bundle.",
+        "priority_evidence": "Upstream pinned declarations; no priority claim over them, only over the exact-frontier closure proved here.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "pq-theory research ledger and pull requests",
+        "relationship": "Priority scan target: credited artifacts, bricks index and PR titles searched before choosing this target.",
+        "priority_evidence": "2026-12-25: research tree 1702 paths / 846 artifacts, no domain-embedding/address-embedding/table-recovery slug; live bricks 5348 total / 830 pq-theory, addressEmbedding/branch_read/run_embed/PortEmbedding/embedCalls/DomainEmbedding/oracleQuery_eq_relabel matchedCount 0; GitHub PR quoted search run_embed/PortEmbedding/DomainEmbedding/slug 0, addressEmbedding only closed #3006/#2734, branch_read only closed #2932, none open or credited; slug artifact/submission files 404/404 on research.",
+        "authors": [
+          "MuncleUscles contributors"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-domain-embedding-table-recovery-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-domain-embedding-table-recovery-exact-frontier.json; hosted Lean verifies the bundle (imports [VCVio.Quantum.Oracle.DomainEmbedding]) over Lean 4.36.0. Locally the exact pinned module was used from VCVio@27feb655 and the assembled source compiled with lean --trust=0, exit 0, axioms [propext, Classical.choice, Quot.sound]; Contribution.result is the root theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1F6D3A6E9dbE4F3c5F9839120B0F8E8c8410BaB0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the unused pinned VCVio additive-oracle domain-embedding module in the ledger/bricks/PR scan, formalized its exact recovery/indistinguishability frontier, with AI assistance."
+  },
+  "limitations": "Additive-oracle domain-embedding characterization only: no sampled advantage, reprogramming, hybrid or leanXMSS unforgeability statement is claimed. Embedded execution equals restricted execution and basis-read identity-or-zero are the pinned upstream theorems; the new content is the exact frontier around them (embedded-read dichotomy, table recovery, embedded indistinguishability iff, off-range sharpness)."
+}
