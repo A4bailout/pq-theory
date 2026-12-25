@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the exact commutator norm at one cell, the upper bound left unformalized in the optimality of [CDHZ, Theorem 5.4] (formal)",
+  "claim": "Over pinned VCVio@27feb655 the module Quantum.Oracle.Compressed.CommutatorSharp proves the constant 24 for [CDHZ, Theorem 5.4] and its optimality, and records that the matching equality is NOT formalized: for X a point and t = 1 the commutator should have squared norm exactly 4 * (6 / N - 9 / N^2), because \"the matching upper bound needs the full spectral computation of the commutator on the block of the empty database\". This filing supplies that upper bound, hence the equality. For every finite abelian Y with |Y| = N >= 2, every subsingleton query type X with a point x0, every y0 in Y and every character chi with chi y0 = -1, the label-controlled sign operator V of the label \"the cell x0 holds y0\" satisfies ‖V * truncatedOracle X Y 1 - truncatedOracle X Y 1 * V‖^2 = 24 / N - 36 / N^2 exactly. The proof adds three reusable pieces: (1) the phase cell is symmetric; (2) a sign flip at one index — for symmetric M and the sign vector that is -1 at p and 1 elsewhere, the matrix (sigma a - sigma b) * M a b has operator norm at most 2 * sqrt of the off-diagonal row mass of M at p, by Cauchy-Schwarz on the two halves of the image; (3) the exact off-diagonal row mass of the phase cell, (4 - 2 Re chi y0) / N - ‖N^-1 (1 - 2 chi y0)‖^2, which is maximized over all characters exactly at chi y0 = -1, with value 6 / N - 9 / N^2. Blocking the commutator over the query register and conjugating back through the query Fourier transform turns the per-block bound into the operator bound, which meets the upstream column lower bound.",
+  "novelty": "The upstream module states the gap itself: its Optimality section says the equalities \"I = 1 / N\" and \"‖[V, O^(1)]‖^2 = 4 (6 / N - 9 / N^2)\" are not formalized, and explains why the hard half is the upper bound. Upstream formalizes the lower bound (one column of the commutator, le_l2_opNorm_commutator_truncatedOracle_sq) and the inequality side of every constant (8, 6, 24), but nothing that bounds the commutator from above by its column. Credited work on this oracle settles pinching and commutator constants as inequalities and their optimality by counterexample; none computes the commutator exactly on a sector.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.CommutatorSharp Optimality section and le_l2_opNorm_commutator_truncatedOracle_sq at 27feb655",
+      "relationship": "The target and its lower bound: upstream proves the column lower bound and declares the matching upper bound unformalized. This filing proves it."
+    },
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.CommutatorSharp sum_norm_phaseCell_sub_sq and CommutatorBound l2_opNorm_le_of_queryBlock, truncatedPhaseOracle_apply_update_of_size_lt at 27feb655",
+      "relationship": "Inputs: the row identity of the phase cell and the block reduction. Neither bounds a commutator from above."
+    },
+    {
+      "reference": "Merged pq-theory claims: validity commutator constant 16 optimal (#3129), pinching constants 8 and 6 optimal (#1733, #2907), label-preserving approximation exact constant 6",
+      "relationship": "Credited neighbours: constants as inequalities plus optimality by counterexample, over general X and t. Disjoint from an exact operator norm on the one-point, one-query sector."
+    },
+    {
+      "reference": "A. Chiesa, Z. Di, Z. Hu, Y. Zheng, How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions, ePrint 2025/2166, Theorem 5.4 and Lemma 5.9",
+      "relationship": "The paper whose constant 80 the pinned constant 24 replaces; this filing pins down the exact value the optimality argument rests on."
+    }
+  ],
+  "research_direction": "T1 compressed-oracle commutator bounds over pinned VCVio: exact commutator norms on the one-point, one-query sector",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalized over VCVio@27feb655 (the policy pin; every dependency revision and the Compressed sources are identical at the build root used). Found by scanning the pinned Quantum modules for explicitly unformalized claims. Screened on 2026-12-24 against the research head: no filing in research/ mentions this equality or the quantities 24 - 36 / N and 6 / N - 9 / N^2, and the filings citing the same upstream lemmas settle pinching constants, recording transitions and cell spectra."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-exact-commutator-norm-one-cell.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-exact-commutator-norm-one-cell.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The sign-flip operator-norm lemma, the symmetry of the phase cell, the exact off-diagonal row mass and its maximizing character, the block reduction of the commutator on the one-point sector, and the resulting exact commutator norm."
+  },
+  "limitations": "One sector only: X a subsingleton and query bound 1, where every database holds at most one entry. It does not give the exact commutator norm for larger X or t, nor an exact pinching constant. The companion equality that the upstream Optimality section also leaves unformalized, I = 1 / N for the same label, is not proved here, so the exact ratio 24 - 36 / N follows only once that classical instability is computed. Optimality of the constant 24, which upstream already formalizes, does not depend on either equality."
+}
