@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact CheckIO consistency frontier for pinned VCVio query logs",
+  "research_direction": "T1 reusable oracle library: exact consistency/realizability frontier of VCVio QueryLog CheckIO checks",
+  "claim": "For the pinned VCVio query-log checks on a function oracle X ->o Y, for every log: QueryLog.Consistent holds iff some single answer function H agrees with every logged entry; acceptance by any partial table (QueryLog.agreesWith cache log = true) implies consistency and depends only on the table's values at logged queries; consistency of a concatenation is exactly consistency of both parts plus cross-agreement on shared queries; and the frontier is sharp: two entries with the same query and different answers are inconsistent and rejected by every partial table.",
+  "novelty": "No credited pq-theory record or open/merged pq-theory PR characterizes QueryLog.Consistent: GitHub searches in MuncleUscles/pq-theory on 2026-12-24 and rechecked 2026-12-25 for QueryLogCheck, QueryLog.Consistent and QueryLog return zero results; agreesWith hits only PR #3452 and its predecessor #3421 (both closed, salted Merkle checkOn acceptance, different core), both disclosed in prior_art. Upstream QueryLogCheck.lean proves dedup invariance and the fixed-function recheck characterization, but no consistency-realizability equivalence, no agreesWith-implies-consistent, no concatenation characterization and no two-entry sharpness. This adds that frontier for the reusable T1 oracle library (the CheckIO checks of ePrint 2025/2166).",
+  "limitations": "This is a handler/check-level exact frontier for function-oracle logs, not a probability bound: it does not bound recheck acceptance probabilities under random oracles, compressed-oracle databases, or any scheme's security, and realizability is by an arbitrary answer function, with no efficiency or query-complexity content.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/QueryLogCheck.lean (pinned baseline, VCVio@27feb655)",
+      "relationship": "Defines QueryLog.Consistent, QueryLog.agreesWith and QueryLog.recheck and proves consistent_nil/singleton, agreesWith_eq_true_iff, dedup invariance and evalWithAnswerFn_recheck. It states no consistency-realizability equivalence, no agreesWith-implies-consistent, no concatenation characterization and no sharpness; that frontier is what this submission adds."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3452 and #3421 (both closed): exact salted Merkle checkOn acceptance frontier",
+      "relationship": "Different core object (the only agreesWith hits): Merkle checkOn acceptance using leaf-log checks. This submission characterizes QueryLog.Consistent/agreesWith themselves for function-oracle logs; no Merkle, salt or leaf content."
+    },
+    {
+      "reference": "research/submissions/t1-vcvio-observation-trace-exact-frontier.json (pq-theory PR #3478, merit-rejected 0 pts 2026-12-25, no retry)",
+      "relationship": "Different core object and form, disclosed as the just-rejected predecessor in this slot: ObservationOracle runObs/eraseObs event-trace frontier (Lean passed, Studio merit/novelty reject). No observation events or traces here; entries are query-answer pairs checked for consistency, a different pinned core (QueryLogCheck)."
+    },
+    {
+      "reference": "research/submissions/t1-vcvio-weightedcap-minimal-budget-exact-frontier.json (pq-theory PR #3081, merit-rejected 2026-12-24)",
+      "relationship": "Different core object and form, disclosed as a recent merit-rejected neighbour: weighted query-budget cap. No budget or stopping content here."
+    },
+    {
+      "reference": "research/submissions/t1-vcvio-programming-oracle-bad-flag-exact-frontier.json (pq-theory, credited)",
+      "relationship": "Different family: programming-oracle bad-flag frontier. No programming, cache-flag or bad-event content here."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-querylog-checkio-consistency-exact-frontier.json",
+    "reproduce": "Locally lean --trust=0 (Lean 4.36.0) against the pinned baseline VCVio@27feb655 on the artifact source with imports [VCVio.OracleComp.QueryTracking.QueryLogCheck] exits 0; proof_gate_pinned PASS (see GATE.md in the staged directory for canonical/triviality/message bytes)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Selected the uncharacterized QueryLog CheckIO consistency frontier after dedup (GitHub PR and generic-title searches in MuncleUscles/pq-theory for QueryLogCheck/QueryLog.Consistent/QueryLog/agreesWith), stated consistency-realizability equivalence, table-acceptance implies consistency, concatenation characterization and two-entry sharpness, and proved it directly from the pinned definitions, referencing only pinned baseline declarations in the root statement.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xF889F289cC2C045eD67494D0A994641c820af381"
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "GitHub searches in MuncleUscles/pq-theory on 2026-12-24, rechecked 2026-12-25 before claiming, for QueryLogCheck, QueryLog.Consistent, QueryLog (all zero), agreesWith (only closed Merkle checkOn PRs #3452/#3421, different core), query log consistency (only closed #1425) and the exact slug (zero); verified QueryLogCheck definitions at the Wave 2 pin VCVio@27feb655 in the pinned tree.",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "title": "VCVio OracleComp QueryTracking QueryLogCheck (pinned baseline)",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/QueryLogCheck.lean",
+        "relationship": "Pinned definitions characterized by this submission (QueryLog.Consistent, QueryLog.agreesWith, QueryLog.recheck).",
+        "priority_evidence": "Definitions, dedup invariance and fixed-function recheck characterization present at the pinned Wave 2 VCVio commit with no accompanying consistency-realizability, table-acceptance, concatenation or sharpness frontier."
+      }
+    ]
+  }
+}
