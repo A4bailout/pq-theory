@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: KKH26 useful-family packing frontier - distinct members meet in at most khat-c-1 points, family packing-capped, collapse at c=khat (formal)",
+  "claim": "For a pinned ArkLib (H,khat,c)-useful family S (CodingTheory.AdditiveSetListDecoding.IsUsefulFamilyWith: khat-subsets of H sharing their first c elementary symmetric sums, the template behind the KKH26 beyond-Johnson list-size and correlated-agreement lower bounds), over any field: (1) distinct members meet in at most khat-c-1 points; (2) if c<khat then |S| * C(khat,khat-c) <= C(|H|,khat-c), so the list lower bound |S| obtainable from the template is packing-capped; (3) if khat<=c then |S|<=1, so the template produces no list once the number of fixed symmetric sums reaches the subset size. All parameters H/khat/c/lam general.",
+  "novelty": "First upper frontier for the pinned KKH26 useful-family template: upstream proves only lower bounds from a useful family (list >= |S|, eps_ca >= |Lambda_S|/|F|); the size of a useful family itself, the pairwise intersection cap khat-c-1, the packing cap on |S|, and the exact collapse threshold c=khat were unrecorded. This bounds how far the KKH26 failure-of-proximity-gaps construction can be pushed at radius 1-khat/h as c grows, coupling list size, subset size khat, symmetric-sum order c and ambient size |H| in one exact frontier.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ListDecodability/Bounds/KKH26.lean (IsUsefulFamilyWith, vanishing_decomposition, usefulFamily_list_lower_bound, sumSet_card_div_le_epsCa)",
+      "relationship": "Pinned definition and lower-bound template; no intersection, packing, or collapse upper bound there. This result is the dual ceiling, proved from the pinned Vieta decomposition."
+    },
+    {
+      "reference": "pq-theory credited slugs and PR search 2026-12-24 (IsUsefulFamily total 0, useful family total 0, KKH26 only closed #2080 Dias da Silva-Hamidoune bad-seed floor, different object; esymm slug only monomial-curve MCA seed)",
+      "relationship": "No prior useful-family result on the track; nearest packing slugs are RS list-recovery/heterogeneous packing on different objects, not the KKH26 symmetric-sum family."
+    },
+    {
+      "reference": "KKH26 Krachun-Kazanin-Haboeck, Failure of proximity gaps close to capacity (ePrint 2026/782), via pinned ArkLib module header",
+      "relationship": "Source of the useful-family construction; the packing ceiling and c=khat collapse are not stated in the pinned formalization."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps beyond Johnson: exact ceiling of the KKH26 useful-family lower-bound template.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Dedup 2026-12-24: credited slugs 785 useful/kkh 0, bricks usefulfamily/kkh26/esymm 0, GitHub PR searches IsUsefulFamily/useful family/theorem name total 0 (open+merged+closed), KKH26 only closed #2080 different object. Selected after #3151 merit rejection as a non-equality-rigidity fresh family; proof compiled assembled --trust=0, axioms propext/Classical.choice/Quot.sound (gate values in state file)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kkh26-useful-family-packing-frontier.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 --trust=0 against ArkLib@08dd9464 imports ArkLib.Data.CodingTheory.ListDecodability.Bounds.KKH26 + Mathlib.Tactic; axioms propext/Classical.choice/Quot.sound. Then pnp check on the submission record with the pq-theory .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the KKH26 useful-family packing frontier after four-gate dedup, proved the intersection cap, packing cap and c=khat collapse in Lean under the pinned toolchain."
+  },
+  "limitations": "Bounds the useful-family template itself, not RS list size directly: a code could have large lists by other constructions. Packing cap is the standard subset-packing bound and is not claimed attained for general c; collapse threshold c=khat is exact. Field and H/khat/c/lam are general; no smooth-domain or radius hypothesis is needed for the ceiling."
+}
