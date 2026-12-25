@@ -1,0 +1,107 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: large-alphabet barrier (ABF26 Thm 3.10, AGL23) for arbitrary codes with rate >= rho; over symbols F^s it bounds |F|^s, and |F| is not forced",
+  "claim": "Theorem LargeAlphabetArbitrary.result (ArkLib@08dd9464; no dependency; pinned definitions only). Fix l >= 2 and 0 < rho < 1; r(eta) = l/(l+1) * (1 - rho - eta); Lambda = ArkLib's Code.Lambda.\nPart A. There are alpha > 0 and n0, depending on l and rho only, such that for every eta > 0 and n >= max(n0, 1/eta):\n(1) every subset C of A^n, A finite with at least 2 symbols, with |A|^(rho n) <= |C| and Lambda C r(eta) <= l has |A| >= 2^(alpha/eta). No linearity, no field; rate at least rho.\n(2) every C : Submodule F (iota -> Fin s -> F), F a finite field, with rho <= LinearCode.alphabetRate C and Lambda C r(eta) <= l has |F|^s >= 2^(alpha/eta). The pinned folded Reed-Solomon and multiplicity codes (frsCode, umCode) are submodules of this shape.\n(3) for C as in (1) and m >= 1: Lambda (C ^⋈ Fin m) r(eta) <= l gives |A|^m >= 2^(alpha/eta).\n(4) for C as in (1), n >= n0 and every real c: Lambda C r(c/n) <= l gives |A| >= 2^(alpha n / max(c,1)).\nPart B. For every beta > 0 and N there are a prime p, n >= N, k, s, an embedding domain : Fin n -> ZMod p and eta with 0 < eta < beta and 1/eta <= n such that C = ReedSolomon.Multiplicity.umCode domain k s has rho <= LinearCode.alphabetRate C, Lambda C r(eta) <= l and p < 2^(beta/eta). These are the hypotheses of (2) when N >= n0, so that code has p^s >= 2^(alpha/eta) and p < 2^(beta/eta): the exponent s in (2) cannot be dropped, whatever constant replaces alpha.\nMeaning. [ABF26] Theorem 3.10, after [AGL23]: list size l within eta of the generalized Singleton radius costs an alphabet exponential in 1/eta. Pinned ArkLib proves it (large_alphabet_lambda_lower) for a linear code over a field F of dimension exactly rho n, concluding |F| >= 2^(alpha/eta). (1) is the arbitrary-code form; the rate inequality removes the emptiness at irrational rho. (2) and (3) read it on codes whose alphabet is not a field. Part B: for such codes the barrier is on the alphabet F^s, not on F; the pinned conclusion, read on F, fails for every constant.\nProof. (1) is the pinned proof of large_alphabet_lambda_lower: its chain (local_neighborhood_bound, greedy_separated_extraction, robust_minimum_distance_barrier) is already stated for subsets of A^n, and linearity is used once, to count codewords; the size hypothesis takes that place. (2): |C| = |F|^finrank and |F^s| = |F|^s. (3): |C ^⋈ Fin m| = |C|^m. (4): eta = max(c,1)/n and Lambda_mono. B: pinned subspaceDesign_lambda_le ([CZ25] Theorem B.5) with isSubspaceDesign_umCode_sub_one gives Lambda <= l at radius l/(l+1) * (1 - k/(n(s-l+1))) for umCode on the points 0..n-1 of ZMod p when n, k <= p; its rate is k/(s n) by pinned dim_umCode. Take a large prime p (Euclid), t = floor(log2 p), s = l + ceil(l(t+1)/beta), n = max(N, ceil(s/rho)), k = ceil(rho s n), eta = k/(n(s-l+1)) - rho. Then rho(l-1)/(s-l+1) <= eta <= l/(s-l+1) < beta/(t+1), so 1/eta <= n, eta < beta and p < 2^(t+1) < 2^(beta/eta); s n grows quadratically in t, so s n < 2^t <= p for large p.",
+  "novelty": "Pinned ArkLib names the gap in three places. The docstring of large_alphabet_lambda_lower: '[ABF26] states this for an arbitrary code C : Sigma^k -> Sigma^n, and dropping linearity is precisely [AGL23]'s headline advance over [BDG24]; the theorem below is the linear-over-a-field case, so it does not capture the cited result in full'. docs/kb/papers/ABF26.md, fidelity gaps (ii) the arbitrary code and (iii) the rate 'pinned by equality, hence vacuous at irrational rho'. docs/kb/papers/AGL23.md, 'Open Formalization Gaps': 'The alphabet-generic, non-linear strengthening.' A(1) closes these. Size of that step: the pinned support lemmas were already stated for subsets of A^n, so A(1) re-runs the pinned top-level argument (about 100 lines) with the counting step replaced; a generalization, not a new method. New beyond it: (2) and (3), which the pinned theorem cannot state because it takes Submodule F (iota -> F), while frsCode and umCode have symbols in F^s and C ^⋈ kappa in A^kappa; and Part B (about 280 lines, our parameter family on top of the pinned [CZ25] bound), which shows that the alphabet-generic form is needed and not a formality: for codes linear over F with symbols in F^s the pinned conclusion on |F| is false for every constant, by multiplicity codes over prime fields, and the true statement is on |F|^s. That folded codes reach these radii over small fields is well known; new is the checked two-sided statement in the track's pinned terms. Not done: explicit alpha and n0 (a further gap in AGL23.md). Searched 25 Dec 2026: titles of the 2,657 ledger entries, the jury reports, the 865 merged records, the record file names of every PR up to #3675 and the record text of PRs #3300 to #3675, for large_alphabet, AGL23, BDG24, 'large alphabet', 'alphabet size', 'Theorem 3.10'. Near: #3329 (rejected) and open #3215 (constants inside the pinned chain), #3351 (no verdict; alphabet floor at the capacity radius), #2630 (credited; a size bound, not an alphabet bound).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/LargeAlphabet.lean",
+      "relationship": "Pinned large_alphabet_lambda_lower and large_alphabet_card_ge_exp_of_inv_length: the barrier for a linear code over a field of dimension exactly rho n. Part A(1) and (4) are these two theorems for arbitrary codes over arbitrary finite alphabets with rate at least rho; the proof of A(1) follows the pinned proof except for the counting step. The support files under LargeAlphabet/ are used unchanged."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/docs/kb/papers/AGL23.md",
+      "relationship": "Pinned note on [AGL23]: 'ArkLib restricts to linear codes over a field, which drops precisely this paper's headline advance over [BDG24]'; under Open Formalization Gaps, 'The alphabet-generic, non-linear strengthening'. docs/kb/papers/ABF26.md lists the same as fidelity gaps (ii) and (iii). Part A(1) is that strengthening. The note says a rate band is licensed by the source's technique 'but not by its printed statement'; A(1) takes the one-sided form, rate at least rho. Its second gap, explicit alpha and n0, is not addressed."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2308.13424",
+      "relationship": "Alrabiah, Guruswami, Li, AG codes have no list-decoding friends: approaching the generalized Singleton bound requires exponential alphabets. Theorem 1.1 is the source of the barrier for codes that need not be linear. Not read here; its statement is taken from the pinned ArkLib note and docstring, and the proof used is ArkLib's formalization."
+    },
+    {
+      "reference": "https://proximityprize.org/",
+      "relationship": "Arnon, Boneh, Fenzi, Open Problems in List Decoding and Correlated Agreement (manuscript). Theorem 3.10 states the barrier for an arbitrary code C : Sigma^k -> Sigma^n; the pinned notes record an eta = Theta(1/n) corollary. A(1) and A(4) are these two statements. Read only through pinned ArkLib's notes."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean",
+      "relationship": "Pinned subspaceDesign_lambda_le ([CZ25] Theorem B.5: a subspace-design code has list size at most L at radius L/(L+1) * (1 - sR/(s-L+1))), with isSubspaceDesign_umCode_sub_one and dim_umCode. Used unchanged in Part B: they give the list bound for the multiplicity codes of the family. The family, its parameters and the comparison of p with 2^(beta/eta) are ours."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3329",
+      "relationship": "Rejected, another author: the pinned large-alphabet chain holds from half the coordinates. It changes a constant inside the pinned linear-code chain; the jury found that the existential length threshold absorbs it. It does not treat arbitrary codes, other alphabets or the field of linearity. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3351",
+      "relationship": "Another author, no verdict on 25 Dec 2026: random linear list decoding under puncturing; its converse says that long arbitrary codes with lists up to 2^(cn) at the capacity radius 1-R-eps need eps log2 q bounded below, by a volume argument. The barrier here is at the radius l/(l+1) * (1-rho-eta) with list size l, and Part B has no counterpart there. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2630",
+      "relationship": "Credited, another author: the generalized Singleton size bound |C| <= l q^(n-e-floor(e/l)) for arbitrary codes, the alphabet-generic half that the pinned Bounds/Linear.lean docstring names as missing. A size bound at a given alphabet; the result here bounds the alphabet of codes that come within eta of that radius. Same genre (dropping linearity from a pinned bound), different theorem. Not used."
+    }
+  ],
+  "research_direction": "Summit T5: list sizes at the generalized Singleton radius: the large-alphabet barrier for arbitrary codes and for folded alphabets F^s",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/LargeAlphabet.lean",
+        "title": "ArkLib, ListDecodability/Bounds/LargeAlphabet.lean: large_alphabet_lambda_lower",
+        "authors": [
+          "Alexander Hicks (file header)",
+          "ArkLib contributors"
+        ],
+        "relationship": "The pinned theorem this record extends and the proof it follows. Ours: the observation that linearity enters only through the count of codewords, the statement for arbitrary codes with a rate inequality, the readings on F^s and on interleavings, and Part B.",
+        "priority_evidence": "Present at the pinned commit 08dd9464aa25b80202f3877103676d59f24aa013 of Verified-zkEVM/ArkLib; its docstring and docs/kb/papers/AGL23.md record the arbitrary-code case as open at that commit."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2308.13424",
+        "title": "AG codes have no list-decoding friends: approaching the generalized Singleton bound requires exponential alphabets",
+        "authors": [
+          "Omar Alrabiah",
+          "Venkatesan Guruswami",
+          "Ray Li"
+        ],
+        "relationship": "Source of the barrier for arbitrary (non-linear) codes, Theorem 1.1. The mathematics of A(1) is theirs, in ArkLib's formalization.",
+        "priority_evidence": "arXiv:2308.13424, 2023, key AGL23 of the pinned ArkLib bibliography (blueprint/src/references.bib)."
+      },
+      {
+        "reference": "https://proximityprize.org/",
+        "title": "Open Problems in List Decoding and Correlated Agreement",
+        "authors": [
+          "Gal Arnon",
+          "Dan Boneh",
+          "Giacomo Fenzi"
+        ],
+        "relationship": "Theorem 3.10 is the statement formalized in A(1); the paper is the catalogue the pinned ArkLib layer follows.",
+        "priority_evidence": "Manuscript of 2026 accompanying the Ethereum Foundation Proximity Prize, key ABF26 of the pinned ArkLib bibliography."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2408.15925",
+        "title": "Explicit folded Reed-Solomon and multiplicity codes achieve relaxed generalized Singleton bounds",
+        "authors": [
+          "Yeyuan Chen",
+          "Zihan Zhang"
+        ],
+        "relationship": "Theorem B.5, in pinned ArkLib's formalization, is the list bound behind Part B. The choice of the family and the conclusion about the field size are ours.",
+        "priority_evidence": "STOC 2025, key CZ25 of the pinned ArkLib bibliography; arXiv:2408.15925."
+      }
+    ],
+    "discovery_basis": "Found on 25 Dec 2026 by reading the 'Open Formalization Gaps' sections of pinned ArkLib's paper notes (docs/kb/papers) against the ledger. The pinned proof of large_alphabet_lambda_lower was read; a search of its support files showed that Submodule and finrank occur only in the top-level file, in the one step that counts codewords. Part B came from comparing the barrier with the pinned list bounds for multiplicity codes: those reach slack about rho(l-1)/(s-l+1) over fields only a little larger than s n, which no bound on |F| alone allows. The parameters were worked out by hand; no numeric experiment was run."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-large-alphabet-barrier-arbitrary-codes-field-not-forced.json",
+    "reproduce": "Run pnp check research/submissions/t5-large-alphabet-barrier-arbitrary-codes-field-not-forced.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: LargeAlphabetArbitrary.result. A run of scripts/verify_full_lean.py in the official image (pnp 6e34c177, open-math-pq-theory-v7@sha256:f6831fe2, policy 35337bf5, intake probe on) on 25 Dec 2026 passes all six checkers with axioms propext, Classical.choice, Quot.sound, no sorry and no definition of its own in the statement (28,398 bytes); probe: 2 parts, 0 fallen."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the barrier and its proof for arbitrary codes (Alrabiah, Guruswami, Li), its formal proof for linear codes and the whole support chain (ArkLib@08dd9464, which already states that chain for subsets of A^n), the list bound for subspace-design codes (Chen, Zhang; ArkLib), and all definitions. Ours: the formal statement for arbitrary codes with a rate inequality, proved by re-running the pinned top-level argument with the counting step replaced; its readings on codes linear over F with symbols in F^s and on interleavings; and Part B: the family of multiplicity codes over prime fields, its parameters, and the proof that the field size stays below 2^(beta/eta). Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "alpha and n0 are existential, as in pinned ArkLib (they come from robust_minimum_distance_barrier), so no concrete parameter set is excluded by Part A. A(1) is a generalization proved by the pinned argument, not a new proof; its new content is the statement and the check that linearity is not needed. List sizes l >= 2 only, and the length condition n >= 1/eta is a hypothesis as in the pinned theorem; neither is shown necessary. (2)-(4) are corollaries of (1); (2) and (3) go through cardinalities. No separate clause is stated for frsCode or umCode: (2) applies to them through the pinned rate lemmas (alphabetRate_frsCode, dim_umCode). (3) says nothing about correlated agreement. Part B shows only that |F| is not forced. It does not show that |F|^s >= 2^(alpha/eta) is tight: in the family s is about l(t+1)/beta and 1/eta is of order t, so s log2 p is of order t^2, a factor about log p above the lower bound. Part B uses multiplicity codes over prime fields on the points 0..n-1; the same for folded Reed-Solomon codes is expected but not proved here. Its prime is not explicit (Euclid, and a threshold from the limit n^2/2^n -> 0). Part B does not contradict the pinned theorem, which is the case s = 1. For beta > 1 - rho the witness may have a negative radius; take beta <= 1 - rho."
+}
