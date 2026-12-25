@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: two-insertion plus e-substitution Reed-Solomon list bound (n/ceil(s/2)+1)^2 via L1 separation of deletion representatives (formal)",
+  "claim": "SELECTED THEOREM `TwoInsRs.result`. Differentiator first: merged #2771 prices s>=2 insertions plus e substitutions only in the threshold regime, cap s+1 when (s+1)D > s n (D = n-k+1-2e), and states verbatim as a limitation: \"Only the threshold regime (s+1) D > s n is priced: below it the packing number exceeds s + 1 (e.g. s = 2, n = 8, D = 5 gives 4 pairwise separated staircases) and no general list cap is proved there; small-case packing numbers have no simple closed form.\" For two insertions that threshold is 3D > 2n with cap 3; below it, #2771 proves no general list cap. This closes exactly that below-threshold gap at two insertions, for every D > 0: writing s for D (n + 1 = k + 2e + s, 0 < s), for any field F, evaluation embedding dom : Fin n -> F and received word y : Nat -> F, the codewords c in the pinned ArkLib ReedSolomon.code dom k explaining y after deleting two positions -- equivalently, for some thresholds a <= b <= n, c agrees with i |-> y (i + [a<=i] + [b<=i]) outside at most e coordinates -- inject into Fin ((n / ((s+1)/2) + 1)^2); hence at most (floor(n/ceil(s/2))+1)^2 such codewords exist, with no threshold hypothesis. Mechanism, not #2771's staircase packing: (i) L1 separation law -- deletion representatives (a,b), (a',b') of two distinct listed codewords satisfy |a-a'| + |b-b'| >= s, because the alignments coincide outside the two threshold intervals, so the codewords agree in at least n - (|a-a'|+|b-b'|) - 2e positions while distinct degree-<k codewords agree in at most k-1 (polynomial root bound); (ii) grid packing with cell size u = ceil(s/2): representatives in one cell (a/u, b/u) have |a-a'|+|b-b'| <= 2u-2 < s, so distinct listed codewords land in distinct cells. Root statement is baseline-only over ArkLib ReedSolomon.code dom k with the channel inlined. The channel is genuinely two-dimensional: at k=2, e=0 the word y j = j is explained by three lines i, i+1, i+2 (representatives (n,n), (0,n), (0,0)) where one insertion admits only two (Python classification, n>=4). Audit criterion: every listed codeword injects as stated for all parameters with s > 0, including below the #2771 threshold 3s > 2n.",
+  "novelty": "Rechecked live 2026-12-23 in pq-theory: all 459 open PRs (base research) scanned by title contain no insertion item (sole staircase hit #3068 is ArkLib staircaseCount dimension counting, a different object); recent closed insertion hits are only merged #2771. The merged research tree has no two-insertion slug (t5-rs-two-insertion-substitution-list-frontier absent). Nearest neighbours disclosed: merged #2357 (one-insertion frontier), merged #2570 (one-insertion sharpness), merged #2771 (s>=2 insertions, threshold regime only; its verbatim below-threshold limitation is the gap closed here), merged #2964 (one-deletion frontier). No general below-threshold two-insertion list cap was found open or merged.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2771",
+      "relationship": "Merged s>=2 insertions plus e substitutions list cap s+1 in the threshold regime (s+1)D > s n only, via staircase packing, sharp there. Its limitations state verbatim: 'Only the threshold regime (s+1) D > s n is priced: below it the packing number exceeds s + 1 (e.g. s = 2, n = 8, D = 5 gives 4 pairwise separated staircases) and no general list cap is proved there; small-case packing numbers have no simple closed form.' This closes the stated below-threshold gap at two insertions (threshold 3D > 2n) with a general cap (floor(n/ceil(D/2))+1)^2 for all D > 0, via L1 separation of two-threshold deletion representatives plus grid packing -- a different mechanism from staircase packing; the threshold cap s+1 is not reproved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2357",
+      "relationship": "Merged exact one-insertion plus e-substitution list frontier floor(n/(n-k+1-2e))+1 over ArkLib ReedSolomon.code, credited 1200 points, via one-dimensional separation q-p >= s. Its limitations state verbatim 'One insertion only, with e substitutions and 2e<n-k+1; multiple insertions, deletions combined with substitutions, and sharpness for general k,e beyond the k=2,e=0 extremal lines (small-field probes attain the cap but no general extremal family is formalized) remain open.' The multiple-insertion part was since priced in the threshold regime by #2771; this supplies the general below-threshold cap at two insertions. The one-insertion frontier is not reproved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2570",
+      "relationship": "Merged one-insertion sharpness: cap n/(n+1-k)+1 attained for every k>=2 at e=0, fails at k=1. Different channel (one insertion, extremal families); no two-insertion bound and no below-threshold cap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2964",
+      "relationship": "Merged one-deletion plus e-substitution list frontier (separation n-k-2e, cap (n-1)/(n-k-2e)+1, attained at e=0), closing the deletion side of #2357's limitation. Deletion channel, not insertions; no two-insertion or below-threshold insertion cap."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: list-decoding frontiers under insertion/deletion channels beyond one insertion.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2771",
+        "title": "Summit T5: Reed-Solomon list under s >= 2 insertions plus e substitutions is at most s+1 when (s+1)D > sn, attained; staircase threshold exact (formal)",
+        "priority_evidence": "Merged #2771 limitations state verbatim: \"Only the threshold regime (s+1) D > s n is priced: below it the packing number exceeds s + 1 (e.g. s = 2, n = 8, D = 5 gives 4 pairwise separated staircases) and no general list cap is proved there; small-case packing numbers have no simple closed form.\"",
+        "relationship": "This closes the stated below-threshold gap at two insertions: general list cap (floor(n/ceil(s/2))+1)^2 for all s = n-k+1-2e > 0 (no 3s > 2n hypothesis), via L1 separation |a-a'|+|b-b'| >= s of two-threshold deletion representatives plus grid packing at cell size ceil(s/2), not staircase packing.",
+        "authors": [
+          "filipmm"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2357",
+        "title": "Summit T5: Reed-Solomon one-insertion plus e-substitution list frontier exact, separation n-k+1-2e, cap floor(n/(n-k+1-2e))+1 sharp (formal)",
+        "priority_evidence": "Merged #2357 limitations state verbatim: \"One insertion only, with e substitutions and 2e<n-k+1; multiple insertions, deletions combined with substitutions, and sharpness for general k,e beyond the k=2,e=0 extremal lines (small-field probes attain the cap but no general extremal family is formalized) remain open.\"",
+        "relationship": "Parent one-insertion frontier (credited 1200); its multiple-insertion limitation was priced in the threshold regime by merged #2771, leaving the below-threshold general cap proved here at two insertions.",
+        "authors": [
+          "tanyinan66"
+        ]
+      }
+    ],
+    "discovery_basis": "Built 2026-12-20 from merged #2357's multiple-insertion limitation; prose rewritten 2026-12-23 to merged #2771's verbatim below-threshold limitation after #2771 (threshold regime, merged 2026-12-20) and #2964 (deletion side, merged 2026-12-21) closed the other parts, with #2570 one-insertion sharpness also merged. Named mechanism: two-threshold alignment, L1 separation law over the two threshold intervals, grid packing at cell size ceil(s/2) -- not staircase packing (#2771) and not a parameter installment of #2357, whose representatives are one-dimensional with a linear cap where two insertions force quadratic packing. Novelty rechecked live 2026-12-23: 459 open titles, no insertion item; slug absent from research tree. Python: 11149 checks FAILS 0 (separation, grid injectivity, list bound over GF(5)/GF(7) small parameters, three-line classification at k=2,e=0 for n>=4)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-two-insertion-substitution-list-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-two-insertion-substitution-list-frontier.json for static diagnostics; hosted Lean verification of TwoInsRs.result. Python model check: 11149 checks FAILS 0 (see provenance). Lean 4.36.0 clean with -DwarningAsError=true against the real pinned ArkLib.Data.CodingTheory.ReedSolomon module chain (ArkLib@08dd9464 + CompPoly@ab99722d, 27 modules compiled locally from byte-identical pinned sources), zero sorry, axioms [propext, Classical.choice, Quot.sound], no import/macro/syntax lines in source; constant audit over all 13 bundle declarations: external=288, std=[], bad=[], outsideBaseline=[]; triviality probe: the single root conjunct held against rfl/simp_all[defs]/decide/omega/grind[defs]/aesop at 400k heartbeats (fallen 0/6)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): general below-threshold two-insertion plus e-substitution Reed-Solomon list bound via L1 separation and grid packing, closing the verbatim below-threshold limitation of merged #2771 (neighbours #2357/#2570/#2964 disclosed)."
+  },
+  "limitations": "Two insertions only; three or more insertions below threshold, deletions combined with substitutions, and a sharp cap remain open: the grid bound (floor(n/ceil(s/2))+1)^2 is a general packing cap, not claimed exact, and in the threshold regime 3s > 2n merged #2771's cap 3 is stronger. The separation threshold s itself is the exact one-insertion quantity. Regime s = n-k+1-2e > 0; general-k,e sharpness open. Novelty is live title/tree search rechecked 2026-12-23, not a full-text search of every open PR body."
+}
