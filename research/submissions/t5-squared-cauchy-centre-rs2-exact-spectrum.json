@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: squared-Cauchy centre x^2/(x^2+1) vs RS(n,2) exact agreement spectrum, all characteristics",
+  "claim": "For every finite field F with q=|F|, Contribution.result gives the complete agreement spectrum of the dimension-2 Reed-Solomon code RS(n,2) of affine lines u+v*x on the domain D={x : x^2+1 != 0} of size n, against the squared-Cauchy centre x |-> x^2/(x^2+1), with no characteristic or field-size restriction. With b=#{a in D : 2*a != 0} and c=#{a in D : 3*a^2=1}, every line agrees with the centre in at most 3 positions, and the numbers N3,N2,N1,N0 of lines at agreements 3,2,1,0 satisfy exactly 6*N3+3*b+n=n*n+2*c, 2*N2+2*c=3*b, 2*N1+n*n+3*b=2*n*q+n+2*c and 6*N0+6*n*q+2*n+2*c=6*q*q+2*n*n+3*b. The proof caps agreement by the cubic v*X^3+(u-1)*X^2+v*X+u and uses the first three factorial moments: three distinct centre points x,y,z are collinear exactly when x*y+x*z+y*z=1, the forced third point (1-x*y)/(x+y) always lies back in D since its denominator norm factors as (x^2+1)(y^2+1)/(x+y)^2, and the three pairwise disjoint degeneracy loci y=-x, 1-x^2-2*x*y=0 and 1-y^2-2*x*y=0 contribute exactly b, b-c and b-c ordered pairs.",
+  "novelty": "Summit T5 Reed-Solomon proximity: exact list sizes at every agreement level for a concrete centre against RS(n,2), rather than a generic bound. The quantitative obstacle is the top level, one past the dimension: the list is governed by collinear triples, and for this squared-Cauchy centre collinearity is x*y+x*z+y*z=1, the forced third point is (1-x*y)/(x+y), the antipodal locus y=-x has no forced point, and the tangent loci are governed by 3*a^2=1; the two corrections b and c propagate through all four levels, characteristic-free, with b=0 exactly in characteristic 2. Duplicate sweep 2026-12-25, all searches status 200 incomplete_results false: pq-theory search for the centre formula total 61 with no squared-Cauchy spectrum record, squared centre RS spectrum total 0, xy+xz+yz total 4 (Cauchy pole-spike #1602 and split-Cauchy #3045 nearest), Cauchy centre spectrum total 5. No open, closed or merged PR states this spectrum.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3541",
+      "relationship": "Golden-sine centre x/(x^2+x-1) vs RS(n,2) exact spectrum, merged. Different centre, collinearity x*y*z=-(x+y+z)-1, correction 3*b+2*c from a^2=-1 and a^3+3*a+1=0. Here numerator x^2, denominator x^2+1, collinearity x*y+x*z+y*z=1, corrections b=#{2*a!=0} and c=#{3*a^2=1}."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1602",
+      "relationship": "Cauchy pole-spike centre 1/(x^2+1) with value 0 at poles, characteristic not 2 with i in F, agreement-4 frontier only, closed unmerged. Here the domain excludes poles, the centre is x^2/(x^2+1), every characteristic is included, and the full four-level spectrum is counted."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3045",
+      "relationship": "Split-Cauchy centre 1/(x^2-1) vs RS(n,2) exact spectrum. Different denominator sign and numerator, different collinearity identity and degeneracy loci."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(n,2)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 instance on the domain {x : x^2+1 != 0} is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Centre-spectrum records on this track (golden-sine, cyclotomic, split-Cauchy centres) plus the squared-Cauchy collinearity identity: three distinct points of x^2/(x^2+1) are collinear exactly when x*y+x*z+y*z=1, and the forced third point (1-x*y)/(x+y) always lies back in the domain since its denominator norm factors as (x^2+1)(y^2+1)/(x+y)^2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-squared-cauchy-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend the artifact imports (Mathlib only, 8 imports), run lake env lean in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound. Canonical pp.all inlined root statement 23256 bytes, margin 9512 under 32768, no candidate-defined declarations in the root statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): chose the squared-Cauchy centre after duplicate sweep, derived the collinearity identity x*y+x*z+y*z=1, forced third point, antipodal and tangent degeneracy counts, formulated the four-level spectrum, proved and locally verified it with exact axioms."
+  },
+  "limitations": "The dimension is exactly 2 and the domain is exactly {x : x^2+1 != 0}; the spectrum is stated through n, b=#{a in D : 2*a != 0} and c=#{a in D : 3*a^2=1} rather than split by characteristic and splitting of x^2+1 and 3*x^2=1. This is an exact centre spectrum at agreement at most 3; it makes no Johnson-regime, capacity, or general list-decoding claim and does not treat higher dimensions."
+}
