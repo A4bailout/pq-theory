@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: AHIV22 Lemma 4.3 needs e < d/3 inside unique decoding - a far ternary [5,1,5] stack at e = 2 has every row-span word close; |F| > e is needed too",
+  "claim": "Theorem AHIV22Lemma43Necessity.result (Lean 4.36.0, pinned ArkLib@08dd9464, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations: LinearCode, WordStack, Matrix.rowSpan, Code.dist (‖·‖₀), Code.distFromCode (Δ₀), interleaving ⋈| and the interleaved code L^⋈κ. Target: ArkLib's AHIV22 Lemma 4.3, dist_interleaved_code_to_code_lb (ProximityGap/AHIV22Support.lean:226). For a linear code L over a finite field F, hF: |F| > e, he: e < ‖L‖₀/3 and hU: e < Δ₀(⋈|U, L^⋈κ) imply that some word of rowSpan U is more than e from L. The root has two conjuncts. Each negates a weakened form of the lemma, quantified over all finite fields F, index types ι and κ, linear codes L, stacks U and radii e. (1) The lemma is false when he is replaced by unique decoding, 2e < ‖L‖₀, with hF and hU kept. (2) It is false when hF is dropped, with he and hU kept. Counterexample for (1): F = ZMod 3, L = span{(1,1,1,1,1)} (‖L‖₀ = 5), e = 2, rows (0,0,0,1,1) and (0,1,2,0,0). Here |F| = 3 > 2, 2e = 4 < 5 and the interleaved distance is 3, but every row-span word is within 2 of L. Only he fails (2 < 5/3 is false). Counterexample for (2): F = ZMod 2, L = the repetition code of length 7 (he: 2 < 7/3), e = 2, rows (0,0,0,0,0,1,1) and (0,0,0,0,1,0,1). Why (1) works: for b ≠ 0, a·u + b·v = (0, b, 2b, a, a). Its first three entries run through all of F_3, so the constant a agrees in three places. For b = 0 the word is (0,0,0,a,a). The columns of U are (0,0), (0,1), (0,2), (1,0), (1,0), so a constant pair of rows matches at most two of them. Why (2) works: the row span is {0, u, v, u + v}, three weight-2 words with different supports, and a constant pair matches at most the four zero columns. The finite checks are kernel decide over ZMod 3 and ZMod 2. The distance facts are proved for every repetition code (‖span{1}‖₀ = n) and every two-row stack.",
+  "novelty": "First record on this pinned lemma: no pq-theory PR names Lemma 4.3 or dist_interleaved_code_to_code_lb (titles and bodies through #3826, 2026-12-26), and in ArkLib only the issue and PR that proved it (#226, #385) do. The headline is part (1): with |F| > e kept, the d/3 condition cannot be relaxed to the unique-decoding condition 2e < d. The proof uses d/3 to make nearest-codeword decoding additive. Part (1) shows the conclusion itself fails between d/3 and d/2, not just that proof. This is not the covering-radius pattern. The ternary repetition code of length 5 has covering radius 3 > e; for example (0,0,1,1,2) is at distance 3. So the row span is a thin subspace that avoids every far word. Credited #3586 (2) shows that row-span words alone cannot certify joint proximity for some codes, but its codes have minimum distance at most 2, so they violate both he and unique decoding. Credited #2688 (B) uses covering radius 1 at e = 2 > d/2. Credited #3291 (and the open #2092/#3665 family) show that inside unique decoding a line of a general linear code can have more than n close seeds without a joint fit, over large fields; that is a count of close seeds, not the deterministic Lemma 4.3 statement, which needs every word of the row span to be close. Part (1) is the row-span version: the whole span is close, with |F| > e. Ligero (CCS 2017, Sec. 4.1.1) states Lemma 4.3 with e < d/3. Part (1) is a small-field obstruction (q = 3 < n = 5) and says nothing about large fields. Part (2) gives a concrete instance of the hF example that ArkLib's docstring describes in prose (AHIV22Support.lean:223-225). It is included only so that both hypotheses are covered in one record.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/AHIV22Support.lean (dist_interleaved_code_to_code_lb, line 226; docstring lines 218-225)",
+      "relationship": "The pinned lemma whose hypotheses are shown necessary. Its docstring explains in prose why |F| > e is needed; part (2) is a concrete instance of that explanation. The docstring says nothing about whether e < d/3 is needed, which is what part (1) settles."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/AHIV22.lean (prob_of_bad_pts, AHIV22 Lemma 4.5, line 344)",
+      "relationship": "Consumer. The AHIV22 row-span proximity bound for Reed-Solomon codes calls Lemma 4.3. It derives hF from the evaluation embedding (line 357) and passes he through, so e < d/3 is its binding hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3586 (credited, misaka-eth): joint proximity has Helly number <= m*floor(delta n)+1 for every module code, attained",
+      "relationship": "Its part (2) shows that single row-span words do not certify joint proximity for some codes. Those codes have minimum distance at most 2, outside both he and unique decoding. Here d = 5 > 2e with |F| > e."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2547 (credited, misaka-eth): every linear code with d > e + 2j: more than (j+1)C(n,e-j)/C(e,j) close seeds on a line force correlated agreement",
+      "relationship": "The large-field side. For two-row stacks inside unique decoding, its bound gives the Lemma 4.3 conclusion once |F| exceeds the seed count (at e = 2, d >= 5: |F| > n). So inside unique decoding the field must grow with n, and part (1) shows that |F| > e is not enough."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2688 (credited, misaka-eth): affine-flat CA of every module code; Hamming code with line CA 0 and plane CA 1",
+      "relationship": "Covering-radius-1 witness at e = 2 > d/2, where every word is close. Part (1) has covering radius 3 > e and lies inside unique decoding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3787 (open, mahimkhan646495-star): AHIV22 Lemma 4.4 sharpness at e = d/3 on an RS[6,4] affine line",
+      "relationship": "Same ArkLib file, different lemma: Lemma 4.4 counts close points on an affine line (equality case e = d/3 for RS). This record concerns the deterministic row-span Lemma 4.3 and both of its hypotheses."
+    },
+    {
+      "reference": "S. Ames, C. Hazay, Y. Ishai, M. Venkitasubramaniam, Ligero: Lightweight Sublinear Arguments Without a Trusted Setup, CCS 2017 (Lemma 4.3, Sec. 4.1.1); journal version Des. Codes Cryptogr. 2023 (ePrint 2022/1608)",
+      "relationship": "Source of Lemma 4.3, stated there with e < d/3 and |F| >= e. No published counterexample to the deterministic Lemma 4.3 between d/3 and d/2 was found."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3291 (credited, brilliantnodes): DG25 Conjecture 4.3 is false: a linear [20,12,7] code over F_257 with 21 > n close seeds on a line at e = 3",
+      "relationship": "Inside unique decoding, a general linear code over a large field can have more than n close seeds on a line without a joint fit, refuting Diamond-Gruen's Conjecture 4.3 (eps = n). That is a seed count on one line, not every row-span word being close; it does not give a Lemma 4.3 counterexample. Part (1) is the row-span form over a small field."
+    }
+  ],
+  "research_direction": "Summit T5 proximity gaps, small-field finite counterexamples: hypotheses of the AHIV22 row-span lemma behind ArkLib's prob_of_bad_pts",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/AHIV22Support.lean",
+        "title": "AHIV22 support material: row-span bound (Lemma 4.3)",
+        "authors": [
+          "Katerina Hristova",
+          "František Silváši",
+          "Chung Thai Nguyen",
+          "Elias Judin"
+        ],
+        "relationship": "Pinned lemma whose two hypotheses are shown necessary.",
+        "priority_evidence": "ArkLib commit 08dd9464 pinned by the pq-theory Wave 2 policy; file identical inside the pinned v7 image."
+      },
+      {
+        "reference": "https://acmccs.github.io/papers/p2087-amesA.pdf",
+        "title": "Ligero: Lightweight Sublinear Arguments Without a Trusted Setup",
+        "authors": [
+          "Scott Ames",
+          "Carmit Hazay",
+          "Yuval Ishai",
+          "Muthuramakrishnan Venkitasubramaniam"
+        ],
+        "relationship": "Original Lemma 4.3 and the open question about e < d/2 (Sec. 4.1.1).",
+        "priority_evidence": "CCS 2017; journal version Des. Codes Cryptogr. 2023, ePrint 2022/1608."
+      }
+    ],
+    "discovery_basis": "Exhaustive search over two-row stacks for small repetition and Reed-Solomon codes. An independent Python check recomputes the row span, the distance to the code and the interleaved distance of both witnesses. The same search finds no two-row witness at e = 2 for the repetition code [5,1,5] over F5 or F7, or for RS[6,2] and RS[6,1] over F7."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ahiv22-lemma43-hypotheses-necessary.json",
+    "reproduce": "Run pnp check research/submissions/ahiv22-lemma43-hypotheses-necessary.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2, ArkLib@08dd9464). Selected theorem AHIV22Lemma43Necessity.result; axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the ternary unique-decoding witness by search, checked both witnesses in Python, and proved mem_rep, dist_rep, mem_rowSpan_two, rowSpan_close, interleaved_far, the four finite checks and AHIV22Lemma43Necessity.result against the pinned ArkLib definitions. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Two finite instances, not a family. Part (1) uses a small field (q = 3 < n = 5), and the code is a repetition code, not a Reed-Solomon code with q >= n. For Reed-Solomon codes, the setting of prob_of_bad_pts, the question whether e < d/3 can be relaxed inside unique decoding stays open. A search found no two-row RS witness at e = 2 for q <= 7, n <= 6. For two-row stacks the credited #2547 bound recovers the conclusion inside unique decoding once |F| exceeds its seed count, so a relaxation of he would need a stronger field-size hypothesis than |F| > e. That trade-off is not determined here. Part (2) gives a concrete instance of the hF example that ArkLib's docstring already describes, and it is not claimed as new mathematics. Nothing is claimed about mcaError, caError or list sizes. Only the hypotheses of this deterministic lemma are addressed."
+}
