@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact addressed Merkle collision-kernel dichotomy - a collision is returned iff equal recomputed roots and distinct openings (formal)",
+  "claim": "Exact dichotomy for the pinned VCVio addressed Merkle collision kernel AddressedMerkleTree.findCollisionAddressed (Summit T1 addressed Merkle binding / extraction): for every address-dependent node hash nh, leaf index idx, authentication paths p1 p2 and leaf values x y, (findCollisionAddressed nh idx p1 p2 x y).isSome if and only if (1) the two openings recompute the same addressed putative root, getPutativeRootAddressedWithHash nh idx x p1 = getPutativeRootAddressedWithHash nh idx y p2, and (2) the openings are distinct, (x, p1) != (y, p2). The kernel is therefore silent exactly when the recomputed roots differ or the openings are identical; no extra hypotheses beyond DecidableEq on the label type.",
+  "novelty": "Dedup 2026-12-24 fresh: GitHub PR search in pq-theory for findCollisionAddressed, getPutativeRootWithHash, generateProof and openingQueries all 0 hits (BatchProof 1 open hit #3140 is the batch query-count frontier, a different object); pnp bricks (749 indexed pq-theory bricks) symbol search for findCollisionAddressed/getPutativeRootAddressedWithHash/AddressedCollision all 0 matches; research-branch submission slugs (752) contain no findcollision/collision-kernel/addressed-collision slug. Upstream Addressed/Basic.lean proves soundness, ancestor locality, honest-pair orientation and the completeness direction (distinct openings with equal roots yield a collision, findCollisionAddressed_isSome_of_opening_ne), but not the exact iff: that a returned collision forces equal recomputed roots and distinct openings, i.e. silence in exactly the two complementary cases, is proved here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/Basic.lean",
+      "relationship": "Pinned upstream AddressedMerkleTree.findCollisionAddressed/getPutativeRootAddressedWithHash definitions anchored in the root statement (file verified byte-identical to the locally compiled copy); upstream proves findCollisionAddressed_sound, findCollisionAddressed_isAncestorOf, findCollisionAddressed_isSome_of_opening_ne and oriented binding, but no exact isSome iff / silence dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3140",
+      "relationship": "Open batch-opening query-count frontier for InductiveMerkleTree.BatchProof.queryCount; batch proof size accounting, not the single-opening addressed collision kernel dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2343",
+      "relationship": "Own earlier level-Merkle tweak-locality frontier over levelNodeHash/getPutativeRootLevel; level-separated hash locality, not the addressed collision kernel's exact success/silence characterization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3421",
+      "relationship": "Own salted Merkle checkOn acceptance frontier; salted verifier acceptance against a partial table, a different function and question from addressed collision extraction."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability: exact addressed Merkle binding collision-kernel frontier",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Dedup 2026-12-24 against pq-theory PR search (findCollisionAddressed/getPutativeRootWithHash/generateProof/openingQueries 0 hits), pnp bricks (749 indexed, findCollisionAddressed/getPutativeRootAddressedWithHash/AddressedCollision 0 matches) and research-branch submission slugs (752, no collision-kernel slug). Wave2 policy library VCVio@27feb655; pinned Addressed/Basic.lean verified byte-identical to the locally compiled copy.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/Basic.lean",
+        "title": "VCVio Addressed Merkle Basic (pinned 27feb655): findCollisionAddressed, getPutativeRootAddressedWithHash",
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "relationship": "Pinned upstream definitions anchored in the root statement.",
+        "priority_evidence": "Upstream proves soundness/locality/completeness direction only; no exact isSome iff stated."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-addressed-collision-kernel-exact-dichotomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-addressed-collision-kernel-exact-dichotomy.json --lean. Locally: lean 4.36 --trust=0 exit0, axioms [propext, Quot.sound], precheck PASS."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Wave2 T1 addressed Merkle collision-kernel target after dedup; derived the exact success/silence dichotomy (returned collision iff equal recomputed addressed roots and distinct openings); proved in Lean 4.36 with clean axioms."
+  },
+  "limitations": "Exact specification of when the abstract addressed collision kernel returns a collision; no probabilistic extraction, hiding, or concrete leanXMSS security claim is made."
+}
