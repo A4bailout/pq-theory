@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Polishchuk-Spielman sharpness: strict degree-grid inequality is exact, equality case fails over every field",
+  "claim": "Over pinned ArkLib@08dd9464 polishchuk_spielman (Polynomial.Bivariate.degreeX, natDegreeY, evalX, evalY), the strict hypothesis 1 > b_x/n_x + b_y/n_y is sharp: for every field F there exist A B : Polynomial (Polynomial F) with A != 0, degreeX and natDegreeY of both A and B at most 1, grids P_x = P_y = {0,1} of card 2, and quotient functions quot_x, quot_y of natDegree at most 0 = 1 - 1 satisfying evalY y B = quot_x y * evalY y A for y in {0,1} and evalX x B = quot_y x * evalX x A for x in {0,1}, while (1 : Q)/2 + (1 : Q)/2 = 1 is not < 1 and there is no P with B = P * A. So every hypothesis of the pinned lemma at parameters a_x = a_y = b_x = b_y = 1, n_x = n_y = 2 holds except strictness, and the divisibility conclusion fails: strictness is the sole failure source and the threshold cannot be relaxed to equality in any characteristic (characteristic two needs a different B, since the usual XOR example degenerates to A there).",
+  "novelty": "Pinned ArkLib proves polishchuk_spielman under the strict inequality b_x/n_x + b_y/n_y < 1 (BCIKS20 Lemma 4.3 form) but never asks whether strictness is necessary. This adds the exact boundary: at equality 1/2 + 1/2 = 1 all other hypotheses (degree bounds, grid cardinalities, quotient degree bounds, line divisibility on both grids) hold over every field yet global divisibility fails, so the constant 1 threshold is best possible as stated. Dedup: 845 credited/merged research slugs scanned, only two Polishchuk-Spielman cards, both a different own-definition lemma with condition 2a+2b+c+d < |S| and its tensor test, neither touching the pinned ArkLib statement; GitHub PR search polishchuk_spielman and Bivariate.degreeX zero hits, polishchuk 4 PRs all the credited cards or tensor proximity.",
+  "prior_art": [
+    {
+      "reference": "ArkLib polishchuk_spielman (pinned 08dd9464, PolishchukSpielman/PolishchukSpielman.lean)",
+      "relationship": "The pinned lemma itself: divisibility under strict b_x/n_x + b_y/n_y < 1. This proves the strictness cannot be relaxed to equality, with all other hypotheses satisfied at a_x=a_y=b_x=b_y=1, n_x=n_y=2 over every field."
+    },
+    {
+      "reference": "pq-theory credited polishchuk-spielman-bivariate-divisibility (#1357)",
+      "relationship": "Own-definition finite PS lemma with stronger condition 2a+2b+c+d < |S|,|T| and an F3 refutation of its a,b-free form. Different statement and threshold; it does not address sharpness of the pinned ArkLib b_x/n_x + b_y/n_y < 1 hypothesis."
+    },
+    {
+      "reference": "pq-theory credited polishchuk-spielman-bivariate-test-robust-tensor-rs-proximity (#1815)",
+      "relationship": "Bivariate low-degree test and tensor Reed-Solomon proximity from #1357. No equality-case counterexample for the pinned lemma."
+    },
+    {
+      "reference": "pq-theory open #3426 robust tensor row-column proximity exact frontier",
+      "relationship": "Tensor-code proximity frontier, not the pinned Polishchuk-Spielman divisibility threshold."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: Polishchuk-Spielman lemma strict degree-grid threshold sharpness at equality",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-25: credited slug ledger (845), GitHub PR search by polishchuk, polishchuk_spielman, Bivariate.degreeX; nearest distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-polishchuk-spielman-sharp-equality.json",
+    "reproduce": "Bundle imports ArkLib PolishchukSpielman (pinned ArkLib@08dd9464) and Mathlib.Tactic; theorem Contribution.result. Mirror-verified Lean 4.36.0 lean --trust=0, every declaration under maxHeartbeats 20000, against pinned Mathlib fc4f59e5 oleans; triviality probe 0/4 parts closable."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8904c297421c32d38B3035061a5aC55d69a866ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection with strict merit screening and triple dedup over credited slugs and GitHub PR search, verbatim pinned-source audit of the Polishchuk-Spielman statement and CompPoly bivariate degree/eval definitions, equality-case counterexample construction split by characteristic, proof assembly, mirror verification against pinned Mathlib."
+  },
+  "limitations": "Sharpness at the single parameter point a_x=a_y=b_x=b_y=1, n_x=n_y=2, grids {0,1}, over every field. It shows the strict threshold 1 cannot be relaxed to equality in the pinned statement as quantified; it does not classify equality cases at other parameters or improve the lemma under extra hypotheses. A and B are existential in the statement, with explicit witnesses in the proof."
+}
