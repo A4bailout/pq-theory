@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM (MAXDEPTH) Arbitrary-r Multi-Collision Bound and Sharp r=3 Phase-Transition Upper Bound",
+  "claim": "Proves non-asymptotic depth-dependent quantum multi-collision upper bounds in the adaptive variable-width Parallel-QROM (`MAXDEPTH`) model directly over VCVio@27feb655 / QuantumFoundations@5ecbeec2 (`qromBatchSpec`, `parallelOracleRuntime`; theorem `ParallelQromMultiCollisionMaxDepth.result`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`) for finite `X`, finite `AddCommGroup Y`, arbitrary `LocalSig`, mixed input `ρ`, output map `guess`, and every depth-`d`, `Q`-point-bounded batch algorithm `x`: (1) Arbitrary-r Parallel MAXDEPTH Upper Bound (all `r >= 2`): the average `r`-way collision probability over uniform `H : X -> Y` is at most `min 1 (4^r / |Y|^(r-1) + 64 * 6^r * (48 * 4^r)^r * (d^(r-1) * Q^r / |Y|^(r-1)))`, capturing the exact depth-1 classical `Q^r / |Y|^(r-1)` birthday limit and the full parallel depth scaling `d^(r-1) Q^r / |Y|^(r-1)` for all `r >= 2`; (2) Sharp r=3 Hybrid MAXDEPTH Upper Bound: for `r = 3`, the average 3-collision probability is at most `min 1 (64 / |Y|^2 + 2^32 * (d * Q^(5/2) / |Y|^(3/2) + Q^3 / |Y|^2))`; (3) Combined Sharp r=3 Phase-Transition Upper Bound: taking the minimum of (1) at `r = 3` and (2) yields `min 1 (64 / |Y|^2 + 2^49 * (Q^3 / |Y|^2 + min (d^2 * Q^3 / |Y|^2) (d * Q^(5/2) / |Y|^(3/2))))`, pinning down the sharp parallel 3-collision phase transition at `d = sqrt(|Y|/Q)` (matching the `d^2 Q^3 / |Y|^2` low-depth regime and the `d Q^(5/2) / |Y|^(3/2)` high-depth / sequential Liu-Zhandry `Q^(7/2) / |Y|^(3/2)` regime).",
+  "novelty": "First machine-checked Lean 4 formalization of depth-dependent (`MAXDEPTH`) arbitrary-`r` parallel-QROM multi-collision upper bounds and the sharp two-regime `r = 3` phase-transition upper bound at `d = sqrt(|Y|/Q)` over VCVio@27feb655's adaptive `qromBatchSpec` runtime. Key proof innovations: (i) a multi-cell tensor phase-oracle subset lemma (`sum_norm_sq_piKron_phaseCell_subset_le`) and parallel width-`w` growth bound `sqrt_MCount_parPhaseBlock_le` for all `j >= 2` via subset-cover decomposition over active batch slots; (ii) a coupled arbitrary-`r` parallel diagonal potential `phiPar` with `exp(sqrt(2 d' qRem / (d Q)))` telescoping across variable-width rounds yielding `O(d^(r-1) Q^r / |Y|^(r-1))`; (iii) a hybrid quadratic-`MCount 2` + linear-`MCount 3` parallel potential `phiHyb3` combining single-cell commutator steps on `MCount 2` with parallel width-`w` steps on `MCount 3` to derive the sharp `d * Q^(5/2) / |Y|^(3/2)` high-depth crossover bound; and (iv) an arbitrary-`r` multi-cell output decompression bound.",
+  "prior_art": [
+    {
+      "reference": "Q. Liu, M. Zhandry (CRYPTO 2019), 'On Finding Quantum Multi-Collisions' & prior pq-theory PR #3498",
+      "relationship": "Liu-Zhandry and PR #3498 establish the depth-independent sequential-style `O((Q^(2^r-1)/|Y|^(2^(r-1)-1))^(2^(2-r)))` bound. Here we prove the genuinely depth-dependent Parallel-QROM (`MAXDEPTH`) arbitrary-`r` bound `O(d^(r-1) Q^r / |Y|^(r-1))` and the sharp `r = 3` two-regime crossover `min(d^2 Q^3 / |Y|^2, d Q^(5/2) / |Y|^(3/2))`."
+    },
+    {
+      "reference": "Prior pq-theory PR #2582 (Parallel-QROM MAXDEPTH 2-collision bound)",
+      "relationship": "PR #2582 proved the `r = 2` parallel-QROM collision bound `O(d Q^2 / |Y|)`. Here we generalize to arbitrary `r >= 2` (`O(d^(r-1) Q^r / |Y|^(r-1))`) and establish the sharp hybrid `r = 3` phase-transition bound."
+    }
+  ],
+  "research_direction": "Summit T1 parallel-QROM (MAXDEPTH) arbitrary-r multi-collision and sharp r=3 phase-transition upper bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalized to establish depth-dependent arbitrary-r parallel-QROM (`MAXDEPTH`) multi-collision upper bounds and the sharp r=3 crossover at `d = sqrt(|Y|/Q)` directly in VCVio@27feb655."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-multicollision-maxdepth-sharp-upper.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-multicollision-maxdepth-sharp-upper.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromMultiCollisionMaxDepth.result has statement_hash 8a7c33b45e14541fd60274ab8bf15fd73e029f38fedffdf30305ad16227c1626, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the parallel batch Fourier/compressed-oracle core, multi-cell phase-oracle subset bound, arbitrary-r parallel MAXDEPTH potential `phiPar`, sharp r=3 hybrid potential `phiHyb3`, multi-cell output decompression, combined phase-transition theorem, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Applies to finite `X`, finite `AddCommGroup Y`, and adaptive variable-width `qromBatchSpec X Y` programs with arbitrary `LocalSig` and mixed input state `ρ`. Explicit leading constants are non-asymptotic upper bounds rather than tight constants; the r=3 hybrid crossover is specialized to `r = 3`, while Conjunct 1 holds for all `r >= 2`."
+}
