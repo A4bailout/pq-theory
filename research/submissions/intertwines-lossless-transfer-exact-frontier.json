@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 intertwines lossless transfer frontier: losslessness transfers exactly across an intertwining simulation via trace-preserving maps, surjective input",
+  "claim": "Lean 4.36, theorem ILT.result, imports [QuantumFoundations.DSubInstrument] (QuantumFoundations pinned 5ecbeec2 in pq-theory Policy v7, Mathlib fc4f59e5). Summit T1 reusable compressed-oracle library exact frontier for the pinned upstream Quantum.DSubInstrument.Intertwines, in the root statement itself. Proved for finite input systems X X', outcome type iota with finite output systems B i and B' i, matrix maps L1 : MatrixMap X X' and L2 i : MatrixMap (B i) (B' i), and dependent subinstruments p and p': if DSubInstrument.Intertwines L1 L2 p p', L1.IsTP, every (L2 i).IsTP, and L1 is surjective, then p.Lossless if and only if p'.Lossless. Intertwining identifies the outcome trace functional of p' on inputs in the range of L1 with that of p outcome by outcome, using trace preservation of each output map; surjectivity of L1 and trace preservation of L1 then transfer the lossless trace identity in both directions. Losslessness therefore transfers exactly across an intertwining simulation through trace-preserving maps.",
+  "novelty": "Search log 2026-12-22: GitHub search API over MuncleUscles/pq-theory PRs (open+closed), exact phrases: 'Intertwines' 1 (closed PR #128, a QROM transcript-freezing title using the English word, not Quantum.DSubInstrument.Intertwines), 'intertwines-lossless' 0, 'ILT.result' 0. Credited research submissions 738 entries and artifacts 738 (git trees recursive on research head aa83ac7b, truncated=False) with no intertwine or lossless-transfer slug. Bricks pq-theory 736 (live ethpq.org/bricks.json, generated 2026-12-22T13:34Z): 'intertwines-lossless', 'lossless-transfer' and 'ILT.result' matched 0; 'Intertwines' matched only the PR #572 title word for a compressed-oracle transcript result, not this predicate. The pinned library defines Intertwines and proves preservation under ret, bind, frame and common-ancilla framing, but no losslessness transfer criterion. This is the exact frontier: under trace-preserving intertwining maps with surjective input map, the two instruments are lossless together or not at all.",
+  "prior_art": [
+    {
+      "reference": "research/submissions credited slugs (research branch head aa83ac7b, 738 submissions / 738 artifacts, git trees recursive, truncated=False)",
+      "relationship": "No intertwine or lossless-transfer slug. No credited slug states losslessness transfer across DSubInstrument.Intertwines."
+    },
+    {
+      "reference": "bricks pq-theory index (736 bricks, live ethpq.org/bricks.json generated 2026-12-22T13:34Z)",
+      "relationship": "'intertwines-lossless', 'lossless-transfer' and 'ILT.result' matched 0; 'Intertwines' matched only the PR #572 English title word, a compressed-oracle transcript result with different anchors."
+    },
+    {
+      "reference": "GitHub PR search MuncleUscles/pq-theory (open+closed)",
+      "relationship": "Exact phrases 'intertwines-lossless' and 'ILT.result' 0; 'Intertwines' 1 closed PR #128 whose title uses the English word for QROM transcript freezing, not Quantum.DSubInstrument.Intertwines; no open or closed PR on the intertwines lossless transfer frontier."
+    },
+    {
+      "reference": "pinned QuantumFoundations.DSubInstrument (5ecbeec2): Intertwines, Intertwines.ret/bind/frame/frame_amplifyLeft, Lossless",
+      "relationship": "Upstream defines the simulation predicate and proves intertwining is preserved by sequencing and framing, but proves no relation between Lossless p and Lossless p'; the iff transfer classification here is new and both directions are sharp."
+    }
+  ],
+  "research_direction": "Summit T1 compressed-oracle library: exact intertwines lossless-transfer frontier across a simulation of dependent subinstruments.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "2026-12-22: GitHub PR search open+closed exact phrases above (Intertwines 1 closed #128 English-word title only, intertwines-lossless 0, ILT.result 0); credited research submissions 738 / artifacts 738 entries (research head aa83ac7b, git trees recursive, truncated=False) with no intertwine/lossless-transfer slug; bricks 736 live (generated 2026-12-22T13:34Z) with intertwines-lossless, lossless-transfer and ILT.result matched 0 and Intertwines only in the PR #572 title; Policy v7 T1 scope, QuantumFoundations exact pin 5ecbeec2 and Mathlib fc4f59e5 in the local pq-theory policy configuration (protocol pin ceda0fe1, live policy sha256 35337bf5 per checklist item 49, libraries unchanged); olean evidence: merged pq-theory artifacts import QuantumFoundations.Oracle.Unitary directly (7 bricks, e.g. PR #2533 imports exactly [QuantumFoundations.Oracle.Unitary]), and Oracle.Unitary public-imports Oracle.Basis, Basis public-imports Observe, and Observe public-imports DSubInstrument, so the exact imported module QuantumFoundations.DSubInstrument is in the transitive verifier build closure of a merged artifact, not merely a library-root import (the LeftoverHash failure of checklist item 30 was a module outside that closure); DSubInstrument olean compiled locally from the pinned sources."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/intertwines-lossless-transfer-exact-frontier.json",
+    "reproduce": "Run the pinned verifier on ILT.result; locally Lean 4.36.0 lean --trust=0 with import QuantumFoundations.DSubInstrument (QuantumFoundations 5ecbeec2 and Mathlib fc4f59e5 oleans compiled from pinned source) plus ILT.lean verbatim exits 0 with zero warnings and #print axioms ILT.result = propext, Classical.choice, Quot.sound; pnp estimateBundleRisks estimated statement bytes in REPORT.md. Re-run pnp check at the then-live protocol pin and the three-gate duplicate check before claiming."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7de76c3407C7f6Cc84D608Ef08e036635946FfC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent screened credited and open prior art, found the T1 intertwines lossless transfer frontier, and wrote the proof."
+  },
+  "limitations": "Formalized exactly as stated: for dependent subinstruments p and p' intertwined through trace-preserving maps L1 and L2 i with L1 surjective, p is lossless iff p' is lossless. This classifies exactly when losslessness transfers across such a simulation; it does not assert transfer without trace preservation of the output maps or surjectivity of the input map, no approximate version, and no concrete scheme security claim. Within the stated model the characterization is complete and both directions are sharp."
+}
