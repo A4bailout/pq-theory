@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: exact family collision flip population in the compressed QROM, flip is own values, card <= size, equality iff all collision-free (formal)",
+  "claim": "Exact family frontier for the compressed-oracle collision event in pinned VCVio (Summit T1, shared/multi-database oracle): filling an empty cell of one database r in a family D of compressed databases flips the family collision label Database.allCollisionLabel exactly on the answers stored in r itself, and on no answer if another database already collides or r already collides; the flip population is at most r.size, with equality iff every other database and r are collision-free (for 1 <= r.size); and an answer stored only in a different database never flips the label, so cross-database answer sharing is not charged to this query. Upstream proves only the population bound card_allCollisionFlipSet_le; this computes the flip set exactly with its equality criterion and cross-database exclusion, the charge accounting needed for shared-oracle and multi-user compressed-oracle collision bounds.",
+  "novelty": "New exact classification for the family (shared-oracle) collision event, not a restatement of upstream VCVio: upstream proves only allCollisionLabel_update (splitting one database from the rest) and card_allCollisionFlipSet_le (|flip| <= r.size). This computes the flip set exactly (own stored answers, empty under a pre-existing collision elsewhere or in r), characterises equality in the size bound iff all databases are collision-free, and proves answers stored only in other databases never flip, so the per-query charge in a shared-oracle family is exactly the own-database population.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2682",
+      "relationship": "Our credited overwrite collision flip population: single database, overwriting an occupied cell, size-1 bound and restoring-answer iff. This is the family/shared-oracle event allCollisionLabel, filling direction, with cross-database exclusion; disclosed as closest family member."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2477",
+      "relationship": "Our credited k-fold collision flip population: single database, k-fold event. Different event (family binary label) and conclusion (exact own-values set, equality iff all collision-free)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2023",
+      "relationship": "Open multi-target preimage flip (single database, target set): different event."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3521",
+      "relationship": "Open separate-budget bound for cross-database claws in two compressed oracles: a bound for claw events across two oracles, not the exact flip population of the family collision label; this result shows cross-database-only answers are uncharged."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Upstream pinned VCVio Compressed/Collision.lean: allCollisionLabel_update splitting and card_allCollisionFlipSet_le bound only; no exact flip set, no equality criterion, no cross-database exclusion."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library theorems for leanXMSS QROM unforgeability (shared/multi-database oracle).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-24: allCollisionLabel/allCollisionFlip zero hits in dedup base, bricks and GitHub open+merged+closed search; binaryFlipSet hits only our credited #2477/#2682, open #2023, closed #1648."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-family-collision-flip-population-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/qrom-family-collision-flip-population-exact.json --lean. Locally verified Lean 4.36.0 --trust=0 exit 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8D48C6E0025341cf3efbC29A7126738dA53f0f08",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design (exact family flip set, size bound with equality iff all collision-free, cross-database exclusion) and Lean proof over pinned VCVio Database.allCollisionLabel/binaryFlipSet."
+  },
+  "limitations": "Scope is the binary family collision label flip population for filling one empty cell of one database; it does not itself bound QROM distinguishing advantage or handle k-fold family events."
+}
