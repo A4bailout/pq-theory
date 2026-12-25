@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: printed subspace-design profile cannot force list size 1: sharp (k-1) level is necessary at every s",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps and correlated agreement bounds), stated directly over the pinned ArkLib declarations CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate. For every field F, every alphabet exponent s >= 1 and every odd block length n >= 3 there is a code C in (F^s)^n of alphabet rate R = 1/n which is a subspace design for the printed k-level profile tau r = s*R/(s-r+1) on 1 <= r <= s (and 1 outside), is not a subspace design for the sharp (k-1)-level profile tau r = (s*R - 1/n)/(s-r+1), and has Lambda(C, (1-R)/2) >= 2 at exactly the radius where the printed premise at L = 1 would force Lambda <= 1. Consequence in the root statement: weakening the (k-1)-level premise of the subspace-design capacity list bound by the single notch 1/n makes its conclusion false at every s, over every field and at every odd length, so the folded Reed-Solomon and univariate-multiplicity capacity list bounds cannot be run from the printed relaxed profile that their design theorems also supply; the sharp profile is load-bearing, not a fidelity nicety.",
+  "novelty": "Pinned ArkLib proves the positive direction only: CodingTheory.subspaceDesign_lambda_le derives the list bound from the sharp (k-1)-level profile, and isSubspaceDesign_frsCode / isSubspaceDesign_umCode supply the printed k-level relaxation as a mono_tau corollary whose own documentation warns that capacity consumers need the sharp form. The falsity of the printed premise is recorded upstream only in prose (an s = 1, n = 3 example over F_2 and a finite sweep); no formalized general family, and no pq-theory submission, states it. Collision double search on 2026-12-25: operation search subspaceDesign_lambda_le returns only the univariate-multiplicity curve MCA submissions #2309 (open) and #2161 (closed); title-concept searches (printed profile, subspace design premise necessary, CZ25 subspace design sharp premise, printed profile list bound counterexample) return 0; local corpus grep (credited 736 + open 459, 2026-12-22) finds printed profile 0, CZ25 0, premise-necessary 0. Nearest neighbours read at statement level: merged #3163 (ord(omega) >= k suffices for the sharp-profile FRS design and capacity lists; sufficiency for a different premise), open #3235 (ord 24 < k = 49 breaks frs_lambda_le_capacity; order-condition necessity, not profile level), credited #2313 (GG25 subspace-design curve MCA bound; curve mechanism, no list-premise necessity), credited #2279 (exact frontier of the IsSubspaceDesign predicate itself: tau 0 free, constant profile 1 optimal; no rate-pinned profile and no Lambda consequence). The new content is the general witness family (constant block except one vanishing block, dimension s, rate 1/n) with the design sum computed exactly for every subcode, equality at r = 1 for the printed profile, failure of the sharp profile already on a line, and the parity list witness at the printed-conclusion radius, all in one statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean",
+      "relationship": "Pinned upstream subspaceDesign_lambda_le: the CZ25 (k-1)-level premise implies the capacity list bound, with prose recording that the printed k-level profile makes the statement false. The present result formalizes that falsity as a general family over every field, s >= 1 and odd n >= 3, with the Lambda >= 2 consequence in the statement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "Pinned upstream IsSubspaceDesign definition and the folded Reed-Solomon / univariate-multiplicity design profiles: isSubspaceDesign_frsCode and isSubspaceDesign_umCode give the printed k-level relaxation, isSubspaceDesign_frsCode_sub_one and isSubspaceDesign_umCode_sub_one the sharp form. This result shows the relaxation cannot feed the list bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3163",
+      "relationship": "Merged FRS order-condition sufficiency: ord(omega) >= k gives the sharp-profile design, capacity lists and curve MCA. Different premise (fold order, not profile level) and positive direction; it does not state that the printed profile is insufficient."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3235",
+      "relationship": "Open order-condition necessity counterexample for frs_lambda_le_capacity at ord 24 < k = 49. Same necessity genre but a different hypothesis of a different theorem; no subspace-design profile comparison and no general family."
+    }
+  ],
+  "research_direction": "Summit T5: subspace-design premise sharpness for capacity list decoding over pinned ArkLib.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib: verified arguments of knowledge in Lean",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned Policy v7 library supplying IsSubspaceDesign, Code.Lambda, LinearCode.alphabetRate and subspaceDesign_lambda_le, over which the premise-necessity statement is formulated and proved.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision 08dd9464; the subspaceDesign_lambda_le documentation records that the printed k-level profile makes the capacity statement false (s = 1 example and finite sweep in prose) and that the (k-1) level is load-bearing, which is the gap formalized here in general."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-25: operation-name search (subspaceDesign_lambda_le) and title-concept searches (IsSubspaceDesign printed profile, subspace design premise necessary, k-level subspace design false, CZ25 subspace design sharp premise, printed profile list bound counterexample) over open, closed and merged pq-theory PRs, anonymous; only the UM curve MCA pair #2309/#2161 hit the operation name, all concept searches returned 0. Local corpus grep over credited and open full text confirmed printed profile / CZ25 / premise-necessary absent; nearest neighbours #3163, #3235, #2313, #2279 read at statement level and differ in premise and mechanism as recorded in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cz25-printed-profile-premise-necessity.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Cz25PremiseNecessity.result; Lean 4.36.0 compile against pinned ArkLib (ListDecodability.Bounds.SubspaceDesign) is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "The witness family has rate R = 1/n and the list consequence is stated at L = 1, radius (1-R)/2: this proves the printed profile cannot serve as a general premise for the subspace-design list bound and that the (k-1) notch is necessary, with equality for the printed profile at r = 1 and sharp-profile failure already on a one-dimensional subcode. It does not exhibit, for large L close to s, a printed-profile code whose list at the L-radius exceeds L, and it does not address the arbitrary-tau real-argument form, which upstream records as an open generalization not refuted by this example. Even lengths are excluded: the parity of odd n is exactly what puts two codewords in the printed-conclusion ball."
+}
