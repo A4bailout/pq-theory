@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Cor 5.8 measComm exact norm frontier - commutator norm is twice the projected intertwining defect (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.Hybrid.measComm and Quantum.Hybrid.sel (the Cor 5.8 leaving-a-subspace commutators [P U P, M] of ePrint 2025/2166, HybridMeasure module, Wave 2 pin VCVio@27feb655), Contribution.t1_meascomm_norm_exact_frontier proves, for every finite D, every P Q : Matrix D D C, every oracle step family U, port i and result r, with no projectivity, hermiticity or unitarity hypothesis: ||measComm P Q U i r|| = 2 * ||sel false * measComm P Q U i r * (sel false)*|| in the L2 operator norm. The proof identifies the false-branch diagonal block with the projected intertwining defect W (1 tensor Q) - (1 tensor Q) W for W = (1 tensor P) U i r (1 tensor P), so the Cor 5.8 constant sum_r ||measComm P Q U i r||^2 equals 4 sum_r ||W_r (1 tensor Q) - (1 tensor Q) W_r||^2 and the commutator vanishes iff the projected step intertwines 1 tensor Q. Slimmed resubmission after a canonical-size invalid verdict: the root statement now carries only the exact norm equation (the explicit defect-expression conjunct was dropped).",
+  "novelty": "New structural axis: exact norm of the Cor 5.8 commutator. Upstream defines measComm and bounds the leaving probability by q * sum_i (sum_r ||measComm P Q U i r||^2) * TotalMass(i) (tsum_trace_conj_one_sub_le_of_inImage_of_isQueryBound), but does not evaluate the commutator norm, identify its diagonal block with the projected intertwining defect W(1 tensor Q)-(1 tensor Q)W, or give the exact factor 2 (factor 4 after squaring) relating the Cor 5.8 constant to that defect. The proof factors the commutator as (seld)* C seld with C the defect, using that the purified measurement has diagonal block Q and off-diagonal block 1-Q, and that seld/sqrt(2) is a co-isometry, so the four blocks are C, -C, -C, C.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.Hybrid.measComm, Quantum.Hybrid.purifiedMeas, Quantum.Hybrid.sel, Quantum.Hybrid.seld, Quantum.QuantumRuntime.tsum_trace_conj_one_sub_le_of_inImage_of_isQueryBound (Quantum/Comp/HybridMeasure.lean, Wave 2 pin VCVio@27feb655; file verified byte-identical to the local checkout used for compilation, sha256 3d3f4900b7307207401cb70f7c811e44e7ba04a94a34bc405aea025b1b428db1).",
+      "relationship": "Upstream defines the Cor 5.8 commutators and proves the leaving-a-subspace bound with constants sum_r ||measComm||^2. It does not identify the diagonal block with the projected intertwining defect or evaluate ||measComm|| exactly as twice that defect's norm."
+    },
+    {
+      "reference": "Merged purified-measurement-sequential-commutator-budget-frontier and open t1-purified-measurement-hypothesis-exact-frontier / t1-branch-distance-zero-maximum-exact-frontier (research branch / open PRs).",
+      "relationship": "Those cards bound sequential purified-measurement commutators against a truncated compressed oracle, characterize when purifiedMeas is an isometry, and characterize branchDist extremes. None addresses measComm, its diagonal block, or its exact operator norm."
+    }
+  ],
+  "research_direction": "Summit T1 reusable library: exact evaluation of the Cor 5.8 leaving-a-subspace commutator constant.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on MuncleUscles/pq-theory: research-branch tree 1506 entries / 748 merged artifact slugs (meas/hybrid/purified/commutator hits reviewed; nearest purified-measurement-sequential-commutator-budget-frontier distinguished in prior_art), all 3403 open+closed PR titles (no measComm/meas-comm/leaving/Cor 5.8 title; purified hits are the hypothesis/sequential/extractor cards), GitHub code search in the repo for measComm, HybridMeasure, purifiedMeas, seld (all 0 hits), GitHub PR search for measComm/HybridMeasure/purifiedMeas (0 each), local bricks/proofs grep for measComm/HybridMeasure (0)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-meascomm-norm-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Comp.HybridMeasure] (Wave 2 pin VCVio@27feb655): timeout 180 lean --trust=0 on the artifact source with the import prepended exits 0, axioms [propext, Classical.choice, Quot.sound], pp.all root statement approx 9.2KB (slimmed to the norm equation only after canonical-size invalid), pnp check syntax-pass estimatedStatementBytes 2215."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the diagonal-block identification and the exact factor-2 operator-norm evaluation of the pinned Quantum.Hybrid.measComm, and verified locally with lean --trust=0."
+  },
+  "limitations": "This evaluates the norm of a single Cor 5.8 commutator exactly in terms of its false-branch diagonal block; it does not reprove the leaving-a-subspace bound and does not bound TotalMass."
+}
