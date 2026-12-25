@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 graded runtime exact frontier: coherent grade iff entrywise grade condition",
+  "claim": "Exact frontier for pinned VCVio graded runtimes on the T1 ladder, anchored to Quantum.EmulatedOracle.coherent, EmulatedOracle.coherent_U_grade and EmulatedOracle.querySupportedOn_toRuntime_step (VCVio@27feb655). For every emulated oracle F and grade g on its private register: the coherent single-port unitary raises every nonzero entry grade by at most one iff every port unitary does; and the runtime steps preserve QuerySupportedOn grade support Iic t to Iic (t+1) for all ports, t and inputs iff the same entrywise grade condition holds.",
+  "novelty": "Upstream VCVio proves only one directions: coherent_U_grade (entrywise implies coherent) and querySupportedOn_toRuntime_step (entrywise implies support preservation). It never proves the converses and never characterizes grade-raising exactly. This bundle proves both converses: coherent entries recover each port via coherent_U_apply_self, and support preservation applied to a basis input forces every nonzero unitary entry to raise grade at most one. Delete the upstream lemmas and the exact characterization remains: grade t+n support bounds for compressed-oracle databases are governed by a necessary and sufficient entrywise condition.",
+  "prior_art": [
+    {
+      "reference": "VCVio upstream Quantum.Comp.GradedRuntime: QuerySupportedOn.run_of_step, run_of_total_step, QuantumRuntime.queryWeight_mono_of_grade, EmulatedOracle.querySupportedOn_toRuntime_step, coherent_U_grade (VCVio@27feb655)",
+      "relationship": "Closest prior work and anchor: upstream gives one-sided grade support bounds t+budget under an entrywise grade hypothesis. This bundle characterizes that hypothesis exactly, coherently and via support preservation, rather than assuming it."
+    },
+    {
+      "reference": "pq-theory credited QuerySupportedOn minimal query-support frontier (#2533) and open diagonal-phase frontier (#2753)",
+      "relationship": "Same support predicate, different question: those classify least supported sets and diagonal phases. This bundle classifies when an emulated oracle's steps raise grade, coherently and per port; no overlap in statement."
+    },
+    {
+      "reference": "pq-theory credited compressed-database-size support frontier (qrom-compressed-database-size-support-exact)",
+      "relationship": "Database-size support bound for the compressed oracle. This bundle is the abstract graded-runtime characterization behind such bounds, for arbitrary emulated oracles and grades, with necessary-and-sufficient entrywise condition; not a database-size statement."
+    }
+  ],
+  "research_direction": "T1 graded compressed-oracle runtimes: exact grade-raising characterization",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Wave-2 Policy v7 pin VCVio@27feb655 predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "relationship": "Pinned declarations EmulatedOracle.coherent, coherent_U_grade, querySupportedOn_toRuntime_step and QuantumRuntime.queryWeight_mono_of_grade are the anchors; the exact iff characterization and weight equality are new.",
+        "title": "VCVio Quantum Comp GradedRuntime at 27feb655"
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-25: live credited slug list (803 entries, research/submissions tree) has graded/grade only in an RS moment slug; GitHub search in MuncleUscles/pq-theory for GradedRuntime, queryWeight_mono_of_grade and coherent_U_grade returned 0 hits; QuerySupportedOn returned open #2753 and credited #2533 (disclosed, different families)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-graded-runtime-coherent-grade-exact-iff-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-graded-runtime-coherent-grade-exact-iff-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact coherent/entrywise grade iff and the support-preservation iff via basis inputs for pinned VCVio graded runtimes. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Exact characterization of grade-raising by at most one per step for emulated oracles: no hybrid, commutator or security bound, no sharpness witness for the t+n support bound, and no claim for steps raising grade by more than one."
+}
