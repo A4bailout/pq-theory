@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM (MAXDEPTH) Merkle-Root Sequentiality via Tweaked Side-Input Chains, with Exact h-Round Tightness",
+  "claim": "Proves depth lower bounds for computing Merkle roots in the adaptive variable-width Parallel-QROM (`MAXDEPTH`) model over VCVio@27feb655 / QuantumFoundations@5ecbeec2 (`qromBatchSpec`, `parallelOracleRuntime`; theorem `ParallelQromMerkleSequentiality.result`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`), for finite `AddCommGroup X`, arbitrary `LocalSig`, mixed input `ρ`, output map `guess` and any target relation `R` with slice size `<= m`: (1) Side-input chain barrier: for any finite oracle domain `Dom` with a level map `lev : Dom -> Option ℕ`, a previous-value projection `prv` and step points `pt i x H` such that `lev (pt i x H) = some i` (`i < len`), `prv (pt i x H) = x`, and `pt i x H` depends on `H` only through points with `lev = none`, every `d`-round `Q`-point program with `d < L <= len` outputs an `R`-match of the chain value `y_L` (`y_{r+1} = H (pt r y_r H)`) with probability at most `min 1 (tr ρ * (sqrt m + 2 sqrt(d Q))^2 / |X|)`, independent of `L` and of the side inputs; (2) Merkle-root barrier: for the height-`h` Merkle tree with level/position tweaks over `H : (Fin h × Fin (2^h)) × (X × X) -> X` and arbitrary leaves, the same bound holds for every `d < h`, independent of the `2^h` leaves (the root path is a side-input chain whose siblings read only nonzero-position tweaks); (3) Exact tightness: an explicit lossless `h`-round classical tree walk of width `2^(h-1)` and `2^h - 1` queries outputs the root with probability `1`. Together: depth `h - 1` gives `O((1 + sqrt(d Q))^2 / |X|)` success, depth `h` gives `1`.",
+  "novelty": "Extends the merged iterated-chain depth barrier of PR #3155 from plain domain-separated chains `y_{r+1} = H(r, y_r)` to chains whose steps carry oracle-dependent side inputs, and applies it to Merkle roots. New proof steps: (i) an abstract `SideChain` structure whose step points may read the oracle off-path, with an exact bijective coupling `(H_base, z) <-> (H, w)` that reprograms only the last `d + 1` expected path points; the off-path condition makes the side inputs invariant under the reprogramming, so the coupling stays a bijection although each step point depends on `H`; (ii) a hit set defined by the level and previous-value projections only, so each query point hits at most one fresh value and the per-query cost stays `1/|X|` regardless of the side inputs; (iii) a sibling-locality lemma `mNode_congr` showing a position-`p >= 1` node depends only on nonzero-position tweaks under `(p + 1) * 2^l <= 2 * 2^h`; (iv) a batched level-by-level tree walk matching the barrier at exactly `h` rounds.",
+  "prior_art": [
+    {
+      "reference": "Prior pq-theory PR #3155 (parallel-QROM iterated chain sequentiality)",
+      "relationship": "PR #3155 bounds depth-`d < L` evaluation of `H^L` and domain-separated chains `H(i, x)`. Here the chain steps carry oracle-dependent side inputs, which covers Merkle-root paths; the bound keeps the same form `(sqrt m + 2 sqrt(d Q))^2 / |X|`."
+    },
+    {
+      "reference": "K.-M. Chung, S. Fehr, Y.-H. Huang, T.-N. Liao (EUROCRYPT 2021); J. Blocki, S. Lee, S. Zhou (ITC 2021); B. Cohen, K. Pietrzak (EUROCRYPT 2018)",
+      "relationship": "These analyse hash-chain and graph-labelling sequentiality (proofs of sequential work, Merkle-based Simple PoSW) against parallel quantum queries on paper. This PR gives a machine-checked tweaked Merkle-root depth bound with exact `h`-round tightness in VCVio's MAXDEPTH model."
+    }
+  ],
+  "research_direction": "Summit T1 parallel-QROM (MAXDEPTH) Merkle-root and side-input chain sequentiality with exact tightness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalized to extend the PR #3155 chain depth barrier to Merkle roots (tweaked tree hashing as used by XMSS/SPHINCS+ authentication paths) directly in VCVio@27feb655."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-maxdepth-merkle-root-sequentiality-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-maxdepth-merkle-root-sequentiality-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromMerkleSequentiality.result has statement_hash ab2ee22257b020c007a2e1e7c53fa397e3577a1210025f08fe391b989d756f05, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the side-input chain coupling and depth barrier, the Merkle sibling-locality lemma, the batched tree-walk witness, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Covers the domain-separated, level/position-tweaked Merkle tree over `(Fin h × Fin (2^h)) × (X × X)` and chains whose side inputs read only off-path oracle points; untweaked trees and general DAGs whose off-path parents depend on path nodes are not covered. The barrier is stated for the root; the constant `2` in `2 sqrt(d Q)` is not claimed optimal."
+}
