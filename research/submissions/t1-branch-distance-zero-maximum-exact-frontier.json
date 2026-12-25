@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: hybrid branch distance zero/maximum exact frontier - vanishing iff branch-correlated, maximum iff branch-anticorrelated (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.Hybrid.branchDist, Quantum.Hybrid.sel and Quantum.Hybrid.seld (the two-branch squared distance of the square-root hybrid argument of ePrint 2025/2166, Hybrid module, Wave 2 pin VCVio@27feb655; Hybrid.lean verified byte-identical to the local checkout used for compilation), Contribution.t1_branch_distance_zero_maximum_exact_frontier proves, for every positive semidefinite operator Gamma on Y x (D x Bool) with Y, D finite: (1) the exact parallelogram identity branchDist Gamma + ofReal(tr((sel false + sel true) Gamma (sel false + sel true)*)) = 2 ofReal(tr Gamma); (2) branchDist Gamma = 0 iff Gamma is perfectly branch-correlated, i.e. Gamma = T Delta T* for some positive semidefinite Delta on Y x D, where T = (sel false)* + (sel true)*; and (3) branchDist Gamma <= 2 ofReal(tr Gamma), with equality iff Gamma is perfectly branch-anticorrelated, i.e. Gamma = T' Delta T'* for some positive semidefinite Delta, where T' = (sel false)* - (sel true)*. So the hybrid branch distance vanishes exactly on the correlated states, is maximal exactly on the anticorrelated states, and the two extremes are complementary parts of twice the trace.",
+  "novelty": "New structural axis: exact zero and maximum characterizations of the branch distance. Upstream defines branchDist and proves upper bounds for its growth along runs (tsum_dist_queryStep_le and the square-root hybrid bounds), plus that the two branches of T Delta T* are at distance zero (conj_seld_conj_add). It does not prove the converse (distance zero forces the correlated form Gamma = T Delta T*), the parallelogram identity splitting twice the trace into the branch-difference and branch-sum traces, the sharp maximum 2 tr Gamma, or that equality at the maximum forces the anticorrelated form Gamma = T' Delta T'*. The proof extracts annihilation of Gamma by the branch difference/sum from vanishing of the conjugated trace on a positive semidefinite operator, then reconstructs Gamma from a single branch block.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.Hybrid.branchDist, Quantum.Hybrid.sel, Quantum.Hybrid.seld, Quantum.Hybrid.seld_eq, Quantum.Hybrid.sel_mul_conjTranspose_sel, Quantum.Hybrid.conjTranspose_sel_mul_sel_add, Quantum.Hybrid.conj_seld_conj_add (Quantum/Comp/Hybrid.lean, Wave 2 pin VCVio@27feb655; file verified byte-identical to the local checkout used for compilation).",
+      "relationship": "Upstream defines the branch distance and branch co-isometries, proves their orthogonality/completeness relations, that correlated states T Delta T* have zero branch distance, and upper bounds on distance growth. It does not state the zero/maximum characterizations, the parallelogram identity, or the anticorrelated equality case."
+    },
+    {
+      "reference": "Merged t1-hybrid-projector-commutation-necessity-exact-frontier is not merged; nearest merged cards are t1-runtime-simulation-exact-frontier and t1-query-mass-exact-frontier (research branch artifacts).",
+      "relationship": "Those cards characterize runtime simulation and query mass; neither addresses branchDist, its vanishing, its maximum, or branch correlation/anticorrelation."
+    }
+  ],
+  "research_direction": "Summit T1 reusable library: exact zero/maximum frontier for the hybrid branch distance.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on MuncleUscles/pq-theory: research-branch tree 1502 entries / 746 merged artifact slugs (branch hits only sponge-state-fork-twin-branch-frontier, unrelated), all 3395 open+closed PR titles (no branchDist/branch-distance/seld title), GitHub code search in the repo for branchDist, seld, 'branch distance', branchDist_eq, sel_mul (all 0 hits), local bricks/proofs grep for branchDist (0)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-branch-distance-zero-maximum-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Comp.Hybrid] (Wave 2 pin VCVio@27feb655; pinned Hybrid.lean byte-identical to the local checkout, sha256 2813604aa8b300733a550ca915dba4a5a4703f17af8a841bf85b8c4d67ce4528). lean --trust=0 exit 0, axioms exactly [propext, Classical.choice, Quot.sound], pp.all statement 21716 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the parallelogram identity and the exact zero/maximum characterizations of the pinned Quantum.Hybrid.branchDist, and verified locally with lean --trust=0."
+  },
+  "limitations": "This characterizes the branch distance of a single positive semidefinite operator; it does not reprove the square-root hybrid bound, does not bound distance growth along a run, and the correlated/anticorrelated forms are existential over positive semidefinite Delta on Y x D. Y and D may be empty, in which case both extremes collapse to Gamma = 0."
+}
