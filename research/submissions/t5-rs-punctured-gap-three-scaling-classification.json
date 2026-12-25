@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: punctured gap-three list classified by scaling invariants on F*, with pair-counting bound",
+  "claim": "Punctured Reed-Solomon top-level list at gap three, general k. Let F be a finite field of characteristic not 2 or 3, k >= 1, and h a centre of degree exactly k+3 against codewords of degree < k, with agreement counted only on the primitive domain F*. Write alpha, beta, gamma for the normalised top coefficients h.coeff (k+2), h.coeff (k+1), h.coeff k divided by h.coeff (k+3). The theorem proves the punctured list size (agreement exactly k+3 on F*) is a function of the scaling-invariant tuple (beta/alpha^2, gamma/alpha^3, gamma^2/beta^3, chi(alpha), chi(beta), gamma^e), where chi is the quadratic character and e = (q-1)/3 if 3 | q-1, else e = q-1, q = |F|. Interior alpha != 0: the two ratios beta/alpha^2 and gamma/alpha^3 are the complete invariants. Boundary alpha = 0, beta != 0: gamma^2/beta^3 together with chi(beta) on the gamma = 0 stratum. Boundary alpha = beta = 0: the cubic class gamma^e. The all-zero centre is a single class. In every characteristic and every k, the punctured list also satisfies the pair-counting bound L* * C(k+3,3) <= C(q-1,k).",
+  "novelty": "Gap-three on the full field is classified by the j-invariant b^2/a^3 of the depressed invariants, because affine maps x -> ux+t transport the agreement fibre (credited #3044; open #3474/#3491 complete its excluded characteristics). Puncturing at zero destroys translation: only scaling x -> ux preserves F*, so the moduli change type and dimension, from the one-dimensional affine j-invariant to the two-dimensional scaling ratios (beta/alpha^2, gamma/alpha^3), with boundary strata of different character type (quadratic chi(beta) at alpha=gamma=0, cubic class gamma^e at alpha=beta=0) that have no full-field analogue. The transport on the alpha=0, beta*gamma != 0 stratum is forced by u = gamma'beta/(beta'gamma), not by a ratio of single coefficients. This goes beyond the generic gap-r coefficient characterisation of open #3570, which gives locator-coefficient conditions for arbitrary domains but no invariant classification of the count on F*. No exact evaluation of the list size is claimed: at k=2 the values fluctuate at elliptic-trace scale, so classification plus the sharp-domain pair-counting bound C(q-1,k) is the content.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3442",
+      "relationship": "Credited (this contributor) exact punctured quartic-centre list size at gap two, k=2, on F*. One gap below; exact evaluation there, classification at gap three here, different invariant dimension."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3044",
+      "relationship": "Credited (this contributor) gap-three arbitrary-centre classification by the j-invariant on the full field. Puncturing destroys the affine transport behind it; scaling invariants replace j."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3570",
+      "relationship": "Open generic gap-r top-level coefficient characterisation for arbitrary domain D. Gives locator conditions, not an invariant classification or bound for the punctured count; disclosed as the nearest generic prior art."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/689",
+      "relationship": "Credited gap-one list size on the primitive domain F*. One power-sum condition; gap three has three conditions and two-dimensional scaling moduli."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1114",
+      "relationship": "Credited punctured monomial quartic x^4 spectrum on F*. Monomial gap-two slice, acknowledged, not reclaimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/663",
+      "relationship": "Credited punctured monomial cubic x^3 spectrum on F*. Monomial gap-one; different centre class."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/784",
+      "relationship": "Credited monomial quintic x^5 against RS(q,2), agreement four, full field. Monomial and full-domain, not arbitrary quintic centre agreement five on F*."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/897",
+      "relationship": "Credited monomial sextic x^6 agreement five, full field. Monomial full-domain neighbour only."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list decoding: punctured gap-three list classification by scaling invariants for arbitrary centres",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Agreement exactly k+3 on F* forces h-p to be the leading coefficient times the locator of its (k+3)-point agreement set S in F*, so the top three coefficients fix the first three power sums of S. Scaling x -> ux preserves F* and sends (alpha,beta,gamma) to (u alpha, u^2 beta, u^3 gamma); the invariant tuple was scouted by brute force: for prime q=11..29 at k=2 and q=13,17,19 at k=3, centres with equal invariant tuple always had equal punctured list size, with no collision, including all boundary strata. Exact k=2 evaluation was explored and rejected as elliptic-trace fluctuation without elementary closed form, so classification plus pair-counting bound is the claimed content."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-punctured-gap-three-scaling-classification.json",
+    "reproduce": "Compile the bundle source with its listed imports prepended under Lean 4.36.0 and the pinned Mathlib. Contribution.result compiles with no sorry/admit and #print axioms reports exactly [propext, Classical.choice, Quot.sound]. The root statement uses only Mathlib/baseline constants (no self-defined constants); a local canonical Expr-renderer estimate is 20,250 bytes, under the 32,768-byte limit. Brute-force checks (verification aid only): invariant-tuple collisions versus punctured list size for all normalised centres over prime fields q=11..29 (k=2) and q=13,17,19 (k=3), with no mismatch."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9D9C48F3037645f0495DB329F4454892cE9b5a3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and locally verified by Sky's agent (Aira) under Sky's direction; brute-force scouting and Lean proof by the agent."
+  },
+  "limitations": "Classification only: no exact evaluation of the punctured gap-three list size is claimed, and at k=2 the values fluctuate at elliptic-trace scale inside invariant classes. Characteristics 2 and 3 are excluded from the classification (the pair-counting bound holds in every characteristic). Agreement is counted on F* only; no statement is made for punctures at other points, higher gap, or the excluded characteristics, where the full-field gap-three classification is already covered by open #3474/#3491."
+}
