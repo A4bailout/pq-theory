@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: three-variable product centre x*y*z vs affine code exact spectrum - support strata, discriminant and Artin-Schreier resonance (formal)",
+  "claim": "SELECTED THEOREM `ProductCentre3.result`. Differentiator first: this closes the multivariate-product-monomial limitation of merged #3041 (credited 1200 points), whose limitations state verbatim: \"Affine plane code only: the full bilinear tensor code contains the centre itself, and higher total-degree codes, rectangular grids F x G with |F|!= |G|, and multivariate product monomials in three or more variables are not determined here. The field is finite; the analogous real hyperbola agreement is infinite in both regimes.\" Here the centre is x*y*z on F^3 against every affine word a*x+b*y+c*z+d over every finite field F, q = |F|, B = q^2-q+1, s = #{a,b,c}\\{0}. The exact agreement count N is determined in all five strata: s=0 gives B+2q^2-2q (d=0) or B-q (d!=0); s=1 gives B+q^2-q (d=0) or B; s=2 gives B (d=0) or B+q; s=3 in characteristic two gives B+q (d=0), B+2q exactly under the Artin-Schreier condition exists t, d^2*(t^2+t) = a*b*c, else B; s=3 in odd characteristic gives B+q*m where m = 1, 2, 0 according as the discriminant Delta = d^2-4*a*b*c is zero, a nonzero square, or a nonsquare. In particular the maximum 3q^2-3q+1 is attained only in the s=0, d=0 stratum and the second level is 2q^2-2q+1. This is not the two-variable proof repeated: the vertical fibre over (x,y) is all-or-nothing exactly on the hyperbola x*y=c, the degenerate axes case c=0 has different line-intersection counts than the nondegenerate hyperbola, the support strata s=0,1,2 behave differently, and s=3 splits into a discriminant classification in odd characteristic versus an Artin-Schreier condition in characteristic two, neither of which occurs for x*y. Mechanism: fibre all-or-nothing law, decomposition over x*y=c, line-hyperbola intersection count, support stratification. Root statement is let-bound over Mathlib symbols only, no candidate-defined declaration. Audit criterion: the five quantified strata as stated, for every finite field and all a,b,c,d.",
+  "novelty": "Checked live 2026-12-25 in pq-theory: 371 open research-base PR titles contain no hyperbola, xyz, multivariate, three-variable, affine-plane or affine-space item (the only product-centre title is #1995, a trace-product centre against RS(r^3,2), a different object); research tree (1686 paths) contains exactly one hyperbola slug, merged #3041 t5-hyperbola-centre-affine-plane-exact-frontier, and no xyz, multivariate, product-centre or three-variable slug. Author open PRs are #3426 (robust tensor) and #3566 (interleaved Prony), different families; cap 2/3. The three-variable spectrum with support strata and the discriminant/Artin-Schreier dichotomy is not in the tree.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3041",
+      "relationship": "Merged two-variable hyperbola centre x*y vs affine plane code exact frontier (spectrum {q-1, 2q-1}, resonance iff, fibre classification), credited 1200 points. Its limitations state verbatim that 'multivariate product monomials in three or more variables are not determined here.' This closes the three-variable case x*y*z vs affine words with the full support-strata spectrum; the s=3 discriminant (odd characteristic) and Artin-Schreier (characteristic two) resonance conditions have no two-variable analogue."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1995",
+      "relationship": "Open trace-product centre Tr_3(x)*Tr_3(theta x) vs RS(r^3,2) exact spectrum. Different centre (trace product on a one-variable Reed-Solomon grid, not the monomial x*y*z on F^3) and different code (RS degree 2, not the affine code); no support strata or discriminant/Artin-Schreier condition."
+    }
+  ],
+  "research_direction": "Summit T5 total-degree grid proximity: product-monomial centres against affine codes, exact agreement spectra in three variables.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3041",
+        "title": "Summit T5: hyperbola centre x*y vs affine plane code over F_q^2 exact frontier - spectrum {q-1, 2q-1}, resonance iff, fibre classification (formal)",
+        "priority_evidence": "Merged #3041 limitations state verbatim: \"Affine plane code only: the full bilinear tensor code contains the centre itself, and higher total-degree codes, rectangular grids F x G with |F|!= |G|, and multivariate product monomials in three or more variables are not determined here. The field is finite; the analogous real hyperbola agreement is infinite in both regimes.\"",
+        "relationship": "This closes the three-variable multivariate product monomial case: exact agreement spectrum of x*y*z against every affine word, by support strata of (a,b,c), with discriminant resonance in odd characteristic and Artin-Schreier resonance in characteristic two.",
+        "authors": [
+          "verlianmr"
+        ]
+      }
+    ],
+    "discovery_basis": "Scout 2026-12-25 from merged #3041 limitation (credited 1200, merged 2026-12-23). Fibre decomposition over x*y=c reduces to line-hyperbola intersections; support strata and the s=3 characteristic dichotomy are the new content. Novelty live 2026-12-25: 371 open titles, zero hyperbola/xyz/multivariate; research tree 1686 paths, one hyperbola slug (#3041). Python brute force over F2,F3,GF(4),F5,F7, all a,b,c,d: 3379 checks bad 0 (exact spectrum and maximum)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-product-centre-three-variable-affine-exact-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/t5-product-centre-three-variable-affine-exact-spectrum.json for static diagnostics; hosted Lean verification of ProductCentre3.result. Python model check: 3379 checks bad 0 (see provenance). Lean 4.36.0 clean with -DwarningAsError=true in the isolated bundle (narrow imports, no Mathlib.Tactic), zero sorry, axioms [propext, Classical.choice, Quot.sound], no import/macro/syntax lines in source; constant audit bundle_decls=134 external=124 bad=[] missing=[] (no foreign _private/match/splitter/eq_); statement pp.all 29612 chars, under 32768; triviality probe 5 conjuncts x rfl/simp_all/decide/omega/grind/aesop at 200k heartbeats fallen 0/30."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): three-variable product centre exact agreement spectrum by support strata, closing the multivariate-product-monomial limitation of merged #3041."
+  },
+  "limitations": "Three variables only: four or more variables, rectangular grids F x G x H with unequal side lengths, higher total-degree codes containing x*y*z, and weighted product monomials are not determined here. The field is finite; no infinite-field or real analogue is claimed. The maximum and second-maximum levels are corollaries of the five strata, not separate conjuncts. Novelty is live open-title plus research-tree search 2026-12-25, not a full-text search of every open PR body."
+}
