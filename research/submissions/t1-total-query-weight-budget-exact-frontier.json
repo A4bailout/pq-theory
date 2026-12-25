@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 summed query-weight budget exact frontier: finite support at total budget, port decomposition, weighted charge bound",
+  "claim": "TotalQueryWeightBudget.main, Lean 4.36, import VCVio.Quantum.Oracle.Emulated (VCVio@27feb655). For any local signature, oracle spec, runtime R, interpretation I, quantum program x with per-port query budget b (x.IsQueryBound b) supported on a finite port set s, positive semidefinite joint operator rho, arbitrary call weight w and coefficients C with w i sigma <= C i * ofReal (trace sigma) on positive semidefinite call inputs sigma: (1) for every n, Quantum.QuantumRuntime.totalWeight I w x rho splits exactly as the sum of Quantum.QuantumRuntime.queryWeight over the first n calls plus the tail from call n; (2) every per-call weight at index j >= sum i in s, b i is zero, and the total weight equals exactly the finite sum over calls below the total budget; (3) the C-weighted trace weight decomposes exactly over ports, totalWeight (fun i sigma => C i * ofReal (trace sigma)) = sum' i, C i * Quantum.QuantumRuntime.queryMass I x rho i; (4) totalWeight I w x rho <= (sum' i, C i * b i) * ofReal (trace rho); (5) totalWeight = 0 iff every per-call queryWeight is 0; (6) totalWeight is additive and homogeneous in the weight. No other hypotheses.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-21, all states) returns 0 PRs for totalWeight and 0 for queryWeight; the local novelty index likewise returns 0 for both. Pinned upstream defines totalWeight/queryWeight/queryMass and proves recursion, monotonicity, countable additivity in the weight and the per-port mass budget bound, but not the summed-weight frontier here: exact truncation split, finite support at the total budget sum i in s, b i with the total as that finite sum, exact port decomposition of the C-weighted trace weight into query masses, the resulting weighted charge bound for arbitrary dominated weights, the zero iff, and additivity/homogeneity of the total. This is the general-weight charging layer consumed by square-root hybrid arguments on the T1 QROM ladder, where per-call weights beyond coherent-index blocks must be charged against the query budget.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Emulated.lean",
+      "relationship": "Pinned upstream: defines Quantum.QuantumRuntime.totalWeight as the sum over calls of queryWeight and proves pure/primBind/queryBind recursion and queryMass_eq_totalWeight. Present result adds the budget frontier: truncation split, finite support at the total budget, exact port decomposition, weighted charge bound, zero iff, additivity/homogeneity."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/QueryMass.lean",
+      "relationship": "Pinned upstream: defines queryWeight/queryMass/indexMass and proves monotonicity, countable additivity in the weight, vanishing beyond a query budget per call, and the per-port queryMass budget bound. Present result aggregates these into the summed-weight exact frontier for arbitrary dominated weights."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2265",
+      "relationship": "Closest credited neighbour (merged): coherent-index mass budget frontier for indexMass blocks. Present result is a different declaration family (totalWeight/queryWeight for arbitrary call weights, no index blocks) and adds finite support at the total budget and the exact port decomposition; the weighted-bound shape is analogous and disclosed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2809",
+      "relationship": "Open neighbour: sequentialize budget exact frontier relating sequential total budget and parallel point budget for IsQueryBound. Present result does not sequentialize programs; it charges summed call weights against a fixed per-port budget."
+    }
+  ],
+  "research_direction": "Summit T1 QROM hybrid bounds: summed query weights charged exactly against per-port query budgets",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-23 before submission: GitHub all-state issue search in MuncleUscles/pq-theory for totalWeight, queryWeight and TotalQueryWeightBudget all returned 0; local novelty index likewise 0 for totalWeight/queryWeight. Nearest neighbours distinguished in prior_art. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Emulated.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-total-query-weight-budget-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-total-query-weight-budget-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.Quantum.Oracle.Emulated']) compiles with lean --trust=0 and #print axioms TotalQueryWeightBudget.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS 2026-12-19)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact budget frontier of Quantum.QuantumRuntime.totalWeight/queryWeight: truncation split for every n, vanishing of per-call weights at and beyond the total budget with the total as the exact finite sum, exact port decomposition of C-weighted trace weights into queryMass, weighted charge bound (sum' i, C i * b i) * tr rho for arbitrary trace-dominated weights, zero iff per-call vanishing, additivity and homogeneity in the weight; swept pq-theory PRs in all states and the local novelty index for totalWeight/queryWeight prior art."
+  },
+  "limitations": "Weights must be dominated by C i times the trace on positive semidefinite call inputs and the budget must have finite port support for the finite-sum form; this is exact mass/weight accounting for the hybrid charging step, not itself a hybrid distance bound or an unforgeability proof."
+}
