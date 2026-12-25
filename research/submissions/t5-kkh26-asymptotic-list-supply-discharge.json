@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: KKH26 asymptotic list bound holds unconditionally: smooth-domain supply discharged, n^c lists near capacity at every rate",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps and list decoding), stated directly over the pinned ArkLib declarations ReedSolomon.Smooth, ReedSolomon.code and Code.Lambda. The pinned theorem CodingTheory.AdditiveSetListDecoding.exists_rs_asymptotic_Lambda_lower_bound proves the ABF26 Theorem 3.15 / KKH26 asymptotic family statement only conditionally, carrying the existence of arbitrarily large smooth Reed-Solomon domains as an explicit supply hypothesis that its own documentation says isolates the finite-field existence step. This result discharges that hypothesis and states the conclusion unconditionally: for every rate rho in (0,1) and every exponent c there is a constant Kc > 0 such that for every N some smooth Reed-Solomon code of length n >= N, with rate in the band rho < k/n <= rho + 1/n, has list size at least n^c at radius within slack <= Kc/log2(n) of minimum distance. Consequence in the root statement: near capacity, polynomially large lists are unavoidable at every rate, with no unproved smooth-domain existence assumption left for consumers of the KKH26 failure-of-proximity-gaps picture to discharge themselves.",
+  "novelty": "Pinned ArkLib proves the conditional form only: exists_rs_asymptotic_Lambda_lower_bound takes supply (for every K a finite field with a smooth domain of cardinality 2^K) as a hypothesis, and the ListDecodability.Bounds module documentation repeats that the KKH asymptotic result carries smooth-domain existence as an explicit supply hypothesis. The correlated-agreement side has a private smooth-domain construction over ZMod p under a 2^K | p-1 prime hypothesis, but no public declaration discharges the Lambda-side supply, and no pq-theory submission states the unconditional family. Collision double search 2026-12-25 (anonymous, open/closed/merged): asymptotic_Lambda 0, exists_rs_asymptotic 0, KKH26 only open #3536/closed #2080, smooth supply discharge 0, GaloisField Sylow 0, supply hypothesis only #2525; local corpus grep agrees. Nearest neighbours read at statement level: open #3502 (finite correlated-agreement epsCa lower bounds on smooth and binary domains, no list-size family), credited #2465 (full-domain beyond-Johnson breakdown at discrete subfield rates, no arbitrary-rho smooth family), credited #2525 (exact frontier characterization of the near-capacity prime supply predicate, an infinitude reformulation that does not discharge any supply), open #3536 (packing cap on the useful-family template, an upper bound on the method, not the family lower bound). The new content is the supply construction itself: Galois fields of order 3^(2^K), whose unit groups have order 3^(2^K)-1 divisible by 2^(K+1), with a Sylow 2-subgroup embedded through the unit coercion as a smooth domain of cardinality exactly 2^K for every K, composed with the pinned conditional theorem so the n^c list consequence, rate band and Kc/log2(n) slack all appear in one unconditional statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/KKH26Asymptotic.lean",
+      "relationship": "Pinned upstream exists_rs_asymptotic_Lambda_lower_bound: the KKH26/ABF26 asymptotic list-size family proved modulo an explicit smooth-domain supply hypothesis. The present result proves that supply hypothesis and restates the family conclusion unconditionally with the same rate band, slack bound and n^c list consequence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3502",
+      "relationship": "Open finite correlated-agreement lower bounds on smooth and binary additive domains. Same smooth-domain setting but epsCa error floors at finite parameters; it does not state an asymptotic list-size family or discharge smooth-domain existence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2525",
+      "relationship": "Credited exact-frontier characterization of the ArkLib near-capacity prime supply predicate (infinitude reformulation, forced exponent, failure at rate 1). It characterizes a supply hypothesis for the correlated-agreement bound; it does not construct smooth domains or discharge the KKH26 Lambda-side supply."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3536",
+      "relationship": "Open KKH26 useful-family packing frontier: distinct template members meet in at most khat-c-1 points and the obtainable list bound is packing-capped. An upper bound on the template method, complementary to and not covering the unconditional asymptotic family lower bound proved here."
+    }
+  ],
+  "research_direction": "Summit T5: KKH26 asymptotic list-size lower bound over pinned ArkLib, supply hypothesis discharged.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib: verified arguments of knowledge in Lean",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned Policy v7 library supplying ReedSolomon.Smooth, ReedSolomon.code, Code.Lambda and the conditional exists_rs_asymptotic_Lambda_lower_bound, over which the unconditional statement is formulated and proved.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision 08dd9464; the KKH26Asymptotic module documentation states the supply hypothesis isolates finite-field existence and all remaining steps are proved in-tree, which is exactly the gap discharged here."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-25: operation-name and title-concept searches over open, closed and merged pq-theory PRs (asymptotic list size lower bound smooth Reed Solomon, smooth domain supply asymptotic, exists_rs_asymptotic_Lambda_lower_bound) plus local corpus full-text grep over credited 803 + open 419 (fetched 2026-12-24T21:18Z); anonymous GitHub search re-verification on 2026-12-25 (open/closed/merged): asymptotic_Lambda 0, exists_rs_asymptotic 0, KKH26 only open #3536 and closed #2080, smooth supply discharge 0, GaloisField Sylow 0, supply hypothesis nearest #2525 (iff characterization, no discharge); corpus grep agrees, none covering the unconditional family. Nearest neighbours #3502, #2465, #2525, #3536 read at statement level and differ in quantity (epsCa vs Lambda), regime (finite/discrete-rate vs arbitrary-rho asymptotic) and direction (characterization/packing cap vs discharge) as recorded in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-kkh26-asymptotic-list-supply-discharge.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Kkh26SupplyDischarge.result; Lean compile against pinned ArkLib (ListDecodability.Bounds.KKH26Asymptotic) is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "The discharge proves existence of smooth domains of every cardinality 2^K over Galois fields of order 3^(2^K); it does not give prime fields, explicit domains, or field-size control beyond existence, and the rate band, slack constant Kc and n^c list bound are exactly those of the pinned conditional theorem, neither sharpened nor extended to average-radius list decodability. The slack has only the source-supported upper bound Kc/log2(n); no matching lower bound on the radius loss is claimed."
+}
