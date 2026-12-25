@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: outside its query support a QROM program learns nothing: exact product law output x H|_T, partial-credit guessing is Binomial(|T|,1/|Y|), adaptive targets",
+  "claim": "Proves `QromPartialCredit.qrom_unqueried_partial_credit` over pinned VCVio (`qromSpec`, `qromEvalDistMap`, `QueriesWithin`, `QuantumComp.Lossless`; the statement uses no self-defined notion). Setting of credited #1405: X, Y finite, Y an additive group, H : X -> Y uniform, x an arbitrary adaptive quantum program started from any substate rho whose calls to the additive QROM oracle are supported inside S for every oracle (QueriesWithin I x S H rho for all H), T a finset disjoint from S, p the output leaf, and gy t p the guess for H t read from it. Four exact laws, for every leaf event P (Pr[P] = qromEvalDistMap I x rho (fun _ p => P p) {True}, the output mass on P; it is tr rho * Pr[P] for a lossless program): (1) product law: for every v : X -> Y, Pr[P p and H = v on T] = Pr[P p] / |Y|^|T|, i.e. the output is exactly independent of H restricted to T, which stays uniform; (2) for every U subset of T, Pr[P p and {t in T : gy t p = H t} = U] = Pr[P p] * (|Y|-1)^(|T|-|U|) / |Y|^|T|; (3) for every j, Pr[P p and #{t in T : gy t p = H t} = j] = Pr[P p] * C(|T|,j) * (|Y|-1)^(|T|-j) / |Y|^|T|; (4) if x is lossless and tr rho = 1, the number of correctly guessed points of T is exactly Binomial(|T|, 1/|Y|); (5) adaptively chosen targets: if the program itself outputs the finset T' p of points it wants to guess (always outside S), then Pr[all points of T' p guessed correctly] = sum over U of Pr[T' p = U] * |Y|^-|U|, the expected |Y|^-|T' p|. In words: whatever the program does inside S, each point of T is guessed correctly independently with probability exactly 1/|Y|, independently of everything else the program outputs. At U = T (j = |T|) with P = True this is #1405's all-points law |Y|^-|T|; j < |T| gives the partial-credit probabilities #1405 left open (e.g. at least one correct point: 1 - (1 - 1/|Y|)^|T|), the mass factor extends every law to lossy programs, and (5) lets the guessed set itself be chosen adaptively from what the program saw inside S. Proof (all formal, dependency-free): `qromEvalDistMap_eq_of_translate_count` makes #1405's translation argument generic in the event: translating H on T by c : T -> Y does not change the run (upstream `jointPost_additiveOracleRuntime_eq_of_eqOn`, since the calls stay in S), so for any event whose translation count sum_c 1[E(upd H c, p)] equals 1[P p] * K, averaging over H gives probability Pr[P] * K / |Y|^|T|. `count_point` gives K = 1 (one translate matches v), `count_subset` gives K = (|Y|-1)^(|T|-|U|) as a product over T of per-point sums (`Fintype.prod_sum`), `count_card` gives K = C(|T|,j) (|Y|-1)^(|T|-j) by splitting over `powersetCard j T`; `mass_eq_of_lossless` identifies the total mass with tr rho; (5) partitions the event along the value of T' p (`qromEvalDistMap_eq_sum_partition`) and applies (1) on each piece.",
+  "novelty": "Credited #1405 proves the all-points-correct law |Y|^-|T| for lossless programs and lists as not treated: 'partial-credit guessing (some but not all points of T)' and 'lossy programs'. This record closes both in #1405's own setting and sharpens its 'learns nothing outside' into the exact product law (1): the joint law of the output and H|_T is the product of the output law and the uniform law, for every leaf event; hence the full law of the correct set (every subset U, every count j), with the output mass replacing tr rho for lossy programs; #1405's value is the U = T corner. Credited #1792 (multicollision on an unqueried finset) and #1793 (injectivity on an unqueried finset) are laws of events about H|_T alone in the same setting; (1) gives both as sums over v of its P = True case, so this record is their common generalization, not a new value for either. (5) adds adaptively chosen target sets of any size; open #1794 is its single-point case (a leaf-chosen candidate outside S hits a fixed target with probability mass/|Y|), and every other guessing record (#1400, #1405, #131, #3250) has a fixed T. Credited #1400 is the zero-query all-points value; credited #131 is a worst-case compressed-oracle bound on outputting a partial table after q queries (no exact per-subset probabilities). Our open #3250 treats #1405's other limitation (query support reaching T) for the all-points event only; complementary. Open #2428 is the all-correct event at |T| = 2; open #2437 is two disjoint-support programs sharing one oracle; open #3125 is zero-point parallel-QROM preimage guessing. Upstream VCVio has only the zero-query `qromEvalDistMap_guess_zero`. Search 2026-12-21/22: pq-theory titles to #3285 and the evidence index (partial, lossy, guess, support, unqueried, binomial, Bernoulli): no other record states this law.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1405 (T1.4, QueriesWithin guessing, credited)",
+      "relationship": "Exact |Y|^-|T| for the all-points-correct event of a lossless program with calls in S disjoint from T. Its translation argument is reused, made event-generic; its limitations 'partial-credit guessing' and 'lossy programs' are what this record closes."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1400 (T1.4, zero-query s-point guessing, credited)",
+      "relationship": "Zero-query all-points value |Y|^-s; here any number of calls inside S, every subset and count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #131 (T1.4, sharp partial-table concentration, credited)",
+      "relationship": "Worst-case compressed-oracle bound by query count on outputting a correct partial table; complementary: this record is exact, per subset, for calls that avoid T."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #3250 (ours; guessing when the queries reach T, priced by query mass)",
+      "relationship": "Closes #1405's other limitation (support reaching T) for the all-points event only; no shared theorem, no partial credit there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PRs #2428, #2437, #3125, #1794 (two-point joint law outside the support; disjoint-support independence; zero-point parallel preimage guessing; leaf-chosen preimage candidate outside S)",
+      "relationship": "Neighbouring exact laws in the QueriesWithin family; none states the correct-subset or count law for a finset T. #1794 is the |T'| = 1 case of (5)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #1792 and #1793 (T1.1, multicollision and injectivity on an unqueried finset, credited, chuanqili77)",
+      "relationship": "Exact laws of events about H|_T alone for calls inside a disjoint S; both are sums over v of the P = True case of (1). This record is their common generalization (every leaf event, partial credit, lossy programs), not a new value for either."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio, VCVio/Quantum/Oracle/Model.lean (`QueriesWithin`, `jointPost_additiveOracleRuntime_eq_of_eqOn`, `qromEvalDistMap_guess_zero`)",
+      "relationship": "Upstream support predicate and 'the oracle is only seen where it is queried' lemma used in the proof; upstream states only the zero-query guessing law."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable QROM library: exact independence of the output from the oracle outside the query support, partial-credit guessing law",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Read the limitations of credited #1405 (2026-12-21): its translation argument never uses the shape of the event, so the whole law of the correctly guessed set follows from counting translations; the generic averaging lemma and the two counts were worked out and formalized here.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1405",
+        "title": "T1.4: QROM queries supported in S learn nothing outside: guessing H on a disjoint finset T is exactly |Y|^-|T|",
+        "authors": [
+          "pq-theory contributor of PR #1405"
+        ],
+        "relationship": "Setting, hypotheses and translation argument reused; this record gives the full partial-credit law in that setting.",
+        "priority_evidence": "Credited on the pq-theory evidence ledger (2026-12-15)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Model.lean",
+        "title": "VCVio Quantum oracle model (QueriesWithin, additive oracle runtime)",
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "relationship": "Pinned upstream definitions and the support lemma `jointPost_additiveOracleRuntime_eq_of_eqOn` the proof rests on.",
+        "priority_evidence": "Pinned by the pq-theory Policy v7 (VCVio@27feb655)."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-unqueried-partial-credit-exact-law.json",
+    "reproduce": "Run `pnp check research/submissions/qrom-unqueried-partial-credit-exact-law.json --lean` (Policy v7, Lean 4.36.0, VCVio@27feb655; imports VCVio.Quantum.Oracle.Model; no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-1",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent designed the event-generic averaging lemma and the two translation counts and wrote the Lean 4 proof; the translation argument is adapted from credited #1405."
+  },
+  "limitations": "Calls must avoid T (QueriesWithin for every oracle, as in #1405; in (5) every output set T' p must avoid S); the version where the query support reaches T, with the law perturbed by the query mass on T, is not treated here (our open #3250 does it for the all-points event only). Events are about the classical output leaf (guesses and the leaf event P), not about a measurement of the final quantum register; the latter follows from the same upstream invariance of jointPost but is not stated. mass is the program's total output mass (tr rho when lossless); no bound on it in terms of the program is claimed or needed. The formulas use natural-number subtraction |Y|-1 and |T|-|U|; at |Y| = 1 they correctly concentrate the law at U = T. No statement about leanXMSS unforgeability is made; this is the exact partial-credit base law such bounds interpolate from."
+}
