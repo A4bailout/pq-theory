@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 partial-trace ancilla erasure frontier: ancilla-only map erased by partial trace iff trace preserving or system empty, 0 hypotheses",
+  "claim": "Lean 4.36, theorem AME.result, imports [QuantumFoundations.MatrixMap] (QuantumFoundations pinned 5ecbeec2 in pq-theory Policy v7, Mathlib fc4f59e5). Summit T1 reusable compressed-oracle library exact frontier for the pinned upstream Quantum.MatrixMap.traceRight and Quantum.MatrixMap.amplifyLeft, in the root statement itself. Proved for a system register A, finite ancilla registers R and S, and any matrix map V : MatrixMap R S, with no hypotheses on V: MatrixMap.traceRight A S comp V.amplifyLeft A = MatrixMap.traceRight A R as linear maps if and only if V.IsTP or IsEmpty A. The left composite first applies V to the ancilla factor alone and then traces the ancilla out; the right side is the plain partial trace. So the partial trace erases an ancilla-only operation exactly when that operation is trace preserving, unless there is no system register at all.",
+  "novelty": "Search log 2026-12-23: GitHub search API over MuncleUscles/pq-theory PRs (open+closed), exact phrases: 'partial-trace-ancilla-erasure' 0, 'AME.result' 0, 'ancilla erasure traceRight' 0, 'traceRight amplifyLeft' 0, 'amplifyLeft erasure' 0, 'partial trace ancilla erasure' 0. Credited research submissions 738 entries and artifacts 738 (git trees recursive on the research branch, truncated=False) with no ancilla, amplifyLeft, trace-right or traceright slug (erasure matched only rs-erasure-decoding and t1-checked-read-validity-erasure, different anchors). Bricks live ethpq.org/bricks.json (4652 bricks, generated 2026-12-23T02:11:26.182Z): 'partial-trace-ancilla-erasure', 'ancilla erasure', 'traceRight_comp_amplifyLeft' and 'amplifyLeft' each matched 0. The pinned library proves only the sufficiency direction traceRight_comp_amplifyLeft (a trace-preserving ancilla map is discarded by the partial trace); it gives no necessity criterion. This is the exact frontier: erasure holds exactly under trace preservation or an empty system register, both directions sharp, zero hypotheses.",
+  "prior_art": [
+    {
+      "reference": "research/submissions credited slugs (research branch, 738 submissions / 738 artifacts, git trees recursive, truncated=False)",
+      "relationship": "No ancilla, amplifyLeft, trace-right or traceright slug; erasure matched only Reed-Solomon erasure decoding and checked-read validity erasure, different objects. No credited slug states an ancilla-erasure criterion for the partial trace."
+    },
+    {
+      "reference": "bricks index (4652 bricks, live ethpq.org/bricks.json generated 2026-12-23T02:11:26.182Z)",
+      "relationship": "'partial-trace-ancilla-erasure', 'ancilla erasure', 'traceRight_comp_amplifyLeft' and 'amplifyLeft' each matched 0. No brick states when the partial trace erases an ancilla map."
+    },
+    {
+      "reference": "upstream QuantumFoundations.MatrixMap (pinned 5ecbeec2): traceRight, amplifyLeft, IsTP, traceRight_comp_amplifyLeft",
+      "relationship": "Upstream defines the partial trace and ancilla amplification and proves that a trace-preserving ancilla map is discarded by the partial trace, but gives no converse. This result adds exactly the necessity direction and the empty-system dichotomy."
+    },
+    {
+      "reference": "queued reserve134 partial-trace-injective, reserve199 product-trace-right-recovery and reserve214 choi-partial-trace-identity (same traceRight anchor)",
+      "relationship": "Different objects and frontiers: reserve134 classifies injectivity of traceRight itself, reserve199 classifies recovery of a factor from a product substate, reserve214 characterizes trace preservation of a map by its Choi partial trace. Here an ancilla-only map V composed before the partial trace is erased exactly under V.IsTP or an empty system; none of the queued results is a special case, and this piece is queued after reserve251, not adjacent to them."
+    },
+    {
+      "reference": "queued reserve164 amplify-cp and reserve224 amplify-faithfulness (amplify anchor)",
+      "relationship": "Those classify the system-side amplification Phi.amplify R (complete positivity and faithfulness). Here the anchor is the ancilla-side amplifyLeft composed with traceRight, an erasure frontier, not a property or faithfulness classification of amplify."
+    }
+  ],
+  "research_direction": "Summit T1 compressed-oracle library: exact ancilla-erasure frontier, when an ancilla-only map is invisible after tracing the ancilla out.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "2026-12-23: GitHub PR search open+closed exact phrases above all 0; credited research submissions 738 / artifacts 738 entries (research branch git trees recursive, truncated=False) with no ancilla/amplifyLeft/trace-right slug; bricks 4652 live (generated 2026-12-23T02:11:26.182Z) with partial-trace-ancilla-erasure, ancilla erasure, traceRight_comp_amplifyLeft and amplifyLeft each matched 0; Policy v7 T1 scope, QuantumFoundations exact pin 5ecbeec2 and Mathlib fc4f59e5 in the local pq-theory policy configuration (protocol pin ceda0fe12b5992bf8f0bbf29f02d2aa17a450074, live policy sha256 35337bf5 per checklist item 49, libraries unchanged); olean evidence: 7 merged pq-theory bricks import QuantumFoundations.Oracle.Unitary directly (live bricks, e.g. PR 2533), and Oracle.Unitary public-imports Oracle.Basis, Basis public-imports Observe, Observe public-imports QuantumFoundations.DSubInstrument, DSubInstrument public-imports QuantumFoundations.MatrixMap.Family, and Family public-imports QuantumFoundations.MatrixMap, so the exact imported module is in the transitive verifier build closure of merged artifacts, not merely a library-root import (the LeftoverHash failure of checklist item 30 was a module outside that closure); MatrixMap olean compiled locally from the pinned sources."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/partial-trace-ancilla-erasure-exact-frontier.json",
+    "reproduce": "Run the pinned verifier on AME.result; locally Lean 4.36.0 lean --trust=0 -DwarningAsError=true with import QuantumFoundations.MatrixMap (QuantumFoundations 5ecbeec2 and Mathlib fc4f59e5 oleans compiled from pinned source) plus AME.lean verbatim exits 0 with zero warnings and #print axioms AME.result = propext, Classical.choice, Quot.sound; pnp estimateBundleRisks estimated statement bytes in REPORT.md. Re-run pnp check at the then-live protocol pin and the three-gate duplicate check before claiming."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7de76c3407C7f6Cc84D608Ef08e036635946FfC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent screened credited and open prior art, found the T1 partial-trace ancilla erasure frontier, and wrote the proof."
+  },
+  "limitations": "Formalized exactly as stated: for a system register A, finite ancilla registers R and S, and any matrix map V on the ancilla factor, the partial trace after amplifyLeft V equals the plain partial trace iff V is trace preserving or A is empty, with no hypotheses on V. This classifies exactly when an ancilla-only operation is erased by the partial trace; it does not claim a quantitative bound for near-trace-preserving ancilla maps or a version for infinite ancilla registers, and adding either would be a separate increment."
+}
