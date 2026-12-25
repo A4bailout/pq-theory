@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: golden-sine centre x/(x^2+x-1) vs RS(n,2) exact agreement spectrum, all characteristics (formal)",
+  "claim": "For every finite field F with q = |F|, Contribution.result gives the complete agreement spectrum of the dimension-2 Reed-Solomon code RS(n,2) of affine lines u+v*x on the domain E = {x : x*x+x-1 != 0} of size n = q-s, where s = #{a : a^2+a-1 = 0} in {0,1,2} counts the golden poles in F (a double pole a = 2 in characteristic 5), against the golden-sine centre x |-> x/(x*x+x-1), with no characteristic or field-size restriction. The Lean statement is fully inlined through a bound denominator g = fun x => x*x+x-1: it quantifies over E, the agreement-count function f with f(l) = #{x in E : l.1+l.2*x = x/g(x)}, q = |F|, n = |E|, and the single correction k = 3*b+2*c with b = #{a in E : a*a = -1} and c = #{a in E : a*a*a = -3*a-1}. Every line agrees with the centre in at most 3 positions, and the numbers N3, N2, N1, N0 of lines at agreements 3, 2, 1, 0 satisfy exactly 6*N3+4*n = n*n+1+k, 2*N2+1+k = 3*n, 2*N1+n*(n+2) = 2*n*q+1+k and 6*(N0+n*q)+1+k = 6*q*q+2*n*n+n. The proof caps agreement by the cubic v*X^3+(u+v)*X^2+(u-v-1)*X-u and uses the first three factorial moments: three distinct centre points x, y, z are collinear exactly when x*y*z = -(x+y+z)-1, the forced third point -(x+y+1)/(x*y+1) always lies back in E since its denominator norm factors as -(x^2+x-1)(y^2+y-1)/(x*y+1)^2, and the three pairwise disjoint degeneracy loci x*y = -1, y*(x^2+1) = -2*x-1, x*(y^2+1) = -2*y-1 contribute exactly k = 3*b+2*c.",
+  "novelty": "Summit T5 Reed-Solomon proximity: exact list sizes at every agreement level for a concrete centre against RS(n,2) with n = q-s, rather than a generic bound. The quantitative obstacle is the top level, one past the dimension: the list is governed by collinear triples, and for this golden-sine centre the poles are the golden-ratio conjugates of discriminant 5, so s in {0,1,2} tracks the splitting of x^2+x-1 (double pole in characteristic 5), collinearity is x*y*z = -(x+y+z)-1 with a constant term absent from the sine and hyperbolic-sine identities, and the correction k = 3*b+2*c comes from the tangent map a |-> -(2*a+1)/(a^2+1), undefined exactly at the b points a^2 = -1 and fixed exactly at the c points a^3+3*a+1 = 0; the two loci are disjoint inside E because their overlap forces the characteristic-5 pole a = 2. That single k propagates through all four levels, characteristic-free once n and k are carried. Swept 2026-12-21: 733 research-branch submission slugs and 733 artifact slugs (golden/sine/cyclotomic neighbours only), GitHub PR title search for golden-sine (only the open constant-numerator golden centre #3077) and code search for the centre formula (0 hits); no golden-sine spectrum record.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #3077 (closed), golden centre 1/(x^2+x-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Same golden denominator and domain, but constant numerator 1: collinearity x*y+y*z+z*x = 2 type, centre never zero. Here the numerator is x, the centre is zero at 0, collinearity is x*y*z = -(x+y+z)-1, the forced third point is -(x+y+1)/(x*y+1), and the correction is k = 3*b+2*c from a^2 = -1 and a^3+3*a+1 = 0; a different centre, identity and census."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3161 (merged, credited 900), hyperbolic-sine centre x/(x^2-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Poles +-1 always in F, collinearity x*y*z = -(x+y+z) with no constant term, tangent map -2*a/(a^2+1) fixed at a = 0 or a^2 = -3. Here the poles are golden conjugates present only when x^2+x-1 splits, collinearity carries the extra -1, the tangent map is -(2*a+1)/(a^2+1) fixed at a^3+3*a+1 = 0, and n = q-s varies with the discriminant-5 splitting."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2939 (merged, credited 900), cyclotomic centre x/(x^2+x+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Poles at primitive cube roots of unity, collinearity x*y*z = x+y+z+1, correction from a^2 = 1 and a^3 = 3*a+1. Here the denominator is x^2+x-1 (discriminant 5, not -3), collinearity is x*y*z = -(x+y+z)-1, and the correction is from a^2 = -1 and a^3+3*a+1 = 0; the two centres coincide only in characteristic 2, where the statement is the same uniform census."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2741 (merged, credited 475), sine centre x/(x^2+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Poles at square roots of -1, collinearity x*y*z = x+y+z, correction from a^2 = 1 and a = 0 or a^2 = 3. Here the poles are golden conjugates, collinearity is x*y*z = -(x+y+z)-1, and b counts a^2 = -1 inside E while c counts the cubic a^3+3*a+1 = 0, a different domain, identity and correction."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2698 (merged, credited 900), two-pole centre x^-1+(x-1)^-1 vs RS(q-2,2) exact agreement spectrum",
+      "relationship": "Two simple poles at 0 and 1, domain size fixed q-2, reciprocal collinearity with square- and cube-root corrections. The golden-sine centre is regular at 0, its pole count s in {0,1,2} depends on discriminant-5 splitting, and collinearity is x*y*z = -(x+y+z)-1 with correction k = 3*b+2*c."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3045 (closed), split-Cauchy centre 1/(x^2-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Reciprocal centre on {x : x^2 != 1} with pairwise-product collinearity. Here the centre is x/(x^2+x-1) on the golden-punctured domain, zero at 0, with triple-product collinearity x*y*z = -(x+y+z)-1 and tangent-locus correction k = 3*b+2*c."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3079 (closed), symmetric Laurent centre x^2+(x^2)^-1 vs RS(n,2) exact agreement spectrum",
+      "relationship": "Laurent centre with quadratic part and a double pole at 0, extremal sets classified. The golden-sine centre has no polynomial part and no pole at 0; its poles are the golden conjugates and its census is governed by the tangent map -(2*a+1)/(a^2+1)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2608 (merged), cosine centre (1-x^2)/(1+x^2) vs RS(q,2) exact agreement frontier",
+      "relationship": "Complementary centre only in the pole-free regime q = 3 mod 4, an agreement-3 classification, not a census. Here the centre is x/(x^2+x-1) over every finite field and all four levels N0..N3 are given in closed form in q, n, k."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(n,2)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 instance on the domain {x : x^2+x-1 != 0} is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Centre-spectrum records on this track (two-pole, sine, cyclotomic and hyperbolic-sine centres) plus the golden-sine collinearity identity: three distinct points of x/(x^2+x-1) are collinear exactly when x*y*z = -(x+y+z)-1, and the forced third point -(x+y+1)/(x*y+1) always lies back in the domain since its denominator norm factors as -(x^2+x-1)(y^2+y-1)/(x*y+1)^2, so the factorial-moment census closes with the single correction k = 3*b+2*c."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-golden-sine-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the golden-sine-centre agreement-spectrum proof: cubic agreement cap, unique line through two centre points, collinearity criterion x*y*z = -(x+y+z)-1, forced third point -(x+y+1)/(x*y+1) staying in the domain via the -(x^2+x-1)(y^2+y-1) denominator-norm factorisation, three pairwise disjoint degeneracy loci giving k = 3*b+2*c with b counting a^2 = -1 and c counting a^3+3*a+1 = 0 inside the domain (overlap only at the characteristic-5 pole), and the exact four-level spectrum in every characteristic; verified locally with exact axioms."
+  },
+  "limitations": "The dimension is exactly 2 and the domain is exactly {x : x*x+x-1 != 0} of size n = q-s; the spectrum is stated through n and the single correction k = 3*b+2*c rather than split into closed forms by discriminant-5 splitting, the splitting of a^2 = -1 and a^3+3*a+1 = 0, and characteristic (in characteristic 2 the denominator equals x^2+x+1, so the centre coincides with the cyclotomic centre there). This is an exact centre spectrum at agreement at most 3; it makes no Johnson-regime, capacity, or general list-decoding claim and does not treat higher dimensions."
+}
