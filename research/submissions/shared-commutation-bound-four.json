@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: shared P2's commutation field needs no assumption - it holds with constant four for every shared oracle, extractor and encoding",
+  "research_direction": "Summit T1 Wave 2 (VCVio#1547 multi-extractability over one shared compressed oracle): the conditions of CDHZ Definition 7.3', VCVio Quantum/VC/SharedOracle",
+  "claim": "SharedComFour.sharedComBound_four proves, over the pinned VCVio@27feb655 definitions and with no candidate-defined declarations in its statement, that Quantum.SharedComBound E ME code (fun _ => 4) holds for every shared vector-commitment oracle E : SharedVCOracle X Y, every shared multi-extractor ME over E.S and every tuple encoding code, with no hypothesis on any of them: both the ordinary commutation error sharedComError of the extraction unitary against the shared oracle port, and the summed read commutation error sharedReadComError of the extraction unitary against the projective classical reads, are at most four against every total call budget t, with the read half summed over all retained answers at an address that may depend on the final classical outcome.",
+  "novelty": "Quantum.SharedComBound is defined in the pinned library as the second half of shared P2 and is required as the com field of Quantum.SharedIsMultiExtractableWith and Quantum.ShapedIsMultiExtractableWith, and the pinned tree concludes it nowhere: a grep for SharedComBound over pinned VCVio finds only the definition and the two bundle fields. It is load-bearing for an open target the library itself states: SharedMerkle.shared_isMultiExtractableWith, the O4 target of leanvm-pq-soundness, is stated in the pinned tree with sorry, and the error bundle it is stated with, sharedMerkleErrors, prices its com field as min 4 (24 * min 1 ((kc + 2t)/N)). That leading 4 is exactly the universal commutation cap, and nothing in the pinned tree establishes it for the shared defects, so the bundle's own price is unjustified as it stands. This discharges the field once and for all, with an absolute constant and no hypotheses on the oracle, the extractor or the encoding, which means the min 4 branch is now sound for every shared oracle and no error budget has to carry a commutation term. The quantitative content is that the shared extraction unitary is unitary (sharedExtractUnitary_mem_unitaryGroup) and the shared classical reads are Kraus-complete after framing, which together cap both defects; the framed completeness of the shared reads, the shared analogue of VCOracle.read_kraus_complete, is proved here because the pinned library states it only for the k-indexed VCOracle addresses.",
+  "limitations": "This is the second half of P2 only, and the constant four is the universal two-unitary commutator cap, not a bound exploiting any structure of a particular shared oracle: for the concrete sharedCompressedVCOracle no better constant is claimed, and no lower bound is proved, so four is not shown to be attained. The argument follows the shape of the pinned unshared comBound_four for VCOracle, transposed to the shared registers and to reads addressed by X alone; what is new is the statement about the shared definitions, which nothing in the pinned tree concluded, and the unconditional availability of the field, not the commutator inequality itself. The other fields of the shared bundles (admissibility, P1, P2's first half, P3, P4 and P5) are untouched.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/VC/SharedOracle.lean (SharedComBound, sharedComDefect, sharedComError, sharedReadComDefect, sharedReadComError, sharedExtractUnitary, sharedExtractUnitary_mem_unitaryGroup, SharedIsMultiExtractableWith, ShapedIsMultiExtractableWith)",
+      "relationship": "Pinned source of every definition in the statement. It defines the predicate, requires it as the com field of both shared bundles, and proves no instance of it."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/VC/Merkle/SharedMultiExtractable.lean (shared_isMultiExtractableWith, stated with sorry at line 445; sharedMerkleErrors, sharedMerkleErrors_le_cdhz)",
+      "relationship": "The open target whose error bundle prices this field at 4. The target is unproved in the pinned tree and its com price has no pinned justification; this filing supplies it."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/VC/MultiExtractable.lean (ComBound, comDefect_trace_le_four, readComDefect_trace_le_four, comBound_four) and VCVio/Quantum/VC/Emulated.lean (VCOracle.read_kraus_complete)",
+      "relationship": "The unshared analogue, which the pinned library does prove with the same constant. Its statement is about the k-indexed VCOracle defects and does not imply the shared ones; its read completeness is stated for addresses in Fin k x X, so the shared framed completeness is proved here."
+    },
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/MatrixMap/Comparison.lean (MatrixMap.sum_trace_conj_sub_le_four)",
+      "relationship": "Pinned source of the universal commutator cap used by both halves."
+    },
+    {
+      "reference": "Chiesa, Di, Hu and Zheng, ePrint 2025/2166, Definition 7.3 and 7.3', condition P2",
+      "relationship": "The commutation condition that the pinned predicate formalises for one shared oracle."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scanned the pinned VCVio tree for Prop-valued definitions that no theorem concludes, found that three fields of the shared-oracle bundles are among them, checked which of the three has a pinned unshared counterpart that is proved, and proved the shared statement from the pinned shared unitarity law plus a shared framed read-completeness lemma proved here."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the undischarged field and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/shared-commutation-bound-four.json",
+    "reproduce": "pnp check research/submissions/shared-commutation-bound-four.json --lean"
+  }
+}
