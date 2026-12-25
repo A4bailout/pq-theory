@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact frontier: ArkLib entQ data-processing gap, lossless iff no positive atoms merged, sharp merge price",
+  "claim": "For pinned ArkLib@08dd9464 Probability.entQ/weightLaw/IsProbWeight (finite types, probability weight mu, variable X, push-forward f, base q>1): (1) the exact data-processing gap entQ q mu X - entQ q mu (f o X) equals (sum over b of p b * log (P (f b) / p b)) / log q, where p = weightLaw mu X and P = weightLaw mu (f o X); (2) the push-forward is lossless, entQ q mu (f o X) = entQ q mu X, iff f merges no two positive-probability atoms; (3) merging two distinct atoms b1,b2 with f b1 = f b2 costs at least the sharp two-atom price (p b1 * log ((p b1+p b2)/p b1) + p b2 * log ((p b1+p b2)/p b2)) / log q. Upstream proves only the inequality entQ_comp_le and the sufficient direction entQ_eq_of_inverse; the exact gap, the necessity direction and the sharp merge price are new.",
+  "novelty": "Non-routine component: necessity plus exact gap decomposition plus sharp merge price for the pinned ArkLib base-q entropy entQ, whose upstream file proves only data-processing inequality entQ_comp_le and the sufficient lossless direction entQ_eq_of_inverse. Downstream consumer: ArkLib random-linear-code list-decodability capacity bounds and the entQ_cond_le_err Fano bound in the same pinned file, which consume entQ estimates; an exact gap quantifies exactly what any push-forward/coarsening step in those arguments loses. Prior-art search 2026-12-24: pq-theory PR full-text entQ 0, weightLaw 0, entropy data processing gap 0, entropy lossless merge atoms 0; bricks snapshot entQ 0; pinned FiniteEntropy.lean contains no gap identity, no equality necessity and no merge lower bound. The entropy facts are classical; the formal exact frontier for the pinned definitions, with the necessity direction upstream omits, is the contribution, disclosed as such.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Probability/FiniteEntropy.lean",
+      "relationship": "Pinned upstream definitions IsProbWeight, weightLaw, entQ with entQ_comp_le (data-processing inequality) and entQ_eq_of_inverse (lossless when a left inverse exists on the range). This result does not restate those: it computes the gap exactly, proves losslessness is also necessary in the no-merged-positive-atoms form, and lower-bounds the cost of merging two atoms sharply."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3086",
+      "relationship": "Open adaptive-reply worst-case event count frontier for ArkLib maxEventCountWithReply. Different observable and family: finite bad-event counting versus entropy of a push-forward; no shared statement component."
+    }
+  ],
+  "research_direction": "T5 proximity/list-decoding entropy budgets: exact data-processing gap and lossless-iff for pinned ArkLib entQ",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalization of a new exact frontier for pinned ArkLib Probability.entQ. Prior-art search 2026-12-24: pq-theory PR full-text entQ 0, weightLaw 0, colloquial entropy data processing gap / entropy lossless merge atoms 0; bricks snapshot entQ 0; upstream FiniteEntropy.lean at ArkLib@08dd9464 has only the inequality and sufficient direction, no gap identity or necessity. Search limits: GitHub full-text and the bricks snapshot may lag very recent PRs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-entq-data-processing-gap-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, Mathlib pin fc4f59e5: artifact source has no import lines. Locally verified both ways against a verbatim stub of the pinned ArkLib IsProbWeight/weightLaw/entQ definitions and weightLaw_nonneg/weightLaw_comp: declared-imports strength (Mathlib.Tactic.Linarith/Ring plus the upstream module's Log imports) and Mathlib.Tactic strength, lake env lean --trust=0 -DwarningAsError=true exit 0 both, #print axioms Contribution.result = [propext, Classical.choice, Quot.sound], no sorry/native_decide/bv_decide, pp.all rendered root type 4605 bytes. Hosted Lean is the final check of the real pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdfcaF7fA80a9565FcCE3AC2F3373BB7a8463211a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact data-processing frontier for pinned ArkLib entQ: exact gap decomposition, lossless iff no two positive-probability atoms are merged, and the sharp two-atom merge price."
+  },
+  "limitations": "Finite types and real-valued probability weights only, matching the pinned entQ API; it does not by itself improve any list-decoding capacity bound, whose coarsening steps must first be encoded as push-forwards. Local verification used a verbatim stub for the ArkLib definitions; the real pinned import is checked by hosted Lean. The underlying entropy identities are classical."
+}
