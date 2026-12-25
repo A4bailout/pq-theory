@@ -1,0 +1,40 @@
+{
+  "attribution": {
+    "contributions": "Authored by an AI agent run by the PR author (contributor of record and credit recipient): chose the restricted tensor powers generator zero-evading target after three-way collision audit, derived the exact prod n - prod (n - d) frontier with attainment and collapse cliff, wrote and checked the Lean proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xf5D34Ac3eFda02AC5B057bA7c1D386F8004A716B"
+  },
+  "claim": "Contribution.result settles the exact zero-evading frontier of the pinned ArkLib restricted tensor powers generator tensorGeneratorPiUnivariateOn (ArkLib@08dd9464, Data/CodingTheory/ProximityGenerator/PolynomialGenerator.lean: Generator (forall i, S i) ((i : Fin s) -> Fin (d i + 1)) F, x |-> fun j => prod i, (x i : F) ^ (j i : Nat) for seed subsets S i of a field F and per-coordinate degrees d i), let-inlined verbatim in the statement; cnt v counts grid seeds x orthogonal to a test vector v, and n i = |S i|. (1) Exact frontier: every nonzero v has cnt v <= prod i, n i - prod i, (n i - d i), with truncated subtraction, i.e. the zero-evading error is at most 1 - prod i, (1 - d i / n i) in count form, strictly sharper than the Schwartz-Zippel sum bound sum i, d i / n i. (2) Sharpness: the frontier is attained, by the coefficient vector of the product of per-coordinate vanishing factors prod i, prod a in B i, (X_i - a) with B i subset S i of size min (d i) (n i). (3) Collapse cliff: some nonzero v is orthogonal at every grid seed (cnt v = prod i, n i, zero-evading error exactly 1) if and only if some coordinate seed set is too small, n i <= d i. Upstream proves MCA bounds for this generator through the tensor composition of the univariate factors but states no zero-evading count; here the exact count frontier, its attainment, and the precise collapse threshold are settled, so every coordinate seed-set size, not the field size, is the binding constraint for tensor curve batching over restricted seed grids.",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-tensor-powers-generator-seed-grid-zero-evading-frontier.json",
+    "reproduce": "Run pnp check on the record. Contribution.result bundles the exact prod n - prod (n - d) zero-evading frontier, its attainment, and the collapse iff some n i <= d i for the pinned ArkLib tensorGeneratorPiUnivariateOn let-inlined verbatim (x |-> fun j => prod i, (x i : F) ^ (j i : Nat)). Locally verified Lean 4.36.0 lean --trust=0 -DwarningAsError=true exit 0 in assembled B_test form, axioms within propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide, artifact source zero import lines, statement let-inlined with no self-definitions, 0/3 conjuncts closed by rfl/simp/decide/omega/tauto/aesop."
+  },
+  "kind": "lemma",
+  "limitations": "Exact seed-count frontier of the generator dot product only: it identifies the zero-evading error of the restricted tensor powers generator as exactly 1 - prod i, (1 - d i / n i) in count form, but does not by itself bound MCA error over a Reed-Solomon code. The seed sets S i are arbitrary finite subsets of an arbitrary field; the s = 1 case recovers the credited univariate frontier and is not claimed as new, and intermediate spectrum values are not claimed (they are not all attained for s >= 2).",
+  "novelty": "New exact frontier for the pinned ArkLib tensorGeneratorPiUnivariateOn, whose zero-evading count was unstated: upstream proves isMCAGenerator_tensorGeneratorPiUnivariateOn via tensor composition of univariate MCA bounds, with no zero-evading frontier, attainment, or collapse threshold. The univariate restricted powers spectrum (credited PR #2631) is the s = 1 special case of part (1)-(2); the new content is the s-coordinate product frontier prod n - prod (n - d), which is not the sum of the univariate frontiers and is strictly sharper than Schwartz-Zippel, together with the collapse iff some n i <= d i, which has no univariate analogue. The abstract tensor zero-evading composition law (credited PR #2418) composes given factor errors eps + eps' - eps*eps'; here the exact frontier of the concrete restricted tensor powers generator itself, the input quantity such composition consumes. The affine-space generator spectrum (credited PR #2457) concerns a different generator. Three-way collision check 2026-12-23: research branch tree (747 submission slugs, no tensor-powers-on/seed-grid zero-evading slug; nearest are the heterogeneous-grid MCA joint-fit bound-not-attained and the bivariate total-degree grid zero budget, different objects), GitHub open+merged search tensorGeneratorPiUnivariateOn 0 hits.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2631",
+      "relationship": "Credited restricted univariate powers generator zero-evading spectrum, max min(d,|s|) with full interval spectrum and collapse iff |s| <= d. That is the s = 1 case; here the s-coordinate tensor generator over a seed grid, frontier prod n - prod (n - d) (not a sum of univariate frontiers, sharper than Schwartz-Zippel), attainment by per-coordinate vanishing factors, and collapse iff some n i <= d i."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2418",
+      "relationship": "Credited abstract tensor zero-evading generator composition law (error eps+eps'-eps*eps'). That composes abstract generators with given factor errors; here the exact zero-evading frontier of the concrete pinned tensorGeneratorPiUnivariateOn itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2457",
+      "relationship": "Credited affine-space generator zero-evading spectrum {0, q^(l-1)} with uniform fibers. Different generator (multivariate degree-one); here the tensor product of restricted univariate powers curves over a seed grid."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited 2026-12-23 against Wave 2 policy (ArkLib@08dd9464): research tree 747 submission slugs with no tensor-powers-on seed-grid zero-evading slug; GitHub open+merged tensorGeneratorPiUnivariateOn 0 hits; univariate powers-on spectrum (#2631), abstract tensor composition (#2418) and affine-space spectrum (#2457) disclosed as nearest neighbours stating different generators or the s = 1 case."
+  },
+  "research_direction": "T5 RS proximity / MCA generators: exact zero-evading frontier of the pinned ArkLib tensor powers generator over a seed grid.",
+  "schema_version": 3,
+  "title": "Summit T5: ArkLib tensor powers generator zero-evading exact frontier over a seed grid: max prod n - prod (n-d), attained, collapse iff some n_i <= d_i"
+}
