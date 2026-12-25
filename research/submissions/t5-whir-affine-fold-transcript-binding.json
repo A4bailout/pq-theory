@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: WHIR affine-fold transcript binding - folded values at all challenges determine claim and message (formal)",
+  "claim": "Contribution.affine_fold_transcript_binding proves the transcript-binding law for the pinned ArkLib@08dd9464 WHIR affine folding round (imports [ArkLib.ProofSystem.Whir.FoldingRound.Affine]), with no self-defined declaration in the root statement. For every field F with a challenge t different from 0 and 1, every pre-challenge theta, every pair of round messages U, V : Whir.AffineMsg F and every pair of linear claims cl, cl' : Whir.LinearClaim F (j + c + 1), the updated claim values (Whir.affineUpdateClaim theta alpha beta U cl).value and (Whir.affineUpdateClaim theta alpha beta V cl').value agree at every challenge pair (alpha, beta) if and only if cl.value = cl'.value and U = V. The updated value is Whir.affineFoldValue of the pre-challenge-shifted claim value, and five evaluations separate all five transcript parameters: (0,0) and (0,1) give u0 and c0, (1,0) and (1,1) give the shifted claim value plus w and c1, and (t,0) splits the claim value from w through the quadratic term, with the nonzero factor t * (1 - t). This is the determination law behind the affine round's claim soundness: no distinct claim value or round message can mimic the honest fold at every challenge, and a verifier can recover the exact transcript from updated claim values. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only.",
+  "novelty": "Search 2026-12-24: 773 credited submission slugs on the pq-theory research branch contain no affineFoldValue, AffineMsg or affine-fold slug (the affine neighbours are Reed-Solomon affine-combiner and affine-space list results, and the single whir slug is a quotient-constraint multiround soundness result); the bricks index (ethpq.org/bricks.json, generated 2026-12-24T01:40:16Z) contains no affineFoldValue or AffineMsg mention; GitHub open+merged PR search in MuncleUscles/pq-theory returned zero PRs for affineFoldValue, AffineMsg and affineUpdateClaim, with the nearest WHIR-affine neighbours (open #3284 on combiner error rates, closed #3397 on MCA certificates) distinguished in prior_art. Upstream ArkLib defines affineFoldValue and affineUpdateClaim and proves the affine round complete and claim-sound through a private counting bound on surviving challenges; it states no public determination law. That law - agreement at all challenges iff the claim values and round messages are equal, over any field with a third challenge - is proved here at ArkLib@08dd9464.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, Whir.AffineMsg, Whir.affineFoldValue, Whir.affineUpdateClaim, Whir.FoldingRound.affine (ArkLib/ProofSystem/Whir/FoldingRound/Affine.lean)",
+      "relationship": "Pinned declarations used as the root anchor: the round message and the folded claim value the affine round installs. Upstream proves completeness and a private at-most-2|F| surviving-challenge count; it does not state that agreement at all challenges determines the claim and message, which is proved here."
+    },
+    {
+      "reference": "Open pq-theory PR #3284, CWYZ26 RS combiners below the line condition, affine (WHIR fold) error exactly 1/q",
+      "relationship": "Exceptional-challenge error rates for the affine combiner. Here no error rate or agreement set: the exact determination of the affine-fold transcript (claim value and round message) by its folded values at all challenges."
+    },
+    {
+      "reference": "pq-theory PR #3397, exact scalar and monomial affine Reed-Solomon MCA certificates for ArkLib folding rounds",
+      "relationship": "MCA certificates for folding rounds. Here the claim-value/message binding law of the affine fold itself, with no correlated-agreement hypothesis."
+    },
+    {
+      "reference": "t5-affine-scalar-mca-error-exact-frontier (credited submission)",
+      "relationship": "Mutual correlated agreement error of the affine/scalar combiners. Here the folded claim value as a function of the two challenges determines all five transcript parameters, a statement about Whir.affineFoldValue and Whir.AffineMsg rather than agreement errors."
+    },
+    {
+      "reference": "t5-whir-quotient-constraint-folding-multiround-soundness (credited submission)",
+      "relationship": "Multiround soundness of WHIR quotient-constraint folding. Here a single affine round's transcript binding, the per-round determination step such soundness arguments consume."
+    }
+  ],
+  "research_direction": "T5: WHIR affine-fold transcript binding for ArkLib affineFoldValue",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-24: 773 credited submission slugs on the pq-theory research branch (GitHub tree API) contain no affineFoldValue, AffineMsg or affine-fold slug; bricks index ethpq.org/bricks.json (generated 2026-12-24T01:40:16Z) contains no affineFoldValue or AffineMsg mention; GitHub open+merged PR search in MuncleUscles/pq-theory returned zero PRs for affineFoldValue, AffineMsg and affineUpdateClaim. Fresh pq-theory policy (ArkLib@08dd9464, VCVio@27feb655, CompPoly@ab99722d, noSelfDefsInStatement, baselineOnlyStatement) is respected: the root statement quantifies directly over the pinned Whir.AffineMsg, Whir.LinearClaim and Whir.affineUpdateClaim declarations (signatures verified at the pin via the GitHub contents API) with no self-defined declaration, no getElem/match/by term in the statement, and a single substantive iff. Verified locally with lean --trust=0 against same-name upstream stubs, axioms propext, Classical.choice, Quot.sound only, pp.all statement rendering about 2,600 bytes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-affine-fold-transcript-binding.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-whir-affine-fold-transcript-binding.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the transcript-binding statement for the pinned ArkLib WHIR affine folding round, proved in Lean 4.36.0 that agreement of Whir.affineUpdateClaim values at every challenge pair determines the Whir.LinearClaim value and Whir.AffineMsg round message exactly, by separating the five transcript parameters at five challenge pairs, and verified locally with lean --trust=0; axioms are only propext, Classical.choice and Quot.sound. AI-assisted formalization."
+  },
+  "limitations": "Fields with a challenge t different from 0 and 1 only: over the two-element field the quadratic term cannot split the claim value from w, and distinct transcripts can agree at both challenges. The statement is determination from agreement at every challenge pair; the quantitative surviving-challenge count for distinct transcripts and the correlated-agreement error of the round are separate statements."
+}
