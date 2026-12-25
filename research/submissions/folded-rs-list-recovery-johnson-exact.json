@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact Johnson frontier for 2-folded Reed-Solomon list recovery, pair symbols halve pairwise term (formal)",
+  "claim": "Contribution.folded_rs_list_recovery_johnson_exact_frontier proves the exact Johnson frontier for list recovery of the 2-folded Reed-Solomon code on Summit T5. Let F be a field, gamma != 0, D a finite set of folded positions with gamma*D disjoint from D (representatives of the 2-to-1 folding), and at each x in D a list S x of at most ell pair symbols (u,v) in F x F. Let P be a set of L+1 distinct polynomials of natDegree at most k, each of whose folded codeword x |-> (p(x), p(gamma*x)) agrees with the lists on exactly a positions of D. Then 2*(L+1)*a^2 <= ell*|D|*(2*a + L*k). Equivalently L*(2*a^2 - ell*|D|*k) <= 2*ell*|D|*a - 2*a^2, so once 2*a^2 > ell*|D|*k the recovered list size L+1 is bounded explicitly, with the Johnson threshold at agreement a^2 = ell*|D|*k/2: the pair symbol halves the pairwise-agreement term compared with unfolded list recovery, where two distinct codewords can agree on k positions. The proof is an exact second-moment identity for the list-position multiplicities (proved as an internal lemma), Cauchy-Schwarz over list positions, and the folded pair bound: distinct p,q agreeing as pair symbols at x force roots of p-q at both x and gamma*x, these root pairs are disjoint over D, so twice their folded agreement count is at most k. The bound is attained at the k=0 endpoint by constant polynomials with full lists. Lean 4.36.0, axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Checked 2026-12-23: local contrib-pq-theory/research/submissions (309 records) contains no 'list recovery' record at all and no folded Johnson bound; slug absent. GitHub search (gh.py /search/issues, open+closed) for 'folded list recovery Johnson' returns 0, 'list recovery folded' returns only an unrelated errors-and-erasures PR, and 'Johnson frontier list recovery' returns the unfolded bound #1751 (open) as nearest. Nearest prior: #1751 exact Johnson frontier for plain (unfolded) RS list recovery, #480 Guruswami-Wang capacity list decoding for folded RS (algorithmic, single received word, not list recovery), #516 folded RS distance and unique-decoding frontier, #1852 folded RS lists beyond unique decoding (open), #1404 constant-weight Johnson frontier. None states a Johnson bound for list recovery with folded pair symbols or the halved pairwise term 2*agreement <= k from disjoint root pairs {x, gamma*x}; that combination is the contribution here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1751",
+      "relationship": "Open: exact Johnson frontier for plain unfolded Reed-Solomon list recovery. Here the code is 2-folded, lists contain pair symbols, and the pairwise term is halved (2*agreement <= k), giving threshold a^2 = ell*|D|*k/2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/480",
+      "relationship": "Closed/merged: Guruswami-Wang capacity-achieving linear-algebraic list decoding for folded Reed-Solomon codes. Algorithmic decoding from one received word; here a Johnson list-size frontier for list recovery from per-position pair-symbol lists, no algorithm claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/516",
+      "relationship": "Closed: exact folded Reed-Solomon distance and unique-decoding frontier. Distance/unique radius only; here beyond-unique-decoding list recovery with list size ell and agreement a."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1852",
+      "relationship": "Open: sharp folded Reed-Solomon lists beyond unique decoding via pair-sum fibers. Single-word lists; here per-position lists of pair symbols (list recovery) and a Johnson frontier in ell, a, k, |D|."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1404",
+      "relationship": "Closed: exact constant-weight Johnson frontier m(w^2-n*lam) <= n(w-lam) with equality iff regular. Abstract constant-weight codes; here the folded RS structure supplies the pairwise bound 2*agreement <= k via disjoint root pairs, which the abstract bound does not."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: Johnson frontier for 2-folded list recovery",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1751",
+        "title": "Summit T5 Reed-Solomon list recovery: exact Johnson frontier for arbitrary list size, equality attained, unique decoding",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Unfolded list-recovery Johnson frontier that this folded pair-symbol version extends with the halved pairwise term.",
+        "priority_evidence": "Open PR #1751 on MuncleUscles/pq-theory, checked 2026-12-23."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/480",
+        "title": "Summit T5.2 - Guruswami-Wang capacity-achieving linear-algebraic list decoding for Folded Reed-Solomon codes",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Folded Reed-Solomon list decoding background; the folded symbol (p(x), p(gamma*x)) is the 2-folded symbol used here.",
+        "priority_evidence": "Closed PR #480 on MuncleUscles/pq-theory, checked 2026-12-23."
+      }
+    ],
+    "discovery_basis": "Second-moment counting over list positions: sum over (x,v) of m(x,v)^2 equals the sum over ordered codeword pairs of their folded agreement inside the lists. Cauchy-Schwarz bounds it below by ((L+1)a)^2/(ell|D|); diagonal terms contribute a each and off-diagonal terms at most k/2 each, because folded agreement at x gives roots of p-q at x and gamma*x and these pairs are disjoint over the representative domain D."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/folded-rs-list-recovery-johnson-exact.json",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/folded-rs-list-recovery-johnson-exact.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89",
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "2-folding only (pair symbols), representative domain with gamma*D disjoint from D, and every listed codeword has agreement exactly a with the lists; the root theorem is the Johnson inequality itself. The k=0 equality endpoint and the rearranged list-size bound are stated in the claim as consequences, not as separate Lean conjuncts. No decoding algorithm, no capacity-achieving radius, and no general m-folding claim."
+}
