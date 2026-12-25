@@ -1,0 +1,108 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 — Counting exceptional challenge–message pairs on interleaved Reed–Solomon lines",
+  "claim": "Let K be a field, x a family of n distinct nodes in K, and R any row index type. Take received arrays f,g with columns in K^R. A message is a family of polynomials indexed by R, each of degree at most N. For a scalar z and a message y let H(z,y) be ALL columns where y evaluated at the node agrees with f+zg in every row.\n\nCall (z,y) exceptional if |H(z,y)| >= A and there are no messages P,Q of the same degree bound with y = P+zQ and H(z,y) exactly the set of columns where P agrees with f and Q agrees with g simultaneously.\n\nFix natural numbers N < A <= n and positive integers u,p,r with n <= u(A-N), u <= p^2 and N+1+3(r-1) <= A. Set\nt = p(u+2), j = (u+1)t, d = floor((p+1)t^j/(t-1)^j) - (p+1),\nB = j(d+1), J = 3p(p+1)B, b = B+J-1.\nRequire d <= N and that every integer 1 through max(N,B) is nonzero in K. The auxiliary integer p is independent of the characteristic. Set\nfee = 1 + max(2(N-d)-1,0)b,\nU = (n-A)fee + (n-N)r,\nL = (floor((n-A)/r)+1) floor(b U^(d+1)/r^(d+1)),\nL0 = (n-N-1)u^(N+1), M = min(L0,L).\n\nThere is a finite set S of size at most M consisting exactly of all exceptional pairs. There is also one set E of at most M scalars such that for all z outside E every message y with at least A matching columns admits the stated P,Q. The proof takes E to be the first-coordinate image of S.",
+  "novelty": "The proposed increment is a direct finite bound on the number of exceptional pairs. Multiple messages at the same scalar each count. Existing full-agreement results bound exceptional scalars, including for interleavings. A scalar bound alone leaves the fibre sizes unspecified. The proof groups witnesses by their actual number of hits, uses a one-sided neighbourhood bound within each group and constructs separating polynomials using a differential stratification. A projection preserves all hits and misses for a finite family. The integer bound has no factor for row count, field size or a separate worst-case list size. The same proof gives the scalar conclusion by projection. We claim the pair count and its formal proof together as one contribution.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2609.05870",
+      "relationship": "Theorem 1.2 treats fixed-slack curve MCA over prime fields using exact agreement supports. The submitted theorem concerns lines with explicit integer hypotheses and counts distinct messages even at one exceptional parameter."
+    },
+    {
+      "reference": "https://opencryptology.org/2026/2056",
+      "relationship": "Definitions 3.1–3.2 give full common witnesses. Lemma 4.2, Corollary 6.6 and Proposition 8.7 give geometric transfer, interleaved MCA and explicit scalar bounds. We count all exceptional pairs by a direct separation argument. We claim no priority for full hit sets or arbitrary width."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2612.20746",
+      "relationship": "Their bounds concern specially constructed evaluation sets over prime fields. Here the nodes can be prescribed arbitrarily under the stated hypotheses. We do not claim better bounds on their sets."
+    },
+    {
+      "reference": "https://eccc.weizmann.ac.il/report/2026/164/",
+      "relationship": "Higher-order hidden derivatives and the backward Taylor substitution are prior techniques in the interpolation stage. We use these ideas in the supporting equation and claim no separate credit for them."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2269",
+      "relationship": "Our fixed-length half-rate result bounds interleaved list size at a single word. The interpolation machinery overlaps. A received line introduces a challenge and a simultaneous explanation by endpoint messages."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2304",
+      "relationship": "Our arbitrary-width, all-length half-rate list theorem shares interpolation and projection arguments. Here we track all exceptional (challenge, message) pairs using agreement-size windows and count them before projection to challenges."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3028",
+      "relationship": "The finite-seed transfer proposal compares scalar and interleaved MCA errors. It counts seeds, whereas the present proof keeps the multiplicity of qualifying messages at a given seed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2643",
+      "relationship": "Our earlier affine-plane criterion concerns preservation of worst-case list size under interleaving. This theorem fixes a received line and tests exact agreement sets for individual messages."
+    }
+  ],
+  "research_direction": "T5 — Mutual correlated agreement on affine lines and Reed–Solomon list bounds",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2609.05870",
+        "title": "Algorithmic List Decoding at Capacity and Optimal Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Fernando Granha Jeronimo"
+        ],
+        "relationship": "Theorem 1.2 treats fixed-slack curve MCA over prime fields using exact agreement supports. The submitted theorem concerns lines with explicit integer hypotheses and counts distinct messages even at one exceptional parameter.",
+        "priority_evidence": "arXiv:2609.05870, Theorem 1.2 and Sections 5–7."
+      },
+      {
+        "reference": "https://opencryptology.org/2026/2056",
+        "title": "Reed-Solomon Codes Beyond Johnson: Efficient Decoding and Smaller Cryptographic Proofs",
+        "authors": [
+          "Quang Dao",
+          "Scott Duke Kominers",
+          "Justin Thaler"
+        ],
+        "relationship": "Definitions 3.1–3.2 give full common witnesses. Lemma 4.2, Corollary 6.6 and Proposition 8.7 give geometric transfer, interleaved MCA and explicit scalar bounds. We count all exceptional pairs by a direct separation argument. We claim no priority for full hit sets or arbitrary width.",
+        "priority_evidence": "IACR ePrint 2026/2056, Definitions 3.1–3.2, Lemma 4.2, Corollary 6.6 and Proposition 8.7."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2612.20746",
+        "title": "Explicit Reed-Solomon Codes over Fields of Linear Size: List Decoding and Optimal Mutual Correlated Agreement",
+        "authors": [
+          "Chen Yuan",
+          "Ruiqi Zhu"
+        ],
+        "relationship": "Their bounds concern specially constructed evaluation sets over prime fields. Here the nodes can be prescribed arbitrarily under the stated hypotheses. We do not claim better bounds on their sets.",
+        "priority_evidence": "Public arXiv preprint 2612.20746, explicit evaluation-set theorem."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2026/164/",
+        "title": "Algorithmic List Decoding of Reed–Solomon Codes Up to Capacity",
+        "authors": [
+          "Joshua Brakensiek",
+          "Yeyuan Chen",
+          "Aaron Putterman",
+          "Zihan Zhang",
+          "Kai Zhe Zheng"
+        ],
+        "relationship": "Higher-order hidden derivatives and the backward Taylor substitution are prior techniques in the interpolation stage. We use these ideas in the supporting equation and claim no separate credit for them.",
+        "priority_evidence": "ECCC TR26-164, also cited as BCP+26a in Dao–Kominers–Thaler, Section 3."
+      }
+    ],
+    "discovery_basis": "This is a formal result from the same author’s manuscript project, Finite-Length Reed–Solomon Proximity Bounds via Filtered Jet Interpolation. The submission includes the supporting arguments needed here. It makes no claim of journal publication or independent peer review. Prior public work is identified in the references. The proof imports Mathlib directly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-full-hit-affine-line.json",
+    "reproduce": "Run pnp check research/submissions/rs-full-hit-affine-line.json --lean in the pinned environment. Inspect PrimeList.full_hit_pairs50. The pair estimate uses openRange50, window49, near42 and markers48."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCEF8E4A6862B98793b6315F37AFa011111407211",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Zifan Yang (杨子凡, wuqingnoeyu-alt) directed the research and supplied the mathematical context. OpenAI Codex assisted with arguments, Lean implementation, proof integration, finite checks, prior-art comparison and drafting. Supporting steps overlap with the author’s earlier list proofs #2269 and #2304 and with the related manuscript. No prior platform bundle is imported."
+  },
+  "limitations": "The explicit bound can be vacuous. We claim neither optimal constants nor a uniform improvement over existing scalar or list bounds. The full common-witness condition and width-independent scalar guarantees have precedents. The theorem concerns affine lines and the stated degree, gap, window and characteristic hypotheses. A bound on exceptional pairs is only an upper bound after projection to challenges. No exact proximity radius, applied security parameter or enrolled milestone is claimed."
+}
