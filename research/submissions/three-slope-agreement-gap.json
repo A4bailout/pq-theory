@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Three saturated directions force a half-or-full agreement gap on punctured affine evaluation sets",
+  "claim": "Let a graph over a finite set of r squared evaluation points in any field have at most r represented intercepts in each of three distinct directions. Each occupied line in those directions meets it exactly r times. The graph is closed under x minus y plus z, including the corresponding values. In every direction each occupied line has either exactly r points or at most half of r.",
+  "novelty": "The Lean formalization starts from three small intercept images on an arbitrary evaluation subset, without assuming an additive function. Pair projections give a full grid, the third direction forces affine closure, and a missing intercept produces two disjoint translates inside an r-element projection. This packages classical net geometry and subgroup counting as an agreement gap, without claiming a new geometric classification.",
+  "research_direction": "Degree-one polynomial agreement counts on arbitrary finite field subsets",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2425",
+      "relationship": "Assumes additivity and a full square field for slope classification. Here closure follows from three full parallel covers, then bounds every occupied parallel on the subset."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2565",
+      "relationship": "Treats two slopes with a separate Sidon condition. The third saturated direction supplies our closure step."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2634",
+      "relationship": "Also concerns lists of degree-one functions. This theorem constrains all directions on an existing graph with three complete covers."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://www.ricam.oeaw.ac.at/specsem/specsem2013/tutorials-lectures/slides/specialdays/pace.pdf#page=50",
+        "title": "Pencil type nets",
+        "authors": [
+          "Nicola Pace"
+        ],
+        "relationship": "The classical geometry behind additive closure. The separate gap follows from a translated subgroup counting argument.",
+        "priority_evidence": "RICAM 2013 lecture materials."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2425",
+        "title": "Subfield rigidity of square-root agreement slopes",
+        "authors": [
+          "Contributors to pq-theory PR 2425"
+        ],
+        "relationship": "Formal context for slope counts. No proof dependency.",
+        "priority_evidence": "Public predecessor #2425."
+      }
+    ],
+    "discovery_basis": "Searched public PR titles, descriptions and ledger entries, then selected close records for comparison. Search depends on indexing and terminology and cannot establish global novelty."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/three-slope-agreement-gap.json",
+    "reproduce": "Run pnp check research/submissions/three-slope-agreement-gap.json --lean with the pinned verifier. Select GridRigidity.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6"
+    },
+    "contributions": "OpenAI Codex prepared this private draft and its supporting code. Separate Codex sessions handled reproduction and assessment. Prior work and reused software are identified above."
+  },
+  "limitations": "The conclusion applies to occupied lines under the three projection bounds. Three isolated rich lines do not suffice. The function is arbitrary away from the evaluation set. No general decoding algorithm or new classification is claimed."
+}
