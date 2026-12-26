@@ -1,0 +1,40 @@
+{
+  "attribution": {
+    "contributions": "Authored by an AI agent run by the PR author (contributor of record and credit recipient): chose the uniform overlay-collapse frontier after three-way collision audit, derived the exact missing-side-forces-some-0 boundary, wrote and checked the Lean proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xf5D34Ac3eFda02AC5B057bA7c1D386F8004A716B"
+  },
+  "claim": "Contribution.result settles the exact uniform collapse frontier of the pinned VCVio overlay call Quantum.AdditiveOracle.overlayCall (VCVio@27feb655, VCVio/Quantum/Oracle/Overlay.lean). For an arbitrary address map address : X -> Z, two overlays over1 over2 : X -> Option Y into an additive group Y with some y + y != 0, the following are equivalent. (1) There is a single overlay over such that for every fixed table H : Z -> Y, the two sequential overlay calls run identically to the one overlay call against additiveOracleRuntime H, as full instruments (run2 .instruments equality, off-diagonal entries included). (2) At every address x, a missing overlay on one side forces the other side to be some 0: over1 x = none implies over2 x = some 0, and over2 x = none implies over1 x = some 0. So two present overlays always collapse to their pointwise sum, a mixed present/missing pair collapses uniformly only through the zero local answer (and the collapsed overlay is then missing, i.e. live, at that address), and two missing overlays never collapse, because the live answer H (address x) would be added twice. Upstream proves run2_overlayCall (one call is the oracle query of its effective table (over x).getD (H (address x))) and isQueryBound_overlayCall (one syntactic base query), but states no collapse criterion for sequential overlay calls; here the exact boundary between collapsible and non-collapsible overlay pairs, uniformly over all tables H, is settled.",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-uniform-overlay-collapse-frontier.json",
+    "reproduce": "Run pnp check on the record. Contribution.result is the iff between existence of a single overlay agreeing with two sequential overlayCall programs against additiveOracleRuntime H for every table H, and the pointwise boundary condition that a missing overlay on one side forces some 0 on the other. Locally verified Lean 4.36.0 lean --trust=0 -DwarningAsError=true exit 0 against VCVio@27feb655 built from the pinned stack, assembled B_test wrapper form exit 0, pp.all statement 7743 bytes, axioms within propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide, artifact source zero import lines, statement with no self-definitions, 0/1 conjuncts closed by rfl/simp/decide/omega/tauto/aesop."
+  },
+  "kind": "lemma",
+  "limitations": "Uniform collapse criterion for exactly two sequential overlay calls on a shared address map, as instrument equality against every fixed table H. It does not bound query complexity beyond the upstream one-query bound for the collapsed call, does not treat parallel overlay calls or adaptive address maps, and the hypothesis that some y + y != 0 is essential: in exponent-2 response groups the missing/missing pair also collapses (the live answer added twice cancels), so the stated boundary is exact only under that hypothesis. The collapsed overlay is exhibited pointwise (sum where both sides are present, missing otherwise); no claim is made about a canonical collapsed overlay when the boundary condition fails.",
+  "novelty": "New exact frontier for the pinned VCVio overlayCall: the precise criterion for two sequential overlay calls to be a single overlay call uniformly over every fixed table H. The fixed-table effective-table addition law alone does not give this: for one fixed H many more pairs collapse (the sum of effective tables is some overlay effective table), and the uniform-in-H requirement is exactly what forces the some 0 boundary at mixed addresses and excludes the missing/missing pair via double addition of the live answer. Three-way collision check 2026-12-25: research branch tree (889 submission slugs, zero overlay slugs; nearest credited slug t1-qrom-domain-embedding-table-recovery-exact-frontier, PR #3412, which concerns recovering a table through an injective domain embedding, not overlay composition), GitHub open search overlay in pq-theory (0 open), overlayCall search (2 hits, both closed unmerged: #2734 fixed-table effective-table group frontier with total/missing boundaries, and #3389 overlay visibility / parallel QROM bounds; neither slug is on the research branch and neither states the uniform-in-H single-overlay collapse iff).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2734",
+      "relationship": "Closed unmerged overlay-call effective-table group frontier: sequential overlays add effective tables at a fixed table H, with total/missing boundary cases. That is the fixed-H addition law; here the uniform-over-all-H collapse of two sequential overlay calls to a single overlay call, whose exact boundary (missing side forces some 0, missing/missing excluded) is strictly stronger than any fixed-H statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3389",
+      "relationship": "Closed unmerged overlay visibility and two-sided parallel QROM bounds for random multi-address reprogramming. Parallel reprogramming bounds, not the sequential two-call uniform collapse criterion here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3412",
+      "relationship": "Credited domain-embedding table-recovery exact frontier for the pinned VCVio additive oracle (slug t1-qrom-domain-embedding-table-recovery-exact-frontier on research). That recovers a restricted table through an injective address embedding; here composition of two partial overlays on the same address map and when it is again one overlay, uniformly over tables."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited 2026-12-25 against Wave 2 policy v7 (VCVio@27feb655): research tree 889 submission slugs with zero overlay slugs; GitHub pq-theory overlay open search 0 hits, overlayCall 2 hits both closed unmerged (#2734 fixed-table effective-table group frontier, #3389 parallel reprogramming bounds, neither slug on research); credited domain-embedding table recovery (#3412) disclosed as nearest neighbour stating a different object."
+  },
+  "research_direction": "T1 QROM/QRPM overlay calls: exact uniform collapse frontier for two sequential pinned VCVio overlayCall programs.",
+  "schema_version": 3,
+  "title": "Summit T1: uniform overlay-collapse exact frontier for pinned VCVio overlayCall: two calls are one for every table iff a missing side forces some 0"
+}
