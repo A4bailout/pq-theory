@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3/T5.4: affine-space CA error with proximity loss at every length is a hyperplane-incidence maximum; #3158's value holds if t+1 ≤ |F|, fails beyond",
+  "claim": "Selected theorem AffineLossLong.result (Lean 4.36.0, pinned ArkLib@08dd9464, no dependency; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations: ProximityGap.caError, CoreDefinitions.AffineSpaceGenerator, LinearCode, Code.dist. Ladder: Summit T5, correlated agreement with proximity loss below half the distance; step T5.3 (small-field threshold: |F| against the radius, t+1 ≤ |F|) and step T5.4 (counterexample families to the value of credited #3158 beyond it).\nSetting of #3158 without its hypothesis n ≤ |F|: F a finite field with a sampler, q = |F|, C ⊆ F^n any linear code, d = Code.dist C, ℓ ≥ 1, radii with e = ⌊δ_fld n⌋ < t = ⌊δ_int n⌋, (ℓ+2)e < d, 2t+2 ≤ d, and ε = caError(AffineSpaceGenerator F ℓ, C, δ_fld, δ_int). Write m = t+1, r = t+1−e, K = min(⌊m/r⌋, q); K/q is the value #3158 proves for n ≤ q.\n(1) For every n, ε is the maximum, over families of m affine hyperplanes a_i·z = b_i of F^ℓ (a_i ≠ 0, repeats allowed), of the fraction of points of F^ℓ on at least r of them. So ε depends only on q, ℓ, t, e, not on the code or its length.\n(2) K/q ≤ ε. (3) ε ≤ m/(rq).\n(4) ε = K/q if ℓ = 1, or t+1 ≤ q, or r divides m. Since 2t+2 ≤ d ≤ n, n ≤ q gives t+1 ≤ q: this contains #3158 and holds at every length.\n(5) ε > K/q if ℓ ≥ 2 and t+2 = qr. So the equality #3158 leaves open for n > q fails over every finite field (q = 2: t = 2, e = 1).\n(6) If 2 = 0 in F, ℓ ≥ 2, t = q, e = q−1: ε = (q+1)/(2q), while K/q = 1/2. With (4) at ℓ = 1: for long codes the error with proximity loss grows from lines to planes.\nProof. (1), upper side: if the close seeds lie in a hyperplane, m copies of it serve. Otherwise forcing (#3158's argument) gives one affine codeword map w; without joint agreement the stack u differs from w on at least t+1 coordinates; each gives a nonzero affine form z ↦ (u(z) − w(z))_j, and a close seed is a zero of all but e of any t+1 of them. Lower side: plant the forms on t+1 coordinates (row i of the stack holds the i-th coefficients there, 0 elsewhere). A seed on r of the hyperplanes gives a word of weight ≤ e. A joint agreement would have codewords of weight ≤ 2t+1 < d, so zero rows on an agreement set that contains one of the t+1 coordinates, against a_i ≠ 0. (2): K parallel hyperplanes, each r times. (3): each hyperplane has q^(ℓ−1) points; count incidences. (4): for t+1 ≤ q some direction is transversal to all m hyperplanes (#3158's count, with m in place of n) and a line in that direction has at most ⌊m/r⌋ points on r of them; for r | m use (3). (5): the q hyperplanes z₁ = s z₀, each r−1 times, and the q−1 hyperplanes z₀ = c ≠ 0 are m = qr−1; every point with z₀ ≠ 0 or z₀ = z₁ = 0 lies on at least r: more than (q−1)q^(ℓ−1) = K q^(ℓ−1) points. (6): the q+1 hyperplanes z₁ = 0 and z₀ + s z₁ = s² pass through every point 0 or 2 times (a conic with its nucleus, dualized, minus one line), so (3) is attained.",
+  "novelty": "Settles the case credited #3158 names in its limitations: 'For n > |F| nothing is claimed: hyperplane directions can then cover F^ℓ (a computer search in AG(2,q), q = 2, 3, finds lines from all q+1 directions beating the per-line count), and whether the equality still holds there is open.' Answer: it holds whenever t+1 ≤ q or (t+1−e) | (t+1), at every length (4), and fails in general (5), (6). #3158's search is about line configurations; no record links them to caError for n > q (its lower bound lifts #2722's line pair). The link is (1): every family of hyperplanes is the close-seed pattern of a stack, and conversely.\nObstacle. For t+1 > q the directions of the mismatch hyperplanes can cover F^ℓ: no transversal direction exists, slicing gives nothing, and the per-line count is not the answer. New: the characterization (1) for every length, which replaces slicing; the bounds (2), (3); t+1 ≤ q in place of n ≤ q in (4); arrangements that beat the per-line count over every field (5); the exact value (6); so for long codes the error with loss depends on the dimension (#3158, n ≤ q: it 'does not grow with the dimension of the affine space').\nNot new: forcing and transversal slicing are #3158's arguments (lines: #2722); proved again in the artifact: a dependency enters only through its selected theorem, and that one needs n ≤ q. Planting forms on coordinates is the method of credited #2834 for the MCA error at one radius (unions of r+1 linear hyperplanes); here it is used for CA with two radii, where the count is 'at least t+1−e of t+1'.\nSearched 26 Dec 2026: the evidence index in all statuses (2,920 entries), the 950 merged records and the files of 310 open PR heads up to #3928, one term at a time (AffineSpaceGenerator, proximity loss, caError, hyperplane, incidence, hyperoval and six more): no entry treats this error for n > |F|. A web search (abstracts only) found bounds on mutual correlated agreement (ePrint 2025/2051, 2026/2863), not this value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3158 (credited)",
+      "relationship": "Another author. Proves ε = min(⌊(t+1)/(t+1−e)⌋, q)/q under n ≤ |F| and names n > |F| as open; parts (4), (5), (6) settle it. Its forcing lemma and its transversal-direction count are proved again in the artifact (forcing with the same statement and partly the same proof text; its artifact is under CC0-1.0 OR MIT OR Apache-2.0). Not imported: a dependency enters only through its selected theorem, which needs n ≤ |F|."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2722 (credited)",
+      "relationship": "Another author. The exact CA error with proximity loss on lines and curves, every linear code and length. Part (4) at ℓ = 1 gives its line value again for AffineSpaceGenerator F 1; nothing new there. The bridges close_iff and size_iff follow its artifact. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2834 (credited)",
+      "relationship": "Another author. MCA error at one radius, any generator: the bad seeds lie in the pullback of a union of r+1 linear hyperplanes and every such pullback occurs, by planting forms on r+1 sites. Part (1) is the analogue for correlated agreement with two radii: seeds on at least t+1−e of t+1 affine hyperplanes. A different error and count (a threshold, not a union); the planting idea is the same. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3661 (credited)",
+      "relationship": "Another author. Scalar codes, both radii in the one-error window: the affine-space CA error equals the affine-line error at every length. #2688 and #3202 (credited, other authors): module codes with δ_int ≤ δ_fld. None has proximity loss (e < t). With loss the affine-space error can exceed the value at ℓ = 1 once t+1 > q (parts 4 and 6). No statement of those records is used or contradicted."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1838",
+      "relationship": "Closed without a verdict (another author; seen 26 Dec 2026). One radius t with t+1 < q: counts the injective affine maps into the seed space that pass a density test. It counts maps, has no proximity loss and needs t+1 < q; this record counts seeds with two radii and is new where t+1 > q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3294",
+      "relationship": "Ours (same wallet), open, no claim made on 26 Dec 2026. One radius e, 2e < d, e+1 < q: if every pair of points of an affine flat has correlated agreement, the whole flat has. A different statement (here: stacks with no joint agreement at the larger radius, e < t) and proof (a smallest family of error sets; no forcing, no incidence count). No lemma or proof line is shared. Our open #3911 (also no claim made) contains that theorem; with it only three generic tactic lines are shared."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Pinned: defines caError (separate fold and interleaved radii; cites ABF26) and rewrites it for AffineSpaceGenerator as sampling the affine image (caError_affineSpace_eq); no numeric value. The generator (seed x ↦ (1, x)) is in ProximityGenerator/Basic.lean."
+    },
+    {
+      "reference": "https://doi.org/10.1016/S0021-9800(69)80095-5 and https://doi.org/10.1007/BF01196129",
+      "relationship": "Classical, not formalized here. Denniston, Some maximal arcs in finite projective planes (J. Combin. Theory 6, 1969): for q even, point sets met by every line in 0 or r points, r a power of 2 dividing q; r = 2 is a hyperoval (a conic with its nucleus). Ball, Blokhuis, Mazzocca (Combinatorica 17, 1997): none for odd q. The family of part (6) is the dual of a hyperoval without one line, proved from scratch. Only an encyclopedia summary of the papers was read."
+    }
+  ],
+  "research_direction": "Summit T5.3/T5.4: exact correlated-agreement errors with proximity loss for affine-space generators on codes longer than the field (#3158's open case)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3158",
+        "title": "Summit T5: exact CA error with proximity loss on affine spaces: caError(AffineSpaceGenerator F ℓ) = min(⌊(t+1)/(t+1−e)⌋, |F|)/|F| in every dimension, n ≤ |F|",
+        "authors": [
+          "PR 3158 contributors"
+        ],
+        "relationship": "Names the open case settled here (n > |F|) and supplies forcing and transversal slicing for the upper side. Proved again, not imported.",
+        "priority_evidence": "Credited record research/submissions/ca-proximity-loss-affine-space-exact.json on the research branch, merged before this work."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2722",
+        "title": "T5: exact CA error with proximity loss: ⌊ℓ(t+1)/(t+1−e)⌋/|F| on degree-ℓ curves (ℓ = 1: lines) for every linear code, (ℓ+2)e < d, 2t+2 ≤ d",
+        "authors": [
+          "PR 2722 contributors"
+        ],
+        "relationship": "The line case and the distance hypotheses (ℓ+2)e < d and 2t+2 ≤ d. Its value is part (4) at ℓ = 1. Cited, not imported.",
+        "priority_evidence": "Credited record research/submissions/ca-error-proximity-loss-exact.json on the research branch, merged before this work."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2834",
+        "title": "Exact small-radius MCA via hyperplane covers, with the sharp prescribed-seed budget for every full-rank MDS generator",
+        "authors": [
+          "PR 2834 contributors"
+        ],
+        "relationship": "Source of the planting idea, there for the MCA error at one radius. Cited, not imported.",
+        "priority_evidence": "Credited record research/submissions/mca-hyperplane-cover.json on the research branch, merged before this work."
+      }
+    ],
+    "discovery_basis": "Found on 25 Dec 2026 by reading the limitation sentences of credited T5 records. Before its slicing step, #3158's upper bound says that every close seed lies on at least t+1−e of t+1 hyperplanes; planting forms on coordinates (as #2834 does for MCA) shows that every such family occurs. An exhaustive search (Python, branch and bound over multiplicities; not part of the artifact) of the maximum number of points on at least r of m lines in AG(2,2) for m ≤ 8 and AG(2,3) for m ≤ 7 showed where #3158's value fails: q = 2 at (m, r) = (3,2), (5,3), (6,4), (7,4), (8,5); q = 3 at (5,2), (5,3), (7,3), (7,4). The cases (3,2), (5,3), (7,4) for q = 2 and (5,2) for q = 3 have m+1 = qr and led to the weighted pencil of part (5); (3,2) for q = 2 is the dual hyperoval of part (6). The Lean proof was then written on ArkLib's caError."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-space-ca-proximity-loss-every-length.json",
+    "reproduce": "Run pnp check research/submissions/t5-affine-space-ca-proximity-loss-every-length.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: AffineLossLong.result. Import: ArkLib.Data.CodingTheory.ProximityGap.Errors. No dependency. A run of scripts/verify_full_lean.py in the official image (pnp 6e34c177, open-math-pq-theory-v7@sha256:f6831fe2, policy 35337bf5, intake probe on) on 25 Dec 2026 passes all six checkers with axioms propext, Classical.choice, Quot.sound, no sorry and no definition of its own in the statement (25,869 bytes); probe: 6 parts, 0 fallen. The artifact also proves AffineLossLong.exists_code (the hypotheses hold for a repetition code at every q, ℓ, e, t); it is not part of the selected statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting, the forcing of one affine codeword map and the transversal slicing (#3158; lines: #2722); planting forms on coordinates (#2834, for MCA); hyperovals and maximal arcs (classical). The artifact proves forcing again with #3158's statement and partly its proof text: 48 of the 415 code lines of 20 or more characters of #3158's source also occur in ours, among them the statements of close_iff, size_iff and forcing. Ours: the characterization for every length (upper, witness, char_eq), the incidence bounds (dc_bound; trans_bound and exists_dir under t+1 ≤ q), the families par_family, pencil_family and oval_family, the satisfiability lemma exists_code, and AffineLossLong.result on ArkLib's caError. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "No closed form for ε is given when t+1 > q, ℓ ≥ 2 and t+1−e does not divide t+1: there ε is the incidence maximum of (1), bounded by (2) and (3) and computed only on the families of (5) and (6). (5) is a strict inequality, not a value. (6) is characteristic 2 only; the same count shows that (3) is attained whenever a dual maximal arc of degree t+1−e exists (Denniston: q even, degree a power of 2), but only degree 2 is formalized. For odd q the smallest failing radius is not determined: an exhaustive search in AG(2,3) (not formalized) finds #3158's value for t+1 ≤ 4 and the first failures at t+1 = 5 (e = 3 and e = 2), and (5) proves the failure at t+1 = 2q−1 for every q. The hypotheses are #3158's: (ℓ+2)e < d for the forcing, 2t+2 ≤ d for the witness, e < t (equal radii excluded; curves and the line: open #3913, another author), ℓ ≥ 1, the full seed space F^ℓ, scalar linear codes. In the new range t+1 > q they force n ≥ d ≥ 2t+2 > 2q, so no Reed–Solomon code is in it: for Reed–Solomon codes (n ≤ q) this record gives the value of #3158 and nothing more. The range contains repetition codes (exists_code in the artifact, outside the selected statement) and every code with d ≥ max((ℓ+2)e+1, 2t+2), for example Reed–Muller or algebraic-geometry codes longer than the field; no such family is instantiated. Forcing and transversal slicing are #3158's and #2722's arguments, proved again, not imported; planting is #2834's idea. caError is ArkLib's supremum over stacks of a probability over the seed; no protocol soundness statement is derived, and no enrolled milestone is claimed."
+}
