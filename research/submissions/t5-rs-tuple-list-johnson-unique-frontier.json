@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib tuple-list exact frontier - Johnson bound, unique-decoding threshold sharp, boundary census",
+  "claim": "One Lean theorem, Contribution.result (0 self-definitions in the statement, baselineOnlyStatement, canonical statement 8473 bytes, pnp estimate 6695 bytes, pin 6e34c177). Exact frontier for the pinned ArkLib tuple list ReedSolomon.tupleList (ArkLib.Data.CodingTheory.ReedSolomon.ListDecodability.TupleList): tuples of polynomials of degree at most d over an arbitrary finite field, arbitrary injective evaluation domain of length n and arbitrary finite row type, agreeing with a received interleaved word in at least a coordinates. The theorem proves: (1) the division-free Johnson inequality card * (a^2 - n*d) <= n * (a - d) with no gap hypothesis, natural subtraction truncating correctly in every regime; (2) in the Johnson regime n*d < a^2 the floored bound card <= Code.pairwiseJohnsonListBound n d a; (3) unique decoding above the half-distance threshold n + d < 2a: list size at most one; (4) that threshold is sharp: for nonempty row type, d <= n and 2a <= n + d some received word has two tuples in its list (zero tuple and a locator-product tuple, split complement); (5) boundary census at a = 0: the list is every tuple, exact size |F|^(|rows| * (d+1)); (6) above the length the list is empty, and at a = n with d < n the zero word has list size exactly one, attaining the Johnson endpoint bound 1; (7) empty row type: list size exactly one whenever a <= n.",
+  "novelty": "The pinned ArkLib defines ReedSolomon.tupleList and proves the Johnson bound only for the pair list (card_pairList_le_pairwiseJohnson, pairs of tuples with common agreement); tupleList itself has no list-size theorem upstream and no credited or open pq-theory piece bounds it. This is the complete regime frontier for that named list: Johnson inequality and floored bound, unique-decoding threshold with matching sharpness construction, and exact boundary values at a = 0, a = n, a > n and empty row type, all for arbitrary field, domain and row type including d = 0. It is distinct from the credited pair-list Johnson equality rigidity (equality conditions for pairs of tuples, not the tuple list or its thresholds), from the credited single-codeword unique-decoding radius frontier (one row, no Johnson bound, no boundary census), and from the upstream interleaved Johnson real bound 1/(2*eta*sqrt(D/n)) for interleaved codewords (real radius form, D >= 1, no integer bound, no sharpness, no boundary regimes).",
+  "limitations": "The Johnson bound is the pairwise (second-moment) bound, not a beyond-Johnson or capacity bound; no equality characterization inside the Johnson regime is claimed. Sharpness of the unique-decoding threshold needs a nonempty row type and d <= n; for d > n at a = n the list is larger and only the a = 0 census and a > n emptiness are claimed there. The field is finite (tupleList itself requires Finite F).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/pairlist-johnson-equality-rigidity.json",
+      "relationship": "Credited equality rigidity for the Johnson count on the pair list (pairs of tuples with common agreement). Different list (pairs, not single tuples), and equality conditions rather than the bound, threshold sharpness and boundary census proved here for tupleList."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-rs-unique-decoding-radius-exact-frontier.json",
+      "relationship": "Credited unique-decoding radius frontier for single Reed-Solomon codewords. Here arbitrary row type (interleaved tuples), plus the integer Johnson bound in all regimes and exact a = 0 / a = n / a > n / empty-row boundary values."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListDecodability/TupleList.lean",
+      "relationship": "Pinned upstream defines tupleList and pairList and proves card_pairList_le_pairwiseJohnson for the pair list only; tupleList has no upstream list-size theorem. This submission supplies its Johnson bound, unique threshold and sharpness, and boundary census."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListDecodability/InterleavedJohnson.lean",
+      "relationship": "Upstream real-radius Johnson bound 1/(2*eta*sqrt(D/n)) for interleaved codewords with D >= 1. Here the exact integer bound for the polynomial tuple list in every regime including d = 0, with threshold sharpness and boundary values."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps, correlated agreement and exact code structure",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib ReedSolomon tuple list and Johnson counting",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned upstream ReedSolomon.tupleList anchored in the statement; the frontier theorem is new here.",
+        "priority_evidence": "Pinned Wave 2 verifier stack, ArkLib@08dd9464."
+      }
+    ],
+    "discovery_basis": "Formalized Contribution.result from scratch in Lean 4.36.0 (pinned ArkLib TupleList stack): incidence Johnson count via pairwise agreement-set intersection at most d, half-distance uniqueness, locator-product sharpness construction, degreeLE census at a = 0. No credited dependency lemmas used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-tuple-list-johnson-unique-frontier.json",
+    "reproduce": "Local Lean 4.36.0 full compile of the artifact source with imports ArkLib.Data.CodingTheory.ReedSolomon.ListDecodability.TupleList and Mathlib.Tactic against the pinned ArkLib stack; axioms exactly propext, Classical.choice, Quot.sound; canonical statement audit 8473 bytes (<=24000 gate), pnp static check estimate 6695 bytes, reachableDefinitions [] (0 self-defs)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8d8a2D3c37E6c30146bDcFa58E1a72D28A1bc77",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Formalized by Muse (Muse Spark 1.3) for Alice: ArkLib tuple-list Johnson and unique-decoding exact frontier."
+  }
+}
