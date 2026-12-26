@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The direction ArkLib records as not formalized: a mutual-error bound gives the joint-agreement threshold statement",
+  "claim": "Over the pinned Wave 2 ArkLib@08dd9464. For every generator G from a sampleable seed type to F^l, every module code C over its own alphabet on a finite site type, every radius delta and every threshold t: if mcaError G C delta is at most t, and the affine combination of a family U is delta-close with probability strictly exceeding t, then Code.jointAgreement C delta U holds. Closeness is in the projected-agreement form that the mutual event uses in its own first clause: some coordinate set of size at least (1 - delta) n on which the combination's projection lies in the projected code. The witness set for joint agreement is that same set, and the codewords are the simultaneous extensions the library's not_isMCA_iff_forall_exists_codewords supplies.",
+  "novelty": "ProximityGap/Separation.lean states this direction and declines it, twice and by name: \"a bound on CoreDefinitions.mcaError *implies* the corresponding threshold statement - that direction is [BCGM25] Lemma 3.22, which is not formalized here - but is not implied by it\", and again at the theorem that proves the converse failure, \"The forward implication for mcaError - a bound gives the threshold statement - is [BCGM25] Lemma 3.22 and is not formalized here\". The module proves the failing direction and leaves the useful one open; consumers of a bound on mcaError therefore have no formal route from that bound to a threshold statement. This supplies the route, for every generator, code, radius and threshold at once, with no unique-decoding or distance hypothesis anywhere. Two steps carry it. The counting step: both sides are counting measures over the same uniform seed, so a close-event probability strictly above the mutual-error bound forces a seed where the combination is close and the mutual event does not fire - this is where the strictness in the hypothesis is used, and it is the only place. The extension step then runs the library's own not_isMCA_iff_forall_exists_codewords at that seed, which turns the non-firing into simultaneous codeword extensions on the same coordinate set, and that set is exactly what Code.jointAgreement asks for. The radius bookkeeping is where a naive proof breaks: joint agreement states its size bound with truncated subtraction over the non-negative reals while the mutual event states its own over the reals, so the two agree only below radius one and the degenerate case above it has to be discharged separately. Both branches are proved. Nothing on this track mentions Lemma 3.22 or this implication.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGap/Separation.lean, its module docstring and not_mcaError_le_iff_forall_jointAgreement, both of which name [BCGM25] Lemma 3.22 as not formalized",
+      "relationship": "The module that states this result and declines to prove it, while proving that the converse fails. That failure is about equivalence at thresholds below the error value and does not bear on this implication."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean, not_isMCA_iff_forall_exists_codewords",
+      "relationship": "The library lemma this proof runs at the selected seed, supplying the simultaneous codeword extensions. It is a restatement of the mutual event's negation; the counting step that produces the seed, and the assembly into joint agreement, are not in the library."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory record lemma46-mca-equals-ca-generator-frontier, mutual and correlated agreement coincide below unique decoding for generators with at least two outputs",
+      "relationship": "A credited neighbour on the relation between the two notions, but stated between error functions and only below unique decoding. This record proves an implication to Code.jointAgreement itself, at every radius and with no distance hypothesis, so neither implies the other."
+    }
+  ],
+  "research_direction": "Whether the same route gives the threshold statement for relDistFromCode closeness, which needs projected membership to lift to codewords.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Grepping the pinned tree for phrases in which a module names a cited lemma it has not formalized, then checking whether the library already contains the pieces."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-mca-bound-gives-joint-agreement-threshold.json",
+    "reproduce": "Formal Lean over ArkLib at the pinned commit 08dd9464aa25b80202f3877103676d59f24aa013 with Mathlib fc4f59e5 and Lean v4.36.0. Axioms [propext, Classical.choice, Quot.sound] and no others, no sorry, no admit, no native_decide. Build: lake env lean -M 14000 on the artifact source as its only file, against a built ArkLib at that commit, importing only ArkLib.Data.CodingTheory.ProximityGap.Separation; the build returns exit 0 with an empty log. The selected statement is 590 bytes and contains no assignment. The submitted artifact is 5294 bytes, sha256 1902ddbdcf023a24b8d296bace9ba392f15b5d2a1220456dd2124fc9a521c09f; its embedded Lean source is 5007 bytes, sha256 760a159f838a0333b3f4b68af3abec3d4c6496c34c200b77d365eeb32ab79ca2."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The forward implication the pinned module names as not formalized, proved in full generality, with the counting step that selects the seed and both branches of the radius bookkeeping."
+  },
+  "limitations": "The alphabet is the field itself, because Code.jointAgreement is stated for codes over a field and not for a general module alphabet; the generality in the generator, the code, the radius and the threshold is complete. Closeness is the projected-agreement form, not Code.relDistFromCode. For codes whose projected membership lifts to codewords these agree, and the mutual event uses this form itself, but the record does not prove the translation. Only one direction is proved. The converse fails and is already machine-checked in the pinned module, so nothing here is an equivalence, and the record does not reproduce [BCGM25]'s quantitative content beyond the implication itself."
+}
