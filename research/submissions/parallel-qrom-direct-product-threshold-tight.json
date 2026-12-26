@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM (MAXDEPTH) Quantum Direct-Product, k-of-m Threshold Search, and Simultaneous k-Target Inversion Tightness",
+  "claim": "Proves tight non-asymptotic upper bounds and matching constructive quantum algorithms for `k`-preimage direct product, `k`-of-`m` threshold search, and simultaneous `k`-target inversion in the adaptive variable-width Parallel-QROM (`MAXDEPTH`) model directly over VCVio@27feb655 / QuantumFoundations@5ecbeec2 (`qromBatchSpec`, `parallelOracleRuntime`; theorem `ParallelQromDirectProductTight.result`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`) for finite `X` and finite `AddCommGroup Y`: (1) Parallel-QROM `MAXDEPTH` `k`-Preimage Upper Bound: for arbitrary `LocalSig`, mixed input `ρ`, depth `d`, total queries `Q`, `k >= 1`, and target `T`, the probability of outputting `k` distinct preimages in `T` is at most `min 1 (((108 * d * Q / k + 6) * |T| / |Y|) ^ k)`; (2) Sequential / Narrow `Q^2 / k^2` Upper Bound: simultaneously at most `min 1 (((216 * Q^2 / k^2 + 6) * |T| / |Y|) ^ k)`; (3) Dual-Regime `k`-of-`m` Threshold Search Upper Bounds: outputting `m` distinct inputs with at least `k` hitting `T` succeeds with probability at most both `min 1 (((216 * d * Q / k + 12 * m / k) * |T| / |Y|) ^ k)` and `min 1 (((1728 * Q^2 / k^2 + 24 * m / k) * |T| / |Y|) ^ k)`; (4) Two-Regime Simultaneous `k`-Target Inversion Upper Bound: for injective `y : Fin k -> Y`, inverting all `k` targets succeeds with probability at most `min 1 (min (((108 * d * Q + 6 * k) / |Y|) ^ k) (((216 * Q^2 / k + 6 * k) / |Y|) ^ k))`; (5) Matching Wide Parallel-QROM Witness: for `8 |Y| <= (|X| / (k b)) |T|` and `2 (2 r + 1)^2 |T| <= |Y|`, a `(2 r + 1)`-round, `(k b)`-wide algorithm achieves `(min (1/2) ((2 r + 1)^2 * b * |T| / (32 |Y|))) ^ k`, matching `((d Q / k) |T| / |Y|)^k`; (6) Matching Sequential (`qromSpec`) Witness: for `8 |Y| <= (|X| / k) |T|` and `2 (2 r + 1)^2 |T| <= |Y|`, a sequential `((2 r + 1) * k)`-query `qromSpec` algorithm achieves `(min (1/2) ((2 r + 1)^2 * |T| / (32 |Y|))) ^ k`, matching `((Q^2 / k^2) |T| / |Y|)^k`; (7) Exact Zero-Query Floors & Exact 1-Round `k! / |Y|^k` Jump: a 0-query algorithm attains exact `(|T| / |Y|)^k` and `|Y|^-k`, while for `1 <= k <= |X|` and injective `y : Fin k -> Y`, a 1-round `k`-wide algorithm attains exact `k! / |Y|^k`.",
+  "novelty": "First machine-checked Lean 4 formalization of the full Parallel-QROM (`MAXDEPTH`) quantum direct-product theorem (Hamoudi-Magniez STOC 2021 / Chung-Guo-Liu-Qian CRYPTO 2020), `k`-of-`m` threshold search, and simultaneous `k`-target inversion together with matching constructive wide-parallel, sequential, zero-query, and 1-round permutation-matching quantum algorithms over VCVio@27feb655's adaptive `qromBatchSpec` runtime. Key proof innovations: (i) a time-dependent exponential compressed-oracle potential `(1 + lambda_t)^(hitCount T D)` with adaptive schedule `lambda_t = d * alpha / (d - t)` whose per-round parallel query step telescopes via a Finset tensor-lifting lemma into `(1 + 36 d alpha |T|/|Y|)^Q`, separating depth `d` from total query count `Q`; (ii) a constant-potential sequential variant giving `(1 + sqrt(18 alpha |T|/|Y|) + 18 alpha |T|/|Y|)^Q` and unifying both `d Q / k` and `Q^2 / k^2` regimes for exact `k`-preimages, `k`-of-`m` thresholds, and simultaneous `k`-target inversion; (iii) an algebraic Grover rotation recursion (`gPair`) without trigonometric functions coupled with Chebyshev hit-count concentration on disjoint domain blocks to construct explicit `QComp` quantum circuits matching both regimes up to universal constants.",
+  "prior_art": [
+    {
+      "reference": "Y. Hamoudi, F. Magniez (STOC 2021) & K.-M. Chung, S. Guo, Q. Liu, L. Qian (CRYPTO 2020)",
+      "relationship": "Established quantum direct-product / threshold / multi-target inversion bounds in the QROM and parallel QROM on paper. Here we give the first machine-checked Lean 4 formalization in the adaptive variable-width Parallel-QROM (`MAXDEPTH`) model with explicit non-asymptotic constants and matching constructive `QComp` witnesses."
+    },
+    {
+      "reference": "Prior pq-theory PRs #807 (merged) & #808 (open)",
+      "relationship": "PRs #807/#808 treat sequential-only (`w = 1`) single-query QROM bounds without `qromBatchSpec`, without depth-vs-width `MAXDEPTH` separation (`d Q / k`), without `k`-of-`m` threshold search, and without matching constructive quantum circuits. Here we prove both `MAXDEPTH` (`d Q / k`) and narrow (`Q^2 / k^2`) regimes plus exact/matching constructive `QComp` witnesses in both regimes."
+    },
+    {
+      "reference": "Prior pq-theory PRs #2582, #2566, #3498, #3535",
+      "relationship": "Those PRs address 2-collision and `r`-multi-collision bounds in the QROM / Parallel-QROM, whereas here we establish the orthogonal `k`-preimage direct-product, `k`-of-`m` threshold search, and simultaneous `k`-target inversion tightness theorems."
+    }
+  ],
+  "research_direction": "Summit T1 parallel-QROM (MAXDEPTH) quantum direct-product, k-of-m threshold search, and simultaneous k-target inversion tightness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalized to establish tight Parallel-QROM (`MAXDEPTH`) direct-product, threshold search, and simultaneous multi-target inversion upper and constructive lower bounds directly in VCVio@27feb655."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-direct-product-threshold-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-direct-product-threshold-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromDirectProductTight.result has statement_hash 06dd566aab32e1230f46b8fca5c99da6c95cd061e1ed0169c89c64436f88205b, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the parallel batch compressed-oracle core, time-dependent and constant exponential potentials, `k`-preimage / `k`-of-`m` threshold / simultaneous `k`-target inversion upper bounds, algebraic Grover rotation analysis, Chebyshev block concentration, matching wide-parallel / sequential / zero-query / 1-round `QComp` witnesses, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Applies to finite `X`, finite `AddCommGroup Y`, and adaptive variable-width `qromBatchSpec X Y` programs with arbitrary `LocalSig` and mixed input state `ρ`. Upper-bound leading constants (108, 216, 1728) are explicit non-asymptotic bounds rather than optimal constants; the Grover witness lower bounds require `8 |Y| <= (|X| / (k b)) |T|` (resp. `|X| / k`) and `2 (2 r + 1)^2 |T| <= |Y|` to stay in the linear Grover regime."
+}
