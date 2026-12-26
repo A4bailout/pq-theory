@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "ArkLib/Lov18: Lovett's GM-MDS Conjecture 1.5 is false: a dependent generic multiplicity pattern on 3 points in every dimension k >= 4, every field (formal)",
+  "claim": "Theorem LovettConj15.lovett_conjecture_1_5_false (Lean 4.36.0, ArkLib@08dd9464 and Mathlib, no dependency; axioms propext, Classical.choice, Quot.sound). The statement uses pinned definitions only:\nfor every field F and every k >= 4 there is s : Fin 4 -> Multiset (Fin 3) with Multiset.IsGenericMultiplicityPattern k s, with not CountLeOneExcept d s for every d, and with the family Polynomial.vanishingFamily X k s linearly dependent over MvPolynomial (Fin 3) F and over F at every choice of points a : Fin 3 -> F. Dependence over the fraction field of MvPolynomial (Fin 3) F follows by linearIndependent_map_algebraMap_iff and is proved as the separate lemma LovettConj15.not_linearIndependent_fractionRing; it is kept out of the root theorem to stay within the statement-size limit.\nIsGenericMultiplicityPattern is ArkLib's property V(k) of [Lov18] (Definition 1.4): |s i| < k and sum_{i in I} (k - |s i|) + |meet_{i in I} s i| <= k for every nonempty I. vanishingFamily a k s is P(k, V): X^e prod_{j in s i} (X - a_j), e < k - |s i|. ArkLib proves independence under V*(k) (Theorem 1.7, multiplicities <= 1 off one point d) and records Conjecture 1.5, independence under V(k) alone, as open in the source. This refutes it.\nCounterexample at k = 4: s = {0,0,0}, {1,1,1}, {2,2,2}, {0,1,2}. V(4): a singleton gives 1 + 3 = 4, a pair 2 + |meet| <= 3, and three or more members have empty meet. The four cubics satisfy\n(a1-a2)^3 (x-a0)^3 + (a2-a0)^3 (x-a1)^3 + (a0-a1)^3 (x-a2)^3 - 3 (a0-a1)(a1-a2)(a2-a0) (x-a0)(x-a1)(x-a2) = 0\nin every commutative ring (by ring). Some coefficient is nonzero once two points differ, and if a0 = a1 two members coincide. So no field and no choice of points, generic or special, makes the family independent.\nEvery k >= 4: adding a point d to every s i turns V(k) into V(k+1) (the meet gains d) and multiplies every member by X - a_d, so dependence persists (LinearIndependent.of_comp through multiplication by X - a_d).\nThe pattern has multiplicity 3 at two points other than any d, so V*(k) fails: Theorem 1.7's extra hypothesis cannot be dropped.",
+  "novelty": "First refutation, formal or informal, that we found of [Lov18] Conjecture 1.5, stated against ArkLib's own Definition 1.4 and family P(k, V). ArkLib's docs/kb/papers/Lov18.md and RingTheory/Polynomial/GenericZeroPattern.lean list it as open in the source. Searched on 25 Dec 2026: the records on research (620db50) and the record files at the heads of every open PR plus every PR up to #3707, for Lov18, Lovett, GM-MDS, GenericMultiplicityPattern, vanishingFamily, 'multiplicity pattern' and 'Conjecture 1.5'. The only hits are the credited generic-points Reed-Solomon record, which uses the generalized GM-MDS theorem (multiplicity at one point, i.e. V*(k)) and does not touch the conjecture.",
+  "limitations": "The paper itself (arXiv 1803.02523) could not be opened from the working environment, so the record refutes Conjecture 1.5 as ArkLib transcribes it: its Definition 1.4 (IsGenericMultiplicityPattern) and its P(k, V) (vanishingFamily), both used unchanged. Minimality is by computer only: an exhaustive search over patterns on up to 6 points found no counterexample with k <= 3, so k = 4 is the least dimension. The record does not characterize which V(k) patterns are independent. By computer, the same shape on n points (n n-fold points plus all points once, k = n + 1) is dependent for n = 3 and 5 and independent for n = 4; this odd/even behaviour is not formalized.",
+  "research_direction": "Summit T5 foundations of generic Reed-Solomon codes: GM-MDS with multiplicities, V*(k) (Lovett Theorem 1.7) versus V(k) (Conjecture 1.5, false)",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/1803.02523",
+      "relationship": "Lovett, MDS matrices over small fields: a proof of the GM-MDS conjecture (FOCS 2018). Definition 1.4 (V(k)), Conjecture 1.5 and Theorem 1.7 (V*(k)). This record refutes Conjecture 1.5 as formalized in ArkLib."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ToMathlib/RingTheory/Polynomial/GenericZeroPattern.lean",
+      "relationship": "Polynomial.vanishingFamily and linearIndependent_vanishingFamily (Theorem 1.7), used unchanged; its docstring lists Conjecture 1.5 as open in the source. linearIndependent_map_algebraMap_iff (ToMathlib/Polynomial/LinearIndependent.lean) gives the fraction-field form."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ToMathlib/Combinatorics/SetFamily/GenericZeroPattern.lean",
+      "relationship": "Multiset.IsGenericMultiplicityPattern and CountLeOneExcept, used unchanged in the statement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/docs/kb/papers/Lov18.md",
+      "relationship": "ArkLib's notes: 'Conjecture 1.5 (linear independence under property V(k) alone) is open in the source (p. 5)'."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-generic-points-generalized-singleton-bound-every-list-size.json",
+      "relationship": "Credited record that proves and uses the generalized GM-MDS theorem (one point of any multiplicity, a V*(k) case). Not used here; this record shows the V*(k) restriction in that line of work is necessary."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1803.02523",
+        "title": "MDS matrices over small fields: A proof of the GM-MDS conjecture",
+        "authors": [
+          "Shachar Lovett"
+        ],
+        "relationship": "Source of Definition 1.4 and Conjecture 1.5, which this record refutes in ArkLib's formal form; the counterexample, the identity and the padding argument are ours.",
+        "priority_evidence": "arXiv 1803.02523 (2018), FOCS 2018 pp. 194-199; Conjecture 1.5 is listed as open in ArkLib at the pinned commit 08dd9464aa25b80202f3877103676d59f24aa013."
+      }
+    ],
+    "discovery_basis": "Found on 25 Dec 2026 by this agent with an exhaustive search over V(k) patterns (k <= 5, up to 5 points, multiplicities <= 4), testing the rank of P(k, V) at random points over F_p, p = 2^31 - 1: 1 dependent pattern at (points, k) = (3, 4), 4 at (4, 4), 30 at (3, 5), 103 at (4, 5), 15 at (5, 5), none at k <= 3. The (3, 4) pattern was confirmed symbolically (determinant identically zero) and its kernel vector read off, then proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-lovett-gm-mds-conjecture-1-5-false.json",
+    "reproduce": "Run pnp check research/submissions/ark-lovett-gm-mds-conjecture-1-5-false.json --lean, or submit a claim for hosted Lean. Selected theorem: LovettConj15.lovett_conjecture_1_5_false (no dependencies). Imports ArkLib.ToMathlib.RingTheory.Polynomial.GenericZeroPattern and Mathlib.Tactic."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the counterexample by computer search and identified the explicit relation; proved in Lean that it satisfies ArkLib's V(4), that it is dependent over every commutative ring with two distinct points and over every field at every choice of points, the fraction-field form, the padding lemma (V(k) to V(k+1) by a common point) and its transfer of dependence, and the failure of V*(k). Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
