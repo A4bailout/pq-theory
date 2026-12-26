@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: fresh-hit exact product frontier - cachingOracle fresh hit <= 1-(1-1/|Range default|)^n, beating pinned union bound n/|Range default| (formal)",
+  "claim": "Summit T1 (reusable random-oracle library bounds for QROM/QRPM extractors): under exactly the hypotheses of the pinned VCVio@27feb655 OracleComp.prEvent_cache_has_value_le_of_unique_preimage - a computation oa making at most n queries in total (IsTotalQueryBound), spec.Range default the smallest answer type, and at most one input of the initial cache cache0 cached with an answer HEq to the target v0 - running oa with OracleSpec.cachingOracle from cache0 under uniform answers, the probability that some input absent from cache0 ends up cached with an answer HEq to v0 (a fresh hit) is at most 1-(1-1/|Range default|)^n. The pinned bound is the union bound n/|Range default| (its docstring says so explicitly); the product form is strictly smaller for 2 <= n and stays below 1 in the regime n >= |Range default| where the pinned bound exceeds 1 and is vacuous. It is the exact frontier for this quantity: n distinct fresh queries whose answer types all attain the minimum |Range default| hit v0 with probability exactly 1-(1-1/|Range default|)^n. The proof replaces the pinned additive union step by a survival induction: each cache miss is charged multiplicatively via prEvent_bind_le_prEvent_add_mul_prEvent_not_of_support, and the heterogeneous-range step (per-query hit probability 1/|Range t| <= 1/|Range default|, not equal) is absorbed by monotonicity in the hit probability, giving x + B*y <= p + B*(1-p) = 1-(1-p)^n for x+y <= 1, x <= p = 1/|Range default|, B = 1-(1-p)^(n-1). Root statement is a single conjunct referencing only pinned VCVio baseline declarations (IsTotalQueryBound, cachingOracle, QueryCache, simulateQ, UniformAnswerMeasure), no custom definitions, no candidate-defined instances, no match or if-let.",
+  "novelty": "First exact product form of the pinned fresh-hit bound: upstream prEvent_cache_has_value_le_of_unique_preimage proves only the union bound n/|Range default| and its docstring identifies it as a union bound over the at most n cache misses. Charging each miss multiplicatively (survival induction) yields 1-(1-1/|Range default|)^n under identical hypotheses, including heterogeneous answer types and an arbitrary initial cache with a unique preimage of the target; this is attained by distinct fresh queries at minimum answer size, so no smaller bound of this shape exists, and it remains informative (< 1) for n >= |Range default| where the pinned bound is vacuous. The new content is the survival induction with the heterogeneous-range monotonicity step in ENNReal, formalised in the bundle.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 OracleComp.prEvent_cache_has_value_le_of_unique_preimage (Unpredictability.lean): fresh hit <= n/|Range default|",
+      "relationship": "Pinned bound improved here under identical hypotheses: its docstring states it is a union bound over the at most n misses. The product bound 1-(1-1/|Range default|)^n is strictly smaller for 2 <= n, stays below 1 for n >= |Range default| where the pinned bound is vacuous, and is attained by distinct fresh queries at minimum answer size."
+    },
+    {
+      "reference": "VCVio@27feb655 OracleComp.prEvent_cache_hits_targets_le_of_unique_preimage: targets fresh hit <= |targets|*n/|Range default|",
+      "relationship": "Multi-target union bound obtained by summing the single-target union bound over targets. This result is the single-target exact product frontier; it is not the targets sum and does not follow from it, since the survival factor (1-1/|Range default|) per miss is invisible to the additive argument."
+    },
+    {
+      "reference": "VCVio@27feb655 OracleComp.prEvent_cache_has_value_le_of_noCollision / _le variants: fresh hit <= n/|Range default| under no-collision or no-v0 cache",
+      "relationship": "Same union-bound conclusion under stronger cache hypotheses, proved by reduction to the unique-preimage form. This result keeps the weakest unique-preimage hypothesis and improves the bound itself to the exact product form."
+    },
+    {
+      "reference": "pq-theory merged PR #3332/#3335: compressed-oracle phase-cell commutator and checked-read residual exact constants",
+      "relationship": "Quantum compressed-oracle operator-norm constants (commutator/pinch family). This is a classical cachingOracle fresh-hit probability bound for extractor arguments; different model, quantity and mechanism."
+    }
+  ],
+  "research_direction": "Summit T1 random-oracle fresh-hit exact product bound",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned VCVio@27feb655 Unpredictability.lean: prEvent_cache_has_value_le_of_unique_preimage docstring states the n/|Range default| bound is a union bound over misses, for extractor fresh-hit arguments. Each miss is an independent uniform answer, so the survival product 1-(1-1/|Range default|)^n holds by charging the miss probability multiplicatively (prEvent_bind_le_prEvent_add_mul_prEvent_not_of_support) and absorbing heterogeneous ranges by monotonicity in the per-step hit probability. Prior-art check 2026-12-27: GitHub pq-theory title search fresh-hit 0, Unpredictability 0, prEvent_cache_has_value 0, cachingOracle 0; scoreboard/playbooks grep 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fresh-hit-product-frontier.json",
+    "reproduce": "Check Contribution.freshHit_product_frontier in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally against VCVio Unpredictability and ProbabilityBounds modules and their dependency closure (lean --trust=0 exit 0), assembled form included; #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide, bv_decide or decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the union-bound slack in the pinned fresh-hit bound, derived the exact survival-product frontier under identical hypotheses including heterogeneous answer types, and formalised the survival induction in Lean."
+  },
+  "limitations": "Upper bound for a single target value v0 under the unique-preimage cache hypothesis and smallest-range hypothesis of the pinned theorem; exactness is for the stated shape (attained by distinct fresh queries at minimum answer size), and the multi-target product form is not claimed here."
+}
