@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharpened BCHKS25 Correlated Agreement to List-Size Bounds for Reed-Solomon, Folded RS, and Univariate Multiplicity Codes",
+  "claim": "For a field of size q, an injective domain of size n > 0, k ≥ 1, real radius δ and nonnegative joint radius η, result proves two sufficient conditions for Code.Lambda W δ ≤ q for each of three ArkLib codes. Use s = 1 for ordinary Reed-Solomon. For folded RS and univariate multiplicity codes take s ≥ 1 and k ≤ s*n. Folded RS requires ω ≠ 0 and Admissible on the domain. Multiplicity requires ringChar F = 0 or k + 1 ≤ ringChar F. For all three, the bound follows if η < 1 - (k + s)/(s*n) and epsCa W (δ + 1/n).toNNReal η < (q + 1)/(q*k). Alternatively let m = s*n for folded RS and m = n for the other two. If m < q, the bound follows at η < 1 - k/(s*n) and epsCa W δ.toNNReal η < (q - m)*(q + 1)/(q*((q - m) + q*(k - 1))). Both error thresholds use ENNReal.ofReal. Distances count blocks, not individual entries of a vector symbol.",
+  "novelty": "The plain RS implication replaces the pinned 2/n radius shift and 1/(2n) error threshold by 1/n and (q+1)/(qk). The exterior case removes the shift. Prior scalar pole averaging already gives the collision estimate. The new step is to use it with a block decoder and a direction obstruction for both folded evaluations and ordinary derivative jets. A fold has s distinct sites while a jet has one. Either block gives s constraints on the obstruction polynomial. The proof verifies the falling factorial quotient formula without dividing by a factorial, then uses encoder injectivity at degree bound k+1 on the surviving blocks.",
+  "research_direction": "Summit T5.2: conditional list-size bounds from affine correlated agreement for polynomial codes",
+  "prior_art": [
+    {
+      "reference": "Ben-Sasson, Carmon, Haböck, Kopparty and Saraf, On Proximity Gaps for Reed-Solomon Codes, Theorem 1.9, https://eprint.iacr.org/2025/2055",
+      "relationship": "BCHKS25 gives the scalar CA-to-list implication. Here the pole set controls both the error threshold and the number of lost blocks."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Connections/ListDecodingAndCA/BCHKS25.lean",
+      "relationship": "The pinned rs_Lambda_le_card_of_epsCa_lt uses δ + 2/n and 1/(2n). This proof counts at most k-1 collisions per distinct message pair and charges at most one block."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/7be4e4b560d73e77f4701ece1791e0463958bc12/research/submissions/rs-list-to-line-converse.json",
+      "relationship": "This merged scalar result gives arbitrary pole image bounds and an exterior-pole converse. The present theorem uses ArkLib epsCa and Lambda and extends the implication to block alphabets."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Folded.lean",
+      "relationship": "Provides the folded site embedding and restricted encoder injectivity. We apply them separately to count exterior poles and to exclude joint agreement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Multiplicity.lean",
+      "relationship": "Defines the ordinary derivative code and proves injectivity under a characteristic condition. The quotient line and its derivative recurrence supply the local identities needed here."
+    }
+  ],
+  "limitations": "These are conditional upper bounds on list size, not estimates of epsCa itself. They do not give an unconditional decoding radius or prove optimality of either threshold. The exterior version needs a field element outside all evaluation sites.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived a common finite-pole counting and block recovery argument and proved the two local quotient identities for evaluation and derivative symbols directly in Lean using the pinned libraries."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-bchks25-sharp-ca-list-frs-um-general.json",
+    "reproduce": "Run pnp check research/submissions/t5-bchks25-sharp-ca-list-frs-um-general.json --lean with the pinned pq-theory Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the counting argument, block recovery proof, derivative identities and Lean formalization with AI assistance."
+  }
+}
