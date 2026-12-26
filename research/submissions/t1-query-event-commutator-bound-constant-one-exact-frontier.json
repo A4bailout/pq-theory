@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 query-event commutator bound exact constant frontier: the hybrid event bound with constant c holds for all query computations iff 1 <= c",
+  "claim": "Exact constant frontier of the oracle-sequence form of the query-computation event bound in the pinned QuantumFoundations library (QuantumFoundations.MatrixMap.ProjectorEvent, QuantumFoundations@5ecbeec2). For a real constant c, the bound sqrt of the projected final mass at most c times the sum over queries of sqrt of the selector-summed squared commutator norms weighted by the pre-query selector masses, for oracle sequences with contractive oracle blocks and the event operator Q annihilating the initial state, holds for all finite registers, selector types, query counts and such sequences if and only if 1 <= c. The constant one in the upstream hybrid event bound is therefore exactly optimal already on oracle sequences, hence also for the full upstream bound with adversary steps.",
+  "novelty": "Upstream QuantumFoundations.MatrixMap.ProjectorEvent proves only the one-directional event bound sqrt_sum_norm_blockDiagonal_mulVec_le_sum_sqrt (the Chiesa-Di-Hu-Zheng Lemma 5.7 hybrid event estimate, saving the factor four of the binary-measurement form): the projected final mass is at most the sum over queries of the square roots of the mass-weighted squared commutator norms. This result proves that the implicit constant one is the exact frontier of that estimate already over oracle sequences (identity adversary steps): every constant c for which the bound holds universally over all registers, selectors, query counts and contractive oracle sequences satisfies 1 <= c, attained by a single query on a two-dimensional register with Q = diag(0,1), the swap oracle block and initial basis state e_false, where both sides equal one exactly (the commutator [Q,swap] is unitary, of norm one, and the event mass after the query is one); and every c >= 1 works by the upstream estimate applied with identity adversary steps. This is the hybrid measured-query replacement weight of the T1 compressed-oracle ladder, so its exact constant is what downstream hybrid budgets can and cannot assume. GitHub search sqrt_sum_norm_blockDiagonal, ProjectorEvent (pq-theory), blockDiagonal commutator and Chiesa hybrid event return no pq-theory PR on this quantity; no credited artifact or brick states this exact constant frontier.",
+  "prior_art": [
+    {
+      "reference": "Upstream QuantumFoundations.MatrixMap.ProjectorEvent (pinned 5ecbeec2): sqrt_sum_norm_blockDiagonal_mulVec_le_sum_sqrt, sum_norm_blockDiagonal_mulVec_sq_le_sq_sum_sqrt, commutator_list_prod",
+      "relationship": "Upstream proves only the upper bound with implicit constant one for the query-event commutator estimate and its squared form. The matching lower bound on every universal constant, the one-query swap extremal computation attaining equality, and the resulting iff exact-constant frontier are absent upstream and are the content here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3393 (closed): hybrid projector commutation necessity, Lemma 5.7 condition 3 necessary",
+      "relationship": "That card proves necessity of a hypothesis (adversary commutation with the projector) in a Lemma 5.7 formulation. This result keeps all upstream hypotheses and instead determines the exact universal constant of the pinned ProjectorEvent bound; different quantity and different frontier."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4782 (open): pinned VCVio compressed-oracle constants optimal, Lemma 5.9 pinching",
+      "relationship": "Different track, library and lemma (VCVio compressed-oracle pinching constants 8 and 6). This result is the QuantumFoundations query-event commutator bound constant one on pq-theory; no shared statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3685 (closed, merit-rejected) ancilla-kronecker operator-norm identity and reserve kraus-family-difference constant four (checklist #63/#65)",
+      "relationship": "Those were generic matrix/Kraus quantities judged non-summit. This quantity is the named T1 hybrid event bound itself (projected event mass of a query computation charged by mass-weighted oracle commutators), anchored on the credited-import ProjectorEvent module, not a generic operator-norm identity."
+    }
+  ],
+  "research_direction": "T1 QROM hybrid query-event commutator bound exact constant frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Triple dedup 2026-12-26: GitHub search API org-wide (open+closed titles read, checklist #49) sqrt_sum_norm_blockDiagonal 0, sum_norm_blockDiagonal_mulVec 0, blockDiagonal commutator event 0, Chiesa hybrid event 0, commutator_list_prod 0, sqrt_sum_norm 0, ProjectorEvent 2 (both post-quantum-signatures open #4809/#4782, different quantities, disclosed), Lemma 5.7 hybrid 1 closed pq-theory #3393 (hypothesis necessity, disclosed), hybrid event projector 3 closed read (#1181/#2801/#32, different quantities). Credited research tree recursive untruncated 1886 entries: projector-event/projectorevent/block-diagonal/blockdiagonal/commutator-event/event-bound/chiesa/hybrid-event/query-event all 0. Local bricks index (pnp-tools-6e34c177 public/open/bricks.json, generated 2026-12-11) 1136 bricks: projectorevent/sqrt_sum_norm_blockdiagonal/blockdiagonal/commutator_list_prod/chiesa matched 0; rerun live bricks before submit. Anchor QuantumFoundations.MatrixMap.ProjectorEvent is one of the eight QF modules with credited imports on pq-theory (checklist #38). Proof verified locally Lean 4.36.0 lake env lean --trust=0 exit 0 in EthLib clone with QuantumFoundations@5ecbeec2 exact pin (ProjectorEvent module built locally), axioms propext/Classical.choice/Quot.sound only, artifact source has no import lines, no sorry/decide/getD, namespace Contribution closed with end Contribution (checklist #61). pnp check only (pnp-tools-6e34c177 + pq-theory-config-6e34c177, init/format/check, no sign/submit): syntax-pass warnings[] est3765 rawSpec489 bundle83650690 (statement slimmed to oracle-sequence form to meet checklist #65 est<=3800; full adversary-step form est5700 rejected). Numeric clause is a quantified iff frontier 1 <= c, no standalone numeric conjunct (checklist #59, trivial fraction 0). Local reserve only: pq-theory intake paused until 2026-12-26 20:42 CST, cap=1, no PR/sign/submit/wake/preflight."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-query-event-commutator-bound-constant-one-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-query-event-commutator-bound-constant-one-exact-frontier.json --lean. Locally verified with Lean 4.36.0; #print axioms Contribution.result gives propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xAF070ddA24c646Ba2C56317490Ab49BcBE52bd7E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Designed the exact-constant iff frontier for the upstream query-event commutator bound, identified the single-query swap extremal computation attaining equality, and proved both directions; prior-art search and record. Assistance: Muse Spark agent (Muse harness)."
+  },
+  "limitations": "Oracle sequences only (identity adversary steps between queries), exactly the hypotheses in the statement: finite register and selector types, contractive oracle blocks, event operator annihilating the initial state; complex scalars. The matching lower bound therefore also shows the constant one is optimal for the full upstream bound with adversary steps, but no separate statement about non-identity adversary steps, non-contractive blocks, infinite registers, or equality-case classification is claimed. The extremal sequence is one query on a two-dimensional register; optimality is over the universal quantification in the statement."
+}
