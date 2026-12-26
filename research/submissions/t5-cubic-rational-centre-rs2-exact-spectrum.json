@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: cubic rational centre x^3/(x+a) vs RS(n,2) exact spectrum, all a nonzero",
+  "claim": "For every finite field F with q=|F| and every a!=0, Contribution.result gives the complete agreement spectrum of RS(n,2), affine lines u+v*x on D={x:x+a!=0} of size n, against centre x|->x^3/(x+a), no characteristic or field-size restriction. With e=#{t in D:(t+a)^3=a^3}, every line agrees in at most 3 positions and N3,N2,N1,N0 at agreements 3,2,1,0 satisfy exactly 6*N3+3*n=n*n+2*e, N2+e=n, 2*N1+n*n+n=2*n*q+2*e, 6*N0+6*n*q+2*e=6*q*q+2*n*n. Proof: cubic cap, first three factorial moments, collinearity iff (x+a)(y+a)(z+a)=a^3, forced third point a^3/((x+a)(y+a))-a always back in D, degeneracy loci each contributing n-e ordered pairs.",
+  "novelty": "Summit T5 Reed-Solomon proximity: exact list sizes at every agreement level for the cubic rational centre x^3/(x+a) against RS(n,2), every finite field, every a!=0, every characteristic. Nearest rivals read inside files 2026-12-26: open #3825 states only the agreement-three frontier iff for the single pole a=-1, no N0-N3 counts and no general a; closed #3723 squared-Cauchy centre x^2/(x^2+1) was merit-rejected 0 on 2026-12-26, a different centre whose spectrum is affine-equivalent to reciprocal 1/(x^2+1), while x^3/(x+a)=x^2-a*x+a^2-a^3/(x+a) carries a quadratic part no line absorbs and collinearity (x+a)(y+a)(z+a)=a^3. Duplicate search same hour after measurement, incomplete=false: cubic rational centre spectrum total 1 unrelated, x^3/(x+a) centre total 16 nearest open #3825, rational centre RS exact spectrum total 9 no same-object rival. Classical factorial-moment mechanism priced novelty 1 harsh.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3825",
+      "relationship": "Open: x^3/(x-1) agreement-three frontier iff only, single pole a=-1, no spectrum counts. Here full N0-N3 spectrum for every a!=0."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3723",
+      "relationship": "Closed merit 0 2026-12-26: squared-Cauchy centre x^2/(x^2+1) spectrum, affine-equivalent to reciprocal point. Different centre and collinearity here."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(n,2)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 instance on D={x:x+a!=0} is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Cubic rational centre collinearity (x+a)(y+a)(z+a)=a^3 with forced third point in D and degeneracy counts n-e, giving the four-level spectrum through the single correction e."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cubic-rational-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend artifact imports (Mathlib only, 8 imports), run lake env lean in pinned Mathlib tree; exit 0, axioms propext/Classical.choice/Quot.sound. Canonical pp.all root 20496 bytes, margin 12272 under 32768."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): derived collinearity, forced third point, degeneracy counts, formulated and proved the exact spectrum, locally verified with exact axioms."
+  },
+  "limitations": "Dimension exactly 2, a!=0, spectrum through n and e=#{t in D:(t+a)^3=a^3}. Exact centre spectrum at agreement at most 3; no Johnson-regime, capacity, general list-decoding or higher-dimension claim. Centre-family successor risk priced in novelty."
+}
