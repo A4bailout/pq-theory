@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS(D,2) secant-list floor on every domain and field: >= |D| secants, equality iff one-point spike or projective-plane word; Fano word x^3 on F_8^*",
+  "claim": "Selected theorem SecantDomain.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations. Setting: F any field, D any finite subset of F (the evaluation domain), f : F -> F any word. A line is a pair l = (m, c), the codeword m x + c of the Reed-Solomon code RS(D,2); it agrees with f at x when f x = m x + c. Sec is the set of secants: the lines that agree with f at two distinct points of D (it enters as a finite set bound by exactly this property). f is affine on D when one line agrees with it on all of D. (A) If f is affine on D then |Sec| <= 1. (B) If f is not affine on D then: (1) Floor: |D| <= |Sec|. So the list sizes 2, ..., |D| - 1 never occur at agreement two, on any domain. (2) Equality, geometric form: |Sec| = |D| iff any two distinct secants agree with f at a common point of D (they meet on the graph of f over D). (3) Equality, classification: |Sec| = |D| iff either some line agrees with f at exactly |D| - 1 points of D (f is a one-point spike on D), or there is r >= 2 with |D| = r^2 + r + 1 such that every secant agrees with f at exactly r + 1 points of D (the secants form a projective plane of order r on D). (C) The projective class occurs. If F is a finite field with exactly 8 elements, D is the set of nonzero elements and f x = x^3 on D, then |D| = 7, |Sec| = 7, f is not affine on D, and every line agrees with f at no more than 3 points of D. So this word attains the floor and is not a one-point spike (a spike would need a line through 6 of the 7 points). Consequences read off the statement: if |D| is not of the form r^2 + r + 1 with r >= 2 (in particular if |D| <= 6), equality holds iff f is a one-point spike on D; and for every domain the first possible list size of a non-codeword at agreement two is |D|.",
+  "novelty": "Credited #1115 proves, on the full domain D = F of a finite field, that a non-affine word has at least q secant codewords of RS(F,2); credited #3316 (ours) classifies equality there: |Sec f| = q iff f is a one-point spike. Both exclude punctured domains in their limitations. Rejected #3777 counted the secants of two hand-picked spike families on punctured domains, with no statement about all words. This record treats every word on every finite evaluation domain D of every field. The floor becomes |D|, and the equality case differs from the full-domain one: besides the one-point spikes there is a second class, the words whose secants form a finite projective plane on D (|D| = r^2 + r + 1, every secant through exactly r + 1 points). The class is not empty: over the field with eight elements the cube word x^3 on the seven nonzero points has exactly seven secants with three points each (a Fano plane) and is not a spike. So the classification of #3316 does not extend to punctured domains as stated; the complete answer is the dichotomy proved here. The mathematics of the floor and its equality case is the de Bruijn-Erdos theorem (1948). Mathlib has the inequality and 'equality makes any two lines meet'; it does not have the dichotomy near-pencil or projective plane (proved here, lemma config), the converse directions, or anything about Reed-Solomon secants. New for the track: the translation to RS(D,2) for arbitrary D and F, the complete equality iff in two forms, and the Fano word. Checked by brute force before proving: all words on all domains over F_3 and F_5, sampled words on all domains over F_7 and F_8 (about 1.3 million pairs (D, f)); the projective class appeared only over F_8 with |D| = 7. Checked on 2026-12-26 against the PR titles up to #4039, a full-text PR search for 'Bruijn' and the judge reports: no record states a secant floor or its equality case on a punctured domain.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3316",
+      "relationship": "Credited (ours). Full domain of a finite field: |Sec f| = q iff f is a one-point spike. Its limitations exclude punctured domains. Here the domain and the field are arbitrary and a second equality class appears (part C shows it is not empty). Its proof (replication counts and a characteristic obstruction on the full field) is not used; nothing is copied from its bundle, so it is cited and not declared as a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1115",
+      "relationship": "Credited (not ours). Floor q <= |Sec f| on the full domain of a finite field, by an incidence-matrix rank argument, with ceiling C(q,2) and a spike witness; limitations exclude punctured domains. Part (B1) is the floor on every domain, proved differently (through Mathlib's de Bruijn-Erdos inequality). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3777",
+      "relationship": "Rejected (not ours). Secant counts of one-point spikes (n) and two-point spikes (2n-4 or 2n-2) on punctured domains, and a census of spike words. Hand-picked families only; no floor and no equality classification over all words."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/943",
+      "relationship": "Credited (not ours). Abstract incidence-matrix packing bound sum C(a_i,s) <= C(n,s) with a pair-coverage equality iff and a 7-by-7 Fano incidence matrix as sharpness example. An upper-bound (packing) statement with no field or polynomial; the Fano example there is an abstract matrix, not a Reed-Solomon word. The floor, its equality classification and the realization of the Fano plane by the word x^3 over F_8 are not there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1173",
+      "relationship": "Credited (not ours). Triple-mass gap for RS(F,2) on the full domain, equality iff spike. A different statistic (collinear triples), full domain only."
+    },
+    {
+      "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/Configuration.lean",
+      "relationship": "Mathlib (pinned commit). Configuration.HasLines.card_le (de Bruijn-Erdos inequality), HasLines.hasPoints, HasPoints.card_le and the ProjectivePlane order theory are used as library facts. The near-pencil or projective-plane dichotomy is not in Mathlib and is proved in the bundle."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon list size at low agreement): least number of secant codewords of RS(D,2) around a non-codeword on any domain, and the words attaining it",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/Configuration.lean",
+        "title": "Mathlib.Combinatorics.Configuration (de Bruijn-Erdos theorem, projective planes)",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "The abstract theorem applied. The classical result is N. G. de Bruijn and P. Erdos, On a combinatorial problem (1948): n non-collinear points determine at least n lines, with equality only for a near-pencil or a projective plane. Mathlib formalizes the inequality and 'equality implies any two lines meet'; the dichotomy, the converses, the Reed-Solomon translation and the Fano word are written for this submission.",
+        "priority_evidence": "Mathlib commit fc4f59e5 pinned by the track; the file header cites the de Bruijn-Erdos theorem."
+      }
+    ],
+    "discovery_basis": "Follow-up of the limitation 'no claim for a punctured domain' of our credited #3316. A brute-force search over all domains of F_8 found words with exactly 7 secants on 7 points that are not spikes; the pattern was recognized as a Fano plane, and the invariance of the graph of x^3 under x -> g x (which sends the secant m x + c to g^2 m x + g^3 c) gave the closed-form witness: the three roots of x^3 + x + 1 are collinear on the graph, and in characteristic 2 the third agreement point of the secant through a and b is a + b."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs2-secant-floor-every-domain-spike-or-projective-plane.json",
+    "reproduce": "pnp check research/submissions/rs2-secant-floor-every-domain-spike-or-projective-plane.json --lean with the track-pinned tools. Selected theorem SecantDomain.result; no dependencies; Mathlib only. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace SecantDomain; no recursive definitions, no kernel-bypassing tactics. The selected statement references no bundle-defined declaration. Estimated canonical statement size about 17835 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "The statement and the Lean development: the incidence structure of domain points and secants of a non-affine word as a Mathlib linear space (ln, line_uniq, Ln, nondeg, hasLines); the floor from Mathlib's de Bruijn-Erdos inequality (floor); equality iff pairwise meeting secants (meet_of_eq, eq_of_meet); the abstract lemma that pairwise meeting lines with two points off every line contain the configuration of a projective plane (config); the classification (proj_of_eq through Mathlib's ProjectivePlane order, meet_of_spike, and the double count eq_of_proj); the Fano word x^3 over the field with eight elements (fano: the secant through a and b agrees exactly at a, b and -(a+b)); and the assembled theorem (result). Work done by an AI coding agent (Claude) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "The floor and its equality case are the de Bruijn-Erdos theorem transported to Reed-Solomon secants; the inequality and one implication of the equality case come from Mathlib, so the mathematical depth is that of a classical theorem, not of a new bound. Dimension two and agreement threshold two only: nothing is claimed for RS(D,k) with k != 2 or for higher agreement. Only the equality case |Sec| = |D| is classified; words with more than |D| secants (the next list sizes) are not. The projective class is shown non-empty only for r = 2 and the field with eight elements (one word); which fields, domains and orders r carry projective-plane words is not determined. On paper such a word needs a copy of PG(2,r) inside the plane over F, hence a subfield with r elements, and none exists on the full domain of a finite field (that case is #3316); neither fact is formalized here. Part (C) assumes a field with eight elements; that such a field exists is standard (Mathlib's GaloisField 2 3) and is not part of the statement. The one-point spike is stated as 'some line agrees at exactly |D| - 1 points of D', not as an explicit formula for f. The number of floor words on a given domain is not computed. Words are functions F -> F and only their values on D matter. No proximity-gap or correlated-agreement statement is derived. The brute-force check is not part of the formal artifact. This is not an enrolled milestone of the track."
+}
