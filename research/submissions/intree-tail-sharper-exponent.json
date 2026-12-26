@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the pinned in-tree tail exponent is suboptimal - the duplex concentration density decays at (M-1)/(L(L+2)), not (M-1)/(L(2L+1))",
+  "research_direction": "Summit T1 (QROM/QRPM duplex sponge): the in-tree tail of Lemma B and the density input to the concentration half of Lemma C, VCVio#1547",
+  "claim": "InTreeSharp.concY_complement_density_sharp sharpens the exponent of the in-tree tail bound of the pinned VCVio duplex analysis (VCVio#1547, RandomFunctionInTree.lean and DuplexSplitConcentration.lean) at the place that consumes it. The pinned Quantum.concY_complement_density_le bounds the density of the complement of Quantum.concY L M, the functions h all of whose depth-L in-trees of Prod.snd o h have at most M points, by Quantum.pTreeBound L M = 2 L |Cap| exp(-(M-1)/(L(2L+1))). The same density is at most 2 L |Cap| exp(-(M-1)/(L(L+2))), for every L >= 1 and every M, over the pinned definitions and with no candidate-defined declarations in the statement. The denominator of the exponent falls from L(2L+1) to L(L+2), asymptotically a factor of two, so the in-tree budget M that makes the tail a given size is halved. The source also checks that the sharpened right-hand side is at most the pinned pTreeBound L M whenever M >= 1, so the result implies concY_complement_density_le.",
+  "novelty": "The pinned tail bound is proved by a moment method whose free parameter is the starting point u0 of the iteration u_{i+1} = exp u_i - 1. The module fixes u0 = 1/(2L) (iterate_expm1_le) and carries the rate log(1 + 1/(2L)) >= 1/(2L+1) that this choice gives. The choice is not forced. The only thing the moment bound needs is that the iterate stay at most 1 for the L steps actually taken, and the module's own invariant, 1/u_j >= 1/u0 - j, delivers that for every u0 >= 1/(L+1). At the endpoint u0 = 1/(L+1) the iterate reaches exactly 1 at step L, so the moment factor 1 + u_L <= 2 and the prefactor 2 L |Cap| are unchanged, while the rate improves to log(1 + 1/(L+1)) >= 1/(L+2). Nothing else in the derivation changes: the layer tail, the union bound over the |Cap| starting capacities and the L layers, and the fibrewise transfer from F : Cap -> Cap to h : Cap -> Rate x Cap all go through with the better exponent. The result is stated at the consumer rather than at the tail, so what is improved is the density bound that the concentration half of Lemma C takes as its input.",
+  "limitations": "This improves a constant inside an exponent, not the shape of the bound: the dependence on M is still exp(-Theta(M/L^2)) and the prefactor 2 L |Cap| is unchanged. It closes no enrolled milestone and is not a quantum statement; it is the classical density input to the concentration half of Lemma C. The comparison with pTreeBound needs M >= 1, since at M = 0 both sides exceed 1 and the comparison reverses. The value u0 = 1/(L+1) is the endpoint admitted by the module's own invariant 1/u_j >= 1/u0 - j; it is not claimed optimal among all proofs of the tail. The supporting steps in the source, the iteration invariant, the sharpened layer tail, the sharpened in-tree tail over Cap -> Cap and the comparison with pTreeBound, are proof steps and are not part of the claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+      "relationship": "Source of Quantum.inTreeOf, Quantum.InTree.layer, Quantum.InTree.expm1, iterate_expm1_le, moment_layer, inTree_tail_target, Quantum.concY, Quantum.pTreeBound and concY_complement_density_le; the statement uses only these pinned definitions."
+    },
+    {
+      "reference": "https://github.com/aryaethn/leanvm-pq-soundness",
+      "relationship": "Aria Naraghi, Post-quantum soundness of leanVM, draft v0.10, section 7.8, Lemmas B and C: the source of the in-tree tail bound whose exponent is sharpened here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned derivation of inTree_tail_target step by step to see which steps lose anything, found that the starting point of the analytic iteration is a free parameter fixed at 1/(2L) while the invariant the module itself proves admits any u0 >= 1/(L+1), re-ran the derivation at that endpoint and proved the resulting density bound at concY in Lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, located the slack and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/intree-tail-sharper-exponent.json",
+    "reproduce": "pnp check research/submissions/intree-tail-sharper-exponent.json --lean"
+  }
+}
