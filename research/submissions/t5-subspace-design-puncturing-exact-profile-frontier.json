@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: subspace-design puncturing exact profile frontier - n*tau/(n-t), worsening equality iff, (n-t)/n nontriviality threshold",
+  "claim": "One Lean theorem, Contribution.result (0 self-definitions in the statement, baselineOnlyStatement, canonical statement 17441 bytes, pnp estimate 4280 bytes, pin 6e34c177). Exact puncturing frontier for subspace-design codes in the pinned ArkLib stack (CodingTheory.IsSubspaceDesign, the property folded Reed-Solomon and univariate multiplicity codes satisfy; punctured code is the upstream LinearCode.projectedCodeSubmod): for a tau-subspace-design code C on n blocks over an arbitrary field and alphabet F^s, and any deleted set T of t blocks, the punctured code D on the remaining blocks satisfies the complete frontier: (1) D is a subspace design for the exact transformed profile r |-> n*tau r/(n - t), for every r, including the boundary t = n; (2) exact worsening: for t < n and tau r >= 0 the transformed profile is at least tau r, with equality iff t = 0 or tau r = 0, so puncturing costs exactly the factor n/(n - t); (3) nontriviality threshold: for t < n, the transformed profile is at most 1 iff tau r <= (n - t)/n. In particular, puncturing a folded Reed-Solomon code at t folds moves its sharp (k-1)-level design profile by exactly this law, which is the profile input list-decoding and curve-MCA bounds consume.",
+  "novelty": "First profile-transformation law for subspace designs under puncturing. It is distinct from the exact profile frontier for IsSubspaceDesign (profile values of specific codes, no operation on codes), from the sharp folded-RS/multiplicity profile (which codes have which profile, not how a profile moves under puncturing), from interleaving invariance (repeating rows preserves the profile; here deleting coordinates worsens it by exactly n/(n - t) with equality and nontriviality classifications), from the subspace-design pinning dimension frontier (dimension cost of pinning, no punctured code and no profile transformation), and from Reed-Solomon shortening frontiers (locator quotient, dimension and distance of shortened RS codes; here an arbitrary subspace-design code, any field and alphabet, with the design profile itself as the object). The proof lifts every test subspace of the punctured code through a linear section of the restriction map to a same-dimension test subspace of the original code whose coordinate kernels dominate block by block.",
+  "limitations": "Puncturing only: shortening (forcing vanishing on the deleted blocks before restricting) obeys a different, improving law and is not claimed. The transformed profile is the exact value forced by the section lift and the blockwise kernel domination; a uniform optimality example is not claimed. No list-size or MCA bound is reproved here: the result transforms the design profile that those bounds consume, including for folded Reed-Solomon codes via their known sharp profile.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2279",
+      "relationship": "Merged exact IsSubspaceDesign profile frontier: profile values of specific codes. No operation on codes and no profile transformation under puncturing or threshold there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3423",
+      "relationship": "Merged sharp subspace-design profile of folded RS and multiplicity codes for every order r <= s. It identifies which profile those codes have; here the profile of an arbitrary design code is transformed exactly under puncturing, which then applies to folded RS via that profile."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3582",
+      "relationship": "Merged interleaving invariance: repeating rows preserves the design profile exactly. Puncturing deletes coordinates and worsens the profile by exactly n/(n-t), equality iff t=0 or tau=0, with an (n-t)/n nontriviality threshold; no such law there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3644",
+      "relationship": "Open subspace-design pinning exact dimension frontier: dimension cost of pinning a subspace on a coordinate set, profile merely preserved. Here coordinates are deleted outright and the profile itself transforms exactly, with worsening and nontriviality classifications; no dimension-cost statement is made or needed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3597",
+      "relationship": "Open Reed-Solomon shortening exact frontier: locator quotient, spectrum, MDS attainment and interpolation for shortened RS codes. Different object: an arbitrary subspace-design code over any field/alphabet and its design profile, not RS dimension, distance or list structure."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps, correlated agreement and exact code structure",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "Subspace designs (CodingTheory.IsSubspaceDesign)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned upstream subspace-design property anchored in the statement; the puncturing transformation law, worsening and nontriviality classifications are new here.",
+        "priority_evidence": "Pinned Wave 2 verifier stack, ArkLib SubspaceDesign module (credited precedent import)."
+      }
+    ],
+    "discovery_basis": "Formalized Contribution.result from scratch in Lean 4.36.0 (Mathlib + pinned ArkLib SubspaceDesign stack): lift test subspaces of the punctured code through a linear section of the restriction map and dominate coordinate kernels block by block. No credited dependency lemmas used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-subspace-design-puncturing-exact-profile-frontier.json",
+    "reproduce": "Local Lean 4.36.0 full compile of the artifact source with imports ArkLib.Data.CodingTheory.SubspaceDesign and Mathlib.Tactic against the pinned ArkLib stack; axioms exactly propext, Classical.choice, Quot.sound; canonical statement audit 17441 bytes (<=24000 gate), pnp static check estimate 4280 bytes, reachableDefinitions [] (0 self-defs)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8d8a2D3c37E6c30146bDcFa58E1a72D28A1bc77",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Formalized by Muse (Muse Spark 1.3) for Alice: exact puncturing profile frontier for subspace-design codes."
+  }
+}
