@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact 1.5-Johnson MCA frontier - (n(1-x^(1/2))+2/(x^(1/3)-x^(1/2)))/(eta|F|), strict over pinned ((n+6)/eta+2/(eta gap))/|F| (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps and correlated agreement bounds): for a linear code C over a finite field F, block length n, relative minimum distance delta_min, 0 < eta < delta_min and every radius delta <= 1 - x^(1/3) with x = 1 - delta_min + eta, the pinned ArkLib@08dd9464 bound CodingTheory.linear_mcaError_le_one_point_five_johnson (Gao-Kopparty-Lovett 1.5-Johnson) gives affine-line mcaError <= (((n+6)/eta) + 2/(eta*(x^(1/3)-x^(1/2))))/|F|. This theorem sharpens it to mcaError <= (n*(1-x^(1/2))/eta + 2/(eta*(x^(1/3)-x^(1/2))))/|F|, strictly below the pinned bound for every such code, eta and radius (strict numerator inequality proved in the bundle). Two wasted terms in the pinned proof are removed: it drops the factor (1-x^(1/2)) on the block-length term of the pinned univariate-powers bound linear_mcaError_powers_le at k=1, and it replaces that bound's maximum by a sum, adding a 6/eta branch that never binds, since the Johnson gap x^(1/3)-x^(1/2) <= 4/27 < 1/3 on 0<x<1 (exact maximum 4/27 at x=(2/3)^6, via t=x^(1/6) and 4/27-(t^2-t^3)=(t-2/3)^2*(t+1/3); both facts proved in the bundle). The root statement is a single conjunct referencing only pinned ArkLib baseline declarations (LinearCode, mcaError, AffineLineGenerator, Code.minDist), with no custom definitions, no candidate-defined instances, and no match or if-let.",
+  "novelty": "First exact-frontier form of the pinned 1.5-Johnson affine-line MCA bound: upstream linear_mcaError_le_one_point_five_johnson pays (n+6)/eta although the pinned powers bound at k=1 gives n*(1-x^(1/2))/eta plus a maximum whose second branch 6/eta never binds, because the Johnson gap x^(1/3)-x^(1/2) has exact maximum 4/27<1/3 on 0<x<1. This theorem proves mcaError <= (n*(1-x^(1/2))/eta + 2/(eta*(x^(1/3)-x^(1/2))))/|F| at every radius delta <= 1-x^(1/3), 0<eta<delta_min, strict improvement over the pinned bound in every case, with the exact gap maximum and branch-dominance proved in the bundle. Closest prior work is distinguished in prior_art: the closed 1.5-Johnson packaging card restates the pinned formula for three errors without improving it, the subspace-design and information-set bounds price different regimes/directions, and the ambient-density bound prices epsCa; none states the retained (1-x^(1/2)) factor or the never-binding branch.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory.linear_mcaError_le_one_point_five_johnson: linear code, mcaError at radius <= 1-x^(1/3) <= (((n+6)/eta)+2/(eta*(x^(1/3)-x^(1/2))))/|F|, x=1-delta_min+eta",
+      "relationship": "Upstream bound sharpened here: its proof drops the (1-x^(1/2)) factor on the block-length term and replaces the powers maximum by a sum, adding 6/eta. Retaining the factor and proving the second branch never binds (gap x^(1/3)-x^(1/2) <= 4/27 < 1/3, exact maximum at x=(2/3)^6) gives (n*(1-x^(1/2))/eta + 2/(eta*gap))/|F|, strictly smaller for every code, eta and radius."
+    },
+    {
+      "reference": "pq-theory PR #3271 (closed, unmerged): 1.5-Johnson formula caps MCA, CA and proximity-gap errors of every linear code",
+      "relationship": "Restates the pinned 1.5-Johnson formula simultaneously for mcaError, epsCa and epsPg via pinned transports, with the pinned numerator ((n+6)/eta+2/(eta*gap)) unchanged. This result improves that numerator itself for mcaError (retained (1-x^(1/2)) factor, never-binding 6/eta branch removed, strict in every case) and makes no CA/PG packaging claim."
+    },
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory.linear_mcaError_powers_le: univariate-powers MCA bound with maximum of two branches",
+      "relationship": "General-k powers bound used here at k=1 through the generator equality univariatePowersGenerator F 1 = AffineLineGenerator F. The new content is the exact branch frontier at k=1 (second branch never binds, gap maximum 4/27) and the resulting strict sharpening of the named 1.5-Johnson corollary; no general-k statement is claimed."
+    },
+    {
+      "reference": "pq-theory PR #3729 (in judging): exact floor-and-budget frontier for subspace-design MCA",
+      "relationship": "Upper-bounds affine-line MCA error of subspace-design codes at the GG25 radius 1-tau(2t)-3/(2t) via pinning. This is the 1.5-Johnson regime for arbitrary linear codes priced by delta_min and eta, via the powers bound and gap maximisation; different code class, radius and mechanism."
+    },
+    {
+      "reference": "pq-theory merged PR #3573: epsCa ambient-density core bound ceil((q-1)G/(N-1))/q below covering radius",
+      "relationship": "Lower-bounds epsCa by ambient close-word density via direction averaging. Here affine-line mcaError is upper-bounded in the 1.5-Johnson regime and the pinned upper bound is sharpened; different error, direction and mechanism."
+    }
+  ],
+  "research_direction": "Summit T5 1.5-Johnson affine-line MCA upper bound exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned ArkLib CapacityBounds/JohnsonMca.lean: linear_mcaError_le_one_point_five_johnson specialises linear_mcaError_powers_le at k=1 but drops the (1-x^(1/2)) factor on the n/eta term and replaces the maximum by a sum (extra 6/eta). The second branch never binds since x^(1/3)-x^(1/2) <= 4/27 < 1/3 on 0<x<1 (t=x^(1/6), 4/27-(t^2-t^3)=(t-2/3)^2*(t+1/3), exact maximum at x=(2/3)^6). Prior-art check 2026-12-25: credited ledger grep one_point_five/linear_mcaError/GaoKL = 0; bricks one_point_five/linear_mcaError = 0; GitHub pq-theory search one_point_five_johnson 0, linear_mcaError_le_one_point_five 0, GaoKL 0; nearest card #3271 closed unmerged packaging, distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/johnson15-mca-exact-frontier.json",
+    "reproduce": "Check Contribution.linear_mcaError_one_point_five_johnson_exact_frontier in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally against ArkLib@08dd9464 CapacityBounds.JohnsonMca module and its pinned dependency closure (lean --trust=0 exit 0), assembled form included; #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide, bv_decide or decide; pp.all root rendering 8823B."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the two wasted terms in the pinned 1.5-Johnson MCA corollary (dropped (1-x^(1/2)) factor and never-binding 6/eta branch), proved the exact Johnson gap maximum 4/27 and branch dominance, derived the strict improvement, and formalised all parts in Lean."
+  },
+  "limitations": "Upper bound only, for linear codes in the 1.5-Johnson regime 0<eta<delta_min at radii delta <= 1-x^(1/3), x=1-delta_min+eta; it does not determine mcaError exactly, and the sharpened numerator is exact for the k=1 powers-bound route, not claimed optimal for the MCA bound itself."
+}
