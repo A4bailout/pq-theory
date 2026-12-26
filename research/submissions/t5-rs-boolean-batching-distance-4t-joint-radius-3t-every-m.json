@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1 Reed–Solomon Boolean batching at distance 4t: joint radius 3t for every number of batched words, every field and length (#2896's open question, m ≥ 3)",
+  "claim": "Selected theorem CubeAll.result_all (Lean 4.36.0, Mathlib only, no dependency; the statement uses only Mathlib constants). Ladder: Summit T5.1, correlated agreement inside the Johnson regime: Boolean subset-sum batching at the unique-decoding boundary d = 4t. Setting of credited #2896, #3258, #3260: F any field, D a finite subset of F (n = |D|), the Reed–Solomon code of polynomials of degree < k on D, d = n - k + 1. A word is t-close if a codeword differs from it on at most t points of D; words are jointly J-close if codewords exist whose disagreement sets have a union of at most J points.\nTheorem. Assume 4t + k ≤ n + 1 (d ≥ 4t). Let m be any natural number and w, x_1, ..., x_m : F → F. If w + sum_{i in S} x_i is t-close for every subset S of {1, ..., m}, then w, x_1, ..., x_m are jointly 3t-close. No condition on m, n, k or F.\nCorollary (with the lower bound of #2896): at distance exactly 4t the maximum joint radius is exactly 3t for every m ≥ 2. #2896 left m ≥ 3 open; #3260 settled m = 3 for n < 8t.\nProof (t ≥ 1; t = 0 is direct). Let u_S be the combination of S, c_S its codeword, ε_S = u_S - c_S its error, E_S its error set.\n(1) If every 2-face of the cube of codewords is consistent (c_{S+i+j} - c_{S+i} - c_{S+j} + c_S = 0), then c_S is affine in S, every point where a word differs from its affine codeword is an error point of at least half of the 2^m combinations, and the joint error set has at most 2t points (the double count of #1970).\n(2) Otherwise a face (S; i, j) is inconsistent. Its curl has degree < k and vanishes off its four error sets, so these are pairwise disjoint with t points each (as in #3258). Lemma third: every further direction z (x_l if l is not in S, -x_l if it is) is on D a combination of u_S, u_{S+i}, u_{S+j} plus a codeword. Compare the differences g_v = b_v - c_v of the codewords above and below the four vertices v of the face. Three equal: a count gives z = g on D. Two equal, at v and v', and a third different: the error sets above v and v' are those of v' and v, and z = g - ε_v - ε_v' on D. All four different: the eight error sets are pairwise disjoint (an all-disjoint cube). For 2 ≠ 0 there is none (cube_odd). For 2 = 0, cube_two at the vertices 0, i, j, z shows that on its own error set each of these four errors is a constant times one polynomial of degree k - 1, so a combination of the four errors, with nonzero coefficient at z, is a codeword on D (alldisj_dep).\n(3) So every word is on D such a combination, and E_S, E_{S+i}, E_{S+j}, at most 3t points, is a joint error set.\nSame verified bundle, outside the selected statement: result (m = 3 in the form of #3260's CubeRS.result, without its alternative 'or n ≥ 8t'); cube_exists (if 2 = 0, U is a finite additive subgroup with t elements and a, b, c are independent modulo U, the eight cosets carry an all-disjoint cube: n = 8t, k = 4t + 1, eight disjoint error sets of t points, six nonzero face curls); hyp_gf16 (such U, a, b, c exist in GF(16), t = 2).",
+  "novelty": "Settles, for every m, the question credited #2896 states as open (limitations: 'For m >= 3 at d = 4t the maximum is between 3t and (m+1)t and is not settled'). Two credited records of the same author say what was missing. #3260, limitations: 'For n >= 8t the theorem leaves the all-disjoint cube, not excluded formally (only computationally, see novelty)' and 'm >= 4 is not treated: faces of a 4-cube bound only part of the words'. #3258, novelty: 'This supports the conjecture that the maximum is exactly 3t at d = 4t for every m'. This record proves that conjecture: m = 3 with n ≥ 8t and every m ≥ 4.\nNew ideas. (a) m ≥ 4 needs no argument over the faces of a higher cube: one inconsistent face pins every further word into the span of its three words modulo the code (lemma third), so three error sets of that face carry all errors, for every m. (b) The all-disjoint cube reduces to three splittings G = α_i A_i + β_i B_i of one polynomial. For 2 ≠ 0 lemma no_four (a Wronskian degree count) excludes it. For 2 = 0 such cubes exist (cube_exists) and the injective square gives one linear relation between four errors. The cube searches of #3258 and #3260 were over the prime fields F_11 to F_199, all of odd characteristic. The proof uses the polynomial structure, and must: for general linear codes of distance 4t the bound is false (limitations).\nAgainst version 2 of this pull request (result for m = 3, cube_exists, hyp_gf16): new are the selected theorem result_all and its lemmas blk to span_step, 971 source lines.\nSearched 25 Dec 2026: the evidence index in all statuses, the merged research records and the records of all open PR heads up to #3817, one term at a time, for 4t, every m, m ≥ 4, (m+1)t, not settled, subset-sum, Boolean, batched words, 3t, cube, joint radius, all-disjoint and Wronskian: no other record settles the joint radius at d = 4t for m ≥ 4, or for m = 3 with n ≥ 8t.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896 (research/submissions/t5-rs-subset-sum-batching-distance-4t-sharp.json, credited)",
+      "relationship": "Another author. Source of the question (sentence quoted in the novelty) and of the lower bound: at d = 4t words exist with every combination t-close and joint radius exactly 3t, for every m ≥ 2, k ≥ 1 and domain. With it the theorem gives the exact maximum 3t for every m ≥ 2. Cited, not proved again, not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3260 (research/submissions/t5-rs-batching-distance-4t-three-words-exact-3t.json, credited)",
+      "relationship": "Another author. Proves m = 3 'or n ≥ 8t' by the cube argument; names the all-disjoint cube and m ≥ 4 as open. Its helper lemmas and its case analysis are copied into our source under its licence, with credit, because its conclusion does not expose the cube and so cannot serve as a formal dependency. result_all uses five of the copied helper lemmas (dlt, halve, face_disj, out, bad), not the case analysis. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 (research/submissions/t5-rs-batching-distance-4t-three-words-face-dichotomy.json, credited)",
+      "relationship": "Another author. The one-face dichotomy (contained in #3260) and the conjecture that the maximum is 3t for every m, with the non-existence of all-bad Reed–Solomon cubes supported only by searches over F_11 to F_199. This record proves the conjectured maximum; the non-existence is proved for 2 ≠ 0 and fails for 2 = 0. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970 (research/submissions/subset-sum-batching-radius-doubling.json, credited)",
+      "relationship": "Another author. For every linear code of distance > 4t, Boolean subset-sum batching has joint radius 2t, sharp, for every m. Its double count is our case (1), proved again here (half, cons_all) under the hypothesis that all faces are consistent, which distance > 4t implies and distance 4t does not. This record is about distance exactly 4t, where 2t fails (#2896). Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2913 (research/submissions/t5-rs-boolean-batching-bad-challenges-distance-4t-every-m.json, credited)",
+      "relationship": "Other authors, with #2130, #3259, #3320, #3326 (all credited): Boolean batching of Reed–Solomon words with bad challenges, under 2(m+1)t + k ≤ n (#2130) or 4t + k ≤ n, that is distance > 4t (#2913, #3259). Another question: this record has no bad challenge and includes the distance exactly 4t that 4t + k ≤ n excludes. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1986",
+      "relationship": "Open, no verdict, another author: for binary linear codes, joint radius (m+1)t without a distance hypothesis and its sharpness under distance > 2t. Rejected #2580 (another author): general-linear-code constructions for the same question, rejected because it did not reach Reed–Solomon codes. Here: Reed–Solomon codes at distance 4t, where the answer is 3t for every m."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2408.15180",
+      "relationship": "Baek and Lee, Formalizing Mason-Stothers Theorem and its Corollaries in Lean 4 (2024): the polynomial abc theorem of pinned Mathlib (Polynomial.abc), after Snyder's Wronskian proof. Lemma no_four is of the same classical family (four squares in a pencil). Polynomial.abc is not used: no_four is proved directly. Only the abstract was read."
+    }
+  ],
+  "research_direction": "Summit T5.1 correlated agreement at the unique-decoding boundary: exact joint radius of Reed–Solomon Boolean batching at distance 4t, every number of words",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896",
+        "title": "Summit T5: Reed-Solomon subset-sum batching at distance d <= 4t has joint radius exactly d - t; #1970's distance > 4t is sharp for RS (formal)",
+        "authors": [
+          "PR 2896 contributors"
+        ],
+        "relationship": "The open question for m ≥ 3 batched words at d = 4t and the matching lower bound 3t, which turns the theorem into an exact value.",
+        "priority_evidence": "Credited record research/submissions/t5-rs-subset-sum-batching-distance-4t-sharp.json on the research branch, merged before this work."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3260",
+        "title": "T5: RS batching at distance 4t with three batched words (#2896's open m = 3): joint radius exactly 3t whenever n < 8t, i.e. k <= 4t",
+        "authors": [
+          "PR 3260 contributors"
+        ],
+        "relationship": "Proves m = 3 for n < 8t and names the two open cases settled here (the all-disjoint cube, n ≥ 8t; m ≥ 4). Its lemmas are copied into the source with credit; the theorem itself is not imported.",
+        "priority_evidence": "Credited record research/submissions/t5-rs-batching-distance-4t-three-words-exact-3t.json on the research branch, merged before this work."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2408.15180",
+        "title": "Formalizing Mason-Stothers Theorem and its Corollaries in Lean 4",
+        "authors": [
+          "Jineon Baek",
+          "Seewoo Lee"
+        ],
+        "relationship": "The Wronskian method for polynomial identities as it stands in Mathlib (Polynomial.abc); the classical tool behind lemma no_four. Not used as a dependency.",
+        "priority_evidence": "arXiv:2408.15180, submitted 27 Aug 2024. Its abstract says that the formalization has been integrated into Mathlib."
+      }
+    ],
+    "discovery_basis": "Found on 25 Dec 2026 by reading the limitation sentences of the credited T5 records. First m = 3: the all-disjoint cube was reduced by hand to three splittings of one polynomial G. For 2 ≠ 0 the four squares G^2, S_i^2 in one pencil give a point of a genus one curve over F(X), which cannot exist; its elementary Wronskian form became lemma no_four. For 2 = 0 cubes were built from cosets of an additive subgroup and checked exactly over GF(8) (t = 1) and GF(16) (t = 2, n = 16, k = 9); asking why 3t still holds there gave cube_two. Then m ≥ 4: a computer search at t = 2 over GF(13), GF(16), GF(17) and GF(19) (random inconsistent faces, all third directions) found no further word outside the span of the three words of the face. That suggested lemma third, then proved by hand."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-boolean-batching-distance-4t-joint-radius-3t-every-m.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-boolean-batching-distance-4t-joint-radius-3t-every-m.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: CubeAll.result_all. Imports: 11 Mathlib modules, listed in the artifact. No dependency. A run of scripts/verify_full_lean.py in the official image (pnp 6e34c177, open-math-pq-theory-v7@sha256:f6831fe2, policy 35337bf5, intake probe on) on 25 Dec 2026 passes all six checkers with axioms propext, Classical.choice, Quot.sound, no sorry and no definition of its own in the statement (5512 bytes); probe: 1 part, 0 fallen. A local compile in the same image gives the same three axioms for result, cube_exists and hyp_gf16 (#print axioms)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting, the question and the lower bound (#2896); for m = 3 the cube argument with its helper lemmas and its case analysis for consistent faces and antipodal overlaps (#3258, #3260, another author; copied into the source with credit); the 2t theorem and its double count (#1970); the Wronskian method is classical (Mason, Stothers, Snyder; Mathlib's Polynomial.abc). Ours: the theorem for every m (result_all) with lemma third (pair_case, alldisj_dep); the reduction of the all-disjoint cube to three splittings of one polynomial (curl_form, split), the four-squares lemma (no_four), the non-existence of the cube for 2 ≠ 0 (cube_odd), the characteristic 2 argument (cube_two, alldisj), the characteristic 2 construction (cube_exists, hyp_gf16), and the Lean formalization of these parts. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "The theorem is the upper bound 3t; the lower bound is #2896's construction, cited, so the exact value is a corollary across two records. New content only at d = 4t and t ≥ 2: for d > 4t #1970 gives 2t, and at d = 4t all words are jointly (4t - 1)-close by interpolation (noted in #3258 and #3260), which is 3t if t = 1. For m = 3 it is new only for n ≥ 8t (#3260). Distances d < 4t are not treated. Reed–Solomon codes only. For other linear codes of distance exactly 4t the bound 3t fails for m ≥ 3: RM(1,3) over F_2 with every coordinate repeated t times has words with every combination t-close and joint radius 4t (computed for t ≤ 3, not formal). Rejected #2580 on its own codes (m ≤ 4, t = 1, computed): 'distance exactly 4t already allows (m+1)t there'. Deterministic, all-good batching: every Boolean combination is assumed t-close. No bad challenges (#2130, #2913, #3259, #3320, #3326), no sampled-challenge soundness, no list decoding. No proximity-gap, correlated-agreement or list-decoding milestone is claimed. Polynomials over Mathlib with degree < k stand in for ArkLib's code definitions, as in #2896, #3258 and #3260.\nNot ours inside the proof: case (1) is the double count of #1970; the disjointness of an inconsistent face is #3258's; in result the cases 'consistent face' and 'antipodal overlap' are #3260's. About a sixth of the code lines are #3260's (338 of 2,050 code lines of 20 or more characters).\nOnly computer-checked, not formal: the exact joint radius 3t of the characteristic 2 cubes of cube_exists (GF(8), GF(16)). The search at t = 2 named in the discovery basis only suggested lemma third; nothing in the theorem rests on it. result, cube_exists and hyp_gf16 are auxiliary theorems of the verified bundle, not the selected statement; result_all does not use result, and its all-disjoint case (alldisj_dep) repeats the first steps of alldisj. Lemma no_four is of a classical kind (four squares in a pencil) and is claimed only as a tool."
+}
