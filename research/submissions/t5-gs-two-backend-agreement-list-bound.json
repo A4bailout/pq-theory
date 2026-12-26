@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 GS two-backend agreement list bound: Lee-O'Sullivan and approximant-basis succeed together, candidates at most D/(k-1)",
+  "claim": "For distinct-x packed points and any Guruswami-Sudan parameters, the pinned CompPoly Lee-O'Sullivan interpolation backend returns a polynomial exactly when a valid interpolation witness exists, and the pinned approximant-basis backend does the same, so the two executable backends succeed on exactly the same inputs. For every valid witness Q, any finite set S of candidate polynomials of degree below messageDegree that each match the points at more than weightedDegreeBound/multiplicity points satisfies S.card * (messageDegree - 1) <= weightedDegreeBound: the number of distinct high-agreement candidates is at most weightedDegreeBound/(messageDegree-1). Every valid witness also satisfies (messageDegree - 1) * natDegreeY Q <= weightedDegreeBound and natDegreeX Q <= weightedDegreeBound.",
+  "novelty": "Upstream CompPoly proves Lee-O'Sullivan and approximant-basis soundness/completeness separately and the agreement capture lemma that a high-agreement candidate roots any valid witness, but states no cross-backend success equivalence, no bound on how many distinct high-agreement candidates can exist, and no natDegreeY/natDegreeX caps from the weighted-degree bound. This adds the composed bound S.card*(messageDegree-1) <= weightedDegreeBound for arbitrary finite high-agreement candidate sets, via monic root-factor product divisibility (factors not coprime over F[X]) composed with capture and the leading-coefficient weighted cap. Key-function searches on the track return zero PRs for both backends (2026-12-26).",
+  "prior_art": [
+    {
+      "reference": "CompPoly Lee-O'Sullivan interpolation correctness at pinned CompPoly@ab99722d (leeOSullivanInterpolate_sound, leeOSullivanInterpolate_complete)",
+      "relationship": "Pinned upstream backend characterized here. Upstream gives soundness and completeness separately; the success-iff-witness form, cross-backend equivalence and candidate-count bound are not stated upstream."
+    },
+    {
+      "reference": "CompPoly approximant-basis interpolation correctness at pinned CompPoly@ab99722d (approximantBasisInterpolate_sound, approximantBasisInterpolate_complete)",
+      "relationship": "Second pinned backend; same relationship as Lee-O'Sullivan. Neither upstream module compares the two backends or bounds high-agreement candidate sets."
+    },
+    {
+      "reference": "CompPoly CoreCorrectness composeY_eq_zero_of_enough_matching_multiplicity_points at pinned CompPoly@ab99722d",
+      "relationship": "Upstream agreement capture lemma composed here: each high-agreement candidate roots Q. The counting step (distinct roots bounded by natDegreeY via monic factor divisibility) and the weighted-degree caps turning that into S.card*(k-1) <= D are new."
+    },
+    {
+      "reference": "pq-theory credited #3448 Alekhnovich GS root-list (output size at most Y-degree); closed #2521 candidate-filter frontier merit-0; merged #650 GS list decoding up to Johnson",
+      "relationship": "Screened neighbours, not rebuilt: #3448 bounds one root backend's output list, #2521 partitions filter matching/mismatch with a radius iff, #650 is the abstract Johnson radius theorem. This bounds arbitrary finite high-agreement candidate sets in executable-backend parameters and equates the two interpolation backends' success."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity / GS list decoding: executable interpolation backends and agreement candidate bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-26 behind credited QRPM #2628, weighted cap #3052, Alekhnovich #3448 and in-judging ticket #3633, assignment #3638 (merit-0), rewinding #3641 (no_self_defs_in_statement stop), avoiding support/TV/Bernoulli/classic-lift merit families (rules 34/42/56/61) and quantitative exact-frontier form (rule 65). GitHub issue search open+closed: LeeOSullivan 0, approximant basis 0, leeOSullivanInterpolate 0, approximantBasisInterpolate 0, theorem 0, slug 0, GSInterpParams 0, natDegreeY weightedDegreeBound 0; matchingPointCount total=1 (closed #2521 candidate-filter merit-0, different statement), ValidInterpolationWitness total=1 (closed #2514, verification stopped), GS list size bound total=5 (#2521, credited #3448 Alekhnovich output size, #1709 merit-0, merged #650 abstract Johnson, #2637 shell). Local research clone grep leeOSullivan/approximantBasis/matchingPointCount = 0 files. Hosted-olean evidence: no track PR imports LeeOSullivan.Correctness, ApproximantBasis.Correctness or CoreCorrectness (searches total=0); module presence unproven, recheck at submit (rule 53)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gs-two-backend-agreement-list-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-gs-two-backend-agreement-list-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Composed T5 list bound over the pinned CompPoly GS interpolation backends: Lee-O'Sullivan and approximant-basis success equivalence with witness existence, high-agreement candidate count bound S.card*(k-1) <= D via agreement capture plus monic root-factor divisibility plus the weighted-degree Y-cap, and natDegreeY/natDegreeX caps for valid witnesses. AI-assisted (Muse)."
+  },
+  "limitations": "The candidate bound counts distinct candidate polynomials in a finite set S, each of degree below messageDegree and matching more than weightedDegreeBound/multiplicity points; it does not bound duplicates in a backend output list, does not improve the Johnson-radius agreement guarantee, and is vacuous when messageDegree <= 1 (factor messageDegree-1 = 0). Backend success equivalence needs distinct x-coordinates for completeness, as upstream. Contexts (vanishing-polynomial, batch-eval, row reducer, modular solver) are assumed to satisfy their pinned contracts."
+}
