@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Univariate powers MCA upper bound for module codes with a sharper GCXK25 affine term",
+  "claim": "Let C be a module code of length n > 0 with alphabet A over a finite field F of size q. Assume Code.Lambda C δ ≤ L, 0 < δ < 1 and η > 0. For every d ≥ 1, this list bound gives an upper bound on mutual correlated agreement error for the same code C. At radius 1 - (1 - δ + η)^(1/(d+1)), the error of univariatePowersGenerator F d is at most (L^(d+1) d δ n + choose(d+1, 2) δ/η)/q. The alphabet need not be finite. At d = 1 the bound is (L² δ n + δ/η)/q. Under the common hypotheses this strictly improves the pinned GCXK25.lean affine bound at the same radius because δ/η < 1/η.",
+  "novelty": "The list bound makes each row list finite even for an infinite alphabet. Their product covers all interpolated codeword tuples with at least n(1 - δ) common positions. Each such tuple marks at most d δ n seeds by counting roots outside those positions. Interpolation then limits the intersection of any d+1 distinct unmarked bad witnesses to n(1 - δ) positions. For m unmarked bad seeds, the column moment forces an excess of at least m^(d+1) n η over this limit summed across ordered tuples. At most choose(d+1, 2) m^d tuples repeat a seed, and each adds at most n δ. Thus m ≤ choose(d+1, 2) δ/η.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2025/870",
+      "relationship": "Gao, Cai, Xu and Kan, From List-Decodability to Proximity Gaps. ArkLib cites Theorem 3 for the affine conversion. Here a list bound for the same code controls the powers curve in every positive degree."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Connections/ListDecodingAndCA/GCXK25.lean",
+      "relationship": "For linear codes, linear_mcaError_le_of_Lambda_le gives (L² δ n + 1/η)/q. At d = 1 the powers generator is the affine generator. Counting only the excess on repeated pairs replaces 1/η by δ/η at the same radius."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Powers.lean",
+      "relationship": "linear_mcaError_powers_le uses normalized minimum distance, d+1 ≤ q and radius exponent 1/(d+2). We use its unordered slot count with a list bound instead of minimum distance, exponent 1/(d+1) and no restriction on d relative to q."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Powers/Incidence.lean",
+      "relationship": "Supplies the powers witnesses, interpolation, coefficient recovery, single-coordinate root count and fixed-pair collision bound used in the proof."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability.lean",
+      "relationship": "Code.Lambda_le_iff_forall_ncard_le supplies both finiteness and the size bound for the point lists used to construct the product."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8f052f0c82ddeab44339f6cc27ecd608980655c2/research/submissions/rs-beyond-johnson-proximity-breakdown.json",
+      "relationship": "Its list transfer gives an MCA lower bound for Reed-Solomon dimension k from large lists at k+1. Here an upper bound on lists gives an MCA upper bound without changing the code."
+    }
+  ],
+  "limitations": "The theorem assumes a list bound for the code in question. It gives no new list-size or capacity bound for Reed-Solomon codes. The error estimate can exceed one, and the radius is negative when η > δ.",
+  "research_direction": "Summit T5: convert list-size bounds for module codes, including Reed-Solomon codes, to powers-curve MCA bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "I combined a product of point lists with the pinned powers interpolation lemmas and counted excess intersection size on repeated tuples. I compared the result with the affine and minimum-distance bounds in ArkLib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gcxk25-univariate-powers-lambda-to-mca.json",
+    "reproduce": "Run pnp check research/submissions/t5-gcxk25-univariate-powers-lambda-to-mca.json --lean with the pinned pq-theory Policy v7 image and Lean 4.36.0. The sole public theorem is Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "I developed and formalized the module-code list cover, the unmarked witness argument and the moment estimate with AI assistance. I checked the affine comparison against the pinned ArkLib theorem."
+  }
+}
