@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: VCVio coherent-port classical transcript commutation frontier - superposed-index unitary commutes with every transcript projector, exact sandwich",
+  "claim": "Theorem Contribution.coherent_classical_transcript_commutation_frontier (Lean 4.36.0, import VCVio.Quantum.Oracle.ClassicalRepeatability from pinned VCVio 27feb655). For any emulated oracle E over a finite port type P and pinned projective classical answers H : Quantum.ProjectiveClassicalAnswers E X Y with Y finite, the pinned classical transcript projector H.projector commutes exactly with the coherent port in two components: (1) for every transcript tr, the coherent oracle unitary E.coherent.U () (the block-diagonal unitary on the superposed-index register cohIn In, the ordinary arm of the pinned mixed classical-read runtime) commutes with 1 tensor H.projector tr; (2) sandwiching the coherent unitary between the retained transcript projector is exact, (1 tensor H.projector tr) * E.coherent.U () * (1 tensor H.projector tr) = E.coherent.U () * (1 tensor H.projector tr) for every tr. Upstream proves commutation only for a single classical port (ordinary_commute_projector) and classical-port programs over uSpec P In (commute_run, replay_after_run), not for the coherent superposed-index port.",
+  "novelty": "New exact commutation classification for the pinned ProjectiveClassicalAnswers transcript projector against the coherent port. Upstream VCVio ClassicalRepeatability proves ordinary_commute_projector for a single classical port and commute_run/replay_after_run for classical-port programs over uSpec P In, and ClassicalRead defines the mixed runtime whose ordinary arm is E.coherent.toRuntime, but no upstream theorem states that a retained classical transcript commutes with the coherent superposed-index unitary or that sandwiching it between the transcript projector is exact. This candidate proves both by reducing the coherent unitary to its block-diagonal form and applying the pinned per-port commutation. Three-gate check refreshed 2026-12-25 16:07 CST: slug absent (404) from submissions and artifacts on all five research branches; GitHub PR and code search across all five tracks returns 0 for the theorem name, coherent transcript projector and ProjectiveClassicalAnswers coherent; global bricks (5482, five tracks) have 0 matches for ProjectiveClassicalAnswers, adaptiveTranscript, transcriptBranch, coherent transcript and transcript projector. Nearest neighbours, including credited toQuantumBatch #3008 and own merit-rejected #3190, are distinguished in prior_art. Resubmission after the pq-theory intake pause lifted 2026-12-25 07:59 UTC; own PR #3564 with this same statement was cap-closed unjudged during the pause (no signed claim, no verdict) and is disclosed in prior_art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ClassicalRepeatability.lean",
+      "relationship": "Pinned upstream ProjectiveClassicalAnswers.projector and transcriptBranch with classical-port laws ordinary_commute_projector, commute_run and replay_after_run over uSpec P In. This candidate proves the coherent-port (cohSpec, superposed index) versions, which upstream does not state."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ClassicalRead.lean",
+      "relationship": "Pinned withClassicalReads mixed runtime: ordinary arm is E.coherent.toRuntime and read arm is the projective instrument. This candidate supplies the missing commutation of retained transcripts through that coherent ordinary arm."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #572, freeze classical transcript in compressed QROM (credited)",
+      "relationship": "Partial decompression of recorded addresses intertwining with the compressed oracle. Different pinned objects and law: database freezing versus transcript-projector commutation with the coherent emulated-oracle port."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3062, weighted classical-read drift constant (closed, merged)",
+      "relationship": "Optimal coherence constant for weighted classical reads. This candidate proves exact unweighted commutation and sandwich exactness for the retained transcript projector through the coherent port; it bounds no drift constant and uses no weighted-read objects."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3008, exact frontier for pinned VCVio classical parallel rounds / OracleComp.toQuantumBatch (credited)",
+      "relationship": "Exact charge/point/online query-budget iffs for the classical-to-quantum batch embedding toQuantumBatch. Different objects and law: query-budget accounting for embedded classical rounds versus commutation of a retained ProjectiveClassicalAnswers transcript projector with the coherent superposed-index unitary; no budget, embedding or toQuantumBatch statement is claimed here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3190, vcvio-classical-toquantum-query-budget (own, closed merit-rejected 0 points, tracker 8044368507, 2026-12-24)",
+      "relationship": "Sequential classical-to-quantum embedding query-budget iff, rejected as a low-marginal-value companion of credited #3008. This candidate is a different family: transcript-projector commutation and sandwich exactness at the coherent port of the pinned mixed classical-read runtime, with no toQuantum embedding or query-budget claim."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3564, vcvio-coherent-classical-transcript-commutation-frontier (own, cap-closed unjudged during intake pause, 2026-12-25)",
+      "relationship": "Same statement by the same author, closed by the open-submission cap bot before any signed claim or verdict during the pq-theory intake pause (4 consecutive jury/intake failures, pause until 2026-12-25 07:59 UTC). Resubmitted on a new branch after the pause lifted; no duplicate credited or judged result."
+    }
+  ],
+  "research_direction": "T1.4 reusable QROM library: classical transcripts commute exactly through the coherent superposed-index port.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ClassicalRepeatability.lean",
+        "title": "VCVio Quantum.Oracle.ClassicalRepeatability: ProjectiveClassicalAnswers.projector, transcriptBranch, pinned VCVio 27feb655",
+        "relationship": "Pinned upstream declarations substantively determining the statement: the transcript projector and its classical-port commutation laws whose coherent-port frontier is proved.",
+        "authors": [
+          "Verified-zkEVM VCVio contributors"
+        ],
+        "priority_evidence": "Pinned upstream source at VCVio 27feb655 (live pq-theory policy v7 stack, protocol 6e34c177 and wallet-intake clientCommit 6e34c177 verified 2026-12-25; VCVio.Quantum.Oracle.ClassicalRepeatability is directly imported by the pinned VCVio root module, hence inside the ArkLib@08dd9464/VCVio@27feb655 import closure built into the verifier image)."
+      }
+    ],
+    "discovery_basis": "Global three-gate duplicate check refreshed 2026-12-25 (slug 404 in submissions/artifacts on all five research branches; GitHub PR/code search across five tracks zero hits for the theorem name, coherent transcript projector and ProjectiveClassicalAnswers coherent; bricks.json 5185 bricks across five tracks, zero matches for ProjectiveClassicalAnswers/adaptiveTranscript/transcriptBranch/coherent transcript/transcript projector; credited #572/#3062/#3008 and own merit-rejected #3190 distinguished in prior_art)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-coherent-classical-transcript-commutation-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-coherent-classical-transcript-commutation-frontier.json and verify the formal artifact research/artifacts/vcvio-coherent-classical-transcript-commutation-frontier.json with the pinned pq-theory Policy v7 Lean stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC6C06A9ec18D1da05498d669C0394f37f418C132",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the coherent-port gap between pinned ClassicalRead (ordinary arm E.coherent.toRuntime) and ClassicalRepeatability (classical-port commute_run), formulated the two-component exact commutation and sandwich frontier at unitary level so the canonical statement fits the pilot limit, ran the global three-gate duplicate check, proved coherent commutation via the block-diagonal form of the coherent unitary and the pinned per-port law, and assembled the local candidate with AI agent assistance."
+  },
+  "limitations": "The frontier is about the abstract pinned ProjectiveClassicalAnswers family over an emulated oracle with finite port and answer types, at the coherent unitary level. It does not state the program-level commutation through arbitrary coherent-port programs (whose canonical statement exceeds the pilot size limit), weighted or approximate classical reads, terminal stopping-time transcripts, or compressed-oracle database freezing, and it does not by itself give a QROM security bound."
+}
