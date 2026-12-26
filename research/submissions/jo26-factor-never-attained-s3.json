@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Jo26's interleaving factor (q^s-1)/(q^(s-1)(q-1)) on mcaError is never attained at s ≥ 3 rows, for every field, module code, generator and radius",
+  "claim": "Jo26Attain.result (Lean 4.36.0, pinned ArkLib@08dd9464, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned CoreDefinitions.mcaError, Generator, Code.ModuleCode and C^⋈κ. For every finite field F with q elements, every finite ι, every F-module alphabet A (finite or not), every module code C, every finite ℓ, every sampleable seed space S (no bound on |S|), every generator G : Generator S ℓ F, every real δ and every finite row type κ with s = |κ| ≥ 3, with f = (q^s − 1)/(q^(s−1)(q − 1)) written exactly as in ArkLib's mcaError_moduleInterleavedCode_le_fieldWeighted (Interleaving.lean:266, Jo26 Thm 4.2):\n(1) mcaError G (C^⋈κ) δ = f · mcaError G C δ → mcaError G (C^⋈κ) δ = 0;\n(2) 0 < mcaError G (C^⋈κ) δ → mcaError G (C^⋈κ) δ < f · mcaError G C δ.\nSo Jo26's factor, attained at s = 2 (#2535 odd q, #2807 even q ≥ 8, #3922 a scalar code at q = 31), is never attained at s ≥ 3 except as 0 = 0.\nProof (counting in ℕ). The sup in mcaError is a max; let U have B bad seeds, b the scalar maximum, H x = goodRowFunctionals C U (T x) for witness sets T x, and assume (q^s − 1) b ≤ B q^(s−1)(q − 1), B > 0. (i) Rigidity: the l-row combination is bad wherever l ∉ H x, so #{x : l ∉ H x} ≤ b; double counting against ArkLib's le_card_filter_notMem_of_ne_top makes every H x a hyperplane and #{x : l ∉ H x} = b for l ≠ 0. (ii) A coordinate plane has q + 1 points; every hyperplane contains one (counting H × F × F), so each Y_o = {y : point o ∈ H y, plane ⊄ H y} has q|Y_o| ≥ b, and the Y_o are disjoint. (iii) Averaging gives a coefficient vector v for which W = Σ v_j U_j fails C^⋈κ on T y for ≥ (q − 1)/q of the seeds; there the functionals keeping W in C are exactly H y. As 2b > B, at most one point o₀ lacks such a y. (iv) With X, Y the row combinations of W by a basis of the plane through o₀ and two coefficients j₁ ≠ j₂, the q + 1 slice families j ↦ p_j X + p'_j Y lose disjoint seed sets, so one is bad at ≥ B − B/(q + 1) seeds, and qB/(q + 1) > b iff s ≥ 3. With ℓ ≤ 1 every bad seed has G x = 0 and b ≥ B.",
+  "novelty": "New theorem on the case #2535 (misaka-eth) leaves open: 'even q stays open, as do s ≥ 3'. The question at s ≥ 3 is attainment of the factor, not strict gain: appending zero rows keeps every bad seed with its witness set, so mcaError (C^⋈κ) is monotone in κ and the s = 2 gains (#2535, #2807, #3922) already give strict gains at every s ≥ 2. Here attainment is excluded for every finite field, every module code and every generator: for s ≥ 3 the bound of ArkLib's mcaError_moduleInterleavedCode_le_fieldWeighted is strict whenever the interleaved error is nonzero, in contrast with s = 2 where it is attained. The argument is new: rigidity of ArkLib's own double count (all good-functional submodules are hyperplanes, each nonzero functional misses exactly b of them), a plane whose q + 1 points each carry ≥ b/q isolating seeds, and a two-functional scalar family from a live coefficient vector that loses at most one of q + 1 disjoint slices. At s = 2 the last step is an equality, which is where #2535, #2807 and #3922 attain the factor. kimpers #3028 bounds B ≤ Σ_{j<s} ⌊b/q^j⌋; that excludes attainment only when q^(s−1) does not divide b, while this result covers every b. #2368, #2830 and our #3934 (equality at q ∈ {2, 4}), our #2853 (no gain for scalar-alphabet codes at one error, every s) and brilliantnodes #3942/#3951 (no gain for scalar codes at two erasures, q ≥ 4 resp. q = 3) exclude attainment only in those settings. Consumer: anyone using Jo26 Thm 4.2 / ArkLib's field-weighted bound at s ≥ 3 now knows it is never tight. Duplicate checks 2026-12-26 (all pq-theory PRs to #3958, titles and bodies; ArkLib PRs to #1870): no record treats attainment at s ≥ 3.",
+  "prior_art": [
+    {
+      "reference": "S. Jo, Interleaving Stability for Mutual Correlated Agreement and Curve Decodability, IACR ePrint 2026/891, Theorem 4.2; ArkLib #1314 and https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean#L225-L307",
+      "relationship": "The bound whose attainment is settled here: mcaError_moduleInterleavedCode_le_fieldWeighted (L266), proved from card_le_card_filter_isMCA_rowCombination (L225); its factor is used verbatim. The proof shows ArkLib's double count is rigid under equality. Nothing upstream addresses sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2535 (merged, misaka-eth): row-wise interleaving strictly increases MCA error over every finite field of odd size q, attaining Jo26's factor (q+1)/q",
+      "relationship": "Attainment at s = 2 for odd q. Its limitations leave 's ≥ 3' open; since strict gain at s ≥ 3 follows by padding zero rows, the open point is attainment, settled negatively here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2807 (merged, filipmm): strict interleaving gain over every finite field with q ≠ 2, 4 (even q ≥ 8)",
+      "relationship": "Attainment at s = 2 for even q ≥ 8. Not used; contrast with s ≥ 3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3922 (open, filipmm): interleaving strictly increases the MCA error of a scalar-alphabet linear code, q = 31",
+      "relationship": "Scalar-code attainment at s = 2. Not used; contrast: at s ≥ 3 no code of any alphabet attains the factor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3028 (merged, kimpers): integer MCA interleaving bounds, B ≤ Σ_{j<s} ⌊b/q^j⌋",
+      "relationship": "Its floor bound excludes attainment only when q^(s−1) does not divide b. This result excludes it for every b, by a different argument (a two-functional scalar family, not one row projection)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2368 (merged, misaka-eth) and https://github.com/MuncleUscles/pq-theory/pull/2830 (merged, kimpers): equality of mcaError under interleaving at two coefficients over F₂ and F₄",
+      "relationship": "Equality there implies non-attainment only for q ∈ {2, 4} at two coefficients; here every field and every ℓ."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3934 (open, filipmm): interleaving preserves mcaError for every number of coefficients over F₂ and F₄",
+      "relationship": "Cited, not a dependency: equality for q ∈ {2, 4} at every ℓ. Two small lemmas for ℓ ≤ 1 (zero_seed, zero_of_subsingleton) are reused from its source, re-proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2853 (merged, filipmm): no interleaving gain for scalar-alphabet codes at one error, any s; https://github.com/MuncleUscles/pq-theory/pull/3942 and https://github.com/MuncleUscles/pq-theory/pull/3951 (open, brilliantnodes): no gain for scalar codes at two erasures (q ≥ 4: one row functional keeps every MCA event, ≤ q+1 seeds or arity 2; q = 3, arity 2: equal mcaError though one functional can fail, #3706)",
+      "relationship": "No gain, hence no attainment, in those scalar-code settings only (#2853 settles #2535's s ≥ 3 for scalar alphabets at one error); nothing about module alphabets, other radii or seed counts at s ≥ 3."
+    }
+  ],
+  "research_direction": "Summit T5: sharpness of the Jo26 / ArkLib field-weighted mcaError interleaving bound at three or more rows",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2535",
+        "title": "T5: row-wise interleaving strictly increases MCA error once |S| > |F|, over every finite field of odd size q: q/(q+1) vs 1, attaining Jo26's factor (q+1)/q",
+        "authors": [
+          "misaka-eth"
+        ],
+        "relationship": "States the s ≥ 3 case as open; settled here (attainment).",
+        "priority_evidence": "Merged pq-theory record interleaving-mca-strict-gain-module-code (#2535), limitations read 2026-12-26."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/891",
+        "title": "Interleaving Stability for Mutual Correlated Agreement and Curve Decodability",
+        "authors": [
+          "S. Jo"
+        ],
+        "relationship": "Theorem 4.2, the bound shown never attained at s ≥ 3.",
+        "priority_evidence": "IACR ePrint 2026/891; formalized in ArkLib #1314 (Interleaving.lean:266)."
+      }
+    ],
+    "discovery_basis": "Found 2026-12-26 while scouting #2535's open s ≥ 3 case. An exhaustive count over random small module codes (78 instances at s = 3, q ∈ {2, 3}) found no attainment and reproduced attainment for #2535's code at s = 2; the impossibility proof was then written, independently reviewed, simplified (no averaging over planes) and formalized on ArkLib's mcaError."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/jo26-factor-never-attained-s3.json",
+    "reproduce": "Run pnp check research/submissions/jo26-factor-never-attained-s3.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; imports ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving and Mathlib.Tactic). Axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the impossibility argument (rigidity of ArkLib's double count, the plane-point count, the live coefficient vector and the sliced two-functional scalar family), checked it computationally and by independent review, and formalized it on pinned ArkLib's mcaError. The bound itself is Jo26 Thm 4.2 as formalized in ArkLib #1314; the row-combination step follows ArkLib's card_le_card_filter_isMCA_rowCombination."
+  },
+  "limitations": "Attainment only: the exact maximum of mcaError (C^⋈κ)/mcaError C at s ≥ 3 is not determined, and no quantitative gap below Jo26's factor is stated. The row type κ and ℓ are finite; s = |κ| ≥ 3 is needed (at s = 1 the factor is 1 and always attained, at s = 2 it is attained for odd q and even q ≥ 8). Monotonicity of mcaError in κ (zero-row padding) is argued in the record, not stated in Lean. Uniform finite sampling as in ArkLib's mcaError. The scalar family in the proof depends on the interleaved family; it is not a single row projection."
+}
