@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the three-coefficient phase-leak rate of the compressed oracle, its least admissible value, and the commutator bound with the hypothesis removed",
+  "research_direction": "Summit T1 (reusable compressed-oracle library theorems): the local-potential leak conditions of VCVio Quantum/Oracle/Compressed/LocalPotential",
+  "claim": "PhaseRate.sum_norm_flipCommutator_sq_le_least proves, over the pinned VCVio@27feb655 definitions and with no candidate-defined declarations in its statement, the phase-cell commutator bound of the pinned sum_norm_flipCommutator_sq_le with its rate hypothesis removed: for every character chi, every flipped set fl, and all weights a0 > 0, a1 > 0 and d >= 0, the squared row sum of (flipCell fl * phaseCell Y chi - phaseCell Y chi * flipCell fl) applied to any psi is at most max (beta * (a0^{-1} + 4 a1^{-1} + (a1 + d)^{-1})) (6 beta / a1) times (a0 |psi_e|^2 + a1 sum_y |psi_y|^2 + d |unflippedPhase chi fl psi|^2), where beta = |fl| / |Y|. The artifact also proves that this rate is the least admissible one (le_of_phaseLeakBound: every rate satisfying Quantum.PhaseLeakBound at a positive flipped proportion is at least that maximum, and phaseLeakBound_max: the maximum itself satisfies it), that it never exceeds the pinned two-weight rate beta (1/a + 5/b) when a <= b, and that it is strictly smaller exactly when the empty weight is strictly smaller and the phase coefficient is positive.",
+  "novelty": "The pinned library supplies a rate constructor for the two-weight condition (leakBound_of_pos_of_le for Quantum.LeakBound, whose second constraint follows from a <= b) but none for the three-coefficient condition Quantum.PhaseLeakBound, which is a hypothesis of four pinned theorems (sum_norm_flipCommutator_sq_le, posSemidef_cellDrop_sub_flip and two more) and is concluded nowhere in the pinned tree, so every user of those theorems has to invent and verify a rate by hand. Two facts come out of pinning down the least rate. First, unlike the two-weight condition, the three-coefficient one is not satisfied by its own first constraint under positivity and ordering alone: at a = b and d > 0 the quantity b/a + 4 + b/(b+d) is strictly below 6, so the second constraint binds and the maximum is not removable. Second, the least admissible rate is strictly below the pinned two-weight rate exactly when a < b and d > 0, with the saving beta (1/a1 - 1/(a1 + d)) on the first branch, which is the quantitative value of carrying the phase coefficient at all.",
+  "limitations": "This is about the rate condition of one phase cell and the commutator bound it controls, not about any program-level event bound: the potential argument of VCVio.Quantum.Comp.Potential still needs its own drop hypotheses, and nothing here establishes them. The optimality is over rates for fixed weights a0, a1, d; the weights themselves are not optimized, so no single best constant multiple of the squared norm follows. The phase-cell statements, as the pinned module records, are for the scalar character blocks of the standard compressed oracle and do not identify a response-mixing empty-sector extension with those blocks.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/LocalPotential.lean (PhaseLeakBound, LeakBound, LeakBound.mono, leakBound_of_pos_of_le, sum_norm_flipCommutator_sq_le, posSemidef_cellDrop_sub_flip, flipCell, phaseCell, unflippedPhase)",
+      "relationship": "Pinned source of every definition in the statement. It proves a rate constructor for the two-weight condition only, and leaves the three-coefficient condition as an unmet hypothesis of four theorems."
+    },
+    {
+      "reference": "Chiesa, Di, Hu and Zheng, ePrint 2025/2166, Lemma 9.6, p. 61 and the event bound, pp. 64-65",
+      "relationship": "The collision-event argument whose local-potential refinement the pinned module formalises, and the source of the three-source decomposition the rate condition prices."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scanned the pinned tree for Prop-valued definitions no theorem concludes, found PhaseLeakBound among them while its two-weight sibling has a constructor, computed the least rate from the two constraints, checked whether the second is implied by the first under the sibling's hypotheses (it is not, which is why the maximum is needed), and discharged the hypothesis of the pinned commutator bound at that rate in Lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the unmet rate condition and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/phase-leak-least-rate.json",
+    "reproduce": "pnp check research/submissions/phase-leak-least-rate.json --lean"
+  }
+}
