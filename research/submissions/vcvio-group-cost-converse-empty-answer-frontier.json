@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: the group-operation cost converse fails for an auxiliary oracle with an empty answer type, stated for every such oracle",
+  "research_direction": "Whether VCVio's two group-operation query budgets, structural IsQueryBoundP and pathwise WorstCaseCostBound, actually coincide.",
+  "claim": "GroupCostConverseFrontier.exists_worstCaseCostBound_not_isQueryBoundP proves, over the pinned VCVio@27feb655 definitions and with no candidate-defined declarations in its statement, that for every auxiliary oracle Gamma with an index whose answer type is empty, and every group signature and sort, there is a program over spec F sigma + Gamma that satisfies WorstCaseCostBound at budget 0 under unitCostSum and fails IsQueryBoundP for the group-operation predicate at 0. The witness performs one group operation and then queries the empty-answer index, so no path completes and the pathwise bound holds vacuously at 0, while the structural budget still charges the group operation. The converse of GroupModel.worstCaseCostBound_unitCostSum is therefore false.",
+  "novelty": "The failure is asserted in the Cost.lean docstring of worstCaseCostBound_unitCostSum and is proved nowhere in the pinned tree: no theorem in VCVio concludes a negation of IsQueryBoundP, and no theorem separates the structural budget from the pathwise one. The statement is universally quantified over the auxiliary oracle, the empty index, the scalar field, the sort type and the signature, so it is not an instance at a fixed small example. A control, run before filing and not part of the artifact, deletes the emptiness hypothesis and leaves the goal 'for all x in Gamma i0 ...' unsolved, which shows the hypothesis carries the proof rather than decorating it.",
+  "limitations": "This separates the two budgets only through emptiness of an answer type, which is the case the library's own docstring names; it says nothing about whether the converse holds when every answer type is inhabited, and it gives no quantitative gap between the two budgets. The witness uses a single group operation and budget 0, the smallest separating instance.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/GroupModel/Cost.lean",
+      "relationship": "GroupModel.worstCaseCostBound_unitCostSum proves the forward implication and its docstring states that the converse fails for an empty auxiliary answer type, without proving it."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/OracleComp/QueryTracking/CostModel.lean",
+      "relationship": "Defines WorstCaseCostBound over completed paths and supplies worstCaseCostBound_query_bind_iff, whose answer quantifier is what emptiness makes vacuous."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/OracleComp/QueryTracking/QueryBound/Basic.lean",
+      "relationship": "Defines IsQueryBoundP structurally and supplies isQueryBoundP_query_bind_iff, whose validity conjunct fails at budget 0 on a group operation."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept the pinned VCVio and ArkLib trees for docstrings admitting an unproved claim, which matched 27 VCVio files and 78 ArkLib files, then screened the matches against the track's pull requests. The strongest match, the optimality of the two-label pinching constant six, was already filed by another submitter, so this one was taken instead: zero pull requests mention it."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, formalisation and screening."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-group-cost-converse-empty-answer-frontier.json",
+    "reproduce": "pnp check research/submissions/vcvio-group-cost-converse-empty-answer-frontier.json"
+  }
+}
