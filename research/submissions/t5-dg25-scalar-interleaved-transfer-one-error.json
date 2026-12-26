@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: DG25 interleaved affine-line transfer holds for scalar-alphabet linear codes at e = 1, every epsilon >= 2, no unique-decoding hypothesis",
+  "claim": "Selected theorem ScalarInterleavedTransfer.result (Lean 4.36.0; pinned ArkLib DG25.Basic e_ε_correlatedAgreementAffineLinesNat, Code.jointProximityNat₂ and ModuleCode.moduleInterleavedCode (MC ^⋈ Fin 2), plus Mathlib; no dependencies; axioms propext, Classical.choice, Quot.sound). For every finite field F, every nonempty finite coordinate type ι, every scalar linear code MC : ModuleCode ι F F and every ε ≥ 2: if MC has correlated agreement for affine lines at one error with false-witness bound ε (e_ε_correlatedAgreementAffineLinesNat MC 1 ε), then so does its two-row interleaving MC ^⋈ Fin 2, with the same ε and with no unique-decoding-radius hypothesis e ≤ UDR. ArkLib's DG25 Theorem 3.1 (affine_gaps_lifted_to_interleaved_codes) assumes e ≤ UDR; credited #3584 shows that hypothesis cannot be dropped for module alphabets (failure at e = 1 = UDR+1 over F^3) and states scalar-alphabet linear codes are not addressed. This record proves the scalar case always transfers at e = 1, so at one error the boundary of DG25 transfer is exactly the alphabet: scalar alphabets transfer unconditionally (ε ≥ 2), module alphabets need not. Proof: in the quotient (ι → F) ⧸ MC a word is 1-close iff its syndrome lies on a coordinate line F·[e_k], jointly 1-close iff both syndromes share one such line; a row pair that is not jointly 1-close bounds close parameters by ε via scalar correlated agreement, and if both row pairs are jointly 1-close on distinct coordinate lines then at each interleaved-close parameter one row combination has syndrome 0, at most one parameter per row pair unless that pair lies in MC, so ε ≥ 2 close parameters force joint 1-closeness of the interleaved pair.",
+  "novelty": "Closes the gap credited #3584 states verbatim in its limitations: 'scalar-alphabet linear codes and larger e are not addressed' (its failure at e = 1 = UDR+1 uses a module alphabet F^3). The direction is opposite to #3584 (transfer holds versus fails) and the mechanism is different (coordinate-line syndrome case split versus Segre tangent-plane discriminant counting), so it is not a companion variant: together the two records pin the e = 1 boundary of ArkLib's DG25 Theorem 3.1 hypothesis he to the alphabet. It is also not #2853 (equality of MCA error mcaError for scalar codes, a max-over-families quantity for two-coefficient generators at relative radius δ < 2/|ι|): the present statement is the DG25 affine-line correlated-agreement predicate itself, for a specific interleaved pair, at absolute error e = 1 with an arbitrary false-witness bound ε ≥ 2, which an equality of worst-case MCA errors does not imply. Downstream, any DG25-style argument over a scalar code at one error can cite interleaving transfer without checking e ≤ uniqueDecodingRadius.",
+  "limitations": "Two rows (Fin 2) and e = 1 only; larger e and more rows are not addressed (the coordinate-line argument is specific to one error). ε ≥ 2 is used and sharp for this argument: at ε ≤ 1 two exceptional parameters, one per row pair, are not excluded. Scalar alphabet A = F only; module alphabets can fail by #3584. The statement is an implication between correlated-agreement predicates; it computes no ε for any particular code.",
+  "research_direction": "Summit T5 proximity gaps / DG25 interleaved correlated agreement boundary",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3584 (credited)",
+      "relationship": "DG25 transfer fails at e = 1 = UDR+1 over module alphabet F^3; limitations state scalar-alphabet linear codes are not addressed. This record proves the scalar case transfers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2853 (credited)",
+      "relationship": "Equality of MCA error under interleaving for scalar-alphabet codes at one error; different predicate (worst-case mcaError, relative radius), does not imply the DG25 affine-line transfer for a specific pair."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib (DG25.Basic / DG25.MainResults, pinned 08dd9464)",
+      "relationship": "affine_gaps_lifted_to_interleaved_codes proves transfer under e ≤ uniqueDecodingRadius; the present result removes that hypothesis for scalar alphabets at e = 1."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations mining 2026-12-26 over recently merged pq-theory records: #3584 (merged 2026-12-25) proves DG25 interleaved transfer fails for module alphabet F^3 at e=UDR+1 and states scalar-alphabet linear codes and larger e are not addressed. Quotient-syndrome model: one-error closeness iff syndrome lies on a coordinate line; for scalar codes jointly close row pairs share one line, non-joint pairs are bounded by scalar CA, and distinct-line joint pairs force a row syndrome to vanish at each close parameter, so at most two parameters unless the pair is jointly close; hence transfer holds at e=1 for every epsilon >= 2 with no unique-decoding hypothesis. Live gh searches 2026-12-26 (scalar interleaved transfer, interleaved transfer, scalar alphabet, correlatedAgreementAffineLinesNat; open and closed) found no scalar DG25 transfer record.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3584",
+        "title": "T5: DG25's interleaved affine-line proximity-gap transfer needs e ≤ unique-decoding radius: fails at e = UDR+1 over every odd field q ≥ 5",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited result whose stated limitations gap (scalar-alphabet linear codes not addressed) this submission closes.",
+        "priority_evidence": "Merged 2026-12-25 and credited; limitations text read from the merged submission on the research branch; live gh search 2026-12-26 (scalar interleaved transfer / interleaved transfer / scalar alphabet / correlatedAgreementAffineLinesNat, open+closed) found no scalar DG25 transfer record; closest are #3584 (module failure), #2853 (MCA error equality), #3665/#3294 (open, different faces)."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-dg25-scalar-interleaved-transfer-one-error.json",
+    "reproduce": "pnp check research/submissions/t5-dg25-scalar-interleaved-transfer-one-error.json --lean (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving, ArkLib.Data.CodingTheory.ProximityGap.DG25.Basic, Mathlib.Tactic; no dependencies). Axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: limitations mining over credited #3584, syndrome coordinate-line proof design, numerical syndrome-model check, Lean formalization, submission record drafting."
+  }
+}
