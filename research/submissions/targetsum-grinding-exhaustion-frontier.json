@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: WOTS+C target-sum grinding exhaustion frontier - failure, exhaustion and success masses pinned by uniform rejection mass (formal)",
+  "claim": "For the WOTS+C target-sum encoding (IncomparableEncoding.TargetSum.encoding, VCVio@27feb655) with an ε-uniform tweakable hash and a lossless randomizer sampler, let u = TargetSum.uniformRejectionMass v w target = 1 - η_T/2^(w·v). Then one draw's failure mass is pinned two-sidedly, u - ε ≤ failureMass ≤ ε + u (upstream Lemma 7 is only the right inequality); for every grinding budget k, exhaustion mass lies between (u - ε)^k and (ε + u)^k and success mass between 1 - (ε + u)^k and 1 - (u - ε)^k; at ε = 0 failure is exactly u and exhaustion exactly u^k; exhaustion vanishing at some positive budget forces u ≤ ε; and if ε < u exhaustion is positive at every budget, so no finite grinding budget eliminates signing failure.",
+  "novelty": "First two-sided exact frontier for target-sum grinding: pinned upstream failureMass_le gives only the upper bound ε + u, and Retry.exhaustionMass_eq_pow only the identity exhaustion = failure^k. Combining the missing lower bound (statistical distance applied to the rejected-word event in the other direction) with the retry power law pins the whole grinding budget curve between (u - ε)^k and (ε + u)^k, with exact values at ε = 0 and an exact threshold u ≤ ε for exhaustion ever vanishing. This is an anti-grinding statement: below the η_T frontier, extra randomizer draws cannot buy failure below (u - ε)^k.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@27feb655 VCVio/CryptoFoundations/IncomparableEncoding/TargetSum.lean (failureMass_le:378, uniformRejectionMass:270, coefficient_eq_acceptedCount:246, failureMass_eq_rejectedEventMass) and Retry.lean (exhaustionMass_eq_pow:145, successMass_eq_one_sub_pow:154)",
+      "relationship": "Pinned one-sided Lemma 7 upper bound and retry power identities used here; no lower bound, no exhaustion/success sandwich, no ε=0 exact values, and no vanishing threshold there."
+    },
+    {
+      "reference": "pq-theory dedup 2026-12-25: credited submissions 876 targetsum/exhaustion 0; bricks failureMass/exhaustionMass/uniformRejectionMass/successMass 0; PR search failureMass 0, exhaustionMass 0, uniformRejectionMass 0, successMass 0, slug 0; targetsum grinding 3 (open #1700 codeword transfer diameter, closed #2075 covering frontier, closed #3113 accepted-count symmetry/support census)",
+      "relationship": "No prior grinding-exhaustion frontier on the track; neighbours concern codeword geometry and accepted-count census, not failure/exhaustion masses."
+    },
+    {
+      "reference": "pq-theory open #3432 grinding-retry simulation price zeta(1+q+...+q^(n-1)) exact; open #3565 constant-digit-sum slice maximality",
+      "relationship": "#3432 prices total-variation distance between two attempts' retry loops; this result pins the absolute exhaustion and success masses of the target-sum encoding itself by the η_T uniform rejection frontier. #3565 is code-slice maximality, a different quantity."
+    },
+    {
+      "reference": "DKKW25 Construction 6 and Lemma 7 (via pinned VCVio module headers)",
+      "relationship": "Source of the target-sum encoding and the one-sided error bound; the two-sided grinding frontier and vanishing threshold are not stated there."
+    }
+  ],
+  "research_direction": "T1 WOTS+C unforgeability: exact grinding-budget frontier of the target-sum encoding failure, exhaustion and success masses.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Dedup 2026-12-25 as in prior_art. Selected after #3536 KKH26 credited as a fresh non-equality-rigidity T1 family (TargetSum reserve strengthened from bare inclusion-exclusion census to the two-sided grinding frontier); proof compiled assembled --trust=0, axioms propext/Classical.choice/Quot.sound, canonical render ~14.3kB, trivial probe 0/6 (gate values in state file)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/targetsum-grinding-exhaustion-frontier.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 --trust=0 against VCVio@27feb655 imports VCVio.CryptoFoundations.IncomparableEncoding.TargetSum + VCVio.CryptoFoundations.IncomparableEncoding.Retry + Mathlib.Tactic; axioms propext/Classical.choice/Quot.sound. Then pnp check on the submission record with the pq-theory .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target-sum grinding exhaustion frontier after four-gate dedup, proved the two-sided failure bound, exhaustion/success sandwiches, ε=0 exact values and vanishing threshold in Lean under the pinned toolchain."
+  },
+  "limitations": "Pins masses for a fixed message, epoch and ε-uniform hash with lossless sampler and sampling laws; it does not bound ε for any concrete hash, does not give a closed form for η_T beyond the pinned coefficient definition, and the sandwich is vacuous when ε ≥ u (then only the upper side and ε=0 exactness carry content)."
+}
