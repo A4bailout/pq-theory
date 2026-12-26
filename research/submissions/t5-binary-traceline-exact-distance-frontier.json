@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact binary trace-line distance frontier: power word max agreement is half the field",
+  "claim": "Over a field F of size 2^m with m>=3 and tau of absolute binary trace one, for every polynomial P of natDegree below binaryTraceQuarterDegree m = 2^(m-2), Code.agree of ReedSolomon.Binary.modifiedPowerWord m with P is at most binaryTraceTopDegree m = 2^(m-1) = half the field, and this is attained; the reciprocal word ReedSolomon.reciprocalWord tau agrees with P on at most 2^(m-2)+1 points; and every word modifiedPowerWord m + z * reciprocalWord tau on the pinned trace line attains exactly half-field agreement. Hence the modified power word is at exact distance half the field from Reed-Solomon degree <2^(m-2), while every affine combination on the line is at distance at most half the field: the exact boundary of the pinned binary MCA witness family, whose far-from-code half upstream explicitly does not assert.",
+  "novelty": "Formula-level delta: upstream exists_polynomial_agree_traceLine_eq_half and closed pq-theory #2384/#3309 count agreement of one explicit witness polynomial (exactly half iff scale=1). This bounds agreement over ALL degree <2^(m-2) polynomials: max agreement of modifiedPowerWord is exactly 2^(m-1), via squaring an agreement x^(2^(m-1)-1)=P(x) to x*P(x)^2=1, so nonzero agreements are roots of X*P^2+1 of natDegree at most 2^(m-1)-1, plus the repaired origin. No prior statement gives this exact distance or the reciprocal cap 2^(m-2)+1 beside line attainment.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Binary/TraceLine.lean",
+      "relationship": "Pinned upstream trace line and half-agreement existence; module doc states far-from-Reed-Solomon and MCA counterexample are not asserted. This proves the exact far-ness/distance half."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ReciprocalWord.lean",
+      "relationship": "Pinned reciprocalWord and agree_reciprocalWord_le cap used for the reciprocal coordinate; combined here with exact power-word distance and line attainment."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: binary trace-line exact distance frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Binary/TraceLine.lean",
+        "title": "ArkLib binary trace line",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "relationship": "Pinned upstream trace line and half-agreement existence; module doc states far-from-Reed-Solomon and MCA counterexample are not asserted. This proves the exact far-ness/distance half.",
+        "priority_evidence": "Pinned ArkLib 08dd9464 source read 2026-12-26; exact distance over all low-degree polynomials not stated upstream."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ReciprocalWord.lean",
+        "title": "ArkLib binary trace line",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "relationship": "Pinned reciprocalWord and agree_reciprocalWord_le cap used for the reciprocal coordinate; combined here with exact power-word distance and line attainment.",
+        "priority_evidence": "Pinned ArkLib 08dd9464 source read 2026-12-26; exact distance over all low-degree polynomials not stated upstream."
+      }
+    ],
+    "discovery_basis": "pq-theory empty-slot attack 2026-12-26: TraceLine module doc names far-ness as unproved; squaring trick gives exact max. Live dedup modifiedPowerWord agree: closed #2384/#3309 witness-spectrum only, reciprocalWord agree max 0 hits. Peer same-import verification passed #2384."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-binary-traceline-exact-distance-frontier.json",
+    "reproduce": "Bundle v2 imports [ArkLib.Data.CodingTheory.ReedSolomon.Binary.TraceLine], theorem Contribution.result. Assembled compile Lean 4.36.0 --trust=0 -DwarningAsError against ArkLib@08dd9464 closure built from pinned source; proof_gate PASS; axioms propext/Classical.choice/Quot.sound; canonical pp.all 5436B."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD026558CEE0e60137D5873868df8f0bdA1D3F2b4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "PR author: ridhitaakhtee-collab. Own work: Lean formalization of pinned ArkLib binary trace-line exact distance frontier."
+  },
+  "limitations": "Binary fields of size 2^m, m>=3, tau of trace one, degree below 2^(m-2) only. Exact distance for the power word and attainment on the line; reciprocal bound is the pinned quarter-plus-pole cap, not claimed attained. No full MCA error computation."
+}
