@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "theorem": "GroupCostConverseFrontier.exists_worstCaseCostBound_not_isQueryBoundP",
+  "imports": [
+    "VCVio.CryptoFoundations.GroupModel.Cost"
+  ],
+  "source": "open OracleComp OracleSpec GroupModel\n\nnamespace GroupCostConverseFrontier\n\nvariable {F S : Type} {σ : Sig S}\n\n/-- **The converse of `GroupModel.worstCaseCostBound_unitCostSum` fails.** A structural\ngroup-operation budget implies the pathwise worst-case cost bound, but not conversely: for an\nauxiliary oracle every one of whose answer types is empty, a program that performs a group\noperation and then queries that oracle has no completed path, so the worst-case cost bound holds\nat budget `0`, while the structural budget still charges the group operation and fails at `0`. The\nmodule records this failure in a docstring without stating it. -/\ntheorem exists_worstCaseCostBound_not_isQueryBoundP {ι : Type} (Γ : OracleSpec ι)\n    (i₀ : ι) (hΓ : IsEmpty (Γ i₀)) (s : S) :\n    ∃ oa : OracleComp (spec F σ + Γ) Unit,\n      WorstCaseCostBound oa (unitCostSum Γ) 0 ∧\n        ¬ oa.IsQueryBoundP (fun i => isGroupOp i = true) 0 := by\n  refine ⟨?_, ?_, ?_⟩\n  · exact do\n      let _ ← (spec F σ + Γ).query (Sum.inl (Query.add s 0 0))\n      let _ ← (spec F σ + Γ).query (Sum.inr i₀)\n      pure ()\n  · rw [worstCaseCostBound_query_bind_iff]\n    intro u z hz\n    exfalso\n    revert hz\n    simp [costDist_map]\n  · rw [isQueryBoundP_query_bind_iff]\n    rintro ⟨h1, -⟩\n    simp [isGroupOp, Query.isOp] at h1\n\n\nend GroupCostConverseFrontier\n",
+  "dependencies": []
+}
