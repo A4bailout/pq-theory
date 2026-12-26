@@ -1,0 +1,52 @@
+{
+  "attribution": {
+    "contributions": "Selected uncovered binary-quadratic-form frontier from duplicate search over pq-theory research and open PRs, stated the discriminant/isotropy classification of the zero level and the exact affine-agreement frontier with attainability dichotomy, wrote Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  },
+  "claim": "BinaryQuadraticFrontier.t5_binary_quadratic_form_affine_agreement_discriminant_frontier proves in Lean 4.36, for every finite field F with q=Fintype.card F and every binary quadratic form Q(x,y)=a*x^2+b*x*y+c*y^2 on the grid F x F, stated over baseline field and Finset operations with q, the zero element, the form Q, the agreement count n a b c d e f against affine words d*x+e*y+f, and the discriminant predicate each let-bound once: (1) zero-level classification n a b c 0 0 0 = q^2 iff a=b=c=0; = q iff b^2=4*a*c and Q nonzero (degenerate); = 2*q-1 iff b^2<>4*a*c and Q isotropic (hyperbolic); = 1 iff b^2<>4*a*c and Q anisotropic (elliptic), in every characteristic, so in characteristic two the discriminant b^2 must be supplemented by isotropy (Arf dichotomy); (2) for nonzero Q, agreement with every affine word is at most 2*q, the frontier 2*q is attained for some affine word iff b^2=4*a*c, if b^2<>4*a*c agreement with every affine word is at most 2*q-1, and 2*q-1 is attained in the hyperbolic case; (3) all four zero levels 1, q, 2*q-1, q^2 are attained over every finite field.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-binary-quadratic-form-affine-agreement-discriminant-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-binary-quadratic-form-affine-agreement-discriminant-frontier.json --lean with the pinned Policy v7 verifier (Lean 4.36.0)."
+  },
+  "kind": "lemma",
+  "limitations": "Binary quadratic forms against the affine plane (degree-one Reed-Muller) code on the full grid F x F only: general inhomogeneous quadratic polynomials, higher-degree Reed-Muller codes, rectangular grids and agreement spectra at nonzero constant levels for the elliptic type are not classified. The result is the exact discriminant/isotropy frontier for this family, not a list-decoding bound for arbitrary centres or a proximity-gap statement for total-degree codes of degree above one.",
+  "novelty": "Searched 2026-12-26: all 901 pq-theory research submissions at upstream/research d85531f contain zero occurrences of isotropic, anisotropic, Arf or homogeneous quadratic, and the three submissions mentioning binary quadratic forms are interleaved-MCA results, none stating an agreement classification; the 344 open PR titles/branches contain no binary-quadratic, quadratic-form, anisotropic, Arf, conic or homogeneous-quadratic entry (one discriminant chord-tangent RS channel and one T1 symplectic-isotropic entry are different objects). Credited affine-plane centres are single monomials or products (x*y, x^2*y, x*y*z); this result classifies the whole three-parameter family of binary quadratic forms by discriminant and isotropy, including the characteristic-two Arf dichotomy and a polynomial-method proof that nondegenerate forms lose one agreement against every affine word.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-hyperbola-centre-affine-plane-exact-frontier (PR #3041)",
+      "relationship": "Single hyperbolic form x*y against the affine plane code: spectrum {q-1,2*q-1}, equality iff c+a*b=0. The present result covers every binary quadratic form, separates degenerate/hyperbolic/elliptic types by discriminant and isotropy in every characteristic, and proves the 2*q frontier is attained exactly in the degenerate case while every nondegenerate form is at most 2*q-1 against every affine word."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-square-linear-centre-affine-plane-exact-frontier (PR #3440)",
+      "relationship": "Degree-three monomial centre x^2*y against the affine plane code with root-pair fibre trichotomy and characteristic-two unattainability. Different degree and object: a single cubic monomial, not the quadratic-form family, its discriminant, or the elliptic/hyperbolic/degenerate trichotomy."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-product-centre-three-variable-affine-exact-spectrum (PR #3602)",
+      "relationship": "Three-variable product centre x*y*z against the affine code on F^3. Different centre, grid and resonance strata; no discriminant or isotropy classification of binary quadratic forms on F^2."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited polishchuk-spielman-bivariate-divisibility",
+      "relationship": "Bivariate divisibility lemma for total-degree proximity; does not compute the exact agreement frontier, zero-level classification or attainability dichotomy for binary quadratic forms against affine words."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited rs-total-degree-grid-zero-budget",
+      "relationship": "Zero budget upper bound for total-degree polynomials on grids; an upper-bound regime, not the exact discriminant-governed frontier 2*q versus 2*q-1 with equality classification for this family."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-reedmuller-affine-mca-error-vanishing-threshold (PR #3534)",
+      "relationship": "Reed-Muller affine-combiner MCA error vanishing iff loss reaches covering radius, with dimension-one threshold. Correlated-agreement error for general Reed-Muller codes, not the exact agreement classification of a specific quadratic word family against the affine plane code."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Slot opened 2026-12-26 when pq-theory #3629 (slope centre) reached final jury rejection. Duplicate search over 901 research submissions at upstream/research d85531f plus 344 open PR titles/branches found no binary-quadratic-form agreement classification (zero isotropic/anisotropic/Arf/homogeneous-quadratic occurrences in submissions; binary-quadratic mentions only in interleaved-MCA records). The family was selected because its frontier is governed by one invariant, the discriminant, with isotropy supplying the characteristic-two Arf dichotomy, rather than another monomial centre. Root stated over baseline field/Finset operations (no candidate-defined declarations, no subtype census, no classical basis in the root; q, zero, Q, agreement count and discriminant predicate each let-bound once so the canonical rendered statement stays far below the 32768-byte pilot limit (pp.all about 12.7 KB); the first signed claim stopped at the checker canonical-size limit with the same expressions repeated unshared, proof not judged on merit, and this revision only rebinds the root statement); proof by vertical-fibre root counts, dehomogenised quadratic root classification, explicit degenerate attaining words, and a polynomial-method discriminant argument in odd characteristic.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T5 RS proximity: binary quadratic form vs affine plane code exact discriminant frontier, hyperbolic/elliptic/degenerate trichotomy",
+  "schema_version": 3,
+  "title": "Summit T5: binary quadratic form vs affine plane code exact discriminant frontier - zero levels {1,q,2q-1,q^2}, 2q iff degenerate (formal)"
+}
