@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Multi-checkpoint Merkle extractability: the shared-ROM error numerator computed exactly, and the node-budget factor capped",
+  "research_direction": "Multi-checkpoint Merkle tree extractability in the random-oracle model: the shared-ROM error numerator, VCVio CryptoFoundations/MerkleTree.",
+  "claim": "MultiCheckpointExact.multiCheckpointROMErrorNumerator_eq_exact computes the pinned definition exactly: multiCheckpointROMErrorNumerator nodeBudget checkpointCount verifierOverhead queryBound equals queryBound.choose 2 + min nodeBudget (2 * queryBound + checkpointCount) * (queryBound + verifierOverhead). Both summands of the safe finite maximum are nondecreasing in the fresh-miss count, so the maximum is attained at the query bound, which turns the pinned relaxation into an equality. MultiCheckpointExact.anyCheckpointDisagreement_exact_bound_of_prefixQueryBound carries that value into the named consumer: the checkpoint-disagreement probability of the extractability experiment is bounded with the node-budget factor capped at 2 * queryBound + checkpointCount, where the pinned anyCheckpointDisagreement_binomial_bound_of_prefixQueryBound charges the whole nodeBudget. MultiCheckpointExact.coarse_eq_exact_add prices the difference exactly as (nodeBudget - min nodeBudget (2 * queryBound + checkpointCount)) * (queryBound + verifierOverhead): the pinned bound overcharges by the node budget the extraction cannot reach, times the query budget, and the two agree exactly when nodeBudget is at most 2 * queryBound + checkpointCount.",
+  "novelty": "The pinned closed form maximizes the two summands separately. multiCheckpointROMErrorNumerator_le_coarse bounds the maximum of the birthday term plus the target-hit term by the maximum of each -- its docstring says so, calling the result coarse -- and in doing so replaces min nodeBudget (2 * prefixMisses + checkpointCount) by nodeBudget. But both terms are monotone in prefixMisses, so no coupling is lost at all: the maximum sits at prefixMisses = queryBound and the cap survives. The relaxation therefore buys nothing and costs the whole unreachable part of the node budget. This claim replaces the inequality with the equality it hides, and shows the consumer the cap rather than the budget. For a deep tree audited with a modest query budget, where nodeBudget is the node count and 2 * queryBound + checkpointCount is far below it, the pinned bound is larger by a factor of nodeBudget / (2 * queryBound + checkpointCount).",
+  "limitations": "The sharpening is of the numerator only; the denominator, the experiment, the adversary interface and every hypothesis of the consumer (the prefix query bound, the verifier overhead, the per-checkpoint node configuration and the round count) are carried over verbatim from the pinned statement. The exact value is the pinned definition's own maximum, so any slack already inside multiCheckpointErrorNumeratorAtMissCount, in particular the per-step accounting of fresh misses, is untouched and is not claimed to be attained.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Potential.lean (multiCheckpointROMErrorNumerator_eq_sup, multiCheckpointROMErrorNumerator_le_coarse, multiCheckpointROMErrorNumerator_le_quadratic)",
+      "relationship": "The pinned finite-maximum interface this claim evaluates, and the two relaxations it replaces; the coarse one is the step whose docstring admits the separate maximization."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/MerkleTree/MultiExtractability/StrongBound.lean (anyCheckpointDisagreement_rom_bound_of_prefixQueryBound, anyCheckpointDisagreement_binomial_bound_of_prefixQueryBound)",
+      "relationship": "The pinned consumer chain: the unrelaxed bound this claim reuses, and the relaxed statement whose node-budget factor this claim caps."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened the pinned VCVio tree for closed forms whose own docstring admits a relaxation, found the coarse multi-checkpoint numerator, checked whether the separately maximized summands were in fact monotone in the same index, and proved the maximum exactly."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, located the loose step and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-multicheckpoint-rom-numerator-exact.json",
+    "reproduce": "pnp check research/submissions/merkle-multicheckpoint-rom-numerator-exact.json --lean"
+  }
+}
