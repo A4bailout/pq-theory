@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2 Reed–Solomon list recovery on prime-field lines at n = pd in characteristic p: maximum exactly p^(r+2), every prime p and every d (closes #3544 open case)",
+  "claim": "Selected theorem PrimeLineList.result (Lean 4.36.0, Mathlib only, no dependency; axioms propext, Classical.choice, Quot.sound). Ladder: Summit T5.2, list-size bounds where the Johnson bound stops. Setting: a prime p, a field F with p = 0, an embedding D : I ↪ F, a site set S with |S| = pd, polynomials a, b of degree at most d; q fits if deg q ≤ d and at every site q(x_i) = a(x_i) + j (b(x_i) - a(x_i)) for some j in F_p. This is Reed–Solomon list recovery with full agreement at length n = pd, the list at a site being the F_p-line through two codeword values (p values), where the list-recovery Johnson inequality has denominator zero. For p = 2 the list is {a(x_i), b(x_i)}: the two-parent setting of credited #2852, #3091, #3102, #3544.\n(1) Bound. If p^(r+1) does not divide d, every finite family of fitting polynomials has at most p^(r+2) members, for all F, D, S, a, b.\n(2) Attainment for every p and d. If p^r | d and p^(r+1) does not divide d, there are a finite field F with p = 0, a set S of pd points of F and p^(r+2) distinct polynomials of degree at most d with values in F_p on S (so a = 0, b = 1 fit). With (1): for every prime p and every d ≥ 1 the maximum list size is exactly p^(r+2), where p^r is the exact power of p in d: p^2 if p does not divide d, p^2 d if d is a power of p.\n(3) Criterion. Let V be a finite additive subgroup of F with p^(r+1) elements and φ a non-constant polynomial with φ(x_i) in V at every site. Then p^(r+2) distinct polynomials of degree at most p^r deg φ take values in F_p on S. With φ = X - c: every additive coset c + V of pd = p^(r+1) points carries p^2 d solutions, the maximum by (1).\n(4) p = 2 in the words of #3544. If 2^r | d and 2^(r+1) does not divide d, there are a finite field with 2 = 0, 2d points of it and 2^(r+2) distinct polynomials of degree at most d with values in {0, 1} on them. This settles the case #3544 leaves open (first: d = 12, 24 points, 16 solutions).\nConstruction in (2): d = p^r t with p not dividing t, q = p^(r+1), c in GF(p^(r+2)) with c^q ≠ c, φ = X^t + c, V = the q roots of X^q - X, S = the pd roots of φ^q - φ in the splitting field of the product of the two polynomials. φ^q - φ is separable: its derivative is -t X^(t-1), t ≠ 0 in F, and 0 is not a root.",
+  "novelty": "Closes the open case named in the limitations of credited #3544: 'For characteristic 2 with 4 | d and d not a power of 2 (d = 12, 20, 24, ...), the exact maximum between 8 and 2^(r+2) is not determined' and 'no existence result is formalized'; credited #3102 leaves the same case open. Answer: the bound is attained for every d (part 4). The same question is settled for every prime p: no record has the bound p^(r+2) or an attainment for lists of p values at n = pd; the two-parent records are the case p = 2.\nNew in the proofs. Attainment: for an arbitrary additive subgroup V (not a subfield, so no trace) the additive polynomials of degree at most |V|/p with values in F_p on V are built along a chain of subgroups U ⊂ U + F_p w: N_U = ∏_{u in U}(X - u) is additive, M = N_U / N_U(w) is 0 on U and 1 at w, and every L for U extends in p ways, L + (e - L(w)) M. Composing with φ gives the factor of d prime to p. Bound: unless all solutions are a + k(b - a), b - a has no zero on S (a covering count), each solution has a colouring S → F_p, and the colourings form an F_p-space containing the constants in which every non-constant member takes each value exactly d times. The members vanishing at one site form K0 with p^j members; every site is a zero of all or of one in p of them, and counting zeros gives |K0| divides pd.\nIt replaces our unsigned PR #3741 (p = 2 alone, no claim), which will not be claimed.\nSearched 26 Dec 2026 10:58 UTC: the evidence index (all statuses), the merged records and the files of all open PR heads up to #3923, for two-parent, list recovery, p^(r+2), prime field, values in F_p and ten more terms. One other entry treats it: #3858 (no verdict, another author), opened after this PR. It pulls a two-parent family back along x^m, m odd, and derives the characteristic-2 maximum for every d from #3544 and #3102, with the field extension 'cited in prose, not formalized'. Here that maximum is formal, field included (parts 1, 2, 4); odd p is in no other record.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3544 (research/submissions/t5-rs-two-parent-four-fibre-classification.json, credited)",
+      "relationship": "Another author. In characteristic 2 it proves at most 2^(r+2) solutions when 2^r exactly divides d and 8 on four-fibre domains, and names as open the exact maximum for 4 | d, d not a power of 2, and the missing existence result. Part (4) settles both. Its bound is part (1) at p = 2, proved again (the same set family, a different count) and not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3102 (research/submissions/t5-rs-two-parent-char2.json, credited)",
+      "relationship": "Another author. Characteristic 2: at most 4d over every field, exactly 4d for d = 2^m on the whole field GF(2d) by trace polynomials; other even d left open. Parts (2) and (4) settle every d. Part (3) with p = 2 and φ = X - c extends its attainment from the whole field to every additive coset of 2d points in any field with 2 = 0. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2852 (research/submissions/binary-list-parity.json, credited)",
+      "relationship": "Another author. The two-parent setting, and odd d: at most four solutions over every field, attained. Parts (1) and (2) with p = 2, r = 0 agree with it. For even d with 2 ≠ 0 the maximum is six (credited #3091, another author); that case is outside this record. Rejected #109 (another author) has, for l codeword options, the threshold |S| > l(k - 1) above which only the options fit and the shape of a mixer at |S| = l(k - 1), and does not count the mixers; this record counts the fitting polynomials at that threshold for the p options a + j(b - a). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3741 (research/submissions/t5-rs-two-parent-char2-exact-maximum-every-degree.json)",
+      "relationship": "Ours (same wallet), open, unsigned, no claim made: the case p = 2 of this record (theorem TwoParentBinary.result: bound, attainment for every d and criterion with 2 = 0). This record contains it and replaces it; #3741 will not be claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1751",
+      "relationship": "Open, another author: the list-recovery Johnson inequality |P| (a^2 - l n (k - 1)) ≤ l n (n - k + 1). At a = n = pd, l = p, k = d + 1 the left factor is 0, so it gives no bound; this record gives the exact list size at that point for lists that are prime-field lines."
+    },
+    {
+      "reference": "https://doi.org/10.1109/TIT.2006.878164",
+      "relationship": "Guruswami, Rudra, Limits to list decoding Reed-Solomon codes (IEEE Trans. Inf. Theory 52(8), 2006): counts polynomials of bounded degree over F_{q^m} that take values in the subfield F_q at every point (BCH subfield subcodes) and shows that list recovery with input lists of size q can need super-polynomial output lists at degree (q^m - 1)/(q - 1). The attainment here is of that kind (values in F_p) at the smaller degree n/p, where part (1) caps the list at p^2 d = pn; on additive subgroups and their fibre lifts. Credited #2679 (another author) studies minimum weights of subfield subcodes of full-length Reed–Solomon codes, not this count. Not formalized here."
+    },
+    {
+      "reference": "https://dspace.mit.edu/handle/1721.1/38667",
+      "relationship": "Kopparty, Subspace polynomials and list decoding of Reed-Solomon codes (MIT thesis, 2007): subspace polynomials, a subclass of the linearized polynomials studied by Ore, used to limit list decoding. The polynomials N_U of the chain step are subspace polynomials. Pinned ArkLib has them too (ArkLib/Data/Polynomial/SubspacePolynomial.lean, linearity proved under CharP F 2); they are not used: additivity of N_U is proved here from Mathlib for every prime characteristic. Cited for the technique; only its abstract was read."
+    },
+    {
+      "reference": "https://iris.unimore.it/handle/11380/448444",
+      "relationship": "Bonisoli, Every equidistant linear code is a sequence of dual Hamming codes (Ars Combinatoria 18, 1984, pages 181 to 186): a linear code whose nonzero words all have the same weight is a replicated simplex code. The colourings that vanish at one site form such a code (every nonzero word has weight (p - 1)d), and the divisibility |K0| | pd in the bound is a consequence of that classical structure; it is proved here by a direct zero count. Only its abstract was read."
+    }
+  ],
+  "research_direction": "Summit T5.2 list-size bounds at the zero denominator of the list-recovery Johnson inequality (n = pd, lists on a prime-field line): every prime p, every d",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3544",
+        "title": "T5 Reed–Solomon two-parent list recovery at n = 2d: more than four solutions exactly on four-fibre domains; 6 when 2 ≠ 0, 8 to 2^(r+2) in characteristic 2",
+        "authors": [
+          "PR 3544 contributors"
+        ],
+        "relationship": "Names the open case settled by part (4) (exact maximum for 4 | d, d not a power of 2; no existence result) and proves the bound 2^(r+2), which part (1) proves for every prime with a different count. Cited, not imported.",
+        "priority_evidence": "Credited record research/submissions/t5-rs-two-parent-four-fibre-classification.json on the research branch, merged before this work."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3102",
+        "title": "T5 Reed–Solomon two-parent list recovery at n = 2d in characteristic 2: at most 4d solutions over every field, exactly 4d = 2q over GF(q), q = 2d",
+        "authors": [
+          "PR 3102 contributors"
+        ],
+        "relationship": "The trace construction for d = 2^m on the whole field. The attainment here replaces the field by an arbitrary additive subgroup, the prime 2 by any prime, and composes with a polynomial map, which gives every d.",
+        "priority_evidence": "Credited record research/submissions/t5-rs-two-parent-char2.json on the research branch, merged before this work."
+      },
+      {
+        "reference": "https://doi.org/10.1109/TIT.2006.878164",
+        "title": "Limits to list decoding Reed-Solomon codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Atri Rudra"
+        ],
+        "relationship": "Classical source of the idea behind the attainment: polynomials of bounded degree whose values lie in a subfield at every evaluation point, used to limit list recovery of Reed–Solomon codes.",
+        "priority_evidence": "IEEE Transactions on Information Theory 52(8), pages 3642 to 3649, August 2006; preliminary version at STOC 2005. Theorem 1 of the conference version (PDF on A. Rudra's page) counts the polynomials of degree at most (q^m - 1)/(q - 1) with values in F_q on F_{q^m}; its Theorem 3 states that list recovery with input lists of size q then needs super-polynomial output lists."
+      }
+    ],
+    "discovery_basis": "Found on 25 Dec 2026 by reading the limitation sentences of the credited T5 records. With a = 0, b = 1 the fitting polynomials are those with values in F_p on S. On an additive subgroup V they include the additive polynomials that are F_p-valued on V, of degree |V|/p, and their sums with constants. Composing with a polynomial φ of degree t prime to p whose fibres over V are complete gives degree p^r t on p^(r+1) t points and p · p^(r+1) = p^(r+2) solutions. The matching bound comes from the classical fact that a linear code with a single nonzero weight is a replicated simplex code, used here as a count of zeros. The case p = 2 was written first (our unsigned PR #3741, where the bound is the one of #3544). The Lean proof for every prime was then written from the same argument, with colourings S → F_p in place of subsets of S. No computer search was used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-prime-field-line-list-exact-maximum-every-prime.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-prime-field-line-list-exact-maximum-every-prime.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: PrimeLineList.result. Imports: Mathlib.Tactic, Mathlib.FieldTheory.Finite.GaloisField, Mathlib.FieldTheory.SplittingField.Construction. No dependency. A run of scripts/verify_full_lean.py in the official image (pnp 6e34c177, open-math-pq-theory-v7@sha256:f6831fe2, policy 35337bf5, intake probe on) on 25 Dec 2026 passes all six checkers with axioms propext, Classical.choice, Quot.sound, no sorry and no definition of its own in the statement (26396 bytes); probe: 4 parts, 0 fallen."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the two-parent setting (#2852), the bound 2^(r+2) for p = 2 (#3544), the trace construction for d = 2^m (#3102); polynomials with subfield values, subspace polynomials and one-weight codes are classical (Guruswami and Rudra; Ore; Kopparty; Bonisoli). Ours: the bound p^(r+2) for every prime (half, powp, comb, bound), attainment for every p and d over a finite field (exists_fin, dom), the criterion for additive subgroups and polynomial maps (crit, with step, chain and the additivity lemma NP_add), and the Lean formalization. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Only length n = pd and full agreement, and only lists that are prime-field lines through two codewords. For p = 2 these are all two-parent lists (the setting of #2852); for odd p they are a special kind of list of p values, and arbitrary lists of p values are not treated. Only characteristic p: for two-parent lists with 2 ≠ 0 the maximum 6 is in #3091 and #3544. Part (1) at p = 2 is the bound of credited #3544, proved again; new are part (1) for odd p and parts (2), (3), (4). Part (2) gives one finite field and one domain for each p and d (a splitting field over GF(p^(r+2)); its size is not computed) and does not say which finite fields have such a domain. Part (3) is sufficient, not necessary: the domains with p^(r+2) solutions are not classified; for p = 2, r = 1 the four-fibre criterion of #3544 (fibres of a rational function over any four values) is more general. If p divides deg φ and S is the full preimage, part (3) gives p^(r+2) solutions, below the bound of part (1); no maximum is claimed there. The tools are classical (polynomials with subfield values, subspace polynomials, one-weight codes); new are the exact maximum at this boundary for every prime and every d, arbitrary additive subgroups, and the formal proof. No proximity-gap, correlated-agreement or list-decoding milestone is claimed. Polynomials over Mathlib with natDegree ≤ d stand in for ArkLib's degreeLT message space, as in #3091, #3102 and #3544."
+}
