@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: A separate-budget bound for cross-database claws in two compressed quantum oracles",
+  "claim": "For two finite Bool-indexed domains and a finite additive abelian answer group Y, all with decidable equality, write N = |Y|. There is one EmulatedOracle with bijective database-pair coordinates, empty basis initialization and each compressed query acting identically on the other database. For any local signature and interpretation, workspace register, dependent outputs, initial workspace substate and adaptive uSpec program with pathwise port budgets a,b in Nat, its final eventWeight on intersecting stored value sets is at most 14ab min(w,a+b)/N. Here w is the sum of the two queryMass values from the product initial state. For real w >= 1, a >= 1 and b >= 8a, this expression is strictly below both V and (8a/b)V for V = (7(a+b)+5)(a+b)min(w,a+b)/(4N). The comparison clears the factor 4. In active-port order use natural counts s,d remaining, populations c,e and allowances l,k. P = 2(s(e-k)+d(c-l)) uses truncated subtraction. At any step with s positive, bit z and next P at most P(s-1,d,c+1,e,l+z,k), the drop plus fee 2(k+if z then 0 else d) covers e or 2e according to an arbitrary occupancy bit. On every finite such path from zero populations to zero remaining counts, rewards plus unused drops sum exactly to fees. For either port, arbitrary allowances, d and z, the charged drop from s+1 to s with l advanced by z is PSD and 7/(2N) times that drop dominates the squared event commutator.",
+  "novelty": "A query can change the claw label only at values stored across the partition. The proof pairs remaining calls with opposite populations and subtracts calls already spent on the shorter side from its population. This gives a zero fee on short-side steps and a fee twice the short budget on other steps, even off the reachable support. Induction spends a different budget coordinate on each adaptive branch before applying the amplitude bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CollisionPotential.lean",
+      "relationship": "The single-clock quadratic certificate supplies the comparison coefficient. The new potential uses two remaining counts and cross populations."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CollisionRuntime.lean",
+      "relationship": "The coherent collision result charges selected mass under a total budget. Here two ordinary ports have separate pathwise budgets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e468a40c95d7d6bc52c97a6173e2915fc395ae71/research/submissions/t1-claw-query-split-exact-frontier.json",
+      "relationship": "Counts candidate pairs for split lists without an adaptive quantum event bound."
+    }
+  ],
+  "research_direction": "T1.4 compressed oracle security bounds for cross-domain equality events",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the shifted cross potential and the branchwise two-counter certificate directly from the pinned cell and runtime interfaces."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-bipartite-claw-charged-potential-bound.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-bipartite-claw-charged-potential-bound.json --lean with the pinned pq-theory verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the potential and proved the operator lift, adaptive runtime bound and strict comparison in Lean with AI assistance."
+  },
+  "limitations": "The event is recorded database overlap, not success after output readout. Port choice is classical and adaptive. Each query can be quantum. The strict comparison concerns the two formulas, not tightness or a concrete hash."
+}
