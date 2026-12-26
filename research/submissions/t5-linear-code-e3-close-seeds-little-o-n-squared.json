@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: linear codes with d >= 7 have o(n^2) close seeds on a line without correlated agreement at e = 3 (triangle removal; #2547 had n(n-1)/3)",
+  "claim": "Selected theorem DG25Sub.result (Lean 4.36.0, Mathlib only, no dependency; axioms propext, Classical.choice, Quot.sound). Statement, over Mathlib only: for every real eps > 0 there is N such that for every n >= N, every field F, every linear code C : Submodule F (Fin n -> F) whose nonzero words all have more than 6 nonzero coordinates (minimum distance >= 7), and all u, v : Fin n -> F with no correlated agreement at radius 3 (no set W of at most 3 coordinates and a, b in C with u = a and v = b off W), every finite set S of seeds z such that u + z v agrees with a word of C off at most 3 coordinates has |S| <= eps n^2. So at e = 3, inside unique decoding, the number of close seeds on a line without correlated agreement is o(n^2) for linear codes; this is DG25 Definition 2.1 holding with eps = o(n^2) at e = 3. Proof. Pad each seed's error set E_z to exactly 3 coordinates. (1) Local lemma: if the error sets of a set T of at least two seeds lie in a set U of at most 6 coordinates, then u and v decompose uniquely as codeword plus a vector f, g supported on U (d >= 7); every seed z in T has its decoder equal to a + z b and f + z g vanishes off E_z; the set W of coordinates of U where (f, g) is not zero has at least 4 elements (no correlated agreement), and each coordinate of W vanishes for at most one seed, so the sets W \\ E_z (z in T) are pairwise disjoint. (2) Hence two coordinates lie together in at most 3 error sets (four such seeds would force |W| = 4 and four distinct 3-subsets of W through a fixed pair), and (3) if three error sets cover the sides of a triangle {a, b, c}, then some error set equals {a, b, c} or two error sets with union of size 4 contain it. (4) Let G be the graph joining two coordinates that lie in a common error set. By (2) and (3) G has at most |S| + 4 |Q| <= 39 n^2 triangles (Q = ordered pairs of seeds whose error sets share two coordinates). (5) Mathlib's triangle removal lemma (SimpleGraph.triangle_removal) then gives, for n large, a triangle-free subgraph missing fewer than (eps/3) n^2 edges; every error set is a triangle of G, so it loses one of its edges, and each edge lies in at most 3 error sets, so |S| <= 3 (eps/3) n^2.",
+  "novelty": "At e = 3 and minimum distance 7 the best upper bound on close seeds of a line without correlated agreement for general linear codes is n(n-1)/3, quadratic, by credited #2547 (another wallet; its j = 1 case), and both #2547 and open #3665 state that the true order for e = 3 is open. The lower side is n log_3(n)/3 (the grid family of closed #2092, verified in open #3665, both by other authors). This record gives the first subquadratic upper bound, o(n^2), so the true order lies strictly between n and n^2. New here: the local six-coordinate lemma (unique decomposition, at most one vanishing seed per active coordinate), the pair-multiplicity bound 3, the classification of triangles covered by three error sets, and the reduction of close seeds to a graph with O(n^2) triangles in which every seed is a triangle, so that the triangle removal lemma applies. Searched 25 Dec 2026, 18:15 to 19:00 UTC: the 2,651 titles of the evaluation index (up to #3690), the submission files at the heads of the 486 open or closed PRs #3292 to #3777, and the research tree at 594372d for removal, Ruzsa, Szemeredi, subquadratic and o(n^2): the only hit is an Alon-Nathanson-Ruzsa sumset lemma in rs-line-bad-seeds-every-domain-restricted-sumset-floor, unrelated.",
+  "limitations": "Radius e = 3 only (minimum distance at least 7); for e >= 4 at d = 3e - 2 the same route needs a hypergraph removal lemma, which is not in Mathlib. Asymptotic only: N comes from the triangle removal lemma, whose constants are tower-type (Szemeredi regularity), so for every length of practical size the explicit n(n-1)/3 of #2547 is better; no explicit rate o(n^2) is claimed. The true order stays open: between n log_3(n)/3 (#2092/#3665, not credited yet) and o(n^2) (this record); no Behrend-type construction with n^(2-o(1)) close seeds is given. Lines u + z v only; curves, affine spaces, interleaved codes and mutual correlated agreement are not addressed. Hamming metric on Mathlib submodules of F^n, stated with local predicates rather than ArkLib's e_eps_correlatedAgreementAffineLinesNat; the translation (seed probability > eps/q iff more than eps close seeds) is the one used by #3291 and #3665, but it is not part of this statement.",
+  "research_direction": "Summit T5: correlated agreement for general linear codes in unique decoding: the order of the DG25 false-witness bound at e = 3.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2547 (research/submissions, credited, another wallet)",
+      "relationship": "Upper bound (j+1) C(n,e-j)/C(e,j) for d > e + 2j; at e = 3, d = 7 it gives n(n-1)/3, improved here to o(n^2). Not a dependency (only compared)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3665 (open, another wallet) and https://github.com/MuncleUscles/pq-theory/pull/2092 (closed, another author)",
+      "relationship": "Lower side: the grid family with D 3^(D-1) close seeds at n = 3^D, e = 3, d >= 7, so the maximum is not O(n). Cited for comparison only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3291 (credited, another wallet)",
+      "relationship": "Refutation of DG25 Conjecture 4.3 (eps = n) by one [20,12,7] code; this record is the opposite side, eps = o(n^2) suffices at e = 3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3295 (credited, another wallet)",
+      "relationship": "At d >= 3e - 1 the maximum is linear, max(e+1, floor(2n/(2e-1))); at e = 3 the distance 7 = 3e - 2 treated here is the first where it is superlinear."
+    },
+    {
+      "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e5/Mathlib/Combinatorics/SimpleGraph/Triangle/Removal.lean",
+      "relationship": "SimpleGraph.triangle_removal and triangleRemovalBound (Yael Dillies, Bhavik Mehta), used unchanged."
+    },
+    {
+      "reference": "I. Z. Ruzsa and E. Szemeredi, Triple systems with no six points carrying three triangles, Combinatorics (Keszthely 1976), Colloq. Math. Soc. Janos Bolyai 18 (1978), 939-945",
+      "relationship": "The (6,3)-theorem, proved via the triangle removal lemma; the reduction here follows its pattern."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2024/1351",
+        "title": "Proximity Gaps in Interleaved Codes",
+        "authors": [
+          "Benjamin E. Diamond",
+          "Angus Gruen"
+        ],
+        "relationship": "Definition 2.1 (false-witness bound eps for affine lines) and Conjecture 4.3 (eps = n for linear codes up to unique decoding); this record shows eps = o(n^2) suffices at e = 3.",
+        "priority_evidence": "IACR Communications in Cryptology 1(4), January 2025; predates this record."
+      },
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e5/Mathlib/Combinatorics/SimpleGraph/Triangle/Removal.lean",
+        "title": "Triangle removal lemma (Mathlib)",
+        "authors": [
+          "Yael Dillies",
+          "Bhavik Mehta"
+        ],
+        "relationship": "Formal triangle removal lemma (the method of Ruzsa and Szemeredi's (6,3)-theorem, 1978), used unchanged to finish the proof.",
+        "priority_evidence": "Part of Mathlib at the commit the track pins (fc4f59e5); predates this record."
+      }
+    ],
+    "discovery_basis": "At d >= 7 the error sets of seeds inside six coordinates are rigid: u and v decompose uniquely and each active coordinate vanishes for at most one seed. This makes the error triples almost a (6,3)-free triple system (pairs in at most three triples, every extra triangle inside a 4-set), which is the setting of the Ruzsa-Szemeredi (6,3)-theorem; Mathlib's triangle removal lemma then finishes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-linear-code-e3-close-seeds-little-o-n-squared.json",
+    "reproduce": "Run pnp check research/submissions/t5-linear-code-e3-close-seeds-little-o-n-squared.json --lean, or submit a claim for hosted Lean. Selected theorem: DG25Sub.result (no dependency). Imports Mathlib.Combinatorics.SimpleGraph.Triangle.Removal and small Mathlib modules."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the local six-coordinate lemma, the pair-multiplicity and triangle lemmas and the reduction to triangle removal, and formalized everything in Lean over Mathlib. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
