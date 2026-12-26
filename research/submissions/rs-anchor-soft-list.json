@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Reed-Solomon soft lists with polynomial anchors and a strict separation from the optimal pair bound",
+  "claim": "Let F have q elements, D be evaluation sites, k positive, and S_w(f) the sum of rational scores w(x,f(x)) on D. Choose a finite set A of reference polynomials, signed prices u(a,x) and nonnegative t(a). Subtract u(a,x) from w(x,a(x)) for every a to obtain v. Write G = sum_a [max(k-1,deg a)t(a) + sum_x max(0,u(a,x)-t(a))]. For any list of at most q^k distinct polynomials of degree below k with c members in A and b outside, the total score is at most c z + sum_a max(0,S_w(a)-z) + b G + P(v,b), for any rational z and any pair certificate P of #2609. If b <= q^k and b G + P(v,b) < b s, fewer than b candidates outside A can score at least s. For k=2, D=F and unit reward on a fixed set of r symbols with 2 <= r < q and zero elsewhere, exactly the r marked constants score above r. The maximum total for r+1 candidates is rq+r, whereas every pair certificate of #2609 is at least rq+min(q,r(r+1)/2), strictly larger.",
+  "novelty": "An optimized aggregate coincidence count can still spend its entire budget on a few very valuable symbols. Each individual polynomial outside A has a separate limit on its meetings with each anchor. Pricing those meetings site by site before applying the pair bound preserves arbitrary residual scores. Anchors can overlap and can have degree above the message range. The empty anchor set recovers the earlier score bound. On the marked alphabet family, take the marked constants as anchors and subtract the unit rewards in full. The remaining scores vanish and each other polynomial scores at most r. The constants together with X attain the optimum. Conversely two integral profiles, with one extra copy inside or outside the marked alphabet, witness a strictly larger lower bound for every old certificate. Lean proves both sides for the entire family.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2609",
+      "relationship": "The direct dependency optimizes an expected total pair budget. It leaves the individual graph of each reference polynomial unconstrained. We apply its score and threshold bounds to residual scores, and its two-profile comparison to prove a strict gap for its best possible price."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1161",
+      "relationship": "Bounds coincidences with polynomial pieces of a single received word. We allow many overlapping anchor graphs on the same sites, separate out the candidates that are anchors themselves, and retain arbitrary symbol scores off those graphs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1128",
+      "relationship": "Gives a soft list bound using common row mass. In the marked alphabet family that bound is already improved by #2609. The new graph constraints permit a strict improvement even over every price in #2609."
+    }
+  ],
+  "research_direction": "Summit T5.2 finite Reed-Solomon list size under soft per-symbol agreement scores",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2609",
+        "relationship": "The direct dependency optimizes an expected total pair budget. It leaves the individual graph of each reference polynomial unconstrained. We apply its score and threshold bounds to residual scores, and its two-profile comparison to prove a strict gap for its best possible price.",
+        "title": "T5 Reed-Solomon soft list bound with an optimal collision price and a two-profile certificate",
+        "authors": [
+          "JoshMelton"
+        ],
+        "priority_evidence": "Public PR 2609 opened on 2026-12-19 and credited as pr-2609-6ae7341810b5-79af90b0ba58."
+      }
+    ],
+    "discovery_basis": "Compared credited T5 results and open Theory submissions on soft scores, weighted agreement, polynomial pieces and list recovery. The motivating case is the residual gap to actual polynomial lists explicitly left open by #2609."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-anchor-soft-list.json",
+    "reproduce": "Run pnp check research/submissions/rs-anchor-soft-list.json --lean with the pinned pq-theory Policy v7 verifier. Root theorem AnchorList.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2609-6ae7341810b5-79af90b0ba58",
+      "use": "Applies the score and threshold parts of SoftBatch.result on residual scores and the two-profile comparison to the marked alphabet family.",
+      "importance": "Supplies the optimized pair relaxation used after removing anchor charges and the matching comparison needed to prove strict separation."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex derived and formalized the weighted graph subtraction, the split into anchors and other candidates, the list bound and the strict separation using the two-profile guarantee from #2609."
+  },
+  "limitations": "The certificate needs a choice of anchors and prices. The bound for a list of known size may be maximized over the possible numbers of anchor members. The exact optimum and strict separation are proved for the full-field marked alphabet family at k=2. General optimality and efficient anchor selection remain open."
+}
