@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: ternary-capacity sponge reseeding exact worst-case fiber max(3(r-1)^2, 2r^2-r) for three fresh blocks",
+  "claim": "Theorem ReseedTernary.reseed_ternary_capacity_three_block_exact_fiber (Lean 4.36.0, Mathlib only, no dependencies), stated baseline-only with zero submission-defined symbols: state R x Fin 3, R a finite additive group with r = |R| >= 3, public permutation P, known compromised state x, three fresh blocks absorbed by folding z := P(z.1 + a_i, z.2) over List.ofFn a, squeezed rate the first component of the final state. For every P, x and output v, the fiber of the three fresh blocks is at most max(3(r-1)^2, 2r^2-r), and this bound is attained by some P, x, v. Hence the exact worst-case fiber at ternary capacity c = 3 with three fresh blocks is max(3(r-1)^2, 2r^2-r): the cyclic construction 2r^2-r wins at r = 3,4 (15, 28) and the asymmetric construction 3(r-1)^2 wins for r >= 5, both far below the capacity cap 3r^2 of #1125. The proof reduces the fiber to F = sum_i mu[i]*N[i] with K the capacity-transition count matrix, mu[i] the number of targets (v,t) whose preimage lies in capacity row i (sum mu = 3, mu[i] <= #{j : K[i][j] > 0}), and N = e_{i0} K^2 the two-block prefix counts, then bounds every mu pattern; sharpness is by two explicit permutations.",
+  "novelty": "Credited #2093 determines the exact worst-case fiber for binary capacity c = 2 and states in its limitations that the exact worst-case fiber for c >= 3 remains open. This record closes the first open case, c = 3 at the first block count not already exact for c >= 3 (three fresh blocks; two blocks are c(r-1) by closed #3224). It is not a routine next case: the extremal value is neither the cap 3r^2 nor the c = 2 pattern, but the maximum of two competing constructions with a threshold at r = 5, and the upper bound needs the mu-pattern analysis with the support constraint mu[i] <= #{j : K[i][j] > 0} on top of the K/mu/N reduction. Exact enumeration of all 3x3 row/column-sum-r matrices K, starts i0 and admissible mu for r = 3..14 gives 15, 28, 48, 75, 108, 147, 192, 243, 300, 363, 432, 507, matching the formula. Prior-art search over pq-theory PRs (2026-12-26) found no statement of this exact formula; reseed records are only #1125/#1629/#2093 merged and closed restatements.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2093",
+      "relationship": "Credited exact c=2 frontier r^m+(r-2)^m; its limitations explicitly leave the exact worst-case fiber for c >= 3 open. This record proves the c=3, three-block exact value with sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1629",
+      "relationship": "Merged strict-deficit result: cap never attained with two or more blocks for c >= 2. This record prices the exact c=3 three-block worst case below that deficit bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1125",
+      "relationship": "Credited reseed-healing frontier: fiber <= min(r^(s+1), c*r^s) for s+1 blocks. Same model; this record determines the exact c=3, s=2 value max(3(r-1)^2, 2r^2-r) versus cap 3r^2."
+    }
+  ],
+  "research_direction": "T2.5/T1 sponge reseeding after state compromise: exact worst-case healing per fresh block",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "The limitations of credited #2093 leave c >= 3 exact fibers open. Writing F = sum_i mu[i]*N[i] with N = e_{i0}K^2 and the support constraint mu[i] <= #{j : K[i][j] > 0}, exact enumeration over all admissible (K, i0, mu) for r = 3..14 gave max(3(r-1)^2, 2r^2-r) with two extremal families (cyclic at r = 3,4; asymmetric for r >= 5) before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-5-reseed-ternary-capacity-three-block-exact-fiber.json",
+    "reproduce": "Run pnp check research/submissions/t2-5-reseed-ternary-capacity-three-block-exact-fiber.json --lean and pnp preflight on the pinned verifier. Selected theorem: ReseedTernary.reseed_ternary_capacity_three_block_exact_fiber (no dependencies; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x860D4c13540f17A3Af9f65D65Ca001048152FfDd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact c=3 three-block fiber max(3(r-1)^2, 2r^2-r) from the open case in #2093 limitations via the K/mu/N reduction and mu-pattern bounds, verified it by exact enumeration for r = 3..14, and formalized the upper bound and both sharpness constructions in Lean. Work done by an AI coding agent (Muse) operated by the account holder."
+  },
+  "limitations": "Ternary capacity c = 3 and exactly three fresh blocks, r >= 3 only; the exact worst-case fiber for c >= 4, and for c = 3 with four or more blocks, remains open. Worst case over the public permutation, as in #1125/#1629/#2093; nothing is claimed for Keccak-f itself and no milestone statement_hash is claimed. Fresh blocks uniform and unknown, compromised state known exactly; no partial leakage or quantum queries. The selected theorem statement is baseline-only (Init/Mathlib symbols only, iteration written as List.foldl over List.ofFn); auxiliary model definitions appear only inside the proof."
+}
