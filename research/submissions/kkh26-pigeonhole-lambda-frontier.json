@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: KKH26 pigeonhole useful-family Lambda frontier - C(h,khat) <= |F|^c * Lambda(RS, delta_min-(khat*d-k+1)/n) for (khat-c-1)d<k (formal)",
+  "claim": "Summit T5 (RS list-decoding / proximity-gap lower bounds near capacity, KKH26 additive-set template): let the evaluation domain have size n = d*h and project d-regularly onto H with |H| = h under x |-> x^d. For every c with (khat-c-1)*d < k <= khat*d, the Reed-Solomon code C = RS[F,L,k] satisfies C(h,khat) <= |F|^c * Lambda(C, delta_min(C) - (khat*d-k+1)/n), where Lambda is the pinned ArkLib@08dd9464 maximised list size Code.Lambda. The pinned choose_le_Lambda_rs_vanilla is exactly the c = 0 endpoint and requires (khat-1)*d < k; for c >= 1 the bound stays informative in the regime k <= (khat-1)*d where the vanilla corollary does not apply at all, and unlike the pinned antipodal corollaries it needs no negation closure of H and is not capped at the C(h/2,khat/2) scale. Mechanism: the C(h,khat) subsets S of H of size khat take only |F|^c values of the elementary-symmetric signature (e_1(S),...,e_c(S)) - the e_0 = 1 coordinate of IsUsefulFamilyWith is constant, so the pigeonhole price is |F|^c and not |F|^(c+1) - hence some signature class is a (H,khat,c)-useful family S with C(h,khat) <= |F|^c * |S|; the pinned usefulFamily_list_lower_bound template then gives a list of size |S| at radius 1-khat/h = delta_min(C) - (khat*d-k+1)/n via the pinned minRelDist_sub_eq. Root statement is a single conjunct over pinned ArkLib declarations (ReedSolomon.code, Code.Lambda, minRelHammingDistCode), no custom definitions, no candidate-defined instances, no match or if-let.",
+  "novelty": "First general-c pigeonhole instantiation of the pinned KKH26 useful-family template: upstream proves the template usefulFamily_list_lower_bound and only the c = 0 vanilla (all subsets, needs (khat-1)*d < k) and c = 1 antipodal (negation-closed H, C(h/2,khat/2)-scale) instantiations. Partitioning all khat-subsets by their elementary-symmetric signature (e_1,...,e_c) yields a (H,khat,c)-useful family of size at least C(h,khat)/|F|^c for every c, hence C(h,khat) <= |F|^c * Lambda(C, delta_min - (khat*d-k+1)/n) throughout (khat-c-1)*d < k <= khat*d - in particular for c >= 1 in the regime k <= (khat-1)*d, where no pinned corollary gives any list lower bound at this radius without negation closure. The |F|^c (not |F|^(c+1)) price uses that e_0 is identically 1.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory.AdditiveSetListDecoding.choose_le_Lambda_rs_vanilla (KKH26.lean): C(h,khat) <= Lambda(C, delta_min-(khat*d-k+1)/n) under (khat-1)*d < k",
+      "relationship": "The c = 0 endpoint of this frontier, proved upstream from the all-subsets (H,khat,0)-useful family. This result interpolates every c >= 1 and remains informative for k <= (khat-1)*d, where the vanilla hypothesis fails and it gives nothing."
+    },
+    {
+      "reference": "ArkLib@08dd9464 choose_le_Lambda_rs_antipodal_even / _odd (KKH26.lean): C(h/2,khat/2)-scale Lambda lower bounds under negation closure of H",
+      "relationship": "The c = 1 instantiation via antipodal pairs, requiring H negation-closed with no fixed points and yielding only the half-size choose. This result needs no negation closure, works for every c, and prices the full C(h,khat) at |F|^c, which beats the antipodal scale when |F|^c is small."
+    },
+    {
+      "reference": "ArkLib@08dd9464 usefulFamily_list_lower_bound + IsUsefulFamily (KKH26.lean): a (H,khat,c)-useful family yields a list of size |S| at radius 1-khat/h",
+      "relationship": "Pinned template used here as a black box. Upstream never constructs a large useful family for general c; the new content is the pigeonhole existence of one of size >= C(h,khat)/|F|^c via elementary-symmetric signatures, plus the Lambda/radius packaging."
+    },
+    {
+      "reference": "pq-theory merged PR #3536: KKH26 useful-family packing frontier - distinct members meet in at most khat-c-1 points",
+      "relationship": "Upper-bound direction for useful families (intersection/packing cap, collapse at c = khat). This result is the complementary lower-bound direction: existence of a large useful family by pigeonhole and the resulting list-size lower bound in a new k regime; different quantity and mechanism."
+    },
+    {
+      "reference": "pq-theory merged PR #3673: KKH26 asymptotic list bound n^c near capacity via smooth-domain supply",
+      "relationship": "Asymptotic existence of codes with n^c lists, derived from the vanilla corollary. This is an exact finite bound C(h,khat) <= |F|^c * Lambda for a given domain in the regime (khat-c-1)*d < k, not an asymptotic supply statement."
+    }
+  ],
+  "research_direction": "Summit T5 KKH26 pigeonhole useful-family Lambda lower bound",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned ArkLib@08dd9464 KKH26.lean: usefulFamily_list_lower_bound is stated for general c with hypothesis (khat-c-1)*d < k, but only c = 0 (vanilla, all subsets) and c = 1 antipodal instantiations are proved. All C(h,khat) khat-subsets of H partitioned by elementary-symmetric signature (e_1,...,e_c) - e_0 = 1 constant - give a (H,khat,c)-useful family of size >= C(h,khat)/|F|^c by pigeonhole, filling the regime k <= (khat-1)*d. Prior-art check 2026-12-27: GitHub pq-theory search KKH26 4 hits (#3536 packing upper bound, #3673 asymptotic, #3502 sum-set CA, #2080), usefulFamily 0, choose_le_Lambda 0; scoreboard/playbooks grep useful-family/pigeonhole 0 beyond the dispatch note."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kkh26-pigeonhole-lambda-frontier.json",
+    "reproduce": "Check Contribution.kkh26_pigeonhole_lambda_frontier in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally against ArkLib@08dd9464 KKH26 module and dependency closure (lake env lean --trust=0 exit 0, ~9s), assembled form included; #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide, bv_decide or decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that the pinned KKH26 useful-family template is only instantiated at c = 0 and antipodal c = 1, derived the general-c pigeonhole existence bound C(h,khat) <= |F|^c * |S| via elementary-symmetric signatures (e_0 constant), and formalised the resulting Lambda frontier in Lean."
+  },
+  "limitations": "Exact finite bound for domains with a d-regular power-map projection onto H; the |F|^c factor means the bound is informative only when |F|^c < C(h,khat), and no matching upper bound or sharpness of the |F|^c price is claimed."
+}
