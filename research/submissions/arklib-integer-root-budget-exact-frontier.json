@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib integerRootBudget exact frontier: positive iff D+d<mA, saturation iff D(d+1)<mA, spectrum k(d+1)<mA (formal)",
+  "claim": "Contribution.result proves, over the pinned ReedSolomon.integerRootBudget declaration at ArkLib@08dd9464 (import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.AffineCombiner.IntegerParams), the exact frontier of the Z-degree budget M = integerRootBudget d A m D = min D ((m*A - D - 1) / d) of the affine MCA interpolant, in six quantified clauses: (1) 0 < M iff 0 < D, 0 < d and D + d < m*A, the exact positivity threshold behind the admissibility condition 1 <= M; (2) for 0 < d, saturation M = D iff D = 0 or D*(d+1) < m*A, and the division-limited case M = (m*A - D - 1) / d iff m*A <= D + d*(D+1); (3) for 0 < d, k <= M iff k <= D and (k = 0 or D + d*k < m*A), so M is exactly the largest budget satisfying both caps; (4) for 0 < d, some D attains integerRootBudget d A m D = k iff k = 0 or k*(d+1) < m*A, the exact spectrum of the budget as D varies, attained at D = k; (5) M is monotone in the product m*A and, for 0 < d <= d', antitone in the degree bound d; (6) M = 0 or (d+1)*M < m*A, and for 0 < d either M = D or m*A <= D + d*(M+1), the two sharp sides of the budget inequality. The pinned declaration is the subject of every clause; there are no self-made definitions and no standalone pinned-constant leaves in the root statement.",
+  "novelty": "New exact frontier for the pinned ArkLib ReedSolomon.integerRootBudget at ArkLib@08dd9464, the Z-degree budget M = min D ((m*A - D - 1) / d) of the affine-combiner MCA interpolant. Dedup 2026-12-25, all-history GitHub search in MuncleUscles/pq-theory over PR title and body (no in:title restriction): integerRootBudget total 0, IntegerAffineParams total 0, interpolationUnknowns total 0, interpolationEquations total 0, integerPersistentCount total 0, exact slug arklib-integer-root-budget-exact-frontier total 0, 'Z-degree budget' total 0. Nearest neighbours are different declarations: open #3490 is a loss-one affine MCA lower bound and open #3534 a Reed-Muller affine-combiner MCA error threshold, neither naming integerRootBudget; closed #2439 is the pairwise Johnson list bound, a different factor of the same count. Upstream at the pin defines M and uses it as a parameter in the monomial-support cardinality, the admissibility surplus and the free-threshold instantiation, but never states when M is positive, when it saturates at D, when it is division-limited, the maximality characterization k <= M iff k <= D and D + d*k < m*A, or which values it attains as D varies. Those six quantified clauses over the pinned declaration are the content here, packaged as one exact frontier rather than a one-way bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/IntegerParams.lean",
+      "relationship": "Upstream defines integerRootBudget and proves only card_monomialSupport_integerRootBudget (unknowns are the monomials at M) and IntegerAffineParams.surplus (admissible parameters have more monomials than constraints). It states no positivity iff, no saturation or division-limited dichotomy, no maximality characterization and no spectrum; this package proves exactly that frontier."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/FreeThreshold.lean",
+      "relationship": "Upstream instantiates the free-threshold parameters and count at M = integerRootBudget d A m D. It uses the budget as a parameter and characterizes neither its positivity, saturation, maximality nor spectrum; no overlap with the six clauses here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3490",
+      "relationship": "Nearest open neighbour: loss-one affine MCA lower bound over secant challenges. Different statement about the MCA error itself; body search integerRootBudget is 0 across all history, so it states no budget positivity, saturation or spectrum law. Disclosed and distinguished."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3534",
+      "relationship": "Open Reed-Muller affine-combiner MCA error vanishing threshold. Different code family and different declarations; does not name integerRootBudget and states no Z-degree budget frontier. Disclosed and distinguished."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2439",
+      "relationship": "Closed pairwise Johnson list bound exact frontier over Code.pairwiseJohnsonListBound, the Johnson factor J of the same integer affine count. Different pinned declaration; it does not name integerRootBudget and states no saturation, maximality or spectrum law for M. Territory neighbour only."
+    }
+  ],
+  "research_direction": "Summit T5 affine MCA integer parameters: pinned ArkLib integerRootBudget Z-degree budget exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/IntegerParams.lean",
+        "title": "Pinned ArkLib source at ArkLib@08dd9464",
+        "relationship": "Pinned declaration ReedSolomon.integerRootBudget proved about in the root statement.",
+        "priority_evidence": "Upstream uses the budget only as a parameter and states no positivity/saturation/maximality/spectrum law; see prior_art.",
+        "authors": [
+          "ArkLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "All-history GitHub search MuncleUscles/pq-theory 2026-12-25, title and body (no in:title restriction): integerRootBudget total 0; IntegerAffineParams total 0; interpolationUnknowns total 0; interpolationEquations total 0; integerPersistentCount total 0; integerAffineCount total 0; exact slug arklib-integer-root-budget-exact-frontier total 0; 'integer root budget' total 0; 'Z-degree budget' total 0; 'affine combiner' total 11 and 'root budget' total 30, all different declarations/families distinguished in prior_art. Live policy rechecked 2026-12-25: main 9d0ba3b6e424, open-policy.json sha256 35337bf53ade matching open.json, ArkLib@08dd9464, protocol 6e34c177; IntegerParams.lean fetched at pin, upstream uses integerRootBudget only as a parameter (card_monomialSupport_integerRootBudget, IntegerAffineParams.surplus, FreeThreshold/IntegerCount instantiations) and states no positivity, saturation, maximality or spectrum characterization. Rejected families this round, body-occupied or banned shape: searchParamsUpTo/GSParamCert (closed #2665), choose_2 (closed #2441), PerfectMerkleTree.sibling (closed #2342), staircaseCount (closed #3068), multiCheckpointErrorNumeratorAtMissCount (open #3269), pairwiseJohnsonListBound (closed #2439), SlotArithmetic heightSlotCount/gradedSourceCount (0 but census counting shape), generationBudget (0 but Finset cost census), multilinearIndex (0 but index framing), shiftedJetSubstitution (0 but jet family), interpolationWeightBudget/higherJetDegreeBudget/interpolationBoxWidth/coarseListBound (0 but real-floor/coarse-power census shape)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-integer-root-budget-exact-frontier.json",
+    "reproduce": "Lean 4.36.0 with bundle imports ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.AffineCombiner.IntegerParams over pinned ArkLib declarations. Locally verified against verbatim pinned-declaration stubs with lean --trust=0 exit 0; axioms propext/Quot.sound only; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x464867f43958BD60A52A3B0CE5021A057bb08AA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Six quantified exact clauses over the pinned ArkLib integerRootBudget with no self-made definitions and no standalone leaves in the root: positivity iff D + d < m*A (with 0 < D, 0 < d), saturation iff D*(d+1) < m*A, division-limited iff m*A <= D + d*(D+1), the maximality characterization k <= M iff k <= D and D + d*k < m*A, the exact spectrum over D, monotonicity in m*A and antitonicity in d, and the sharp two-sided budget bounds."
+  },
+  "limitations": "Scope is exactly ReedSolomon.integerRootBudget d A m D at ArkLib@08dd9464: its positivity, saturation versus division-limited dichotomy, maximality characterization, spectrum as D varies, monotonicity in m*A and d, and sharp two-sided bounds. No claim is made about interpolationUnknowns, interpolationEquations, IntegerAffineParams admissibility beyond the 1 <= M threshold, the integer affine count, or any MCA error bound built on this budget."
+}
