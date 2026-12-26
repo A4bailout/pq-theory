@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact optimum of duplex in-tree moment iteration, all admissible u0 classified (formal)",
+  "claim": "Contribution.result: for every L>=1, every u0>=0 has L-th iterate of exp(u)-1 at most 1 iff u0 is at most u*_L, the L-fold iterate of log(1+u) at 1; and 1/(L+1)<u*_L with log(1+u*_L)>1/(L+2). This classifies all admissible starting points of the duplex in-tree moment iteration of credited #3240, whose endpoint 1/(L+1) came from a lossy invariant and was not claimed optimal, and prices the exact optimum rate above the #3240 floor 1/(L+2).",
+  "novelty": "Credited pq-theory #3240 limitations quoted exact: \"This improves a constant inside an exponent, not the shape of the bound: the dependence on M is still exp(-Theta(M/L^2)) and the prefactor 2 L |Cap| is unchanged. It closes no enrolled milestone and is not a quantum statement; it is the classical density input to the concentration half of Lemma C. The comparison with pTreeBound needs M >= 1, since at M = 0 both sides exceed 1 and the comparison reverses. The value u0 = 1/(L+1) is the endpoint admitted by the module's own invariant 1/u_j >= 1/u0 - j; it is not claimed optimal among all proofs of the tail. The supporting steps in the source, the iteration invariant, the sharpened layer tail, the sharpened in-tree tail over Cap -> Cap and the comparison with pTreeBound, are proof steps and are not part of the claim.\" Question-type change: one endpoint u0=1/(L+1) admitted by a lossy invariant, optimality not claimed, becomes classification of ALL admissible starting points u0>=0 for the exact iteration u_{j+1}=exp(u_j)-1 over ALL L>=1: L-th iterate <=1 iff u0<=u*_L, the L-fold iterate of log(1+.) at 1, endpoint attained, every larger u0 fails. Priced consequence inside root: u*_L>1/(L+1) strictly and rate log(1+u*_L)>1/(L+2), the #3240 rate floor; ratio 1.58 at L=1, 1.85 at L=5, tending to 2, so the in-tree budget M for a given tail roughly halves again against that floor. Scope: optimal among starting points for this exact iteration constraint, not among all proofs. Nearest credited #3240; nearest rejected #3723 centre merit 0, #3518 off-ladder merit 0. Duplicate totals 0/1/0/1 incomplete=false, only #3240. Dependencies empty.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3240",
+      "relationship": "Credited in-tree tail exponent improvement with endpoint u0=1/(L+1) from invariant 1/u_j>=1/u0-j, optimality not claimed; limitation quoted exact in novelty. This classifies all admissible u0 and gives the exact optimum."
+    }
+  ],
+  "research_direction": "Summit T1 duplex concentration, Lemma C concentration half: exact optimum of the in-tree moment iteration starting point.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3240",
+        "title": "Summit T1 in-tree tail exponent suboptimal",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited record whose stated limitation this closes by question-type change.",
+        "priority_evidence": "Limitation quoted exact; duplicate totals 0/1/0/1 incomplete=false 2026-12-26, only source record."
+      }
+    ],
+    "discovery_basis": "Anchor written before building from credited #3240 limitation. Built locally: canonical pp.all root 3291 bytes, reachable local definitions 0, margin 29477 under 32768, evidence modelled about 17800, triviality pred 0/3, compile exit 0 unwrapped and wrapped, axioms propext/Classical.choice/Quot.sound, no sorry, imports 2, end Contribution asserted. Duplicate totals 0/1/0/1 incomplete=false. Hosted preflight owed at filing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-duplex-intree-moment-iteration-exact-optimum.json",
+    "reproduce": "pnp check research/submissions/t1-duplex-intree-moment-iteration-exact-optimum.json --lean (no dependencies; Contribution.result)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Statement, proof and record produced by an AI agent for the wallet holder, who directed the submission. No dependencies."
+  },
+  "limitations": "Baseline form of the moment iteration: u_{j+1}=exp(u_j)-1 and admissibility L-th iterate <=1 are stated directly, as credited #3240 describes them; no density bound, pTreeBound comparison, or Lemma C statement is reproved, and optimality is among starting points for this exact iteration constraint, not among all proofs of the tail. Harsh novelty 1, companion risk against credited #3240 stated."
+}
