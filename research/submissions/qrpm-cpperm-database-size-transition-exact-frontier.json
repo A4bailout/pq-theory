@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrpm-cpperm-database-size-transition-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent Lean checker on the artifact bundle; proof body locally verified with Lean 4.36.0 lean --trust=0 exit 0 against VCVio at the pinned Wave 2 stack (27feb655 plus VCVio#1547, which supplies VCVio.Quantum.Oracle.Permutation.Commutator), axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide, stderr 0 bytes. Anchor import VCVio.Quantum.Oracle.Permutation.Commutator is the exact import of merged qrpm-perm-commutator-bound and t1-perm-oracle-pinch-commutator-constant-frontier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x305ac84fF39a24224019Fd31Be563EC96dE8D87f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formal proof: exact database-size mass distribution of one complete two-sided QRPM compressed-permutation query (cpPermForward and cpPermInverse) on an arbitrary basis PermDatabase D. With h=D.erase x, d=h.size, u=|h.UnusedOut|>=1, output size is d or d+1 only; size-d mass is 1/u for an empty cell and (u-1)/u^2 for an occupied cell, complementary mass at d+1, and a size class vanishes iff u=1 in the cell-dictated direction; inverse port identical via D.symm. Proof: entry formula, lookup-label grouping of the coherent intermediate sum (injective on support), fibre parametrization by unused outputs, unitarity row norm."
+  },
+  "title": "Summit T1 QRPM cpPerm database-size transition: exact mass 1/u vs (u-1)/u^2, saturation iff u=1 (formal)",
+  "claim": "Summit T1 reusable compressed-oracle library theorems, including Wave 2 VCVio#1547 QROM/QRPM permutation commutator and extractable-binding territory (objective enumeration). Let S be a finite additive group and D an arbitrary basis partial-permutation database (Quantum.PermDatabase S). For one complete forward query Quantum.cpPermForward at input x with arbitrary response register, write h=D.erase x, d=h.size and u=|h.UnusedOut| (u>=1). Then the output database size is d or d+1 and no other size occurs; the exact size-d mass is 1/u when the cell D.1 x is empty and (u-1)/u^2 when it is occupied, with complementary mass 1 minus that at size d+1. Saturation is exact: the size-(d+1) mass vanishes iff the cell is empty and u=1, and the size-d mass vanishes iff the cell is occupied and u=1. The same law holds for one complete inverse query Quantum.cpPermInverse at y, with h, d, u and the cell read off D.symm. This is the exact one-query size-transition kernel of the two-sided compressed permutation oracle on arbitrary databases, the quantity governing database-growth truncation and extraction mass in QRPM commutator/extractable-binding arguments.",
+  "novelty": "First exact size-transition kernel for a complete two-sided compressed-permutation query on an arbitrary basis database: the mass depends on the unused-output count u of the erased fibre, not on |S|, and splits as 1/u (empty cell) versus (u-1)/u^2 (occupied cell), with support exactly {d,d+1} and a saturation iff at u=1, in both query directions. The coherent intermediate-database sum grouped by lookup label is essential: a single compression step alone gives a different law (grow with mass 1 from an empty cell), so this is not a restatement of a one-cell compression identity, not a fixed-size census, and not a commutator-norm bound.",
+  "prior_art": [
+    {
+      "reference": "qrom-cell-size-transition-law (merged pq-theory)",
+      "relationship": "Single compressAt step on a function-oracle Database X Y: size masses 1, 1/|Y|, 1-1/|Y| by cell emptiness. Here a complete cpPerm query (compress, table lookup, compress) on a partial-permutation database: masses 1/u vs (u-1)/u^2 with u the fibre unused-output count, support {d,d+1}, saturation iff u=1, both directions. Different operator, object, parameter and values; no shared cell."
+    },
+    {
+      "reference": "cm26-compressed-permutation-forward-inverse-consistency (merged pq-theory)",
+      "relationship": "Two-query forward-inverse consistency amplitude on empty/one-entry databases. Here one complete query, arbitrary D, exact size distribution in each direction separately."
+    },
+    {
+      "reference": "t1-perm-oracle-pinch-commutator-constant-frontier / qrpm-perm-commutator-bound (merged pq-theory)",
+      "relationship": "Commutator/pinching norm constants for the permutation oracle. Here the exact database-size transition kernel that such truncation and extraction arguments consume; different metric (size mass vs operator norm)."
+    },
+    {
+      "reference": "qrom-compressed-database-size-support-exact (merged pq-theory)",
+      "relationship": "Function-oracle compressed database size support. Here permutation database, complete two-sided query, exact u-dependent masses and saturation dichotomy, not support alone."
+    }
+  ],
+  "research_direction": "Summit T1 QRPM compressed-permutation oracle library: exact one-query transition kernels for truncation, commutator and extractable-binding bounds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Ladder mapping vs live fresh13 objective verbatim: Summit T1 includes reusable compressed-oracle library theorems and Wave 2 VCVio#1547 QROM/QRPM permutation commutator, extractable-binding bounds. Anchor: merged t1-perm-oracle-pinch-commutator-constant-frontier imports [VCVio.Quantum.Oracle.Permutation.Commutator, VCVio.Quantum.Oracle.Compressed.Phase, QuantumFoundations.MatrixMap.PinchingCompletion, QuantumFoundations.MatrixMap.Commutant] and uses cpPermForward/cpPermInverse/compressPermAt/UnusedOut; cm26-compressed-permutation-forward-inverse-consistency imports VCVio.Quantum.VC.Merkle.PermMultiExtractable. Derivation checked independently before formalizing: compressPermAt is block-diagonal over h=D.erase x with cell amplitudes 0, 1/sqrt(u), delta-1/u on Option h.UnusedOut; the complete query sums coherently over intermediate databases grouped by lookup label, the empty intermediate contributes 0 against h, distinct unused outputs give distinct labels, yielding size-d mass sum_y |C(D,F_y)C(F_y,h)|^2 = 1/u empty, (u-1)/u^2 occupied; unitarity gives the complement and erase-conservation gives support {d,d+1}; inverse reduces via D.symm. Nearest prior qrom-cell-size-transition-law distinguished in prior_art."
+  },
+  "limitations": "Exact one-query kernel for basis databases and a single complete forward or inverse query; it does not by itself bound multi-query database growth, commutator norms, or extraction error, and the response-register distribution is summed out. The u=1 saturation is a statement about the two size classes of this kernel, not about oracle indistinguishability."
+}
