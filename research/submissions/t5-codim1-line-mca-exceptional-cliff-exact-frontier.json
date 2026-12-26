@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact frontier: codimension-one line MCA exceptional budget cliff - 0 if both words are codewords, else every challenge exceptional",
+  "claim": "For pinned ArkLib@08dd9464 ReedSolomon.polynomialAgreementSet/commonPolynomialAgreementSet on a domain of n=k+1>=2 positions over a finite field F, message-degree bound k=n-1 and agreement threshold k: (1) if F0,G0 of degree below k interpolate the received words f,g at every coordinate, that pair explains every candidate P of degree below k agreeing with f+z*g on at least k coordinates, at every challenge z, with agreement set equal to the common agreement set (exceptional budget 0); (2) for every pair F0,G0 (no degree hypothesis) and every exceptional set E, if every challenge outside E explains every such candidate, then either E is the whole field (budget |F|) or F0,G0 interpolate f,g everywhere. Hence the minimal exceptional budget is 0 exactly for codeword pairs and |F| otherwise: no partial budget exists at codimension one.",
+  "novelty": "Non-routine component: an endpoint impossibility/cliff for the exact affine-line mutual correlated agreement interface of pinned ArkLib (polynomialAgreementSet/commonPolynomialAgreementSet), not a counting bound. Upstream proves the empty exceptional budget at full dimension k=n (exists_exceptional_fullDimension_lineMCA) and an n-k budget for the sample-fixed graph-line quantifier (exists_exceptional_graphLine_challenges_of_sample, candidates agreeing on a fixed sample). This result settles the remaining endpoint k=n-1 under the all-candidates quantifier at threshold A=k: interpolants of f+z*g on each coordinate-deleted k-subset are legal candidates, so one good challenge forces the common agreement set to be every coordinate; unless both words are codewords every challenge is exceptional for every pair. Downstream consumer: exact line-MCA transfer theorems and exceptional-set budgets for Reed-Solomon proximity (BCHKS25/DKT26 interface), which must exclude codimension one at threshold A=k or pay the full field; the budget is discontinuous between k=n (0), sample-fixed k=n-1 (at most 1) and all-candidates k=n-1 (|F|).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/FullDimension.lean",
+      "relationship": "Pinned upstream full-dimension endpoint k=n with empty exceptional set, and GraphLine.lean sample-fixed budget at most n-k. Neither covers k=n-1 with all candidates at threshold A=k; this result proves that endpoint has budget 0 or |F| only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3727",
+      "relationship": "Open half-gap exact exceptional budget in regime k+n/2<=A. Different regime: here A=k=n-1 is below the half-gap hypothesis for n>=3, and the conclusion is a 0-or-|F| cliff rather than a finite budget formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3082",
+      "relationship": "Closed codimension-one tensor-curve MCA error frontier: an mcaError value for curve generators, not the exact-pair exceptional budget for affine lines; different observable."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: exact line mutual correlated agreement exceptional-challenge budget at the codimension-one endpoint",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Endpoint analysis of pinned ArkLib exact line MCA: FullDimension.lean covers k=n, GraphLine.lean covers sample-fixed candidates with budget n-k; the all-candidates k=n-1, A=k endpoint is settled here by coordinate-deleted interpolant candidates. Prior-art search 2026-12-26: pq-theory PR full-text polynomialAgreementSet total 8 (nearest open #3727 half-gap regime), commonPolynomialAgreementSet total 7, codimension-one exact agreement total 3 (curve mcaError, different observable), exceptional budget cliff total 3 (no codimension-one line result), exists_exceptional_fullDimension total 0. Pin upstream superset check: Agreement.lean defines only the sets and membership/intersection/Johnson facts; FullDimension/GraphLine statements read verbatim at ArkLib@08dd9464."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-codim1-line-mca-exceptional-cliff-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, Mathlib pin fc4f59e5: artifact source has no import lines. Locally verified both ways against a verbatim stub of the pinned ArkLib agreement-set definitions: declared-imports strength and Mathlib.Tactic strength, lake env lean --trust=0 -DwarningAsError=true exit 0 both, axioms [propext, Classical.choice, Quot.sound]. pp.all rendered root type 23009 bytes. Textual scan of artifact source: no import lines, no unfold, no simp only, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdfcaF7fA80a9565FcCE3AC2F3373BB7a8463211a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codimension-one exact line MCA exceptional-budget cliff: budget 0 iff both received words are degree-below-k codewords, otherwise every challenge is exceptional for every pair (budget |F|), via coordinate-deleted interpolant candidates."
+  },
+  "limitations": "Exact-pair interface at threshold A=k=n-1 only: larger agreement thresholds, sample-fixed candidate quantifiers, and mcaError/epsCa values are different observables with finite budgets upstream. The field is finite for the budget count |F|; the good-challenge implication itself needs no finiteness. Local verification used a verbatim stub for the two ArkLib agreement-set definitions; the real pinned import is checked by hosted Lean."
+}
