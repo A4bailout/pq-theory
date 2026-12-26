@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: seed threshold for linear MCA transfer is exact over GF(3) from two erasures, n >= 4 - closes the two-erasure case of credited #3053 at q = 3",
+  "claim": "Theorem TwoErasureQ3.result (Lean 4.36.0, pinned ArkLib@08dd9464, dependency credited #3053; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations (CoreDefinitions.IsMCA, Generator, ModuleCode, interleaving). Setting of #3053's ScalarLift.result: F a finite field of order q, n coordinates, s seeds, radius delta, t = floor(n delta). stable means: every scalar linear code C, generator G and interleaved family U admit one linear row functional l such that every IsMCA event of C^K stays an IsMCA event of C for the l-mixed rows, at every seed and radius. (1) If q = 3, n >= 4 and t >= 2, then stable <-> s <= 3. (2) If q = 3, n >= 4, t = 2 and s > 3, there are G, C and U with two inputs and two rows such that every seed is nonzero, every vector of F^2 is a multiple of a seed, every seed is jointly active at delta, and every linear functional l loses some seed at every radius eps <= delta. #3053 gives s <= q -> stable and the converse only under its length condition room, which for q = 3 holds at t >= 3 but never at t = 2. Part (2) is the missing two-erasure obstruction, so for fields of order three the threshold s <= q is exact for all t >= 2 at every length n >= 4.",
+  "novelty": "New: the first obstruction to linear row transfer with fewer erasures than field elements (t = 2 < q = 3). At t = 2, #3053 covers only q = 2, through its zero-code case. #3053's scalar witness erases a whole block of floor(t/2) + 2 >= 3 coordinates and its zero-code case needs t >= q, so neither works at t = 2 for q = 3; its limitation names the two-erasure case as unresolved. Credited #3058 shows that t < q gives transfer for every code of minimum distance greater than 2t, so any such obstruction needs a code of distance at most 2t = 4; the block code here has distance 4 at n = 4 and 1 beyond. Here a single four-coordinate block carries the one-dimensional code spanned by (1,2,2,1) (kernel of the parity columns (0,1,0), (1,1,0), (0,0,1), (1,0,1)), the inputs have rows (0,1,0,2), (0,2,2,1) and (0,2,0,2), (0,1,0,0), and the seeds run over the four projective directions of F_3^2. Each direction becomes active by erasing its own pair of block coordinates, and each nonzero functional loses exactly one direction, by a bijection of the projective line. Free extra coordinates extend it to every n >= 4. The finite facts are checked by decide over ZMod 3 and transferred to any field of order three through the bijective cast ZMod 3 -> F. The block reduction lemmas are new; no lemma of #3053 is reused. Its theorem is cited for s <= 3 -> stable and for the case t >= 3.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3053 (credited, kimpers): sharp scalar seed threshold for linear MCA transfer with two inputs, two rows and three erasures (ScalarLift.result)",
+      "relationship": "Declared dependency. Its limitation reads: 'the length conditions suffice for the converse; minimal block length and the general two-erasure case are unresolved here.' Its room condition covers t >= q or t >= 3, so at t = 2 only q = 2 is settled. This record settles t = 2 for q = 3 with a new explicit obstruction and states the q = 3 equivalence for every t >= 2, n >= 4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3046 (credited, kimpers): single-row MCA transfer criterion and sharp pair sufficiency",
+      "relationship": "Its pair selection transfers every scalar family for fewer than two errors. This record concerns t >= 2 only and uses nothing from #3046."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3058 (credited, kimpers): exact linear MCA transfer for each code within unique decoding distance",
+      "relationship": "For codes with minimum distance greater than 2t it gives transfer whenever t < q. The obstruction here has t = 2 < q = 3, so it necessarily uses a code below that distance; this record uses nothing from #3058."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3042 (credited, kimpers): exact row threshold for simultaneous MCA transfer",
+      "relationship": "Converse with an unrestricted module alphabet and variable arity. Here the alphabet is the field itself, with two inputs and two rows, at two erasures."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean",
+      "relationship": "Pinned definitions of IsMCA and interleaved module codes, and the small-seed row-functional argument behind s <= q -> stable (used through #3053)."
+    },
+    {
+      "reference": "S. Jo, Interleaving Stability for Mutual Correlated Agreement and Curve Decodability, IACR ePrint 2026/891",
+      "relationship": "Motivates the field-size condition in interleaving stability. No claim is made about optimal MCA errors; the result concerns transfer by one fixed functional."
+    }
+  ],
+  "research_direction": "Summit T5 correlated agreement: exact seed thresholds for linear MCA transfer under interleaving, small fields",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3053",
+        "title": "feat(theory): prove the scalar MCA seed threshold is sharp at three erasures",
+        "authors": [
+          "kimpers"
+        ],
+        "relationship": "Credited record whose open two-erasure case is settled here for q = 3; declared dependency.",
+        "priority_evidence": "Credited on the research branch (evidence id pr-3053-d33b16d3712f-e32672f6aa40)."
+      }
+    ],
+    "discovery_basis": "Parity-check model: w restricted to T lies in the projected code iff its syndrome lies in the span of the erased parity columns. Exhaustive and guided searches over F_3 configurations with t = 2 found the n = 4 obstruction; an independent brute-force check against the literal IsMCA definition (n = 4, 5, 6) confirmed it before formalizing. Analogous searches at q = 4, 5 (s = q + 1) found no obstruction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mca-two-erasure-q3.json",
+    "reproduce": "Run pnp check research/submissions/mca-two-erasure-q3.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2, dependency #3053). Axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3053-d33b16d3712f-e32672f6aa40",
+      "use": "result first applies ScalarLift.result F ι S δ (And.right (And.intro ...)). For t >= 3 its second conjunct with room's first case (q <= t, q < n) gives stable <-> s <= 3; for t = 2 its first conjunct gives s <= 3 -> stable, and the converse comes from the new witness.",
+      "importance": "Supplies the small-seed direction s <= q -> stable and the whole case t >= 3, so that with the new two-erasure obstruction the equivalence stable <-> s <= 3 holds for every t >= 2 when q = 3."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the two-erasure obstruction by search, checked it against the literal IsMCA definition, and proved core_active, core_lost, core_dirs, code, mem_proj, mem_proj_rows, transport, mem_block, the word and mixture evaluations, block_card, compl_small, field_three, witness and TwoErasureQ3.result. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Fields of order three only. For q >= 4 the two-erasure case stays open: random and guided computer searches at s = q + 1 (completed for q = 4 with three parity checks and q = 5 with four, partial runs at q = 7) found no obstruction, so the threshold s <= q may not be sharp there, and nothing is claimed. q = 2 at t = 2 was already covered by #3053. Lengths n <= 3 (the minimal block length question) are not treated. For t <= 1, credited #3046 already gives transfer for every seed count, so the threshold is not sharp there. The obstruction is a finite instance checked by decide; no general family is given. Like #3053 this concerns transfer by one fixed linear functional on the given family, not optimal MCA errors (mcaError), and the code is a scalar linear code, not a Reed-Solomon code."
+}
