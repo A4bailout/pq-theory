@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Shifted Compressed-Oracle Collision Potential and BHT-Tight Bounds for Nonempty Initial Databases",
+  "claim": "For finite X and finite additive abelian Y, result bounds the final database collision weight of VCVio's compressedRuntime X Y. Take any local interpretation and any program with at most t calls per path, where t > 0. In the initial joint substate, each nonzero diagonal entry must have a collision-free database of size at most c₀. The workspace and database need not form a product state. Let N = |Y|, T = t + c₀ and m = min(w,t), where w is the actual queryMass on the single port. Set a = 0 if c₀ = 0 and a = t(c₀ - 1) otherwise. The eventWeight of the true collisionLabel projector is at most ENNReal.ofReal B(m), where B(m) = (a + Tm)t(7t + 12c₀ + 5)/(4TN). At c₀ = 0 this reduces to (7t + 5)tm/(4N). For every real m >= 0, B(m) <= 3t(tc₀ + Tm)/N. At full mass, compare with L = (7T + 5)Tt/(4N). The theorem proves B(t) < L for c₀ >= 2t and B(t) <= (24t/(7T))L for every c₀.",
+  "novelty": "Starting the pinned t-call schedule at index zero gives Φ_0(c₀) = t c₀(c₀ + 1)/2. The rate sum multiplies this term by (7t + 5)/(2N), an O(t² c₀²/N) cost that grows as t⁴/N at c₀ = t. Shifting only the horizon retains the quadratic dependence on population. Shifting only the index leaves fewer than t valid steps when c₀ > 0. Using horizon T = t + c₀ and index n + c₀ together gives initial cost a/2 and exactly t valid rates. The proof derives the starting trace and zero collision projection from diagonal support. It applies the compressed population drop and leak laws at offset zero, then transports the actual mass through the coherent port. No local operator, trace or mass inequality remains as a hypothesis. For m <= t the two-term envelope gives B(m) <= 6Tt²/N, hence BHT cubic scaling when c₀ = O(t). It also proves strict improvement at c₀ = 2t, where the ratio factor alone is 8/7.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CollisionRuntime.lean",
+      "relationship": "eventWeight_le_collision_of_port_bounds requires zero initial potential. This proof uses coherent_collision_bounds and the selected mass estimate with a nonzero starting charge."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CollisionBlocks.lean",
+      "relationship": "Supplies the compressed population drop and leak inequalities. The shift changes their time indices, not the population offset. The initial entries already count towards Database.size."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CollisionPotential.lean",
+      "relationship": "Defines the potential and rates. The proof evaluates the shifted diagonal at the cutoff and sums only the final t rates of the longer schedule."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Potential.lean",
+      "relationship": "eventWeight_le_of_potential retains the initial trace. The concrete proof bounds that trace from support and discharges both local trace obligations."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Emulated.lean",
+      "relationship": "run_toCoherent and totalMass_toCoherent apply to instrument programs. The proof first interprets arbitrary local operations while preserving the budget, run and mass."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/04b745efafcc567991d2edf081ede5b8b4b2ddd3/research/artifacts/a1-qrom-collision-bound-capped.json",
+      "relationship": "The T1.1 proof bounds the database event from a product with the empty database before reducing output pairs to that event. Here the event bound starts from a supported joint substate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/04b745efafcc567991d2edf081ede5b8b4b2ddd3/research/submissions/t1-collision-potential-exact-frontier.json",
+      "relationship": "Classifies scalar slack and equality cases. This result bounds the final collision event of a program and compares the shifted and full schedules."
+    }
+  ],
+  "research_direction": "Summit T1.4: reuse the T1.1 collision potential after the private database has accumulated entries.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the joint shift from the pinned population polynomial. Compared the zero-start event proof with the general trace bound and proved the support, port transfer and schedule comparisons in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-shifted-collision-potential-initial-db.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-shifted-collision-potential-initial-db.json --lean with the pinned pq-theory Policy v7 image and Lean 4.36.0. The bundle exports result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the shifted bound, proved the concrete runtime and comparison results, and checked the Lean proof with AI assistance."
+  },
+  "limitations": "The theorem concerns the final private database in an idealized compressed oracle. It does not bound output pairs or assert that every allowed substate arises from a fresh random oracle. Size alone cannot exclude an existing collision. BHT-tight refers to the cubic upper-bound scaling for c₀ = O(t) at full mass, not a new lower bound or optimal constants. The comparisons concern the formulas before clipping at one."
+}
