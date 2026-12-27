@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: hybrid ctrl branch algebra exact frontier - composition, faithfulness and branchwise losslessness of the two-branch controlled operator (formal)",
+  "claim": "Stated over the pinned VCVio declaration Quantum.Hybrid.ctrl (VCVio.Quantum.Comp.Hybrid, the two-branch controlled operator of the square-root hybrid argument, ePrint 2025/2166), for finite types D, O, J. Contribution.t1_hybrid_ctrl_branch_algebra_exact_frontier proves the exact branch algebra of ctrl: composition is branchwise, ctrl K0 K1 * ctrl M0 M1 = ctrl (K0*M0) (K1*M1); the encoding is faithful, ctrl K0 K1 = ctrl L0 L1 iff K0 = L0 and K1 = L1; and losslessness is exactly branchwise in both directions, (ctrl K0 K1)^H * ctrl K0 K1 = 1 iff K0^H*K0 = 1 and K1^H*K1 = 1, and ctrl K0 K1 * (ctrl K0 K1)^H = 1 iff K0*K0^H = 1 and K1*K1^H = 1. Upstream defines ctrl, proves the branch compression equations sel_false_mul_ctrl / sel_true_mul_ctrl and the Gram expansion conjTranspose_ctrl_mul_ctrl, but does not state composition, faithfulness, or the exact branchwise isometry/co-isometry classification.",
+  "novelty": "New structural axis: the algebra of the hybrid controlled operator itself. The square-root hybrid runtime steps by ctrlStep, whose branches are conj (ctrl (K0 r) (K1 r)); upstream only assumes the trace-nonincreasing inequalities branchwise. This submission shows no branch can compensate for the other: the controlled step is an isometry (resp. co-isometry) exactly when both branches are, composition of controlled steps is branchwise, and distinct branch pairs give distinct controlled operators, so the hybrid bookkeeping on ctrl is faithful and lossless exactly branchwise.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.Hybrid.ctrl, sel_false_mul_ctrl, sel_true_mul_ctrl, conjTranspose_ctrl_mul_ctrl, ctrlStep (Comp/Hybrid module).",
+      "relationship": "Upstream defines ctrl as the sum of the two branch embeddings, proves branch compression and the Gram expansion, and builds ctrlStep from branchwise trace-nonincreasing hypotheses; it does not state branchwise composition, faithfulness, or the exact isometry/co-isometry iff."
+    },
+    {
+      "reference": "Credited branch-distance zero/maximum and purified-measurement hypothesis submissions on this track.",
+      "relationship": "Those cover branchDist of a state and hypothesis necessity for purifiedMeas; this submission is about the distinct pinned declaration Hybrid.ctrl and its operator algebra, a different statement."
+    },
+    {
+      "reference": "ePrint 2025/2166 square-root hybrid argument (Summit T1).",
+      "relationship": "Source of the two-branch controlled operator; the exact branch algebra here is formalised over the pinned VCVio declarations, not a restatement of the paper."
+    }
+  ],
+  "research_direction": "Summit T1 square-root hybrid: two-branch controlled operator algebra (ePrint 2025/2166).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on MuncleUscles/pq-theory: GitHub PR/issue search \"Hybrid.ctrl\", \"ctrlStep\", \"branchDist\", \"cellControlled\" all 0 hits; research-branch tree 1014 artifact paths has no ctrl/cell-controlled slug."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-hybrid-ctrl-branch-algebra-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Comp.Hybrid]: lean --trust=0 on the artifact source with the import prepended exits 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact branch algebra (composition, faithfulness, branchwise isometry/co-isometry classification) over the pinned Quantum.Hybrid.ctrl declaration, and verified it locally."
+  },
+  "limitations": "Finite types D, O, J; the classification is for a single controlled operator ctrl K0 K1, not for the summed Kraus family of ctrlStep."
+}
