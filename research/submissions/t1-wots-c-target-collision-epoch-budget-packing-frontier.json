@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: WOTS+C target-collision epoch-budget packing frontier - exact min p |E| transcript classification (formal)",
+  "claim": "For the pinned VCVio target-collision resistance game of an incomparable encoding (finish/rejected/used/witnesses/valid, DKKW25 Definition 15) with record cap p and epoch type E, folding finish over any encode-consistent query list yields a transcript s with s.length <= min p |E|, distinct epochs, every recorded success encode-consistent with its word in enc.code, and for every collision at most one witness record in s with valid enc pp s collision = true iff exactly one witness. The classification is exact: every transcript of length <= p with distinct epochs and encode-consistent successes is reached by folding finish over its own records, and when M is nonempty the bound min p |E| is attained already by failure records alone, since an exhausted query still consumes its epoch.",
+  "novelty": "First exact epoch-budget packing classification of the pinned target-collision transcript game. Pinned VCVio defines finish/rejected/used/witnesses/valid but proves no transcript invariant: no length cap min p |E|, no epoch distinctness, no witness uniqueness or valid-iff-one-witness, no reachability classification, and no attainment. This result couples the record cap p, the epoch budget |E|, and the valid/witnesses collision predicate into one exact frontier with both boundaries attained.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/IncomparableEncoding/TargetCollisionResistance.lean (finish/rejected/used/witnesses/valid/Record/Transcript, DKKW25 Definition 15)",
+      "relationship": "Pinned game definitions only; no invariant, packing bound, witness uniqueness, reachability, or attainment is proved upstream. This result supplies the exact classification over those definitions."
+    },
+    {
+      "reference": "pq-theory PR #3702 (closed, WOTS+C target-sum grinding exhaustion frontier, credited 475)",
+      "relationship": "Different quantity: target-sum rejection mass and grinding exhaustion for the encoding, not the target-collision transcript epoch budget, witness uniqueness, or valid predicate."
+    },
+    {
+      "reference": "pq-theory PR #2863/#3205 (closed, incomparable codeword frontier/domination counts)",
+      "relationship": "Codeword counting frontiers for the encoding itself; they do not analyse the finish-fold transcript, its epoch packing, or collision witnesses."
+    }
+  ],
+  "research_direction": "T1 WOTS+C unforgeability: exact epoch-budget packing frontier of the pinned target-collision transcript game (cap, epoch budget, validity).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened T1/T5 families against credited slugs (971), and open+merged+closed PR search on 2026-12-26/27; pinned target-collision game had definitions with no transcript invariant, leaving the exact min p |E| packing classification open."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-wots-c-target-collision-epoch-budget-packing-frontier.json",
+    "reproduce": "Assemble imports + source, run lean --trust=0 (exit 0); #print axioms gives propext, Classical.choice, Quot.sound only. Trivial probe 0/6 parts closed by basic tactics."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Candidate construction and formal proof."
+  },
+  "limitations": "The classification is over the pinned classical transcript game (finish fold), not a QROM/QRPM security bound; attainment needs Nonempty M, and successes must be encode-consistent, which is exactly the hypothesis the game records enforce."
+}
