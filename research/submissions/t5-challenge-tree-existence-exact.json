@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: coordinate-wise challenge trees exist iff k <= |S| - exact existence frontier for multi-round special soundness",
+  "claim": "Exact existence frontier for the pinned Wave 2 coordinate-wise special-soundness challenge trees (VCVio@27feb655, module ToMathlib.Combinatorics.ChallengeTree, CoordinateWise.IsChallengeTree and CoordinateWise.IsCoordSpecialSound: a level-mu tree of challenge vectors over ell coordinates with alphabet S, where under every realized prefix the available next challenges form a coordinate-wise k-special sound set of ell * (k - 1) + 1 vectors, the challenge projection of the Fenzi-Moghaddas-Nguyen multi-round extractor used in proximity/FRI-style soundness). Selected theorem Contribution.t5_challenge_tree_existence_exact, for nonempty finite coordinate and alphabet types, proves the exact dichotomy. (1) For every number of rounds mu, a level-mu challenge tree exists iff k <= |S| or mu = 0: the alphabet size is the exact threshold, so no extractor tree of any positive depth exists once the special-soundness parameter exceeds the alphabet, and at or below it trees of every depth exist. (2) Every level-mu tree has exactly (ell * (k - 1) + 1) ^ mu transcripts and satisfies mu = 0 or k <= |S|, so the pinned transcript count is only ever realized in the feasible regime. The threshold is sharp in both directions with no slack: k = |S| is attainable at every depth and k = |S| + 1 is impossible already at depth one.",
+  "novelty": "Searched fresh on 2026-12-25: GitHub search over pq-theory PR titles and bodies for IsChallengeTree, IsCoordSpecialSound, coordSpecialSound and coordinate-wise special sound all return zero hits; the local Wave 2 ledger slugs, bricks index and open/merged PR lists likewise have zero hits for challengetree, challenge-tree and coordspecialsound. The pinned modules define the tree and count its transcripts, and construct one-round special-sound sets from a centre and replacement values, but state no existence threshold. New here is the exact feasibility dichotomy: trees of positive depth exist iff k <= |S|, with the alphabet bound forced already by a single round's neighbour blocks and attained at every depth by grafting.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/ToMathlib/Combinatorics/ChallengeTree.lean",
+      "relationship": "Pinned CoordinateWise.IsChallengeTree definition and card_of_isChallengeTree transcript count (ell * (k - 1) + 1) ^ mu. That counts transcripts of a tree assumed to exist; here existence itself is classified exactly, possible at positive depth iff k <= |S|, and every realized tree is shown to lie in that regime."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/ToMathlib/Combinatorics/CoordinateWise.lean",
+      "relationship": "Pinned CoordinateWise.IsCoordSpecialSound, coordFamily construction and le_card_of_hasCoordNeighbours lower bound. That builds special-sound sets from chosen replacement values but gives no alphabet threshold; here the neighbour values at one coordinate force k <= |S|, and the construction is iterated to trees of every depth exactly up to that bound."
+    }
+  ],
+  "research_direction": "Summit T5 proximity soundness: exact alphabet threshold for coordinate-wise special-soundness challenge trees",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/ToMathlib/Combinatorics/ChallengeTree.lean",
+        "title": "VCVio ToMathlib.Combinatorics.ChallengeTree pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned CoordinateWise.IsChallengeTree recursive definition and transcript count; the root theorem imports this module and classifies exactly when such trees exist.",
+        "priority_evidence": "Pinned commit 27feb655 in the pq-theory Policy v7 Wave 2 stack, read on 2026-12-25."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/ToMathlib/Combinatorics/CoordinateWise.lean",
+        "title": "VCVio ToMathlib.Combinatorics.CoordinateWise pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned CoordinateWise.IsCoordSpecialSound and coordFamily construction used for the attainability direction.",
+        "priority_evidence": "Pinned commit 27feb655 in the pq-theory Policy v7 Wave 2 stack, read on 2026-12-25."
+      }
+    ],
+    "discovery_basis": "Fresh dedup on 2026-12-25: GitHub search over pq-theory PR titles and bodies (IsChallengeTree, IsCoordSpecialSound, coordSpecialSound, coordinate-wise special sound all 0 hits; generic challenge-tree hits are unrelated R1CS/Merkle/curve results), local Wave 2 ledger slugs, bricks index and open/merged PR lists (challengetree/challenge-tree/coordspecialsound 0 hits). Rejected directions this round, all occupied or dead: line-agreement exceptional-set exact minimum (pinned object unoccupied but grind closes 3 of 4 leaves, triviality-dead), leftover-hash collision-to-guessing equality (#2476), sample-incidence list-bound sharpness (#2887/#2965), pairwise Johnson exact frontier (#2439), affine-zeros dichotomy already claimed as the current pq slot."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-challenge-tree-existence-exact.json",
+    "reproduce": "pnp check research/submissions/t5-challenge-tree-existence-exact.json --lean with the track-pinned tools (Policy v7 Wave 2, pq protocol 6e34c177). Selected theorem Contribution.t5_challenge_tree_existence_exact, imports [VCVio.CryptoFoundations.CoordinateFork], which publicly imports ToMathlib.Combinatorics.ChallengeTree. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned CoordinateWise and ChallengeTree modules built from pinned source over Mathlib fc4f59e5; axioms propext, Classical.choice and Quot.sound only; assembled form (imports + namespace + source, source import lines 0) also exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after fresh three-gate dedup, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: challenge-projection trees over nonempty finite coordinate and alphabet types only; exact existence threshold and realized transcript count. No prover-message consistency, acceptance, extraction algorithm, running-time or soundness-error bound is claimed."
+}
