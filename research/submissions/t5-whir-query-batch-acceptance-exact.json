@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 WHIR query-phase acceptance exact: sampled linear claims batched accept with probability (g/N)^s+(1-(g/N)^s)/q with 1/q floor",
+  "claim": "A WHIR verifier that samples s query positions and batches the resulting linear claims into Whir.LinearClaim.combine accepts a candidate whose claims hold at g of N positions with probability exactly (g/N)^s + (1-(g/N)^s)/q under independent batching coefficients, so the query-phase soundness charge a WHIR stage lemma consumes is the sampler miss term plus an exact 1/q batching-cancellation floor that no query count can go below, which is the input to choosing s for a target level. Contribution.result proves this composed acceptance law in Lean 4.36.0 against the pinned ArkLib@08dd9464 declarations Whir.PositionSampler.iid, Whir.PositionSampler.missCount, Whir.LinearClaim.combine and Whir.BatchSchedule: (1) for any zero-evading schedule with reachable sampled errors, accepting (position tuple, seed) pairs number at most missCount*|C| + (N^s-missCount)*evasionBound; (2) independent coefficients accept on exactly g^s*q^s + (N^s-g^s)*q^(s-1) of the N^s*q^s pairs; (3) the acceptance probability is exactly (g/N)^s + (1-(g/N)^s)/q, at least 1/q and at most (g/N)^s + 1/q when some claim is false. The proof sums over sampled tuples: all-agreeing tuples accept under every coefficient, every other tuple carries a false claim whose error vector vanishes on exactly q^(s-1) independent coefficient vectors. Zero custom definitions occur in the root statement.",
+  "novelty": "New composed acceptance law for the WHIR query phase connecting three pinned interfaces that upstream leaves unconnected. ArkLib@08dd9464 bounds the iid position sampler's miss fraction by (g/N)^s in Whir/PositionSampler.lean (whose header notes that batching the resulting claims bounds error cancellation), bounds each batching schedule's zero-evasion count in Whir/BatchSchedule.lean, and proves the combined claim's error is the combination of errors in Whir/Claim.lean; none of them states the acceptance probability of sampling positions and then batching the sampled claims, the quantity a WHIR stage lemma charges and the input to choosing the query count. Ours proves it exactly: (g/N)^s + (1-(g/N)^s)/q for independent coefficients, with the 1/q batching floor, and the general zero-evading schedule composition bound in terms of the pinned missCount. Nearest credited work bounds a fixed false batch's acceptance without sampling, and the optimal sampler miss floor without batching; neither composes the two steps or gives the composed law. Collision check 2026-12-27: 997 credited research-branch submission slugs scanned (no query-batch acceptance slug; nearest t5-whir-linear-claim-batch-acceptance-exact and t5-whir-sampler-miss-floor-exact-frontier read in the original); GitHub search over open and closed PRs for PositionSampler, LinearClaim.combine, missCount and sampler batching returned no competing exact acceptance statement (closed unmerged #3388, a sampler hierarchy with joint upper bounds, is disclosed in prior_art). Milestones assessed first: the 13 pq-theory milestones are research-grade and contested (foldingMcaError 19 PRs), so a non-milestone exact consequence quantity was chosen. The root statement has zero custom definitions, anchored to Whir.PositionSampler.iid/missCount, Whir.LinearClaim.combine and Whir.BatchSchedule.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/Whir/PositionSampler.lean (Whir.PositionSampler, missCount, iid, iid_miss_le)",
+      "relationship": "Pinned sampler interface: miss fraction at most (g/N)^s for iid/dedup/subset samplers, with a header note that batching resulting claims bounds error cancellation. It states no acceptance probability for the composed sample-and-batch step. Ours proves that composed law exactly, in terms of missCount."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/Whir/BatchSchedule.lean (Whir.BatchSchedule, IsZeroEvading, power, evasionBound)",
+      "relationship": "Pinned schedule interface: per-schedule zero-evasion counts for a fixed error vector. It never samples positions or composes with a sampler. Ours composes any zero-evading schedule with iid sampling and gives the exact independent-coefficient count."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/Whir/Claim.lean (Whir.LinearClaim, LinearClaim.combine, LinearClaim.error_combine)",
+      "relationship": "Pinned claim interface: combined error is the combination of errors. It states no acceptance count over sampled positions. Ours counts accepting (tuple, coefficient) pairs for sampled claims under combine."
+    },
+    {
+      "reference": "pq-theory credited t5-whir-linear-claim-batch-acceptance-exact",
+      "relationship": "False batch of t fixed claims accepted with probability at most evasionProbBound, exactly 1/q for independent coefficients, power bound attained, repetition counts exact. No position sampling: the batch is fixed before coefficients are drawn. Ours samples the claims themselves, giving the (g/N)^s miss term, the composed exact probability with its floor."
+    },
+    {
+      "reference": "pq-theory credited t5-whir-sampler-miss-floor-exact-frontier",
+      "relationship": "Optimal sampler miss floor choose(g,s)/choose(n,s) for arbitrary samplers, subset sampler sharp. Miss probability only; no batching of sampled claims and no acceptance law. Ours is the acceptance probability after batching, where a hit false claim still cancels with probability exactly 1/q."
+    },
+    {
+      "reference": "pq-theory closed unmerged #3388 (WHIR openings with one sampler charge per OOD reply)",
+      "relationship": "Sampler hierarchy comparison, OOD collision certificates and joint product-space opening upper bounds combining Johnson list ceilings, sampling and repeated batching; closed without a merit verdict. It gives upper bounds for an opening round, not the exact acceptance count/probability or 1/q floor for sampled linear claims under LinearClaim.combine proved here."
+    },
+    {
+      "reference": "pq-theory credited t5-rs-ood-disambiguation-end-to-end-iopp-soundness",
+      "relationship": "OOD list disambiguation and end-to-end RS-IOPP soundness up to Johnson, with bad-tuple counts choose(|L|,2)*(k-1)^s for polynomial lists. Different observable (list collision over OOD tuples) and no sampled linear-claim batching acceptance formula. Ours is exact for a single candidate's sampled claims."
+    },
+    {
+      "reference": "ACFY24 WHIR (cited in pinned ArkLib PositionSampler/BatchSchedule) and Setty Spartan independent coefficients",
+      "relationship": "Paper-level query sampling and claim batching with their soundness errors. The papers do not formalize the exact finite-field composed acceptance count or the 1/q floor proved here against the pinned Lean declarations."
+    }
+  ],
+  "research_direction": "Summit T5: WHIR query-phase sampled-claim batching acceptance over pinned ArkLib PositionSampler/Claim/BatchSchedule",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check 2026-12-27 over 997 credited research-branch slugs, open and closed PR search (PositionSampler 2, LinearClaim.combine 0, missCount 0, sampler batching 3 incl. closed unmerged #3388 read in the original), nearest credited neighbours read in the original. Gap source: pinned Whir/PositionSampler.lean header notes batching sampled claims bounds cancellation, but no upstream or credited statement gives the composed acceptance probability. Milestones assessed first: 13 research-grade, foldingMcaError 19 PRs and subspace-design curve MCA 18 PRs contested, so a non-milestone exact consequence quantity with a named downstream consumer (WHIR stage query-phase charge and query-count choice) was chosen."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-query-batch-acceptance-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-whir-query-batch-acceptance-exact.json with the pinned pq-theory config and protocol tools; the bundle imports ArkLib.ProofSystem.Whir.Claim, ArkLib.ProofSystem.Whir.BatchSchedule and ArkLib.ProofSystem.Whir.PositionSampler plus narrow Mathlib modules, theorem Contribution.result, Lean 4.36.0, axioms propext/Classical.choice/Quot.sound. Local verification used a verbatim-shaped stub of the pinned declarations with the pinned Mathlib; the real pinned imports are checked by hosted Lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD6783d378d60228Bc3f7BcBAa0F52E1867754eC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the missing composed acceptance law between pinned Whir.PositionSampler.iid, Whir.LinearClaim.combine and Whir.BatchSchedule, proved the general zero-evading composition bound in terms of missCount, the exact independent-coefficient accepting pair count and probability (g/N)^s+(1-(g/N)^s)/q with its 1/q floor, with zero custom definitions in the root statement, collision-checked against credited, open and closed work."
+  },
+  "limitations": "Single candidate with a fixed message and per-position linear claims, iid sampling with repeats and uniform batching coefficients/seeds; it does not reprove correlated agreement of the folded word, MCA bounds of a folding round, OOD disambiguation over a candidate list, or multiround WHIR soundness. The general schedule bound needs reachable sampled error vectors; the exact probability needs at least one false claim and s >= 1."
+}
