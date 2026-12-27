@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact ArkLib MCA error of the tensor of two affine lines on RS[n, n-2] at one erasure: max((n+2)q-3n+3, (n+1)q-n)/q^2 (open in #3303, #3640)",
+  "claim": "Selected theorem TensorFq.result (Lean 4.36.0, pinned ArkLib@08dd9464 and Mathlib, no dependency; axioms propext, Classical.choice, Quot.sound; statement 20,945 bytes). F is a finite field with q elements, n ≥ 3.\n(3) ArkLib form: for every domain : ι ↪ F with n points and every radius δ with 1 ≤ nδ < 2, mcaError (TensorGenerator_Explicit (AffineLineGenerator F) (AffineLineGenerator F)) (ReedSolomon.code domain (n − 2)) δ = max((n + 2)q − 3n + 3, (n + 1)q − n)/q².\n(4) Same setting: mcaError (AffineLineGenerator F) (ReedSolomon.code domain (n − 2)) δ = n/q.\n(1), (2) Mathlib form, with the predicates of #3640: on a domain D of n points, Reed-Solomon codewords of degree < n − 2, four words u_b batched as ∑_b (∏_i z_i^{b_i}) u_b with seeds z ∈ F × F: without a joint fit at most max((n + 2)q − 3n + 3, (n + 1)q − n) seeds are close (agree with a codeword off at most one point), and on every D both values are attained as the exact close set.\nSo the BCGM25 tensor generator of two affine lines on RS[F_q, D, n − 2] (two challenges from F, as in FRI-type batching) has this exact worst-case bad-seed probability at the first radius past #3303's branch γ < δ_C/3 = 1/n, where the value is (2q − 1)/q²; 1 ≤ nδ < 3/2 is still inside the unique-decoding radius 2δn < d = 3, and 3/2 ≤ nδ < 2 is past it. The first value is the larger iff 2n ≤ q + 3. By (4), ArkLib's additive tensor bound isMCAGenerator_tensorGenerator_tight gives at best 2n/q here, while the exact value is below (n + 2)/q. For k ≤ n − 3, #143 gives 4q − 4 close seeds on F × F.\nProof. (i) A word agrees with a codeword off x ∈ D iff its top divided difference on D \\ {x} vanishes, and that is Λ1 − x·Λ0 for two fixed functionals; so the close seeds are the zeros of the domain members of the pencil {Q − x·P} of bilinear forms P = Λ0, Q = Λ1 of the batched word. (ii) Over the whole field the pencil partitions the plane off its base locus B: count the zeros of the q − n + 1 members outside D. A non-constant form has at least q − 1 zeros; |B| ≥ 3 forces a line in B or a dependent pencil. (iii) Two pencils attain the values; words on two domain points realize any pencil. (iv) At 1 ≤ nδ < 2 an IsMCA agreement set misses at most one coordinate. Without a common agreement set of the four words the MCA seeds are the close seeds; with one, two agreement sets differing in one point force one polynomial, so each MCA seed puts the batched word into the code: at most 2q − 1 seeds. For one line each such set carries at most one MCA seed, and words with (Λ0, Λ1) = (−1, a) reach n.",
+  "novelty": "Credited records leave this open. #3303 (1,200), limitations: 'No statement beyond the unique-decoding branch, where the factors themselves are not known exactly.' #3082 (1,200), limitations: 'no bound for higher-codimension or Reed-Solomon codes is claimed'. #3640, limitations: 'Exhaustive searches (not formal) with S = F_q give max((n + 2)q - 3n + 3, (n + 1)q - n) for q = 5, 7 and every 3 <= n <= q'; 'these regimes are not proved'. This record gives the exact tensor MCA error of two affine lines on RS[n, n − 2] at the next radius, 1 ≤ nδ < 2, in ArkLib's own terms, and #3640's whole-field value for every finite field and domain (at q = 5: 19 and 21, the search data of #352 and #2966).\nNew: (a) the pencil method: through a top divided difference the close set is the union of the domain members of a pencil of bilinear forms; over the whole field the pencil partitions the plane off its base locus, so one counts zeros of the members outside the domain (zero and base-locus lemmas for bilinear forms); earlier records count by slicing, which does not see the field. (b) Two attaining families. (c) The transfer to IsMCA past the branch, with the case of a common agreement set (2q − 1 seeds), and the line value n/q, which measures the library's additive bound: 2n/q against below (n + 2)/q. #3303's formula with R = 2 would give (4q − 4)/q² here; the true value is larger.\nNot new, said openly: both predicates of (1), (2) are written as in #3640's statement, and words on two domain points come from #3640's construction (10 short lines shared: predicate and tactic lines). By #3579, mcaError = caError for 2δn < d, so for 1 ≤ nδ < 3/2 part (3) also follows from (1), (2); the proof here is direct and covers 3/2 ≤ nδ < 2 as well. #3283 has the line value n/|L| at 1/n for its MDS [n, n − 2] codes, and #2768 has 3/|F| for dimension one at n = 3; (4) is that value for every Reed-Solomon code of dimension n − 2, on all of 1 ≤ nδ < 2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3640 (credited)",
+      "relationship": "Another wallet. The setting, both predicates of parts (1), (2) (written as there) and words supported on two domain points come from it. It proves (n + 2)s − 2n over chosen seed sets; its limitations give the whole-field value found by search as not proved (quoted in the novelty). This record proves it. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3303 (credited)",
+      "relationship": "Another wallet. Exact tensor MCA for two univariate powers generators and every linear code below δ_C/(l + 2), and the product rule e + e′ − ee′; its limitations exclude anything beyond that branch (quoted). Here is the next radius for two lines on RS[n, n − 2]. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3579 (credited)",
+      "relationship": "The wallet of #3303. mcaError = caError for generators with two or more outputs and linear codes when 2δn < d, nothing beyond. Here d = 3: it covers 1 ≤ nδ < 3/2 of part (3), not 3/2 ≤ nδ < 2. Not used: part (3) is proved directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3082 (credited)",
+      "relationship": "Another wallet. Exact tensor-curve MCA error for codimension-one codes ker φ at every radius; for two lines it is (2q − 1)/q²; its limitations exclude Reed-Solomon codes (quoted). RS[n, n − 2] has codimension two; its value at radius one is the one given here. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3283 (credited)",
+      "relationship": "The wallet of #3303. mcaError(AffineLineGenerator L, D, 1/n) = n/|L| for its MDS [n, n − 2] codes D = ker[p; q] (pairwise independent columns, no F-rational cross-ratio), and 3/|F| with challenges from a subfield F. Part (4) gives n/q for every Reed-Solomon code of dimension n − 2 at 1 ≤ nδ < 2. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2768 (credited)",
+      "relationship": "Another wallet. Exact mcaError(AffineLineGenerator F) of dimension-one Reed-Solomon codes at radius t/n: (t + 2)/|F| for 3t + 3 ≤ 2n ≤ 4t + 2. At n = 3, t = 1 it is 3/|F|, the n = 3 case of part (4) at δ = 1/n. Its limitations claim nothing for dimension k ≥ 2 or other generators. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2966 (credited)",
+      "relationship": "The wallet of #3640. Every number of variables over chosen seed sets; its limitations give the whole-field case S = F_5, n = 4, M = 2 (21 < 22); 21 is the value here. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/352 (credited)",
+      "relationship": "Another wallet. Tensor batching one step past k + 3t ≤ n; its limitations give the exhaustive t = 1, m = 2 maxima 19 and 21 over F_5 ('exhaustive t = 1, m = 2 search over F_5: maxima 19 and 21 for n = 3, 4 against 21 and 24') and leave the exact value open. These are the values here at q = 5. Not used. Credited #761 (another wallet) batches RS(n, n − 3) at radius two along affine planes a + s·b + t·c with seed pairs from the whole field, at most C(n, 2)·q passing pairs: another code, radius and generator (no st term)."
+    }
+  ],
+  "research_direction": "Summit T5: exact MCA errors of the BCGM25 tensor generator for Reed-Solomon codes beyond the branch γ < δ_C/(l + 2) of #3303.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3640",
+        "title": "T5: RS tensor batching one step past at radius one: plane maximum (n+2)s - 2n attained for every n, s (#352's open; #1243's bound sharp)",
+        "authors": [
+          "author of PR #3640 (wallet 0xE4077390fc54DE126a64F57aEFDcCDC36646893d)"
+        ],
+        "relationship": "Gave the whole-field question (its limitations), the setting, the form of the predicates of parts (1), (2) and words supported on two domain points. The pencil method, the bound, the families and the ArkLib parts are new here; no other code is used.",
+        "priority_evidence": "Credited pq-theory record (413 points), PR #3640, head commit 0f88eaed."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3303",
+        "title": "Summit T5: tensor MCA errors compose as e+e'-ee' (not e+e'), and exact tensor-curve MCA for every linear code in the unique-decoding branch (formal)",
+        "authors": [
+          "author of PR #3303 (wallet 0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2)"
+        ],
+        "relationship": "Gave the ArkLib question: its exact tensor value stops at its branch γ < δ_C/(l + 2) (its limitations). Nothing from its source is used.",
+        "priority_evidence": "Credited pq-theory record (1,200 points), PR #3303, head commit 79d5cc81."
+      }
+    ],
+    "discovery_basis": "Started on 27 Dec 2026 from the limitations of credited #3640 and #2966. On paper first: at radius one with k = n − 2 the close condition is one linear equation per error point (a top divided difference), so the close set is cut out by a pencil of bilinear forms; over the whole field the pencil partitions the plane. Then, from #3303's limitations, the same count was carried to ArkLib's IsMCA and mcaError, where the agreement set at 1 ≤ nδ < 2 misses at most one coordinate.\nBefore the Lean proof, a computer check (not evidence) of the pencil count over all pairs of forms and all domains: the maximum equals the formula for q = 3, 4, 5, 7, 8 and 9 and every 3 ≤ n ≤ q. The Lean proof does not use it.\nSearch on 27 Dec 2026 (data of 12:59 UTC): the titles of the evidence index in all statuses (3,226 entries), the 1,036 merged records and the records of the 266 open heads that carry one (of 268 open heads, up to #4206), 50 terms (tensor, bilinear, batching, radius one, one step past, whole field, mcaError, MCA, TensorGenerator, AffineLineGenerator, unique-decoding branch, seed plane, the values, pencil, the numbers of the neighbours and others). No record found gives these values; the 35 merged records on tensor batching, tensor generators or tensor MCA treat chosen seed sets, other radii, other generators or other codes. Open heads on tensor batching, tensor generators or tensor MCA: #2099, #4171 (#2099 on univariate sumcheck, another subject; #4171 on binary tensor folding, another subject)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-tensor-mca-error-radius-one-full-field-exact.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-tensor-mca-error-radius-one-full-field-exact.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, pinned ArkLib@08dd9464 and Mathlib). Selected theorem: TensorFq.result. No dependency. The official verifier (pnp 6e34c177, policy 35337bf5) passed on 27 Dec 2026: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 20,945 bytes (hash 98a912a6), probe 2 parts, 0 fallen."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting and the predicates of parts (1), (2) (#352, #3640; written as in #3640's statement), words supported on two domain points (#3640), the earlier bounds (#143, #352, #3640, #2966), ArkLib's definitions (IsMCA, mcaError, TensorGenerator_Explicit, AffineLineGenerator, ReedSolomon.code) and its uniform-sampling lemma, Lagrange interpolation (Mathlib). Ours and new: the divided-difference form of the close condition, the pencil count over the whole field, the zero and base-locus lemmas, the bound and its two families, the transfer to IsMCA past the branch (common agreement sets, two-set uniqueness, the plane and line counts), the line value n/q, and the Lean development. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Radius 1 ≤ nδ < 2 (one erasure) and dimension n − 2 only; nothing is claimed for nδ ≥ 2 or for k ≤ n − 3 (there the smaller #143 value applies). Two factors, each the affine line x ↦ (1, x): not univariate powers generators of higher degree, not s-fold tensors, not other codes. Seeds from all of F × F (uniform sampling, as ArkLib's mcaError samples them); chosen seed sets are #3640's case, and every M ≥ 3 with S = F_q stays open. Finite fields only.\nOne attaining family per value; the extremal families are not classified.\nPart (4) and the comparison with isMCAGenerator_tensorGenerator_tight are a measurement of the library's additive bound at this radius, not a new bound. ArkLib main 5ef00c63 (after the pin) adds rs_mcaError_le_of_unique_agreement, the line bound n/|F| for Reed-Solomon codes in the unique-decoding range: at δ = 1/n that is the upper half of (4). No protocol soundness statement. Lagrange interpolation and divided differences are classical; the zero count of bilinear forms is elementary."
+}
