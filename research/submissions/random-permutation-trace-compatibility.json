@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89"
+  },
+  "claim": "Contribution.random_permutation_trace_compatibility_exact_frontier proves the exact compatibility frontier for a recorded trace of the pinned VCVio random permutation (OracleComp.PermutationConditioning.Extensions / uniformExtensions / answer), the permutation oracle underlying the T2 Keccak sponge/duplex distinguisher ladder. Four exact parts: (1) A trace has a permutation extension iff it is a partial bijection: recorded edges agree on inputs iff they agree on outputs. (2) Programming one more edge (x, y), fresh or already recorded, is possible iff the old trace is compatible and every recorded edge meets (x, y) on the input side iff it meets it on the output side. (3) A fresh query to a uniform extension answers each unused output with probability exactly the inverse number of unused outputs. (4) Two recorded transcripts merge into a compatible trace iff each is compatible and no edge of one conflicts with an edge of the other. This is the exact recorded-transcript frontier that sponge absorption/squeeze simulation and distinguisher analyses on the T2 ladder presuppose.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/random-permutation-trace-compatibility.json",
+    "kind": "formal",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/random-permutation-trace-compatibility.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Classical random-permutation trace layer only, over the pinned VCVio PermutationConditioning model: no Keccak-f round, differential-trail weight, quantum query or distinguisher-advantage claim. It proves the exact trace compatibility, one-edge programming, fresh-answer uniformity and transcript-merge frontier that T2 sponge analyses presuppose.",
+  "novelty": "Checked 2026-12-27: local contrib-pq-theory/research (309 records) has no random-permutation trace-compatibility record and the slug is absent; the only record importing VCVio.OracleComp.Constructions.RandomPermutation.Conditioning is t14-qrpm-trace-commutator-merkle (Merkle extraction), which does not classify trace compatibility. GitHub search (open+closed) in MuncleUscles/pq-theory: PermutationConditioning 0, slug 0, uniformExtensions only in closed QRPM conditioned-avoidance submissions (#3585/#3694). None proves extension iff partial bijection, the one-edge programming iff for arbitrary (not just fresh) edges, fresh-answer probability exactly inverse unused outputs, or the two-transcript merge iff.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t14-qrpm-trace-commutator-merkle.json",
+      "relationship": "Recorded-prefix Merkle extraction against a bidirectional quantum permutation adversary, using the same Conditioning module; here the exact trace-compatibility, programming, fresh-answer and transcript-merge frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-adaptive-prefix-transcript-law.json",
+      "relationship": "Exact transcript law for adaptive prefix-tree sponge queries; here compatibility of a recorded permutation trace and merging two transcripts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/one-round-sponge-uniform-inverse-minimax.json",
+      "relationship": "Exact one-round quantum sponge simulation with a uniform bidirectional primitive; here the classical random-permutation trace frontier under the sponge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-capacity-birthday-distinguisher.json",
+      "relationship": "T2.5 sponge capacity birthday distinguisher; here exact fresh-answer uniformity and trace compatibility, no distinguisher advantage."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "A permutation extension forces recorded edges to agree on inputs iff they agree on outputs; conversely program edges one by one, swapping the current image of the new input with the new output, which disturbs no non-conflicting recorded edge. The same swap gives the one-edge programming frontier for arbitrary edges. All fresh-answer fibers have equal positive size, so each unused output has probability inverse to their number. Merging two transcripts splits compatibility into the two parts plus cross conflicts.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Record present in local contrib-pq-theory/research/submissions, checked 2026-12-27.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t14-qrpm-trace-commutator-merkle.json",
+        "relationship": "Same pinned Conditioning module in a Merkle extraction bound; here its exact trace-compatibility frontier.",
+        "title": "T1.4: Adaptive recorded-prefix Merkle extraction and binding against a bidirectional quantum permutation adversary"
+      },
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Record present in local contrib-pq-theory/research/submissions, checked 2026-12-27.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-adaptive-prefix-transcript-law.json",
+        "relationship": "Sponge transcript law background; here recorded permutation-trace compatibility and merge.",
+        "title": "Summit T2.5: exact transcript law and optimal test for adaptive prefix-tree sponge queries with merging hidden states"
+      }
+    ]
+  },
+  "research_direction": "T2 sponge permutation oracle: exact recorded-trace compatibility and programming frontier",
+  "schema_version": 3,
+  "title": "Summit T2: exact random-permutation trace compatibility frontier - extension iff partial bijection, fresh answer uniform (formal)"
+}
