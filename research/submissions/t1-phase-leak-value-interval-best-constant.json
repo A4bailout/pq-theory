@@ -1,0 +1,33 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: phase-leak bound values classified, best constant 6 beta (formal)",
+  "claim": "Contribution.result: for beta>0, a0>0, a1>0, d>=0, with C=max(beta*(1/a0+4/a1+1/(a1+d)),6*beta/a1), a rate lam satisfies the pinned Quantum.PhaseLeakBound lam a0 a1 d beta iff C<=lam, classifying ALL admissible rates; the set of values C*(a0*x+a1*y+d*z) over all mass profiles x>=0, 0<=z<=y, x+y=1 equals exactly [C*min a0 a1, C*max a0 (a1+d)]; and the priced worst case C*max a0 (a1+d) is at most 6*beta iff a0=a1 and d=0, so 6*beta is the exact best constant multiple of the squared norm over all weights and optimal weights are unique.",
+  "novelty": "Credited pq-theory #3332 limitation quoted exact: \"The optimality is over rates for fixed weights a0, a1, d; the weights themselves are not optimized, so no single best constant multiple of the squared norm follows.\" Question-type change: least rate for fixed weights becomes classification of ALL admissible Quantum.PhaseLeakBound rates, ALL attained bound values over ALL mass profiles and ALL weights, exact interval both endpoints attained, and ALL optimal weight triples at the priced constant 6*beta inside the root. Nearest credited #3332; centre #3723 and off-ladder #3518 merit-0 families avoided. Fresh corpus scan pq-theory 2026-12-27 incomplete=false: \"phase leak\" weights interval total0, PhaseLeakBound total1 (credited #3332 only), \"best constant\" phase total2 (#3501, #2145, different objects); no open rival.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3332",
+      "relationship": "Credited three-coefficient phase-leak least rate for fixed weights; limitation quoted exact in novelty. This classifies all attained values, all optimal weights, and prices the best constant 6*beta."
+    }
+  ],
+  "research_direction": "Summit T1 compressed-oracle phase-leak rate: exact value interval and best constant over all weights and mass profiles.",
+  "provenance": {
+    "mode": "integration",
+    "discovery_basis": "Anchor written before building from credited #3332 limitation. Root repaired 2026-12-27 to classify all Quantum.PhaseLeakBound rates in the statement itself. Measured: canonical pp.all root about 12295 bytes, reachable local definitions 0, evidence modelled about 26295, triviality pred 0/3, compile exit 0 unwrapped and checker-wrapped against a minimal PhaseLeakBound stub (no transitive tactic reliance), axioms propext/Classical.choice/Quot.sound, imports 5, duplicate search totals 0/1/2 incomplete=false, only relevant hit credited #3332 closed."
+  },
+  "discovery_basis": "Anchor written before building from credited #3332 limitation. Root repaired 2026-12-27 to classify all Quantum.PhaseLeakBound rates in the statement itself. Measured: canonical pp.all root about 12295 bytes, reachable local definitions 0, evidence modelled about 26295, triviality pred 0/3, compile exit 0 unwrapped and checker-wrapped against a minimal PhaseLeakBound stub (no transitive tactic reliance), axioms propext/Classical.choice/Quot.sound, imports 5, duplicate search totals 0/1/2 incomplete=false, only relevant hit credited #3332 closed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-phase-leak-value-interval-best-constant.json",
+    "reproduce": "pnp check research/submissions/t1-phase-leak-value-interval-best-constant.json --lean (no dependencies; Contribution.result)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, proof and record produced by an AI agent for the wallet holder, who directed the submission. No dependencies.",
+    "agent": "AI agent for the wallet holder"
+  },
+  "limitations": "Root states the pinned Quantum.PhaseLeakBound rate condition and the baseline #3332 weighted norm with mass profiles x empty-sector, y occupied, z unflipped, 0<=z<=y, x+y=1; no commutator bound or program-level event bound is reproved. Optimality is worst-case over all mass profiles for this exact bound."
+}
