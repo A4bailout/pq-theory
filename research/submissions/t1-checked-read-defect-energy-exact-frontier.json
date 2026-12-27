@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: checked-read defect energy exact frontier - transition-weighted label separation (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.checkedReadDefect and Quantum.selectedCheckedReadProjector (VCVio.Quantum.Oracle.Compressed.CheckedReadBound, the checked-read instrument of Summit T1 compressed-oracle QROM, ePrint 2025/2166), for a database labelling pi, label unitaries U and a retained outcome a. Contribution.t1_checked_read_defect_energy_exact_frontier proves the exact defect cost with no slack: the Frobenius energy (defect * defect^H).trace of the checked-read defect equals the sum over address/database pairs (i,j) of the squared checked-projector transition weight normSq (selectedCheckedReadProjector a i j) times the Frobenius energy of the label separation U (pi j.2) - U (pi i.2); and the defect vanishes exactly when U does not distinguish the labels of any two databases linked by a nonzero checked-read transition for outcome a. Upstream bounds the summed outcome defect traces by 24 times the instability (sum_trace_checkedReadDefect_le); this identity shows that bound only ever pays for label distinctions across the checked-read support, weighted exactly by transition weight times label separation, and that distinctions outside the support cost nothing. This is the exact per-outcome defect accounting consumed by the checked-read hybrid/instability arguments on the T1 ladder.",
+  "novelty": "New structural axis: exact per-outcome defect energy of the checked-read instrument. Upstream proves the entry formula checkedReadDefect_apply and the summed trace bound 24I, but not the exact Frobenius-energy decomposition into checked-projector transition weights times label-separation energies, nor the exact vanishing classification. The obstruction is sharp: every label distinction across a nonzero checked-read transition contributes its exact weighted energy, so no refinement of the instability accounting can avoid paying for those distinctions, while distinctions outside the support are free.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.checkedReadDefect, Quantum.selectedCheckedReadProjector, Quantum.checkedReadDefect_apply, Quantum.sum_trace_checkedReadDefect_le (Oracle/Compressed/CheckedReadBound module).",
+      "relationship": "Upstream proves the defect entry formula and the 24I summed-trace bound; it does not state the exact energy decomposition or vanishing classification proved here."
+    },
+    {
+      "reference": "ePrint 2025/2166 checked-read / compressed-oracle instability arguments (Summit T1).",
+      "relationship": "Source of the checked instrument and instability accounting; the exact energy identity here is formalised over the pinned VCVio declarations, not a restatement of the paper."
+    }
+  ],
+  "research_direction": "Summit T1 compressed-oracle QROM: exact checked-read defect accounting for the instability/hybrid arguments (ePrint 2025/2166).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on MuncleUscles/pq-theory: research-branch tree 1936 entries (checked-read-defect/defect-energy slug hits 0); GitHub PR/issue search checkedReadDefect (0), selectedCheckedReadProjector (0), \"checked-read defect\" (0), \"defect energy\" (1 closed recording-defect card on a different pinned object, not the checked-read defect)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-checked-read-defect-energy-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.CheckedReadBound]: timeout 180 lake env lean --trust=0 on the artifact source with the import prepended exits 0 with no warnings, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact checked-read defect energy decomposition and vanishing classification over the pinned Quantum.checkedReadDefect/selectedCheckedReadProjector declarations, and verified it locally."
+  },
+  "limitations": "Finite address/answer/auxiliary registers, as in the compressed-oracle applications. The identity is the exact per-outcome defect energy; it does not by itself improve the constant 24 in the summed instability bound or prove an unforgeability bound."
+}
