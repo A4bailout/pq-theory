@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 label-controlled commutator pinching bound exact constant frontier: the Lemma 5.10 bound with constant c holds for all labellings iff 2 <= c",
+  "claim": "Exact constant frontier of the label-controlled commutator bound in the pinned QuantumFoundations library (QuantumFoundations.MatrixMap.Pinching, QuantumFoundations@5ecbeec2), the abstract form of Chiesa-Di-Hu-Zheng Lemma 5.10. For a real constant c, the bound: the operator norm of the commutator of a label-controlled unitary (block unitaries preserving each label block and commuting with A) with A is at most c times the pinching distance norm of A, for all finite registers, label types, labellings, block unitaries and A, holds if and only if 2 <= c. The constant two in the upstream Lemma 5.10 estimate is therefore exactly optimal.",
+  "novelty": "Upstream QuantumFoundations.MatrixMap.Pinching proves only the one-directional estimate Matrix.l2_opNorm_commutator_labelControlled_le with implicit constant two: a label-controlled unitary built from block-preserving unitaries commuting with A has commutator norm at most twice the pinching distance of A. This result proves that two is the exact frontier of that estimate: every constant c for which the bound holds universally over all finite registers, labels, labellings, block unitaries and operators satisfies 2 <= c, attained already on a two-dimensional register with the identity labelling, block unitaries 1 and -1 (label-controlled operator diag(-1,1)) and the swap operator A, whose pinching is zero, pinching distance exactly one, and commutator norm at least two (it maps e_false to 2 e_true); and every c >= 2 works by the upstream estimate. This is the hybrid label-controlled replacement weight of the T1 compressed-oracle ladder (Lemma 5.10), so its exact constant is what downstream hybrid budgets can and cannot assume. GitHub search l2_opNorm_commutator_labelControlled, labelControlled and Lemma 5.10 pinching return no pq-theory PR on this quantity; no credited artifact or brick states this exact constant frontier.",
+  "prior_art": [
+    {
+      "reference": "Upstream QuantumFoundations.MatrixMap.Pinching (pinned 5ecbeec2): Matrix.l2_opNorm_commutator_labelControlled_le, Matrix.labelControlled, Matrix.pinch",
+      "relationship": "Upstream proves only the upper bound with implicit constant two for the label-controlled commutator versus pinching distance (abstract Lemma 5.10). The matching lower bound on every universal constant, the two-dimensional sign/swap extremal computation, and the resulting iff exact-constant frontier are absent upstream and are the content here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3941 (merged, credited): T1 query-event commutator bound constant one exact frontier",
+      "relationship": "Different upstream theorem and quantity (ProjectorEvent query-event mass charged by oracle commutators, constant one). This result is the Pinching label-controlled commutator versus pinching distance, constant two; no shared statement."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #5011 (closed) and PR #4782 (closed): constant six of the two-label pinching / Lemma 5.9 pinching bounds optimal",
+      "relationship": "Different library, lemma and quantity (VCVio compressed-oracle pinching constants 8 and 6 for truncated oracles / projector commutators). This result is the QuantumFoundations label-controlled unitary commutator bound of Lemma 5.10 with constant two on pq-theory."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3526 (closed, invalid): Bool pinching distance and label-projector commutator equal the larger off-diagonal block norm",
+      "relationship": "That card states exact max-block equalities for a single Bool label projector commutator. This result quantifies over arbitrary labellings and label-controlled unitaries and determines the exact universal constant two against the pinching distance; different quantity and frontier."
+    }
+  ],
+  "research_direction": "T1 QROM hybrid label-controlled commutator pinching bound (Lemma 5.10) exact constant frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Triple dedup 2026-12-27: GitHub search API org-wide (open+closed titles read, checklist #49) l2_opNorm_commutator_labelControlled 0, labelControlled 5 read (pqsig #5066/#4904 pinch-law composition, #5072 VCVio witness, pq-theory #3650/#2273 purified-measurement budgets, different quantities), Lemma 5.10 pinching 2 (pqsig #4904, #5011 constant-six, disclosed), pinching commutator constant 9 read, pinch commutator 16 read (incl. own #3526 Bool max-block, #2971 perm-oracle constants 8/32, #2907 constant 6, #3429 displacement, all different), label-controlled 4 read. Credited research tree recursive untruncated 2002 entries: label-controlled/labelcontrolled/commutator-pinching/lemma-5-10 0, pinch 6 paths read (compressed-oracle-pinching-constant-frontier, qrom-pinched-uncompute, t1-perm-oracle-pinch-commutator-constant-frontier, different quantities). Local bricks index pnp-tools-6e34c177 public/open/bricks.json: labelcontrolled/label-controlled/pinching-constant 0. Anchor QuantumFoundations.MatrixMap.Pinching is one of the eight QF modules with credited imports on pq-theory (checklist #37/#38) and the anchor theorem is load-bearing in the proof. Proof verified locally Lean 4.36 lake env lean --trust=0 exit 0 in EthLib clone with QuantumFoundations@5ecbeec2 exact pin, axioms propext/Classical.choice/Quot.sound only, artifact source has no import lines, no sorry/decide/getD, namespace Contribution closed with end Contribution (checklist #61/#65). Single quantified iff frontier 2 <= c, no standalone numeric conjunct, trivial fraction 0 (checklist #57/#59)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-label-controlled-commutator-constant-two-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-label-controlled-commutator-constant-two-exact-frontier.json --lean. Locally verified with Lean 4.36.0; #print axioms Contribution.result gives propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xAF070ddA24c646Ba2C56317490Ab49BcBE52bd7E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Designed the exact-constant iff frontier for the upstream Lemma 5.10 label-controlled commutator pinching bound, identified the two-dimensional sign/swap extremal computation attaining the constant two, and proved both directions; prior-art search and record. Assistance: Muse Spark agent (Muse harness)."
+  },
+  "limitations": "Finite registers and label types, complex scalars, block unitaries preserving each label block and commuting with A, exactly the hypotheses of the upstream estimate; optimality is over the universal quantification in the statement. No equality-case classification, infinite-dimensional, or non-commuting block unitary claim is made."
+}
