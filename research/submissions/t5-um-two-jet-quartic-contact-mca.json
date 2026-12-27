@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "A quartic square test for exact one-error MCA of two-jet multiplicity codes",
+  "claim": "Let F be a finite field of size q and characteristic greater than 3 with a uniform sampler. Let D embed a finite index set of size n >= 4 into F. Consider the multiplicity code umCode D (2*n - 4) 2 of values and first derivatives of polynomials of degree less than 2*n - 4. For four distinct indices write a,b,c,d for their images and put A = (a-b)*(c-d), B = (a-c)*(b-d). If some such ordered quadruple makes A^2 - A*B + B^2 a square in F, including zero, the mutual correlated agreement error mcaError for univariatePowersGenerator F 1 at radius 1/n equals 4/q. If no such quadruple exists, the error equals 3/q.",
+  "novelty": "This result establishes an exact two-value dichotomy (4/q versus 3/q) for mcaError of umCode D (2*n - 4) 2 in the s = 2 two-jet regime excluded by 4*l*t^2 < s in lxyyz26-um-curve-mca, right at the unique-decoding boundary delta = 1/n (minimum distance d = 3) where the unique-decoding branch of ArkLib's mdsMCAError (delta < delta_C / 3 for output size 2) ceases to apply. Whereas a scalar [n, n - 2, 3] RS code has one-error affine-line mcaError growing with n, the two-jet code keeps mcaError at most 4/q independent of n for every n >= 4. Requiring only char(F) > 3 rather than k <= char(F), the theorem also holds when 2*n - 4 exceeds char(F) over extension fields. Both branches are non-vacuous: over F_5 every 4-subset has non-square A^2 - A*B + B^2 (giving 3/5), while over F_7 at n = 4 the domain {0,1,2,3} gives non-square 6 (3/7) and {0,1,2,4} gives 0 (4/7). Technically, the syndrome records the degree-(2*n - 1) coefficient of four shifted Hermite interpolants. Deleting a jet yields two linear tests on this syndrome. The proof first establishes linear independence of two input syndromes (since dependent syndromes make the determinant vanish identically) and then shows four distinct roots of their quartic determinant force the stated square condition. Conversely, a square root, even zero, constructs input syndromes realizing the quartic up to scale, repeating a root yields three contacts on any domain, and a direction change converts each contact into a distinct finite seed while keeping at least one input outside the code on the same set.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Multiplicity.lean",
+      "relationship": "Defines umCode with ordinary derivatives. Two entries suffice for a double root without bounding degree by the characteristic."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+      "relationship": "Defines the same-set error event IsMCA, its worst probability mcaError and the powers generator."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/MDSGenerator.lean",
+      "relationship": "Gives ArkLib's mdsMCAError (lines 98-108), whose unique-decoding branch (gamma < delta_C / (ell + 1) for output size ell = 2) stops applying at the exact boundary delta = delta_C / 3 = 1/n solved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/dce0a0da8bce5b522d5d11ded8afed6904cc7517/research/submissions/lxyyz26-um-curve-mca.json",
+      "relationship": "Its curve bound requires s > 4*l*t^2 and k <= char(F), which excludes s = 2 and the above-characteristic regime k = 2*n - 4 > char(F) resolved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/effc6ad749dd2254308239021a9fb6d6cc8c4db8/research/submissions/extension-mca-does-not-descend.json",
+      "relationship": "Uses a subfield cross-ratio obstruction on scalar columns. Here both jet entries lie in the seed field and a quartic square test controls four contacts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a495294882cc8670a7e94e651a009231f6a4af19/research/submissions/rs-radius-two-punctured-fiber-criterion.json",
+      "relationship": "Studies two separate scalar erasures. A single missing jet erases a value and a derivative at the same point."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/42b4d73f9773edeabced3f70224dec68427fad45/research/submissions/um-small-char-mca-list-collapse.json",
+      "relationship": "Studies UM line MCA lower bounds for p | k and s >= p (including p = 2, n = 12, k = 16, s = 37 over GF(2^12)) via a disjoint Frobenius mechanism. Here s = 2 < p and a quartic contact invariant governs the exact threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/431634591710718412d8a89d001a3f628a85c9ec/research/submissions/t5-um-frobenius-ragged-mca-equivalence.json",
+      "relationship": "Transfers error to a scalar code when multiplicity reaches the characteristic. Here multiplicity two is below the characteristic."
+    }
+  ],
+  "research_direction": "T5: exact mutual correlated agreement for univariate multiplicity codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The square condition A^2 - A*B + B^2 in Square(F) is classically known in projective geometry and Schubert calculus as the invariant for a line in P^3(F) meeting four tangents to a twisted cubic, and Hermite interpolation is standard. The discovery claim concerns only the Hermite-shift syndrome reduction for umCode D (2*n - 4) 2, the exact 4/q versus 3/q mcaError dichotomy above characteristic, and its converse realization. The search covered the pinned ArkLib definitions, related merged T5 submissions and open track titles, not all literature. No external proof was ported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-um-two-jet-quartic-contact-mca.json",
+    "reproduce": "Run pnp check research/submissions/t5-um-two-jet-quartic-contact-mca.json --lean with the pinned pq-theory verifier image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the domain criterion and formalized both bounds in Lean with AI assistance."
+  },
+  "limitations": "The result treats a single affine seed, multiplicity two and one missing position at degree cutoff 2*n - 4. It does not determine other radii or the general Reed-Solomon proximity gap."
+}
