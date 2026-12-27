@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact arbitrary-label pinching constant of the truncated compressed permutation oracle, c* = sup of an explicit curve, about 9.9457 (formal)",
+  "research_direction": "Summit T1: exact constants for reusable QRPM compressed-oracle measurement-disturbance lemmas",
+  "claim": "Theorem PinchGen.result (Lean 4.36.0; imports VCVio.Quantum.Oracle.Permutation.Commutator, VCVio.Quantum.Oracle.Compressed.Phase and QuantumFoundations' MatrixMap.PinchingCompletion and MatrixMap.Commutant at the policy's pins, VCVio 27feb655 with VCVio#1547 and QuantumFoundations 5ecbeec2; one dependency, credited #2971). Let O = truncatedCpPermOracle S p t, the truncated compressed permutation oracle (VCVio/Quantum/Oracle/Permutation/Compressed.lean, lines 567-573), I(pi, t) its two-sided instability PermDatabase.instability (Database.lean, lines 397-414), and pinch_pi(O) the pinching that keeps only the entries of O between databases with equal labels. Let F(f) = (2 - f)(4 - 2g + 2 sqrt(4g - 3g^2)) with g = f(2 - f), and c* = the supremum of F over 0 < f <= 1 (numerically about 9.9457, near f = 0.1004).\n1. For every finite abelian group S, every label type iota with decidable equality, every labelling pi of partial-permutation databases, both ports and every t: ||O - pinch_pi(O)||^2 <= c* I(pi, t) (operator norm).\n2. For every c < c* there are S, iota, pi and t with c I(pi, t) < ||O - pinch_pi(O)||^2 (forward port).\n3. 9.945 < c* <= 32/3.\nSo the pinching bound with constant c holds for all labellings iff c >= c*. The statement names upstream definitions only; c* is written as sSup of the image of F on (0, 1].\nSummit T1 (reusable QRPM compressed-oracle library): this settles the arbitrary-label pinching constant left open by #2971, whose limitations say \"arbitrary-label pinch constant 8 is false (counterexample ratio ->9.946, not formalized here)\".",
+  "novelty": "New in this bundle:\n1. The arbitrary-label upper bound c* I. #2971's two-label proof bounds the defect by its larger off-diagonal block, a step that holds only for two labels. Here each block of the oracle is split into the entries between bad and other outputs and the entries among bad outputs (bad: labelled differently from the erased database); the bound combines #2971's exact bad-row identity, summed under the worst character average, a new entrywise bound on the bad-bad entries, and a 2 x 2 norm step.\n2. The matching lower bound: a family on Fin(n+1) x ZMod 2 with k bad outputs carrying pairwise distinct labels, instability at most k/(n+1+k), and an explicit eigenvector of the defect; its ratio exceeds any c < c* once the family is large enough. This makes exact and formal #2971's informal 9.946 example.\nReused from #2971, by name: block parametrization, cell entries, bad-row identity, phase-basis change, inverse-port flip; its port proofs are repeated with arbitrary labels, and its one-label example served as the template for the family's proofs.",
+  "limitations": "c* is the supremum of an explicit curve; Lean proves 9.945 < c* <= 32/3, and the closed value (about 9.94567) is computed numerically only. The lower bound comes from a family whose ratio tends to c*, and is stated for the forward port only; whether any finite instance attains c* is not addressed. No ancilla register and no multi-query budget are covered.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/Compressed.lean#L567-L573 and https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/Database.lean#L397-L414",
+      "relationship": "Upstream truncatedCpPermOracle and PermDatabase.instability at the policy's VCVio (27feb655 with VCVio#1547, commit 60ceac56): the definitions the statement uses. Upstream proves no pinching bound for the permutation oracle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2971",
+      "relationship": "Credited PR #2971 (another account, the dependency): two-label pinching constant 8 optimal, commutator constant 32, label-preserving approximation 8. It leaves the arbitrary-label pinching constant open, with an unformalized example of ratio 9.946; this record gives the exact value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1733",
+      "relationship": "Credited PR #1733 (another account): the function-oracle analogue, pinching constants 8 for arbitrary labels and 6 for two labels, both optimal. For the permutation oracle the arbitrary-label constant is c*, above 8."
+    },
+    {
+      "reference": "Chiesa, Di, Hu and Zheng, ePrint 2025/2166, Lemmas 5.9-5.10",
+      "relationship": "The pinching lemma for compressed random-function oracles with non-optimal constants, the model for these library bounds; not used."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-27 searched the titles, claims, novelty and limitations of all credited pq-theory records and the titles of PRs of every state for pinch, pinching, permutation oracle, perm, arbitrary label and 9.946: only #2971 treats the permutation pinching constant, and only for two labels. The extremal block (bad outputs with character -1, all bad labels distinct) and the curve F were found by numerical search over phases, label partitions and block sizes up to 30; no configuration exceeded F before the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-perm-oracle-arbitrary-label-pinch-exact-constant.json",
+    "reproduce": "pnp check research/submissions/t1-perm-oracle-arbitrary-label-pinch-exact-constant.json --lean"
+  },
+  "dependencies": [
+    {
+      "id": "pr-2971-2435303f6aa9-a7e5ff1033aa",
+      "use": "Uses #2971's block parametrization permBlock, the phase-cell entry lemmas, the exact bad-row identity sum_norm_permPhaseCell_sub_sq_eq, the instability comparison card_bad_div_le_instability, the phase-basis change and the inverse-port flip, by name.",
+      "importance": "Supplies the cell-level machinery of the truncated permutation oracle; the arbitrary-label bound, the extremal family and the constant are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the constant, the proof and the Lean formalization."
+  }
+}
