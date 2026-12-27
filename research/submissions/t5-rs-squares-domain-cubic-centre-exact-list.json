@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Squares-domain cubic centre x^3 exact agreement spectrum per p mod 8",
+  "claim": "For a prime p >= 5, let H be the set of nonzero squares in ZMod p (quadraticChar = 1), centre x^3, and lines u*x+v. Let A j be the number of lines agreeing with the centre at exactly j points of H. Agreement >= 4 is impossible, and 48*A j is exact per p mod 8: p=1: (29p^2+18p+1, 15p^2-30p+15, 3p^2+30p-33, p^2-18p+17); p=3: (29p^2+12p+7, 15p^2-12p-3, 3p^2+12p-15, p^2-12p+11); p=5: (29p^2+6p+13, 15p^2+6p-21, 3p^2-6p+3, p^2-6p+5); p=7: (29p^2+19, 15p^2+24p-39, 3p^2-24p+21, p^2-1), for j=0,1,2,3 respectively. In particular the list size at agreement >= 3 is A 3, e.g. (p^2-1)/48 for p=7 mod 8.",
+  "novelty": "Full-domain and F* cubic/quartic centre spectra are known (#623 cubic centre x^3 vs RS(q,2) on the full domain, closed; #1114 punctured quartic centre on F*). No prior work treats the squares (quadratic-residue) domain H for the cubic centre. The domain restriction changes the count qualitatively: agreement-3 lines correspond to distinct zero-sum triples inside H, counted by scaling to ratios a with both a and -1-a squares (a Jacobsthal-type character sum 4C=p-2-3chi(-1)), minus the three degenerate ratios 1,-2,-1/2 exactly when chi(-2)=1; the mod-8 dependence enters through chi(-1) and chi(-2) jointly. The full spectrum A0..A3 then follows from the first two agreement moments. This is not a corollary of the full-domain count, whose triples are unrestricted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/623",
+      "relationship": "Closed exact agreement spectrum of cubic centre x^3 against RS(q,2) on the full domain F_q, agreement-3 list (q-1)(q-2)/6. Different domain: here evaluation is restricted to nonzero squares H, giving the mod-8 formulas above, not the full-domain values."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1114",
+      "relationship": "Merged punctured quartic-centre spectrum for RS(q-1,2) on F*, regimes by -2/-3 squareness. Different centre (quartic) and domain (all nonzero), not the squares domain with cubic centre."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4112",
+      "relationship": "Merged quadratic-pole centre 1/(x^2+a*x+b) classification/exact k=2 (own run #7c). Different centre family and full domain; no squares-domain restriction."
+    }
+  ],
+  "research_direction": "Summit T5 RS list decoding: subgroup/squares-domain centres, exact list census",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Agreement-3 lines are exactly distinct zero-sum triples in H (cubic x^3-u*x-v with three roots in H, root sum zero). Scaling by the first component reduces ordered triples to |H|*|M|, M = ratios a with a,-1-a both squares minus degenerate {1,-2,-1/2}; character sum gives 4|C|=p-2-3chi(-1) via sum chi(a)chi(-1-a)=-chi(-1), and the degenerate exclusion is 3 iff chi(-2)=1. Full spectrum from total lines, first moment |H|p, second factorial moment |H|(|H|-1). All formulas brute-force verified for every prime p=5..61 (all mod-8 classes) before formalisation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-squares-domain-cubic-centre-exact-list.json",
+    "reproduce": "Compile the bundle source with its listed imports prepended under Lean 4.36.0 and the pinned Mathlib. Contribution.result compiles with no sorry/admit and #print axioms reports exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9D9C48F3037645f0495DB329F4454892cE9b5a3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and locally verified by Sky's agent (Aira) under Sky's direction; brute-force scouting and Lean proof by the agent."
+  },
+  "limitations": "Prime fields p>=5 only (statement uses [Fact p.Prime] [NeZero p]); dimension 2 (lines) and centre x^3 only. The four mod-8 cases are stated as implications; p mod 8 in {1,3,5,7} is automatic for odd primes but not separately asserted. No claim for general subgroup domains or higher dimension."
+}
