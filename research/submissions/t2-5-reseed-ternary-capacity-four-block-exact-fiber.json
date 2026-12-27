@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: ternary-capacity sponge reseeding exact worst-case fiber max(2r^3-2r^2+r, 3r^3-12r^2+24r-15) for four fresh blocks",
+  "claim": "Theorem ReseedTernaryFour.reseed_ternary_capacity_four_block_exact_fiber (Lean 4.36.0, Mathlib only, no dependencies), stated baseline-only with zero submission-defined symbols: state R x Fin 3, R a finite additive group with r = |R| >= 3, public permutation P, known compromised state x, four fresh blocks absorbed by folding z := P(z.1 + a_i, z.2) over List.ofFn a, squeezed rate the first component of the final state. For every P, x and output v, the fiber of the four fresh blocks is at most max(2r^3-2r^2+r, 3r^3-12r^2+24r-15), and this bound is attained by some P, x, v. Hence the exact worst-case fiber at ternary capacity c = 3 with four fresh blocks is that maximum: the cyclic construction 2r^3-2r^2+r wins for r = 3..7 (39, 100, 205, 366, 595) and the asymmetric construction 3r^3-12r^2+24r-15 wins for r >= 8 (945 at r = 8), both below the capacity cap 3r^3 of #1125. The proof reduces the fiber to F = sum_t N[f(t)] where K is the capacity-transition count matrix, N = e_{i0} K^3 the three-block prefix counts, and f : Fin 3 -> Fin 3 is the assignment sending each final capacity column t to the unique row f(t) containing the preimage of the target (v,t), so K[f(t)][t] >= 1; this assignment constraint is strictly stronger than the support bound mu[i] <= #{j : K[i][j] > 0} used at three blocks, and it is what makes the cyclic regime 2r^3-2r^2+r rather than the support-relaxation value 2r^3-r^2-r. The assignment patterns (2,1,0), (3,0,0) and bijective are bounded separately after row relabelling, and sharpness is by two explicit permutations.",
+  "novelty": "Credited #3927 determines the exact c = 3 three-block fiber max(3(r-1)^2, 2r^2-r) and states in its limitations that the exact worst-case fiber for c = 3 with four or more blocks remains open; #4054 closes the all-capacity three-block frontier for every c >= 3. This record closes the first remaining block count at c = 3, four fresh blocks. It is not a routine next case: at four blocks the three-block support constraint mu[i] <= #{j : K[i][j] > 0} is no longer sharp (its relaxation predicts 2r^3-r^2-r, e.g. 42 at r = 3, while the true maximum is 39), so the proof needs the exact assignment constraint f with K[f(t)][t] >= 1, the extremal value is the maximum of two competing constructions with crossover at r = 8, and the (3,0,0) pattern bound splits at r = 8 because the asymmetric regime only dominates from there. Exact enumeration of all 3x3 row/column-sum-r matrices K, starts i0 and assignments f with K[f(t)][t] > 0 for r = 3..20 gives 39, 100, 205, 366, 595, 945, 1416, 2025, 2790, 3729, 4860, 6201, 7770, 9603, 11730, 14175, 16960, 20145, matching the formula. Prior-art search over pq-theory PRs (2026-12-27) found no four-block reseeding statement; reseed records are #1125/#1629/#2093/#3927 merged and #4054 three-block.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3927",
+      "relationship": "Credited exact c=3 three-block fiber max(3(r-1)^2, 2r^2-r); its limitations explicitly leave c=3 with four or more blocks open. This record proves the c=3 four-block exact value with sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4054",
+      "relationship": "All-capacity three-block exact frontier min(r^3, max((c-1)r^2-(c-2)r, c(r-1)^2)) for c >= 3. This record is the first block count beyond the three-block frontier at c=3, where the assignment constraint replaces the support constraint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2093",
+      "relationship": "Credited exact c=2 frontier r^m+(r-2)^m; its limitations leave c >= 3 open. Same model; this record continues the c=3 line past #3927."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1125",
+      "relationship": "Credited reseed-healing frontier: fiber <= min(r^(s+1), c*r^s) for s+1 blocks. Same model; this record determines the exact c=3, s=3 value versus cap 3r^3."
+    }
+  ],
+  "research_direction": "T2.5/T1 sponge reseeding after state compromise: exact worst-case healing per fresh block",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "The limitations of credited #3927 leave c=3 with four or more blocks open, and #4054 closes three blocks at every capacity. Writing F = sum_t N[f(t)] with N = e_{i0}K^3 and the assignment constraint K[f(t)][t] >= 1, exact enumeration over all admissible (K, i0, f) for r = 3..20 gave max(2r^3-2r^2+r, 3r^3-12r^2+24r-15) with two extremal families (cyclic for r <= 7, asymmetric for r >= 8) before formalization; the weaker support relaxation mu[i] <= #{j : K[i][j] > 0} overestimates the cyclic regime and is not sharp at four blocks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-5-reseed-ternary-capacity-four-block-exact-fiber.json",
+    "reproduce": "Run pnp check research/submissions/t2-5-reseed-ternary-capacity-four-block-exact-fiber.json --lean and pnp preflight on the pinned verifier. Selected theorem: ReseedTernaryFour.reseed_ternary_capacity_four_block_exact_fiber (no dependencies; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x860D4c13540f17A3Af9f65D65Ca001048152FfDd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact c=3 four-block fiber max(2r^3-2r^2+r, 3r^3-12r^2+24r-15) from the open case in #3927 limitations via the K/f/N assignment reduction, verified it by exact enumeration for r = 3..20, and formalized the upper bound and both sharpness constructions in Lean. Work done by an AI coding agent (Muse) operated by the account holder."
+  },
+  "limitations": "Ternary capacity c = 3 and exactly four fresh blocks, r >= 3 only; the exact worst-case fiber for c >= 4 with four blocks, and for c = 3 with five or more blocks, remains open. Worst case over the public permutation, as in #1125/#1629/#2093/#3927; nothing is claimed for Keccak-f itself and no milestone statement_hash is claimed. Fresh blocks uniform and unknown, compromised state known exactly; no partial leakage or quantum queries. The selected theorem statement is baseline-only (Init/Mathlib symbols only, iteration written as List.foldl over List.ofFn); auxiliary model definitions appear only inside the proof."
+}
