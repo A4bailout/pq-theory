@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Shared extracted-label cap attained on the shallow checkpoint family for every key count (formal)",
+  "claim": "For every a b k, there exist a query view, configuration, extractor state, cache and key finset with CacheKeysInvariant, checkpointCount = a+b, totalNodeBudget = 3a+b, keys.card = k, and targetSet.card = sharedExtractedLabelCountBound (3a+b) (a+b) k = min (3a+b) (2k+a+b). The shallow family is a three-node checkpoints (internal leaf leaf) and b leaf checkpoints; the first min a k three-node checkpoints are expanded by one populated key each, surplus keys are padding entries matching no root. Both regimes (k<=a support-bound, a<=k node-budget) and crossover a=k are covered.",
+  "novelty": "Upstream proves only targetSet_card_le_sharedExtractedLabelCountBound (the <= direction) and documents the bound as the sharp structural cap without an attainment witness. Merged pq-theory #3269 computes the error numerator exactly but its limitations explicitly leave the cap factor slack untouched. This record supplies the missing attainment construction on the shallow family, showing the cap factor cannot be uniformly lowered there; downstream OnlineBound/PhaseBound price phases by this cap.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3269",
+      "relationship": "Merged exact error-numerator computation; limitations leave sharedExtractedLabelCountBound cap slack unclaimed. This record attains that cap on the shallow family."
+    }
+  ],
+  "research_direction": "Summit T1: sharpness of the shared extracted-label cap in multi-extractability potentials.",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations mining over merged pq-theory #3269 (cap slack explicitly untouched) plus upstream Targets.lean documenting sharedExtractedLabelCountBound as sharp with only the <= direction proved.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3269",
+        "title": "Multi-checkpoint Merkle extractability: the shared-ROM error numerator computed exactly, and the node-budget factor capped",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Merged exact error-numerator computation; limitations leave sharedExtractedLabelCountBound cap slack unclaimed. This record attains that cap on the shallow family.",
+        "priority_evidence": "Merged 2026-12-26; limitations text read from merged submission; live gh search 2026-12-27 (sharedExtractedLabelCountBound attained shallow, open+closed) returns no attainment record."
+      }
+    ]
+  },
+  "limitations": "Shallow family only (average tree size at most three nodes, nodeBudget <= 3*checkpointCount). Pointwise optimality for deep trees (e.g. one checkpoint, nodeBudget=101, k=10) is not proved and needs a comb-skeleton construction.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/shared-extracted-label-cap-attained-shallow.json",
+    "reproduce": "pnp check on this submission (Theory pin 6e34c177 stack; import VCVio.CryptoFoundations.MerkleTree.MultiExtractability.Targets; full local compile PASS, axioms propext/Classical.choice/Quot.sound only)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved cap attainment on the shallow checkpoint family for every key count, covering both min regimes."
+  }
+}
