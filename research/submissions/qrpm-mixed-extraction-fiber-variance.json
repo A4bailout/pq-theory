@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Two-sided QRPM extraction commutation bounds for mixed prefixes and adaptive digest reads",
+  "claim": "For any finite additive abelian group S, finite types Cm and Digest, and finite additive group Z, all with decidable equality, take any k, family Dm indexed by Fin k, shared multi-extractor ME on PermDatabase S, injective tuple code into Z and map dig from S to Digest. For each total call budget t, let p be the supremum over shared commitment tuples u of PermDatabase.instability (ME.extract u) (t + 1). This takes both database orientations and measures the fraction of unused outputs whose insertion at a missing input changes the extracted tuple, over bases of size at most t. Then PermMerkle.PermComBound holds with error min(4, 16*p*(2-p)). For every initial substate, environment and mixed program of total query bound t with the corresponding output register, the squared commutation error of extraction with either the forward or inverse compressed permutation query is at most this value. The same bound holds for a digest read at any address chosen as a function of the final classical outcome. Both errors sum over program outcomes, and the read error also sums over all optional digest answers.",
+  "novelty": "This proves the P2 field of PermIsMultiExtractableWith for the stated error function. The same estimate handles both ports and the whole measured digest family after a prefix that can itself include extraction and reads. The bound is below four at p = 1/8, where the linear expression 32*p already reaches four. A bound for a truncated coherent query alone does not give the summed error for a digest measurement.\n\nThe key is to retain complete fibers indexed by the database after erasing the addressed input. Even a base of size t can occur, which explains the t + 1 in the instability. Compression reflects in the difference between the empty cell and the uniform unused-output vector. In the normalized difference column, changed labels carry at most p/2 of the weight. Centering the translations at 1 - p times the base translation bounds each squared off-diagonal corner by p*(2-p), also for the adjoint. The two corners have orthogonal sources and ranges. A measured comparison moves extraction through both compressions without counting digest values. Database inversion changes the label as well as the query coordinates. Mixed runtime support and the total trace bound let the read address vary by outcome without summing over addresses.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a249783b840e46009e014e9e511a17fd62f3a41b/research/artifacts/t1-perm-oracle-pinch-commutator-constant-frontier.json",
+      "relationship": "Gives sharp linear constants 8 for pinching and 32 for controlled commutation with a truncated permutation query. Here the controlled operation is extraction, the queries are not truncated, and the nonlinear bound also covers summed digest reads."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5be16d764547332d71e885824c06518dd6898b91/research/artifacts/qrpm-perm-commutator-bound.json",
+      "relationship": "Proves the two-port truncated commutator target with constants 512/3 and 1 for label-preserving commuting controls. It does not state a mixed-runtime bound for the two errors in PermComBound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/Commutativity.lean",
+      "relationship": "The random-function precedent proves comBound_compressedVCOracle with coefficient 24 and develops mixed population support. Permutation insertion instead depends on the unused outputs of the erased base and must cover inversion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a8b2dac9ade5c131317e991e9e36839cdfcee43e/research/artifacts/shared-commutation-bound-four.json",
+      "relationship": "Proves a constant cap of four for SharedComBound, including outcome-dependent reads. The permutation result improves on the cap at small instability and treats the inverse port."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/bd53f957578f713e4adc722deda3dacf14e2d042/research/artifacts/qrpm-perm-merkle-multi-extractable-counterexample.json",
+      "relationship": "Refutes the unrestricted Merkle target by forcing a zero read error at budget zero despite a changing extractor. Here instability at one can be positive, so the conclusion does not impose that zero error."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a9e1101022c254ac1c13e49e907c3a32b4139e4a/research/artifacts/qrpm-cpperm-database-size-transition-exact-frontier.json",
+      "relationship": "Computes the two possible size masses after a basis query in either orientation. The present bound controls an extraction commutator on joint substates, including coherence within the fibers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/7307540767aeae91a5d1d78a1d2140e81e85c330/research/artifacts/t14-qrpm-trace-commutator-merkle.json",
+      "relationship": "Treats extraction from a recorded graph followed by bidirectional access and gives a separate norm estimate for a coherent partition read on a product of cells. Here the prefix runs on the compressed permutation database and the digest read is a measured family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6cf4cfc1d7a825047ce3ec4baf3663cb05bc4e28/research/artifacts/shared-merkle-root-local-iv.json",
+      "relationship": "Source lines 1212-1323 prove SharedBound.capped in the random-function QROM with min(4, 24*B(t)), instability at t+1 and outcome-dependent reads. Here we treat the two-port compressed permutation oracle, cover database inversion, and prove the nonlinear fiber-variance bound min(4, 16*p*(2-p)) via centered reflections on erased permutation fibers."
+    }
+  ],
+  "research_direction": "Summit T1: reusable compressed permutation bounds for the commutation field of QRPM Merkle multi-extractability",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The mathematical approach centers the reflection column on each erased permutation fiber and compares two measured products. I formalized this argument with AI assistance using the pinned oracle definitions and matrix inequalities, without importing another submission or porting an external proof. I checked related claims in the research branch and searched the pinned Lean sources for the two-port predicate and existing commutator results. These searches distinguish the cited precedents but do not establish priority over unpublished work or the entire literature."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrpm-mixed-extraction-fiber-variance.json",
+    "reproduce": "pnp check research/submissions/qrpm-mixed-extraction-fiber-variance.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and checked the Lean formalization with AI assistance, including the centered reflection estimate, the mixed support argument and both applications to PermComBound."
+  },
+  "limitations": "This is an ideal compressed permutation model. It supplies only commutation, not simulation, a Merkle-specific instability estimate, full multi-extractability or security of a concrete hash or signature. The bound can equal four. Constant labels give zero, as does an empty tuple index type.\n\nAs a concrete nonzero check, take S = Digest = (Z/3Z)^2, dig = id, k = 1, Cm = Unit, Dm constantly Bool, TpDCode.ofFintype, a unit environment and the full tuple. Extract the bit D(0) = some 0. Start on the corresponding output register with all numeric coordinates zero. For a pure prefix and final address zero, p = 1/9, the bound is 272/81 and either port or the summed read gives error 16/81. For one digest read at zero followed by a read at the returned value with default zero, p = 1/8 and the bound is 15/4. Only the first answer some 0 contributes. It has mass 1/9 and conditional marked weight a = 64/81, giving 4*a*(1-a)/9 = 4352/59049. The numbers come from exact rational calculations on the cell, not from a Lean evaluation of the full database or additional theorem conclusions."
+}
