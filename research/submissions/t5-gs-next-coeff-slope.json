@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 GS next-coeff slope: nonzero slope forces unique extension, zero slope degenerates to none-or-all",
+  "claim": "For the pinned CompPoly Roth-Ruckenstein next-coefficient equation nextCoefficientPolynomial Q pref depth at depth > 0, with constant term composeYCoeff Q pref depth and slope nextCoefficientSlope Q pref: evaluation at any c is exactly composeYCoeff Q pref depth + nextCoefficientSlope Q pref * c; when the slope is nonzero the unique admissible next coefficient is c = -composeYCoeff / slope, so the prefix extension is forced; when the slope is zero the step degenerates divergently, with no admissible coefficient if composeYCoeff is nonzero and every coefficient admissible if it is zero; the equation polynomial has natDegree at most 1, exactly 1 when the slope is nonzero; and the slope depends only on pref.coeff 0, vanishing for size-0 Q and equalling coeff Q 0 1 for size-1 Q.",
+  "novelty": "Upstream CompPoly defines nextCoefficientSlope and nextCoefficientPolynomial for the direct coefficient-equation Roth-Ruckenstein recursion but proves no theorem about either (no use outside their definitions and the extension helper in the local pinned checkout): no evaluation formula, no uniqueness bound for the next coefficient, no degenerate-slope dichotomy and no degree cap. This proves the step is a forced linear extension when the slope is nonzero and diverges to zero-or-all coefficients when it vanishes. Key-function searches across the org return zero PRs for nextCoefficientSlope and nextCoefficientPolynomial (2026-12-27).",
+  "prior_art": [
+    {
+      "reference": "CompPoly GS Roth-Ruckenstein coefficient step at pinned CompPoly@ab99722d (nextCoefficientSlope, nextCoefficientPolynomial, CBivariate.composeYCoeff, rootPrefixExtensionsWithFieldRootContext)",
+      "relationship": "Pinned upstream definitions characterized here. Upstream proves no evaluation, uniqueness, degeneracy or degree statement for them; those bounds are proved here."
+    },
+    {
+      "reference": "pq-theory #3448 Alekhnovich GS root-list (credited 475), #3810 GS two-backend agreement (credited 475), #4086 GS initial-coefficient branching (credited 325); #4099 shifted-substitution, #4175 truncated Horner, #4192 pow-coeff support band (judging)",
+      "relationship": "Screened neighbours, not rebuilt: root-list bounds, depth-0 initial branching, substitution degree control, truncated Horner recovery and coefficient-kernel support bands are different pinned objects. This bounds the depth>0 linear coefficient step those recursions take, with zero org search hits on its key declarations."
+    },
+    {
+      "reference": "pq-theory #4061 Lee-O'Sullivan GS basis spectrum (merit-reject 0), #3975 Mulders-Storjohann shifted reduction (merit-reject 0), #3976 round-by-round acceptance (merit-reject 0)",
+      "relationship": "Adjacent dead families avoided, not lifted: basis spectrum, weak-Popov row reduction and acceptance accounting are different statements. This is a forced-extension uniqueness bound with a degenerate divergence case."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity / GS list decoding: forced linear step and degenerate slope in Roth-Ruckenstein coefficient recursion",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-27 as T5 reserve behind judging pq #4099 GS shifted-substitution, #4175 GS truncated Horner and #4192 GS pow-coeff support band (credited total 23/7875pts), avoiding dead finite-ring spectrum and classic RS thresholds (rule 11), classic-theorem lift (34), regular-fiber/TV identity (42), support-only classification (56), Bernoulli second-moment (61), ticket/assignment/scan exact bounds (65), sigma parallel repetition cross-track (69), shifted-reduction/weak-Popov (72), round-by-round acceptance (73) and GS basis spectrum (76). GitHub issue search open+closed 2026-12-27, org:MuncleUscles across all five tracks, all status 200, none rate-limited: nextCoefficientSlope total=0, nextCoefficientPolynomial total=0, next coefficient slope Guruswami total=0, Roth Ruckenstein slope total=0, degenerate slope extension total=0, composeYCoeff slope total=0, initial coefficient derivative slope total=0, theorem name next_coeff_slope_bound total=0, slug t5-gs-next-coeff-slope total=0; slope uniqueness root prefix total=1 (closed XMSS minimax, unrelated), prefix extension uniqueness total=5 (none GS slope), unique next coefficient and next coefficient equation are generic-word hits with no GS slope family. Screened-and-rejected this round: alekhnovichPrecisionBound exactness (upstream private lemma shiftedResidualUpTo_valuation_lt_alekhnovichPrecisionBound already uses it, restatement risk) and truncated-recovery variants of judging #4175. Import module is the exact import of credited #3448 Alekhnovich root list."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gs-next-coeff-slope.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-gs-next-coeff-slope.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Evaluation formula, forced-extension uniqueness bound, degenerate-slope divergence and degree cap for the pinned CompPoly Roth-Ruckenstein nextCoefficientPolynomial/nextCoefficientSlope step. AI-assisted (Muse)."
+  },
+  "limitations": "Depth 0 is excluded: there nextCoefficientPolynomial is the initialCoefficientPolynomial, whose branching is the credited initial-coefficient family, not this linear step. Uniqueness is for the coefficient equation at a fixed prefix and depth; it does not bound the total number of root prefixes across depths or backends, and the degenerate slope-zero case is exactly where residual normalization must take over. No claim about field-root backend enumeration."
+}
