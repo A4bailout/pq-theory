@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 GS shifted substitution degree bound: natDegreeY preserved, natDegreeX inflation bound, zero iff Q zero",
+  "claim": "For the pinned CompPoly shifted substitution S = substituteYPolynomialPlusXPowerY Q f t (the Roth-Ruckenstein/Alekhnovich recursion step Y maps to f(X) + X^t Y): when Q is nonzero, natDegreeY S = natDegreeY Q and the top Y-coefficient of S is exactly coeff Q (natDegreeY Q) * X^(t * natDegreeY Q), so the shift never collapses the Y-degree for any f and any t; natDegreeX S is at most natDegreeX Q + natDegreeY Q * max f.natDegree t; and S = 0 iff Q = 0. This is the composed degree control each root-finding shift step relies on.",
+  "novelty": "Upstream CompPoly defines substituteYPolynomialPlusXPowerY for the Roth-Ruckenstein/Alekhnovich root backends and proves only its semantic identity composeY S g = composeY Q (f + X^t * g), with no coefficient formula, no degree preservation, no X-degree bound and no zero characterization. This composes the coefficient formula into exact Y-degree preservation with the top coefficient given explicitly, the X-degree inflation bound natDegreeX Q + natDegreeY Q * max f.natDegree t, and S = 0 iff Q = 0. Key-function searches across the org return zero PRs for substituteYPolynomialPlusXPowerY and shiftedSubstitutionCoeffTerm (2026-12-27).",
+  "prior_art": [
+    {
+      "reference": "CompPoly shifted substitution at pinned CompPoly@ab99722d (substituteYPolynomialPlusXPowerY, shiftedSubstitutionCoeffTerm, composeY_substituteYPolynomialPlusXPowerY)",
+      "relationship": "Pinned upstream transform and its semantic composeY identity composed here. Upstream gives no coefficient formula, no Y-degree preservation or top-coefficient formula, no X-degree inflation bound, and no zero dichotomy; those are proved here from the coefficient formula."
+    },
+    {
+      "reference": "pq-theory #3448 Alekhnovich GS root-list (credited 475); #3810 GS two-backend agreement list bound (credited 475); #3976 round-by-round acceptance, #4061 Lee-O'Sullivan basis independence and #4086 GS initial-coefficient branching (judging)",
+      "relationship": "Screened neighbours, not rebuilt: #3448 bounds the full Alekhnovich root output list, #3810 bounds high-agreement candidates when both interpolation backends succeed, #4061 is interpolation-basis independence, #4086 bounds distinct first root coefficients. This controls the degree of the shifted polynomial itself at each recursion step, a different pinned object with zero org search hits."
+    },
+    {
+      "reference": "pq-theory #3975 Mulders-Storjohann shifted row reduction degree-sum (merit-reject 0, tracker 8110275589); closed #3507 X-adic maximal factor and closed #2003/#2856 Roth-Ruckenstein backend census/dichotomy",
+      "relationship": "Dead/adjacent families screened out, not lifted: weak-Popov row-reducer degree-sum was merit-rejected and is not rebuilt; X-adic order and backend list census are different objects. This statement is about the substitution transform Y to f(X) + X^t Y and its exact degree behaviour."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity / GS list decoding: shifted-substitution degree control for root-finding recursion",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-27 as T5 reserve behind judging pq #3976 round-by-round acceptance, #4061 Lee-O'Sullivan basis triangular independence and #4086 GS initial-coefficient branching, after #3975 Mulders-Storjohann shifted reduction merit-reject 0 (weak-Popov/row-span/shifted-degree-sum family dead, not rebuilt), avoiding classic-lift/regular-fiber/TV/support/second-moment/ticket-assignment/sigma-parallel-repetition/self-defs/sequential-composition families (rules 11/34/42/56/61/65/66/69/71). GitHub issue search open+closed 2026-12-27, org:MuncleUscles, all status 200: substituteYPolynomialPlusXPowerY total=0, shiftedSubstitutionCoeffTerm total=0, shifted substitution degree bound total=0, natDegreeY preserved substitution total=0, Y-degree preservation Guruswami total=0, composeY shifted substitution total=0, theorem name and slug total=0; Roth Ruckenstein degree total=5 (open #3982 interpolation basis count, closed #2003 RR list census, #3699 swap weighted-degree transport, #2856 RR repeat-candidate dichotomy, #3507 X-adic maximal factor merit-reject 0, none the substitution transform); natDegreeX bound bivariate total=1 (closed #3587 Kronecker gap, different object). Screened-and-rejected this round: divByLinearY factor division (open #2719), kroneckerPack (closed #2800/#3587), rootsInField enumeration guard (branching-adjacent to judging #4086), approximant-basis/PMBasis (credited #3810 family), nodal resultant (closed #2344/#3115/#3218/#3219). Local research clones (pq/pqsig/blueprints/keccak) grep substituteYPolynomialPlusXPowerY = 0 files. Import module is the exact import of credited #3448 Alekhnovich root list."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gs-shifted-substitution-degree-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-gs-shifted-substitution-degree-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Degree control for the pinned CompPoly GS shifted substitution: coefficient formula for substituteYPolynomialPlusXPowerY, exact Y-degree preservation with top-coefficient formula, X-degree inflation bound, and zero dichotomy. AI-assisted (Muse)."
+  },
+  "limitations": "The X-degree bound is an inflation ceiling, not an equality: cancellation between Y-coefficients can make natDegreeX S strictly smaller, and no sharpness instance is claimed. Y-degree preservation needs Q nonzero only to name the top coefficient; the zero case is the exact dichotomy instead. No claim about the truncated substitution variant or about recursion depth/root counts, which are the credited Alekhnovich list bound."
+}
