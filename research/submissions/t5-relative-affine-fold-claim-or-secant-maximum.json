@@ -1,0 +1,99 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact relative Reed-Solomon fold error from claim roots and secants",
+  "claim": "Fix n distinct points in a field of size q and positive t,d,e. Put A=n-e, D=d+e+1 and M=max(2q, choose(e+2,2)). Assume n >= d+2e+4, nD < A^2 and Code.pairwiseJohnsonListBound n D A <= M. Fix any linear forms L0,L1 on t-tuples of polynomials and any c. Write score(U,V)=L0(U)+L1(V). For any t-row words f,g, four field messages and pair predicate B, suppose every B-pair of row degrees <= d matching f,g on at least A-1 common columns has score different from c. Then at most M challenges (a,b) escape. In badRelativeAffineFoldChallenges this means some tuple of degree <= d satisfies the folded claim and matches g+(a+b*x)f on at least A columns, with B true of every degree <= d pair matching f,g on all but at most one of those agreement columns. If some pair of row degrees < d and <= d respectively has score 1, there exist words and messages satisfying the same exclusion with B always true and exactly M escapes.",
+  "novelty": "The maximum replaces an additive exception count and a list factor in this regime. Above M, the indexed Johnson bound forces two supports to share at least d+e+2 columns. Every support meets that overlap in at least d+2 points, enough to interpolate a cross identity. Repeated slopes and intercepts recover one pair for all chosen witnesses. A wrong score gives at most 2q claim roots. A correct score forces two mismatches per support in one fixed set of at most e+2 columns. Two such columns determine the challenge. Scale a score-one pair to score c-delta and choose messages giving discrepancy delta*a*(a-1). For delta=1 change one column. For delta=0 add (1,-x^2) on e+2 columns. The list is then empty and each secant recovers two agreements.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/RelativeFold.lean",
+      "relationship": "Bounds the same event by exceptions plus 2q times the list bound at (n,d,A-1)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/RationalPair.lean",
+      "relationship": "Two shared losses determine an affine multiplier for a fixed scalar pair."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/RoundCheck.lean",
+      "relationship": "Lines 180-187 explain the round budget and its list exclusion hypothesis."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Finset/PairwiseIntersection.lean",
+      "relationship": "The indexed incidence inequality allows repeated agreement sets."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListDecodability/TupleList.lean",
+      "relationship": "mem_pairList translates common agreement into list membership."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2027224210a92136f11c13a60b560a434cb02b0d/research/artifacts/rs-affine-combiner-error-exact-line-condition.json",
+      "relationship": "The claim-free bound max(q,choose(2e+1,2)) assumes 3e+d+2 <= n."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2027224210a92136f11c13a60b560a434cb02b0d/research/submissions/t5-arklib-equaldegree-mca-loss-one-lower-bound.json",
+      "relationship": "Uses pair challenges for a lower bound with three field challenges."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2027224210a92136f11c13a60b560a434cb02b0d/research/artifacts/interleaved-linear-claims-mca.json",
+      "relationship": "Uses a preliminary mix and per-row claims, not the relative two-challenge count."
+    }
+  ],
+  "research_direction": "T5.1: Johnson-regime correlated agreement for relative affine folds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/RelativeFold.lean",
+        "title": "The relative fold round count",
+        "authors": [
+          "Tom Wambsgans",
+          "scaraven",
+          "Quang Dao"
+        ],
+        "relationship": "Adapts the discrepancy and fiber count to the entire escape set.",
+        "priority_evidence": "Lines 97-119 define the event and lines 150-229 bound roots for one violating pair."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/2027224210a92136f11c13a60b560a434cb02b0d/research/artifacts/rs-affine-combiner-error-exact-line-condition.json",
+        "title": "Exact Reed-Solomon affine and equal-degree combiner errors below the line condition",
+        "authors": [
+          "Asuka"
+        ],
+        "relationship": "Extends the cross identity to two supports selected by the Johnson bound.",
+        "priority_evidence": "AffineExact.card_exc_le uses the line condition to guarantee triple overlap."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/RationalPair.lean",
+        "title": "Exceptional challenges for one rational pair",
+        "authors": [
+          "Thomas Coratger"
+        ],
+        "relationship": "Applies the scalar rigidity lemma in a disagreeing row.",
+        "priority_evidence": "Lines 63-82 and 94-122 count using pairs from the full domain."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/2027224210a92136f11c13a60b560a434cb02b0d/research/submissions/t5-arklib-equaldegree-mca-loss-one-lower-bound.json",
+        "title": "T5 loss-one equal-degree MCA lower bound via pair challenges",
+        "authors": [
+          "lingjiu556-ui"
+        ],
+        "relationship": "Translates the earlier affine secant example around a pair with prescribed score.",
+        "priority_evidence": "The merged record mentions an affine precursor. The same author gave the (1,-x^2) example in unmerged affine work."
+      }
+    ],
+    "discovery_basis": "Discovery refers only to the new Lean relative maximum and its attainment, not to the underlying arguments credited in provenance.sources. The comparison covers pinned ArkLib, merged pq-theory records and open work on relative folds, not all literature. No credited bundle is imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-relative-affine-fold-claim-or-secant-maximum.json",
+    "reproduce": "pnp check research/submissions/t5-relative-affine-fold-claim-or-secant-maximum.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the relative affine fold upper bound and both attainment constructions in Lean 4 with AI assistance, and verified the theorem against pinned ArkLib."
+  },
+  "limitations": "One relative fold, not a passing checker or full protocol. The attainment theorem assumes a score-one pair and constructs witnesses with B=True. For t=d=1 on the full field, take L0 to evaluate at zero and L1=0. For (q,e)=(7,1) and (29,10), the Johnson bounds are 1 and 15 and the maxima are 14 and 66. The latter has 3e+d+2=33 > 29."
+}
