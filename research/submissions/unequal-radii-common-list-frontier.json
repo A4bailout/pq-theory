@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 unequal-radii common Reed-Solomon list: uniqueness threshold k+2min(r1,r2)<=n at tight centre distance r1+r2, sharp",
+  "claim": "On Summit T5 (Reed-Solomon proximity gaps and correlated agreement bounds, including list-size bounds and small-field thresholds), UnequalRadiiCommonList.result determines the exact uniqueness threshold for the common list of two Reed-Solomon centres at unequal radii. For a field F, an n-point domain, dimension 1 <= k <= n, radii r1 and r2, and centres w1, w2 at Hamming distance exactly r1 + r2, every codeword of the pinned ArkLib ReedSolomon.code within r1 of w1 and r2 of w2 agrees with the centres outside their disagreement set E and at each point of E takes one of the two centre values, taking w2's value at exactly r1 points; two distinct common decoders have choice sets whose symmetric difference has size at least n + 1 - k. Since a choice set and its complement in E have sizes r1 and r2, the symmetric difference of two choice sets is at most 2 min(r1, r2), so the common list has at most one codeword whenever k + 2 min(r1, r2) <= n: the radius difference itself buys uniqueness, and the threshold is governed by the smaller radius, not the sum. The bound is sharp at the boundary k + 2 min(r1, r2) = n + 1 when |r1 - r2| <= k - 1, where two centres and two distinct common decoders exist over every field and domain, by placing the extra |r1 - r2| disagreements on the agreement set of the two decoders. At equal radii this recovers the threshold 2 rho + k <= n of credited #1909.",
+  "novelty": "Credited #1909 proves the dichotomy, packing law and uniqueness threshold 2 rho + k <= n for two centres at distance twice a common radius rho, and its limitations state explicitly that nothing is claimed for two different radii. This result settles the unequal-radii tight case: the exact threshold is k + 2 min(r1, r2) <= n, governed by the smaller radius rather than the sum r1 + r2 that substituting the average radius into #1909 would give, so it is not a parameter substitution. The new mechanism is that the symmetric difference of two choice sets is capped by twice the smaller radius, because each one-sided difference is contained both in a choice set of size r1 and in a complement of size r2; the radius difference is invisible to the packing. Sharpness needs the extra |r1 - r2| disagreements placed on the decoders' agreement set, a step with no equal-radii analogue. Credited #1626 gives equal-radii caps on the line n = 3(k-1) only. Duplicate searches over credited and open pq-theory records and GitHub search for common list two centres and unequal radii list on 2026-12-27 returned no matching result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1909",
+      "relationship": "Closest precedent: equal-radii dichotomy, packing law and uniqueness threshold 2 rho + k <= n at centre distance 2 rho; limitations explicitly exclude two different radii. This result determines the unequal-radii tight case, with threshold k + 2 min(r1,r2) <= n and boundary sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1626",
+      "relationship": "Sharp equal-radii common-list caps on the line n = 3(k-1); no unequal-radii statement."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon list-size bounds, common list of two centres at unequal radii",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1909",
+        "title": "Common Reed-Solomon lists of two centres at distance twice the radius: exact uniqueness threshold and packing law",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Stated gap this result settles: two different radii are explicitly not claimed.",
+        "priority_evidence": "Limitations text of credited #1909 in the 2026-12-26 corpus snapshot (credited 964, open 289); GitHub searches on 2026-12-27 for common list two centres and unequal radii list returned only #1909 and no unequal-radii result."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1626",
+        "title": "Sharp characteristic-dependent common-list caps at the Reed-Solomon distance boundary",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Neighbouring equal-radii cap result on n = 3(k-1); does not treat unequal radii.",
+        "priority_evidence": "Credited #1626 statement and limitations in the 2026-12-26 corpus snapshot."
+      }
+    ],
+    "discovery_basis": "Credited #1909's limitation excludes different radii; observing that a choice set has size r1 inside a disagreement set of size r1+r2 caps the symmetric difference of two choice sets by 2 min(r1,r2) shows the uniqueness threshold depends on the smaller radius alone, with boundary sharpness by placing the radius difference on the agreement set."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/unequal-radii-common-list-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/unequal-radii-common-list-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact unequal-radii common-list uniqueness threshold for Reed-Solomon codes."
+  },
+  "limitations": "Only the tight centre distance r1 + r2 is determined; slack distances below r1 + r2, where a common decoder may disagree with both centres outside the disagreement set, are not claimed. Boundary sharpness is stated when |r1 - r2| <= k - 1; past the boundary the exact maximum list size is not determined here."
+}
