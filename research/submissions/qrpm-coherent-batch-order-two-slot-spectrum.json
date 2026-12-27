@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact two-address QRPM compression norm and coherent batch reordering",
+  "claim": "Let S be a finite additive commutative group with decidable equality and N elements. Write L(m) = 4t - t^2 for t = 1/(m-1)^2. All norms are complex L2 operator norms. (1) Take distinct x,z in S and any partial permutation h with both addresses absent. Restrict each compression compressPermAt to the rows and columns of databases that give h after erasing x then z. For these restrictions C, the squared norm of C(x) C(z) - C(z) C(x) equals L(m), where m is the number of outputs unused by h. (2) For natural b,r with b >= 2 and r+b <= N, choose either port of cpPermOracle for the whole batch. Each of b slots holds an address and answer in S x S. A call acts on its slot and the shared permutation database, leaving all other slots unchanged. For any two lists l,l' that each permute the b slot indices, let V(l) apply the calls in list order, first call rightmost in the product. Let P keep exactly the input basis states with database size at most r. Then ||(V(l) - V(l')) P|| <= 4 choose(b,2) sqrt(L(N-r-b+2)).",
+  "novelty": "In pinned VCVio, compressed random-function oracles commute identically at distinct addresses (VC/Compressed.lean lines 393-410 and SharedOracle.lean lines 671-708), whereas PermDatabase forbids shared outputs and breaks exact commutation for compressPermAt. Comp/Parallel.lean (lines 20-21) explicitly leaves order-independent batching unproved for non-commuting runtimes, and PermMultiExtractable.lean (lines 29-32) flags this same permutation obstruction. Distinguishing that known qualitative obstruction from a quantitative spectral law, this work proves the exact squared operator norm L(m) = 4t - t^2 of [C(x), C(z)] on every two-address fiber and lifts it via Subsystem.piWithMemory to an O(b^2 / (N - r - b + 1)) coherent batch-reordering bound for cpPermOracle. Factoring each I - C into columns indexed by the other address produces a zero diagonal in the present part of the cross Gram matrix, and removing the common direction leaves a scalar multiple of the zero-sum projection. This yields K^3 = -L(m) K and exact norm equality. For full single-port calls, holding both addresses and the untouched database fixed shows only four compression interchanges contribute at distinct addresses while equal addresses cancel. Tracking database-size growth along each prefix compares complete unmeasured batches with no intermediate truncation.",
+  "prior_art": [
+    {
+      "reference": "https://arxiv.org/abs/2609.28469",
+      "relationship": "Carolan and Majenz introduce the compressed permutation oracle model (sections 3.3-3.6) implemented in VCVio. Here we prove the exact two-address compression commutator norm and coherent batch-order bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/Compressed.lean",
+      "relationship": "Defines compressPermAt and cpPermOracle (importing PermDatabase from Permutation/Database.lean) targeted directly by theorem result."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Parallel.lean",
+      "relationship": "Lines 20-21 explicitly note that ordered batching does not assert step commutation and that simultaneous laws require runtime-specific theorems. Part 2 supplies the quantitative reordering estimate for cpPermOracle."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/VC/Merkle/PermMultiExtractable.lean",
+      "relationship": "Lines 29-32 document that exact commutation fails for permutation compressions C_x. Here we replace that qualitative obstruction with the exact squared spectral norm L(m) and a coherent batch-reordering bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Compressed.lean",
+      "relationship": "Lines 393-410 establish exact two-register commutation for compressed function oracles. Permutation injectivity breaks exact commutation, quantified here by L(m) = 4t - t^2."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/VC/SharedOracle.lean",
+      "relationship": "Lines 671-708 prove exact shared-database self-commutation for function oracles. Part 2 gives the quantitative O(b^2 / (N - r - b + 1)) replacement for shared permutation databases."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a80813b0833097ac3ee08a4aabb439ce8a10aa9b/research/artifacts/qrpm-perm-commutator-bound.json",
+      "relationship": "Bounds the commutator of a label-controlled unitary and a truncated query by label instability. This result instead compares the orders of two compressions and of complete unmeasured calls."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a80813b0833097ac3ee08a4aabb439ce8a10aa9b/research/artifacts/t1-perm-oracle-pinch-commutator-constant-frontier.json",
+      "relationship": "Sharpens pinching and label-control constants for truncated queries. Here we prove an exact two-address compression norm and a coherent batch-reordering estimate without truncation."
+    }
+  ],
+  "research_direction": "Summit T1.4: exact permutation-compression norm and coherent batch-order bounds for VCVio Comp/Parallel and PermMultiExtractable.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2609.28469",
+        "title": "Compressed Permutation Oracles Revisited",
+        "authors": [
+          "Carolan",
+          "Majenz"
+        ],
+        "relationship": "Introduces the compressed random permutation oracle framework formalized in VCVio.",
+        "priority_evidence": "arXiv:2609.28469 sections 3.3-3.6."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/Compressed.lean",
+        "title": "Compressed permutation oracle formalization in VCVio",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Supplies the pinned Lean definitions compressPermAt and cpPermOracle (importing PermDatabase from Permutation/Database.lean) targeted by theorem result.",
+        "priority_evidence": "VCVio commit 60ceac56e0d3e113d52c9f7182ab42102f337bf6."
+      }
+    ],
+    "discovery_basis": "Discovery refers only to the new Lean exact two-address compression norm identity and coherent batch-order bound, not to the Carolan-Majenz compressed permutation oracle model or its VCVio formalization credited in provenance.sources. The question and mathematical approach came from the contributor, and the Lean argument was developed directly against the pinned libraries without porting an external proof. The search covered related permutation and commutator results in the local research history, open submission titles and the relevant pinned modules. It was not an exhaustive literature search or a claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrpm-coherent-batch-order-two-slot-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/qrpm-coherent-batch-order-two-slot-spectrum.json --lean with the pinned pq-theory Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "contributions": "The contributor specified the two estimates and the mathematical approach. The Lean formalization, proof checks and explanatory text were developed with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The theorem concerns the idealized compressed permutation model. Equality is for the local compression commutator, not the difference between batch orders. The batch bound need not be optimal and can exceed two. The batch uses one port throughout, with no intervening operations or adaptive choice of order. It does not establish simulation of an ideal permutation or security of a concrete hash or signature."
+}
