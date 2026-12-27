@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the pinned parallel marked-search bound (1 + 2 sqrt(qQ))^2/|X| has optimal constant 1, approached by phase-kickback Grover (formal)",
+  "claim": "Theorem SearchSharp.result (Lean 4.36.0; imports VCVio.Quantum.Oracle.ParallelSearch at the pinned VCVio 27feb655; no dependencies). The pinned parallel marked-search bound markedSearchAdvantage_le_of_isPointBound (VCVio/Quantum/Oracle/ParallelSearch.lean, lines 81-103), success <= min 1 ((1 + 2 sqrt(qQ))^2 / |X|) for round budget q and point budget Q, has the optimal constant: for every q, no constant c < 1 in front of it holds. With the upstream theorem this gives: the bound with a constant c holds for every program iff c >= 1.\n\nSetting: programs are upstream QComp programs over qromBatchSpec X (ZMod 2), run under parallelOracleRuntime (markedFunction y) with the instruments interpretation from the trivial register and guessing their returned value; success is upstream's markedSearchAdvantage (uniformly hidden mark, unconditional success). The statement names upstream constants only.\n\n1. For every q and every c < 1 there are N and a program on Fin N with IsTotalQueryBound q, IsWidthBound 1 and IsPointBound q whose success exceeds c (1 + 2 sqrt(q q))^2 / N.\n2. Exact law: for every finite X with |X| >= 2 and every q, a program with these three budgets succeeds with probability exactly sin^2((2q+1) arcsin(1/sqrt|X|)).\n3. At |X| = 4 one call succeeds with probability 1, which equals the capped bound min 1 (9/4).\n\nThe program is Grover search with one oracle call per iteration: the response qubit starts in |->, so the additive bit oracle flips the phase of the mark (phase kickback); each call is followed by the reflection about the uniform superposition. Summit T1 (QROM): the first lower bound for the pinned marked-search advantage, showing its bound tight along Q = q.",
+  "novelty": "New in this bundle:\n1. The first algorithm against upstream's markedSearchAdvantage and the first proof that the constant of markedSearchAdvantage_le_of_isPointBound cannot be lowered. The only credited record using that bound, #2488, refines it and states in its limitations: \"Upper bounds only; no matching parallel algorithm is formalized.\"\n2. A Grover program in VCVio's parallel oracle runtime with one call per iteration (phase kickback), with its exact success law. The credited Grover witnesses in the same runtime, all by one other account (for example #2566, #3535), compute, flip a phase and uncompute, two calls per iteration, so q calls reach about q^2/N, a quarter of the bound; they state constants 1/1024 to 1/16 in their Grover stages.\n3. The limit: for each q, sin^2((2q+1) arcsin(1/sqrt N)) N / (2q+1)^2 tends to 1, with an explicit N for each c < 1.\n\nReused: upstream definitions only. The semantic lemmas follow the pattern of #3535's source (adapted, not imported). Credited #147 proved exact Grover optimality in QuantumFoundations' additive-oracle model; this record proves attainment in VCVio's runtime, where the pinned bound is stated.",
+  "limitations": "Tight only along Q = q (rounds of width one); for wider rounds no program here matches the bound. The half \"c = 1 suffices\" is upstream's theorem, cited and not re-proved in the bundle (its proof alone exports more than the 6,000,000-node cap). The law sin^2((2q+1) arcsin(1/sqrt|X|)) is attained, not shown optimal in VCVio. For q >= 1 the ratio to the uncapped bound (1+2q)^2/N is below 1 at every finite N; the capped bound is met only where it equals 1 (|X| = 4, q = 1); the constant 1 is approached as N grows. The programs use the instruments interpretation, where a local step can be any subinstrument.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelSearch.lean#L37-L103",
+      "relationship": "Upstream markedFunction, markedSearchAdvantage and markedSearchAdvantage_le_of_isPointBound at the pinned VCVio 27feb655: the definitions the statement uses and the upper bound whose constant is shown optimal. Upstream has no lower bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2488",
+      "relationship": "Credited PR #2488 (another account): parallel QROM search priced round by round, (1 + 2 sum_j sqrt(kappa_j))^2, refining the upstream bound. Upper bounds only; its limitations say no matching algorithm is formalized. Here the matching algorithm is given along Q = q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/147",
+      "relationship": "Credited PR #147 (another account): profiled additive-oracle search and exact Grover optimality sin^2((2q+1) asin sqrt p) in QuantumFoundations' unitary model. The same Grover law, in another model; not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3535 and https://github.com/MuncleUscles/pq-theory/pull/2566",
+      "relationship": "Credited PRs by another account: parallel Grover witnesses in VCVio's runtime for collision and preimage search, with two oracle calls per iteration and constants 1/1024 to 1/16 in their Grover stages. Their semantic lemmas (bind, call and measurement branches) were the template for ours; nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4041",
+      "relationship": "Open PR #4041 (another account): list version of the upstream bound, (sqrt l + 2 sqrt(qQ))^2 / |X|, an upper bound; at l = 1 it is the upstream bound, whose constant this record shows optimal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2337",
+      "relationship": "Closed PR #2337 (another account): the marked-search advantage with zero queried points. The q = 0 case only; here q is arbitrary."
+    },
+    {
+      "reference": "Grover, 'A fast quantum mechanical algorithm for database search', STOC 1996; Boyer, Brassard, Hoyer and Tapp, 'Tight bounds on quantum searching', 1998; Zalka, 'Grover's quantum searching algorithm is optimal', 1999",
+      "relationship": "Grover's algorithm, its exact success law sin^2((2q+1) theta), and Zalka's optimality argument, which the upstream bound follows. Cited from memory and not re-read."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T1 (QROM): matching lower bounds for the pinned parallel quantum query bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9605043",
+        "title": "A fast quantum mechanical algorithm for database search",
+        "authors": [
+          "Lov K. Grover"
+        ],
+        "relationship": "The search algorithm whose one-call-per-iteration form is built here in VCVio's parallel oracle runtime, with its exact success law.",
+        "priority_evidence": "Proceedings of the 28th ACM Symposium on Theory of Computing, 1996."
+      }
+    ],
+    "discovery_basis": "On 2026-12-27 searched the titles, claims and limitations of all 1,014 credited pq-theory records and all artifact sources for markedSearchAdvantage, marked search, ParallelSearch, isPointBound, the (1 + 2 sqrt(qQ)) bound and Zalka, and the titles of all PRs of every state for Grover, marked search, ParallelSearch and Zalka: no record or PR gives a lower bound for the pinned marked-search advantage. The success law was checked by an exact simulation for N = 2 to 1000 and q <= 3 before the Lean proof. Limit: the literature could not be consulted from the working environment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-parallel-marked-search-bound-exact-constant-grover.json",
+    "reproduce": "pnp check research/submissions/t1-parallel-marked-search-bound-exact-constant-grover.json --lean"
+  }
+}
