@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 folding: exact two-round foldingMcaError on the column n = d + 3, A = d + 1, at n = 3: 1 − (3q⁴−10q³+13q²−5q)/q⁶ for q ≥ 4; lower bound for every d",
+  "claim": "Selected theorem FoldCol.result (Lean 4.36.0, pinned ArkLib@08dd9464, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only the pinned ReedSolomon.foldingMcaError domain r d A (argument order r d A; CWYZ26 Theorem 5.2 setting: 2^r words, r folding rounds with uniform challenges (θ, α, β) ∈ F³, candidates of degree ≤ d + r agreeing on A + r points, witnesses of degree ≤ d losing ≤ r points). Here r = 2 and the domain has n = d + 3 = d + r + 1 points; q = |F|, written in ℝ.\n(1) Every 3-point domain, q ≥ 4: foldingMcaError domain 2 0 1 = 1 − (3q⁴ − 10q³ + 13q² − 5q)/q⁶.\n(2) Every d and every (d+3)-point domain, every q: foldingMcaError domain 2 d (d+1) ≥ 1 − G/q⁶ with G = q³ + q(q−1)² + q·C(d+3,2)(q−1)²(q−2), witnessed by the rows (0, x^(d+1), x^(d+1), 0): at most G of their challenges are good. At n = 3, G = 3q⁴ − 10q³ + 13q² − 5q, which gives the lower half of (1).\nProof of the upper bound in (1). At d = 0 the witnesses are constants, so a challenge is good once the fold agrees at the three points with the fold of one column F_w. Write a challenge as θ = (θ₁, θ₂) and a line ℓ: x ↦ (α₁ + β₁x, α₂ + β₂x). At fixed θ the two-round fold of a constant table E is κ + μp + νp' + ρpp' with κρ − μν = det E, so it vanishes on a hyperbola (q − 1 points, containing no non-constant line), a line, a line pair or nothing. The good lines contain A0 ∪ A1 ∪ A2, one event per column; |A_w| is a product of zero-set sizes, pair intersections are bounded by the cocycle Z_a ∩ Z_b ⊆ Z_{b−a}, and two non-proportional members of the pencil, one of rank 2, share at most 2 points (base-locus lemma). Inclusion–exclusion over the three events, truncated to a Bonferroni lower bound, then gives ≥ (q−1)(3q−5) good lines for each θ with no degenerate edge; ρ vanishes for ≤ q values of θ at rank 2 and ≤ 2q at rank 1, and an edge folds to a nonzero constant for ≤ 1 value of θ. Summing over θ in the five cases (all edges zero, one edge zero, proportional of rank 2, independent with a rank-2 edge, all of rank 1) gives ≥ 3q⁴ − 10q³ + 13q² − 5q good challenges for every family.\nProof of (2). For the rows (0, x^(d+1), x^(d+1), 0) the interpolant of the folded word has no witness when at most one domain point is a zero of p + p' + (θ₁+θ₂)pp': no-loss points force W₀ = W₃ = 0 and W₁ = W₂, and then W₁ − x^(d+1) has d + 2 roots. Lines through two zeros are counted per θ (constant lines plus secants of the hyperbola, or q² lines when θ₁ + θ₂ = 0).",
+  "novelty": "First exact value of the nontrivial cell A = d + 1 of foldingMcaError on the column n = d + r + 1 at r ≥ 2 (rows A ≥ d + 2 are 0 by credited #2215). Credited #3950's limitation (1) says: 'For r >= 2 the column n = d + r + 1 stays open: a multi-round event is not a single equal-degree event'. #3950's one-round bridge does not apply at r = 2, and no record reduces the two-round event to one round; this record evaluates the two-round event directly, by a new per-θ argument: at fixed θ the fold of a constant table is an affine bilinear form whose zero set is a hyperbola (with no non-constant line on it), a line, a line pair or empty; the good lines contain one event per column, and inclusion–exclusion truncated to a Bonferroni bound, with pair intersections controlled by the cocycle between column differences and a base-locus lemma for the pencil of folds, plus θ-counts of degenerate members, bounds the good challenges from below.\nConjunct (2) is a lower bound for every d of the column, with no field-size hypothesis. Consumer: soundness analyses that fold 2^r words with shared equal-degree challenges (CWYZ26 Theorem 5.2, upstream foldingMcaError_le_mul, which bounds the error by r times a per-round error); the value in (1) is the exact worst case such a bound has to cover at r = 2, n = 3, d = 0, A = 1.\nComputation, not formalized: at q = 3 the value is 655/729, one more than the formula (exhaustive over all 3⁸ family classes; extremal family x·I, not x·J). The uniform formula is false for larger d: explicit families have more exceptional challenges than 1 − G/q⁶ at (q, n) = (8, 7), (9, 7), (9, 8), (11, 10) and (13, 12) (see limitations). So (2) is not exact on the whole column, and (1) is not the first case of a uniform formula.\nDuplicate check 27 Dec 2026 through PR #4104 (searches foldingMcaError, folding MCA, IsFoldingExceptional, foldWords, two rounds, column, d + r + 1): no other record gives a value or bound for the cell A = d + 1 at r ≥ 2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3950 (credited, Mojtabaa09): one ArkLib folding round equals the single-round equal-degree MCA error; exact foldingMcaError on the column n = d + 2",
+      "relationship": "Settles r = 1 on the column n = d + r + 1 and names r ≥ 2 as open in its limitation (1). This record gives the first exact value there at r = 2 (n = 3) by a different argument; no lemma of #3950 is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914 (credited, Mojtabaa09): foldingMcaError is exactly 1 − (1 − 1/q)^r (or 0) on the whole strip n ≤ d + r",
+      "relationship": "Strip values; the column n = d + r + 1 is just outside its range. No lemma used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3304 (credited, vanthanh1230): foldingMcaError exact value 1 − (1 − 1/q)^r in the boundary strip",
+      "relationship": "Earlier strip value with a lower-bound family; conjunct (2) uses a different family and count. No lemma used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2215 (credited, mariyakho35-bot): foldingMcaError frontier: zero rounds and vacuous threshold vanish, antitone in A",
+      "relationship": "Gives 0 for A + r > n, so on this column only A ≤ d + 1 is nontrivial; A = d + 1 is treated here."
+    },
+    {
+      "reference": "A. Chiesa, G. Weissenberg, E. Yogev, K. Z. Zheng, Affine combiners for Reed–Solomon proximity gaps, IACR ePrint 2026/2863 (arXiv 2611.15128), Theorem 5.2",
+      "relationship": "Source of the folding MCA error formalized upstream; it bounds the error by r times the per-round error, with no exact value at r ≥ 2."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean",
+      "relationship": "Pinned: defines foldWords, foldPolynomials, IsFoldingExceptional and foldingMcaError (argument order r d A) used verbatim in the statement."
+    }
+  ],
+  "research_direction": "Summit T5: 'ArkLib@08dd9464 Reed-Solomon & mutual correlated agreement bounds' (Wave 2); open column n = d + r + 1 at r ≥ 2 (#3950 limitation (1))",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Scout 2026-12-27 read #3950's limitation (1). Exhaustive counts at d = 0 (q = 3, 4, 5, 7, all family classes up to symmetry, two independent programs) found the value 1 − G₃/q⁶ for q ≥ 4 and 655/729 at q = 3; a per-θ case analysis was written and reviewed independently, then formalized with a simplified Bonferroni bound per θ."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/folding-mca-column-r2-exact-n3.json",
+    "reproduce": "Run pnp check research/submissions/folding-mca-column-r2-exact-n3.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2, ArkLib@08dd9464; imports the pinned AffineCombiner.Folding module and Mathlib.Tactic; no dependencies). Canonical statement about 9.4 KB. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the per-θ conic inclusion–exclusion for two folding rounds (zero-set classification, cocycle, base-locus lemma, θ-counts, Bonferroni bound per θ), the lower-bound family and its count, and formalized FoldCol.result on the pinned definitions. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Exact only at n = 3, d = 0, A = 1 and q ≥ 4; for d ≥ 1 the record gives a lower bound, which is not the exact value for every (q, n). Counterexample (computation, two independent counts): q = 8, GF(8) = F₂[x]/(x³+x+1) with bit i the coefficient of xⁱ, d = 4, domain {0,…,6}, rows f0 = (0,0,0,0,0,7,5), f1 = f2 = (0,0,0,0,0,3,6), f3 = (0,0,0,0,0,1,3): 213308 of 262144 challenges are exceptional, against 211848 from the formula; at q = 9, d = 4 it is 445817 against 445464. q = 3 (655/729) is a finite computation, not formalized. Rows A ≤ d of the column are open: at d = 0, A = 0 the event is different (a 2-point agreement set suffices), and exhaustive counts give 680/729, 3854/4096 and 14849/15625 at q = 3, 4, 5 (not formalized, extremal family not x·J). Rows A ≥ d + 2 vanish by #2215. Only r = 2; r ≥ 3 on n = d + r + 1 is open. The proof's θ-sum margins are tight at q = 4, so q ≥ 4 is needed by this argument. foldingMcaError is ArkLib's worst case over families of a probability over the challenges; no protocol soundness statement is derived and no enrolled milestone is claimed."
+}
