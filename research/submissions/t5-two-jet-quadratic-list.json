@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact worst-case list size at two full jets for dimension-three multiplicity Reed–Solomon codes",
+  "claim": "Over every field with 2 nonzero, on any finite evaluation set D of size n, every finite list of distinct quadratic coefficient triples matching both received values and derivatives at two or more distinct points has 4 times its size at most n squared. For each A inside D a single received word with value x and derivative 0 on A and 2 elsewhere supports a list of size |A| times |D minus A|. Taking either balanced size attains floor(n squared / 4). Degree at most two includes linear and constant polynomials.",
+  "novelty": "At two full jets the pair uniqueness from #252 alone gives n choose 2. I use the trapezoid argument of #587 over general fields here to derive the triangle obstruction known from #252 for four messages, together with the Mantel principle of #1437. The earlier four-cycle realization does not provide all cross pairs for an arbitrary cut. Here removing both endpoints of a listed pair costs at most n minus 1 list elements even with larger agreement sets. More importantly, every split of any given domain is realized by a single labelled word with a distinct interpolant for every cross pair. This supplies an attainable arbitrary-list maximum at the first threshold beyond one whole jet. I claim the exact optimization and construction, not a new graph bound or a new triangle identity.",
+  "research_direction": "T5 list size beyond the one-point multiplicity covering guarantee",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/252",
+      "relationship": "Already proves at most one interpolant per pair and the triangle obstruction, optimizing total agreement of four quadratics and realizing covering four-cycles. Here the list length varies and every cross edge of any cut is realized simultaneously."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/214",
+      "relationship": "Treats jet order a power of the characteristic. At order two that case is excluded here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2469",
+      "relationship": "Covers agreement at one whole jet when k=3. Here two are required."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/587",
+      "relationship": "Uses weighted Hermite agreement and trapezoidal consistency. We use the trapezoid relation to bound and attain a full-jet list over general domains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1437",
+      "relationship": "Abstract triangle-free bound and bipartite extremizers. The new construction realizes every cut with quadratic jet messages."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3987",
+      "relationship": "Fixes one quintic jet centre. Here both received arrays are arbitrary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3646",
+      "relationship": "Erases point labels. The two matches here retain the evaluation points."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Card.lean",
+        "title": "Mathlib finite cardinality",
+        "authors": [
+          "mathlib4 contributors"
+        ],
+        "relationship": "Used to charge lost interpolants to distinct remaining points.",
+        "priority_evidence": "Public revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842 pinned in the track policy."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation and public research related to T5 list size beyond the one-point multiplicity covering guarantee. No priority is claimed for the underlying mathematical tools. The prior-art search is limited by public indexing and terminology."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-two-jet-quadratic-list.json",
+    "reproduce": "Run pnp check research/submissions/t5-two-jet-quadratic-list.json --lean with the pinned policy. Select JetPairs.extremum."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6"
+    },
+    "contributions": "AI-assisted research with OpenAI Codex. Codex drafted the theorem and proof. Separate Codex sessions performed technical reproduction and a prior-art assessment."
+  },
+  "limitations": "Agreement counts intact labelled pairs, not partial value-only credit. The dimension is fixed to three. The upper bound quantifies over finite lists represented as finsets. The selected construction gives a lower bound at every split. Balanced splits already meet the universal upper bound. No claim of priority in the coding-theory literature."
+}
