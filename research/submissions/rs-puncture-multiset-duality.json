@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 punctured Reed–Solomon lists from multisets on exactly the deleted coordinates",
+  "claim": "Let D be the complement of any hole set H in a finite field of characteristic greater than k+1, k positive. Let L(b) count degree < k messages agreeing with X^(k+1) minus b X^k at least k+1 times on D. Let R(b) count multisets of k+1 elements of H with sum b, repetitions allowed. For any b and c, L(b) − L(c) = (-1)^(k+1) · (R(b) − R(c)).",
+  "novelty": "This converts the entire variation over centres to an unrestricted multiplicity count on the deleted side. A short puncture list can replace enumerating large agreement sets. Vieta and root uniqueness reduce the message list to distinct subsets. Translations remove full-domain discrepancies. Deleting a site and allowing repeated copies on the opposite side give opposite finite-difference recursions, valid even with fewer than k+1 retained sites. The contribution is the checked duality for actual polynomial lists. This is an independent formalization, not a new counting formula. In Li and Wan, On the subset sum problem over finite fields (https://webapps.math.uci.edu/~dwan/liwan.pdf#page=10), see Lemma 3.4 (3.3), Theorem 3.5 and Theorem 3.8 (3.8). In the range m=k+1 below the characteristic the residual two-hole term reduces to testing multiplicities of 0 and 1. Their formulas give the same differences. Here the direct induction on holes and size needs no normalization of two sites or split by hole count.",
+  "research_direction": "Puncturing and the list-size spectrum at k+1 agreements",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/419",
+      "relationship": "Full-domain translation equidistribution. It supplies the base idea, not the variation after arbitrary punctures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1774",
+      "relationship": "Resonant full-field lists. The hypotheses here specifically exclude that resonance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/689",
+      "relationship": "One deleted coordinate yields an explicit formula. The multiset identity works with any number of deleted values."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2774",
+      "relationship": "List bijection via a locator for an extension-field line. I use the same Vieta principle but derive the variation from the complement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1354",
+      "relationship": "Binary cubic affine lists on complementary sets count triples without repetition. Here characteristic exceeds k+1 and repeated punctures are essential."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/719",
+      "relationship": "Punctured quartic-centre spectrum, fixed degree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/435",
+      "relationship": "Full-field dichotomy and earlier locator counting approach. No novelty claimed for the agreement-set bijection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2775",
+      "relationship": "The translated centre with z=-b/(k+1) reduces to this centre after absorbing lower terms. What remains is the signed conversion from distinct retained subsets to multisets on the holes."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Polynomial/BigOperators.lean",
+        "title": "Locator coefficient",
+        "authors": [
+          "mathlib4 contributors"
+        ],
+        "relationship": "Uses prod_X_sub_C_coeff_card_pred and actual polynomial coefficients.",
+        "priority_evidence": "Public revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842 pinned in the track policy."
+      },
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Polynomial/Roots.lean",
+        "title": "Uniqueness",
+        "authors": [
+          "mathlib4 contributors"
+        ],
+        "relationship": "The evaluation root bound certifies the inverse from agreement sets.",
+        "priority_evidence": "Public revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842 pinned in the track policy."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation and public research related to Puncturing and the list-size spectrum at k+1 agreements. No priority is claimed for the underlying mathematical tools. The prior-art search is limited by public indexing and terminology."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-puncture-multiset-duality.json",
+    "reproduce": "Run pnp check research/submissions/rs-puncture-multiset-duality.json --lean with the pinned policy. Select Puncture.duality."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6"
+    },
+    "contributions": "AI-assisted research with OpenAI Codex. Codex drafted the theorem and proof. Separate Codex sessions performed technical reproduction and a prior-art assessment."
+  },
+  "limitations": "Counts polynomial messages. For domains shorter than k this need not be a count of distinct evaluations, although both message lists here are then empty. Differences need a reference value for absolute counts. Requires all integers 1 through k+1 nonzero in the field. This does not resolve the general proximity gap."
+}
