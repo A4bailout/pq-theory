@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: AGL24 certificate bank exact frontier - per-type bank size is min(unused count, r/2^(s+1)), empty iff quota zero or all edges used",
+  "claim": "For the pinned ArkLib@08dd9464 AGL24 rank-loss certificate construction, let H : Fin n -> Finset (Fin (s+1)) be an agreement hypergraph, r the certificate length budget, used a list of already-used edges, and q = r / 2^(s+1) the per-type quota. Then for every edge type tau, the number of bank edges of type tau in ReedSolomon.Certificate.bank H r used is EXACTLY min(c_tau, q), where c_tau is the number of unused edges of type tau: the bank holds precisely the q largest unused edges of each type, or all of them when fewer than q remain, with no loss in either regime. Consequently the bank is empty if and only if q = 0 (i.e. r < 2^(s+1)) or every edge is already used. The proof identifies the bank fiber of a type with the unused edges of that type having fewer than q larger unused edges of the same type; the larger-count map is injective on the fiber type class and its image is exactly the full range below c_tau, so exactly min(c_tau, q) values lie below q. This makes the bank-size budget in the AGL24 certificate counting exact per type, rather than only the upstream aggregate bound #(bank) <= r.",
+  "novelty": "Upstream ArkLib@08dd9464 Certificate.lean defines Certificate.bank and proves only the private aggregate bound card_bank_le : #(bank) <= r (via a per-type inequality), plus lt_of_mem_bank and le_card_filter_bank for the state invariant; it never states the exact per-type bank size, the exact total sum_tau min(c_tau, q), or when the bank is empty. The new step is the exact fiber formula min(c_tau, q) for every type simultaneously, via injectivity of the larger-same-type-edge count and identification of its image with the full initial range, and the resulting empty-bank iff (quota zero or all edges used). Nearest records are different: the credited AGL24 IsRigid anchored-threshold record concerns the intersection-matrix kernel threshold, not the certificate bank; agreement-hypergraph slack and weakly-partition-connected records concern weight budgets and heavy subfamilies. Dedup 2026-12-27: GitHub PR search in MuncleUscles/pq-theory for Certificate.bank, 'certificate bank' and bank_fiber returned 0 hits; slug t5-certificate-bank-exact-frontier is 404 on research submissions and artifacts.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 Data/CodingTheory/ListDecodability/Bounds/ReedSolomon/Certificate.lean: Certificate.bank, card_bank_le (private), lt_of_mem_bank, le_card_filter_bank, IsCertificate",
+      "relationship": "Pinned AGL24 certificate-bank definition and aggregate size bound; the exact per-type formula and empty iff are proved here."
+    },
+    {
+      "reference": "Alrabiah-Guruswami-Li, Randomly punctured Reed-Solomon codes achieve list-decoding capacity over linear-sized fields (AGL24), certificates of rank loss",
+      "relationship": "Source of the bank construction in the rank-loss certificate counting for RS list-decoding capacity; this is its exact finite per-type size."
+    },
+    {
+      "reference": "research record t5-isrigid-anchored-hypergraph-exact-threshold",
+      "relationship": "Nearest AGL24 record: IsRigid kernel threshold, not certificate-bank size."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding to capacity: AGL24 agreement-hypergraph rank-loss certificates, exact finite counting budgets.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib AGL24 certificates of rank loss and Certificate.bank",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (Certificate.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6e34c17741299fb0226976b187af38eb8cc6bcf1."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the blacklisted list after #4044 IsRigid credited and #4049 capacity-parameters rejected (plus RS full-rate, agreement CS-deficit, WPC, affine Johnson, tiny-code, generator, symbol-map, pairwise Johnson, Lambda, sample-incidence, codim-one, epsPg, GS param-cert, curve-generator): Certificate.bank / IsCertificate / certificateMinor had zero PR hits, upstream gives only the aggregate #(bank) <= r bound, and the exact per-type min formula is provable with a small statement (pp.all about 5.9KB)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-certificate-bank-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-certificate-bank-exact-frontier.json; locally the B_test-wrapped assembly (import Init + Certificate import + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact per-type size of the AGL24 certificate bank: min(unused edges of the type, r / 2^(s+1)) for every type, and that the bank is empty iff the quota is zero or all edges are used, via injectivity of the larger-same-type count and its full initial-range image."
+  },
+  "limitations": "The exact total #(bank) = sum over types of min(c_tau, q) and the saturation case #(bank) = r are immediate corollaries of the per-type formula but are not stated, to keep the statement small; the result is about the bank alone, not the full certificate state invariant or descent count."
+}
