@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: extension-code epsCa sandwich - (|B|/|F|) epsCa(interleaved) <= epsCa(extension) <= epsCa(interleaved), lower factor attained (formal)",
+  "claim": "For a finite field extension B subset F with presentation P of degree e and a B-linear base code C_B, let C_F be its scalar extension extensionCode P C_B and C_int the e-fold interleaved base code. For all fold and interleaved radii, epsCa of the extension code lies in the exact sandwich (|B|/|F|) * epsCa(C_int) <= epsCa(C_F) <= epsCa(C_int), where the left error is over B and the right over F. The lower factor |B|/|F| is attained: at radius zero for the zero base code, epsCa(C_F) = (|B|/|F|) * epsCa(C_int) (values 1/|F| and 1/|B|). In particular scalar extension never raises correlated-agreement error above the interleaved base code, and can lower it by at most the field-size ratio.",
+  "novelty": "First exact comparison of epsCa under scalar extension against the interleaved base code. Pinned ArkLib proves Lambda and minDist of an extension code equal those of the interleaved code, but says nothing about epsCa, whose challenge field changes. The proof's new point is exact coset averaging of bad challenges plus shift-invariance of joint proximity (a shifted stack is jointly close iff the original is, using F-linearity of the extension code), which caps every B-coset of F-challenges by the interleaved epsCa and gives the upper bound; embedding B-challenges gives the lower bound, attained at the zero code. This couples epsCa, the extension degree through |B|/|F|, and interleaving in one frontier, distinct from mcaError non-descent examples and from one-sided scalar-extension challenge-density lower bounds against the base code rather than the interleaved code.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ExtensionCodes.lean (extensionCode, lambda_extensionCode_eq_lambda_interleaved, minDist_extensionCode)",
+      "relationship": "Pinned Lambda/minDist equality extension vs interleaved; no epsCa statement, challenge field change unaddressed. This adds the exact epsCa sandwich with attained lower factor."
+    },
+    {
+      "reference": "pq-theory PR #3523 (closed unmerged, scalar-extension challenge density)",
+      "relationship": "Lower bound b/q against base-field code error, zero-radius sharpness; no interleaved-code upper bound. Upper half here is new; lower factor re-derived against interleaved code and attained."
+    },
+    {
+      "reference": "pq-theory credited extension-mca-does-not-descend",
+      "relationship": "mcaError non-descent for a specific MDS code over subfield vs full field; different error (MCA vs CA), specific code vs arbitrary linear base code, no interleaved comparison."
+    }
+  ],
+  "research_direction": "T5 correlated agreement under scalar extension: exact epsCa sandwich against the interleaved base code, lower factor attained.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened T5 families against credited slugs, bricks index and open+merged+closed PR search 2026-12-27 (re-run before signing: extension_epsCa/coset-average/slug 0 hits); pinned ArkLib proves Lambda/minDist extension=interleaved but no epsCa comparison."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-extension-code-epsca-coset-average-sandwich.json",
+    "reproduce": "Assemble imports + source, run lean --trust=0 (exit 0); #print axioms gives propext, Classical.choice, Quot.sound. Canonical statement render 27133 bytes (export.py semantics). Triviality probe 0/2 parts."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the extension-code epsCa sandwich after credited-slug, bricks and open+merged+closed PR deduplication; derived the coset-averaging proof and two-sided frontier, formalized in Lean under the pinned toolchain and verified with --trust=0."
+  },
+  "limitations": "Finite field extension B subset F with a presentation; arbitrary B-linear base code; two-row stacks and fold radii as in pinned epsCa. Lower factor attained at radius zero for the zero base code; no claim for non-linear codes or infinite fields."
+}
