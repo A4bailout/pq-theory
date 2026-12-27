@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Folded RS curve MCA one block above maximum overlap via sliding parity checks",
+  "claim": "Let I be a finite index type of size n and F a finite field of size q with SampleableType F. Take an embedding D from I into F, a field element w of order q-1, and natural numbers k, s, a, e, u, ell. Assume ArkLib Admissible on the image of D at width s and multiplier w, s*n < q, n = a+e, e >= 1, 1 <= ell < u < s, s <= a*u and k+u = s*a. Put B = ell * floor((ell+1)*(s+u-1)/(u-ell)). Then mcaError (univariatePowersGenerator F ell) (frsCode D k s w) (e/n) <= ENNReal.ofReal (choose(n,e-1)*B / e / q), with both outer divisions real. This bounds the worst probability over families of ell+1 block words U. For a uniform seed z, the error event is that on some set of at least a blocks the sum of z^j times U[j] for j from 0 through ell agrees with a codeword, but some U[j] agrees with no codeword on that same set.",
+  "novelty": "Two different polynomials of degree below k can agree on at most a-1 blocks since s*(a-1) < k <= s*a. At the next block count, a separate root bound per support costs ell*choose(n,e) seeds. Instead, on each set S of a+1 blocks, a linear map turns all one-block deletion tests into one folded word of width u and degree below s+u. Its block i vanishes exactly when the input fits off i. The u shifted products share the s deleted nodes. Cancelling adjacent endpoints recovers all masked moments, so a leading interpolation coefficient certifies completeness. If every deletion fits, the short folds give at least s+u roots. The unmasked tests then give a fit on S. Uniqueness on a fixed a-set extends this implication to larger witnesses. For each S, apply the pinned subspace design to the span of the check words, not to the input words. A nonzero combination vanishing at a relevant block costs at least one dimension of intersection with its projection kernel. Each such block accounts for at most ell seeds. Globally zero combinations are already counted there, or have a separate ell-root bound if no such block exists. This gives B seeds per S. Each bad seed has a failing a-set and thus at least e incident supersets. Counting incidences replaces the separate support cost by choose(n,e-1)*B/e, which strictly improves the separate support union bound whenever B < ell*(a+1).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/artifacts/t5-folded-mutual-capacity-gap.json",
+      "relationship": "This gives a decoder lifting bound under two slack inequalities, including a family one block above overlap. At n=4096, s=32, k=130984, a=4094 and ell=2, its general law cannot apply. L=1 forces d=4093 and fails 6 < 4094-d. For L>=2 the width test would require k-L < (d+1/L)*(33-L) <= 4093.5*31. Its exact pencil case restricts the decoders. Here the input words are arbitrary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/artifacts/lxyyz26-frs-curve-mca.json",
+      "relationship": "The curve bound at radius 1-k/(s*n)-2/t requires 4*ell*t^2 < s. At width 32 and ell=2 this permits only t=1, with negative radius. The present radius is 2/4096 in the example."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/artifacts/frs-um-subspace-design-order-char-frontier.json",
+      "relationship": "Its first conjunct bounds folded-RS curve MCA via the GG25 sharp-profile radius 1 - tau((ell+1)*t) - 3/(2*t) using only order at least k. In both our ZMod 193 and GF(2^18) examples, tau(3*t) >= 1 for every positive t, making that radius negative, whereas our sliding-parity bound applies directly at radius e/n."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/artifacts/gg25-subspace-design-curve-mca.json",
+      "relationship": "Proves the general degree-ell subspace-design curve MCA bound at radius 1 - tau((ell+1)*t) - 3/(2*t) by curve pinning on the input code. Its sharp-profile radius is negative for every positive t in both high-rate examples here, while our method applies the subspace design to width-u deletion check words instead."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/artifacts/t5-frs-um-sharp-subspace-design-frontier.json",
+      "relationship": "Sharpens the profile numerator from k-1 to k-r at order r (related to affine-line profile bounds in frs-exact-profile-radius-frontier). The present bound uses only the pinned k-1 version on a different width-u check code of degree parameter s+u."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Folded.lean",
+      "relationship": "Supplies admissible folded domains, the code and injectivity on enough blocks. The deletion equivalence and recovery from all deletions are proved here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Frs/LineDecoding.lean",
+      "relationship": "The sharpProfile subspace design bounds the sum of kernel intersection dimensions. We apply it at order ell+1 to the span of the width-u check words."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CurveDecoding.lean",
+      "relationship": "The module-valued curve root bound controls the seeds at one active coordinate. It also handles the case where all incident combinations vanish globally."
+    }
+  ],
+  "research_direction": "T5: mutual correlated agreement of folded Reed-Solomon codes at the first block count that determines a message",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The starting question was whether overlapping agreement sets could share a single parity test. Moving the roots of a deletion mask along the folding orbit gave tests whose values themselves form a folded word. This development includes our local sliding-window calculations and uses the pinned library lemmas directly. I checked the pinned ArkLib coding theory files and the research branch for folded agreement, curve bounds and syndrome results. This was not an exhaustive literature search. No external proof or credited bundle was imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frs-sliding-parity-windows-curve-mca.json",
+    "reproduce": "Run pnp check research/submissions/t5-frs-sliding-parity-windows-curve-mca.json --lean with the pinned pq-theory configuration and verifier image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the sliding parity tests, proved the deletion and extension criteria, and formalized the dimension and incidence bounds in Lean with AI assistance."
+  },
+  "limitations": "This is an upper bound at the specified radius, not a tightness result or a general capacity theorem. The expression can exceed one. The following examples illustrate the hypotheses and are not additional Lean conclusions. In ZMod 193 with SampleableType.ofFintype, take I = Fin 17, w = 5, D(i) = 5^(6*i) and (s,a,e,u,ell,k) = (6,15,2,5,2,85). Powers 192, 96 and 64 give 1, 192 and 84, so w has order 192. The 102 fold exponents are 0 through 101. Here B=20 gives 170/193 instead of the support union bound 272/193. For i=0,1,2 put the coefficients of (z-2*i)*(z-2*i-1) at entry (i,0) across the three words and zero elsewhere. A fit on 15 blocks has at least 87 zero nodes and must be zero. The quadratic coefficient word cannot fit. The combination fits exactly for seeds 0 through 5, one support each and 12 seed-superset incidences. For (0,-v,v) with v evaluating X^85, only 0 and 1 are bad since 90 nodes determine a polynomial of degree at most 85. Over GF(2^18) take a primitive w, 4096 starts w^(32*i) and (32,4094,2,24,2,130984). Exponents 0 through 131071 are distinct. B=14 gives 28672 seeds or 7/64, compared with 16773120 seeds before capping the support union bound."
+}
