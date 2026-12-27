@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 WHIR false linear-claim batch acceptance exact: at most evasionProbBound, exactly 1/q independent, power (t-1)/q attained",
+  "claim": "A false batch of t WHIR linear claims is accepted by the verifier's combined claim Whir.LinearClaim.combine with probability at most the batching schedule's evasionProbBound, exactly 1/q for independent coefficients regardless of t, and the power schedule's (t-1)/q budget is attained, so s repetitions accept a false batch with probability at most evasionProbBound^s and both concrete schedules are sharp; this is the batching soundness charge a WHIR stage lemma consumes when it folds reads and out-of-domain answers into one claim. Contribution.result proves this acceptance law in Lean 4.36.0 against the pinned ArkLib@08dd9464 declarations Whir.LinearClaim, Whir.LinearClaim.combine and Whir.BatchSchedule: (1) for any zero-evading schedule B, claims cls and message m with reachable errors and at least one false claim, the seeds rho whose combined claim combine (B.coeffs rho) cls holds on m number at most B.evasionBound, a fraction at most B.evasionProbBound of the seed space; (2) the power schedule bound is attained: for 1 <= t and t - 1 <= q there are claims and a message with a false claim accepted on exactly t - 1 seeds; (3) independent coefficients accept a false batch on exactly q^(t-1) of the q^t coefficient vectors, probability exactly 1/q; (4) s repetitions of a zero-evading schedule accept a false batch on at most evasionBound^s seed tuples; (5) s repetitions of independent coefficients accept on exactly (q^(t-1))^s tuples; (6) s repetitions of the power schedule attain exactly (t-1)^s accepting tuples. The proof identifies combined-claim acceptance with the schedule combine of the claim errors vanishing, counts the exact fibre of a nonzero linear functional, and realizes the power bound by the coefficients of a product of distinct linear factors. Zero custom definitions occur in the root statement.",
+  "novelty": "New acceptance law connecting the two pinned WHIR batching interfaces that upstream leaves unconnected. ArkLib@08dd9464 proves LinearClaim.error_combine (the combined error is the combination of errors) in Whir/Claim.lean and, separately in Whir/BatchSchedule.lean, that a zero-evading schedule makes a reachable nonzero error vector vanish on at most evasionBound seeds; neither file states the acceptance probability of a false batch under LinearClaim.combine itself, which is the quantity a WHIR stage lemma must charge when reads and out-of-domain answers are folded into one claim. Ours proves exactly that charge for every zero-evading schedule and determines both deployed schedules exactly: independent coefficients accept a false batch with probability exactly 1/q for every batch size t (not merely at most 1/q as upstream's independent_evasionProbBound_le states), the power schedule's t - 1 seed budget is attained by an explicit false batch so it cannot be lowered, and s-fold repetition is exact on both schedules ((q^(t-1))^s and (t-1)^s accepting tuples), giving the necessary and sufficient repetition count for a target soundness level. Nearest credited work bounds abstract schedule evasion from below for arbitrary schedules and counts orthogonal seeds of proximity generators; none of it mentions LinearClaim.combine acceptance. Collision check 2026-12-26: 956 credited research-branch submission slugs scanned (no linear-claim batch acceptance slug; nearest interleaved-linear-claims-mca and t5-whir-batch-evasion-floor read in the original); GitHub search over open and closed PRs for LinearClaim, BatchSchedule, IsZeroEvading, evasionProbBound and LinearClaim.combine returned no competing acceptance statement, and the nearest neighbours are disclosed in prior_art. The root statement contains zero custom definitions and is anchored directly to Whir.LinearClaim.combine and Whir.BatchSchedule.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/Whir/Claim.lean (Whir.LinearClaim, LinearClaim.combine, LinearClaim.error_combine, LinearClaim.holds_combine)",
+      "relationship": "Pinned claim interface: the combined error is the combination of errors, and combinations of true claims hold. It states no acceptance count or probability for a false batch and never mentions BatchSchedule. Ours proves the false-batch acceptance law on combine itself."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/Whir/BatchSchedule.lean (Whir.BatchSchedule, IsZeroEvading, power, independent, eqTensor, evasionProbBound)",
+      "relationship": "Pinned schedule interface: upper bounds (t-1)/q, 1/q, kappa/q for three schedules as error-vector vanishing counts. It never connects evasion to LinearClaim.combine acceptance, gives no exact count for independent coefficients and no attainability for the power bound. Ours proves the acceptance connection, exactness and sharpness."
+    },
+    {
+      "reference": "pq-theory credited t5-whir-batch-evasion-floor-exact-frontier",
+      "relationship": "Arbitrary-schedule lower bound (q^(t-1)-1)/(q^t-1) on evasionProbBound by averaging over error vectors, sharp for the nonzero-coefficient schedule. Abstract schedule optimality; it does not state acceptance of a false LinearClaim batch, the exact 1/q of independent coefficients, or repetition counts. Ours is the combine-acceptance law for the deployed schedules."
+    },
+    {
+      "reference": "pq-theory credited t5-powers-generator-seed-set-zero-evading-spectrum",
+      "relationship": "Exact orthogonal-seed spectrum min(d,|s|) of the restricted powers proximity generator. A generator dot-product count, explicitly not an MCA or claim-acceptance bound. Ours realizes the power bound as acceptance of an explicit false linear-claim batch and its s-fold repetition."
+    },
+    {
+      "reference": "pq-theory credited t5-affine-space-generator-zero-evading-spectrum",
+      "relationship": "Dot-product fibre dichotomy 0 or q^(l-1) for the affine-space generator, explicitly not by itself an MCA bound. Ours counts accepting coefficient vectors of a false claim batch under independent coefficients exactly q^(t-1) with probability 1/q, a different object (LinearClaim.combine acceptance)."
+    },
+    {
+      "reference": "pq-theory credited interleaved-linear-claims-mca",
+      "relationship": "Interleaved linear-claim affine-combiner MCA error bound over rows of a Reed-Solomon code. It bounds exceptional challenges for correlated agreement, not the seed acceptance probability of batching t claims into one combined claim. Ours is the batching acceptance charge with exact schedule parameters."
+    },
+    {
+      "reference": "pq-theory credited rs-power-batch-sharpness",
+      "relationship": "Sharpness of power batching for Reed-Solomon codewords. Codeword-level batching, not acceptance of Whir.LinearClaim.combine under a BatchSchedule, and no repetition tuple count. Ours is stated on the pinned claim/schedule declarations with exact repetition counts."
+    },
+    {
+      "reference": "ACFY24 WHIR (cited in pinned ArkLib BatchSchedule.lean) and GWZC19 power batching",
+      "relationship": "Paper-level batching of linear claims with power and independent coefficients and their soundness errors. The papers do not formalize the exact finite-field acceptance counts, attainability, or repetition tuple counts proved here against the pinned Lean declarations."
+    }
+  ],
+  "research_direction": "Summit T5: WHIR linear-claim batching acceptance soundness over pinned ArkLib Claim/BatchSchedule",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check 2026-12-26 over 956 credited research-branch slugs, open and closed PR search (LinearClaim/BatchSchedule/IsZeroEvading/evasionProbBound/LinearClaim.combine no competing acceptance statement), nearest neighbours read in the original. Gap source: pinned Whir/Claim.lean and Whir/BatchSchedule.lean prove error combination and schedule evasion separately with no acceptance law connecting them. Milestone routes assessed first: the 11 Wave 2 T1/T5 milestones are research-grade, foldingMcaError heavily contested, so a non-milestone exact consequence quantity with a named downstream consumer was chosen."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-linear-claim-batch-acceptance-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-whir-linear-claim-batch-acceptance-exact.json with the pinned pq-theory config and protocol tools; the bundle imports ArkLib.ProofSystem.Whir.Claim and ArkLib.ProofSystem.Whir.BatchSchedule plus narrow Mathlib modules, theorem Contribution.result, Lean 4.36.0, axioms propext/Classical.choice/Quot.sound. Local verification used a verbatim-shaped stub of the pinned declarations with the pinned Mathlib; the real pinned imports are checked by hosted Lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD6783d378d60228Bc3f7BcBAa0F52E1867754eC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the missing acceptance law between pinned Whir.LinearClaim.combine and Whir.BatchSchedule, proved the false-batch acceptance bound for every zero-evading schedule, exact 1/q acceptance for independent coefficients, attainability of the power schedule t-1 budget by an explicit false batch, and exact s-fold repetition counts on both schedules, with zero custom definitions in the root statement, collision-checked against credited, open and closed work."
+  },
+  "limitations": "Batching acceptance for a fixed message and reachable error vector under uniform seeds; it does not reprove correlated agreement of the folded word, the MCA bound of a folding round, or multiround WHIR soundness, and the power attainability construction needs t - 1 <= q distinct roots in the field. Repetition counts are for independent seed tuples of the same schedule against the same false batch."
+}
