@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: AGL24 IsRigid exact threshold for last-anchored agreement hypergraphs - rigid iff each vertex shares >= k distinct points with the last",
+  "claim": "For the pinned ArkLib@08dd9464 AGL24 intersection-matrix rigidity predicate ReedSolomon.IsRigid H k alpha (H an agreement hypergraph on Fin (s+1) vertices indexed by a finite type, alpha evaluation points in a field K, k the message degree bound), suppose every edge is last-anchored: each H i has card at most 1 or contains the last vertex Fin.last s. Then IsRigid H k alpha holds if and only if for every non-last vertex j : Fin s, k is at most the number of DISTINCT evaluation values alpha i over coordinates i whose edge contains both j.castSucc and the last vertex (Set.ncard of the alpha-image, so collisions of alpha are counted once, exactly). Necessity is sharp at every vertex: if some j shares fewer than k distinct values with any other vertex, the single-vertex tuple supported at j with polynomial prod_{a in shared values} (X - C a), of degree equal to that count, is a nonzero kernel tuple, so H is not rigid; under the anchored hypothesis the shared values of j are exactly its last-shared values. Sufficiency: a kernel tuple vanishes at the last vertex, hence each non-last component vanishes at its >= k distinct last-shared evaluation values while having degree < k, so it is zero. The threshold is exact in k, in s, and in the evaluation-point collisions, with no injectivity hypothesis on alpha.",
+  "novelty": "Upstream ArkLib@08dd9464 IntersectionMatrix.lean defines IsRigid and proves isRigid_iff_mulVec_injective, isRigid_iff_exists_aeval_det_ne_zero, not_isRigid_of_mem_code (not-all-equal agreeing codewords destroy rigidity) and a determinant degree bound, but no threshold characterization of when rigidity holds, no single-vertex sharpness construction, and no accounting of evaluation collisions. The new step is the exact anchored threshold: necessity via the root-polynomial single-vertex kernel tuple (degree exactly the distinct shared value count) and sufficiency via root counting against degree < k, identifying shared with last-shared values under the anchored hypothesis. Nearest records are different: t5-agreement-hypergraph-slack-exact-frontier concerns weight slack of uncovered coordinates in the AGL24 budget, and the credited weakly-partition-connected subfamily record concerns existence of a heavy subfamily; neither states IsRigid, an intersection-matrix kernel threshold, or a per-vertex distinct-evaluation-point iff. Dedup 2026-12-27: GitHub PR search in MuncleUscles/pq-theory for IsRigid and intersectionMatrix returned 0 hits, for AGL24 / agreement hypergraph only the two records above; research tree (1984 paths, not truncated) has no rigid/intersection-matrix record.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 Data/CodingTheory/ListDecodability/Bounds/ReedSolomon/IntersectionMatrix.lean: ReedSolomon.IsRigid, isRigid_iff_mulVec_injective, not_isRigid_of_mem_code, degreeOf_det_submatrix_le",
+      "relationship": "Pinned AGL24 rigidity predicate and its matrix/codeword characterizations; the exact anchored threshold and sharpness construction are proved here."
+    },
+    {
+      "reference": "Alrabiah-Guruswami-Li, Randomly punctured Reed-Solomon codes achieve list-decoding capacity over linear-sized fields (AGL24), reduced intersection matrix / rigidity",
+      "relationship": "Source of the rigidity notion for agreement hypergraphs in RS list-decoding capacity; this is the exact finite threshold in the anchored case."
+    },
+    {
+      "reference": "research record t5-agreement-hypergraph-slack-exact-frontier",
+      "relationship": "Nearest agreement-hypergraph record: AGL24 weight slack, not an IsRigid kernel threshold."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding to capacity: AGL24 agreement-hypergraph rigidity of the reduced intersection matrix, exact finite thresholds.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib AGL24 intersection matrix and IsRigid",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (IntersectionMatrix.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6e34c17741299fb0226976b187af38eb8cc6bcf1."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the blacklisted list after #3890/#3891 verdicts (GS param-cert, curve-generator zero-code MCA, RS full-rate, agreement CS-deficit, WPC, affine Johnson, tiny-code, generator, symbol-map, pairwise Johnson, Lambda, sample-incidence, codim-one, epsPg): IsRigid/intersectionMatrix had zero PR hits and no research record, upstream gives only matrix/minor/codeword characterizations, and the anchored exact threshold is provable with a small statement (pp.all about 4.6KB)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-isrigid-anchored-hypergraph-exact-threshold.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-isrigid-anchored-hypergraph-exact-threshold.json; locally the B_test-wrapped assembly (import Init + imports + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact IsRigid threshold for last-anchored AGL24 agreement hypergraphs: rigid iff every non-last vertex shares at least k distinct evaluation values with the last vertex, with a sharp single-vertex root-polynomial kernel construction below the threshold and exact collision accounting for non-injective evaluation points."
+  },
+  "limitations": "The iff is under the last-anchored hypothesis (every non-singleton edge contains the last vertex); for general hypergraphs the proof gives the sandwich that shared-value counts >= k at every vertex are necessary and last-shared counts >= k are sufficient, but only the anchored iff is stated."
+}
