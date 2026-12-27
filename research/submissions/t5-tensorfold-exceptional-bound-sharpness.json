@@ -1,0 +1,50 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted: limitation-closure hunt over merged pq-theory records (#3672 tensor-fold complement bound states no matching lower bound / sharpness instance for general e), anti-duplication search across pq-theory, exact brute witness over F_2/F_3/F_5/F_7, Lean formalization of the sharpness instance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x8D008a725A3201F19CE5Cd45cFD9B30DB6e3A71f"
+  },
+  "claim": "Summit T5 sharpness of the shared-level binary tensor fold exceptional bound q^h-(q-e)^h, closing the explicit limitation of merged pq-theory #3672 (count bound only: no matching lower bound / sharpness instance for general e). For every finite field F with q=|F|, every exceptional set E subset F with e=|E| and every height h: the zero code on the coordinate set E at agreement threshold a=1 has a FullSetLevelWitness with count e (at each coordinate a binary line fold of a family vanishes without both children vanishing for at most one challenge, so the exceptional set has at most e elements), and for the product leaf family u leaf s = prod_j (if leaf j then 1-s else -s), whose fold is prod_j (r j - s) at coordinate s, the levelwise bad challenge tuples tensorFoldBad are exactly the tuples meeting E, hence exactly q^h-(q-e)^h in number: (tensorFoldBad).card + (q-e)^h = q^h. The distinct non-routine obstacle is forcing the tail-dependent chosen exceptional set at every node simultaneously: at a good tail, decomposition of the zero family fails at every root challenge r0=s in E, so any valid exceptional set contains E and the card bound forces it to equal E; induction over the height with a somewhere-nonzero coefficient invariant (at each coordinate some family member has nonzero coefficient, preserved because -s and 1-s never both vanish) gives good iff no challenge lies in E.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-tensorfold-exceptional-bound-sharpness.json",
+    "kind": "formal",
+    "reproduce": "Lean: pnp check research/submissions/t5-tensorfold-exceptional-bound-sharpness.json and hosted preflight; artifact imports ArkLib.Data.CodingTheory.ProximityGenerator.BinaryTensorFoldAgreement only (pinned ArkLib@08dd9464, the import of merged #3672), no sorry, no native_decide, root statement references only pinned TensorMCA declarations and Finset operations (self_defs = 0 in statement; helper lemmas are private). Compile GitHub Actions run 51916161100 (inescz-cyber/ethpq-compile-check, isolated ArkLib@08dd9464 build) lean --trust=0, axioms [propext, Classical.choice, Quot.sound]. Exact brute witness over F_2/F_3/F_5/F_7, every e<=q, heights 0..4: fold product formula, bad iff tuple meets E, count q^h-(q-e)^h, and witness exceptional-set card at most e for all single-member families at small parameters, all verified."
+  },
+  "kind": "lemma",
+  "limitations": "Sharpness instance only: the zero code on coordinate set E at threshold a=1 with the product leaf family; it shows the complement bound q^h-(q-e)^h of #3672 cannot be improved in general for any e<=q and any height, but does not classify extremal codes or families, does not give a matching lower bound for a prescribed nontrivial code, and the probability form 1-(1-e/q)^h is the quotient of this count rather than a separate VCVio probability theorem.",
+  "novelty": "Search-first 2026-12-26 via GitHub API: repo:MuncleUscles/pq-theory tensorFoldFamilyBad sharpness total 0; 'tensor fold' sharpness lower bound total 0; FullSetLevelWitness total 0 in PR title/body search (the merged #3672 record itself is in research/submissions, slug t5-tensorfold-exceptional-complement-bound, read in full); slug t5-tensorfold-exceptional-bound-sharpness absent from research branch (404). Nearest record is merged #3672, whose stated limitation is exactly the absence of a matching lower bound / sharpness instance for general e; this record closes it for every e<=q and every height with a different observable (exact bad set of an extremal instance versus an upper bound for all instances). Upstream ArkLib proves only the union bound h*e*q^(h-1).",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #3672 t5-tensorfold-exceptional-complement-bound (merged 2026-12-25)",
+      "relationship": "Complement upper bound |bad| <= q^h-(q-e)^h for every full-set level witness, with explicit limitation: no matching lower bound / sharpness instance for general e. This record is that sharpness instance, with exact bad set."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGenerator/BinaryTensorFoldAgreement.lean",
+      "relationship": "Pinned upstream definitions FullSetLevelWitness, TensorFoldFamilyGood, tensorFoldBad and union bound tensorFoldFamilyBad_card_le; no sharpness instance for the complement bound."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Limitation-closure hunt 2026-12-26 over merged pq-theory records: #3672 states no matching lower bound / sharpness instance for general e; the zero code on E with product leaves prod_j(r j - s) forces the chosen exceptional set to equal E at every good-tail node.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "PR #3672 merged status and submission limitations text read via GitHub API 2026-12-26; policy v7 objective T5 (ArkLib folding MCA) read from .open-math/open-policy.json at main, protocol pin 6e34c17741299fb0226976b187af38eb8cc6bcf1.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3672",
+        "relationship": "Merged complement bound whose explicit limitation this sharpness record closes.",
+        "title": "Shared-level binary tensor fold exceptional complement bound"
+      }
+    ]
+  },
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: ArkLib binary tensor fold / folding MCA exceptional-challenge frontier",
+  "schema_version": 3,
+  "title": "Summit T5: binary tensor fold exceptional bound q^h-(q-e)^h is sharp for every e, height (formal)"
+}
