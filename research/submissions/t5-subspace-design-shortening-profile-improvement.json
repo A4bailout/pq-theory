@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: shortening a subspace-design code improves its profile to (n*tau-t)/(n-t) and preserves nontriviality exactly",
+  "claim": "One Lean theorem, Contribution.result (0 self-definitions in the statement, pinned ArkLib CodingTheory.IsSubspaceDesign). For a tau-subspace-design code C on n blocks over an arbitrary field and alphabet F^s, and any deleted set T of t blocks, the shortened code D (words of C vanishing on T, restricted to the remaining blocks) satisfies the complete frontier: (1) D is a subspace design for the exact transformed profile r |-> (n*tau r - t)/(n-t), for every r, including the boundary t=n; (2) nontriviality is preserved exactly: for t<n, the transformed profile is at most 1 iff tau r <= 1; (3) in the nontrivial regime tau r <= 1 the profile improves, tau' r <= tau r; In particular shortening a folded Reed-Solomon code at t folds moves its sharp design profile by exactly this improving law, the profile input list-decoding and curve-MCA bounds consume.",
+  "novelty": "Credited #3932 (merged 2026-12-27) proves the puncturing profile law n*tau/(n-t) and its limitations state verbatim: 'Puncturing only: shortening (forcing vanishing on the deleted blocks before restricting) obeys a different, improving law and is not claimed.' This is that law. The mechanism is different, not a parameter variant: puncturing lifts through a noncanonical linear section and only dominates kernels, while shortening lifts canonically (restriction is a bijection on words vanishing on T), kernels on remaining blocks are exactly preserved, and each deleted block contributes its full test dimension t*dim A to the design sum, which is subtracted in the numerator. Hence the consequences reverse: nontriviality tau<=1 is preserved exactly instead of requiring tau<=(n-t)/n, the profile strictly improves in the nontrivial regime. Anonymous operation-name and title-concept searches (subspace design shortening profile, IsSubspaceDesign shortening, design profile transformation) over open, closed and merged pq-theory PRs return only #3932 itself; no shortening profile law is claimed anywhere.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3932",
+      "relationship": "Merged puncturing exact profile frontier n*tau/(n-t) with worsening and nontriviality classifications; its limitations explicitly leave the shortening improving law unclaimed. Different operation (delete coordinates vs force vanishing then delete), different lift (linear section with kernel domination vs canonical bijection with exact kernel accounting), opposite consequences (worsening vs improvement and vanishing threshold)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3582",
+      "relationship": "Merged interleaving invariance: repeating rows preserves the design profile exactly. No deleted or shortened coordinates and no profile transformation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3423",
+      "relationship": "Merged sharp subspace-design profile of folded RS and multiplicity codes for every order r<=s; identifies which profile those codes have. Here the profile of an arbitrary design code is transformed exactly under shortening, applying to folded RS via that profile."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2279",
+      "relationship": "Merged exact IsSubspaceDesign profile frontier for specific codes; no operation on codes and no profile transformation under shortening."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps, correlated agreement and exact code structure",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3932",
+        "title": "Summit T5: subspace-design puncturing exact profile frontier",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Closest credited precedent: puncturing profile law whose limitations explicitly state the shortening improving law is not claimed; this submission proves that shortening law with exact kernel accounting and the vanishing threshold.",
+        "priority_evidence": "Merged 2026-12-27; limitations verbatim: shortening obeys a different, improving law and is not claimed."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib: verified arguments of knowledge in Lean",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned upstream library supplying CodingTheory.IsSubspaceDesign, the design property folded Reed-Solomon and univariate multiplicity codes satisfy, anchored literally in the statement.",
+        "priority_evidence": "Pinned ArkLib revision 08dd9464 in the pq-theory policy stack; SubspaceDesign module defines the profile predicate."
+      }
+    ],
+    "discovery_basis": "Source: new credited limitations increment after 2026-12-27 07:19 CST (#3943/#3942/#3941/#3932 merged). #3932 limitations name the shortening law as unclaimed. Anonymous double collision (operation names + title concepts, open/closed/merged): subspace design shortening profile 0, IsSubspaceDesign shortening 0, subspace design profile transformation only #3932. Closest #3932 read in full (statement, novelty, limitations). Formalized from scratch: canonical lift through the restriction bijection, exact kernel equality on remaining blocks, full-dimension contribution of deleted blocks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-subspace-design-shortening-profile-improvement.json",
+    "reproduce": "Local Lean 4.36.0 full compile of the artifact source with imports ArkLib.Data.CodingTheory.SubspaceDesign and Mathlib.Tactic against the pinned ArkLib stack (serial lean-throttle, writer priority), exit 0, no warnings."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Shortening only: puncturing obeys the worsening law of #3932 and is not reproved. The transformed profile (n*tau r - t)/(n-t) is the exact value forced by exact kernel accounting; improvement tau'<=tau is claimed only in the nontrivial regime tau r<=1 (for tau r>1 the formula still holds and the profile worsens). No list-size or MCA bound is reproved: the result transforms the design profile that those bounds consume, including for folded Reed-Solomon codes via their known sharp profile."
+}
