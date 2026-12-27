@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: onFactor locality commutant exact frontier - factor placement iff commutes with complementary register (formal)",
+  "claim": "Stated over the pinned VCVio declaration Quantum.onFactor (VCVio.Quantum.VC.Unitaries: the placement of a matrix on one factor of a split register, the building block of Quantum.cellControlled and hence of the Record(U) and Record(MultiExtract,U) unitaries of ePrint 2025/2166 section 7, Summit T1 multi-extractable vector commitments), for finite registers A and R and every operator B on A x R. Contribution.t1_onfactor_locality_commutant_exact_frontier proves the exact locality frontier: B commutes with every operator Quantum.onFactor (Equiv.prodComm A R) N placed on the complementary R factor if and only if B is itself placed on the A factor alone, B = Quantum.onFactor (Equiv.refl (A x R)) M, and the placed matrix M is then unique whenever R is inhabited. Commuting with the whole rest register is therefore not merely sufficient but also necessary for an operator to act on the selected factor alone: this is the exact no-leakage certificate consumed when certifying that a record/extractor step touches only its selected cell and nothing in the complementary register, and conversely any operator with no leakage to the rest is a factor operator.",
+  "novelty": "New structural axis: the commutant characterisation of factor placement itself. Upstream proves onFactor_apply, that a unitary on one factor is unitary, multiplicativity and onFactor_one, and uses onFactor inside cellControlled/recordUnitary/recordMEUnitary, but does not prove the converse locality classification: that commuting with all complementary-factor placements forces an operator to be a factor placement, with uniqueness of the placed matrix. The obstruction is exact: a single matrix unit on the complementary register already detects any entry of B that changes the complementary coordinate or depends on it, so no weaker commutation hypothesis can certify locality. Searches found no onFactor/commutant/locality slug, brick or PR title; the credited record-unitary card computes entries/composition/adjoint of cellControlled, a different axis.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.onFactor, Quantum.onFactor_apply, Quantum.onFactor_mul, Quantum.onFactor_one, Quantum.cellControlled, Quantum.recordUnitary, Quantum.recordMEUnitary (Quantum/VC/Unitaries module).",
+      "relationship": "Upstream defines factor placement and proves entry formula, unitarity, multiplicativity and identity; it does not prove the commutant/locality classification or uniqueness of the placed matrix proved here."
+    },
+    {
+      "reference": "ePrint 2025/2166 section 7 (purified extractor and record unitaries, Def 7.2).",
+      "relationship": "Source of the record/extractor unitaries built from onFactor placements on a split cell; the exact no-leakage frontier here is formalised over the pinned VCVio declaration, not a restatement of the paper."
+    }
+  ],
+  "research_direction": "Summit T1 multi-extractable vector commitments: exact locality of the record/extractor unitaries (ePrint 2025/2166 section 7).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on MuncleUscles/pq-theory: research-branch tree 1916 entries (onfactor/commutant/locality/factor-local slug hits 0), GitHub PR search onFactor (0), onFactor commutant (0), factor locality unitary (0), commutant tensor factor (0); open PR titles 298 and closed 500 fetched, instability/joint hits only already-known cards, none on factor locality. Local bricks/work submissions: onFactor only in credited record-unitary card (different axis)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-onfactor-locality-commutant-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.VC.Unitaries]: timeout 180 lake env lean --trust=0 on the artifact source with the import prepended exits 0 (11s), axioms [propext, Classical.choice, Quot.sound]; pp.all of the root theorem 7,995B; pnp check syntax-pass, estimatedStatementBytes 2,355, rawSpecBytes 427, sourceBytes 6,229, no warnings."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact onFactor locality commutant frontier over the pinned Quantum.onFactor declaration (complementary commutation iff factor placement, with uniqueness when the complementary register is inhabited), and verified it locally."
+  },
+  "limitations": "Registers A and R are finite with decidable equality, as in the record/extractor applications. Uniqueness of the placed matrix is stated when R is inhabited; for empty R the whole register is empty and placement exists trivially. The result classifies factor locality itself; it does not prove a multi-extractability or unforgeability bound."
+}
