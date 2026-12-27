@@ -1,0 +1,48 @@
+{
+  "attribution": {
+    "contributions": "Selected uncovered shear-cubic centre frontier from duplicate search over pq-theory research and open PRs, stated the transverse-fibre exact agreement classification, spectrum, double gap and double-root stratum, wrote Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  },
+  "claim": "ShearCubicFrontier.t5_shear_cubic_centre_affine_plane_exact_frontier proves in Lean 4.36, for every finite field F with q=Fintype.card F and every affine word d*x+e*y+f on the grid F x F, the exact agreement count A with the shear-cubic centre word w(x,y)=x+y^3, stated over baseline field and Finset operations with q, A and r let-bound, where r is the number of distinct roots of the depressed cubic y^3=e*y+f: if d!=1 then A=q exactly for every e and f; if d=1 then A=q*r exactly; r<=3; the full spectrum is {0,q,2*q,3*q} with A<=3*q; A=3*q iff d=1 and r=3, A=2*q iff d=1 and r=2, A=0 iff d=1 and r=0, and A=q iff d!=1 or r=1; the two-root stratum is exactly the double-root stratum r=2 iff e=3*a^2 and f=-2*a^3 for some a!=0 with 3*a!=0 (roots a and -2*a); and there is a double agreement gap A<=q or A=2*q or A=3*q, so no affine word agrees in a number of points strictly between q and 2*q or strictly between 2*q and 3*q.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-shear-cubic-centre-affine-plane-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-shear-cubic-centre-affine-plane-exact-frontier.json --lean with the pinned Policy v7 verifier (Lean 4.36.0)."
+  },
+  "kind": "lemma",
+  "limitations": "The single shear-cubic centre word x+y^3 against the affine plane (degree-one Reed-Muller) code on the full grid F x F only: general shear centres x+g(y) for other g, higher-degree Reed-Muller codes, rectangular grids, and a list-size census over all affine words are not classified. The spectrum is a containment: which of the four values occur depends on q and on the depressed cubic y^3-e*y-f over F, and the double-root characterisation of r=2 is stated through the parameter a rather than a discriminant polynomial. The result is an exact finite-field agreement classification for this centre, not a general Reed-Solomon proximity theorem.",
+  "novelty": "Searched 2026-12-27: the 1035 pq-theory research submissions contain hyperbola and square-linear affine-plane centre classifications and a binary-quadratic-form affine frontier, and no shear-cubic or x+y^3 centre; 256 open PRs contain no shear-cubic affine-plane centre. The new step is the transverse fibre: unlike the monomial centres x^k*y, whose columns resonate at k-th roots of the slope e, here the fibre over y is linear in x with slope 1-d independent of y, so off the single shear resonance d=1 the agreement is exactly q for every e and f, while on resonance whole rows switch on at the distinct roots of the depressed cubic y^3=e*y+f, giving A=q*r, spectrum {0,q,2*q,3*q}, a double gap above q, and a double-root characterisation of the r=2 stratum that no credited affine-plane spectrum exhibits.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-hyperbola-centre-affine-plane-exact-frontier (PR #3041)",
+      "relationship": "Hyperbolic monomial centre x*y against the affine plane code: spectrum {q-1,2*q-1} from a single resonant column x=e. Different centre and mechanism: here the fibre over y has slope 1-d independent of y, agreement is exactly q off the shear resonance d=1, and whole rows switch on at depressed-cubic roots, giving spectrum {0,q,2*q,3*q} with a double gap."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-square-linear-centre-affine-plane-exact-frontier (PR #3440)",
+      "relationship": "Degree-three monomial centre x^2*y against the affine plane code with square-root fibre trichotomy in the column direction. Closest code, transverse mechanism: the shear-cubic centre x+y^3 fibres over y, not x; its resonance is the single slope value d=1 rather than roots of e, and its stratum r=2 is characterised as the double-root locus e=3*a^2, f=-2*a^3."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-binary-quadratic-form-affine-agreement-discriminant-frontier (PR #3804)",
+      "relationship": "Every binary quadratic form against the affine plane code, discriminant/isotropy trichotomy, maximum 2*q. Different object: homogeneous degree-two forms only; the shear-cubic centre x+y^3 is inhomogeneous of degree three, reaches agreement 3*q, and its spectrum is governed by distinct-root counts of a depressed cubic rather than a discriminant sign."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-product-centre-three-variable-affine-exact-spectrum",
+      "relationship": "Product centre in three variables against the affine code on a three-dimensional grid. Different dimension and centre: the present result is the two-variable grid F x F with centre x+y^3, where cancellation of the first coordinate at d=1 is the whole resonance mechanism."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited cubic-centre-rs2-spectrum",
+      "relationship": "Univariate cubic centre x^3 against RS(q,2) lines. Different code (dimension-two Reed-Solomon on F, not the affine plane code on F x F) and different centre; no shear resonance, no whole-row switching, and no {0,q,2*q,3*q} spectrum."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Slot opened 2026-12-27 after pq-theory #4082 (cubic-linear centre x^3*y) reached final jury rejection with 0 points; the Portal ethpq runs are complete at the ceiling, so this ticket is for research points toward the 1M GEN pool. Duplicate search over 1035 pq-theory research submissions plus 256 open PRs found hyperbola and square-linear affine-plane centre classifications and no shear-cubic x+y^3 centre. The family was selected for its transverse fibre structure: over y the agreement equation is linear in x with slope 1-d independent of y, so the classification is exact with a single resonance value d=1, whole-row switching at depressed-cubic roots, and a double-root characterisation of the two-root stratum via the third formal root -a-b. Root stated over baseline field/Finset operations (no candidate-defined declarations in the root; q, the agreement count and the root count let-bound once so the canonical rendered statement stays far below the 32768-byte limit); proof by transverse linear-fibre counts, the polynomial root bound for X^3-e*X-f, the third-formal-root construction for the r=2 stratum, and a finite arithmetic case split.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T5 RS proximity: shear-cubic centre x+y^3 vs affine plane code exact transverse-fibre frontier, double gap and double-root stratum",
+  "schema_version": 3,
+  "title": "Summit T5: shear-cubic centre x+y^3 vs affine plane code exact frontier - spectrum {0,q,2q,3q}, double gap, double-root stratum (formal)"
+}
