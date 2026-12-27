@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib needs no determination hypothesis: exact agreement, the seed count, the interleaving transfer and the level-witness equivalence hold for every code",
+  "claim": "Contribution.result proves five statements about pinned ArkLib@08dd9464 objects (Code.IsProjectionBad, Code.HasExactAgreement, Code.UniformExactAgreement, Code.ModuleCode.moduleInterleavedCode, TensorMCA.binaryEqualityGenerator and TensorMCA.FullSetLevelWitness), each for an arbitrary module code, with no hypothesis on the code at all. (1) Exact agreement from non-badness: if the seed x has one nonzero coefficient G x j0 and x is not projection-bad for the family U at threshold a, then every codeword c that agrees with the combined word on some set of at least a coordinates has exact agreement. (2) The seed count suffices: if the generator has a nonzero coefficient at every seed and at most e seeds are projection-bad, the uniform exact-agreement guarantee holds with count e. (3) The interleaving transfer: under the same nonvanishing condition and the usual seed-count bound, a scalar guarantee with count e gives the guarantee with count e for the row-wise interleaved code C interleaved with any finite row type. (4) The binary equality weights r -> (1 - r, r) never vanish, since they sum to one. (5) Consequently the full-set level witness is exactly the single-line guarantee, for every code: FullSetLevelWitness C a e holds if and only if every binary line has a uniform exact-agreement guarantee with count e. The argument for (1) is the point: apply non-badness not to the given set T but to the full agreement set of c with the combined word, which contains T and so still has at least a elements. The row witnesses then agree with the family at every coordinate where c agrees, and correcting one of them by (G x j0) inverse times (c - s), which lies in the code and vanishes on that set, makes the combination equal c on the nose while the agreement sets match exactly rather than merely containing T.",
+  "novelty": "ArkLib carries Code.DeterminedByAgreement in hasExactAgreement_of_not_isProjectionBad and, through it, in uniformExactAgreement_of_encard_le, uniformExactAgreement_iff_encard_le, uniformExactAgreement_moduleInterleavedCode and TensorMCA.fullSetLevelWitness_iff, and its own note argues the hypothesis is needed because for the full code a seed whose coefficients all vanish leaves a nonzero codeword outside the combinations. This record shows that vanishing coefficients are the only obstruction: one nonzero coefficient at the seed replaces determination outright, and the binary equality weights always have one, so the level-witness equivalence needs no hypothesis on the code. The credited t5-determined-by-agreement-threshold-interleaving-frontier studies the predicate DeterminedByAgreement itself, its threshold n - d + 1 and its behaviour under interleaving, and leaves open whether the exact-agreement machinery needs it; the credited dg25-interleaved-ca-transfer-fails-beyond-unique-decoding shows a different transfer, DG25's affine-line proximity gap, does need its radius hypothesis. Neither touches these four theorems, and no credited record names hasExactAgreement_of_not_isProjectionBad or uniformExactAgreement_moduleInterleavedCode.",
+  "limitations": "The nonvanishing condition cannot be dropped: ArkLib's own note gives the counterexample for a seed with all coefficients zero, so the result replaces one hypothesis by a strictly weaker and checkable one rather than removing hypotheses altogether. The statements are given for module alphabets presented as additive groups and over a field, which is the setting of the line, curve and tensor-fold modules and costs nothing for codes over a field, and the bundled statement instantiates its types at Type, although the proofs behind it are universe-polymorphic. Nothing here improves any bound or count; it widens the codes for which the pinned statements apply.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-determined-by-agreement-threshold-interleaving-frontier.json",
+      "relationship": "Credited exact frontier of the predicate DeterminedByAgreement itself: its threshold, an interleaving dichotomy and a zero classification. It characterizes when the hypothesis holds; this record shows the exact-agreement machinery does not need it at all, so the two are complementary rather than overlapping."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/dg25-interleaved-ca-transfer-fails-beyond-unique-decoding.json",
+      "relationship": "Credited counterexample showing that DG25's interleaved affine-line proximity-gap transfer does need its unique-decoding hypothesis. That is a different transfer with a different hypothesis; read together, the two records separate the transfers whose side conditions are real from those that are not."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode/ExactAgreement.lean",
+      "relationship": "The pinned module that states the four theorems this record strengthens, and whose note on hasExactAgreement_of_not_isProjectionBad argues the determination hypothesis is needed, with a seed whose coefficients all vanish. That seed is exactly what the nonvanishing condition excludes."
+    }
+  ],
+  "research_direction": "T5 exact agreement and interleaving: which side conditions of the pinned transfers are real and which are artefacts of their proofs",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A search for a counterexample to the level-witness equivalence without the determination hypothesis, over every linear code of length two and three over the field of three elements and over sampled module-alphabet codes, found none, and in every case the bad-challenge count of a family equalled that of its code. Reading the pinned proof then showed determination is used in exactly one step, to identify the recombined codeword with c, and that applying non-badness to the full agreement set instead of the given subset removes the need for it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-exact-agreement-without-determination.json",
+    "reproduce": "Lean 4.36.0 against the pinned Policy v7 stack, Mathlib@fc4f59e5 and ArkLib@08dd9464: lake env lean --trust=0 exits 0 on the bundle, whose only import is ArkLib.Data.CodingTheory.ProximityGenerator.BinaryTensorFoldAgreement. #print axioms Contribution.result reports propext, Classical.choice and Quot.sound only, with no sorry, decide, native_decide or bv_decide, and the file elaborates in about three seconds. Equivalently run pnp check research/submissions/t5-arklib-exact-agreement-without-determination.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Searched for the counterexample, found none, located the single step in the pinned proof where determination is used, replaced it by applying non-badness to the full agreement set and correcting one row witness inside the code, and carried the strengthening through the seed-count equivalence, the interleaving transfer and the level-witness equivalence."
+  }
+}
