@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: checked-read label-preserving approximation constant 6 is optimal (formal)",
+  "claim": "Summit T1 reusable compressed-oracle library theorem: the constant 6 in the pinned Quantum.exists_pinch_eq_truncatedCheckedRead_sub_sq_le label-preserving approximation bound for the truncated checked read (response/computational basis, the form consumed by the commutator and state-restoration pinch budgets) is optimal. For every real c >= 0, the following are equivalent: (i) for all finite nonempty X, finite additive answer types Y with a uniform answer measure, Boolean labellings pi of databases and query bounds t, there is a label-preserving matrix S (pinch (fun m => pi m.2) S = S) with squared L2-operator error ||truncatedCheckedRead t - S||^2 <= c * (Database.instability pi t).toReal; (ii) 6 <= c. The upper direction is the pinned bound; the lower direction transfers a response-basis approximant to the phase basis via checkedReadFourier and applies a finite-N column lower bound 6/N - 9/N^2 (N = card Y) for labellings by whether D x0 = some y0 at an extremal character with chi (0,1) * checkedReadAnswerChar chi y0 = -1, amplified over bit-string answer types Y = Fin (s+1) -> ZMod 2 with instability at most 1/N. Hence no constant below 6 can serve in the checked-read pinch budget, and 6 is the exact frontier constant.",
+  "novelty": "First optimality (matching lower bound) result for the constant 6 in the pinned checked-read label-preserving approximation bound: upstream proves approximants with squared error at most 6 * instability and consumes that budget in commutator/state-restoration estimates, but does not show 6 cannot be lowered. This card proves the exact iff frontier 6 <= c over all finite nonempty query types, finite additive answer types, Boolean labellings and query bounds, via a new finite-N column lower bound 6/N - 9/N^2 in the phase basis (residual row identity of checkedReadPhaseCell) transferred through the response-basis Fourier transform and amplified over bit-string answer types. Prior phase-cell/read-drift cards treat different operators (validity/read drift) and one-sided constants; none states optimality of the checked-read pinch constant.",
+  "prior_art": [
+    {
+      "reference": "pinned Quantum.exists_pinch_eq_truncatedCheckedRead_sub_sq_le and exists_pinch_eq_truncatedCheckedReadPhase_sub_sq_le (VCVio CheckedReadBound)",
+      "relationship": "Upper bound only: label-preserving approximant with squared error at most 6 * instability. No lower bound or optimality of the constant 6; this card adds the matching necessity direction and the exact iff frontier."
+    },
+    {
+      "reference": "credited t1-phasecell-weighted-error-constant-frontier (#3460) and t1-weighted-read-drift-constant-frontier (#3062)",
+      "relationship": "Sharp constants for validity phase-cell and weighted read-drift quantities; different operators and error measures, no checked-read pinch approximation optimality."
+    },
+    {
+      "reference": "pq-theory PR #2907 (label-preserving approximation) and #1734/#3335 (checked-read validity)",
+      "relationship": "Nearest label-preserving/checked-read cards; neither states a lower bound showing the constant 6 in the truncated checked-read pinch bound is best possible over all labellings and answer types."
+    }
+  ],
+  "research_direction": "Summit T1 reusable compressed-oracle library: sharp constants for checked-read pinch approximation budgets",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "2026-12-26 dedup: research tree 963 slugs, no checked-read pinch slug; 286 open PR titles, none matching; GitHub search label-preserving approximation only #2907, pinch truncatedCheckedRead 0; nearest merged #2907/#1734/#3335 distinguished in prior_art. Cap: theory creditedOnTrack=3, own open theory PRs 0 before claiming this one, penalty streak 1 (merit 0 on #3815). Resubmission 2026-12-27 on the same PR after the first claim terminated checker-limit invalid (canonical theorem+definitions over the 32768-byte pilot limit, no merit decision, 0 penalty): the statement is restated in the response (computational) basis using pinned truncatedCheckedRead instead of the phase-basis AddChar index type, which reduces the canonical statement size by about 5x while keeping the same iff optimality content; the submission record text is also corrected to describe this result."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-checked-read-pinch-approximation-constant-six-frontier.json",
+    "reproduce": "Lean 4.36.0 imports [VCVio.Quantum.Oracle.Compressed.CheckedReadBound, Mathlib.Tactic]: Contribution.result, root statement uses only pinned/baseline names (truncatedCheckedRead, pinch, Database.instability, OracleSpec.UniformAnswerMeasure), no self-definitions in the statement, source contains no import lines and no sorry/native_decide. Local stub compile 2026-12-27 (lean --trust=0 exit 0) with a stub mirroring the pinned Database/readCellTruncation/truncatedCheckedReadPhase/truncatedCheckedRead/checkedReadFourier/checkedReadAnswerChar/signChar/pinch definitions and the pinned theorems at exact signatures; axioms propext/Classical.choice/Quot.sound plus pinned stub theorems. Canonical-size proxy: pp.all rendering of the root type is 10419 bytes (phase-basis form was about 52.9KB and exceeded the 32768-byte pilot limit), well under the limit with headroom for the definition closure. Hosted compile to be verified by worker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE53B6A9E9e37AcF32Fe49De1a9bed1A4cc9Da973",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formalization and proof that the constant 6 in the pinned checked-read label-preserving approximation bound is optimal: finite-N phase-basis column lower bound 6/N - 9/N^2, Fourier transfer to the response basis, and bit-string amplification giving the exact iff frontier 6 <= c, differentiated against the upstream upper bound and prior phase-cell/read-drift cards."
+  },
+  "limitations": "Optimality is for the squared L2-operator error against Database.instability as stated upstream, over Boolean labellings; the finite-N lower bound is 6/N - 9/N^2, so the constant 6 is attained only as the supremum over answer-type sizes N, not at any fixed finite N."
+}
