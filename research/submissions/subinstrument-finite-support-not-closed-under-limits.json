@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: a limit of finitely supported subinstruments need not be finitely supported, and the countable-support bound on quantum subinstruments is sharp",
+  "claim": "Over pinned QuantumFoundations@5ecbeec2, Lean v4.36.0. The selected statement is a single existential over the library's own types that names no definition of this record: there is a sequence of dependent subinstruments on the natural-number outcome type, each with finite branch support, and one dependent subinstrument with infinite branch support, whose totals the sequence approaches on every input matrix. The witness is the geometric loop the library describes in prose and declines to define: branch n damps the input by 2^-(n+1), the outcome 'stopped after n rounds'. Three facts carry it, each needed by the next. It is a DSubInstrument at all: each branch is completely positive, for which the library has no lemma and which is proved here from the definition through the amplification, and the branches are jointly trace nonincreasing because the geometric weights of any finite set of rounds sum to at most one. Its branch support is the whole outcome type, since every weight is strictly positive and the identity map is nonzero on a nonempty system. And each cut-off after N rounds is again a DSubInstrument, supported in the first N rounds, whose total is the N-th partial sum, so the cut-offs approach the loop by summability of the branch family.",
+  "novelty": "The module header of QuantumFoundations.SubInstrument asserts the statement and proves nothing. It says that loop semantics 'would be the limit of their finite unrollings, and a limit of finitely supported instruments need not be finitely supported, which is why the model does not require finite support', then says outright that 'Loops are not defined in this library'. The assertion is load-bearing there: it is the stated justification for letting the branch family be an arbitrary function on the outcome type rather than a finitely supported one. Nothing in the library exhibits a subinstrument with infinite support. The positive direction is proved, as total_eq_sum for a family vanishing outside a finite set, and pure, ofMap and ofKraus over a finite type produce only finitely supported families, so every construction the library offers lands on the wrong side of the claim. The record also makes countable_support_branch sharp: that theorem gives countable branch support for every subinstrument, and the witness here shows countable cannot be strengthened to finite, which the library nowhere states.",
+  "prior_art": [
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/SubInstrument.lean, the 'Infinitely many outcomes' section of the module header",
+      "relationship": "The gap this record closes. It asserts that a limit of finitely supported instruments need not be finitely supported, describes the geometric loop that would witness it, states that loops are not defined in the library, and proves neither the witness nor the claim."
+    },
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/DSubInstrument.lean, countable_support_branch",
+      "relationship": "Proves every subinstrument has countable branch support. This record shows that bound is sharp by exhibiting one whose support is infinite, which that theorem leaves open."
+    },
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/SubInstrument.lean, total_eq_sum, total_apply and summable_branch_apply",
+      "relationship": "The positive direction and the summability interface reused here: total_eq_sum gives each cut-off's total as a finite sum, total_apply gives the loop's total as the tsum, and the convergence is exactly that the former approach the latter."
+    },
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/MatrixMap.lean, IsCP and IsCP.id",
+      "relationship": "The complete-positivity interface. IsCP.id is the only instance of its shape in the library; no lemma gives complete positivity of a nonnegative multiple of a map, so that step is proved here from the definition."
+    }
+  ],
+  "research_direction": "Whether loop semantics can be built on this limit object: a summable reindexing would need convergence for subinstruments, not just for their totals.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screening module headers for a sharpness or necessity claim that the prose asserts, uses to justify a design decision, and never constructs, then checking that no theorem in the library concludes it and that every construction the library offers falls on the other side."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/subinstrument-finite-support-not-closed-under-limits.json",
+    "reproduce": "Formal Lean over QuantumFoundations at the pinned commit 5ecbeec2, Lean v4.36.0, axioms exactly [propext, Classical.choice, Quot.sound], no sorry, no admit, no native_decide, build exit 0 with an empty log including warnings. Place the artifact source in the QuantumFoundations checkout and run lake env lean on it after lake build QuantumFoundations.SubInstrument."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The loop subinstrument and the proof that it is one, including complete positivity of a nonnegative multiple of the identity from the definition; the geometric weight bound over an arbitrary finite set of rounds; infinitude of its branch support; the finite cut-offs as subinstruments with finite support; the identification of each cut-off's total with a partial sum; the convergence of the cut-offs to the loop; and the selected existential, which states the module header's claim in the library's own vocabulary."
+  },
+  "limitations": "The convergence proved is pointwise in the input matrix, in the norm topology of the output, which is the sense in which the library's own total_apply expresses a total as a tsum of branches; no operator-topology or uniform statement is claimed. The loop's branches are scalar damping maps, the least structure that makes the witness work and keeps it uniform in the system: the claim answered is about finite support of the outcome family, not about the internal structure of the branches, and the library's own description of the loop is a repeated coin flip whose branch effect on the state is exactly such a damping. Loop semantics as such remain undefined, as the library notes; this record supplies the limit object and an approximating sequence, not a general theory of iteration."
+}
