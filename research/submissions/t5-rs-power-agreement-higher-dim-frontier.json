@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib RS power agreement in dimension k >= 2: exact (e+1)l on long rows, cliff at n = k+2e, l-dependent threshold (formal)",
+  "claim": "Let F be a field, d : ι ↪ F an injective domain with n = |ι|, k ≥ 2 the Reed-Solomon dimension, e the error allowance (agreement threshold n - e), l the curve degree bound, and consider ArkLib UniformExactPowerAgreement d w k (n - e) m for batched words w : Fin (l+1) → ι → F, assuming n ≥ k + e + 1. (1) Long rows: if n ≥ k + e + (l+1)e then every word has at most (e+1)l exceptional parameters; the proof intersects l + 1 agreement sets and counts polynomial roots, with a coefficient independent of k. (2) Matching lower bound: for every finite B ⊆ F with |B| ≤ (e+1)l there is a word whose exceptional set must contain B, so (1) is exact whenever (e+1)l parameters exist. (3) Cliff: at n = k + 2e (e, l ≥ 1), whenever (e+1)l + 1 parameters exist some word forces at least (e+1)l + 1 exceptions, so the long-row value fails there; the construction uses e + 1 outlier columns, k - 1 zero anchors and block root polynomials scaled to match the anchor polynomial at a fresh parameter. (4) Shortest row: at n = k + e + 1 every word has at most C(n, k+1) l exceptional parameters, and for any g of degree at most l taking two values, every finite set of parameters z with g(z) equal to a (k+1)-subset sum of domain points is forced, via the word x^(k+1) - g(z) x^k; with distinct subset sums and fully split fibres (e.g. powers of two over ℂ, g = z^l) the bound C(n, k+1) l is attained. (5) One error at n = k + l + 1: the exact budget is max(n, 2l) over fields with at least 2l elements (the field size over smaller fields), via column polynomials R_A(d(i)) R_{D∖{i}}(z) on a partition A ∪ D of sizes k and l + 1. (6) Intermediate rows: for n = k + e(l+2) - t with 1 ≤ 2t ≤ l + 1, the exact budget is max((e+1)l, ⌊(n+t-1)/e⌋), with matching lower bounds under field-size and polynomial-fibre hypotheses. Consequently the long-row threshold must depend on l: (e+1)l is not exact at k = l = 3, e = 1, n = 7 = k + 2e + 2 (budget 7 > 6), and for every constant c, taking k = l ≥ c - 1, e = 1, n = 2l + 1 gives n ≥ k + ce with budget above 2l.",
+  "novelty": "All previous work on this ArkLib quantity treats dimension one: PR #3757 (merged, ours) gives (e+1)l for n ≥ 2e + 2 and (e+2)l at n = 2e + 1, and PR #4210 (ours, open) the half row n = 2e. Searches in MuncleUscles/pq-theory for PowerAgreement and UniformExactPowerAgreement return no PR in dimension k ≥ 2. The k-independent long-row argument, the cliff construction at n = k + 2e and the exact shortest-row value C(k+e+1, k+1) l via subset sums are new.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 UniformExactPowerAgreement",
+      "relationship": "The pinned definition whose exceptional budget is bounded here for dimension k ≥ 2."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3757 (merged)",
+      "relationship": "Dimension one, rows n ≥ 2e + 1. This result handles k ≥ 2 with a different (interpolation and subset-sum) argument."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4210 (open)",
+      "relationship": "Dimension one, row n = 2e. Disjoint from this result (k ≥ 2 here)."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon power agreement: exact exceptional budgets across dimensions and agreement rows",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-27: GitHub PR searches in MuncleUscles/pq-theory for PowerAgreement, UniformExactPowerAgreement and half agreement curve (all results read by title). The bounds and constructions were derived directly and checked in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-power-agreement-higher-dim-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-power-agreement-higher-dim-frontier.json --lean. Locally compiled inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent team under one wallet: a Codex agent found the bounds and constructions and wrote the Lean proof; Claude set the targets, checked novelty against the ledger, reviewed the statement and packaged the submission."
+  },
+  "limitations": "Rows between k + 2e + 1 and k + e(l+2) - (l+1)/2 are settled only for e = 1 at n = k + l + 1; the remaining short rows for e ≥ 2 are open. The shortest-row attainment needs distinct (k+1)-subset sums and fully split fibres, realized over ℂ outside Lean. Lower bounds need enough field parameters."
+}
