@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 RS tensor-of-lines MCA sandwich: (q-1)/q eps <= tau <= 2 eps, zero iff, UD transfer",
+  "claim": "Tensor-of-two-affine-lines MCA sandwich for Reed-Solomon codes on the T5 ladder, anchored to pinned CoreDefinitions.mcaError, AffineLineGenerator, TensorGenerator_Explicit and ReedSolomon.code (ArkLib@08dd9464). For domain size n, dimension k with 0<k<=n, radius delta<=1, writing eps for the affine-line MCA error and tau for the MCA error of the tensor product of two affine lines (seed (x,y), four rows): (1) tau <= eps+eps, the tight BCGM25 tensor bound with no row-count factor; (2) ((q-1)/q)*eps <= tau where q=|F|, by embedding an affine family in the second tensor coordinate and discarding the y=0 slice; (3) tau=0 iff eps=0; (4) tau<=1; (5) eps+eps<1 implies tau<1; (6) eps>0 implies tau<eps+eps+eps, strictly beating the naive row-scaled 3*eps bound; (7) in the unique-decoding regime 2*delta*n<n-k+1 the sandwich transfers to correlated agreement: tau<=epsCa+epsCa and ((q-1)/q)*epsCa<=tau; (8) both errors are constant on the 1/n radius grid: equal floor(delta*n) gives equal errors. Source is 5851 bytes, far below the serialized-proof-node failures of the previous two pq-theory submissions.",
+  "novelty": "Pinned ArkLib proves the general tensor MCA bound only as an IsMCAGenerator implication (LinearTransformations.isMCAGenerator_tensorGenerator_tight) and never evaluates it for the tensor of two affine lines over a Reed-Solomon code, never proves a matching lower bound, and never states the zero-iff, strict improvement over the row-scaled bound, unique-decoding epsCa transfer, or grid constancy for this generator. The lower bound is new: embedding V as U(i,1)=V(i), U(i,0)=0 makes the tensor combination y times the affine combination, so every affine bad seed with y nonzero is tensor-bad, giving the (q-1)/q factor. Together the two sides pin tau between (q-1)/q*eps and 2*eps for every RS code and radius, so tensoring two lines neither creates MCA error from nothing nor amplifies it beyond a factor 2/(1-1/q).",
+  "prior_art": [
+    {
+      "reference": "ArkLib upstream LinearTransformations.isMCAGenerator_tensorGenerator_tight (ArkLib@08dd9464)",
+      "relationship": "Anchor and closest prior work: general tensor generators add MCA errors. It is an implication between IsMCAGenerator predicates for arbitrary generators/codes; it does not state the RS tensor-of-lines value sandwich, any lower bound, zero-iff, or epsCa transfer proved here."
+    },
+    {
+      "reference": "ArkLib upstream ProximityGap.mcaError_eq_epsCa_of_two_mul_lt_dist and ReedSolomon.dist_eq_of_le",
+      "relationship": "Proof infrastructure for part (7): below half the RS distance n-k+1, affine MCA equals epsCa. Neither states anything about the tensor generator."
+    },
+    {
+      "reference": "pq-theory #3082 codimension-one tensor-curve MCA error exact frontier (closed)",
+      "relationship": "Exact tensor-curve error for codimension-one codes only, via zero-evading spectrum. This bundle is for arbitrary RS dimension k and radius, gives a two-sided sandwich in terms of the affine error itself, and does not compute an exact value."
+    },
+    {
+      "reference": "pq-theory #4207 tensor of two affine lines on RS[n,n-2] at one erasure (open)",
+      "relationship": "Exact value for the single case k=n-2, delta=1/n. Disclosed as closest open work; this bundle covers all k and delta with bounds relative to eps, a different statement that neither implies nor is implied by that exact value."
+    },
+    {
+      "reference": "pq-theory #2550 linear-code MCA information-set bound exact frontier (merged)",
+      "relationship": "Lower bound min(min(m+1,d-1),|F|)/|F| for affine-line MCA of linear codes. It bounds eps from below in absolute terms; it says nothing about the tensor generator or the relative factor (q-1)/q between tau and eps."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: tensor affine-line MCA error sandwich frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Wave-2 Policy v7 pin ArkLib@08dd9464 predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "relationship": "Pinned declarations CoreDefinitions.mcaError, AffineLineGenerator, TensorGenerator_Explicit, ReedSolomon.code, ProximityGap.epsCa and the tight tensor theorem are the anchors; the sandwich, lower-bound embedding, zero-iff and transfers are new.",
+        "title": "ArkLib ProximityGenerator TensorGenerator and ProximityGap Errors at 08dd9464"
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-28: credited pq-theory slug list grep tensor/mcaError 0 exact-sandwich hits; no pq-theory bricks index locally (only bricks-blueprints.txt), bricks gate is slug+GitHub; GitHub live search repo:MuncleUscles/pq-theory TensorGenerator_Explicit 2 hits (#4207 open RS[n,n-2] one-erasure exact value, #3082 closed codimension-one tensor-curve exact), isMCAGenerator_tensorGenerator 1 hit (#3082), iterated/tensor-power MCA 0 hits. No open or merged tensor-of-lines sandwich, lower bound (q-1)/q, or zero-iff for general RS dimension/radius. Built only, not claimed, in lane A after #4155/#4041 serialized-proof-node invalids; source 5851B vs 12257B/8901B of those."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-tensor-line-mca-sandwich-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-tensor-line-mca-sandwich-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the RS tensor-of-lines MCA sandwich (tight upper bound, (q-1)/q lower bound by coordinate embedding, zero-iff, cap, nontriviality, strict improvement over row-scaled bound, unique-decoding epsCa transfer, radius-grid constancy) for pinned ArkLib. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Bounds are relative to the affine-line error eps, not an exact value or absolute soundness bound; the factor gap is 2q/(q-1). Radius delta<=1 and 0<k<=n. Tensor of exactly two affine lines; no t-fold iteration stated."
+}
