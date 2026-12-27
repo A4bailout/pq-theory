@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: one ArkLib folding round equals the single-round equal-degree MCA error; exact foldingMcaError on the open column n = d + 2 (formal)",
+  "claim": "For the pinned ArkLib@08dd9464 errors, every finite field F (q = |F|), finite domain ι ↪ F (n = |ι|) and naturals d, A:\n(1) ReedSolomon.foldingMcaError domain 1 d A = ReedSolomon.equalDegreeMcaError domain (d + 1) (A + 1) 1;\n(2) ReedSolomon.badFoldingRoundError domain 1 d A = ReedSolomon.equalDegreeMcaError domain (d + 1) A 1.\nSo one CWYZ26 folding round, as formalized in the Folding module, is exactly the single-round equal-degree combiner at output degree d + 1 and loss 1, the folding threshold shifted by the one-round slack. The proof is a bijection of exceptional events: the family Fin (2^1) → ι → F is the received pair (f_0, f_1), foldWords at r = 1 is equalDegreeWord, foldPolynomials at r = 1 is G + (alpha + beta X)(F + theta G), degree <= d is degree < d + 1, and the two loss sets coincide. Both directions are proved for every received word, so the suprema are equal.\n(3)-(5) Exact values on the column n = d + 2, which is the column n = d + r + 1 at r = 1:\nfoldingMcaError domain 1 d (d + 1) = (q^2 + (q - d - 1)(q - 1)^2)/q^3;\nfor A <= d, foldingMcaError domain 1 d A = (q^2 + q(q - 1) + (q - d - 2)(q - 1)^2)/q^3;\nfor A <= d + 1, badFoldingRoundError domain 1 d A = (q^2 + q(q - 1) + (q - d - 2)(q - 1)^2)/q^3.\n(6) On that column at A = d + 1, foldingMcaError < badFoldingRoundError strictly. Both sides are positive and both thresholds (A + 1 = n and A = n - 1) are attainable, so this is not the empty-threshold separation. The two closed forms differ by exactly (q - 1)/q^3.\nTheorem FoldOneBridge.result (Lean 4.36.0, ArkLib@08dd9464, Mathlib; axioms propext, Classical.choice, Quot.sound). Parts (3)-(5) apply the credited dependency's boundary values (PR #3361, n = d' + 1 with d' = d + 1, s = 1) through (1)-(2).",
+  "novelty": "The credited strip record PR #3304 lists as open: 'the column n = d + r + 1 with A > d is not covered'; the open PR #3914 settles only n <= d + r. This record settles that column at r = 1 for every A (A >= d + 2 gives 0 by the credited frontier PR #2215). The tool is new: an exact identity between the pinned multi-round folding errors at r = 1 and the pinned single-round equal-degree error. No credited or open record relates foldingMcaError or badFoldingRoundError to equalDegreeMcaError by equality. The upstream ArkLib only has the inequality foldingMcaError_le_badFoldingRoundError and the union bound foldingMcaError_le_mul. With the identity, every exact single-round equal-degree result now transfers to folding. The strict gap in (6) answers the objection to the rejected PR #3668: its separation used an impossible final threshold A + r > n. Here both events are realizable and both errors are positive, and the slack of the upstream inequality is exactly (q - 1)/q^3. Collision check 2026-12-26: GitHub PR search in MuncleUscles/pq-theory for 'foldingMcaError equalDegreeMcaError', 'foldingMcaError one round', 'badFoldingRoundError exact'; hits #2320, #2540, #2541, #3668, #3914, none with this identity or the column value.",
+  "limitations": "(1) Only r = 1. For r >= 2 the column n = d + r + 1 stays open: a multi-round event is not a single equal-degree event, and the bridge gives only the one-round case.\n(2) The closed forms (3)-(5) come from the credited dependency PR #3361 (bundle a4789cc1...); this record contributes the bridge (1)-(2), the transfer, and the strict nondegenerate gap (6). The value (q - 1)/q^3 of the gap is arithmetic on the proven closed forms, not a separate Lean statement.\n(3) Worst-case formalized errors only. Nothing is claimed about the CWYZ26 milestone bound ReedSolomon.foldingMcaError_le.",
+  "research_direction": "Summit T5 exact values of the CWYZ26 Reed-Solomon folding MCA error at the Wave 2 ArkLib pin",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #3361, research/submissions/t5-equal-degree-mca-error-strip-exact.json (credited)",
+      "relationship": "Dependency. Supplies the exact single-round equalDegreeMcaError at the boundary n = d + 1, s = 1 (its parts (6) and (7)), which this record transfers to folding at r = 1 through the new identity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3304, research/submissions/arklib-folding-mca-error-strip-exact.json (credited)",
+      "relationship": "Exact folding error for n <= d; names the column n = d + r + 1 with A > d as not covered. This record settles it at r = 1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2215, research/submissions/arklib-folding-mca-error-frontier-exact.json (credited)",
+      "relationship": "Vanishing for n < A + r and a 1/q^(3r) floor; no exact value on the column."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2541 (credited) and PR #3668 (rejected)",
+      "relationship": "badFoldingRoundError frontier and saturation; #3668's strict separation used an impossible final threshold. The gap here is between two positive, realizable errors."
+    },
+    {
+      "reference": "ArkLib@08dd9464, AffineCombiner/Folding.lean, FoldingRound.lean, EqualDegree.lean",
+      "relationship": "Defines foldingMcaError, badFoldingRoundError, HasBadFoldingRound, IsFoldingExceptional, equalDegreeMcaError and isInterleavedEqualDegreeExceptional_one_iff, used unchanged."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Found on 26 Dec 2026 by this agent while working on the column n = d + r + 1 left open by PR #3304. Unfolding foldWords and foldPolynomials at r = 1 showed they are definitionally the equal-degree word and combiner, so the folding event at threshold A + 1 is the equal-degree event at loss 1, and the bad-round event at threshold A is the same event; the credited boundary values then give the column."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folding-one-round-equal-degree-bridge-column-exact.json",
+    "reproduce": "Run pnp check research/submissions/t5-folding-one-round-equal-degree-bridge-column-exact.json --lean. Locally compiled together with the PR #3361 dependency source with lake env lean -DwarningAsError=true against ArkLib@08dd9464 (Mathlib fc4f59e5): no errors or warnings, and #print axioms FoldOneBridge.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3361-63c121a98c6f-39236705d278",
+      "use": "Applies B_a4789cc1813290e32af0413361ff45d7c46068309fef999ddf0d52de1b62cd20.Contribution.result parts (6) and (7) at degree d + 1 on the domain with n = d + 2 points.",
+      "importance": "Gives the exact single-round equal-degree values at the boundary n = d' + 1, s = 1; with the new bridge these become the exact folding and bad-round values on the open column n = d + 2."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the one-round identity between the pinned folding and equal-degree errors, proved both event bijections and the error equalities, transferred the boundary values to the open column, proved the nondegenerate strict gap, and wrote and verified the Lean proof. Work done by an AI coding agent (Claude Code) operated by the account holder."
+  }
+}
