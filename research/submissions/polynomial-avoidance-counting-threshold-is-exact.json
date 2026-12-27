@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The candidate-set counting threshold for polynomial avoidance is exact at every degree and every forbidden size",
+  "claim": "Over the pinned ArkLib@08dd9464 specialization-avoidance module. A two-sided statement about one counting bound. Above the threshold, for any domain, any nonzero polynomial and any finite forbidden set, a candidate set with more than forbidden.card + c.natDegree elements contains a candidate that is neither forbidden nor a root. At the threshold this fails, and it fails uniformly in both parameters: for every degree d and every forbidden size m there is a configuration over the integers with c nonzero of natural degree exactly d, a forbidden set of size exactly m, and a candidate set of size exactly forbidden.card + c.natDegree in which every candidate is forbidden or a root of c. The witness is explicit and uniform: the roots are the first d positive integers, the forbidden points the first m negative integers, the polynomial the monic product of the linear factors at the roots, and the candidate set the disjoint union of the two. So the strict inequality in the hypothesis cannot be relaxed to an inequality at any degree or any forbidden size, and the bound stated by the module is attained rather than merely sufficient.",
+  "novelty": "The module asserts the sharpness in prose - \"The bound is sharp: if T.card = forbidden.card + c.natDegree, the forbidden points and the roots of c can cover T\" - and proves only the sufficient direction. No extremal configuration appears anywhere in the module, and \"can cover\" is not witnessed: nothing exhibits a degree, a forbidden set and a candidate set that realize the equality case, and no sibling theorem covers it. Proving sharpness at a single degree would restate the comment; what is proved here is a family uniform in both parameters at once, so the equality case is realized at every point of the two-parameter grid rather than at one example. The statement also pairs the realized equality case with the sufficient direction, which makes the threshold exact rather than sharp in one direction only - a statement the module does not make in any form.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/Polynomial/SpecializationAvoidance.lean, the docstring of exists_mem_eval_ne_zero_of_card_add_natDegree_lt_card",
+      "relationship": "The gap this record closes: it asserts the bound is sharp and that the forbidden points and roots can cover the candidate set, and exhibits no configuration that does so."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/Polynomial/SpecializationAvoidance.lean, exists_mem_eval_ne_zero_of_card_add_natDegree_lt_card",
+      "relationship": "The sufficient direction, used as given for the second half of the statement and never reproved; the first half, the realized equality case, is independent of it."
+    },
+    {
+      "reference": "Mathlib card_le_degree_of_subset_roots",
+      "relationship": "The root-counting bound behind the module's sufficient direction; this record uses it only through the module's theorem."
+    }
+  ],
+  "research_direction": "Whether the equality case is realized over every domain large enough to hold the configuration, and the exact threshold for small domains.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screening docstrings that assert a bound is sharp without exhibiting the extremal configuration, then asking whether the equality case can be realized uniformly in every parameter at once."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/polynomial-avoidance-counting-threshold-is-exact.json",
+    "reproduce": "Formal Lean over ArkLib at the pinned commit 08dd9464aa25, Lean v4.36.0, axioms exactly [propext, Classical.choice, Quot.sound], no sorry, no admit, no native_decide, build exit 0 with an empty log including warnings. Place the artifact source in the ArkLib checkout and run lake env lean on it after a build of ArkLib.Data.Polynomial.SpecializationAvoidance. The submitted artifact is 3820 bytes, sha256 1b475f2f3e2f4e92dd17cb7b90e42056d725bf050c4a3ff7e54528520f64de2f; its embedded Lean source is 3556 bytes, sha256 3d6357667a151240166326a1cac32ebca287c3168002b4af5977eeb11c472a05."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "An explicit extremal configuration realizing the equality case of the avoidance counting bound, uniform in the degree and the forbidden size, paired with the sufficient direction to make the threshold exact."
+  },
+  "limitations": "The equality case is realized over the integers. A domain too small to hold d + m distinct elements cannot carry the configuration, so this does not say the bound is attained over every domain, only that no strengthening of the hypothesis to a non-strict inequality can hold in general. The sufficient direction is the module's theorem used as given and is not reproved or improved. Nothing here addresses the two downstream specialization theorems of the module, the injectivity counting bound above them, or the sharpness of the leading-coefficient degree term in the candidate count."
+}
