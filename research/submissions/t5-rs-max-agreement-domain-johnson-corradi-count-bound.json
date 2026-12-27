@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Johnson-Corradi count bound for large maximal agreement domains of an RS code - m a^2 <= n(n+(m-1)(k-1)) (formal)",
+  "claim": "Contribution.result (Summit T5, Reed-Solomon proximity / correlated agreement). Downstream composition on the merged sparse-overlap law #3848 (distinct maximal agreement domains of an RS code meet in fewer than k coordinates): for domain : iota -> F injective, k >= 1, a received word u, and an injective family A : Fin m -> Finset iota such that every A i is a pinned ArkLib LinearCode.IsMaxAgreementDomain (ReedSolomon.code domain k) u (A i) and a <= |A i| for all i, the Johnson-Corradi count bound m * (a * a) <= n * (n + (m - 1) * (k - 1)) holds, where n = Fintype.card iota. Single theorem inside namespace Contribution closed by end Contribution, local proof helpers only, root baseline-only over pinned ArkLib LinearCode.IsMaxAgreementDomain and ReedSolomon.code, no candidate-defined declaration anywhere. Mechanism: sparse overlap (reproved inline from IsMaxAgreementDomain.exists_codeword and ReedSolomon.mem_code_iff_eval determination at k coordinates) plus incidence double counting and Cauchy-Schwarz: (m a)^2 <= (sum_x r_x)^2 <= n sum_x r_x^2 = n sum_{i,j} |A i cap A j| <= n m (n + (m-1)(k-1)), then cancel m.",
+  "novelty": "Scout 2026-12-27 MuncleUscles/pq-theory merged+open+closed plain phrases: 'maximal agreement domain' total 6 (merged #3848 sparse overlap; closed unmerged #2615/#3533/#3060 maximal-domain frontiers, none a count bound), 'IsMaxAgreementDomain' total 0 in issue search, 'maximal agreement domains Johnson' 0, 'agreement domains pairwise intersection' 0, 'Johnson bound agreement domains' 0, 'pairwise sparse agreement' 0, 'Corradi' 0; 'list size maximal agreement' total 3 (closed #1759/#1318 average-radius list frontier unmerged, merged #3327 maximal-agreement list around x^(q^u) classified as affine subspaces - a specific centre, not a general count bound). Search API then hit 403 rate limit on an accented variant query; unscouted leftover phrases 'maximal CA domain count' and 'number of maximal agreement' are disclosed, not claimed clean. Open-100 titles rechecked directly: no maximal-agreement/Johnson/Corradi neighbour (only centre-spectrum Johnson mentions #3965/#3964). Our own merged theory foundations audited: #2555 monomial-curve MCA, #2775 translation-curve MCA, #3181 Prony moments - closed families, not used, no sibling enlargement. This is the downstream counting consequence of merged #3848 that correlated-agreement list-size arguments consume (the pairwise-intersection hypothesis of the Corradi bound in BCGM25 Claim 6.7, noted in pinned ArkLib but with no count bound in the pin: code search Corradi in ArkLib total 0), not a clone or enlargement of #3848, whose statement is pairwise only.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3848 (merged 2026-12-26): distinct maximal agreement domains of an RS code meet in < k coordinates, sharp",
+      "relationship": "Upstream foundation (80/20): pairwise sparse overlap. This record is the downstream family count bound obtained by incidence double counting + Cauchy-Schwarz, which #3848 does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3327 (merged): maximal-agreement RS list around x^(q^u) is all affine F_q-subspaces iff u=1 or (q,u)=(2,2)",
+      "relationship": "Specific centre list classification; here a general bound for any received word and any injective family of large maximal domains."
+    },
+    {
+      "reference": "ArkLib@08dd9464 LinearCode.IsMaxAgreementDomain / IsMaxCADomain.eq_of_card_compl_inter_lt_minDist (pinned)",
+      "relationship": "Pinned anchor definitions and the upstream note that sparse overlap is the pairwise-intersection hypothesis of the Corradi bound (BCGM25 Claim 6.7); the count bound itself is absent from the pin."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps / correlated agreement: count bounds for large maximal agreement domains (Johnson-Corradi)",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Merged #3848 sparse overlap + classical Johnson/Corradi incidence counting: r_x = number of domains containing x; sum r_x >= m a, sum r_x^2 = sum_{i,j}|A i cap A j| <= m(n+(m-1)(k-1)); Cauchy-Schwarz (sq_sum_le_card_mul_sum_sq over Q) and cancel m.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-max-agreement-domain-johnson-corradi-count-bound.json",
+    "reproduce": "pnp format + pnp check research/submissions/t5-rs-max-agreement-domain-johnson-corradi-count-bound.json under Policy v7; local Lean 4.36.0 stub gate (faithful signatures for pinned IsMaxAgreementDomain.exists_codeword and ReedSolomon.mem_code_iff_eval) exit 0, axioms propext/Classical.choice/Quot.sound modulo the two stubbed pinned lemmas, pp.all 6197B, triviality simp/decide/omega/rfl all fail, bundler namespace simulation exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: downstream Johnson-Corradi count bound formalization on merged #3848 sparse-overlap law."
+  },
+  "limitations": "Bound is the Johnson-Corradi counting consequence, not a sharp list-size theorem: no attainability/sharpness example, no epsilon/MCA probability bound, and it is vacuous when a*a <= n*(k-1) beyond the displayed inequality. Requires k >= 1 and an injective family of distinct maximal domains each of size at least a; the sparse-overlap step is reproved inline because merged contributions are not importable dependencies."
+}
