@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: STIR folding Lambda packing decomposition - exact fiber q^(2^d-2^(d-k)), radius amplification 2^k, saturation attained (formal)",
+  "claim": "For a smooth coset FFT domain of size 2^n over a finite field F with q = |F|, folding parameter 1 <= k <= d <= n, challenge alpha, and the Reed-Solomon code C of degree bound 2^d folding to the code C' of degree bound 2^(d-k) on the subdomain, the foldWord map packs C exactly: every word w has fiber encard q^(2^d - 2^(d-k)) if w lies in C' and 0 otherwise. Consequently the list-decoding quantity satisfies Lambda(C, delta) <= Lambda(C', 2^k * delta) * q^(2^d - 2^(d-k)) for every radius delta, and the packing bound is attained at saturation: for delta >= 1 equality holds. Folding therefore amplifies the list radius by exactly the block factor 2^k while each folded codeword carries exactly q^(2^d - 2^(d-k)) preimages.",
+  "novelty": "First exact fiber and Lambda packing decomposition for STIR folding of a smooth Reed-Solomon code. Pinned ArkLib proves foldWord completeness (folded codewords land in the folded code) and block-distance list preservation, but gives no fiber cardinality, no ordinary-radius Lambda bound under folding, and no saturation equality. The new steps are the coefficient-level polyFold fiber count q^(2^d - 2^(d-k)) over the folded code (zero outside it), the block-disjointness radius amplification 2^k for ordinary list decoding, and attainment at delta >= 1, coupling the folding challenge, degree drop d to d-k, block factor 2^k and Lambda in one frontier. Distinct from interleaved candidate-set packing (no fold map or radius transform), KKH26 useful-family packing, and extension-code epsCa sandwich (different code operation and error quantity).",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGap/Folding.lean (foldWord, foldWord_evalOnPoints, foldWord_mem_code_of_mem_code) and Folding/ListDecodability.lean (folding_preserves_block_balls) and ListDecodability.lean (Code.Lambda)",
+      "relationship": "Pinned folding map, completeness and block-ball preservation used as anchors; no fiber count, no ordinary Lambda packing bound and no saturation equality are stated there. This adds all three."
+    },
+    {
+      "reference": "pq-theory credited interleaved RS candidate-set exact packing decomposition (#3925) and KKH26 useful-family packing frontier (#3536)",
+      "relationship": "Packing decompositions for interleaved candidate sets and useful families; neither involves the STIR foldWord map, polyFold fibers, or the 2^k radius amplification under folding."
+    },
+    {
+      "reference": "pq-theory credited stir-adaptive-punctured-shift-quotient-soundness, stir-quotient-degree-correction, t5-folded-stir-pole-capacity (credited slugs)",
+      "relationship": "STIR quotient/pole results; none counts foldWord fibers over the folded code or bounds Lambda of the unfolded code by Lambda of the folded code."
+    },
+    {
+      "reference": "pq-theory dedup 2026-12-27: credited slugs 1028 (stir 3 unrelated quotient/pole, foldword 0), bricks snapshot foldword/SmoothCosetFftDomain 0, PR search open+merged+closed foldWord Lambda 0 / STIR folding Lambda 0 / foldWord fiber 0 / SmoothCosetFftDomain Lambda 0",
+      "relationship": "No prior exact STIR folding Lambda packing decomposition on the track; nearest neighbours distinguished above."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps: exact STIR folding fiber count and Lambda packing decomposition with 2^k radius amplification.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened T5 families 2026-12-27 after #4056 merit rejection; dedup as in prior_art, re-run before signing. Checker-limit repair 2026-12-28: C/C' identified via upstream ReedSolomon.RScodeSet abbrev instead of explicit Submodule-to-Set coercion, canonical exact render 33958 -> 21814 bytes, statement mathematically identical with all three conjuncts retained. Proof compiled assembled --trust=0, axioms propext/Classical.choice/Quot.sound, trivial probe 0/3."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-stir-folding-lambda-packing-decomposition.json",
+    "reproduce": "Assemble imports + source, run lean --trust=0 (exit 0); #print axioms gives propext, Classical.choice, Quot.sound. Triviality probe 0/3 parts."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the STIR folding Lambda packing decomposition after credited-slug, bricks and open+merged+closed PR deduplication; derived the exact polyFold fiber count, block radius amplification and saturation equality, formalized in Lean under the pinned toolchain and verified with --trust=0."
+  },
+  "limitations": "Smooth coset FFT domain with 1 <= k <= d <= n and degree bounds powers of two as in pinned STIR folding; Lambda bound is for ordinary relative radius with amplification 2^k, saturation equality at delta >= 1. No MCA/epsCa bound is claimed."
+}
