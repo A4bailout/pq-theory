@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Interleaved Reed-Solomon lists at 2e = n-k+r: unit cosets determine every pairwise error-support intersection",
+  "claim": "Let F be a finite field and let d embed n positions into F. Write C for ReedSolomon.code d k, the evaluation code of polynomials of degree below k. Take natural numbers n, k, r, e with r < e and n + r = k + 2e. For an array Y of r rows on these positions, write Y a for the linear combination of its rows with coefficient vector a in F^r. Assume that Y a in C implies a = 0 for every a. Let B consist of positions i for which Y a minus the unit vector at i belongs to C for some a, and put b = |B|. Let L be Code.interleavedAgreementList C (n-e) Y, the arrays with rows in C that match Y in at least n-e whole columns. Write S(U) for the set of columns where U differs from Y. Then (1) |L| * (e-b) + b <= n, with natural subtraction. (2) If |L| >= 2 then b < r. (3) If |L| >= 2 then |S(U)| = e for every U in L. (4) For every distinct U,V in L, S(U) intersect S(V) equals B.",
+  "novelty": "Earlier rank-boundary work on packing or projection collapse uses deletion of private positions to pack disjoint supports. Rank-adaptive syndrome arguments use restriction injectivity and dimension counting to prove uniqueness. We prove that S(U) intersect S(V) equals the unit-coset set B for every distinct pair, even for a two-member list with nonempty B.\n\nFor distinct candidates U,V with supports S,T, distance leaves more than e-r positions in S outside T. Delete e-r of them from S. If a row combination of Y-U matches a pattern supported on the overlap at all retained sites, it matches everywhere. Indeed, it differs from the corresponding combination of Y-V by a codeword supported on T and the deleted positions, at most n-k sites. The zero pattern gives injectivity on at most r retained sites. Counting forces exactly r sites and surjectivity, so |S| = e. The key step is to lift each unit on the overlap by the same argument, putting its position in B. Conversely, omitting a position of B from any support would give a nonzero codeword on at most e+1 sites. Removing B leaves disjoint sets of size e-b, giving the packing bound |L| * (e-b) + b <= n.\n\nFor scope, consider n=128, k=116, e=8, r=4. Here 120^2 < 128*115, outside the positive Johnson slack range. This informal F_257 example illustrates the empty-core case. It does not witness a nonempty core. On the 128th roots of unity take rows x^(120+j) for 0 <= j < 4. Any nonzero combination minus a codeword has degree from 120 to 123, so it has weight at least five. Thus the rank condition holds and b=0, giving a cap of 16. For each of the 16 eighth-power values t, subtract x^j times the product of (x^8-c) over the other 15 values c from row j. The leading terms cancel, leaving degree at most 115 and errors exactly on the eight points above t.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Interleaved.lean#L185 and https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListDecodability/InterleavedJohnson.lean#L101",
+      "relationship": "Pairwise agreement gives a lower bound on the union of two error supports, not their intersection. The Johnson bound needs positive agreement slack. Here row independence modulo the code replaces that slack at the rank boundary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43a01ab17e7cc6764bd79138fa2c57bbe596d5c1/research/submissions/rs-interleaved-competitor-shell.json",
+      "relationship": "The competitor shell reduces shifted rows (u, x*u, ..., x^m*u) to a scalar list above k hits. Our F_257 example uses this construction with u = x^120 and m = 3. It attains the empty-core bound only. The unit-coset characterization and packing bound for nonempty B require no shifted-row form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43a01ab17e7cc6764bd79138fa2c57bbe596d5c1/research/submissions/interleaved-full-rank-decoding-frontier.json",
+      "relationship": "Full error rank allows isolation of every unit in the support and gives uniqueness below weight d-1 for distance d. Here the row count is smaller than the error budget and only shared positions yield units in a multiple list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43a01ab17e7cc6764bd79138fa2c57bbe596d5c1/research/submissions/t5-interleaved-prony-moment-threshold-exact.json",
+      "relationship": "This proves a moment threshold for independent error columns. The present rank condition concerns received rows modulo the code and allows multiple candidates."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43a01ab17e7cc6764bd79138fa2c57bbe596d5c1/research/submissions/rs-sunflower-agreement-core-frontier.json",
+      "relationship": "This extracts a subfamily of agreement sets with a common intersection or counts outside a supplied core. Here the error sets of the entire list have a prescribed intersection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43a01ab17e7cc6764bd79138fa2c57bbe596d5c1/research/submissions/rs-midpoint-census.json",
+      "relationship": "The scalar midpoint census treats disjoint supports at half the minimum distance. The interleaved boundary allows a nonempty intersection and identifies it from the received rows."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43a01ab17e7cc6764bd79138fa2c57bbe596d5c1/research/submissions/rs-fiber-union-lists.json",
+      "relationship": "The scalar polynomial fiber construction motivates the numerical illustration. The upper bound does not assume a fiber domain or a polynomial form for the received rows."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43a01ab17e7cc6764bd79138fa2c57bbe596d5c1/research/submissions/t5-interleaved-list-ggr11-sharp-frontier.json",
+      "relationship": "This bounds worst-case interleaved list size from a scalar list bound. The present count instead uses the unit cosets of one array and needs no scalar list estimate."
+    }
+  ],
+  "research_direction": "T5.2: Beyond-Johnson list-size bounds for interleaved Reed-Solomon codes under a rank condition on the received rows",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by analyzing the residual coset geometry of interleaved Reed-Solomon agreement lists at the rank boundary n + r = k + 2 * e with r < e, proving that pairs of list elements with distinct error supports meet in the exact common disagreement core B and then counting disjoint nonzero residual blocks. Checked merged pq-theory submissions at base 43a01ab1, pinned ArkLib@08dd9464 Interleaved.lean and InterleavedJohnson.lean, and cached open PRs. Search limits: external literature beyond the cited records was not exhaustively surveyed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-irs-unit-coset-core-at-rank-boundary.json",
+    "reproduce": "Run pnp check research/submissions/t5-irs-unit-coset-core-at-rank-boundary.json --lean with the pinned pq-theory verifier. The public theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the support restriction and unit extension proof, formalized the list bound in Lean and checked the comparisons with AI assistance."
+  },
+  "limitations": "This is a bound for each received array satisfying the rank hypothesis at the stated equality, not a bound on the maximum over arbitrary arrays. The unit test identifies intersections, not individual supports or the candidates themselves. The theorem gives no decoding algorithm or general attainment claim."
+}
