@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Gold monomial APN derivative spectrum exact frontier - uniformity 2^gcd(k,n), attained differences 2^(n-gcd(k,n)), permutation iff coprime (formal)",
+  "claim": "For every finite field F of characteristic two with Fintype.card F = 2^n (n > 0) and every k > 0, GoldAPN.result proves the exact differential spectrum of the Gold monomial x^(2^k+1) with no further hypotheses. For every nonzero input difference a and every output difference b, the derivative fibre {x | (x+a)^(2^k+1) + x^(2^k+1) = b} has cardinality in {0, 2^Nat.gcd k n}; since the fibre at b = a^(2^k+1) contains x = 0 it is nonempty, so the differential uniformity is exactly 2^Nat.gcd k n and the monomial is APN if and only if Nat.gcd k n = 1, with every common factor of k and n doubling the uniformity. Exactly 2^(n - Nat.gcd k n) output differences are attained for each nonzero a. The monomial itself is bijective if and only if Nat.Coprime (2^k+1) (2^n-1). The proof linearises the derivative to a*x^(2^k) + a^(2^k)*x, counts its kernel as the Frobenius-fixed subfield of size 2^Nat.gcd k n via the roots-of-unity count Nat.gcd (2^k-1) (2^n-1) = 2^Nat.gcd k n - 1, and partitions the field into derivative fibres. This is the exact active-S-box differential bound for the quadratic Gold family on the T2 differential-trail ladder.",
+  "novelty": "Collision scan 2026-12-27: GitHub PR search on pq-theory for Gold monomial, Gold function, APN monomial, APN function, quadratic APN and 2^k+1 differential all return 0 PRs in any state; code search for GoldMonomial, gold monomial and APN all return 0; the research branch credited slug list (967 submissions) contains no gold-monomial or apn-monomial slug (only the Keccak chi DDT quadruple APN frontier and a golden-sine centre). Nearest neighbours classify the Keccak chi DDT and boomerang table and the Frobenius line in Reed-Solomon proximity; none classifies the derivative spectrum of a power S-box by Nat.gcd k n, counts its attained output differences, or gives its permutation dichotomy.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #3182 (merged): Keccak chi differential-uniformity exact frontier",
+      "relationship": "DDT square-sum equals the quadruple count for the fixed 5-bit Keccak chi row, with APN minimum iff uniformity 2. This work classifies a whole S-box family: the Gold monomial x^(2^k+1) on every characteristic-two field of size 2^n has uniformity exactly 2^Nat.gcd k n, so APN holds iff Nat.gcd k n = 1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1924 (open): characteristic-2 linearized Reed-Solomon proximity gap for the Frobenius line",
+      "relationship": "Agreement of the Frobenius line x^(2^k) with Reed-Solomon codewords and its Johnson trichotomy. This work is differential, not proximity: derivative fibres of x^(2^k+1), their exact spectrum {0, 2^Nat.gcd k n} and the attained-difference census 2^(n-Nat.gcd k n)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3870 (open): Keccak chi boomerang-connectivity exact frontier",
+      "relationship": "Boomerang connectivity table total for chi, interior average 1 iff APN. This work gives the first-order derivative spectrum of the Gold family itself, including the permutation iff Nat.Coprime (2^k+1) (2^n-1) dichotomy, which no boomerang table entry determines."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #14 (open): Keccak chi-row differential uniformity = 8",
+      "relationship": "A single fixed S-box (one chi row) has uniformity 8 as a trail-weight component. Here uniformity is classified for every Gold parameter pair (k,n) at once, with the exact fibre spectrum and image census behind the bound."
+    }
+  ],
+  "research_direction": "Summit T2 differential trails: exact Gold S-box derivative spectrum and APN classification",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/FieldTheory/Finite/Basic.lean",
+        "title": "Mathlib finite fields: pow_card_sub_one_eq_one",
+        "relationship": "Pinned Mathlib finite-field declarations (Fintype.card, FiniteField.pow_card_sub_one_eq_one) over which the derivative spectrum is stated.",
+        "priority_evidence": "FiniteField.pow_card_sub_one_eq_one and Fintype.card are pinned baseline Mathlib declarations; no priority for them is claimed. The derivative linearisation, kernel count, fibre spectrum, image census and permutation dichotomy are proved here.",
+        "authors": [
+          "leanprover-community/mathlib4 contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "GitHub PR search 2026-12-27 on pq-theory: Gold monomial / Gold function / APN monomial / APN function / quadratic APN / 2^k+1 differential all 0 PRs; code search GoldMonomial / gold monomial / APN all 0; research credited slug list (967 entries) has no gold-monomial or apn-monomial slug; slug absent from research submissions and artifacts (both 404, checked before opening); own open PRs on track: 0 after closing terminal merit-rejected #3840; no intake-pause signal in its tracker. Bricks index has no local entry point on this machine, disclosed here; nearest neighbours distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-gold-monomial-apn-derivative-spectrum-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/t2-gold-monomial-apn-derivative-spectrum-exact-frontier.json; locally the assembled source (import Init plus Mathlib.FieldTheory.Finite.Basic, Mathlib.GroupTheory.SpecificGroups.Cyclic, Mathlib.Tactic.LinearCombination and Mathlib.Tactic.FieldSimp prepended, extracted from the final bundle) compiles with Lean 4.36.0 --trust=0 exit 0 with zero diagnostic output against Mathlib fc4f59e5, pp.all root statement 23154 bytes, and #print axioms GoldAPN.result = [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x19Cba26820787c43b72f78dC67318864c1a448d5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the Gold monomial derivative spectrum as an unclaimed T2 differential S-box target, proved the derivative linearisation, the Frobenius-fixed kernel count 2^Nat.gcd k n, the exact fibre spectrum and attained-difference census, and the permutation coprimality dichotomy, wrote the complete Lean proof over pinned Mathlib only, and ran the three-gate collision scan."
+  },
+  "limitations": "Characteristic-two finite fields and the Gold exponent 2^k+1 only: no claim is made for Kasami, Welch, Niho or inverse exponents, for odd-characteristic planar monomials, or for boomerang and linear-approximation tables. Differential uniformity bounds active S-boxes in a trail model; it is not by itself a Keccak-f[1600] trail-weight bound."
+}
