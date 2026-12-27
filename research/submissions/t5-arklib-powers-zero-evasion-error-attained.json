@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib's zero-evasion error for the powers generator is attained: a vector the powers of a uniform seed kill with probability exactly (k-1)/|F|",
+  "claim": "Contribution.result proves that the bound of ArkLib's prob_dotProduct_powerBatchGenerator_eq_zero_le cannot be improved. For a finite field and any k with at least one weight, if the field has at least k - 1 elements then there is a nonzero vector of k weights that the powers of a uniformly sampled seed annihilate with probability exactly (k - 1) divided by the field's size, which is the library's upper bound for every nonzero vector. The witness is the coefficient vector of a product of k - 1 distinct linear factors: the seeds it kills are exactly the roots of that product, so the Schwartz-Zippel count the library uses is met with equality. A supporting lemma identifies the batch of a powers seed against a coefficient vector with the polynomial's value at that seed. The statement names only the pinned objects: powerBatchGenerator, the dot product and the uniform-seed probability. Lean 4.36.0 over the pinned ArkLib; axioms propext, Classical.choice and Quot.sound; no sorry, no decide, no native_decide.",
+  "novelty": "The module bounds the zero-evasion error of five generators and says the last three follow from Schwartz-Zippel, but it never says whether any of those bounds is met. For the powers generator it is, and the extremal vector is explicit, so a protocol that batches claims with these weights cannot assume a smaller soundness error for any field large enough to hold the roots. No credited record on this track shows a zero-evasion bound attained.",
+  "limitations": "Only the powers generator is settled; the affine, independent, tensor and eq generators are left open, and nothing here says their bounds are met. The field must hold k - 1 distinct elements, which is what makes the extremal product exist; below that the bound is not attained by this construction. The result is about the probability at one vector, not about the capped error of the generator as a whole.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ProximityGenerator/ZeroEvading.lean",
+      "relationship": "The pinned zero-evasion bounds, including the powers bound this record shows is attained, and the Schwartz-Zippel argument behind them."
+    }
+  ],
+  "research_direction": "Batching generators: which zero-evasion bounds are met",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the zero-evasion module for bounds proved in one direction and asked which are met. The powers bound counts the roots of the polynomial a vector names, so a product of distinct linear factors turns the count into an equality."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-powers-zero-evasion-error-attained.json",
+    "reproduce": "Lean 4.36.0 against the pinned ArkLib: lake env lean --trust=0 exits 0 on the bundle, whose only import is ArkLib.Data.CodingTheory.ProximityGenerator.ZeroEvading. #print axioms Contribution.result reports propext, Classical.choice and Quot.sound only. Equivalently run pnp check research/submissions/t5-arklib-powers-zero-evasion-error-attained.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Asked which of the module's zero-evasion bounds are met, built the extremal vector from a product of distinct linear factors, identified the batch with the polynomial's value at the seed, and counted the killed seeds exactly."
+  }
+}
