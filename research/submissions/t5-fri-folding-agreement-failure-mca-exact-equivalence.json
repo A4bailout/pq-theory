@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact equivalence of ArkLib FRI FoldingAgreementFailure and powers MCA, worst-case FoldBad probability = foldingError, and k > n separation",
+  "claim": "Let F be a finite field with uniform sampling and let D be an ArkLib smooth coset FFT domain of size 2^n. For k <= n, any natural degree bound d, real threshold theta, input word f and challenge a in F, Fri.FoldingAgreementFailure holds if and only if CoreDefinitions.IsMCA holds for the 2^k block coefficient words of f, weights a^j and the degree-below-d Reed-Solomon code on D.subdomain k. The map from input words to these tuples of coefficient words is bijective. Consequently the supremum over f of the failure probability equals mcaError for univariatePowersGenerator F (2^k - 1) on that code at theta. For any nonempty schedule of positive exponents summing to at most n, positive final degree bound and real theta, at each round j the supremum over all functions F -> F of the probability of Fri.FoldBad equals Fri.foldingError at j. In contrast, if n < k and 2^n < |F|, then at d = 0 and theta = 0 the supremum of the single-fold failure probability is strictly less than the corresponding powers MCA error.",
+  "novelty": "ArkLib bounds failure by mutual correlated agreement (MCA) in one direction. Two gaps could make the bound loose: a coefficient tuple might not arise from any input, or an original codeword might lift agreement even when one coefficient word fails to extend. Reconstruction and equal finite cardinalities settle the first. For the second, full-domain lifting embeds tuples of smaller codewords into the original code. Their dimensions agree since 2^k * min(d, 2^(n-k)) = min(2^k * d, 2^n). Counting makes this embedding onto, and interpolation depends only on values inside each block. This recovers the converse on the very same agreement set, including d = 0 and saturated codes. Restriction to each scheduled domain is onto as well. For k > n the lone block interpolant has at most 2^n - 1 roots unless zero, whereas a monic product with 2^n distinct roots supplies a powers MCA witness. This separates the two worst-case errors outside the schedule range.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Fri/FoldingSoundness.lean#L45-L160",
+      "relationship": "The proof uses two upstream lemmas: exists_codeword_agree_of_coefficients for full-domain lifting and isMCA_of_foldingAgreementFailure for the forward direction. Lines 145 to 160 bound failure for a fixed word. The new reverse direction and bijection make that bound exact after maximizing over words for k <= n."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Fri/Soundness.lean",
+      "relationship": "Defines FoldBad for field-valued functions and proves prob_foldBad_le for each fixed input. The equality here concerns the supremum over all current inputs at a given round."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "The dimension formula dim_eq_min_deg_card supplies both code cardinalities in the converse. The proof does not require an injective evaluation map on unrestricted message polynomials."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/bdc903b51c45c4fba17b5d1fcab8c4dc01860a0c/research/submissions/fri-coset-folding-soundness.json",
+      "relationship": "This related result characterizes agreement on full power fibers via agreement at enough distinct challenges and gives a union bound over supports. Here the equivalence is at a single challenge with the pinned MCA event, and the supremum ranges over all inputs rather than a fixed support family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/3ba61ed30f6f4aaba20a76a498bf8260ee75f565/research/submissions/powers-zero-code-mca-error-exact-frontier.json",
+      "relationship": "This result computes the zero-code MCA error for powers on a restricted seed set. The zero-code lower bound alone is not the contribution here. The strict comparison uses the smaller interpolation degree available to FRI and contrasts it with the exact transfer for valid folds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/45bfd9ce105ce27850513be445316602e0e6d7be/research/submissions/rs-polynomial-map-folding-correlated-agreement.json#L6-L8",
+      "relationship": "Establishes interpolation-component recovery and unique polynomial-map codeword decomposition over standalone Mathlib fnClose definitions in the unique-decoding and Johnson regimes, explicitly outside ArkLib definitions. Here we prove the pointwise event equivalence directly between ArkLib's Fri.FoldingAgreementFailure and CoreDefinitions.IsMCA at arbitrary theta, plus the unrestricted per-round Fri.FoldBad supremum equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/53e16ac30dd2eb959e4786ca6be75354cfe0787b/research/submissions/rs-exact-unique-decoding-folding-constant.json#L6-L8",
+      "relationship": "Realizes extremal unique-decoding folding families through one input word over standalone Mathlib polynomials, explicitly excluding mutual same-support agreement, multi-round bounds, and ArkLib definitions. Here we prove exact worst-case equality directly for ArkLib's mutual-agreement FoldingAgreementFailure and scheduled per-round FoldBad against foldingError at arbitrary theta."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/1993",
+      "relationship": "Garreta, Mohnblatt and Wagner, A Simplified Round-by-round Soundness Proof of FRI, is the round-by-round analysis cited by ArkLib. The present statement isolates the worst-case cost of the folding step in the library formulation."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and mutual correlated agreement in FRI folding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Starting from the question of equality in the pinned ArkLib folding bound, we used finite code dimensions to reverse the full-domain lift and localized it by equality of block interpolants. The oversized case compares the number of interpolation nodes with the number of powers. No proof was ported from another repository."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-fri-folding-agreement-failure-mca-exact-equivalence.json",
+    "reproduce": "Run pnp check research/submissions/t5-fri-folding-agreement-failure-mca-exact-equivalence.json --lean with the pinned pq-theory configuration to verify theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the equivalence and separation and developed the Lean proof with AI assistance, including the finite-cardinality converse, transport to scheduled folds and the strict comparison."
+  },
+  "limitations": "The equalities are worst cases for individual folds under uniform challenges on smooth coset domains. A fixed word can have a smaller failure probability. No joint attainment across rounds or tightness of the full FRI soundness bound is asserted. The separation uses d = theta = 0 and 2^n < |F| outside the valid schedule range. It does not describe a failure of a valid FRI schedule or give a new numerical upper bound for general MCA error."
+}
