@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "One prefix population cap for VC extraction correctness and salted Merkle P3",
+  "claim": "Let N = |Y| and E(m) = 1 - (1 - 1/N)^(2*m). In the separate-oracle QROM, result.1 proves Conditions -> ExtractionCorrect with error E(t) for every VCVio vector commitment family with nonadaptive checks, including randomized openings. The adversary makes at most t coherent calls in total, including extraction calls. No OpeningQueryBound is required. Neither q2 nor n enters the bound. P3 still covers every k >= 1, check limit n <= k, pair of mass budgets, input substate and output-dependent claim. The event is a failed check with at most n indices checked and all k oracle indices distinct.\n\nFor salted Merkle trees of depths d(i) <= dmax, put B = n * (2 * 2^dmax - 1). For every allowed QueryEncoding and TpDCode, result.2 proves ExtractionCorrect with E(min(t,B)) and upgrades the pinned IsMultiExtractableWith certificate to that same P3 error. The upgrade is an implication from the original bundle. Its input is exactly SaltedMerkle.isMultiExtractableWith enc d code dmax hd. It keeps compressedVCOracle, SaltedMerkle.multiExtract, the reference distribution and the other four errors unchanged.\n\nIn VCVio@27feb655, SaltedMerkle.isMultiExtractableWith uses SaltedMerkle.merkleErrors. With w = min(wVC,t) and qs the limit on the total number of opened positions in P4, four fields have polynomial bounds in (t,dmax): P1 = 0, P2 <= 24*(2*t+1)/N, P4 <= (48*t^2*w + 8*qs*(dmax+1))/N and P5 <= 24*w*t^2/N. For positive t and dmax these are 0, O(t/N), O((t^2*w + qs*dmax)/N) and O(w*t^2/N). P3 = E(B) alone has an exponential-in-dmax cell budget. When t <= B the new bound is E(t), removing both n and 2^dmax. It is strictly smaller for t < B and N >= 2 because 0 < 1 - 1/N < 1. For t > B it retains E(B).",
+  "novelty": "The pinned P3 proof must cover an arbitrary joint state, even one unreachable in t calls. Instead I bound the total population on each output branch of the actual adversary. An ordinary query adds at most one occupied cell across all databases. Extraction selects a subset of the support and opening coins only rescale it. Conditions.valid puts each surviving branch under the check projector. Since P3 tests injectivity on all of Fin k, the inverse permutation assigns each log to its database. One supporting tuple then witnesses that all distinct prescribed cells fit in t slots. The tensor overlap identity turns this count into a trace bound for the whole branch. Summing gives E(t) without a factor of n, even for randomized openings.\n\nThis changes the certified game bound, not just an estimate of its scalar errors. In SaltedMerkle.merkleErrors for SaltedMerkle.isMultiExtractableWith, P1 = 0, P2 = O(t/N), P4 = O((t^2*w + qs*dmax)/N) and P5 = O(w*t^2/N) are polynomially bounded in (t,dmax) for positive t and dmax, with w = min(wVC,t). Only P3 counts exponentially many cells in dmax: its bound is 1 - (1 - 1/N)^(2*B) for B = n * (2 * 2^dmax - 1). The new bundle removes n and 2^dmax from P3 when t <= B. The decrease is strict when t < B and N >= 2. In particular, at t = 0 the new error is zero even for n > 0. At fixed t the bound never exceeds 2*t/N by Bernoulli's inequality, regardless of tree depth.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/Extraction.lean#L558-L782",
+      "relationship": "I adapted Quang Dao's Apache-2.0 proof skeleton in VCVio@27feb655, especially lines 569-680 of the checks and openings argument (outcomeMeasure_run2_checks_le_of_openingQueryBound and outcomeMeasure_run2_openings_le_of_openingQueryBound, with ASCII 2), and the challenger decomposition. I replace the uniform log length estimate with a support invariant on reachable branches."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Extraction.lean",
+      "relationship": "Quang Dao's Apache-2.0 salted specialization supplies the opening count and SaltedMerkle.extractionCorrect. I reuse that theorem for the tree side of the minimum. The total prefix cap does not follow from that count."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Merkle/MultiExtractable.lean",
+      "relationship": "Quang Dao proves SaltedMerkle.isMultiExtractableWith for merkleErrors from Offline.lean. I reuse admissibility, commutation and P1, P2, P4 and P5, replacing only P3 with the smaller bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/Online.lean",
+      "relationship": "The ordinary port size estimate is upstream. I carry joint support from the empty tables through extraction and opening, then apply the existing tensor identity in Quantum/Oracle/Compressed/Consistency.lean to the resulting cell count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43a01ab17e7cc6764bd79138fa2c57bbe596d5c1/research/submissions/salted-merkle-multi-extractable-error-frontier.json",
+      "relationship": "This result derives scalar estimates for the pinned bundle. Its linear P3 upper bound still charges all nodes. Here the smaller exponent is certified in the multi-extraction game itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43a01ab17e7cc6764bd79138fa2c57bbe596d5c1/research/submissions/t14-qrpm-trace-commutator-merkle.json",
+      "relationship": "This result compares measured shared-permutation records with adversary proofs. The present P3 game checks openings generated from the extractor output with separate random oracles."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43a01ab17e7cc6764bd79138fa2c57bbe596d5c1/research/submissions/shared-merkle-root-local-iv.json",
+      "relationship": "The shared Merkle root-local IV proof uses the number and size of checked trees for P3. This result instead exploits total reachable population in the separate-oracle model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43a01ab17e7cc6764bd79138fa2c57bbe596d5c1/research/submissions/checker-two-log-distinct-cell-budget-frontier.json",
+      "relationship": "This checker bound counts distinct prescribed cells in supplied logs. Here one adversary budget limits their sum across all checked databases on every reachable P3 branch."
+    }
+  ],
+  "research_direction": "T1.4: reusable compressed-oracle extraction correctness and its application to salted Merkle multi-extractability in the QROM",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/Extraction.lean",
+        "title": "Extraction correctness for compressed oracles",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "I adapted the Apache-2.0 checks, opening branches and challenger decomposition, replacing the opening budget with a reachable support argument.",
+        "priority_evidence": "The pinned VCVio@27feb655 header credits Quang Dao. Lines 558-782 give the opening-budget P3 proof."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Extraction.lean",
+        "title": "Sharp P3 for salted Merkle extraction",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "I reused the Apache-2.0 salted Merkle specialization and its tree-size theorem as one branch of the new minimum.",
+        "priority_evidence": "The pinned VCVio@27feb655 header credits Quang Dao. Lines 43-73 establish the tree bound."
+      }
+    ],
+    "discovery_basis": "Discovery refers only to the joint prefix cap, not to the underlying P3 proof. I adapted Quang Dao's Apache-2.0 VCVio@27feb655 proof skeleton in VCVio/Quantum/VC/Proof/Extraction.lean:569-680 (outcomeMeasure_run2_checks_le_of_openingQueryBound and outcomeMeasure_run2_openings_le_of_openingQueryBound, using ASCII 2), including the surrounding challenger argument. I reused his tree bound from VCVio/CryptoFoundations/MerkleTree/Salted/Extraction.lean. The new step is to keep a joint population invariant through extraction and randomized opening and use one supporting tuple to bound the pass projector on the entire branch. This yields the generic prefix cap and its minimum with the tree budget in IsMultiExtractableWith. My comparison covers the pinned VCVio files and the cited merged pq-theory results, not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-salted-merkle-extraction-total-population-cap.json",
+    "reproduce": "Run pnp check research/submissions/t1-salted-merkle-extraction-total-population-cap.json --lean with the pinned pq-theory configuration and verifier image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "With AI assistance, I adapted Quang Dao's Apache-2.0 VCVio@27feb655 proof skeleton in VCVio/Quantum/VC/Proof/Extraction.lean:569-680 (outcomeMeasure_run2_checks_le_of_openingQueryBound and outcomeMeasure_run2_openings_le_of_openingQueryBound, using ASCII 2) and reused his VCVio/CryptoFoundations/MerkleTree/Salted/Extraction.lean tree bound. I proved the joint prefix support and projector cap, derived generic ExtractionCorrect, and installed the minimum in SaltedMerkle's IsMultiExtractableWith bundle. The other four fields are upstream."
+  },
+  "limitations": "The model uses a separate ideal quantum random oracle per index. P3 bounds a joint event, not failure conditioned on the index and check guards. Challenger reads are outside t. The last conjunct transforms the pinned bundle rather than re-exporting its proof, which alone exceeds the 384 MiB per-export limit. Neither P3 proof assumes a bundle. No matching lower bound, efficient extraction, shared-oracle result or concrete hash or signature security is claimed."
+}
