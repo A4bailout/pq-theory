@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 GS truncated Horner compose bound: coefficients below n exact, recovery past natDegreeX + natDegreeY*deg p",
+  "claim": "For the pinned CompPoly truncated Horner composition composeYHornerTruncated Q p n (each Horner step truncated modulo X^n): every coefficient below n equals the corresponding coefficient of the full composition composeY Q p and every coefficient at or above n is zero; the full composition has natDegree at most natDegreeX Q + natDegreeY Q * p.natDegree; hence once n exceeds that bound the truncated Horner evaluation recovers composeY Q p exactly; and in general truncated equals full iff every coefficient of composeY Q p at or above n vanishes, so the truncation boundary is exact.",
+  "novelty": "Upstream CompPoly defines composeYHornerTruncated for X-adic certificates in GS root finding but proves no theorem about it: no coefficient agreement with composeY, no degree bound for the composition in natDegreeX/natDegreeY terms, no exact-recovery threshold and no boundary dichotomy. This proves all four from a truncated-versus-full Horner fold invariant. Key-function searches across the org return zero PRs for composeYHornerTruncated and composeYHorner (2026-12-27).",
+  "prior_art": [
+    {
+      "reference": "CompPoly truncated Horner composition at pinned CompPoly@ab99722d (composeYHornerTruncated, composeY, CPolynomial.truncate, cpoly_truncate_coeff)",
+      "relationship": "Pinned upstream transform composed here. Upstream defines the per-step truncation but states no coefficient agreement with composeY, no composition degree bound, no exact-recovery threshold and no equality boundary; those are proved here from the fold invariant."
+    },
+    {
+      "reference": "pq-theory #3448 Alekhnovich GS root-list (credited 475); #3810 GS two-backend agreement list bound (credited 475); #4061 Lee-O'Sullivan basis independence, #4086 GS initial-coefficient branching and #4099 GS shifted-substitution degree bound (judging)",
+      "relationship": "Screened neighbours, not rebuilt: root-list and candidate bounds, interpolation-basis independence, first-coefficient branching and substitution degree control are different pinned objects. This controls the truncated Horner evaluation of Q(X,p(X)) itself, with zero org search hits on its key declaration."
+    },
+    {
+      "reference": "pq-theory #487 univariate composition degree budget (closed, preflight-unjudged); #3847 ArkLib weighted-homogeneous substitution frontier (closed)",
+      "relationship": "Adjacent composition-degree families screened out, not lifted: #487 is exact degree of a univariate composite f o g, #3847 is grading preservation under bind. This is coefficient exactness and recovery for the bivariate truncated Horner kernel, a different statement over a different pinned declaration."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity / GS list decoding: truncated Horner composition exactness for root-finding X-adic certificates",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-27 as T5 reserve behind judging pq #4061 Lee-O'Sullivan basis, #4086 GS initial-coefficient branching and #4099 GS shifted-substitution degree bound, avoiding dead finite-ring spectrum, classic RS thresholds, classic-theorem lift, regular-fiber/TV, support-only, Bernoulli second-moment, ticket/assignment/scan-exhaustion, sigma parallel-repetition, sequential oa>>=k wrappers, Mulders-Storjohann/weak-Popov/shifted-degree, round-by-round extraction acceptance (#3976 merit-reject 0), GS basis independence (#4061), initial-coefficient branching (#4086), shifted-substitution degree (#4099), Alekhnovich root list (credited #3448) and GS two-backend agreement (credited #3810) families. GitHub issue search open+closed 2026-12-27, org:MuncleUscles, all status 200, none rate-limited: composeYHornerTruncated total=0, truncated Horner composition total=0, composeY truncated total=0, truncated composition Guruswami total=0, composeYHorner total=0, truncated compose coefficient agreement total=0, slug and theorem name total=0, truncate composeY coefficient total=0; Horner truncation degree bound total=1 (verified-ethereum #5674 leanVM lambdaPowers, different object); Horner compose degree total=3 (pq #487 univariate composition degree budget closed preflight-unjudged, blueprints #140, keccak #3664, none truncated Horner); composition truncation exact recovery total=2 (pq #3847 ArkLib weighted-homogeneous substitution, pqsig #3619 FORS census, different objects). Import module is the exact import of credited #3448 Alekhnovich root list."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gs-truncated-horner-compose-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-gs-truncated-horner-compose-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Coefficient-exactness, degree bound, exact-recovery threshold and boundary dichotomy for the pinned CompPoly GS truncated Horner composition composeYHornerTruncated, proved by a fold invariant comparing truncated and full Horner accumulators. AI-assisted (Muse)."
+  },
+  "limitations": "The recovery threshold natDegreeX Q + natDegreeY Q * p.natDegree is a sufficient bound, not claimed sharp for a given Q and p: cancellation can make composeY Q p recover at smaller n, and the exact boundary is instead the coefficient-vanishing dichotomy. No claim about truncated variants that truncate the Y-coefficients first (truncateX) or about root counts of the composed polynomial."
+}
