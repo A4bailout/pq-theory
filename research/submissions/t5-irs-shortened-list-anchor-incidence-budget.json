@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Beyond-Johnson interleaved lists and a two-anchor bound from total overlap",
+  "claim": "Let F be a finite field of size q with decidable equality. Take any finite column set of size n, any nonempty finite row set, an injection x from columns to F and any received array w over F. For natural d, a, s assume 1 <= s <= d < a <= n, n + 2 <= q, a^2 < n*d and (n-s)*(d-s) < (a-s)^2. All subtractions are natural, truncated at zero.\n\nLet C be ArkLib's candidateSet x w (d+1) a and L its natural cardinality. A candidate has one polynomial of degree at most d per row and matches w in at least a columns. A match requires equality in every row at that column's evaluation point. For P in tupleList x w a d let e(P) be its number of matching columns. Put H = sum_P binom(e(P),s) over this list and J = pairwiseJohnsonListBound(n-s,d-s,a-s) = floor((n-s)*(a-d)/((a-s)^2-(n-s)*(d-s))). Set r = min(q-n,d-(2*a-n)). Let B count ordered pairs of distinct field points outside the image of x for which evaluation at the two points is not injective on C.\n\nThen C is finite, L*binom(a,s) <= H, H <= binom(n,s)*J, and 2*n*B <= (r-1)*(L^2*(n*d-a^2) + n*L*(a-d)).",
+  "novelty": "The unshortened Johnson denominator vanishes in natural arithmetic here. A fixed set of s hits can belong to several candidates because s <= d. Removing those columns from every support in that group subtracts s from both the individual hit count and each intersection. This gives a positive Johnson denominator within each group. Summing the group sizes counts all hits through H, not just a chosen support per candidate.\n\nFor two distinct candidates, common hits and outside collisions consume the same degree bound in a differing row. For the second moment only, retain a hits per candidate. Squaring column loads gives a lower bound on total overlap, hence an upper bound on the sum of outside collision counts m over ordered candidate pairs. Use m*(m-1) <= (r-1)*m and count both witness orders for each failed anchor pair. This retains the total instead of charging every pair r*(r-1). B counts the failure event in AnchoredAgreement without a supplied Lambda bound. For d >= 2 a separating pair meets the injection premise of exists_selectedCandidate_before_later with T = d-2.\n\nArithmetic illustration, not separate Lean conclusions: at (n,d,a,s) = (1024,511,723,9) the original deficit is 535 and the shortened gap is 266. J = 808 gives L <= 18804. For q >= 1113, r = 89 gives B <= 8303839642. At that list cap the pairwise estimate binom(18804,2)*89*88 is 1384586432592. For q >= 2^64-2^32+1, dividing the new cap by (q-n)*(q-n-1) gives a uniform failure bound below 2^-95. These compare bounds, not observed failures.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Interleaved/AnchoredAgreement.lean#L234-L303",
+      "relationship": "The two-anchor probability bound assumes an upper bound on Lambda and uses the degree squared per unordered candidate pair. Here the same failure event has a count bound from total overlap. The selection theorem uses a separating pair and claimed values to fix an option before a later point."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Finset/PairwiseIntersection.lean#L54-L63",
+      "relationship": "The proof applies this division-free Johnson inequality to each shortened family. It does not give a positive denominator on the original parameters or count outside collisions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/929b77321cb73a29a9cf611d00d1137e8136f5e5/research/submissions/t5-rs-tuple-list-johnson-unique-frontier.json",
+      "relationship": "This bounds the same tuple list when n*d < a^2 and treats uniqueness. Here a^2 < n*d and the list estimate comes from the full hit counts across shortened families."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/929b77321cb73a29a9cf611d00d1137e8136f5e5/research/submissions/t5-heterogeneous-selected-packing-beyond-johnson.json",
+      "relationship": "Its subset packing argument uses at most one owner for a subset, in particular when s > d. For s <= d the bound here allows up to J owners and applies directly to the full interleaved list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/929b77321cb73a29a9cf611d00d1137e8136f5e5/research/submissions/rs-arbitrary-width-uniform-half-rate.json",
+      "relationship": "This proves an explicit quadratic list bound for half-rate (n = 2k) interleaved Reed-Solomon codes at arbitrary width under char(K) = 0 or char(K) > k - 1 via polynomial interpolation, singular strata, and Frobenius descent. Here we work at arbitrary degree d and finite-field characteristic directly on pinned ArkLib candidateSet and tupleList via s-shortened Johnson incidences and also bound two-anchor separation failures from total overlap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/929b77321cb73a29a9cf611d00d1137e8136f5e5/research/submissions/rs-shortening-moments.json",
+      "relationship": "This gives exact fixed-syndrome shortened list-moment identities at n + 1 = k + 2r in the scalar ArkLib ReedSolomon.code setting. Here we apply s-subset shortening directly to the pinned ArkLib interleaved candidate set so the aggregate hit count H bounds L, and a separate overlap-moment argument bounds ordered two-anchor separation failures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/929b77321cb73a29a9cf611d00d1137e8136f5e5/research/submissions/t5-rs-ood-disambiguation-end-to-end-iopp-soundness.json",
+      "relationship": "This counts bad outside samples for scalar lists using degree powers. The present result concerns two distinct outside points for tuples and deducts the overlap forced by the received array."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/d3051ab26069be6f13c260829675de7b174c9ac7/research/submissions/t5-interleaved-rs-candidate-set-exact-packing.json",
+      "relationship": "This decomposes the same candidate set's cardinality exactly into the close-codeword count times a kernel factor that inflates it for K > n. Here K = d + 1 <= n, so the factor is one. We bound the list size beyond Johnson and count two-anchor collisions in aggregate."
+    }
+  ],
+  "research_direction": "T5.2: Reed-Solomon list size beyond Johnson and separation by two outside evaluations",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "This standalone proof develops our preliminary argument linking shortened hit incidences to the total remaining roots for ArkLib candidates. It uses standard double counting, Cauchy-Schwarz and the pinned Johnson inequality. I checked the pinned ArkLib definitions and proofs, searched the local research submissions and compared open work on list packing and separation. The distinction is the joint bound for the full list and the sum of residual collisions, not priority for shortening or pairwise root counting. This was not an exhaustive literature search. No external proof was ported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-irs-shortened-list-anchor-incidence-budget.json",
+    "reproduce": "With the pinned pq-theory configuration and verifier image, run pnp check research/submissions/t5-irs-shortened-list-anchor-incidence-budget.json --lean. For the arithmetic illustration use floor(binom(n,s)*J/binom(a,s)) for the list cap, substitute it for L and divide the right side of the last inequality by 2*n, rounding down."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the shortened list and aggregate collision argument with AI assistance, formalized the four conclusions against the pinned ArkLib definitions and checked the numerical illustrations."
+  },
+  "limitations": "This counts candidates and bad ordered pairs, not a decoding algorithm, an unconditional reconstruction guarantee or a correlated agreement theorem. The positive shortened gap is essential to the stated quotient. The bound need not improve the worst-pair estimate on small lists and can exceed the sample space. The cubic selection application needs d >= 2 and its own reconstruction hypotheses.\n\nAs a separate nonvacuity check over F17, take x = 0 through 8, two rows (0,0,0,0,0,3,12,6,2) and all zeros, and (d,a,s) = (2,4,1). The second polynomial must vanish. Enumerating the 17^3 first-row coefficient triples gives L = 6, H = 25 and just two bad pairs, (9,10) and (10,9). This example is not a formal conjunct."
+}
