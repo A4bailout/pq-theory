@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: checked-read commutator constant 24 exact frontier - sign-diagonal commutator bound c*instability holds for all labellings iff 24 <= c (formal)",
+  "claim": "Summit T1 reusable compressed-oracle library bound: the constant 24 in the pinned Quantum.l2_opNorm_commutator_checkedRead_sq_le_twentyFour_mul bound is optimal. In pinned VCVio CheckedReadBound terms (Quantum.truncatedCheckedRead, Quantum.Database.instability), for every real c with 0 <= c, the following are equivalent: (i) for all finite nonempty X, finite additive answer types Y, Boolean labellings pi of the database and query bounds t >= 1, the squared operator norm of the commutator of the sign diagonal (entries -1 on databases labelled true, +1 otherwise) with the truncated checked read is at most c times the instability of pi at t; (ii) 24 <= c. The forward direction is a finite-N column lower bound 24/N - 36/N^2 (N = card Y) at an extremal character whose answer character is nontrivial with sign product -1, amplified over bit-string answer types so the quadratic correction vanishes; the reverse direction is the pinch approximation with constant 6 composed with the factor-4 commutator estimate. Hence no constant below 24 works uniformly, and 24 is the exact frontier constant for label-controlled disturbance of the truncated checked read.",
+  "novelty": "First optimality result for the checked-read commutator constant: the pinned library proves only the upper bound with constant 24 (l2_opNorm_commutator_checkedRead_sq_le_twentyFour_mul) and leaves sharpness open. Here the matching lower bound is proved exactly: a phase-basis column computation giving 24/N - 36/N^2 at an extremal character, Fourier transfer to the response basis, and amplification over Y = (Fin (s+1) -> ZMod 2) to kill the correction term, yielding the iff frontier 24 <= c. The credited pinch card settles the approximation constant 6 for the same operator, a different quantity (distance to label-preserving operators, not commutator norm); prior commutator cards treat other operators (classical read, validity, permutation oracle, Lemma 5.10 pinching) with constants 1, 2, 6 or 16.",
+  "prior_art": [
+    {
+      "reference": "pinned VCVio Quantum.l2_opNorm_commutator_checkedRead_sq_le_twentyFour_mul (CheckedReadBound)",
+      "relationship": "Upper bound only: squared commutator norm <= 24 * instability for label-controlled unitaries commuting with the checked read on an ancilla. This card proves 24 is best possible already for sign diagonals without ancilla, with the exact iff frontier."
+    },
+    {
+      "reference": "credited t1-checked-read-pinch-approximation-constant-six-frontier (#3988, 650 pts)",
+      "relationship": "Optimal constant 6 for the label-preserving pinch approximation error of the same truncated checked read. Different quantity: approximation distance, not commutator norm; the present 24 = 4*6 frontier is not implied by it (the factor 4 must be shown tight, via the extremal-character column bound)."
+    },
+    {
+      "reference": "open pq-theory PR #4062 label-controlled commutator pinching bound exact constant frontier (iff 2 <= c)",
+      "relationship": "Lemma 5.10 pinching bound for a different operator/quantity with frontier constant 2; no truncated checked read, no instability, no constant 24."
+    },
+    {
+      "reference": "credited t1-label-projector-commutator-constant-six-frontier and classical-read-commutator-constant-frontier (research slugs)",
+      "relationship": "Commutator constants for label projectors / classical read; different operators and constants, no checked-read sign-diagonal frontier."
+    }
+  ],
+  "research_direction": "Summit T1 reusable compressed-oracle library: sharp commutator constants for checked reads",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "2026-12-27 dedup: live research tree 1013 submission slugs, no checked-read commutator or twentyfour slug (nearest: credited t1-checked-read-pinch-approximation-constant-six-frontier, t1-label-projector-commutator-constant-six-frontier, classical-read-commutator-constant-frontier); 260 open PR titles scanned plus live open list rechecked 2026-12-27, nearest open #4062 (Lemma 5.10 pinching, constant 2) and #4085/#4091/#4130 checked-read phase-cell cards, none states the commutator constant-24 frontier; own open theory PRs 0. Cap: theory creditedOnTrack=4 (#1628/#3062/#3460/#3988), cap>=2 by min(50,2+round(credited14d^2/decided14d)), headroom>=2, claiming 1; penalty streak 0 after credited #3988."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-checked-read-commutator-constant-twentyfour-frontier.json",
+    "reproduce": "Lean 4.36.0 imports [VCVio.Quantum.Oracle.Compressed.CheckedReadBound, Mathlib.Tactic]: Contribution.result, root is a single iff component (triviality 0/1) over pinned names only (Matrix.diagonal, Quantum.truncatedCheckedRead, Quantum.Database.instability, OracleSpec.UniformAnswerMeasure); source contains no import lines, no sorry, no subscript notation. Local stub compile 2026-12-27 against pinned Mathlib oleans, stub mirrors pinned CheckedReadBound definitions/theorems at exact signatures, lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound plus pinned stub theorems; pp.all root rendering 21798B (diagonal restatement; the labelControlled form rendered 30447B and was rejected by the canonical-size gate before claiming). Hosted compile to be verified by worker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE53B6A9E9e37AcF32Fe49De1a9bed1A4cc9Da973",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formalization and proof that the constant 24 in the pinned checked-read label-controlled commutator bound is optimal: finite-N phase-basis column lower bound 24/N - 36/N^2 for the sign-diagonal commutator with the truncated checked read, Fourier transfer to the response basis, and bit-string amplification giving the exact iff frontier 24 <= c, differentiated against the upstream upper bound, the credited pinch-approximation constant-six card and prior commutator cards."
+  },
+  "limitations": "Optimality is for sign-diagonal (Boolean labelling) controls without ancilla and t >= 1; the ancilla/unitary generality of the pinned upper bound is not claimed to be tight beyond this class. The lower bound is asymptotic in card Y via bit-string amplification; no single finite Y attains 24 exactly."
+}
