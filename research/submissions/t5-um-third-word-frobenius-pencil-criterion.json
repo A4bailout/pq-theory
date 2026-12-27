@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "A Frobenius pencil criterion for three close ordinary-jet codewords",
+  "claim": "Let D index n = 3(d+b) distinct points of a finite field of characteristic p, with natural d >= 2, b >= 0, 2 <= s < p and 2p <= 3(s-1). Encode polynomials of degree at most pd by the value and ordinary derivatives through order s-1 at each point. Count a differing tuple as one error. Let L(r) be the maximum number of distinct codewords within r errors of one received word, namely Code.Lambda at r/n. Put R = d+2b. Then L(R-1) <= 2. Moreover L(R) >= 3 if and only if there are pairwise disjoint d-element index sets A, B, H and a field element c other than 0 and 1 with M_H = c M_A + (1-c) M_B, where M_S is the product of X-D(i) over i in S.",
+  "novelty": "The ordinary-jet code has s < p < k = pd+1. ArkLib's design argument needs a nonzero Wronskian. Here a close triple forces it to vanish. For differences f,g from one of the words, let a,b',h count sites where only f, only g or only f-g has zero jet, respectively. Let t count triple ties. At r <= R, counting hits gives a+b'+h+2t >= 3d. A nonzero f'g-fg' would have at least 3d(s-1) >= 2pd roots with multiplicity but smaller degree. When it vanishes, stripping the local linear factors before evaluating shows that the two root orders agree modulo p. At an exclusive tie one order is below s and the other at least s, so the latter is at least p. The three degree bounds now force t=0 and a=b'=h=d since 3s > 2p. Each difference is a scalar times a nodal p-th power. Taking Frobenius roots yields the pencil. Conversely the words from 0, (c M_A)^p and ((c-1) M_B)^p share a center by splitting the remaining 3b sites equally.\n\nFor example, on F_7 minus zero with d=2, b=0, s=6 the pairs {1,6}, {2,5}, {3,4} give X^2-1, X^2-4, X^2-2 and c=3. All three distances are 2.\n\nFor a beyond-Johnson instance take all 60 nonzero points of F_61, d=20, b=0, s=42. Two words can agree at most floor(1220/42)=29 times by jet order, attained by a product of 29 linear factors each raised to 42. At radius 19 the required 41 hits satisfy 41^2 < 60*29, yet the list has size at most two. At 20 the fibers of X^20 at 1,13,47 give the pencil with c=48.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Multiplicity.lean",
+      "relationship": "Lines 83-97 define the encoder. Lines 279-282 give pairwise distance attainment, not a three-word bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "The multiplicity count at lines 565-578 motivates the nonzero case. The design at lines 952-961 requires k <= p in positive characteristic."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean",
+      "relationship": "um_lambda_le_capacity at line 487 inherits the same restriction. It does not cover k=pd+1."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/SubspaceDesign.lean",
+      "relationship": "At lines 204-217 take t=2 and delta=3r/(4n). The hlist premise holds at R-1 and holds at R exactly without a pencil. Strong line decoding and the other premises remain separate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6471d587704665bf9fd6a16c16706c47feeb9c05/research/submissions/rs-dimension-three-list-two-involution-criterion.json",
+      "relationship": "Scalar three-word counting and a six-point criterion. Whole derivative tuples require a different root-order bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6471d587704665bf9fd6a16c16706c47feeb9c05/research/submissions/frs-um-subspace-design-order-char-frontier.json",
+      "relationship": "Part 5 rules out the sharp design here since 2pd < n(s-1). Failure of that design does not settle list size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6471d587704665bf9fd6a16c16706c47feeb9c05/research/submissions/wronskian-constants-exact-frontier.json",
+      "relationship": "Characterizes zero Wronskians by dependence over constants. We compare local orders directly to bound exclusive jet ties."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6471d587704665bf9fd6a16c16706c47feeb9c05/research/submissions/t5-um-frobenius-ragged-mca-equivalence.json",
+      "relationship": "The Frobenius projection for correlated agreement requires s >= p. Here s < p and the conclusion concerns lists."
+    }
+  ],
+  "research_direction": "T5.2: Beyond-Johnson list size for ordinary multiplicity codes with s < p < k",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+        "title": "Subspace designs",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Adapts the Wronskian root count at lines 565-578 and 946-961 to three differences. The proof treats vanishing instead of assuming the design theorem applies.",
+        "priority_evidence": "ArkLib commit 08dd9464aa25b80202f3877103676d59f24aa013 dated 2026-12-17, author at line 4."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/6471d587704665bf9fd6a16c16706c47feeb9c05/research/submissions/rs-dimension-three-list-two-involution-criterion.json",
+        "title": "Summit T5.2: three codewords of a dimension-three Reed-Solomon code at the generalized Singleton radius exist iff the domain has three pairs of one involution",
+        "authors": [
+          "Brilliant Nodes (brilliantnodes)"
+        ],
+        "relationship": "The scalar difference count and equality case motivate the jet question. The record credits Roth for the dimension-three criterion. No credited proof bodies are used.",
+        "priority_evidence": "Claims 1-3 of the record added on 2026-12-14 and merged before the cited research snapshot."
+      }
+    ],
+    "discovery_basis": "Discovery refers only to the new Lean ordinary-jet list bound and pencil criterion, not to the underlying Wronskian and scalar counting arguments credited in provenance.sources. The new step is to turn vanishing into a cost of p at each exclusive tie, then force equality in all three degree bounds. This applies to arbitrary d >= 2 even without a subspace design. No claim of literature priority is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-um-third-word-frobenius-pencil-criterion.json",
+    "reproduce": "Run pnp check research/submissions/t5-um-third-word-frobenius-pencil-criterion.json --lean with the pinned pq-theory Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the root-order argument, pencil equivalence and common center construction with AI assistance."
+  },
+  "limitations": "The result tests the threshold of three distinct codewords at R. It gives no exact larger list size, decoder or correlated agreement bound. The numerical examples illustrate the theorem. Not all parameters need go beyond Johnson."
+}
