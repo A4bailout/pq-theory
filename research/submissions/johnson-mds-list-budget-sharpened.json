@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The MDS Johnson list-size budget is loose by the term its own domination step discards: the sharp budget (1-rho)/(2*eta*sqrt rho + eta^2)",
+  "claim": "Over pinned ArkLib@08dd9464. The MDS Johnson corollary exports the list-size budget Lambda C (1 - sqrt rho - eta) <= 1 / (2 * eta * rho), and the interleaved, folded and scalar Reed-Solomon corollaries all instantiate it. Its domination step proves the stronger real inequality and then weakens 2*eta*s to 2*eta*s + eta^2 to match the target square. This record proves four things jointly. First, the sharp domination threshold: for every s in (0,1], every eta > 0, every list size l >= 1 and every block length n >= 1, if (1 - s^2) / (2*eta*s + eta^2) <= l then 1 - (1 - 1/l) * (1 - s^2 + 1/n) <= (s + eta)^2, a strictly weaker hypothesis on l than the pinned 1/(2*eta*s^2) - 1 <= l, and one that needs no nonlinear step. Second, the list-size bound this yields: under the Johnson radicand guard at that list size, Lambda C (1 - sqrt rho - eta) <= l for every code satisfying the MDS rate-distance equation. Third, the sharp budget (1 - rho) / (2 * eta * sqrt rho + eta^2) is strictly below the pinned 1 / (2 * eta * rho) at every rho in (0,1] and every eta > 0. Fourth, the gap is large rather than marginal: at rho = eta = 1/4 the sharp budget is exactly 12/5 while the pinned budget is exactly 8, a factor of 10/3 and five whole units of list size.",
+  "novelty": "The pinned corollary's own domination lemma arrives at 1 - (1 - 1/l)(1 - s^2 + 1/n) <= s^2 + 2*eta*s and then adds eta^2 to reach (s + eta)^2, so the quadratic term is paid for and never spent. Nothing in the module records that the exported budget is loose, and a consumer reading 1 / (2 * eta * rho) has no way to see it. Spending the term changes the budget, not a constant in it: the pinned threshold is a function of rho alone through 1/(2*eta*rho), while the sharp threshold (1 - rho)/(2*eta*sqrt rho + eta^2) carries the numerator 1 - rho and the square root, and no rescaling of the pinned form equals it. The sharp hypothesis is also easier to discharge: the pinned route needs the cubic estimate s(1 - s^2) <= 1 - 2*eta*s^2, while the sharp route is a single division. The improvement is proved strict everywhere rather than at sampled parameters, and the witness at rho = eta = 1/4 shows it is a factor of 10/3 at an ordinary rate, not an epsilon. This record is the research direction stated by this author's submission 4063, which sharpens the Johnson bound at the finite-family and code levels; the budget treated here is a different statement reached through the domination step rather than through the exported finite-family bound, and neither record uses the other.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/JohnsonBound/Family.lean, mds_johnson_lambda_le_of_rate_distance and its private domination_core",
+      "relationship": "The pinned budget this record sharpens, and the domination step where the quadratic term is discarded."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/JohnsonBound/Family.lean, johnson_bound_lambda_le_ell",
+      "relationship": "The general Johnson list bound at the Johnson radius, used as given to convert the sharpened radius comparison into the list-size bound; it is not reproved and no credit is claimed for it."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory submission 4063, johnson-real-list-bound-sharp-constant-strict, same account",
+      "relationship": "A sibling record by this author on the finite-family and code-level Johnson exports, whose stated research direction is the question answered here. It is neither imported nor reused; the statements share no theorem and the discarded quantities are different."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited record johnson15-mca-exact-frontier (merged PR 3740)",
+      "relationship": "The same instrument applied to the 1.5-Johnson MCA error of a linear code rather than to a list-size budget. Disclosed as the nearest credited work using a discarded-term argument in this file family."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/JohnsonBound/Family.lean, irs_lambda_le_johnson_mds, frs_lambda_le_johnson_mds and rs_lambda_le_johnson_mds",
+      "relationship": "The interleaved, folded and scalar Reed-Solomon consumers of the pinned budget, named to show the improvement lands on a bound in use. They are not restated here."
+    }
+  ],
+  "research_direction": "Whether the least list size admitted by the sharp threshold is exactly the Johnson list size at that radius, or still loose.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Following the research direction of an own earlier record: tracing a discarded term from the exported bound where it was found into the separate chain that fixes a downstream budget."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/johnson-mds-list-budget-sharpened.json",
+    "reproduce": "Formal Lean over ArkLib at the pinned commit 08dd9464aa25, Lean v4.36.0, axioms exactly [propext, Classical.choice, Quot.sound], no sorry, no admit, no native_decide, build exit 0 with an empty log including warnings. Place the artifact source in the ArkLib checkout and run lake env lean on it after a build of ArkLib.Data.CodingTheory.JohnsonBound.Family. The submitted artifact is 7963 bytes, sha256 c26903fb0e5948a4b9ecea212f308efbf8792e7b260f1845a023b0ae3ff7cdb4; its embedded Lean source is 7632 bytes, sha256 fc9640aa6872acbb2355d640c5e4d9574f3ec77be80acefcad3098bacbf9d89f."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The sharp domination threshold, the sharpened MDS Johnson list-size bound it yields, the proof that the improvement is strict at every admissible rate and gap, and a parameter shape where the two budgets differ by a factor of ten thirds."
+  },
+  "limitations": "The list-size bound carries the Johnson radicand guard at the chosen list size as an explicit hypothesis. The pinned corollary discharges the complementary corner by bounding the whole code through Plotkin, and that branch is not reproved here; it is upstream's own argument and is unaffected by the choice of list size, since any list size below the budget still bounds the code. The sharp threshold is a sufficient condition on the list size, not a characterization of the least admissible one. The Reed-Solomon corollaries are named but not restated at the sharp budget. The witness is one parameter pair."
+}
