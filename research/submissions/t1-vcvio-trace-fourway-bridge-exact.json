@@ -1,0 +1,50 @@
+{
+  "attribution": {
+    "contributions": "Chose this family after credited/bricks/open-merged and closed-face collision scans on 2026-12-27, wrote the proof, verified it locally on the real olean stack, and packaged the submission for immediate claim into the open pq-theory cap slot.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xE45819947B9888B023696C915321B9370bc695e2"
+  },
+  "claim": "Lean 4.36 formalization for the pinned VCVio trace instrumentation layer (VCVio 27feb655, QueryImpl.withTraceBefore / withTrace / withTraceAppendBefore / withTraceAppend). For every oracle spec, lawful base monad m, handler so, query-only trace function traceFn and computation mx, when append on the trace type is lawful and agrees with monoid multiplication (hence empty equals one): (1) running mx under the after-handler monoid trace withTrace (fun t _ => traceFn t) equals running it under the before-handler monoid trace withTraceBefore traceFn, as m-valued pairs of result and accumulated trace; (2) running mx under the before-handler append trace withTraceAppendBefore traceFn, simulated in the append WriterT monad instance, equals the same before-handler monoid run; (3) running mx under the after-handler append trace withTraceAppend (fun t _ => traceFn t), simulated in the append WriterT monad instance, equals the same before-handler monoid run. Root statement references only the pinned trace transformer and simulateQ declarations (no candidate-defined defs or match).",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-vcvio-trace-fourway-bridge-exact.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/t1-vcvio-trace-fourway-bridge-exact.json; local lean --trust=0 on the artifact imports (VCVio QueryTracking.Tracing.Core) with the artifact source, axioms propext/Quot.sound"
+  },
+  "kind": "lemma",
+  "limitations": "The theorem compares trace presentations for response-independent traces only, under the stated append/monoid agreement. It does not assert any query bound, probability or security statement; response-dependent traces genuinely differ between the before and after forms and are not identified here.",
+  "novelty": "Upstream Tracing/Core.lean defines the four transformers and proves per-transformer projection (fst_map_run_*) and constant-one no-op lemmas, but no equality between any two transformers; the before/after and monoid/append interchange for response-independent traces is proved here. GitHub PR search in MuncleUscles/pq-theory returns withTrace 0, withQueryLog 0, PathwiseCost 0 (2026-12-27); credited slugs (353) contain no trace-transformer/logging/writer record (trace hits are subfield trace duality, QRPM trace commutator and RS trace centre, disclosed); live research submissions (1047) contain no withtrace/logging/writer slug. Nearest upstream specialisations withLogging (append trace of query/answer pairs) and withCost (monoid before-trace) are instances of two of the four transformers, not the bridge between them.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/Tracing/Core.lean",
+      "relationship": "Pinned four trace transformers with per-transformer projection and constant-one lemmas; no cross-transformer equality upstream."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4118",
+      "relationship": "Own closed sampleIID support splice, provisional overturned to merit rejected 2026-12-27; sampleIID/support face closed, this piece changes declaration face to trace transformers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4012",
+      "relationship": "Own closed counting-oracle query-bound bridge, merit rejected 2026-12-27; counting/querybound face closed, different declaration face."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Slot refill 2026-12-27: pq-theory #4118 sampleIID support splice provisional overturned to merit rejected 0pts closed (tracker 8123711447), sampleIID/support face closed; #3494 querycache bridge still unclaimed terminal blocked at ns_gate (pinned VCVio QueryCache olean chain infeasible locally, no bypass), own open PRs only #3494 (authenticated API). Screened locally compiled stacks for a T1/T5 cross-declaration bridge/splice/spectrum passing ns_gate on the real local stack, estStmt target <=3000 under consecutive-rejection constraint. Screened out: CompPoly eqTilde/multilinear (closed eqTilde frontier PRs #2755/#2532, open butterfly zeta/Mobius MLE #4144), SampleableType (16 PRs), withCaching (open #4205), interpolatePow (5 closed). Trace transformer face: credited slugs 353 no trace-transformer/logging/writer record, live research submissions 1047 withtrace/logging/writer 0, repo PR search withTrace 0 / withQueryLog 0 / PathwiseCost 0. Declaration signatures verified present in policy pin VCVio 27feb655 via GitHub API file text (four transformers and apply lemmas same names/signatures as local). Append simulations stated with explicit WriterT.instMonadOfEmptyCollectionOfAppend instance so the append writer monad, not the monoid one, is the simulated instance. Proof verified locally by lean --trust=0 rc0 on the real olean stack, axioms propext/Quot.sound; triviality self-probe simp/simp_all/grind/aesop closes 0 of 3 root parts.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned upstream code predates this submission; the frontier proved here is original to this record.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/Tracing/Core.lean",
+        "relationship": "Pinned VCVio trace transformer declarations imported and proved over directly; no transcription.",
+        "title": "Pinned VCVio trace instrumentation layer (T1 territory)"
+      }
+    ]
+  },
+  "research_direction": "Wave 2 T1 QROM query-tracking territory: exact before/after and monoid/append interchange bridge for pinned VCVio trace handler transformers.",
+  "schema_version": 3,
+  "title": "Summit T1: four trace transformers coincide for response-independent traces - before/after and monoid/append bridge (formal)"
+}
