@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS Boolean batching, 2 != 0: any b <= m-3 bad challenges cost nothing (radius 2t); two bad challenges exact for every m and distance (#3259's open)",
+  "claim": "Selected theorem TwoBad.result (Lean 4.36.0, Mathlib only; declared dependency #2913 pr-2913-7c8242d8a5a6-92128b9fa1cf, whose BoolBatchM.result is applied first; imports equal to #2913's; axioms propext, Classical.choice, Quot.sound). Ladder: Summit T5, correlated agreement of Reed-Solomon codes under Boolean (subset-sum) batching.\nSetting of #2130/#2913/#3259/#3326: F a field, D a finite subset (n = |D|), the RS code of polynomials of degree < k on D, words u_0..u_m, challenge S ⊆ {0..m-1}, batched word u_0 + Σ_{i∈S} u_{i+1}. A bad set B is fixed, every other challenge is t-close, 4t + k ≤ n; a joint fit of size J is c_0..c_m of degree < k differing from the words on at most J points of D. Closeness and joint fit enter as variables bound by their defining equivalences (Mathlib constants only).\nFor every field with 2 ≠ 0: (1) Slicing criterion: if S ↦ S \\ T is injective on B for some four directions T, the words are jointly 2t-close. (2) Any b bad challenges with max(b,1) + 3 ≤ m are free: jointly 2t-close, the all-good radius of #1970. (3) Two bad challenges at Hamming distance d: 2J ≤ 5t for m = 3, d = 2; 5J ≤ 11t for m = 4, d = 4; J ≤ 2t for m = 4, d ∈ {2,3}; by (2) J ≤ 2t for m ≥ 5 and every d. (4) Every field: at m = 3 with bad pair {∅, {0,1}} there are words whose other challenges are 2s-close while every joint fit has ≥ 5s errors, and at m = 4 with the antipodal pair 5s-close with ≥ 11s errors (2bs + k ≤ n).\nSo the two-bad radius is 5t/2 (m = 3, d = 2), 11t/5 (m = 4, d = 4) and 2t (m = 4, d ∈ {2,3}; m ≥ 5, every d; lower bound 2t from #1970), and with the credited 3t (m = 3, d ∈ {1,3}: #3259, #3326) and 11t/5 (m = 4, d = 1: #3259), cited, not re-proved: two bad challenges cost nothing iff m ≥ 5, or m = 4 and d ∈ {2,3} (for m ≤ 2 at least half the challenges are bad: #2130 (2)).\nProof. With N ≥ 3·2^(m-2) good challenges #2913 gives a joint fit with J ≤ 3t, so each good S decodes to the combination of the fit and errs at x iff the residual form e_0(x) + Σ_{i∈S} e_{i+1}(x) is nonzero; a list of good challenges on which every nonzero form is nonzero at ≥ M entries gives M|E| ≤ (list length)·t. (1): each slice (coordinates outside T fixed) holds at most one bad challenge; the 11-point 4-cube certificate c11 (#3259's cap4 weighting moved by S ↦ S Δ {1,2,3}) is translated to it (to the origin in an empty slice); forms not involving T are constant on slices and nonzero on half of them. (2): b distinct sets are separated by b - 1 coordinates; T is any four others. (3): certificates c5, c10, c11, moved to any pair by relabelling and translating the cube. Each cap: kernel decide over vanishing patterns plus linear combinations refuting each heavy pattern.",
+  "novelty": "Settles the case credited #3259 names as open, 'For other bad sets (for example two bad challenges in general position, or a codimension-3 subcube minus a point) the exact radius in odd characteristic is not determined', for two bad challenges at every m and d, and shows that any b ≤ m - 3 bad challenges (m ≥ 4) cost nothing, sharp for b = 1 (m = 3) and b = 2 (m = 4). New argument: a slice-translated dual certificate. #3259's double count keeps the bad point at one position in every slice (bad sets inside a codimension-4 subcube); here one 4-cube certificate is moved, slice by slice, to that slice's own bad point, so every bad set that stays distinct after deleting four directions is free; a separating-set lemma then gives b ≤ m - 3. The 4-cube certificate c11 is #3259's cap4 weighting moved by the cube translation S ↦ S Δ {1,2,3}; new is that this translate also avoids the pairs at distance 2 and 3 (2t at m = 4) and, minus one point (c10), bounds the antipodal pair by 11t/5. A new 5-point certificate c5 gives 5t/2 at m = 3, d = 2, and new constructions (integer forms, coefficients in {0, ±1}, every field) attain 5t/2 and 11t/5. #3326 says only that #2130's bound is not attained for these sets; #2913 gives (2^m - 2)t/(2^(m-1) - 2) for two bad challenges (3t at m = 3, 7t/3 at m = 4).\nConsumer: the radius budget of a Boolean batching step: up to m - 3 failing challenges cost nothing beyond the all-good 2t, where #2913's bound grows with the bad count.\nEvery cap is re-checked by a freshly generated kernel decide proof; no proof body of #2130, #2913 or #3259 is copied, and #2913 is a declared black box. Duplicate search 26 Dec 2026 (all pq-theory PRs through #4025, titles and bodies: subset-sum batching, bad challenge(s), joint radius, slicing, Boolean batching, general position, two bad, antipodal, 11t/5, 5t/2; recent PRs of instasamer, brilliantnodes, Mojtabaa09): nothing. No literature on this linear program was found.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2913 (credited, Mojtabaa09): RS Boolean batching with bad challenges needs only distance > 4t for every m: N good of 2^m give joint radius Nt/(N - 2^(m-1))",
+      "relationship": "Declared dependency: BoolBatchM.result.1 is the decoding step (a joint fit with J ≤ 3t when N ≥ 3·2^(m-2)). For two bad challenges its bound is (2^m - 2)t/(2^(m-1) - 2); this record gives the exact values and shows that up to m - 3 bad challenges cost nothing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3259 (credited, instasamer): RS Boolean batching with one bad challenge in odd characteristic: exact joint radius 3t (m=2), 11t/5 (m=3), 2t for m >= 4",
+      "relationship": "Its limitation names two bad challenges in general position as open; settled here for every m and d. Its codimension-c subcube values give the cited 3t (m = 3, d = 1) and 11t/5 (m = 4, d = 1). Its double count fixes the bad point's position in every slice; the slicing criterion lets it move. Its cap4 weighting, translated by S ↦ S Δ {1,2,3}, is the certificate c11 here (c10 drops one point); the cap is re-proved by a fresh generated proof, and none of its lemmas is imported or copied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3326 (credited, instasamer): RS Boolean batching with bad challenges, 2 != 0: bound of #2130 attained iff the bad set is a quarter-cube of two short parity checks",
+      "relationship": "Gives the cited 3t for m = 3, d ∈ {1,3} (quarter cubes); for the other pairs it states only that #2130's bound is not attained. The exact values here are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2130 (credited, instasamer): Boolean subset-sum batching of RS words with bad challenges: N good of 2^m give joint radius Nt/(N - 2^(m-1))",
+      "relationship": "Origin of the setting; its characteristic-2 family shows that 2 ≠ 0 is needed. No lemma is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970 (credited, filipmm): Boolean subset-sum batching of any linear code exactly doubles the correlated-agreement radius",
+      "relationship": "Same wallet. The all-good radius 2t and its extremal words: (1) and (2) show that bad sets meeting the criterion keep 2t; the lower bound 2t is cited from here, not re-proved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3320 (credited, instasamer): RS Boolean batching with bad challenges, characteristic 2: bound attained iff the bad set is an affine subspace",
+      "relationship": "Characteristic 2 companion; there the exact radius is a linear program without closed form. This record treats only 2 ≠ 0."
+    }
+  ],
+  "research_direction": "Summit T5 correlated agreement under Boolean (subset-sum) batching: which exceptional challenges cost nothing (#3259's open case)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Scout 2026-12-26 read #3259's limitation and solved the dual linear program exactly over F_3, F_5, F_7 and Q for every bad pair at m ≤ 5 and random bad sets at m = 5, 6; an independent review re-derived the values, found the 10- and 11-point minimum-support certificates (the 11-point one is #3259's cap4 weighting up to cube symmetry) and an exact every-odd-characteristic certificate test; the slicing argument was then written and formalized on #2913's decoding step."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-batching-two-bad-challenges-exact.json",
+    "reproduce": "Run pnp check research/submissions/rs-batching-two-bad-challenges-exact.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only; imports equal to #2913's; dependency pr-2913-7c8242d8a5a6-92128b9fa1cf). Selected theorem TwoBad.result; canonical statement 20,597 B, no bundle definitions in it. Cap lemmas by kernel decide (no native_decide). Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2913-7c8242d8a5a6-92128b9fa1cf",
+      "use": "TwoBad.result applies BoolBatchM.result first; its conjunct 1 (good set G with 2^m < 2|G| and 4t + k ≤ n give a joint fit with J (2|G| - 2^m) ≤ 2|G| t) is the hypothesis DecStep of the lemma framework, used by every upper bound in (1), (2) and (3) to obtain a joint fit with J ≤ 3t.",
+      "importance": "Without it the decoded codewords of the good challenges could not be tied to one joint fit, and the double count over the certificates would not bound the joint error set; the new certificates, the slicing translation, the separating set and the constructions give the values."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the slice-translated certificate argument, the separating-set reduction for b ≤ m - 3, the certificate c5, the use of a translate of #3259's cap4 weighting (c11, and c10 = c11 minus one point) for the m = 4 pairs, generated every-field cap proofs, and the attaining integer constructions; formalized framework, slicing, separate, few_bad, two_bad, witness and TwoBad.result on #2913's decoding step. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "The upper bounds need 2 ≠ 0; in characteristic 2 the caps fail and one bad challenge already costs more (#2130, #3320). The slicing criterion is sufficient, not necessary: it forces at most 2^(m-4) bad challenges, and LP data (not formalized) show many free sets outside it at m = 5. (2) is loose for b ≥ 3: the LP finds every 3-set free at m = 5, which is not claimed. The lower bound 2t is #1970's all-good construction and the values 3t (m = 3, d ∈ {1,3}) and 11t/5 (m = 4, d = 1) are credited (#3259, #3326); all are cited, not re-proved, so the iff 'two bad challenges cost nothing iff m ≥ 5 or m = 4 with d ∈ {2,3}' rests on those citations (and on #2130 (2) for m ≤ 2) and is not one Lean conjunct. Attainment is formalized only for the pairs {∅, {0,1}} at t = 2s (m = 3) and {∅, {0,1,2,3}} at t = 5s (m = 4); other pairs follow by cube symmetry (not formalized), and for other t only the upper bounds are claimed; it needs 2bs + k ≤ n, more than 4t + k ≤ n. As in #2130, #2913 and #3259 the upper bounds use only the minimum distance n - k + 1 > 4t of the Reed-Solomon code: nothing RS-specific (list decoding, field size) enters, and all radii are inside unique decoding. The count is deterministic over a fixed bad set; no sampled-protocol soundness is formalized. Words are functions F → F and only their values on D matter. Not an enrolled milestone."
+}
