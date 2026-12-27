@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: adaptive-prefix potential at capped-affine target count is exactly the four-candidate maximum, interior vertex (formal)",
+  "claim": "Anchored to the pinned VCVio declarations OracleComp.adaptivePrefixPotential and OracleComp.adaptivePrefixEnergy in the root statement (import VCVio.OracleComp.QueryTracking.AdaptivePrefix, VCVio commit 27feb655), this computes the adaptive-prefix stopping potential exactly at the capped-affine target count fun j => min T (2*j+1) that upstream Merkle extractability actually instantiates: extractabilityExactPotential in VCVio/CryptoFoundations/MerkleTree/Extractability.lean is adaptivePrefixPotential (fun keyCount => min treeTargetCount (2*keyCount+1)) depth remaining cached, and divided by the answer-type size it is the ROM error numerator of the extractability bound. For every cap T, overhead o, remaining queries m and cached inputs k, the potential equals the maximum of the energies at four explicit miss counts: m (miss on every remaining query), the interior vertex min m ((2m+2o-k)/3), the last uncapped count min m ((T-1)/2-k), and the first capped count min m ((T-1)/2-k+1). The energy is a concave quadratic in the miss count before the cap binds and convex after it, so neither endpoint formula from the constant target-count case nor a vertex-only formula is exact: at T=100, o=k=0, m=9 the potential is 54, strictly above both endpoint energies 9 and 36, attained at the interior vertex; at T=7, o=k=0, m=9 it is 45, attained before the cap crossing. All four candidates are attained miss counts, so the closed form is sharp and gives the exact extractability error numerator without maximising over miss counts.",
+  "novelty": "Three-gate duplicate check refreshed 2026-12-28: (1) research-branch slugs (1062) contain no capped-affine adaptive-prefix record; the nearest slug t1-adaptive-prefix-potential-endpoint-exact-frontier (merged PR #4128) computes only the constant target count, where the energy is convex and the maximum is an endpoint maximum - a regime that provably does not extend here, since the capped-affine energy is concave before the cap and its maximum can be a strict interior vertex above both endpoints. (2) Open pq-theory PR titles (259) contain no adaptivePrefixPotential/adaptivePrefixEnergy or extractability-potential submission. (3) Upstream at the pin defines the potential as a finite maximum and proves the probability bound in terms of it, and Extractability.lean instantiates the capped-affine target count, but neither states any closed form for the potential in this regime. The new step is the exact four-candidate frontier (endpoint, interior vertex, last uncapped, first capped) for the consumer's actual target count, with the interior-exceedance consequence for the extractability ROM error numerator.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4128",
+      "relationship": "Merged constant target-count endpoint maximum for the same potential; convex regime, no interior vertex and no cap crossing, and its endpoint formula is false for the capped-affine target count proved here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/AdaptivePrefix.lean",
+      "relationship": "Pinned upstream source defining adaptivePrefixEnergy/adaptivePrefixPotential and proving the adaptive-prefix probability bound in terms of the potential, with no closed form in any regime."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Extractability.lean",
+      "relationship": "Pinned upstream consumer: extractabilityExactPotential instantiates exactly min treeTargetCount (2*keyCount+1) as the target count, making this closed form the exact ROM error numerator of the Merkle extractability bound."
+    }
+  ],
+  "research_direction": "T1 QROM/QRPM Merkle extractability: exact adaptive-prefix stopping-potential numerator at the capped-affine target count",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Extractability.lean",
+        "title": "Pinned VCVio MerkleTree Extractability at 27feb655",
+        "relationship": "Defines extractabilityExactPotential as adaptivePrefixPotential at target count min treeTargetCount (2*keyCount+1); the potential is the ROM error numerator of the extractability bound.",
+        "priority_evidence": "Upstream states no closed form for adaptivePrefixPotential at this capped-affine target count; the merged constant-count endpoint formula does not apply because the energy is concave before the cap binds.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "The adaptive-prefix potential is the exact numerator of the Merkle extractability ROM bound at the capped-affine target count; computing it in closed form, including the interior vertex that strictly exceeds both endpoints, removes the finite maximisation from the concrete bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-adaptive-prefix-capped-affine-potential-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-adaptive-prefix-capped-affine-potential-exact-frontier.json"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7D1A8F6d88F83E46AFd42fFfE9b44C6cDb04958a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the capped-affine consumer instantiation in upstream Extractability.lean after three-gate duplicate checks; proved the exact four-candidate frontier by the concave/convex quadratic regimes either side of the cap crossing."
+  },
+  "limitations": "Exact numerator for the capped-affine target count only: it does not improve the adaptive-prefix probability bound itself, and other target-count shapes (e.g. uncapped affine with slope above 2) need their own vertex analysis."
+}
