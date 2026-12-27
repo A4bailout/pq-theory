@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: adaptive-prefix stopping potential with constant target count is exactly the endpoint maximum - no interior maximum",
+  "claim": "Over the pinned VCVio adaptive-prefix layer (VCVio@27feb655), the upstream bound OracleComp.prEvent_adaptivePrefixRunFrom_le bounds a suffix win probability after an adaptively stopping prefix by adaptivePrefixPotential targetCount overhead remaining cached divided by the answer-type size, where the potential is the finite maximum of the energy over every number of further prefix cache misses. This submission computes that potential exactly for a constant target count T, the fixed-size target set case of the homogeneous fresh-hit bound: with m queries remaining, k populated cache inputs and overhead o, adaptivePrefixPotential (fun _ => T) o m k equals max (T * (m + o)) (m * k + m.choose 2 + T * o). The two endpoints are stopping with no further misses and missing on every remaining query; no interior number of misses gives a strictly larger energy, so an adaptively stopping prefix cannot force an interior maximum, and both endpoints are attained, so the closed form is sharp. Stated directly over the pinned adaptivePrefixPotential declaration with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio AdaptivePrefix module defines adaptivePrefixEnergy and adaptivePrefixPotential as a finite maximum over prefix-miss counts and proves the adaptive-prefix probability bound in terms of that potential, but states no closed form for the potential in any regime. This submission gives the exact closed form for constant target count: the potential is the maximum of the two endpoint energies, with a proof that every interior miss count is dominated by an endpoint and both endpoints are attained. No merged or open pq-theory PR mentions adaptivePrefixPotential or adaptivePrefixEnergy (live GitHub search 2026-12-27, zero hits), and the bricks index has zero adaptivePrefix hits. This is distinct from the multi-checkpoint Merkle ROM numerator computation (#3269, closed), which evaluates a Merkle-specific numerator rather than the generic adaptive-prefix potential, from Merkle cache-chain root determinism (#2955, closed), and from the private-coin budget converse (#4016, merit rejected) and QRPM programming answer-mass (#3865, merit rejected) families.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/AdaptivePrefix.lean",
+      "relationship": "Pinned upstream defines adaptivePrefixEnergy/adaptivePrefixPotential and proves measure_adaptivePrefixRunFrom_le and prEvent_adaptivePrefixRunFrom_le bounding suffix win probability by potential over answer-type size. It states no closed form for the potential; this submission computes it exactly for constant target count as the endpoint maximum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3269",
+      "relationship": "Multi-checkpoint Merkle extractability shared-ROM error numerator computed exactly, closed. Different family: a Merkle-specific checkpoint numerator, not the generic VCVio adaptive-prefix potential or its constant-target endpoint dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2955",
+      "relationship": "Merkle cache-chain root determinism and distinct-leaf collision extraction exact frontier, closed. Different family: deterministic cache-chain extraction, not adaptive-prefix stopping potentials."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4016",
+      "relationship": "Private-coin normalization public-query budget converse exact frontier, merit rejected 2026-12-27. Different family: sampler compilation budget reflection, not adaptive-prefix potentials."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3865",
+      "relationship": "QRPM programming answer-mass exact frontier, merit rejected 2026-12-27. Different family: permutation-programming answer masses, not adaptive-prefix stopping bounds."
+    }
+  ],
+  "research_direction": "Summit T1 adaptive-prefix and compressed-oracle stopping bounds: exact endpoint closed form for the constant-target potential",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/AdaptivePrefix.lean",
+        "title": "VCVio OracleComp QueryTracking AdaptivePrefix (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines the adaptive-prefix energy and potential and proves the two-phase stopping bound with the potential as numerator. The exact constant-target endpoint closed form is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its AdaptivePrefix module defines the potential only as a finite maximum and states no endpoint or closed-form evaluation."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-27 live: research-branch slugs 1015 with no adaptive-prefix-potential slug (only sponge-adaptive-prefix-transcript-law); bricks index (5756 bricks) zero adaptivePrefix hits; GitHub searches adaptivePrefixPotential and adaptivePrefixEnergy zero hits in pq-theory, MerkleTreeExtractability one closed hit #2955 and extractability numerator #3269, both distinguished in prior_art; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only the upstream adaptivePrefixPotential declaration, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-adaptive-prefix-potential-endpoint-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.OracleComp.QueryTracking.AdaptivePrefix at VCVio@27feb655) and audit Contribution.t1_adaptive_prefix_potential_endpoint_exact_frontier; local assembled lean --trust=0 exit 0 with only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact endpoint closed form for the adaptive-prefix stopping potential with constant target count: the finite maximum over prefix-miss counts equals max (T * (m + overhead)) (m * cached + m.choose 2 + T * overhead), proved by dominating every interior miss count by an endpoint according to the sign of 2 * cached + m - 1 - 2 * T, with both endpoints attained; self-contained Lean proof over the pinned VCVio declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The closed form is for constant target count only; for cache-size-dependent target counts such as the Merkle extractor's min(T, 2 * keyCount + 1) the potential remains a finite maximum and no closed form is claimed. It evaluates the numerator of the upstream adaptive-prefix bound; no new probability bound or concrete signature unforgeability claim is made."
+}
