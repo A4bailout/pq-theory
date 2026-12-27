@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: sharp loss-one exceptional-challenge counts for ArkLib rational pairs and persistence, C(n,2) to C(n-A'+2,2) with attainment (formal)",
+  "claim": "Let E be a field, domain : ι ↪ E with n = |ι|, φ : K ↪ E, degree bound d, threshold A, and A' = max A (d + 2). (1) A challenge (α, β) is loss-one affine exceptional at threshold A iff it is at threshold A' (interpolate the degree < d witness G₁ on min(#S, d) agreement points), so every loss-one exceptional count vanishes when n < A'. (2) For polynomials F₀, G₀ with deg F₀ ≤ d and deg G₀ < d, with u the number of coordinates where both F₀ and G₀ agree with (f, g) and w the number where G₀ disagrees with g, the set S of exceptional challenges in K² satisfies |S| · C(max 2 (A' - u), 2) ≤ C(w, 2). (3) Hence |S| ≤ (if n < A' then 0 else C(n - A' + 2, 2)), sharpening the pinned bound C(n, 2) of ReedSolomon.card_isAffineExceptional_add_mul_map_le; the new bound is strictly smaller whenever n ≥ 2 and A' ≥ 3. (4) The bound is attained exactly: if A' ≤ n and range domain ⊆ range φ with range φ closed under a + b and -(a b), then for U ⊆ ι of size A' - 2, g = W_U (the nodal polynomial of U on the domain), f = -X² W_U and F₀ = G₀ = 0, the count equals C(n - A' + 2, 2), in every characteristic. (5) For rational pairs F₀, G₀ ∈ RatFunc E the count is at most (if n < A' then 0 else max(|K|, C(n - A' + 2, 2))), sharpening card_isAffineExceptional_ratFunc_map_le, and the |K| branch is attained by the pole witness G₀ = 1/(X - φ x₀) when some φ x₀ avoids the domain. (6) In Persistent.lean, for n(d+1) < B² the B-persistent count is at most (if n < A' then 0 else ⌊n(B - d - 1)/(B² - n(d+1))⌋ · max(|K|, C(n - A' + 2, 2))), replacing max(|K|, C(n, 2)) in card_isAffineExceptional_persistent_map_le. As a corollary, C(n - A' + 2, 2)/|E|² ≤ affineMcaError domain d A 1 when A' ≤ n.",
+  "novelty": "The pinned ArkLib files AffineCombiner/RationalPair.lean and AffineCombiner/Persistent.lean ([CWYZ26] Lemmas 4.4-4.5) bound the loss-one exceptional count by C(n, 2) and max(|K|, C(n, 2)). origin/research contains no artifact citing RationalPair, Persistent, card_isAffineExceptional or affinePersistenceSet. Nearby ledger PRs treat different objects: #3936 (closed, rejected) the strict-increase threshold of integerPersistentCount, #3862 (closed) degeneracy of integerAffineCount, #2164 (merged) vanishing of affine MCA errors iff no exceptional candidate, #3893 (merged) a lower bound for equalDegreeMcaError. Lower-bound PRs #3490 (expired) and #3739 (failed verification) proposed a secant lower bound but neither entered the ledger, and neither gave an upper bound. The effective threshold A' = max A (d + 2), the (u, w) double-counting bound, the matching nodal-parabola construction and the sharpened rational-pair and persistent counts are new.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/RationalPair.lean (card_isAffineExceptional_add_mul_map_le, card_isAffineExceptional_ratFunc_map_le)",
+      "relationship": "Pinned baselines C(n, 2) and max(|K|, C(n, 2)). This result replaces C(n, 2) by the exact value C(n - A' + 2, 2), with zero for n < A', and proves attainment."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Persistent.lean (card_isAffineExceptional_persistent_map_le)",
+      "relationship": "Pinned persistent count with factor max(|K|, C(n, 2)); this result tightens that factor to max(|K|, C(n - A' + 2, 2)) and to 0 for n < A'. The Johnson factor is unchanged."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3936 (closed) and PR #3862 (closed)",
+      "relationship": "Arithmetic properties of integerPersistentCount and integerAffineCount; no bound on the exceptional set itself."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2164 (merged)",
+      "relationship": "Affine and scalar MCA errors vanish iff no exceptional candidate exists; no counting bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3893 (merged)",
+      "relationship": "Lower bound for equalDegreeMcaError, a different error function; no upper bound or rational-pair count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #3490 (expired) and #3739 (verification failed)",
+      "relationship": "Proposed secant lower bounds for loss-one affine MCA; not in the ledger and without any upper bound. Here the lower bound appears only as a corollary of the exact attainment."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon affine combiners: exceptional-challenge counts in mutual correlated agreement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-27: GitHub PR searches in MuncleUscles/pq-theory for RationalPair, isAffineExceptional, affine exceptional and Persistent (PRs #3490, #3739, #3862, #3936, #2164, #3893 read), and origin/research has no artifact using RationalPair or card_isAffineExceptional. The threshold lift, the double-counting bound and all constructions were derived directly and checked in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rational-pair-exceptional-sharp-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rational-pair-exceptional-sharp-frontier.json --lean. Locally compiled inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent team under one wallet: an Antigravity agent found the sharpened bounds, the constructions and wrote the Lean proof; Claude set the target area, checked novelty against the ledger, reviewed the statement and packaged the submission."
+  },
+  "limitations": "For rational pairs the case |K| = n with range domain = range φ and A = n is not claimed attained. Exactness of the polynomial-pair bound for A' ≤ n assumes the domain lies in range φ and range φ is closed under a + b and -(a b). In Persistent.lean only the max(|K|, C(n, 2)) factor and the n < A' collapse are tightened; the Johnson factor is unchanged."
+}
