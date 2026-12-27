@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 GS root branching bound: initialCoefficientPolynomial degree and distinct root first coefficients at most natDegreeY, zero iff initial column vanishes",
+  "claim": "For the pinned CompPoly Guruswami-Sudan initial coefficient polynomial P = initialCoefficientPolynomial Q of a bivariate Q: every coefficient of P is the X^0 column of Q, coeff P y = CBivariate.coeff Q 0 y; natDegree P is at most natDegreeY Q; when P is nonzero, any finite set of field elements at which P vanishes has cardinality at most natDegreeY Q; P is zero iff the whole X^0 column of Q vanishes; the constant coefficient of every root p of Q (composeY Q p = 0) is a root of P; and consequently, when P is nonzero, any finite family of roots of Q has at most natDegreeY Q distinct constant coefficients. This is the first-coefficient branching bound for the GS root-finding backends, with the identically-zero initial column as the exact unbounded case.",
+  "novelty": "Upstream CompPoly defines initialCoefficientPolynomial for the Alekhnovich/Roth-Ruckenstein root backends and proves its coefficient formula below the stored size and that evaluating it at a root's constant coefficient gives the constant coefficient of composeY Q p, but states no degree bound, no root-count bound, and no zero-column characterization. This composes those into the branching bound the root search relies on: natDegree P at most natDegreeY Q, at most natDegreeY Q distinct first coefficients among all roots when P is nonzero, and P = 0 iff the initial column vanishes identically. Key-function searches across the org return zero PRs for initialCoefficientPolynomial (2026-12-27).",
+  "prior_art": [
+    {
+      "reference": "CompPoly Alekhnovich/Roth-Ruckenstein correctness at pinned CompPoly@ab99722d (initialCoefficientPolynomial_coeff_of_lt, initialCoefficientPolynomial_coeff_fold, initialCoefficientPolynomial_eval_eq_composeY_coeff_zero)",
+      "relationship": "Pinned upstream coefficient and evaluation facts composed here. Upstream gives the coefficient formula only below the stored Y-size and the evaluation identity for one root, but no all-coefficient identity, no natDegree bound by natDegreeY, no root-count or distinct-first-coefficient bound, and no zero-column dichotomy."
+    },
+    {
+      "reference": "pq-theory #3448 Alekhnovich GS root-list (credited 475); #3810 GS two-backend agreement list bound (credited 475); #3975 Mulders-Storjohann degree-sum and #4061 Lee-O'Sullivan basis independence (judging)",
+      "relationship": "Screened neighbours, not rebuilt: #3448 bounds the full Alekhnovich root output list, #3810 bounds high-agreement candidates when both interpolation backends succeed, #3975/#4061 are row-reducer degree and interpolation-basis facts. This bounds the first branching step of root finding itself, the distinct constant coefficients, by the Y-degree."
+    },
+    {
+      "reference": "pq-theory closed #780 formal power-series inverse lifecycle and closed #2521 GS candidate-filter frontier (both merit-reject 0)",
+      "relationship": "Dead families screened out this round, not lifted: truncated series inversion and candidate-filter radius frontiers were already merit-rejected; this statement is about the initial-coefficient branching polynomial of the root backends, a different pinned object with zero org search hits."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity / GS list decoding: root-finding first-coefficient branching bound",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-27 as T5 reserve behind judging pq #3975 Mulders-Storjohann degree-sum, #3976 round-by-round acceptance and #4061 Lee-O'Sullivan basis triangular independence (GS basis/interpolation-module family not rebuilt), avoiding classic-lift/regular-fiber/TV/support/second-moment/ticket-assignment/sigma-parallel-repetition/self-defs families (rules 11/34/42/56/61/65/66/69). GitHub issue search open+closed 2026-12-27, org:MuncleUscles: initialCoefficientPolynomial total=0, initialCoefficient total=0 (pq-theory), initial coefficient Guruswami total=0, branching bound root coefficient total=3 (all Keccak branching-program width, different object), first coefficient root bound total=14 (WHIR/FRI/Welch-Berlekamp/RMFE neighbours, none GS initial coefficient). Screened-and-rejected this round: gsFilteredCore candidate filter (closed pq #2521), inverseSeries truncated inverse (closed pq #780 formal power-series inverse lifecycle merit-reject 0, same family), monomialsWeightedDegreeLE count (open #3982), hasseDerivative multiplicity (closed #2918), xAdicOrder maximal factor (closed #3507 merit-reject 0). Local research clones (pq/pqsig/blueprints/keccak) grep initialCoefficientPolynomial = 0 files. Import module is the exact import of credited #3448 Alekhnovich root list."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gs-initial-coefficient-branching-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-gs-initial-coefficient-branching-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "First-coefficient branching bound for the pinned CompPoly GS root backends: coefficient identity and Y-degree bound for initialCoefficientPolynomial, root-count bound by natDegreeY, exact zero-column dichotomy, and the bound on distinct constant coefficients of roots. AI-assisted (Muse)."
+  },
+  "limitations": "The branching bound needs initialCoefficientPolynomial Q nonzero; when the X^0 column of Q vanishes identically the bound is vacuous and the statement gives that exact dichotomy instead. The bound counts distinct constant coefficients of roots, not the roots themselves or deeper coefficients; the full root list bound is the credited Alekhnovich result. No claim about the executable backend output size, which may contain duplicates."
+}
