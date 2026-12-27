@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: DG25 Thm 3.1 for scalar codes without its radius hypothesis: the transfer holds for every code, row count and ε iff e ≤ 1; it fails at e = 2 = UDR + 1",
+  "claim": "Selected theorem DG25Scalar.result (Lean 4.36.0, pinned ArkLib@08dd9464 and Mathlib; no dependency; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations (e_ε_correlatedAgreementAffineLinesNat, Code.dist, Code.uniqueDecodingRadius, the interleaving MC^⋈(Fin m), SampleableType). Ladder: Summit T5.\nSetting. F a finite field, q = |F|; ι finite; MC a scalar linear code (a submodule of ι → F). CA(C, e, ε) is the pinned e_ε_correlatedAgreementAffineLinesNat C e ε: for all words u0, u1, if more than ε of the q points (1 − r)·u0 + r·u1 are e-close to C, then u0, u1 are jointly e-close. Pinned [DG25] Theorem 3.1 (affine_gaps_lifted_to_interleaved_codes): CA(MC, e, ε) → CA(MC^⋈Fin m, e, ε) under e ≤ uniqueDecodingRadius MC and ε ≥ e + 1.\n(1) Failure from two errors on. For every F and every e ≥ 2 there are ι and MC with Code.dist MC = 3, uniqueDecodingRadius MC = 1, CA(MC, e, ε) for every ε, and, for every ε: CA(MC^⋈Fin e, e, ε) ↔ q ≤ ε, where the property is empty. At e = 2: two rows and e = UDR + 1.\n(2) Exact frontier. For every F, e and threshold ε0: [for all ι, MC, m and all ε ≥ ε0: CA(MC, e, ε) → CA(MC^⋈Fin m, e, ε)] ↔ [e ≤ 1 or q ≤ ε0].\nReading (2). At ε0 = 0: the transfer holds for every scalar code, every number of rows and every ε iff e ≤ 1; for e ≤ 1 it needs no hypothesis on the radius or on ε (bundle theorem transfer_of_le_one). At ε0 = e + 1, the pinned hypothesis on ε: it holds for all scalar codes iff e ≤ 1 or q ≤ e + 1. So for scalar codes the hypothesis e ≤ UDR can be dropped for e ≤ 1 and, if q > e + 1, for no e ≥ 2; at e = 2, q ≥ 4 it cannot be weakened to e ≤ UDR + 1.\nProof for e ≤ 1. near(J): the submodule of words agreeing with a codeword off J. A word outside MC in near(J) and near(J'), |J|, |J'| ≤ 1, forces near(J) = near(J'). Take a stacked pair with more than ε close parameters. Scalar CA makes each row pair jointly close, with an error set J_i. Suppose J_i0, for a row i0 not in MC, does not serve a row j. For ε ≥ 2: at a close parameter one of the two row combinations is a codeword, and each row allows at most one such parameter: at most 2 ≤ ε close parameters. For ε ≤ 1: a word p of row i0 outside MC and a word p' of row j outside near(J_i0) span a line close at r = 0 and r = 1, so scalar CA puts both in one near(J), which must be near(J_i0).\nProof of (1). MC is the kernel of w ↦ Σ_P w(P)·rep(P), P over the points of the projective space of F^(e+1) (a Hamming code). A word lies in near(J) iff its syndrome lies in the span of the columns of J, and every subspace of dimension at most e lies in the span of at most e columns. Two scalar words have syndromes spanning at most 2 ≤ e dimensions: jointly e-close. Rows x_i with syndromes E_i (i < e), y_0 with syndrome E_e, the other y_i = 0: at every r the e row combinations span at most e dimensions, but all rows together span F^(e+1).",
+  "novelty": "Settles, for scalar codes, the question two credited records leave open. #3584 (module alphabet F³, e = 1) says: 'scalar-alphabet linear codes and larger e are not addressed'. #3813 (scalar codes, e = 1, two rows, ε ≥ 2) says: 'Two rows (Fin 2) and e = 1 only; larger e and more rows are not addressed' and 'at ε ≤ 1 two exceptional parameters, one per row pair, are not excluded'.\nAnswers. More rows: every m. ε ≤ 1: the transfer holds there too. Larger e: for every e ≥ 2 and every finite field it fails at every ε < q; e ≤ 1 is the exact range.\nNot new in (1): the code and why it works at e = 2, the projective Hamming code of credited #2688 (part B, lines against planes; see the prior art). (1) puts it into the pinned DG25 interleaving predicate, for every e ≥ 2 (redundancy e + 1), with the unique decoding radius and the exact bounds (ε ≥ q), which #3584 leaves open for its witness ('not the exact interleaved threshold').\nNew against #3584: scalar symbols (its witness needs symbols in F³); every finite field, also q = 2, 3, 4 and even q (it needs odd q ≥ 5); every e ≥ 2.\nNew against #3813: every number of rows, every ε, e = 0; the failure for e ≥ 2; the frontier as one equivalence. Its theorem (e = 1, Fin 2, ε ≥ 2) is a case of (2). The proof here is another one: error-set submodules near(J), no quotient, no case split on coordinate lines.\nReusable: ca_scalar_iff and ca_inter_iff turn the pinned predicate, for a scalar code and for its interleaving with any number of rows, into a count of parameters over error-set submodules; kc, synd_mem_span and near_of_synd_mem_span do the same for codes given by parity-check columns.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3813 (credited)",
+      "relationship": "Another wallet. For every scalar linear code and every ε ≥ 2: CA(MC, 1, ε) → CA(MC^⋈Fin 2, 1, ε), with no radius hypothesis. Its limitations leave more rows, larger e and ε ≤ 1 open (quoted in the novelty). Part (2) contains its theorem and answers the three points. From it: the counting bridge prob_gt_iff (its lemma prob_gt_iff_card_gt, restated; said in the source). Its proof (syndromes on coordinate lines in the quotient) is not followed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3584 (credited)",
+      "relationship": "Another wallet. For odd q ≥ 5 a module code with symbols in F³, n = q + 1, UDR = 0: CA(C, 1, ⌊(q+3)/2⌋) holds and CA(C^⋈Fin 2, 1, ⌊(q+3)/2⌋) fails. Its limitations leave scalar codes, larger e and the exact interleaved threshold open (quoted in the novelty). From it: the idea of rows whose syndromes together span too many dimensions. Its code, its quadric and its discriminant count are not used. Its witness has the scalar property for a bound below q; ours has it for every bound (see the limitations)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2688 (credited); https://github.com/MuncleUscles/pq-theory/pull/885 (invalid)",
+      "relationship": "Other wallets (#2688: the wallet of #3584): the witness family. #2688, part (B): the projective Hamming code of redundancy 3 over every finite field (n = q² + q + 1, distance 3); covering radius one makes any two words jointly 2-close, and three words with unit-vector syndromes are not, while all their combinations are close (lines against planes, caError 0 against 1). The code of (1) at e = 2 is that code up to the choice of column representatives, for the same reason. New here: the DG25 interleaving predicate, every e ≥ 2, the radius, the exact bounds. #885: Hamming codes over ZMod p as perfect codes. No Lean source of either is used."
+    },
+    {
+      "reference": "Pinned ArkLib@08dd9464, ArkLib/Data/CodingTheory/ProximityGap/DG25/MainResults.lean and DG25/Basic.lean, after [DG25] B. E. Diamond, A. Gruen, Proximity Gaps in Interleaved Codes, as cited there",
+      "relationship": "Upstream. affine_gaps_lifted_to_interleaved_codes ([DG25] Theorem 3.1) proves the transfer for module codes under e ≤ uniqueDecodingRadius and ε ≥ e + 1. Used: the definitions e_ε_correlatedAgreementAffineLinesNat, jointProximityNat₂, the interleaving, and the lemmas SampleableType.prEvent_uniformSample and Code.closeToCode_iff_closeToCodeword_of_minDist. The upstream proof is not used. Pinned ArkLib applies the theorem to Reed-Solomon codes within the unique decoding radius (DG25/ReedSolomon.lean; ProofSystem/Binius/BinaryBasefold/Soundness/Incremental.lean). Paper not re-read."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2853 (credited); https://github.com/MuncleUscles/pq-theory/pull/3942 (credited; this wallet); https://github.com/MuncleUscles/pq-theory/pull/3951 (open as of 27 Dec 2026, no verdict; this wallet)",
+      "relationship": "The MCA side, another quantity. #2853 (another wallet): at one error mcaError G (C^⋈κ) δ = mcaError G C δ for scalar codes and two-coefficient generators. Our #3942 (q ≥ 4) and #3951 (q = 3) state the same equality at two erasures. No conflict with (1): IsMCA asks for agreement on the witness set of the combination; the DG25 predicate only for some common error set of size e, which every pair of words has for the code of (1). Not used; no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3929 (credited; this wallet)",
+      "relationship": "Ours, another pinned transfer: from lines to flats (caError) for scalar codes at two errors, with threshold the double blocking number of PG(2,q); at all points of PG(2,q) its code is the Hamming code of #2688. Common ground: codes given by parity-check columns. Neither statement implies the other. Not used; no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3979 (credited)",
+      "relationship": "Another wallet. Another transfer under interleaving: ArkLib's exact-agreement guarantee (uniformExactAgreement_moduleInterleavedCode) without its determination hypothesis. It does not treat e_ε_correlatedAgreementAffineLinesNat. Not used."
+    }
+  ],
+  "research_direction": "Summit T5 correlated agreement: for which error counts the DG25 interleaving transfer holds for scalar codes without its radius hypothesis",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3813",
+        "title": "T5: DG25 interleaved affine-line transfer holds for scalar-alphabet linear codes at e = 1, every epsilon >= 2, no unique-decoding hypothesis",
+        "authors": [
+          "author of PR #3813 (wallet 0x94AF8e8a5c54168174C47e7b8e8F07065E675352)"
+        ],
+        "relationship": "Gave the case e = 1, two rows, ε ≥ 2 for scalar codes, and named more rows, larger e and ε ≤ 1 as open. Its counting bridge from the probability to a number of parameters is restated in our source. The general statement, its proof and the frontier are ours.",
+        "priority_evidence": "Credited pq-theory record (475 points), PR #3813, head commit 1e50e39d."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3584",
+        "title": "T5: DG25's interleaved affine-line proximity-gap transfer needs e ≤ unique-decoding radius: fails at e = UDR+1 over every odd field q ≥ 5",
+        "authors": [
+          "author of PR #3584 (wallet 0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2)"
+        ],
+        "relationship": "Gave the question (can the radius hypothesis of the pinned theorem be dropped) and the failure for a module alphabet at e = 1, with the idea of rows whose syndromes span too much. It named scalar codes and larger e as not addressed. Our witness is another code, with scalar symbols (at e = 2 the code of #2688).",
+        "priority_evidence": "Credited pq-theory record (325 points), PR #3584, head commit 23bf18ef."
+      }
+    ],
+    "discovery_basis": "Started on 26 Dec 2026 from the limitations of credited #3584 and #3813. On paper first: for a code given by parity-check columns, a stack of rows is jointly e-close iff the row syndromes lie in one span of e columns. For e ≤ 1 two such spans that share a nonzero vector are equal, which gives the transfer; for e ≥ 2 they need not be, and taking every direction as a column gives the witness. At e = 2 that is the code of #2688, which we knew from our #3929. Before any Lean, a computer check (not formal, not evidence) of the transfer for e ≤ 1: 120 random scalar codes (q in {2, 3, 5}, e in {0, 1}, two or three rows), each searched exhaustively: 0 failures. The Lean proof does not use it.\nSearch on 27 Dec 2026 (data of 10:09 UTC): the titles of the evidence index in all statuses (3,186 entries), the 1,027 merged records and the records of the 263 open heads that carry a record of their own (of 265 open heads, up to #4161), 30 terms (DG25, Theorem 3.1, interleaving, false witness, unique decoding, Hamming code, perfect code, covering radius and others). No record treats the DG25 interleaving transfer for scalar codes beyond e = 1, two rows, ε ≥ 2. No open head on interleaving names DG25, its predicate, #3584 or #3813 other than #4013, read. Hamming or perfect codes are named by #2688, #885 (prior art) and by 1 other open head and 5 other merged records, read: other subjects."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-dg25-scalar-interleaving-transfer-exact-error-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-dg25-scalar-interleaving-transfer-exact-error-frontier.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, ArkLib@08dd9464). Selected theorem: DG25Scalar.result. No dependency. The official verifier (pnp 6e34c177, policy 35337bf5) passed on 26 Dec 2026: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 27,747 bytes (hash 2b9a4b52), probe 2 parts, 0 fallen."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the question and the case e = 1, two rows, ε ≥ 2 (#3584, #3813); the counting bridge prob_gt_iff (#3813); the idea of rows whose syndromes span too many dimensions (#3584); the witness code at e = 2 and why it works, covering radius one against rank 3 (#2688, part B); Hamming codes (classical; over prime fields in #885); the pinned predicate, the interleaving and the upstream theorem (ArkLib, after [DG25]). Ours: the transfer for e ≤ 1 for every number of rows and every ε, proved by error-set submodules; the witness in the DG25 interleaving predicate for every e ≥ 2 and every finite field, with its distance, radius and exact bounds; the frontier as an equivalence with a threshold on ε; the counting forms of the pinned predicate; the Lean formalization. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Scalar linear codes only (alphabet F). For module alphabets the transfer fails already at e = 1 (#3584).\nThe code of (1) has covering radius 1, so it has the scalar property for a simple reason: every pair of words is jointly e-close (the covering-radius pattern of #2688). (1) does not give a failing code whose scalar property is tight at some bound below q, as the module witness of #3584 is. Whether such a scalar code exists is open.\nThe code of (1) has unique decoding radius 1 for every e. So the pinned hypothesis e ≤ UDR is shown sharp at e = 2 only (e = UDR + 1). For e ≥ 3 the failure is at e ≥ UDR + 2; whether a scalar code fails at e = UDR + 1 for e ≥ 3 is open. Whether scalar codes of distance at least 4 can fail at e = 2 is open as well.\n(1) uses e rows; for fewer rows (possible only for e ≥ 3) nothing is claimed.\n(2) is worst case over all scalar codes of all lengths over F: it does not say which codes fail, and gives no condition on one code. For q ≤ ε0 the transfer holds because the conclusion is empty.\nNo bound ε is computed for a code of interest; for e ≤ 1 the result only removes hypotheses. Nothing is claimed for Reed-Solomon codes beyond the unique decoding radius."
+}
