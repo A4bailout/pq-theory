@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 measured Kraus replacement amplitude exact constant frontier: finishing-map comparison with coefficient c holds for all outcomes iff 1 <= c",
+  "claim": "Exact constant frontier of the measured Kraus replacement amplitude bound in the pinned QuantumFoundations library (QuantumFoundations.MatrixMap.Comparison, QuantumFoundations@5ecbeec2), Quantum.MatrixMap.finish_comparison. For a real constant c, the bound: the square root of the total finished weight of Kraus operators K under outcome-dependent completely positive trace-nonincreasing finishing maps is at most the square root of the total finished weight of L plus c times the square root of the total difference weight of K - L, for all finite registers, outcome types, finishing maps, positive semidefinite inputs and Kraus families K and L, holds if and only if 1 <= c. The coefficient one on the replacement amplitude in the upstream hybrid comparison estimate is therefore exactly optimal.",
+  "novelty": "Upstream QuantumFoundations.MatrixMap.Comparison proves only the one-directional estimate Quantum.MatrixMap.finish_comparison with implicit coefficient one on the replacement amplitude: replacing preceding Kraus operators L by K before outcome-dependent CP trace-nonincreasing finishing maps costs at most the square root of their total difference weight, on top of the finished weight of L. This result proves that one is the exact frontier of that estimate: every constant c for which the bound holds universally over all finite registers, outcomes, finishing maps, inputs and Kraus families satisfies 1 <= c, attained already on a one-dimensional register with a single outcome, identity finishing map, unit input, K = 1 and L = (1/2) • 1, where the finished weights are 1 and 1/4 and the difference weight is 1/4, so the inequality reads 1 <= 1/2 + c/2 with both amplitude terms nonzero; and every c >= 1 works by the upstream estimate. This replacement amplitude is the hybrid measured-query replacement weight of the T1 compressed-oracle ladder, so its exact coefficient is what downstream hybrid budgets can and cannot assume. GitHub search finish_comparison, finishing-map and replacement amplitude return no pq-theory PR on this quantity; no credited artifact or brick states this exact constant frontier.",
+  "prior_art": [
+    {
+      "reference": "Upstream QuantumFoundations.MatrixMap.Comparison (pinned 5ecbeec2): Quantum.MatrixMap.finish_comparison, Quantum.MatrixMap.conj, IsCP, IsTNI",
+      "relationship": "Upstream proves only the upper bound with implicit coefficient one on the square-root difference weight for replacing Kraus operators before outcome-dependent finishing maps. The matching lower bound on every universal coefficient, the one-dimensional half-amplitude extremal computation, and the resulting iff exact-constant frontier are absent upstream and are the content here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4062 (merged, credited): T1 label-controlled commutator pinching bound constant two exact frontier",
+      "relationship": "Different upstream theorem and quantity (Pinching Lemma 5.10 label-controlled commutator versus pinching distance, constant two). This result is the Comparison finishing-map Kraus replacement amplitude, constant one; no shared statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3941 (merged, credited): T1 query-event commutator bound constant one exact frontier",
+      "relationship": "Different upstream theorem and quantity (ProjectorEvent query-event mass charged by oracle commutators). This result charges Kraus replacement by square-root difference weight under finishing maps; no shared statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3989 (closed): exact constant for Kraus-instrument event perturbation of unit pure states",
+      "relationship": "Different upstream theorem and quantity (Pure.Instrument outcome-measure perturbation of pure states). This result is the Comparison finishing-map replacement amplitude over arbitrary CP/TNI finishing maps and mixed inputs; no shared statement."
+    }
+  ],
+  "research_direction": "T1 QROM hybrid measured Kraus replacement amplitude (finishing-map comparison) exact constant frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Triple dedup 2026-12-27: GitHub search API org-wide (open+closed titles read, checklist #49) finish_comparison 0, finishing-map 0, replacement amplitude 0, measured-query replacement 0, Kraus replacement amplitude 0, measured_two_batches 0, finish_le_complement 0; outcomeMeasure perturbation 1 closed pq-theory #3989 read and disclosed as different quantity. Credited research tree recursive untruncated 2074 entries: finish/finishing/replacement-amplitude/measured-replacement/kraus-replacement/comparison-constant 0. Local bricks index pnp-tools-6e34c177 public/open/bricks.json: finish_comparison/finishing/replacement amplitude/measured replacement 0. Anchor QuantumFoundations.MatrixMap.Comparison is one of the eight QF modules with credited imports on pq-theory (checklist #37/#38) and the anchor theorem Quantum.MatrixMap.finish_comparison is load-bearing in the proof. Proof verified locally Lean 4.36 lake env lean --trust=0 exit 0 in EthLib clone with QuantumFoundations@5ecbeec2 exact pin, axioms propext/Classical.choice/Quot.sound only, artifact source has no import lines, no sorry/decide/getD, namespace Contribution closed with end Contribution (checklist #61/#65). Single quantified iff frontier 1 <= c, no standalone numeric conjunct, trivial fraction 0 (checklist #57/#59)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-replacement-amplitude-constant-one-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-replacement-amplitude-constant-one-frontier.json --lean. Locally verified with Lean 4.36.0; #print axioms Contribution.result gives propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xAF070ddA24c646Ba2C56317490Ab49BcBE52bd7E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Designed the exact-constant iff frontier for the upstream finishing-map Kraus replacement amplitude bound, identified the one-dimensional half-amplitude extremal computation attaining the coefficient one with both terms nonzero, and proved both directions; prior-art search and record. Assistance: Muse Spark agent (Muse harness)."
+  },
+  "limitations": "Finite registers and outcome types, complex scalars, outcome-dependent finishing maps completely positive and trace-nonincreasing, positive semidefinite input, exactly the hypotheses of the upstream estimate; optimality is over the universal quantification in the statement. No equality-case classification, infinite-outcome, or non-CP finishing map claim is made."
+}
