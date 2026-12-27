@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Summit T5: DG25 Conjecture 4.3 fails by a factor of order √n: cycle codes of K_{m,m,m} (n = 3m², e = 3) have m³ = (n/3)^(3/2) close seeds; #3665 had n·log₃(n)/3",
+  "claim": "Selected theorem DG25Sqrt.result (Lean 4.36.0, pinned ArkLib@08dd9464, VCVio, Mathlib; no dependency; axioms propext, Classical.choice, Quot.sound). Pinned declarations only. Summit T5. Two parts.\n(1) For every m ≥ 2 and every finite field F with (3m²)^6 + (m³)² < |F| there is C : Submodule F ((Fin 3 × Fin m × Fin m) → F) with 3 ≤ Code.uniqueDecodingRadius C and, for every ε < m³, ¬ e_ε_correlatedAgreementAffineLinesNat (F := F) C 3 ε.\n(2) For every m ≥ 2 there are a prime p and C : Submodule (ZMod p) ((Fin 3 × Fin m × Fin m) → ZMod p) with 3 ≤ Code.uniqueDecodingRadius C and, for every ε with 27·ε² < n³, where n = Fintype.card (Fin 3 × Fin m × Fin m) = 3m², ¬ e_ε_correlatedAgreementAffineLinesNat (F := ZMod p) C 3 ε.\nReading. The predicate is ArkLib's Definition 2.1 of Diamond-Gruen (DG25/Basic.lean): for all u0, u1, if Pr_r[d((1−r)·u0 + r·u1, C) ≤ e] > ε/q then (u0, u1) is within e of the interleaved code. Conjecture 4.3 (the TODO of that file) proposes ε = n for every linear code at every e up to unique decoding. Here the length is n = 3m² and the predicate fails for every ε below N = m³ = (n/3)^(3/2) = n·√(n/27): at ε = n from m = 4 on (n = 48, N = 64), and at ε = c·n for every c (bundle theorem ratio_unbounded, m = 3c + 2). Credited #3665 (ours) has N/n = log_3(n)/3; here N/n = √(n/27).\nConstruction. Coordinates are the edges of the complete tripartite graph K_{m,m,m}: the edge (t, i, j) joins vertex i of class t to vertex j of class t + 1, t in Fin 3. W = cyc m is its cycle space: the labellings with signed sum zero at every vertex. Each of the m³ triangles (a, b, c) gives the word tri, the indicator of the edges (0,a,b), (1,b,c), (2,c,a): in W, of weight 3. C = W ∩ ker w0 ∩ ker w1 for two functionals.\nProof. (i) Rank lemma (sep_main): the cycles supported on any six edges are separated by two coordinate functionals (dimension at most 2). Induction on the number k of edges with the bound 0,0,0,1,1,2,2 for k = 0..6: removing a touched vertex of degree d ≥ 1 costs d − 1 functionals, since the vertex equation fixes the last edge. A touched vertex of degree at most 1,1,2,2,3,2 (k = 1..6) exists: otherwise the degree sum 2k leaves too few touched vertices (at most 4 at k = 6), and a tripartite graph with a + b + c touched vertices has at most ab + bc + ca edges (5 on 4 vertices). In graph terms: six edges of cycle rank 3 form a K_4, which is not tripartite. (ii) w0, w1 by hyperplane avoidance (Mathlib's Submodule.iUnion_ssubset_of_forall_ne_top_of_card_lt): at most n^6 + N² conditions, as in #3665. (iii) By (i), three cycles on six edges are dependent, so no nonzero word of C has weight ≤ 6. (iv) u0, u1 in W with (w0, w1)-values (1,0), (1,1): at the seed w1(tri)/w0(tri) the line point minus tri/w0(tri) is in C, at distance ≤ 3; the N seeds are distinct. (v) A joint 3-fit with error set S gives, for each triangle, a codeword of weight ≤ 6, so 0; every edge lies on a triangle, so |S| ≥ n > 3.",
+  "novelty": "Raises the lower bound on the false-witness count at e = 3 inside unique decoding from n·log_3(n)/3 to (n/3)^(3/2): a polynomial factor. Two credited records name this gap. #3665 (ours), limitations: 'The ratio N/n = D/3 = log_3(n)/3 grows only logarithmically' and 'the true order stays open'. #3781 (another wallet; upper bound o(n²)), limitations: 'The true order stays open: between n log_3(n)/3 (#2092/#3665, not credited yet) and o(n^2) (this record); no Behrend-type construction with n^(2-o(1)) close seeds is given.' After this record the order lies between n^(3/2)/√27 and o(n²).\nWhy it matters for Reed-Solomon codes: pinned ArkLib proves this predicate for them with ε = n at every e up to unique decoding (ReedSolomon_ProximityGapAffineLines_UniqueDecoding, Theorem 2.2 of DG25), and the TODO of DG25/Basic.lean says 'Conjecture 4.3 proposes ε=n might hold for general linear codes.' This family shows that the Reed-Solomon bound fails for general linear codes by a factor √(n/27) at e = 3: it rests on the Reed-Solomon structure.\nNew: the family (cycle codes of complete tripartite graphs, triangles as weight-3 words) and its rank lemma. The known family (#2092, #3665) is the box code on the grid [3]^D with axis-parallel lines; its rank lemma goes by induction on the dimension through slices. Here the induction is on the number of edges, by removing a vertex of small degree, and the point is that K_4 is not tripartite.\nNot new, said openly: the second half of the source (the two functionals, minimum weight, the line and its seeds, the probability step, the no-fit argument) follows the source of our credited #3665 step by step, and the bridge to ArkLib's definitions goes back to our credited #3291. 163 of our 566 code lines also stand in #3665's source. The bound and the construction are new; the statement has the shape of #3665's.\nLiterature: ePrint 2026/1894 fails for radius growing with n (prior art); here e = 3 is fixed, where the count is at most n(n−1)/3 (#2547).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3665 (credited)",
+      "relationship": "Ours. The grid family n = 3^D with D·3^(D−1) close seeds at e = 3, in ArkLib's terms. Its limitations name the logarithmic ratio and the open order (quoted in the novelty). This record gives the ratio √(n/27) with another family. Its source is reused for the generic part (the two functionals, minimum weight, the line, the probability step, the no-fit argument) and for the notion of separation by functionals; the source header says so. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3781 (credited)",
+      "relationship": "Another wallet. At e = 3 and minimum distance at least 7 the close seeds of a line without correlated agreement are o(n²) (triangle removal), stated over Mathlib predicates. Its limitations name the gap between n log_3(n)/3 and o(n²) and the absence of a Behrend-type construction (quoted in the novelty). This record raises the lower side to (n/3)^(3/2); the gap to o(n²) stays open. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2547 (credited)",
+      "relationship": "Another wallet. Every linear code with d > e + 2j has at most (j+1)·C(n,e−j)/C(e,j) close seeds without correlated agreement; at e = 3, d = 7 that is n(n−1)/3. Its limitations name n log_3(n)/3 as the largest known count and the true order for e ≥ 3 as open. The count of this record, (n/3)^(3/2), lies below its bound, as it must. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3291 (credited)",
+      "relationship": "Ours. Conjecture 4.3 is false for one [20,12,7] code over F_257 with 21 close seeds. The bridge to ArkLib's definitions (distance from weights, the probability step, the no-fit argument) goes back to it, through #3665. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2092 (invalid)",
+      "relationship": "Another author; ruled invalid on 19 Dec 2026 before any merit verdict (its statement used its own definitions); no credit. It stated the grid family that #3665 verifies. The family of this record is another one. Its Lean source was not used."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/1351",
+      "relationship": "Diamond-Gruen, Proximity Gaps in Interleaved Codes (IACR CiC 1(4)): Definition 2.1 and Conjecture 4.3 (ε = n for general linear codes up to unique decoding). This record shows that at e = 3 no bound below n·√(n/27) holds for all linear codes. The definition is used in ArkLib's pinned form; the paper was not re-read for this record."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/DG25/Basic.lean",
+      "relationship": "e_ε_correlatedAgreementAffineLinesNat (Definition 2.1), used unchanged in the statement; the file's TODO names Conjecture 4.3. Code.uniqueDecodingRadius and jointProximityNat₂ are from the same pinned ArkLib; the probability lemma is from the pinned VCVio."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/1894",
+      "relationship": "Kominers, Thaler, Zheng, The One-and-a-Half Johnson Bound Is Tight for Proximity Gaps of General Linear Codes (abstract read only, on 25 Dec 2026): linear codes with a constant fraction of seeds close at relative radius near 1 − (1−δ)^(1/3). Asymptotic and stronger, for radius growing with n; this record is at fixed e = 3. Not used in the proof."
+    }
+  ],
+  "research_direction": "Summit T5: correlated agreement for general linear codes in unique decoding: the order of the DG25 false-witness bound at e = 3, lower side",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3665",
+        "title": "Summit T5: DG25 Conjecture 4.3 fails by an unbounded factor, in ArkLib's terms: #2092's grid family (n = 3^D, D*3^(D-1) close seeds, e = 3) over finite fields",
+        "authors": [
+          "this wallet (0x61A20910667331e7507e2c3B7442816D82446601)"
+        ],
+        "relationship": "Gave the question (its limitations), the shape of the statement and the generic part of the proof, which is reused. The code family, its rank lemma and the count (n/3)^(3/2) are new here.",
+        "priority_evidence": "Credited pq-theory record (900 points), PR #3665, head commit 374881f8."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3781",
+        "title": "Summit T5: linear codes with d >= 7 have o(n^2) close seeds on a line without correlated agreement at e = 3 (triangle removal; #2547 had n(n-1)/3)",
+        "authors": [
+          "author of PR #3781 (wallet 0xE4077390fc54DE126a64F57aEFDcCDC36646893d)"
+        ],
+        "relationship": "Named the gap between n log_3(n)/3 and o(n²). Its upper bound is the other side of the question. Nothing from its source is used.",
+        "priority_evidence": "Credited pq-theory record (475 points), PR #3781, head commit 67d1ac13."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2024/1351",
+        "title": "Proximity Gaps in Interleaved Codes",
+        "authors": [
+          "Benjamin E. Diamond",
+          "Angus Gruen"
+        ],
+        "relationship": "The source of Definition 2.1 and of Conjecture 4.3. The definition is used in ArkLib's formal form, unchanged.",
+        "priority_evidence": "Published in IACR Communications in Cryptology 1(4), January 2025; Conjecture 4.3 is also named in the TODO of ArkLib's DG25/Basic.lean at the pinned commit 08dd9464."
+      }
+    ],
+    "discovery_basis": "Started on 26 Dec 2026 from the limitations of credited #3665 and #3781. On paper first: a family of weight-3 words survives two generic checks with minimum distance 7 when every six coordinates carry a space of words of dimension at most 2. For the cycle space of a graph this says that six edges never have cycle rank 3, that is, the graph has no K_4, and the weight-3 words are its triangles; the complete tripartite graph has many triangles and no K_4.\nBefore any Lean, a computer check (not evidence): for m = 2, 3, 4, over the primes 10007, 1000003, 1000003, with two random checks, every six columns of the parity-check matrix are independent (924, 296,010 and 12,271,512 six-sets, all of them) and the m³ seeds are distinct. The Lean proof does not use the check.\nSearch on 27 Dec 2026 (data of 10:59 UTC): the titles of the evidence index in all statuses (3,198 entries), the 1,032 merged records and the records of the 261 open heads that carry a record of their own (of 263 open heads, up to #4169), 35 terms (DG25, Conjecture 4.3, the predicate, close seeds, tripartite, cycle space, K_4, triangle, Ruzsa, Behrend, square root and others). No record found gives more than n·log_3(n)/3 close seeds of a line without correlated agreement at fixed e inside unique decoding, and none uses cycle codes of graphs. Open heads that name Conjecture 4.3, the predicate or one of #3665, #3781, #2547, #2092: none."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-dg25-conjecture-4-3-sqrt-n-false-witness-ratio-cycle-codes.json",
+    "reproduce": "Run pnp check research/submissions/t5-dg25-conjecture-4-3-sqrt-n-false-witness-ratio-cycle-codes.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, ArkLib@08dd9464). Selected theorem: DG25Sqrt.result. No dependency. The official verifier (pnp 6e34c177, policy 35337bf5) passed on 26 Dec 2026: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 31,722 bytes (hash ab662d81), probe 2 parts, 0 fallen."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: Definition 2.1 and Conjecture 4.3 (Diamond-Gruen); the definitions (ArkLib, VCVio, Mathlib); the upper bounds (#2547, #3781); cycle spaces of graphs (classical). Ours, reused from our credited #3665 and #3291: the statement against ArkLib's definition, the two checks by hyperplane avoidance, the minimum-weight step, the line and its seeds, the probability step, the no-fit argument. Ours and new: cycle codes of complete tripartite graphs with triangles as weight-3 words; the rank lemma for six edges; the count m³ = (n/3)^(3/2); the closed form 27·ε² < n³; their Lean development. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Only e = 3, and only minimum distance at least 7 (not shown to be exactly 7), so unique decoding radius at least 3.\nA lower bound only. The exponent 3/2 is not shown to be best possible: the upper bounds on record are n(n−1)/3 (#2547) and o(n²) (#3781), so the true order stays open between n^(3/2)/√27 and o(n²). No construction with n^(2−o(1)) close seeds is given. Among cycle codes of graphs with triangles as the weight-3 words the order n^(3/2) cannot be passed, since a graph with n edges has at most (√2/3)·n^(3/2) triangles; that remark is not formalized.\nThe number of close seeds of the line is bounded below by m³; that it is exactly m³ is not proved.\nLengths n = 3m² only. For m = 2, 3 the bound m³ does not exceed n (8 < 12, 27 = 27): the bound ε = n of the conjecture is passed from m = 4 on.\nThe field must be large: q > n^6 + m^6, which is 12,230,594,560 at m = 4; nothing is claimed for smaller fields and the bound was not optimised.\nThe code is not explicit: the two functionals come from an existence argument, so part (2) names no concrete prime or code.\nThe generic part of the proof is reused from our credited #3665; this record's own part is the code family and its rank lemma. The failure of the conjecture was shown by #3291 and its unboundedness by #3665; this record improves the rate.\nAffine lines only; curves, affine spaces, interleavings and mutual correlated agreement are not addressed. The comparison with ePrint 2026/1894 rests on its abstract only."
+}
