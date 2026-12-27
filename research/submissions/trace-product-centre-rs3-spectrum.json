@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: trace-product centre Tr_3(x)*Tr_3(theta x) vs RS(r^3,2) exact spectrum {0,1,2,r,r(r-1),r(2r-1)}, resonant list 2r^2(r-1) at r",
+  "claim": "TraceProductCentreSpectrum.trace_product_centre_exact_spectrum. Let F be a finite field of characteristic p >= 3 with |F| = r^3, r = p^m, m >= 1, theta in F linearly independent from 1 over the r-fixed subfield, and w(x) = Tr_3(x) * Tr_3(theta x) the product of two independent relative-trace forms from the cubic extension. For the dimension-two Reed-Solomon code of affine lines a + bX on all of F against w, with agree a b = #{x : w(x) = a + b x} and lines i = #{(a,b) : agree a b = i}: every line has agreement in {0, 1, 2, r, r(r-1), r(2r-1)}; agreement r(2r-1) holds iff a = b = 0, exactly one line, above the Johnson threshold r^(3/2); agreement r(r-1) holds iff b = 0 and a is a nonzero r-fixed element, exactly r-1 lines; exactly 2r^2(r-1) resonant nonconstant lines attain agreement r, characterized by Tr_3(b^-1) = 0, Tr_3(theta a/b) = 0, Tr_3(theta b^-1) Tr_3(a/b) = -1 or the symmetric pair of conditions, because the agreement value t = a + b x is r-fixed and is a root of the single quadratic (Tr_3(b^-1) t - Tr_3(a/b))(Tr_3(theta b^-1) t - Tr_3(theta a/b)) = t, which is identically zero exactly on the resonant lines; every other nonconstant line agrees at most twice; the exact census is 2*lines 2 + 3r^5 + r^3 = r^6 + 3r^4, lines 1 + 5r^4 = 3r^5 + 2r^3, and 2*lines 0 + 3r^5 + 7r^3 + 2r = r^6 + 7r^4 + 4r^2, from the first two factorial moments; hence lines i = 0 for every other i. The constant tiers come from the joint fibres of (Tr_3 x, Tr_3 (theta x)), which have size exactly r over every pair of fixed values. A final conjunct identifies the affine lines with the pinned ArkLib ReedSolomon dimension-two encoder: ReedSolomon.encode of a length-two message lies in ReedSolomon.code domain 2 and evaluates a0 + a1 X at every domain node.",
+  "novelty": "Replacement for own PR 3649, closed pre-merit 2026-12-26 only because this novelty field was 3222 chars (limit 40..2000); merit was never judged. The mathematics, title, slug and artifact are unchanged from PR 3649, itself the ArkLib re-anchor of own PR 1995 whose CompPoly.Univariate.ReedSolomon import is absent from the isolated verifier image (the class that closed PR 3449 pre-merit). Anti-duplicate checks (2026-12-16, delta 2026-12-25): all pq-theory PR titles, body search for trace product / product of traces / bilinear centre, and the credited research tree contain no product-of-two-trace-forms centre; nearest credited work is the quadratic single trace, its square and the norm, and open cubic neighbours are Tr_3(x) and Tr_3(x)^2. Distinct neighbours: PR 3602 (three-variable product x*y*z) and closed PR 2086 (Frobenius-trace product on RS(p^2,2), quadratic). New content: w(x)=Tr_3(x)*Tr_3(theta x) has exact RS(r^3,2) agreement spectrum {0,1,2,r,r(r-1),r(2r-1)}, a unique top line at r(2r-1), a split constant tier of r-1 lines at r(r-1), and exactly 2r^2(r-1) resonant nonconstant lines at agreement r, arising when the agreement-value quadratic degenerates identically - absent from the squared-trace centre - with the full census from the first two factorial moments. Spectrum and census were brute-force verified over GF(27), GF(125) and GF(343) before formalizing; the Lean bundle typechecks with axioms propext/Classical.choice/Quot.sound only, no sorry. Resubmission fixing only the root statement form: PR #3820 was closed pre-merit by no_self_defs_in_statement (statement referenced candidate-defined agree/lines/tr3); the fixed statement inlines those definitions as plain let-bound terms, mathematics and proof unchanged, merit never judged.",
+  "prior_art": [
+    {
+      "reference": "Credited PR 1344: trace-square centre Tr(x)^2 vs RS(r^2,2) exact spectrum {0,1,2,r,2r}, list (r-1)/2 at 2r",
+      "relationship": "Quadratic extension, square of one trace form. This result is the cubic extension and the product of two independent trace forms, with levels {0,1,2,r,r(r-1),r(2r-1)} and a resonant tier."
+    },
+    {
+      "reference": "Open PR 1640: cubic-extension trace centre Tr_3(x) vs RS(r^3,2) exact spectrum {0,1,r,r^2}",
+      "relationship": "Single cubic trace form. The product with a second independent trace form collapses the constant tier from r^2 to r(2r-1)/r(r-1) and creates the resonant level r with exact count 2r^2(r-1)."
+    },
+    {
+      "reference": "Open PR 1779: cubic trace-square centre Tr_3(x)^2 vs RS(r^3,2) exact spectrum {0,1,2,r^2,2r^2}",
+      "relationship": "Square of the cubic trace; nonconstant agreement at most 2 with no resonance. The product of two distinct trace forms admits resonant lines where the agreement quadratic vanishes identically, giving agreement exactly r."
+    },
+    {
+      "reference": "PR 1797: same theorem, doc-comment syntax failure in isolated verifier",
+      "relationship": "Identical statement and proof; this resubmission removes only the doc-comment before the CompPoly encode lemma that broke isolated parsing."
+    },
+    {
+      "reference": "PR 1891: same theorem, isolated-verifier unsolved coeff goals in encode_two",
+      "relationship": "Identical statement; this resubmission fixes only the two coefficient branches of the CompPoly encode lemma."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding above Johnson, exact agreement spectrum of the trace-product centre",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 1787 pq-theory PR titles and bodies for trace-product, product of traces and bilinear centres on 2026-12-16; listed the credited research tree (898 paths). Candidate centres screened the same run: cubic norm N_3(x) (low-level census needs a third moment), Tr_3(x^2) and e2(x) (fibre counts are quadratic-form distribution, not elementary), x^(r+1) on F_(r^3) (top lines uncharacterized), quartic trace (routine degree bump of PR 1640). The trace-product centre was selected because its joint trace fibres are exactly r and its agreement-value equation is one quadratic with an exactly countable resonant degeneration."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/trace-product-centre-rs3-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/trace-product-centre-rs3-spectrum.json under Policy v7. Select TraceProductCentreSpectrum.trace_product_centre_exact_spectrum; its conjuncts give the level set, the top and mid constant tiers with exact counts, the resonant count at agreement r, the exact 0/1/2 census, emptiness of all other levels, and the pinned ArkLib ReedSolomon dimension-two encoder identification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. The trace-product exact agreement spectrum over RS(r^3,2), including the joint trace fibre count, the resonant-line characterization and census, and the moment census at levels 0/1/2, is the contribution."
+  },
+  "limitations": "Dimension-two code on the full cubic field F_(r^3) only, r = p^m with p >= 3 and m >= 1, and theta independent from 1 over the fixed subfield (for theta in the fixed subfield the centre degenerates to a scalar multiple of Tr_3(x)^2, a different spectrum). It does not treat products of trace forms from extensions of degree >= 4 or higher-dimensional RS codes."
+}
