@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.3: odd q, ℓ ≥ 2: affine-space CA error at proximity loss one first fails at t+1 = 2q−1, exactly (q²−q+1)/q²; ε = 1/q if t+1 > 3e (ℓ ≤ 2 or t+1 < q²)",
+  "claim": "Selected theorem OddLoss.result (Lean 4.36.0, pinned ArkLib@08dd9464; declared dependency #3790 pr-3790-21f87bd79b77-37a02c995dee, whose selected theorem is applied first; imports equal to #3790's; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned ProximityGap.caError, CoreDefinitions.AffineSpaceGenerator, LinearCode and Code.dist. Ladder: Summit T5, small-field thresholds of correlated agreement (step T5.3).\nSetting of #3790: F a finite field with q elements, C ⊆ F^n any linear code, d = Code.dist C, ℓ ≥ 1, e = ⌊δ_fld n⌋ < t = ⌊δ_int n⌋, (ℓ+2)e < d, 2t+2 ≤ d, ε = caError(AffineSpaceGenerator F ℓ, C, δ_fld, δ_int), K = min(⌊(t+1)/(t+1−e)⌋, q); K/q is #3158's value.\n(A1) q odd, e = t−1, t+1 ≤ 2q−2: ε = K/q.\n(A2) q odd, e = t−1, t+1 = 2q−1, ℓ ≥ 2: ε = (q²−q+1)/q², while K/q = (q−1)/q.\n(B) t+1 > 3e, and ℓ ≤ 2 or t+1 < q²: ε = 1/q = K/q, for every q.\nSo for ℓ ≥ 2 the smallest failing radius at loss one is exactly t+1 = 2q−1 for odd q, by (A1) and (A2), with the exact error there; at q = 3 this is 7/9 (for even q it is q+1, by #3790 (4) and (6); for ℓ = 1 there is no failure, #3790 (4)).\nProof. By #3790 (1), ε is the largest fraction of points of F^ℓ on at least r = t+1−e of t+1 affine hyperplanes. Dimension: if (a_i·u, a_i·v) ≠ (0,0) for every normal a_i (such u, v exist by a union bound when t+1 < q², and are the coordinate vectors when ℓ = 2), summing over the q^ℓ translates of span(u, v) counts every point q² times, and each translate meets the hyperplanes in lines of a plane; so plane bounds lift with no change of basis. Plane, r = 2: with μ the multiplicity of a point and excess w(μ) = [μ = 1] + (μ−2)⁺, Σμ = mq = 2N₂ + E, and w(μ) ≡ μ (mod 2), so a line with odd multiplicity sum carries excess. For even m, r = 2 divides m (#3790 (4)); as m is odd and there are q+1 parallel classes, some class has an even number a of lines; slicing along it gives E ≥ q unless a = m−q. Otherwise one class carries A = m−q lines and every other class one line. A point on exactly one line gives E ≥ q through its pencil. Else the class-A family lines are simple, and the pencil through a point of odd multiplicity k on a non-family line L of that class gives E ≥ E_L + k(A+1−k) + q−k. At m = 2q−1 this is ≥ q−2; for m ≤ 2q−3 it forces k = A+1 and E ≥ (q−A)(A−1) ≥ q when A ≥ 4, and A = 2 is impossible (counting points of multiplicity 3 gives q = 3(q−2)). So 2N₂ ≤ (m−1)q, resp. N₂ ≤ q²−q+1, attained by #3790's pencil at r = 2 counted exactly. (B): if 3r > 2(t+1), three non-collinear points cannot all lie on r lines, so the rich points of a plane are collinear.",
+  "novelty": "Settles at proximity loss one the open item of credited #3790 (brilliantnodes): 'For odd q the smallest failing radius is not determined: an exhaustive search in AG(2,3) (not formalized) finds #3158's value for t+1 ≤ 4 and the first failures at t+1 = 5 (e = 3 and e = 2), and (5) proves the failure at t+1 = 2q−1 for every q.' For e = t−1 it is exactly 2q−1, and the error there is (q²−q+1)/q², where #3790 (5) has only a strict inequality. (B) is a closed form on the strip t+1 > 3e of its other limitation, 'No closed form for ε is given when t+1 > q, ℓ ≥ 2 and t+1−e does not divide t+1'.\nNew argument: #3790's tools (a transversal direction, double counting) fail for t+1 > q, where the hyperplane directions cover F^ℓ. Here the plane case is decided by a parity argument special to odd q (excess ≡ multiplicity mod 2, a parallel class with an even number of lines, pencils through odd points, an incidence count for the last configuration), and the dimension is reduced by a double count over translates of a 2-plane. For even q ≥ 4 and ℓ ≥ 2 the statement of (A1) fails at t+1 = q+1 (dual hyperovals, #3790 (6)), so the parity is essential.\nLiterature search (double coverings by lines of AG(2,q), affine and double blocking sets, multisets of lines): nothing states this; the nearest classical results (Jamison; Brouwer–Schrijver) are not used. Open #3953 (busrolana1212) proves 7/9 ≤ ε at q = 3, e = 3, a lower bound #3790 (1) and (5) already imply (at ℓ = 2, ε is a multiple of 1/9); (A2) gives the value 7/9 and every odd q. Consumer: bounds on caError(AffineSpaceGenerator F ℓ) with proximity loss for codes longer than the field (#3790's range: Reed–Muller, algebraic-geometry, repetition codes). Duplicate checks 26 Dec 2026 (all pq-theory PRs to #3969, titles and bodies; ArkLib PRs): no other record.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3790 (credited, brilliantnodes): affine-space CA error with proximity loss at every length is a hyperplane-incidence maximum",
+      "relationship": "Declared dependency. Its conjunct 1 (ε as an incidence supremum) is the bridge; conjuncts 2 and 4 give the lower bound and the cases ℓ = 1, t+1 ≤ q, (t+1−e) | (t+1). Its limitations name the odd-q threshold and the closed form for r ∤ t+1 as open; this record settles the first at loss one and the second on t+1 > 3e. (5) at r = 2 becomes an exact value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3158 (credited, filipmm): exact CA error with proximity loss on affine spaces for n ≤ |F|",
+      "relationship": "Same wallet. Gives the value K/q for n ≤ q, which (A1) extends to t+1 ≤ 2q−2 at loss one for odd q. No lemma of it is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3953 (open, busrolana1212): affine-space CA proximity loss first odd-field failure at q = 3, error at least 7/9",
+      "relationship": "Lower bound 7/9 ≤ ε at q = 3, e = 3, t = 4, read off #3790. (A2) gives the exact value 7/9 there and (q²−q+1)/q² at every odd q, with the matching upper bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3929 and https://github.com/MuncleUscles/pq-theory/pull/3911 (open, brilliantnodes): line-to-flat CA transfer thresholds (double blocking number of PG(2,q); row-span words below half the distance)",
+      "relationship": "Different question: equal radii and transfer from lines to flats. No proximity loss; no statement is shared."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Pinned: defines caError with separate fold and interleaved radii and the affine-space generator x ↦ (1, x); no numeric value for proximity loss is given upstream."
+    },
+    {
+      "reference": "R. E. Jamison, Covering finite fields with cosets of subspaces, J. Combin. Theory Ser. A 22 (1977); A. E. Brouwer and A. Schrijver, The blocking number of an affine space, J. Combin. Theory Ser. A 24 (1978)",
+      "relationship": "Classical neighbours, not used: an affine blocking set of AG(2,q) has at least 2q−1 points (dually, covering all points but one needs 2q−2 lines). They concern single coverage; this record bounds points covered twice by 2q−1 or fewer lines, by a parity argument."
+    }
+  ],
+  "research_direction": "Summit T5 small-field thresholds: exact caError(AffineSpaceGenerator) with proximity loss for odd fields (#3790's open item)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Scout 2026-12-26 read #3790's limitation. Exhaustive searches over line multisets of AG(2,5) (all multisets of 7, 8, 9 lines, every r) and AG(2,7) (all-direction families up to 12 lines) found #3158's value up to 2q−2 and q²−q+1 at 2q−1; the parity proof for loss one was then written, checked on the exceptional configuration by computer (q = 3, 5, 7, 9) and formalized on #3790's characterization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/oddq-ca-loss-one-exact-threshold.json",
+    "reproduce": "Run pnp check research/submissions/oddq-ca-loss-one-exact-threshold.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2, ArkLib@08dd9464; imports ArkLib.Data.CodingTheory.ProximityGap.Errors, equal to #3790's; dependency pr-3790-21f87bd79b77-37a02c995dee). Canonical statement 12,901 B. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3790-21f87bd79b77-37a02c995dee",
+      "use": "OddLoss.result applies AffineLossLong.result first; its conjunct 1 rewrites caError as the supremum over hyperplane families of the fraction of points on at least t+1−e of them (all three parts), conjunct 2 the lower bound K/q in (A1) and (B), conjunct 4 the cases ℓ = 1, t+1 ≤ q and (t+1−e) | (t+1). Lemmas nat_div_le, card_hyperplane and cnt_reindex of the bundle are reused.",
+      "importance": "Without the characterization the plane counting would not bound caError; the new parity theorem plane_A, the fibre reduction and plane_B supply the upper bounds, pencil2 the exact lower bound at 2q−1."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the parity argument for odd q (excess identity, even parallel class, pencil bound through odd points, incidence count for the last configuration), the fibre reduction over translates of a 2-plane and the collinearity lemma, and formalized plane_A, plane_count, plane_B, fibre_bound, exists_uv, pencil2 and OddLoss.result on #3790's characterization. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "The threshold is settled at loss one only. For odd q and r = t+1−e ≥ 3 with q < t+1 ≤ 2q−2, r ∤ t+1 and 3r ≤ 2(t+1), ε is not determined: a pair count (sketched, not formalized) handles families of distinct lines there, but lines repeated 2 to (t+1) mod r times are not handled, so 'the smallest failing radius for odd q is 2q−1' for every e stays open; r ≥ 3 needs control of repeated lines, which the parity argument does not give (no failure found by an exhaustive search over all line multisets at q = 5 and over families using every direction at q = 7; not formalized). At loss one nothing is stated beyond t+1 = 2q−1 except (B). (B) for ℓ ≥ 3 needs t+1 < q². Even q ≥ 4, ℓ ≥ 2: (A1) is false at t+1 = q+1 (#3790 (6)); only (B) is new there. The hypotheses are #3790's: (ℓ+2)e < d, 2t+2 ≤ d, e < t, scalar linear codes, the full seed space F^ℓ; in the new range t+1 > q they force n > 2q, so no Reed–Solomon code is in it. caError is ArkLib's supremum over stacks of a probability over the seed; no protocol soundness statement is derived and no enrolled milestone is claimed. #3790's conjuncts 1, 2, 4 and its lemmas nat_div_le, card_hyperplane, cnt_reindex are used; the extremal family is #3790 (5)'s at r = 2, recounted exactly."
+}
