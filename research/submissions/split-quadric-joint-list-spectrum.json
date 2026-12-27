@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact Reed-Solomon high lists and rank-sensitive multi-translate split-quadric overlap",
+  "research_direction": "Summit T5.2: exact Reed-Solomon lists and joint agreement of structured quadratic centres",
+  "claim": "Let K be any finite field of size q, with a finite extension F equipped with a bijection e to K^r x K^r, and Q(x,y)=sum_i x_i y_i. On the full evaluation domain F, take the centre w(z)=Q(e(z)) embedded into F and the pinned ArkLib ReedSolomon code of dimension d>0. If q(d-1)<B=(q^r-1)q^(r-1), the complete list strictly above agreement q(d-1) consists of exactly the q subfield-valued constants. The zero constant has B+q^r agreements and each nonzero subfield constant B agreements. For each nonzero coordinate shift (h,k) and each pair a,b of subfield constants, their joint agreement count for w and its coordinate translate is (q^r-q)q^(r-2)+q^(r-1) times the number of c in K with c(b-a-(c+1)Q(h,k))=a. This reduces exact two-centre overlap to a univariate quadratic in every characteristic. Additionally take arbitrarily many translations along the first isotropic half, h_i. Let M have rows h_i, u_i=b_i-a, and N=q^(r-rank M) when M y=u is consistent, otherwise 0. The exact joint agreement count of all these centres is (N-[u=0])q^(r-1)+[u=0 and a=0]q^r. This treats arbitrary dependent as well as independent shift families, including inconsistent requested values.",
+  "novelty": "Earlier #535 treats large affine-decoder lists and pairwise overlap for a norm pencil over a quadratic prime-field extension; #1344 and #3649 treat individual trace-square and trace-product centres in degree two. In contrast this result concerns the entire pinned Reed-Solomon code at arbitrary dimension d, every even extension dimension 2r admitting the stated bijection, and exact two-centre support counts for every translation, not just an upper bound. When e is a linear bijection, the coordinate translations are ordinary field translations. The proof slices the two translated bilinear equations by y: when y is outside the span of the nonzero shift k, two independent constraints leave q^(r-2) choices; on y=c k the single constraint is consistent exactly when c solves the displayed quadratic. The first part excludes nonconstant polynomials via a sum of root bounds over all q subfield values. For arbitrarily many isotropic translations, the extra equations select a single linear fibre in the second coordinate, and the zero vector supplies exactly the stated exceptional term. This gives a rank-sensitive mutual overlap census rather than merely pairwise intersection bounds. Finite quadratic-space intersection numbers, root bounds and rank-nullity are classical (see Brittenham-Pakianathan and references). The contribution is the all-characteristic split-form integration with exact lists of the pinned RS code and an explicit elementary machine-checked proof.",
+  "limitations": "Only full-domain evaluation and split quadratic centres with the given coordinate bijection, not arbitrary quadratic forms, arbitrary received words, arbitrary punctures, or a general proximity-gap solution. The high-list census requires the displayed strict dimension condition. Joint overlap refers to constant decoders: all distinct single shifts for pairs, and a common isotropic half for arbitrarily many shifts. The rank formula uses the matrix whose rows are the first-half shifts; field-additive translations are recovered when the coordinate bijection is linear. No efficient decoding algorithm, concrete cryptographic security assertion, or enrolled milestone jackpot is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/535",
+      "relationship": "Norm-pencil high lists and sharp pairwise bound over quadratic prime-field extensions, rather than a split form of arbitrary rank and exact overlap count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1344",
+      "relationship": "Trace-square centre, dimension-two affine lines and individual list spectrum; no pairwise translated split-quadric spectrum at arbitrary rank."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3649",
+      "relationship": "Cubic trace-product centre, exact affine-line counts at one fixed rank; not arbitrary RS dimension nor joint translated support census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/194",
+      "relationship": "First-order Reed-Muller worst-case lists and split quadratic extremizers. Different code; not subfield-valued constants in the full-domain RS code or exact simultaneous translate overlap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/118",
+      "relationship": "Sharp list transfer for quadratic pullbacks on split domains, not the full-field split quadratic rank-dependent list and multi-translate overlap."
+    },
+    {
+      "reference": "https://doi.org/10.4153/S0008414X24000518",
+      "relationship": "Classical finite Euclidean association scheme intersection counts in odd characteristic; this proof treats split forms in all characteristics directly and combines the exact counts with an ArkLib RS list classifier."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Pinned baseline ReedSolomon.code and polynomial evaluation characterization; used directly in the theorem."
+    }
+  ],
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.4153/S0008414X24000518",
+        "title": "Random walks and the Euclidean association scheme in finite vector spaces",
+        "authors": [
+          "Charles Brittenham",
+          "Jonathan Pakianathan"
+        ],
+        "relationship": "Classical intersection numbers for quadratic-space spheres, with earlier work cited therein. The independent split-form slicing proof integrates them with a pinned Reed-Solomon exact list classifier and works without an odd-characteristic assumption.",
+        "priority_evidence": "Published online May 2024; Canadian Journal of Mathematics 77(5), October 2025, pp. 1664-1685."
+      }
+    ],
+    "discovery_basis": "Searched open and closed track PRs for correlated agreement, quadratic form, hyperbolic, trace-product, norm pencil, list spectrum and translated overlap, and inspected nearest #535, #118, #194, #1344 and #3649. Derived the overlap formula by slicing on the second coordinate and separating the rank-two constraint from the one-dimensional span. Independent exhaustive checks matched 16,632 joint overlap counts over prime fields of sizes 2,3,5, 18,740 multi-translate counts including inconsistent families, and all 4,368 polynomials of dimensions 1,2,3 over GF(16). Classical association-scheme intersection counts were identified and credited; no priority claim is made for quadratic-space intersection numbers in isolation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/split-quadric-joint-list-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/split-quadric-joint-list-spectrum.json --lean under the current PQ Theory Policy v7 pinned verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "DAIN selected the research direction. AI-assisted derivation, exhaustive finite-field checks, Lean proof development and verifier testing. No previous submission source or credited dependency was copied; the cited prior art and classical tools are acknowledged."
+  }
+}
