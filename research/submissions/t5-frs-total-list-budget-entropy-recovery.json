@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Folded Reed-Solomon list recovery beyond Johnson with a total symbol budget",
+  "claim": "Let F be a finite field with decidable equality, D an embedding of a nonempty finite index set of size n into F, and w of order |F|-1. Assume ReedSolomon.Folded.Admissible on the image of D for width s and multiplier w. Take natural numbers with 2 <= r <= s, k <= s*n and 1 <= a. At each position i choose a finite set S_i of blocks in F^s. Put B = sum_i |S_i| and b = (k-1)/(s-r+2). Let T be a nonempty set of M distinct words in ReedSolomon.Folded.frsCode D k s w. Each x in T must satisfy x(i) in S_i at a or more positions i. If B + r*(k-1)/(s-r+1) < (r+1)*a, then T has affine rank below r and (a-b)*log M <= a*log(B/a), with real arithmetic and natural logarithms. For (n,s,k,r,a,B) = (144,64,1025,9,47,288) this gives M <= 18.",
+  "novelty": "Brakensiek, Chen, Dhar and Zhang (BCDZ25), Combinatorial Bounds for List Recovery via Discrete Brascamp--Lieb Inequalities, Theorem 4.1, equation (9), use subspace designs to control entropy. Goyal and Guruswami (GG25), Structure Theorems (and Fast Algorithms) for List Recovery of Subspace-Design Codes, give the uniform-list entropy bound in Theorem A.4 and a rank reduction in Lemma 2.10. The uniform case already avoids a separate binary entropy term.\n\nHere both steps use B = sum_i |S_i| for unequal or empty lists, even when a <= B < n. For r+1 affinely independent words, hits at i beyond |S_i| cost dimension in the projection kernel. The rank-r design bound rules out those words. Applying the design again at rank r-1 gives b = (k-1)/(s-r+2). Supermodularity of quotient entropy loss transfers this to an upper bound of b*M*log M on the sum of log fibre sizes over all words and positions. Choose exactly a hits per word. If m candidates share a block at a position, each selected hit costs 1/m, so that entry pays at most one. The reciprocal fibre charges sum to at most B. Applying log u <= u-1 at u = M*a/(B*m) on those hits yields (a-b)*log M <= a*log(B/a) without a miss term, including a = n. The Lean 4 statement uses ArkLib@08dd9464 directly with no local definitions.\n\nModulo 65537 take w=3, D(i)=3^(64*i) and (n,s,k,r,a)=(144,64,1025,9,47). Use 36 empty lists, 72 singleton lists cycling through constant blocks 0 to 5 and 36 size-6 lists containing all six. Each of those six constant words hits 48 times. B=288 gives 3168/7 < 470. Charging ell=6 everywhere fails for every rank t from 2 to 64: (864-47*(t+1))*(65-t)+1024*t has integer minimum 9965 at t=30. Even the single-centre Johnson threshold is 48. Since 18^1655 < (288/47)^(47*57) < 19^1655, the theorem gives M <= 18.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean",
+      "relationship": "CodingTheory.frs_lambda_le_capacity bounds a ball around one received word. The argument here counts simultaneous matches to sets of blocks."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "The proof invokes isSubspaceDesign_frsCode_sub_one at two ranks. This input controls subspace dimensions, not the number of candidates in a low-rank family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2027224210a92136f11c13a60b560a434cb02b0d/research/submissions/folded-rs-list-recovery-johnson-exact.json",
+      "relationship": "Counts pair collisions for width two, a common list cap and exact hit counts. Here the common width is arbitrary subject to the stated inequalities, hit counts can differ, and the budget is a sum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2027224210a92136f11c13a60b560a434cb02b0d/research/submissions/frs-capacity-list-decoding.json",
+      "relationship": "Bounds a single-centre list by a power of the field size via interpolation. The new cardinality estimate has no field-size factor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2027224210a92136f11c13a60b560a434cb02b0d/research/submissions/rs-list-recovery-moment-packing-frontier.json",
+      "relationship": "Handles unequal scalar lists by factorial moments and packing at threshold at least k. Here a counts whole blocks and may be much smaller than k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2027224210a92136f11c13a60b560a434cb02b0d/research/submissions/t5-frs-um-sharp-subspace-design-frontier.json",
+      "relationship": "Sharpens the design profile itself. This proof uses the pinned, weaker profile and derives a list-recovery inequality instead."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2027224210a92136f11c13a60b560a434cb02b0d/research/submissions/t5-entq-data-processing-gap-exact-frontier.json",
+      "relationship": "Computes entropy loss for one push-forward. Here ArkLib entQ_submodular controls pairs of quotients, followed by induction over subspaces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2027224210a92136f11c13a60b560a434cb02b0d/research/submissions/t5-ragged-frs-packing-singleton.json",
+      "relationship": "Allows overlapping blocks and variable widths with one target per block. Here blocks have a common width and the number of targets can vary down to zero."
+    }
+  ],
+  "research_direction": "T5.2: Beyond-Johnson list-size bounds for folded Reed-Solomon codes with unequal input lists",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/2510.13775",
+        "title": "Combinatorial Bounds for List Recovery via Discrete Brascamp--Lieb Inequalities",
+        "authors": [
+          "Joshua Brakensiek",
+          "Yeyuan Chen",
+          "Manik Dhar",
+          "Zihan Zhang"
+        ],
+        "relationship": "Theorem 4.1 uses the subspace-design dimension inequality to control projection entropy. Equation (9) bounds coordinate entropy under a common list cap. Here the proof sums reciprocal fibre charges over selected hits instead.",
+        "priority_evidence": "arXiv:2510.13775 first appeared on 15 October 2025. Theorem 4.1 and equation (9) in version 2 of 11 October 2026 give the earlier entropy argument."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2512.08017",
+        "title": "Structure Theorems (and Fast Algorithms) for List Recovery of Subspace-Design Codes",
+        "authors": [
+          "Rohan Goyal",
+          "Venkatesan Guruswami"
+        ],
+        "relationship": "Theorem A.4 gives the entropy bound for equal list sizes in a low-dimensional space. Lemma 2.10 bounds the dimension of a containing linear space. Here the rank cut counts r+1 affinely independent words against the actual total list size.",
+        "priority_evidence": "arXiv:2512.08017 was submitted on 8 December 2025. Lemma 2.10 and Theorem A.4, especially equation (9) in its proof, precede this formulation."
+      }
+    ],
+    "discovery_basis": "Discovery refers to the total-budget formulation and proof, not priority for the entropy method. Brakensiek, Chen, Dhar and Zhang (BCDZ25), Combinatorial Bounds for List Recovery via Discrete Brascamp--Lieb Inequalities, Theorem 4.1 and equation (9), supply the subspace-design entropy argument. Goyal and Guruswami (GG25), Structure Theorems (and Fast Algorithms) for List Recovery of Subspace-Design Codes, Theorem A.4 and Lemma 2.10, give the uniform-list bound and rank reduction. Here B = sum_i |S_i| replaces a common cap in both steps, allowing unequal and empty lists with a <= B < n. The affine rank cut uses rank r. Supermodular induction then transfers the rank r-1 design estimate to quotient entropy. Reciprocal fibre charging gives (a-b)*log M <= a*log(B/a) without binary entropy or an a < n restriction. The Lean 4 proof works directly over ArkLib@08dd9464 with zero submission-defined symbols in the statement. The comparison covers these papers, pinned ArkLib, the local research branch, open proposal titles and a ledger sample, not an exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frs-total-list-budget-entropy-recovery.json",
+    "reproduce": "Run pnp check research/submissions/t5-frs-total-list-budget-entropy-recovery.json --lean with the pinned Policy v7 image for theorem result. For (n,s,k,r,a,B) = (144,64,1025,9,47,288), check these Python integer assertions separately:\nassert pow(3,32768,65537) == 65536 and pow(3,65536,65537) == 1\nassert 36*0 + 72*1 + 36*6 == 288 and 288*56 + 9*1024 < 470*56\nassert min(((144*6-47*(t+1))*(65-t)+1024*t,t) for t in range(2,65)) == (9965,30)\nassert 18**1655 * 47**(47*57) < 288**(47*57) < 19**1655 * 47**(47*57)\nSince 57*(a-b) = 1655, the last check gives M <= 18."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the total-budget rank and list-size theorem and formalized its proof in Lean 4 with AI assistance. Developed the two-rank argument and reciprocal fibre count, and checked the unequal-list example by exact integer arithmetic."
+  },
+  "limitations": "A hit requires the entire block. The rank test is strict. A single candidate forces a <= B, so the test implies a > b when k >= 1, and b is negative when k = 0. Lists may be empty and a may equal n. For (n,s,k,r,a,B) = (144,64,1025,9,47,288), M <= 18 is a numerical consequence, not a separate Lean assertion or a claim that 18 words occur. The theorem counts candidates. It gives no decoding algorithm or correlated agreement guarantee."
+}
