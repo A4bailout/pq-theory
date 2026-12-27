@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: exact commutant classification of pinned QuantumFoundations oracle unitaries with ancilla",
+  "claim": "For the pinned QuantumFoundations@5ecbeec2 oracle unitary oracleUnitary H of a function H : X -> Y into a finite additive group, acting on the query register X x Y with an arbitrary ancilla register R left alone, and any operator rho on (X x Y) x R, Lean proves Contribution.result: rho is invariant under conjugation by every oracle unitary, (MatrixMap.conj (oracleUnitary H)).amplify R rho = rho for all H, if and only if every entry of rho satisfies the exact shift law rho ((x, y+d), r) ((x', y'+d'), r') = rho ((x, y), r) ((x', y'), r') whenever x != x' or d = d'. In words: off the diagonal query blocks (x != x') entries are constant in both response coordinates independently, while on a diagonal block (x = x') entries depend only on the response difference y - y'; the ancilla indices r, r' are unrestricted. This is the exact commutant of the QROM oracle unitaries with workspace: precisely these operators are invisible to oracle twirling and to reprogramming the oracle function, so a hybrid or state-restoration argument may replace, average over, or reprogram H without moving them, and no other operator has that property. Pinned upstream proves only the supported-operator direction (conj_oracleUnitary_congr: on QuerySupportedOn operators conjugation depends only on H restricted to the support); it gives no commutant classification. The forward direction reprograms exactly the two query inputs of an entry, with the diagonal case forcing the two shifts to agree; the reverse direction reads the shift law at d = -H x, d' = -H x'.",
+  "novelty": "First exact commutant classification for the pinned QuantumFoundations oracle unitaries, with ancilla: upstream Oracle/Unitary proves unitarity, the group law, and that conjugation on QuerySupportedOn operators depends only on the restriction of H to the support, but never characterizes the operators fixed by all oracle conjugations. Screening 2026-12-27: slug absent from credited slugs (1007, research head 84a2fe31) and 404/404 on research submissions/artifacts; bricks index (4010) has commutant, amplify and twirl zero hits in titles/statements, oracleUnitary only in credited QROM search/support records; GitHub PR search slug/oracleUnitary commutant/oracle commutant/oracle twirl zero, oracleUnitary amplify only closed #3888 on amplification fibers. The diagonal/off-diagonal shift law with unrestricted ancilla indices is new.",
+  "limitations": "Classification of the commutant itself, not a norm bound: no quantitative distance-to-commutant or twirl-averaging formula is claimed. The response group Y is a finite additive group and X, R are finite registers as in the pinned oracleUnitary; invariance is under conjugation by all oracle unitaries H : X -> Y (equivalently commutation with each of them), not under a restricted family of reprogrammings.",
+  "research_direction": "Summit T1 QROM hybrid, twirling and state-restoration: exact commutant of pinned QuantumFoundations oracle unitaries with ancilla workspace.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Oracle/Unitary.lean",
+      "relationship": "Pinned upstream defining oracleUnitary, QuerySupportedOn and proving conj_oracleUnitary_congr / amplify_conj_oracleUnitary_congr: on supported operators conjugation depends only on H restricted to the support. This submission characterizes all operators fixed by every oracle conjugation, with ancilla, by the diagonal/off-diagonal entry shift law; no such classification is upstream."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2289",
+      "relationship": "Closed unmerged: oracle unitary/query exact fiber (oracleUnitary H = oracleUnitary H' iff H = H'), QuerySupportedOn converse for agreement on supported operators, and trace census. Different question: injectivity in H and agreement on a support class, not the commutant of all oracle unitaries or its entry shift law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2533",
+      "relationship": "Credited: QuerySupportedOn minimal query-support exact frontier (least supported set, invariance of support under oracle conjugation). Support-set lattice of one operator; no classification of operators invariant under all oracle conjugations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3938",
+      "relationship": "Credited: onFactor locality commutant exact frontier (commuting with the complementary register iff placed on one factor). Commutant of a full complementary factor algebra in VCVio; here the commutant of the much smaller oracle-unitary group action, whose elements are not factor placements but response-shift-invariant operators."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3888",
+      "relationship": "Closed unmerged: ancilla amplification exact fiber (amplify injective, CP/TP/TNI iff, trace recovery). Faithfulness of amplification as a map; no oracle invariance or shift law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2730",
+      "relationship": "Credited: QROM decisional search bound over pinned oracleUnitary. A query lower bound consuming the oracle unitary; no commutant structure."
+    }
+  ],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-qf-oracle-commutant-ancilla-exact-classification.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-qf-oracle-commutant-ancilla-exact-classification.json --lean."
+  },
+  "dependencies": [],
+  "provenance": {
+    "discovery_basis": "Screening 2026-12-27: credited slugs 1007 (research head 84a2fe31) commutant only onFactor locality, oracle-commutant/twirl/amplify zero, slug 404/404; bricks 4010 commutant/amplify/twirl zero, QuantumFoundations.Oracle.Unitary imported by 7 credited pq-theory bricks so its olean is in the isolated verifier bundle; GitHub open 268 + closed 3821 titles and PR search slug/oracle commutant/oracle twirl zero. Upstream gives only supported-operator congruence; commutant shift law derived by reprogramming the two query inputs of an entry.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "attribution": {
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "contributions": "Derived the exact commutant classification of pinned QuantumFoundations oracle unitaries with ancilla (off-diagonal response constancy, diagonal response-difference dependence); wrote Lean proof; verified lean --trust=0 and axioms; prior-art search."
+  }
+}

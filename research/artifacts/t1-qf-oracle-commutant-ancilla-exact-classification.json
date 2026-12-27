@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "QuantumFoundations.Oracle.Unitary",
+    "Mathlib.Tactic"
+  ],
+  "source": "open Quantum\n\nnamespace Contribution\n\ntheorem entry_amplify {X Y R : Type} [Fintype X] [DecidableEq X] [Fintype Y]\n    [DecidableEq Y] [AddCommGroup Y] (H : X → Y)\n    (ρ : Matrix ((X × Y) × R) ((X × Y) × R) ℂ) (x x' : X) (y y' : Y) (r r' : R) :\n    (MatrixMap.conj (oracleUnitary H)).amplify R ρ ((x, y), r) ((x', y'), r') =\n      ρ ((x, y - H x), r) ((x', y' - H x'), r') := by\n  rw [MatrixMap.amplify_apply, conj_oracleUnitary_apply]\n  rfl\n\ntheorem result {X Y R : Type} [Fintype X] [DecidableEq X] [Fintype Y]\n    [DecidableEq Y] [AddCommGroup Y]\n    (ρ : Matrix ((X × Y) × R) ((X × Y) × R) ℂ) :\n    (∀ H : X → Y, (MatrixMap.conj (oracleUnitary H)).amplify R ρ = ρ) ↔\n      ∀ (x x' : X) (y y' : Y) (r r' : R) (d d' : Y), x ≠ x' ∨ d = d' →\n        ρ ((x, y + d), r) ((x', y' + d'), r') = ρ ((x, y), r) ((x', y'), r') := by\n  constructor\n  · intro hinv x x' y y' r r' d d' hd\n    -- Reprogram exactly the two query inputs appearing in the entry:\n    -- shift `x` by `-d` and `x'` by `-d'`.  When `x = x'` the hypothesis\n    -- `d = d'` makes the two shifts agree, so this is a single oracle.\n    set H : X → Y := fun z ↦ if z = x then -d else if z = x' then -d' else 0 with hH\n    have hHx : H x = -d := by simp [hH]\n    have hHx' : H x' = -d' := by\n      by_cases h : x' = x\n      · subst h\n        rcases hd with hne | hdd\n        · exact absurd rfl hne\n        · rw [hHx, hdd]\n      · simp only [hH]\n        simp [h]\n    have hentry := congrFun (congrFun (hinv H) ((x, y), r)) ((x', y'), r')\n    rw [entry_amplify, hHx, hHx'] at hentry\n    simpa [sub_neg_eq_add] using hentry\n  · intro hentry H\n    ext ⟨⟨x, y⟩, r⟩ ⟨⟨x', y'⟩, r'⟩\n    rw [entry_amplify]\n    have hd : x ≠ x' ∨ -H x = -H x' := by\n      by_cases h : x = x'\n      · exact Or.inr (by rw [h])\n      · exact Or.inl h\n    have h := hentry x x' y y' r r' (-H x) (-H x') hd\n    simpa [sub_eq_add_neg] using h\n\n#print axioms result\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
