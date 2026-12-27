@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "A factorial bound for interleaved Reed-Solomon pair lists from shared locator nullity",
+  "claim": "Let F be a finite field with decidable equality, I a finite set of n positions, domain an injection from I into F, and R a finite nonempty set of rows. Fix two arrays f,g : R -> I -> F. Take natural numbers k,a,h with 2 <= k < a < n and h <= a. Write e = n-a, b = a-k and RS(t) for ReedSolomon.code domain t, the evaluations of polynomials of degree below t. Suppose H is a linear code on I over F of dimension h+1. Require that v belongs to H if and only if v belongs to RS(e+1) and, for every row r, both pointwise products v*f(r) and v*g(r) belong to RS(k+e).\n\nLet L = pairList domain f g a (k-1). Its members are pairs of R-indexed polynomial tuples of degree at most k-1 in each row. A hit is a position where both tuples match their respective arrays in every row. Membership requires at least a hits. For each p in L let s(p) be its number of hits minus a. Then (1) the sum over p in L of (b+h-s(p))! * (a+b+s(p))! is at most b! * (a+b+h)!, and (2) |L| * choose(b+h,h) <= choose(a+b+h,h). Subtractions are in the natural numbers.",
+  "novelty": "The bound uses the dimension of one linear space determined by both received arrays. It needs no inequality between a^2 and n*(k-1). A pair with a+s hits contributes an (s+1)-dimensional space of locators supported on its hits. In a section V of H of dimension j+1 containing those locators, s=j forces a singleton list. Otherwise, at least b+j-s positions outside the hits are active, meaning that some word in V is nonzero there. Indeed, impose zeros on all but b active misses. The row residuals lie in RS(k+e), so support of size at most b forces them to vanish. The remaining space has dimension at most s+1.\n\nFor each active position, set its coordinate to zero and keep the pairs that miss there. The dimension drops by one. If m positions are active and a pair misses d of them, m*(b+j-s) <= (a+b+j)*d. Summing over these sections gives the factorial weights rather than a count of fixed-size subsets of hits. Since h <= a, the weight is smallest at s=0, giving the binomial bound. For the example below, the plain cap is floor(22791/946) = 24. A 171-hit member costs 213/44 times the weight of a 170-hit member, so at most 20 members fit in the same budget.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListDecodability/TupleList.lean#L109-L144",
+      "relationship": "Defines the pair list and proves the pairwise Johnson bound under n*d < a^2. We use membership and the underlying intersection bound, not that list estimate."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/RelativeFold.lean#L239-L285",
+      "relationship": "Lines 281-282 bound a filtered pair list. With A=a+1, d=k-1 and t>0, a variant of this proof can use the binomial cap after card_filter_le. This does not discharge the existing Johnson hypothesis or bound exceptional challenges."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/interleaved-rs-single-rank-threshold.json",
+      "relationship": "Uses a locator rank test at one seed to count passing seeds on a line without a joint fit. We count all polynomial pairs for fixed arrays, allowing a shared kernel of dimension greater than one."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/pairlist-johnson-equality-rigidity.json",
+      "relationship": "Characterizes equality in the Johnson count by uniform hit sizes, intersections and replication. Here neither Johnson slack nor equality is a premise."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/rs-arbitrary-width-uniform-half-rate.json",
+      "relationship": "Gives a uniform quadratic bound at half rate under a characteristic condition. At n=256 its threshold is 174 hits. Our 170-hit example uses the measured locator dimension, not a uniform threshold improvement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/rs-interleaved-competitor-shell.json",
+      "relationship": "Counts a shell around zero under an interpolation condition and reduces shifted rows to a scalar list. The shared locator tests here apply to arbitrary received arrays."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/t5-irs-unit-coset-core-at-rank-boundary.json",
+      "relationship": "Uses independent rows modulo the code and n+r=k+2e to determine intersections of error supports. The factorial bound uses neither that boundary nor row independence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/t5-heterogeneous-selected-packing-beyond-johnson.json",
+      "relationship": "Charges each candidate for subsets of its hits using pairwise intersections. Our weights instead count contributions to lower-dimensional sections indexed by missed positions."
+    }
+  ],
+  "research_direction": "T5.2: Conditional list-size bounds beyond the Johnson radius for interleaved Reed-Solomon codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "We developed the recurrence by following which supported locator spaces survive a coordinate restriction. Counting the surviving pairs both by position and by excess hits identifies the factorial weight. Locator equations, rank-nullity and the Reed-Solomon distance bound are standard. We checked the pinned ArkLib pair-list results and compared related pq-theory records on locator rank, packing and interleaved lists. This search concerns overlap in those repositories, not priority in the wider literature."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-irs-locator-nullity-weighted-pair-list.json",
+    "reproduce": "Run pnp check research/submissions/t5-irs-locator-nullity-weighted-pair-list.json --lean with the pinned pq-theory configuration and verifier image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "We developed the section argument, formalized both bounds in Lean and checked the finite-field example with AI assistance."
+  },
+  "limitations": "This is a conditional list bound. It requires the full shared locator space to have dimension h+1 with h <= a. It gives no uniform small bound on that dimension, decoding algorithm or proximity gap.\n\nA separate finite calculation illustrates the hypotheses, not a third Lean conclusion. Use one row over F_65537, n=256, k=128, a=170. Split the distinct points x_i=282^i for i=0,...,255 into consecutive blocks E,B,C of sizes 85,86,85. Put T=product over c in C of (X-c) and Q=(T*X^42,T*(X^42+X+1)). Receive Q on E and zero elsewhere. Both components have degree 127. Zero hits 171 positions and Q hits 170, with 170^2 < 256*127.\n\nOn these 256th roots of unity, the 42 checks sum_x x^i y(x)=0 for i=1,...,42 characterize RS(214) by orthogonality and dimension. For the two rows of data f and g, stacking the matrices with entries sum_x x^(i+j) y(x), j=0,...,86, gives rank 84 modulo 65537, hence dim H=87-84=3 and h=2. Indeed degree at most 86 interpolates arbitrary values on E. Subtract the first block of checks from the second and remove nonzero x*T(x) factors on E. A row relation would give X^42 U+(X+1)V vanishing on 85 points with deg U,deg V < 42. Its degree is at most 83, so it vanishes identically. Coprimality forces U=V=0."
+}
