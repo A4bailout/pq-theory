@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Curve MCA for ordinary multiplicity codes above the characteristic with a shared jet-tail budget",
+  "claim": "Let F be a finite sampleable field of characteristic p and size q. Let D embed a finite index set of size n into F. For natural numbers b,s,l,e,t put w=s-b and k=p-b. Assume 0<b<s<p, l>0, e>0, 3<=t<=n, 2t<=w, k<=wn, (l+2)e+2<=n and (k-1)/(w-2t+1)+3n/(2t)<=n-e with real division. Write M(d,h) for the mutual correlated agreement error of the degree-l powers generator on umCode D d h at radius e/n. This code stores ordinary derivatives of orders 0 through h-1 of polynomials of degree below d. The error is the worst probability over input rows that their mixture at a uniform field seed matches a codeword on some set of at least n-e positions but some row has no codeword extension on that same set. Then M(p+b,s) <= M(k,w) + l(e+1)/q. If l=1, also M(p+b,s) <= (tn+4t^3+e+1)/q.",
+  "novelty": "Dropping the first b entries of each jet gives a tail of degree below p-b because the b-th derivative kills the high terms. This projection loses information, but two zero blocks force a word in its kernel to vanish. For seeds bad only in the full code, tail extensions can vary with the agreement set. Split by successive extension rows. If J is the remaining set of positions and a=n-e, the tail agreement weight bounds the sum of child budgets by |J|-a+1. Within each final group, interpolation and two common blocks align the full decoders. Counting mismatches on J rather than the whole domain costs l times that local budget. Thus all groups share l(e+1), without a list-size factor. The line estimate uses the design only on the tail.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/lxyyz26-um-curve-mca.json",
+      "relationship": "The ordinary multiplicity curve bound requires degree cutoff at most p in finite characteristic, while multiplicity-deep-hole-characteristic-dichotomy-census proves the unrestricted-degree vanishing lemma pow_dvd_of_jets_eq_zero_good at good characteristic. Here the cutoff is p+b and we lift beyond p via an amortized partition tree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/t5-um-frobenius-ragged-mca-equivalence.json",
+      "relationship": "Its exact reduction to scalar Reed-Solomon error uses s>=p (complementing um-small-char-mca-list-collapse at s>=p). Here s<p and the comparison to the jet tail is additive via shared mismatch amortization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/artifacts/multiplicity-deep-hole-characteristic-dichotomy-census.json",
+      "relationship": "Establishes the unrestricted-degree jet vanishing lemma pow_dvd_of_jets_eq_zero_good in good characteristic for umCode. We use an analogous vanishing step on the kernel polynomial of the jet-tail projection, while our new contribution is the two-block kernel rigidity and amortized row-partition transfer for curve MCA above characteristic p."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/frs-um-subspace-design-order-char-frontier.json",
+      "relationship": "Its criterion rules out the sharp full-code design in the line example below, where 2(524319-1)<1000(1056-1). Meanwhile gg25-subspace-design-curve-mca assumes a design on the tested code itself, whereas our transfer needs one only on the tail."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/subspace-design-mca-floor-exact-frontier.json",
+      "relationship": "Sharpens the pinned affine-line subspace-design MCA bound from (tn+4t^3)/|F| to ((floor(delta*n)+1)t+ceil((8t^3+6t)/3))/|F|. Combining that sharper tail bound with our transfer would further tighten the line example from 14329/524287 to 6306/524287, while we keep dependencies empty using pinned ArkLib."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/rs-curve-exceptional-seed-sets.json",
+      "relationship": "Precedes the interpolation, support-overlap and marked-coordinate curve machinery (alongside https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/t5-equal-radii-ca-error-exact-frontier.json for equal-radius linear-code CA). Here those tools are combined with jet-tail truncation and a partition-tree charging argument for umCode above characteristic p."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/AgreementHypergraph.lean",
+      "relationship": "The design weight inequality controls overlaps between distinct extensions of one row, paired with CurveDecoding.lean root and mismatch bounds once a single codeword curve fits a partition group."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/SubspaceDesign.lean",
+      "relationship": "The affine-line theorem supplies the tn+4t^3 term for the tail, not the shared l(e+1)/|F| cost of restoring the dropped low-order jets."
+    }
+  ],
+  "research_direction": "T5: mutual correlated agreement for univariate multiplicity codes with s < p < p+b",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The new step is sharing a single mismatch budget across support-dependent lifts through a noninjective jet projection. I checked the pinned ArkLib bounds and related pq-theory records, not all literature. No external proof port or credited proof dependency."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-um-jet-tail-amortized-curve-mca.json",
+    "reproduce": "Run pnp check research/submissions/t5-um-jet-tail-amortized-curve-mca.json --lean with the pinned pq-theory verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the jet projection, two-block rigidity and shared counting argument with AI assistance."
+  },
+  "limitations": "For l>1 the tail error remains. The bounds can exceed one and do not settle the general proximity gap. Examples checked separately, not additional Lean claims: use the first n residues in the prime field. For (p,n,b,s,l,e,t)=(524287,1000,32,1056,1,328,10), the threshold is 675004/1005 with slack 356/1005. Here 672^2=451584<496000=1000*floor(524318/1056). The line bound is 14329/524287. Put z-i in slot zero at i=0 through 328 and zero elsewhere. The tail never fails. On any 672 positions a matching decoder has zero tail globally since 672*1024>524254. At least 343 unmarked positions then force it to be zero by rigidity. Exactly the 329 marked seeds fail: at z=i the zero word matches all 671 unmarked positions and i. A slope extension would need 671 roots of multiplicity 1056 yet be nonzero at i. This does not show sharpness for the difference of worst errors. For (11,10,1,9,2,2,3) both support and threshold inequalities are equalities. With (z-2i)(z-2i-1) in slot zero at i=0,1,2 and zeros elsewhere, modular elimination on all 56 supports gives full failures 0 through 5 and no tail failures."
+}
