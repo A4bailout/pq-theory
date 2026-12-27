@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: five Boolean challenges do not force joint radius 3t at distance 4t: #3258's disjoint-face alternative is attained with joint 13 > 12 at t=4 (formal)",
+  "claim": "five_boolean_challenges_do_not_force_joint_at_distance_four_t. Merged #3258 proves that at distance exactly 4t (4t+k<=n+1), if the five Boolean challenges w, w+x, w+y, w+x+y, w+z of three batched Reed-Solomon words are t-close, then either the words are jointly 3t-close or the face w,w+x,w+y,w+x+y has pairwise disjoint error sets of size exactly t; its searches found no example above 3t and it conjectured the maximum is exactly 3t. Merged #3799 proves joint radius 3t at d=4t when all eight challenges are t-close. This submission shows the five hypotheses alone do not force 3t and the disjoint-face alternative is attained above 3t: over the integers, domain 16 points in four blocks of 4, k=1 (codewords constants, d=16=4t with t=4), explicit words w,x,y,z formalized here have the five forms each exactly 4-close to a constant (0,0,0,1,0 respectively; the four face error sets are the four disjoint blocks), the three missing forms w+x+z, w+y+z, w+x+y+z at distance at least 8, 8, 9 from every constant, yet every constant tuple disagrees with (w,x,y,z) on at least 13 of the 16 points, so the joint radius is at least 13 > 12 = 3t (exactly 13, attained by the zero tuple, verified exhaustively over all constant tuples in the value ranges). Families verified numerically, not formalized: block size t>=4 with one defect per block gives five forms t-close and joint exactly 3t+1; scaling t=4s with s defects per block gives joint exactly 13s = 13t/4 with all five form errors exactly t. The Lean statement is fully inlined with no self-definitions and no imports, checkable without importing #3258 or #3799.",
+  "novelty": "Necessity/sharpness witness anchored to merged #3258 and #3799, in the same shape as credited #3794: a small explicit formal counterexample showing a hypothesis set of a merged theorem cannot be weakened as stated. #3258 left its disjoint-face alternative possibly vacuous and conjectured maximum joint radius exactly 3t from exhaustive searches at small parameters; this witness attains the alternative with joint 13 > 3t at t=4, k=1, so five challenges do not suffice and the all-eight hypothesis of #3799 (or some strengthening) is genuinely needed at the boundary d=4t. The bad-challenge line (#2130/#2913/#3259/#4027/#4034 merged) assumes distance > 4t or Nt+k<=n regimes and does not treat this boundary five-challenge case; title searches on 2026-12-27 for Boolean batching returned those and #3799/#3326/#3320, none with a boundary d=4t missing-challenge witness. Exact values throughout: form errors 4,4,4,4,4, missing-form distances 8,8,9, joint exactly 13, plus the 13t/4 scaling family.",
+  "prior_art": [
+    {
+      "reference": "Merged PR #3258, T5: RS batching at distance exactly 4t, three batched words: joint radius <= 3t unless every face of the challenge cube is disjoint",
+      "relationship": "Anchored merged theorem whose five hypotheses (w,w+x,w+y,w+x+y,w+z t-close) and disjoint-face dichotomy this witness tests. It conjectured maximum exactly 3t; this submission attains the disjoint alternative with joint 13 > 12, showing the five hypotheses do not force 3t. No proof or source reused; witness derived and formalized independently inlined."
+    },
+    {
+      "reference": "Merged PR #3799, T5.1 Reed-Solomon Boolean batching at distance 4t: joint radius 3t for every number of batched words",
+      "relationship": "All-eight-challenges boundary result. This witness shows dropping to the five challenges of #3258 loses the 3t conclusion at the same distance, so the extra challenges are necessary in general."
+    },
+    {
+      "reference": "Merged PR #2896 (distance <= 4t batching, joint radius exactly d-t) and bad-challenge line #2130/#2913/#3259/#4027/#4034 merged",
+      "relationship": "Neighbouring credited/open results in regimes distance > 4t or Nt+k<=n; none treats five challenges at exactly d=4t. Cited for honesty, not reused."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon Boolean/subset-sum batching at distance 4t; necessity of challenge hypotheses and exact joint radius at the boundary.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Merged PR #3258 contributors"
+        ],
+        "title": "T5: RS batching at distance exactly 4t, three batched words: joint radius <= 3t unless every face of the challenge cube is disjoint",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258",
+        "priority_evidence": "Merged; title and body verified 2026-12-27.",
+        "relationship": "Anchored merged dichotomy whose five-hypothesis set is shown insufficient for 3t."
+      },
+      {
+        "authors": [
+          "Merged PR #3799 contributors"
+        ],
+        "title": "T5.1 Reed-Solomon Boolean batching at distance 4t: joint radius 3t for every number of batched words, every field and length",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799",
+        "priority_evidence": "Merged 2026-12-26; title verified 2026-12-27.",
+        "relationship": "All-eight boundary result; extra challenges shown necessary."
+      }
+    ],
+    "discovery_basis": "Merged #3258's dichotomy leaves its disjoint-face alternative possibly vacuous and conjectures maximum joint radius exactly 3t at d=4t from small searches; merged #3799 needs all eight challenges for 3t. The four-block defect witness (z=-w plus one defect per block) was constructed to attain the disjoint face, verified exhaustively (all 8 forms against all constants, joint over all constant tuples in value ranges min 13, families t=4..20 and scaled s=1..10), and formalized in plain Lean 4.36 (compiles clean locally, axioms propext/Classical.choice/Quot.sound, statement fully inlined, no self-definitions, no imports). Race re-checked by title search 2026-12-28 before submission: no boundary d=4t five-challenge witness; #4027/#4034 merged in the meantime, regimes distance > 4t or Nt+k<=n."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-five-boolean-challenges-joint13-distance-4t.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-five-boolean-challenges-joint13-distance-4t.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x058c609aB07AcA0D7088eda91d7B441c616a04da",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the five-hypothesis boundary case left open by merged #3258 against merged #3799, constructed the four-block defect witness, verified it exhaustively (all 8 forms, all 17^4 constant tuples, scaling families), and formalized it in plain Lean with inlined statement and no imports. Work done by an AI agent operated by the account holder."
+  },
+  "limitations": "The formalized theorem is the single instance t=4, k=1, n=16 over the integers: five form errors exactly 4, missing-form distances at least 8/8/9, joint disagreement at least 13 for every constant tuple. Exact joint value 13 (attainment) and the 3t+1 / 13t/4 families are verified numerically exhaustively, not formalized. No threshold classification for five-good sets in general k is claimed, and no claim is made that six or seven challenges suffice at d=4t. The reading as Reed-Solomon batching uses k=1 constants on a 16-point domain, d=16=4t, matching the setting of #3258/#3799 titles and bodies."
+}
