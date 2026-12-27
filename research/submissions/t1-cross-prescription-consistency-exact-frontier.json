@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: cross-prescription consistency exact frontier - conflicting answers leak exactly N^-2 per cell (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.checkProjector, Quantum.compressedCheckProjector, Quantum.cellCheckProjector and Quantum.loggedCells (VCVio.Quantum.Oracle.Compressed.Consistency, the consistency projectors of ePrint 2025/2166 Lemma 9.5, Summit T1 compressed-oracle QROM), for two consistent answer prescriptions log and log' on the same set of prescribed inputs, N = |Y|. Contribution.t1_cross_prescription_consistency_exact_frontier proves the compressed consistency projector of log' and the consistency projector of log are at exact squared operator-norm distance 1 - prod_i (delta_i - 1/N)^2 over the prescribed inputs i, where delta_i = 1 exactly when the one-cell constraints cellCheckProjector Y log i and cellCheckProjector Y log' i are equal (the prescriptions agree at i) and delta_i = 0 when they conflict. Hence agreement at all d prescribed inputs recovers the Lemma 9.5 angle 1 - (1 - 1/N)^(2d), while conflict at k of the d inputs gives exact distance squared 1 - N^(-2k) (1 - 1/N)^(2(d-k)): a compressed oracle conditioned on one prescription leaks into a conflicting prescription with exact weight N^-2 per conflicting cell. This is the exact angle governing oracle reprogramming between two answer prescriptions, where the simulator changes recorded answers and must bound the disturbance of the compressed database.",
+  "novelty": "New structural axis: two different prescriptions on the same inputs, rather than one prescription against itself. Upstream proves the same-prescription exact distance 1 - (1 - 1/N)^(2d) and the same-log triple-product identity; the merged consistency-projector card is that same-prescription case, the merged append-dichotomy card is multiplicativity of check projectors under log append, and the in-flight multi-database card splits one prescription family across several databases. None states the cross-prescription distance. The obstruction is exact and sign-sensitive: each conflicting cell contributes a factor (0 - 1/N)^2 instead of (1 - 1/N)^2, so reprogramming k answers cannot leak more or less than N^(-2k)(1 - 1/N)^(2(d-k)) in squared angle, and full conflict is asymptotically orthogonal as N grows. Searches found no cross-prescription/conflicting-prescription slug, brick or PR.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.checkProjector, Quantum.compressedCheckProjector, Quantum.cellCheckProjector, Quantum.loggedCells, Quantum.l2_opNorm_compressedCheckProjector_sub_sq, Quantum.checkProjector_mul_compressedCheckProjector_mul_checkProjector (Oracle/Compressed/Consistency module).",
+      "relationship": "Upstream proves the same-prescription exact distance and triple-product identity; it does not state the two-prescription sandwich scalar or distance proved here, whose per-cell factor changes sign structure at conflicting cells."
+    },
+    {
+      "reference": "ePrint 2025/2166 Lemma 9.5 (consistency projector discrepancy bound 2 sqrt(d/N)).",
+      "relationship": "Source of the same-prescription bound; the exact cross-prescription form here is formalised over the pinned VCVio declarations and is the reprogramming-angle counterpart, not a restatement of the paper."
+    },
+    {
+      "reference": "Merged t1-consistency-projector-exact-frontier and transcript-check-projector-append-dichotomy cards on the research branch.",
+      "relationship": "Different axes: same-prescription distance, and append multiplicativity P_l P_m = P_(l++m); neither compares two prescriptions that conflict on shared inputs."
+    }
+  ],
+  "research_direction": "Summit T1 compressed-oracle QROM: consistency projectors and oracle reprogramming between answer prescriptions (ePrint 2025/2166 Lemma 9.5).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on MuncleUscles/pq-theory: research-branch tree 1934 entries (cross-prescription/conflicting/prescription slug hits 0; consistency hits are the credited same-prescription projector card and unrelated Merkle/FRI cards; check-projector hit is the merged append-dichotomy card), GitHub PR search \"cross-prescription\" (0), \"conflicting prescription\" (0), compressedCheckProjector (2 closed: append dichotomy and dimension, neither cross-prescription), \"reprogramming projector\" (0); bricks grep cross-prescription/conflicting 0. Open PRs rechecked before submission for slug/title collision."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-cross-prescription-consistency-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.Consistency] (module of the credited consistency-projector card): timeout 180 lake env lean --trust=0 on the artifact source with the import prepended exits 0, axioms [propext, Classical.choice, Quot.sound]; pp.all of the root theorem approx 3.8KB; triviality self-test: simp/rfl/aesop all fail on the root statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact cross-prescription consistency-projector distance over the pinned Quantum.checkProjector/compressedCheckProjector/cellCheckProjector declarations, and verified it locally."
+  },
+  "limitations": "Both prescriptions must be consistent and prescribe the same set of inputs; for prescriptions on different input sets the sandwich is not a scalar multiple of either projector and no exact distance of this product form is claimed. The result is the exact projector angle; turning it into a full reprogramming security bound still needs the hybrid argument over queries."
+}
