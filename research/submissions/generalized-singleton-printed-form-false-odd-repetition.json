@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 printed generalized Singleton form is false without delta*n integrality: odd repetition family",
+  "claim": "Over any finite field F and any nonempty finite index type of odd cardinality n, the repetition code C = span{constant 1} satisfies Code.Lambda C (1/2) <= 1, yet the printed generalized Singleton bound |C| <= |F|^(n - floor(((1+1)/1)*(1/2)*n)) is false: the floor equals n, so the right side is |F|^0 = 1, while |C| = |F| >= 2. Here ell = 1 < |F| and the exponent-nonnegativity side condition holds with equality; the only dropped hypothesis is delta*n = n/2 in N, which fails for every odd n. Hence the integrality hypothesis in the pinned linear_card_le_generalized_singleton cannot be removed in general: the form printed in ABF26 (as documented in the pinned source) fails on this whole infinite family, not one accident.",
+  "novelty": "Formula-level delta vs pinned linear_card_le_generalized_singleton: that theorem assumes delta*n in N (plus ell<|F| and exponent nonnegativity) and concludes the bound; its doc comment notes the printed ABF26 form drops integrality and gives the single ternary n=3 witness in prose. This formalizes the necessity direction as an infinite family (every finite field, every odd n) with the other two side conditions verified to hold, isolating integrality as the sole failing hypothesis, and proves Lambda<=1 from the pinned close-codewords characterization plus the triangle inequality at odd n. Merged pq-theory #2630 proves a generalized Singleton upper bound for arbitrary codes under its hypotheses; it does not prove any hypothesis necessary or the printed form false.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/Linear.lean",
+      "relationship": "Pinned linear_card_le_generalized_singleton with delta*n integrality hypothesis; doc comment records ABF26 printing drops it and the statement is then false (ternary n=3 prose witness). Necessity as a formalized infinite family not stated upstream."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2630",
+      "relationship": "Merged generalized Singleton bound for arbitrary codes under hypotheses, same direct import ArkLib.Data.CodingTheory.ListDecodability; proves an upper bound, not necessity of integrality or falsehood of the printed form."
+    }
+  ],
+  "research_direction": "Summit T5 list decodability: generalized Singleton bound hypothesis necessity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/Linear.lean",
+        "title": "ArkLib generalized Singleton bound for linear codes",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "relationship": "Pinned theorem and doc comment documenting the dropped integrality hypothesis and false printed form.",
+        "priority_evidence": "Pinned ArkLib 08dd9464 source read 2026-12-27 (doc lines on ABF26 printing); no formalized necessity family upstream."
+      }
+    ],
+    "discovery_basis": "pq-theory empty-slot refill 2026-12-27 after #3916 credited; reserve generalized-singleton blind71 from 2026-12-27 0040 attack, live dedup re-run 2026-12-27 (slug/theorem/frontier queries 0)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/generalized-singleton-printed-form-false-odd-repetition.json",
+    "reproduce": "Bundle v2 imports [ArkLib.Data.CodingTheory.ListDecodability], theorem Contribution.result. Assembled compile Lean 4.36.0 --trust=0 -DwarningAsError against ArkLib@08dd9464 closure; proof_gate PASS; axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD026558CEE0e60137D5873868df8f0bdA1D3F2b4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "PR author: ridhitaakhtee-collab. Own work: Lean formalization of integrality-hypothesis necessity for the generalized Singleton bound over pinned ArkLib."
+  },
+  "limitations": "Repetition codes at ell=1, delta=1/2, odd n only; shows integrality cannot be dropped in general, does not characterize the exact integrality threshold for other codes/radii. No list-size computation beyond Lambda<=1."
+}
