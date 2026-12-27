@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: printed subspace-design profile at s = 1 is realized with Lambda >= 2 at rate (n-2)/n for every n >= 3, closing #3863 sufficiency",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps / subspace-design capacity list decoding), stated directly over the pinned ArkLib declarations CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate. For every field F and every n >= 3 there exists a code C <= (Fin n -> Fin 1 -> F) with alphabetRate C = (n-2)/n which is a subspace design for the printed s = 1 profile tau r = R/(2-r) on r = 1 (and 1 outside), where R = alphabetRate C, and nevertheless Lambda(C, (1-R)/2) >= 2. The witness is the kernel of the two independent functionals x |-> sum_i x i and x |-> x 0 + x 1: surjectivity gives dim C = n-2; the first functional kills every weight-1 word, so every line in C vanishes in at most n-2 coordinates, which is exactly the printed r = 1 bound at tau 1 = R = (n-2)/n, while r != 1 has tau r = 1 and is trivial; the codewords 0 and e0 - e1 both lie at distance 1 from the centre e0, inside the radius (1-R)/2 = 1/n ball. Downstream, consumers of the printed profile get the complete s = 1 list-size-2 picture together with credited #3863: its necessary parity condition Even (n - dim C) is attained at dim C = n-2 for every length n >= 3, so no length, even or odd, is excluded at this rate.",
+  "novelty": "Credited #3863 proves the necessary side for the printed profile (Lambda >= 2 forces s | dim C and n - dim C/s even) and states in its limitations: 'It is a necessary condition, not a construction: sufficiency (which parameters realize Lambda >= 2, e.g. s = 1 even n at rate (n-2)/n) is not formalized here.' This record formalizes exactly that sufficiency at s = 1 and strengthens it: the even-length restriction in the example is unnecessary, the realization holds for every n >= 3 over every field. The mechanism is new relative to #3863 (explicit two-functional kernel construction with a no-weight-1 design verification and a two-codeword ball, versus its equality-chain necessary condition), and distinct from credited #3610, whose family has rate 1/n at odd lengths and every s: here the rate is (n-2)/n at s = 1 and every length. Upstream ArkLib records the printed profile's failure only in prose for s = 1 with no realization family. Live gh searches 2026-12-27 (IsSubspaceDesign; subspace design Lambda sufficiency realization; printed profile Lambda list size realization; subspaceDesign parity sufficiency; open and closed) return no sufficiency realization.",
+  "limitations": "Sufficiency is formalized at s = 1 only; for s >= 2 which parameters (s, dim C, n) realize Lambda >= 2 under the printed profile remains open, as does the larger-list L >= 3 classification and realization. The rate is exactly (n-2)/n (dim C = n-2); other rates satisfying the #3863 parity condition are not realized here. Nothing here repairs the printed profile as a capacity premise: by #3610 it still cannot replace the sharp (k-1)-level profile.",
+  "research_direction": "Summit T5: subspace-design printed-profile s = 1 sufficiency realization for capacity list decoding over pinned ArkLib.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3863",
+      "relationship": "Credited necessary condition: Lambda >= 2 under the printed profile forces s | dim C and n - dim C/s even; its limitations state sufficiency (e.g. s = 1 even n at rate (n-2)/n) is not formalized. This record formalizes that sufficiency at s = 1 for every n >= 3, removing the even-length restriction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3610",
+      "relationship": "Credited printed profile cannot force list size 1 at rate 1/n, odd n >= 3, every s. Distinct rate and length regime: here rate (n-2)/n at s = 1 for every n >= 3."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean",
+      "relationship": "Pinned upstream subspaceDesign_lambda_le: the sharp (k-1)-level premise implies the capacity list bound, with prose recording the printed profile makes it false (s = 1 example). No sufficiency realization family upstream."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "Pinned upstream IsSubspaceDesign definition and the folded Reed-Solomon / univariate-multiplicity printed and sharp profiles."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations mining 2026-12-27 over credited #3863 (merged 2026-12-26): its limitations name s = 1, even n, rate (n-2)/n sufficiency as not formalized. Paper probe: C = ker(sum) cap ker(x0 + x1) has dim n-2 by joint surjectivity for n >= 3, no weight-1 word (the sum functional alone kills those), so the printed r = 1 bound holds with tau 1 = (n-2)/n and evenness is unnecessary; 0 and e0 - e1 sit at distance 1 from centre e0 = radius 1/n. Live gh searches 2026-12-27 (IsSubspaceDesign; subspace design Lambda sufficiency realization; printed profile Lambda list size realization; subspaceDesign parity sufficiency; open+closed) return no realization; closest are #3863 (necessary side), #3610 (rate 1/n odd family), #2279, #3163, #3729.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3863",
+        "title": "T5: printed subspace-design profile list size 2 forces s | dim C and n - dim C / s even, closing the even-length gap of #3610",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited necessary condition whose stated limitations gap (sufficiency not formalized) this submission closes at s = 1.",
+        "priority_evidence": "Merged and credited 2026-12-26; limitations text read from the merged submission; live gh search 2026-12-27 returns no sufficiency realization."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-printed-profile-s1-sufficiency-realization.json",
+    "reproduce": "pnp check research/submissions/t5-printed-profile-s1-sufficiency-realization.json --lean (Policy v7, Lean 4.36.0; import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign; no dependencies). Axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: limitations mining over credited #3863, two-functional kernel realization design, Lean formalization, submission record drafting."
+  }
+}
