@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact Frobenius-orbit MCA seed frontier: conjugate-equation extraction of v-w, trace-gap extraction of w, Galois descent of the recovered codewords to the base field in every characteristic, converse, and trace-fibre sharpness at agreement k+1.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "RsFrobeniusOrbitMca.frobenius_orbit_mca_frontier and frobenius_orbit_mca_sharp. Let F,K be fields, phi:F->K a ring embedding, sigma:K->K an involutive ring automorphism fixing phi(F) pointwise whose fixed field is exactly phi(F) (quadratic extension, e.g. Frobenius on F_{q^2} over F_q), k>0, u v w received words F->F, S a finite agreement set, alpha beta seeds in K with alpha'=sigma alpha, beta'=sigma beta. The Frobenius-orbit batched word at a seed gamma is u+gamma*v+sigma(gamma)*w (embedded via phi). If alpha'!=alpha and the traces separate, alpha+alpha'!=beta+beta', then agreement of both batched words on the common set S with Reed-Solomon codewords over K (natDegree<k) is equivalent to joint correlated agreement of u,v,w over F on S, with no hypothesis on S. Trace separation is the exact threshold: if alpha+alpha'=beta+beta' then at agreement level |S|=k+1 the words u=-Tr(alpha)*x^k, v=w=x^k have both batched words identically zero on S while no joint base-field codeword triple exists; this includes beta distinct from and outside the Frobenius orbit {alpha,sigma alpha} but in the same trace fibre. The exceptional second seeds are exactly the trace fibre, not merely the orbit.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-frobenius-orbit-mca-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/rs-frobenius-orbit-mca-frontier.json --lean under Policy v7. Select RsFrobeniusOrbitMca.frobenius_orbit_mca_frontier: for three base-field words batched as u+gamma*v+sigma(gamma)*w over a quadratic extension, two seeds with alpha non-base force joint correlated agreement over F on any common agreement set S iff their traces separate; companion theorem frobenius_orbit_mca_sharp gives trace-fibre insufficiency at |S|=k+1, including seeds outside the Frobenius orbit. Root uses only Mathlib declarations, no auxiliary definitions in the root statement."
+  },
+  "kind": "lemma",
+  "limitations": "The automorphism is involutive with fixed field exactly the embedded base field (quadratic-extension case); the first seed must be non-base. Sharpness is at agreement level k+1, the first level above the code dimension, on a common agreement set.",
+  "novelty": "Extension-seed MCA on this track recovers joint agreement of two words from one non-base seed, and quadratic-curve MCA needs three base-field seeds. Neither treats three-word Frobenius-orbit batching u+gamma*v+sigma(gamma)*w, where one seed plus its free conjugate is two equations for three unknowns and a second seed is necessary but not sufficient: the determinant of the seed, conjugate and second-seed equations is (alpha-sigma alpha)*(Tr alpha-Tr beta), so a second seed outside the Frobenius orbit but in the same trace fibre buys zero soundness. This is the exact exceptional-seed frontier for extension-field batching challenges: the trace fibre, q seeds in F_{q^2}, not the orbit, 2 seeds.",
+  "prior_art": [
+    {
+      "reference": "Summit T5: extension-seed MCA frontier exact, one non-base seed iff joint correlated agreement (pq-theory, credited)",
+      "relationship": "Two words u+alpha*v, one non-base seed forces joint agreement. Here three words with conjugate coefficient sigma(gamma) on w: a second seed is required and trace separation, a quantity absent from the two-word result, is the exact threshold."
+    },
+    {
+      "reference": "Summit T5: quadratic-curve MCA seed frontier exact, three shared-agreement seeds iff joint correlated agreement, two seeds sharp-insufficient at k+1 (pq-theory, credited)",
+      "relationship": "Three base-field seeds on the parabola u+t*v+t^2*w. Here two extension-field seeds with the conjugate equation free; failure mode is trace collision, not seed count."
+    },
+    {
+      "reference": "Summit T5: Galois-descent channel exact frontier, k fixed values force coefficientwise invariance, k-1 sharp (pq-theory PR 3557, closed)",
+      "relationship": "Descent of a single codeword from fixed values. Here descent is applied to codewords recovered from batched seed agreement, and the frontier is which seed pairs force joint correlated agreement."
+    },
+    {
+      "reference": "Summit T5: extension-field monomial line seeds, bad seeds exactly base-rational subset sums (pq-theory PR 2774, closed)",
+      "relationship": "Bad seeds for monomial lines over extension fields. Here arbitrary received words, three-word orbit batching, and the exceptional second seeds are exactly a trace fibre."
+    },
+    {
+      "reference": "Reed-Solomon error correction (background)",
+      "relationship": "Background on Reed-Solomon codes and list decoding; the Frobenius-orbit seed frontier is proved here from first principles by conjugate extraction and Galois descent."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched pq-theory PRs via authenticated GitHub API 2026-12-27: \"trace fibre seed challenge correlated agreement\" 0, \"Frobenius orbit batching seed\" 0, \"trace separation seed MCA\" 0, \"conjugate seed three words batching\" 0, \"frobenius_orbit_mca\" 0, \"orbit seed batching Reed Solomon\" 0, \"trace seed Reed Solomon correlated\" 2 (ArkLib caError quantization PR 2438, sharpness counterexamples PR 22), \"three words extension seed correlated agreement\" 2 (quartic pencil PR 30, smooth-domain list PR 596). Credited pq-theory slugs in local state: cubic/inverse centre spectra, quadratic-curve MCA seed, extension-seed MCA. None states the trace-fibre seed threshold for Frobenius-orbit batching.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for Reed-Solomon codes or correlated agreement.",
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "relationship": "Background on Reed-Solomon codes and list decoding; the Frobenius-orbit MCA seed frontier is proved here from first principles.",
+        "title": "Reed-Solomon error correction"
+      }
+    ]
+  },
+  "research_direction": "T5 Reed-Solomon proximity / MCA: exact Frobenius-orbit batching seed frontier, trace separation iff joint correlated agreement",
+  "schema_version": 3,
+  "title": "Summit T5: Frobenius-orbit MCA seed frontier exact - two extension seeds force joint correlated agreement iff traces separate, trace fibre sharp at k+1"
+}
