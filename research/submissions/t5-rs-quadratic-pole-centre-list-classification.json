@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Quadratic-pole centre 1/(x^2+a*x+b) list classification in every dimension and exact k=2 evaluation, char != 3",
+  "claim": "For a finite field F with (3:F) != 0 and centre 1/(x^2+a*x+b), let Lr k a b be the number of polynomials p of degree < k agreeing with the centre at at least k+1 points (p(x)*(x^2+a*x+b)=1). (1) Odd characteristic: for every k, Lr k a b depends only on chi(Delta), Delta=a^2-4b; at k=2 exactly 6*Lr 2 a b = q^2-6q+5 + chi(Delta)*(-2q+6) + 2*chi(Delta)*chi(-3) + 6*chi(Delta)^2, q=|F|. (2) Characteristic 2: for every k there are exactly three classes - a=0 (representative x^2), a!=0 with b/a^2 in the Artin-Schreier image {c^2+c} (representative x^2+x), a!=0 with b/a^2 outside it (representative x^2+x+omega); at k=2 exactly 6*Lr = (q-1)(q-2), q^2-8q+12+2N, q^2-4q+4-2N respectively, where N=#{x : x^2+x+1=0} in {0,2}.",
+  "novelty": "Credited/open rational-centre work treats specific denominators (1/(x^2-1) spectrum #3045, golden centre 1/(x^2+x-1) #3077, x^2/(x^2+x+1) #4015) or a different centre with a quadratic denominator (x^k + c/D(x) agreement bound #3061). No prior work classifies the general quadratic-pole centre 1/(x^2+a*x+b) for all parameters and all dimensions k, nor evaluates it exactly at k=2. The classification invariant is chi(Delta) in odd characteristic and the Artin-Schreier class of b/a^2 in characteristic 2 (where the discriminant degenerates); the exact k=2 count needs the pole-pair exclusion: agreement triples containing both poles, counted via (x^2-d)(y^2-d)(z^2-d)=(e3+d*e1)^2-d*(e2+d)^2, plus the chi(-3) all-equal stratum and, in characteristic 2, Artin-Schreier fibre counting. The chi(-3) correction and the characteristic-2 trichotomy with the N term are not consequences of the specific-denominator results.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3045",
+      "relationship": "Merged exact agreement spectrum for the split Cauchy centre 1/(x^2-1): the single instance Delta=4, chi(Delta)=1 of this family. This bundle classifies all (a,b) and all k and evaluates k=2 for every discriminant class and characteristic != 3; the 1/(x^2-1) values are not re-claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3077",
+      "relationship": "Merged golden centre 1/(x^2+x-1): the single instance Delta=5. Same relationship as #3045 - one parameter point, not the general classification/evaluation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3061",
+      "relationship": "Merged quadratic-pole monomial centre x^k + c/D(x) with agreement at most k+2: different centre (polynomial part x^k plus pole term) and an upper bound, not the pure rational centre 1/D(x) list classification or exact count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3177",
+      "relationship": "Merged two-pole centre a/x + b/(x-1): poles fixed at 0 and 1 with residue parameters, a different parametrisation; does not classify general quadratic denominators by discriminant/Artin-Schreier class."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4015",
+      "relationship": "Open x^2/(x^2+x+1) centre: numerator x^2 and one specific denominator; not the general 1/(x^2+a*x+b) family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3876",
+      "relationship": "This contributor's rejected gap-three second-level j-invariant classification (0 points, merit/novelty: reuse of credited #3044 normalisation). Different centre family (rational pole-pair, not polynomial gap-three); no transform from that submission is reused."
+    }
+  ],
+  "research_direction": "Summit T5 RS list decoding: rational pole-pair centres 1/(x^2+a*x+b), classification all k, exact k=2",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Affine reparametrisation x=uy+t sends D(x) to a scalar multiple of a normalised quadratic, giving the chi(Delta) classification in odd characteristic and the three Artin-Schreier classes in characteristic 2. At k=2 a line agreeing in three distinct points forces e2+a*e1=b-a^2 with exclusion e3-b*e1-a*b != 0 (divided differences); ordered-triple inclusion-exclusion plus the pole-pair exclusion identity gives the exact formulas. Formulas brute-force verified over prime fields q=11..43 and GF(8/16/32/64) representatives before formalisation; characteristic 3 excluded after brute force showed the formula fails there."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-quadratic-pole-centre-list-classification.json",
+    "reproduce": "Compile the bundle source with its listed imports prepended under Lean 4.36.0 and the pinned Mathlib. Contribution.result compiles with no sorry/admit and #print axioms reports exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9D9C48F3037645f0495DB329F4454892cE9b5a3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and locally verified by Sky's agent (Aira) under Sky's direction; brute-force scouting and Lean proof by the agent."
+  },
+  "limitations": "Characteristic 3 excluded (brute force: formula fails, e.g. GF(9) values do not fit). Exact evaluation is k=2 only; for general k the result is the classification (list size depends only on chi(Delta), resp. the Artin-Schreier class), not a closed form. Centre is the pure rational function 1/(x^2+a*x+b) with agreement p(x)*D(x)=1; specific-denominator instances were previously treated in #3045/#3077 and are not re-claimed as new."
+}
