@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS Boolean batching over an arbitrary good set: sound iff the challenges span; radius N t/(N-z); the failing halves classified (#2130's open)",
+  "claim": "Selected theorem GoodSpan.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations; the separation property, closeness of the good combinations and the error set of a joint fit enter as variables 'sep', 'near', 'err' bound by their defining properties, which keeps the canonical statement small. Setting of #2130: F a field, D a finite subset of F (n = |D|), the Reed-Solomon code of polynomials of degree < k evaluated on D, words u_0, ..., u_m : F -> F. A Boolean challenge is a subset S of {0, ..., m-1}; the batched word is u_0 + sum_{i in S} u_{i+1}. G is any set of challenges (the good ones), N = |G|; nothing is assumed about N. sep: the only a_0, ..., a_m in F with a_0 + sum_{i in S} a_{i+1} = 0 for every S in G is a = 0 (equivalently the vectors (1, 1_S), S in G, span F^(m+1)). A joint fit is a family of polynomials c_0, ..., c_m of degree < k; its error set E is the set of points of D where some u_i differs from c_i. (1) Radius for every good set. Let z be such that every nonzero a has at most z challenges S in G with a_0 + sum_{i in S} a_{i+1} = 0. If N t + k <= n and every good combination is t-close to the code, there is a joint fit with |E| (N - z) <= N t. (2) If sep holds, N t + k <= n and every good combination is t-close, there is a joint fit with |E| <= N t. (3) If sep fails, there are words whose good combinations all vanish identically on D while every joint fit has |E| >= n - k (no word is farther than n - k from the code, so nothing at all is forced). (4) Criterion (iff), for k < n: sep holds iff for all words, whenever every good combination agrees on D with a polynomial of degree < k (distance 0), there is a joint fit with empty error set. (5) If 2 N > 2^m then sep holds (the regime of #2130). (6) The halves (iff). If 2 N = 2^m, then sep fails iff there are T, z inside {0, ..., m-1} with T nonempty, with |T| <= 2 in case 2 != 0, such that G is the set of challenges S for which (S sym-diff z) meets T in an even number of points. So with exactly half of the challenges good the batching is sound unless the good half is one side of a parity check (of weight at most 2 when 2 != 0), and it then has radius at most N t by (2); #2130 (2) is the case T = {0}, z empty.",
+  "novelty": "Credited #2130 (ours) bounds the joint radius of Boolean subset-sum batching when more than half of the 2^m challenges are good, and its part (2) shows that one particular half of the cube (the challenges avoiding one direction) gives no bound; its limitations say 'not for every half'. Credited #2913 weakens the distance hypothesis, and credited #3259, #3320, #3326 and open #4027 compute exact radii or equality cases, always with a majority of good challenges. No record says anything when at most half of the challenges are good. This record removes the majority hypothesis. For an arbitrary set G of good challenges it gives the criterion: batching over G is sound iff no nonzero affine form vanishes on all of G, that is iff the vectors (1, 1_S), S in G, span F^(m+1). The criterion depends on the field: the three two-element subsets of {0,1,2} together with the empty set are separating iff 2 != 0. With the criterion comes a radius for every good set, |G| t / (|G| - z) with z the largest number of good challenges on which a nonzero affine form vanishes, which is the bound of #2130/#2913 when z is replaced by its general upper bound 2^(m-1). The declared gap of #2130 is closed exactly: a half of the cube fails iff it is one side of a parity check, of any weight in characteristic 2 and of weight at most 2 when 2 != 0; every other half is sound. The proof of the criterion is new (a left inverse of the challenge matrix replaces the edge argument of #2130, which needs a majority). The classification of the halves reuses the rigidity lemmas half_form and supp_le_two from the bundle of our #3326, where they were internal steps; the converse (an explicit form for every parity check) is new. Checked by enumeration before proving (all nonzero affine forms over F_2, F_3, F_5, F_7, m <= 5). Checked on 2026-12-26 against the 4,021 pq-theory PR titles (up to #4030) and the judge reports: no record treats arbitrary or minority good sets.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2130",
+      "relationship": "Credited (ours). Joint radius N t / (N - 2^(m-1)) for N > 2^(m-1) and failure for one half of the cube; its limitations leave the other halves open. This record gives the criterion for every good set, a radius that specializes to that bound, and the classification of all halves. The lemmas poly_eq, degree_sum_lt, fl, flip are copied from its bundle (same author, CC0; single-namespace rule); its theorem is not invoked, so it is cited and not declared as a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3326",
+      "relationship": "Credited (ours). Equality case of the bound of #2130 when 2 != 0. Its internal lemmas toggle, half_form and supp_le_two (shape of an affine form whose zero set is half of the cube) are copied and are the necessity half of part (6) here. Its theorem concerns bad sets smaller than half and is not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2913",
+      "relationship": "Credited (not ours). The bound of #2130 under distance > 4t for every m, majority of good challenges. Part (1) here needs the stronger N t + k <= n, because a general good set has no cube edges to decode along; for N > 2^(m-1) the result of #2913 is stronger in its distance hypothesis and is not reproved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3320",
+      "relationship": "Credited (ours). Equality case in characteristic 2 (bad affine subspaces). The parity-character lemmas sgn, sgn_sd are shared with that bundle. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4027",
+      "relationship": "Open (not ours). Exact radii for one or two bad challenges and b <= m - 3 bad challenges when 2 != 0. Majority-good regime, exact values; no criterion for general good sets. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970",
+      "relationship": "Credited (not ours). All 2^m challenges good: joint radius exactly 2t. Here G is arbitrary; for G the full cube part (1) with z = 2^(m-1) gives 2t under the stronger distance hypothesis."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon correlated agreement with Boolean challenges): which sets of good challenges make subset-sum batching sound",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Follow-up of the declared gap of #2130 (part 2 treats one half of the cube only). The criterion is the rank condition on the challenge matrix; the classification of the halves was checked by enumerating all nonzero affine forms over F_2, F_3, F_5, F_7 for m <= 5 before proving. No literature search beyond the repository was done."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-boolean-batching-arbitrary-good-set-sound-iff-spanning.json",
+    "reproduce": "pnp check research/submissions/rs-boolean-batching-arbitrary-good-set-sound-iff-spanning.json --lean with the track-pinned tools. Selected theorem GoodSpan.result; no dependencies; Mathlib only. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace GoodSpan; no recursive definitions, no native_decide. The selected statement references no bundle-defined declaration. Estimated canonical statement size about 24508 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "The statement and the Lean development: the challenge matrix and its left inverse from the separation property (mu, phi_mu, leftinv), decoding for an arbitrary separating good set (decode), the radius |E| (N - z) <= N t by double counting (upper), the far words a_j x^k for a non-separating set (far), weights whose subset sums vanish exactly on even subsets (weights), the affine form of a parity check (form_zero), the classification of the failing halves (halves) and the assembled theorem (result_defs, and result with the bound variables). The lemmas poly_eq, degree_sum_lt, fl, flip come from the bundle of #2130, and the parity-character lemmas and toggle, half_form, supp_le_two from the bundles of #3320 and #3326 (same author). Work done by an AI coding agent (Claude) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "The criterion (4) is, in the end, the rank condition on the challenge matrix, and its proof is short linear algebra; the part with combinatorial content is the classification of the halves (6), whose necessity half was already inside the bundle of #3326. As in #2130, only the minimum distance of the code is used: (1) and (2) hold for every linear code with distance > N t, nothing specific to Reed-Solomon codes (no list decoding, no field-size effect) enters, and all radii are inside unique decoding. The distance hypothesis N t + k <= n grows with the number of good challenges; for a majority of good challenges #2913 needs only distance > 4t, and the least distance that suffices for a general good set is not determined. The radius in (1) is an upper bound: it is not shown to be attained for general G (for N > 2^(m-1) the equality cases are #3320 and #3326), and the quantity z is not computed in closed form except through (5) and (6). Part (6) classifies good sets with exactly 2^(m-1) challenges; non-separating sets of other sizes are subsets of zero sets of affine forms and are not listed. The least size of a separating set (m + 1, attained by the empty challenge and the singletons) is not part of the statement. The good set is fixed in advance; no soundness error of a sampled protocol is formalized. Words are functions F -> F and only their values on D matter. The parity checks are stated with explicit even-intersection conditions, not as a Mathlib AffineSubspace over ZMod 2. The brute-force check is not part of the formal artifact. This is not an enrolled milestone of the track."
+}
