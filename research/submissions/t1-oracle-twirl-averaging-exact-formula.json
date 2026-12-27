@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: exact oracle twirl averaging formula, diagonal |Y|^-1 vs off-diagonal |Y|^-2",
+  "claim": "Priced consequence first: the uniform average over all oracle functions H : X -> Y of the ancilla-amplified conjugation (MatrixMap.conj (oracleUnitary H)).amplify R rho has exact entry denominators |Y| on diagonal query blocks and |Y|^2 off diagonal, no approximation. For every finite X, finite additive group Y, arbitrary ancilla R, every operator rho on (X x Y) x R and all indices, Contribution.result proves (|Y|^|X|)^-1 * sum_H amplify-conjugated rho entry = |Y|^-1 * sum_u rho ((x,y-u),r) ((x,y'-u),r') if x=x', else |Y|^-2 * sum_u sum_v rho ((x,y-u),r) ((x',y'-v),r'). Diagonal entries average over one shared response shift; off-diagonal entries average over two independent response shifts; ancilla indices unrestricted. This is the twirl-averaging formula credited #4100 explicitly did not claim.",
+  "novelty": "Credited pq-theory #4100 (1200, merged) limitation quoted exact: \"Classification of the commutant itself, not a norm bound: no quantitative distance-to-commutant or twirl-averaging formula is claimed.\" Question-type change: membership classification of operators fixed by every oracle conjugation becomes the exact averaging operator itself, entry formula for every rho, all finite X, Y, R. Mechanism genuinely new: fibre independence of H x and H x' off diagonal versus one shared shift on diagonal, via Equiv.piSplitAt fibre counting, not #4100 two-input reprogramming. Priced consequence in root: exact denominators |Y| and |Y|^2 replace the uniform-H average by an explicit operator. Nearest credited #4100 parent; nearest rejected #3888 amplify fiber and #2289 oracle fiber (from #4100 prior art), different observable. Duplicate scan 2026-12-27 incomplete=false: \"twirl\", \"oracleUnitary average\", \"oracle commutant\", \"twirling\" each total 1, sole hit #4100 every time. Harsh jury novelty1 reusability2 significance2 sum5, companion risk priced. Dependencies empty.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4100",
+      "relationship": "Credited exact commutant classification of pinned QuantumFoundations oracle unitaries with ancilla; limitation quoted exact in novelty states no twirl-averaging formula is claimed. This proves that exact averaging formula for every rho."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Oracle/Unitary.lean",
+      "relationship": "Pinned upstream defining oracleUnitary, MatrixMap.conj and amplify entry law used in the root; no twirl average formula upstream."
+    }
+  ],
+  "research_direction": "Summit T1 QROM hybrid, twirling and state-restoration: exact oracle twirl averaging operator with ancilla.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4100",
+        "title": "T1: exact commutant classification of pinned QuantumFoundations oracle unitaries with ancilla",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited record whose stated limitation this closes by question-type change.",
+        "priority_evidence": "Limitation quoted exact; duplicate totals 1/1/1/1 incomplete=false 2026-12-27, sole hit #4100."
+      }
+    ],
+    "discovery_basis": "Anchor written before building from credited #4100 limitation. Built locally: canonical pp.all root about 6.3k bytes (6452 incl axioms line), margin about 26.4k under 32768, source body 3544 bytes, triviality pred 0/1 single equality root, compile exit 0 unwrapped and checker-wrapped, axioms propext/Classical.choice/Quot.sound, no sorry, imports 2, end Contribution asserted. Duplicate sole parent #4100."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-oracle-twirl-averaging-exact-formula.json",
+    "reproduce": "pnp check research/submissions/t1-oracle-twirl-averaging-exact-formula.json --lean (no dependencies; Contribution.result)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Statement, proof and record produced by an AI agent for the wallet holder, who directed the submission. No dependencies."
+  },
+  "limitations": "Exact entry formula for the uniform average over all H : X -> Y with Y a finite additive group and arbitrary ancilla R; no quantitative distance-to-commutant norm bound, no restricted-family average, and no state-restoration error bound is claimed. Harsh novelty 1, companion risk against credited #4100 stated."
+}
