@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact affine MCA and single-outlier rigidity for rank-two subspace designs",
+  "claim": "Let F be a finite field with a sampler, q = |F|, and let C be a linear code on any finite set of n sites with blocks in F^s. Write d for its minimum block distance. For an integer e >= 1 and a real profile tau on the natural numbers, assume d > 0, IsSubspaceDesign s tau C and n*tau(2) + 2e < n. For each pair of input words U0,U1 let E be the seeds z in F satisfying IsMCA at radius e/n: on some set of at least n-e sites, U0 + z U1 agrees with a codeword but at least one input does not agree with any codeword on that same set. (1) The affine line mcaError at e/n, the supremum of |E|/q over pairs, equals min(q,B)/q, where B = e+2 if d = 2e+1 and B = e+1 otherwise. (2) For every pair with |E| = e+2 there are z0 in E and codewords a,b,P with P of block weight 2e+1 such that for every z in E the block distance from U0 + z U1 to a + z b + (P if z = z0, zero otherwise) is exactly e.",
+  "novelty": "Pinned ArkLib folded RS (frsCode) and univariate multiplicity (umCode) subspace designs satisfy IsSubspaceDesign with tau(2) = (k - 1)/(n*(s - 1)), instantiating this regime down to d = 2e + 1 where mca-hyperplane-cover (d >= 3e + 1) does not apply and general linear codes exceed e + 1 bad seeds. A bound for seeds decoded on one affine line leaves open how many bad seeds can escape that line. After subtracting the line through two decoders, two independent residuals would force the local kernel dimension plus four miss indicators to sum to at least two at each block. The design excludes this. Reinterpolation within the resulting one-dimensional span preserves the support of every nonzero residual. A busiest block then gives a large aligned set. On the union of sites hit by outsiders within this support, each site admits at most one aligned hit. Equality in the incidence count forces one outsider and exactly e misses for every seed. For attainment, distinct labels on a minimum word give roots, with a further seed at zero in the critical case when q >= e + 2. The proof checks failure of row extension on the witnessing sets. The critical case includes codes of dimension above one. Over F_3 take blocks (y,z), (x,z), (x,y), (x-z,y-z) for messages (x,y,z). The four kernel lines have any three independent, so d = 3 and each plane contains at most two lines. With tau(2) = 1/4 and tau(r) = 1 otherwise, e = 1 gives 1 + 2 < 4.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/LineDecoding.lean",
+      "relationship": "I use card_le_add_one_of_pencil_mismatch for the seeds on each fixed codeword line. It does not bound the full set when decoders leave that line."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/SubspaceDesign.lean",
+      "relationship": "The affine design bound uses tau(2t) and a radius with a 3/(2t) loss. Here the strict test uses tau(2) and gives an equality at e/n."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/23d0a14240f704d7f60745c6112ba802e43ba978/research/submissions/t5-folded-mutual-capacity-gap.json",
+      "relationship": "Its counting lemma (source lines 744-759) already uses an analogous incidence inequality to force vertical rank below L for folded polynomials. Here the new contribution is the general rank-two block-design argument, the exact equality at d = 2e+1, and sharp single-outlier rigidity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/fd8483285a2314d098f68313256e3d9341231e7e/research/submissions/t5-rs-halfgap-exact-frontier.json",
+      "relationship": "The exceptional budgets have a related split for scalar Reed-Solomon words under a message dimension bound. The present test uses the block design and the actual minimum distance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/208548ca536d9b68ef9140ba9ab313c6bca21d77/research/submissions/rs1-line-mca-exact-past-unique-decoding.json",
+      "relationship": "Gives exact errors for constant polynomial codes, including a plateau outside this range. The result here also handles higher dimensional designs and describes every pair with e+2 bad seeds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/30e6df3785d2b375a21ef08d1f8650dec2854c88/research/submissions/mca-hyperplane-cover.json",
+      "relationship": "For two rows the cover theorem requires determination by a sites with a+3e <= n. That regime excludes d = 2e+1, where the extra seed occurs here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2c8d9f480543f10ffce67f6e7d88bc4c720cca79/research/submissions/subspace-design-mca-floor-exact-frontier.json",
+      "relationship": "Sharpens an upper bound at the design radius with n < q. This equality at an integer block loss includes saturation when q is small."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/bed9efadc6538f2cf608128d805c4ea42b4aa1eb/research/submissions/linear-mca-information-set-exact-frontier.json",
+      "relationship": "Proves the scalar min(q, e+1)/q lower bound and small-field saturation for linear codes under distance assumptions. Here we prove the matching rank-two subspace-design upper bound, the sharp min(q, e+2)/q equality at d = 2e+1, and single-outlier rigidity."
+    }
+  ],
+  "research_direction": "T5: sharp mutual correlated agreement bounds for affine lines in subspace designs",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The new argument combines a four-seed residual rank obstruction with an equality analysis of support incidences. I wrote the Lean proofs for this result using pinned library lemmas, not a port of an external proof. I checked the pinned ArkLib coding theory files, related merged pq-theory submissions and open submission titles. This search does not establish priority across all literature or unpublished work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rank-two-design-mca-single-outlier.json",
+    "reproduce": "Run pnp check research/submissions/t5-rank-two-design-mca-single-outlier.json --lean with the pinned pq-theory configuration and verifier image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the rank and incidence argument, formalized the sharp constructions and the rigidity theorem, and checked the Lean bundle with AI assistance."
+  },
+  "limitations": "The strict inequality concerns the profile at rank two, not a bound on the dimension of C. The theorem covers two input words and uniform affine seeds at positive integer block loss. It gives no formula at equality in the design test or for higher degree curves. The outlier conclusion requires e+2 distinct bad seeds and asserts existence, not uniqueness of the representation."
+}
