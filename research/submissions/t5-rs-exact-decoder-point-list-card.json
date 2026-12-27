@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact RS list decoder output card equals point-list encard at radius 1-a/n (formal)",
+  "claim": "Contribution.rs_exact_decoder_card_eq_point_list_encard connects the two pinned ArkLib@08dd9464 list-decoding interfaces that upstream never connects (imports ArkLib.Data.CodingTheory.ReedSolomon.ListSpecification and ArkLib.Data.CodingTheory.ListDecodability.AgreementRadius), with no self-defined declaration in the root statement. For a field F, a domain embedding into F of block length n > 0, message dimension at most n, and any ReedSolomon.ListDecoding.IsExactDecoder at agreement threshold a, the decoder output cardinality on every received word equals the encard of Code.closeCodewordsRel of ReedSolomon.code at relative radius 1 - a/n. Evaluation on the domain is injective on message polynomials in this regime, so messages and close codewords are in bijection. Hence every Code.Lambda bound for the Reed-Solomon code (Johnson, subspace-design, capacity) is an output-size bound for every exact decoder at the matching threshold, and a uniform exact-decoder bound is a Lambda bound, with no loss in either direction. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only, verified locally with lean --trust=0 against the real pinned ArkLib imports.",
+  "novelty": "Search 2026-12-27 in MuncleUscles/pq-theory: open PRs for decoder card Lambda Reed-Solomon and point list decoder cardinality: zero; exact decoder Lambda: zero in any state. The only IsExactDecoder PR is closed #3080 (exact existence frontier, nonempty iff threshold within block length) and the only other ListSpecification PR is closed #3686 (message-polynomial widening image); neither counts decoder outputs against the point list. Open #3513 (list-decoder dimension lift, list size monotone in dimension) is distinguished: it compares decoder lists across dimensions and never identifies either with Code.closeCodewordsRel or Code.Lambda. The bricks index (generated 2026-12-27T13:42:50Z, 6434 bricks, 1037 pq-theory) contains no IsExactDecoder, ListSpecification, filteredDecoder or DecoderCertificate mention, and the 1046 credited submission slugs on the research branch contain no point-list or list-spec slug.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.ListDecoding.IsExactDecoder and Decoder (ArkLib/Data/CodingTheory/ReedSolomon/ListSpecification.lean)",
+      "relationship": "Pinned decoder specification used as root anchor. Upstream proves filtered ambient candidates are exact and bounded, and emptiness past the block length, but never relates decoder output cardinality to Code.closeCodewordsRel or Code.Lambda; that bridge is proved here."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, Code.closeCodewordsRel, Code.Lambda and Code.relHammingDist_le_one_sub_div_iff (ListDecodability.lean, ListDecodability/AgreementRadius.lean)",
+      "relationship": "Pinned point list and maximised list size, with the agreement-to-radius conversion. Upstream bounds agreement lists of codewords and of injectively encoded messages by Lambda, but does not identify the exact decoder's message list with the point list itself or give the equality proved here."
+    },
+    {
+      "reference": "pq-theory PR #3080 (closed), exact existence frontier of ArkLib RS exact list decoder",
+      "relationship": "Nearest IsExactDecoder result: an exact decoder exists and is nonempty exactly when the threshold is within the block length. It is about existence, not about the cardinality of the output list or its identification with the point list at radius 1-a/n."
+    },
+    {
+      "reference": "pq-theory PR #3513 (open), RS list-decoder dimension lift transports exactly, list size monotone in dimension",
+      "relationship": "Nearest open decoder neighbour: exact transport and monotonicity of decoder list size as the message dimension varies. It does not equate any decoder list with Code.closeCodewordsRel of ReedSolomon.code, which is the cross-interface identification proved here."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, Code.encard_closeCodewordsRel_le_Lambda (ArkLib/Data/CodingTheory/ListDecodability.lean)",
+      "relationship": "Downstream consumer step: each point list is bounded by Lambda. Combined with the equality proved here, every Lambda bound becomes an exact-decoder output bound and conversely, which is the transport this bridge exists to enable."
+    }
+  ],
+  "research_direction": "T5: exact RS list decoder equals point list, Lambda bridge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Dedup 2026-12-27: GitHub PR search in MuncleUscles/pq-theory returned 0 open PRs for decoder card Lambda Reed-Solomon and point list decoder cardinality, 0 PRs in any state for exact decoder Lambda; closed neighbours #3080 and #3686 and open #3513 distinguished in prior_art; bricks index (ethpq.org/bricks.json, generated 2026-12-27T13:42:50Z, 6434 bricks) contains no IsExactDecoder, ListSpecification, filteredDecoder or DecoderCertificate mention; 1046 credited research-branch submission slugs contain no point-list or list-spec slug. Anchor declarations read at ArkLib@08dd9464 via the GitHub contents API. Verified locally with Lean 4.36.0 lean --trust=0 against the real pinned ArkLib imports (23 transitive ArkLib modules compiled from the pinned sources), axioms propext, Classical.choice, Quot.sound only, pp.all statement rendering about 8,200 bytes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-exact-decoder-point-list-card.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-exact-decoder-point-list-card.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the bridge between the pinned ArkLib exact list-decoder specification and the point-list/Lambda interface and proved in Lean 4.36.0 that, for message dimension at most the block length, every exact Reed-Solomon list decoder's output cardinality equals the encard of Code.closeCodewordsRel at radius 1-a/n, so Lambda list-size bounds and decoder output bounds transport across the interface without loss."
+  },
+  "limitations": "The equality is stated for message dimension at most the block length and positive block length: past the block length several message polynomials share one codeword, so a decoder counting messages and a point list counting codewords genuinely differ, and at block length zero the radius convention 1-a/0 does not encode the agreement threshold. It is a cardinality identification, not a decoding algorithm or a running-time bound; what it fixes is exactly which list every Lambda estimate bounds and which quantity a decoder certificate must bound."
+}
