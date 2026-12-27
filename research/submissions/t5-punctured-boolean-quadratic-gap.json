@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: a forbidden near-maximum interval for quadratic lists at four Boolean hits",
+  "claim": "Let A and B be disjoint finite zero and one sites over any field. Count distinct coefficient triples of degree at most two matching two distinct points in each set. Four times this count is the number of ordered (x,y,z) in A x A x B with x different from y and x+y-z in B different from z. The ceiling |A|(|A|-1)|B| for the scaled count is attained exactly for fixed-point-free reflection closure. More strongly, if the scaled shortfall is strictly less than |A|-2 then it is zero and B is invariant under every difference of points of A.",
+  "novelty": "The count follows the equal-shape characterization in #1696 and the fourfold reflection argument of #1319. I claim the deficit gap on arbitrary punctured sets. A small exceptional projection leaves a clean pivot for each pair of A points. Composing two good reflections forces every translation by their difference to preserve B. A single reflection can have a fixed point in odd characteristic, so I separately exclude fixed points. Adapting the doubling idea of #1319, doubling is bijective on the finite translation stabilizer in this case, so any such point would move back into A. This upgrades a near-maximal census into exact attainment without a complement or subfield hypothesis.",
+  "research_direction": "T5 Reed–Solomon threshold list sizes on punctured Boolean centres",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1696",
+      "relationship": "General threshold via equal-shape nodal pairs. Here the quadratic census supports a quantitative exclusion interval and forced translation invariance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1319",
+      "relationship": "The immediate precedent for counting by marked reflections and proving rigidity at equality, for affine words with a variable quadratic shift on complementary blocks. Here it is one fixed Boolean word, arbitrary punctures, and rigidity already at a small positive permitted deficit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3078",
+      "relationship": "Polynomial agreement cap for Boolean centres and a locator at saturation. The new statement restricts the number of such messages below its ceiling."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/876",
+      "relationship": "Few-valued centre agreement bound and above-threshold classification. This addresses the threshold itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1612",
+      "relationship": "Four-hit slope census for a particular subfield-shift family. No subfield needed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3732",
+      "relationship": "Related translation argument for three saturated directions in an affine evaluation problem. The defect count here is in quadratic two-colour lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/916",
+      "relationship": "Uses clean rows to study near-equality for a balanced three-colour affine list. I use the clean-pivot principle for quadratic two-colour words with unrestricted block sizes and ambient punctures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1913",
+      "relationship": "General Fisher-type list deficit. Here the two prescribed colours force a separate reflection deficit."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Prod.lean",
+        "title": "Finite products and off-diagonal sets",
+        "authors": [
+          "mathlib4 contributors"
+        ],
+        "relationship": "Used to count marked triples per polynomial and locate exceptional sites.",
+        "priority_evidence": "Public revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842 pinned in the track policy."
+      }
+    ],
+    "discovery_basis": "Compared the pinned implementation and public research related to T5 Reed–Solomon threshold list sizes on punctured Boolean centres. No priority is claimed for the underlying mathematical tools. The prior-art search is limited by public indexing and terminology."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-punctured-boolean-quadratic-gap.json",
+    "reproduce": "Run pnp check research/submissions/t5-punctured-boolean-quadratic-gap.json --lean with the pinned policy. Select FourHits.census."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6"
+    },
+    "contributions": "AI-assisted research with OpenAI Codex. Codex drafted the theorem and proof. Separate Codex sessions performed technical reproduction and a prior-art assessment."
+  },
+  "limitations": "The count excludes constant messages, and requires two actual agreements on each side. The right side is a ceiling that need not be attained on particular inputs. No optimality of the gap length is claimed. The gap is informative for larger A. No general list-decoding conjecture is claimed."
+}
