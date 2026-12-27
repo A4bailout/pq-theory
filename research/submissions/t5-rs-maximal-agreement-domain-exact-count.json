@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "RS maximal agreement domains: exact packing sum C(n,k), sharp count bound, equality classification",
+  "claim": "For domain : iota -> F injective, k <= n = |iota|, any word u, let A be the family of maximal agreement domains of u with ReedSolomon.code domain k (LinearCode.IsMaxAgreementDomain), characterised inside the statement. Every k-subset of coordinates lies in a unique member of A (interpolate u on the subset, extend to a maximal domain; uniqueness by sparse overlap), so the k-subsets of the domains partition all k-subsets: sum over A in A of C(|A|,k) = C(n,k) exactly, and locally for every T with |T| <= k, sum over domains A containing T of C(|A|-|T|, k-|T|) = C(n-|T|, k-|T|). Hence the number m of maximal agreement domains satisfies m <= C(n,k), and through T at most C(n-|T|, k-|T|) domains pass. For 1 <= k equality m = C(n,k) holds iff A is the family of all k-subsets, forcing every domain to have size k, each coordinate in exactly C(n-1,k-1) domains and (2 <= k) each pair in exactly C(n-2,k-2). The bound is sharp: for u i = (domain i)^k every k-subset is itself a maximal agreement domain. Also proved: antichain and size-floor |A| >= k laws, nonemptiness, extension of sets of size <= k, generalised packing sum_{A} C(|A|,j) <= C(n,j) for j >= k, quantitative strictness m + k <= C(n,k) if some domain has size > k, codeword criteria (u a codeword iff the full set is a domain, iff m = 1 when 1 <= k < n), edge cases k = 0 (m = 1, domain = zero set of u), k = 1 (sizes sum to n) and k = n (m = 1), and total domain size at most n*C(n-1,k-1) by double counting. This is the list-size / correlated-agreement counting input that pairwise sparse overlap alone does not give.",
+  "novelty": "Credited #3848 proves distinct maximal agreement domains of an RS code meet in < k coordinates, sharp, and states in its limitations that no list-size or correlated-agreement counting bound is claimed, only the pairwise-intersection input such counts consume. This is that count, in exact form: the packing sum is an identity sum_A C(|A|,k) = C(n,k) (not just <=), with a local identity through every fixed T, the sharp count bound m <= C(n,k) attained by the word x^k whose domains are exactly the k-subsets, and the equality classification (all sizes k, Steiner-type coordinate/pair regularity). The mechanism adds interpolation-extension (every k-subset lies in a domain, so packing is a partition) and the x^k extremal word to #3848's pairwise law; the conclusion shape changes from pairwise intersection to a global exact count with extremal classification, so this is not a companion restatement of #3848.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #3848 (credited): distinct maximal agreement domains of an RS code meet in < k coordinates, sharp",
+      "relationship": "Closest work. Its limitations state no list-size or correlated-agreement counting bound is claimed, only the pairwise-intersection input. The present result is that counting bound in exact form: packing identity, local identity through T, sharp m <= C(n,k), x^k attainment and equality classification, via interpolation-extension on top of sparse overlap."
+    },
+    {
+      "reference": "pq-theory #4017 (open): Johnson-Corradi count bound m*a^2 <= n*(n+(m-1)*(k-1)) for large maximal agreement domains of an RS code",
+      "relationship": "Open neighbouring count inequality for domains of size at least a, by incidence double counting and Cauchy-Schwarz from sparse overlap. It does not give the exact packing identity sum_A C(|A|,k) = C(n,k), the local identity through T, the sharp count m <= C(n,k), x^k attainment, or the equality classification proved here; neither statement implies the other in general."
+    },
+    {
+      "reference": "pq-theory #2615 (closed): RS maximal agreement domain exact frontier, agreement sets of codewords, floor min(deg,n) sharp",
+      "relationship": "Closed size-floor/agreement-set frontier work; no domain count, packing identity, attainment family or equality classification."
+    },
+    {
+      "reference": "ArkLib LinearCode.IsMaxAgreementDomain / IsMaxCADomain and ReedSolomon.code (pinned stack)",
+      "relationship": "Defines maximal agreement/CA domains, proves a maximal domain is the exact agreement set of a codeword and the general-code sparse-overlap law in terms of minimum distance; no RS domain count, packing identity or extremal word is stated there."
+    },
+    {
+      "reference": "Johnson / list-decoding bounds for RS codes (classical)",
+      "relationship": "Bound close codewords at a radius, a different quantity from maximal agreement domains of one word; they do not give the exact packing identity or the sharp domain count C(n,k)."
+    }
+  ],
+  "research_direction": "T5 proximity gaps: counting maximal agreement domains of Reed-Solomon codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Formulated by mining the limitations of credited #3848, which names the missing list-size/correlated-agreement counting bound. Exhaustive enumeration over small fields (q=5,n=4,k=1,2,3; q=7,n=5,k=2,3) found the word x^k has exactly C(n,k) maximal agreement domains, all of size k, and no word exceeds C(n,k); the packing argument was then strengthened on paper to an exact identity via interpolation-extension of each k-subset. Live pq-theory search 2026-12-27 including closed PRs for maximal agreement domain / agreement domains / exact packing / IsMaxAgreementDomain: #3848 merged, #2615/#3533/#3142 closed frontiers, and open #4017 Johnson-Corradi inequality for large domains; no occupant of the exact packing identity, sharp count or equality classification. No external proof was used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-maximal-agreement-domain-exact-count.json",
+    "reproduce": "Check Contribution.rs_max_agreement_domain_exact_count from the version 2 artifact imports under the pinned Lean 4.36.0 policy; the root statement uses only upstream ArkLib names and characterises the domain family inside the statement. Local check used Lean 4.36.0 against the pinned stack; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original theorem statement and proof: exact packing identity sum_A C(|A|,k) = C(n,k) and local identity through T for maximal agreement domains of an RS code (interpolation-extension gives every k-subset a unique domain), sharp count bound m <= C(n,k) with x^k attainment, equality classification with coordinate/pair regularity, quantitative strictness, codeword criteria and k=0/1/n edge cases. Agent-authored formalisation."
+  },
+  "limitations": "The count statements assume k <= n; for k > n the code is the whole space and m = 1 while C(n,k) = 0, so no count bound is claimed there. Attainment is by the word x^k and the equality classification classifies the domain family (all k-subsets), but extremal words themselves are not classified (scalar multiples of x^k shifted by codewords also attain, and whether these are all is not claimed). The correlated-agreement family version (domains of a family of words) is not claimed. Domain is injective into F, so n <= |F| when F is finite."
+}
