@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Q2: Trimmed orbit bounds for recorded duplex verifier acceptance under coherent QROM queries",
+  "claim": "Fix finite additive abelian groups S, Rate and Cap with decidable equality, any statement type, a k-group DuplexGrindingProtocol P with absorb limit a, and f : S -> S. Take natural L,H,M,b,t,q. Assume GroupShapeDetermined (extra block count depends only on group index and context) and pred(chainLen i) + a <= L for every group i. An orbit consists of iterates 0 through L of capMap P.split f. A hit on A is an output u in S whose capacity orbit meets A. Let C contain every seed capacity. Let U contain all hits on C and all outputs whose capacity orbit repeats. Outside U, assume at most H hits on the orbit of each capacity d, at most M hits on each singleton {d}, and at most b outputs satisfying EscapeAt f D p for each database D and prefix p. For any finite workspace E and selector K with decidable equality, take any subset J of K. On V = ((S x S) x Database S S) x E let Q be the diagonal projector for P.Tangled f D L or P.HasEscapingPrefix f D (P.EscapeAt f). Let R repeat Q on all selectors. For complex states psi_j on V x K assume R psi_0 = 0. For j < q, psi_(j+1) = A_j blockDiagonal(T_j) psi_j, where A_j is a contraction commuting with R. Each T_j(l) for l in J is truncatedOracle S S t tensored with the identity on E. Each other T_j(l) is a contraction commuting with Q. Write m_j = sum over l in J and v in V of |psi_j(v,l)|^2. Count a database D if some claim c has BadStmt c.stmt and passes duplexStateRestorationVerify with g = P.readOut f D, and for every group i the prefix formed from c.stmt, c.moves, i and fullEvs under g is Valid for f,D with endInput under g in P.dom D. Then the sum of |psi_q(z)|^2 over all coordinates z with a counted database is at most 6 * min(n, |U| + b + pred(t)*H + t*M) / n * (sum over j < q of sqrt(m_j))^2, where n = |S| and pred is truncated predecessor.",
+  "novelty": "Five Lean steps connect the duplex partition to recorded verifier mass. First, pullback rules out a label change on a fresh zero-rate update because the replay domain stays fixed. Second, Pfx.Eqv directly identifies only the earlier moves. For equivalent escaping group starts, transferEscape applies moves_eq_of_grpBlocks_eq to the shared block list to identify the current move too. Thus escapeCover charges the escaping outputs outside U at one fresh input to a single prefix even when the witness depends on the output. Third, given (U, H, M, b), flipCount charges U once, b once for escapes, H per old row for hits on its whole orbit instead of L+1 singleton charges, and M per link target. instabilityBound divides the capped count by |S|. Fourth, recordedEscape inducts on the replay of duplexStateRestorationVerify. Without a recorded escape, successful rounds preserve the bad statement and a doomed context, contradicting acceptance. Finally, massSubset puts all qualifying coordinates under one projector. Applying VCVio's ProjectorEvent inequality bounds their mass without summing over claims. External arithmetic illustration only: take the identity split on ZMod 2 x ZMod 512, f(r,c) = (0,c+1), L = 1, C = {0} and U the four outputs hitting C. Hits on the orbit of d start at capacities d-1, d or d+1, versus d-1 or d for {d}. Thus H = 6 suffices instead of 2*M = 8 with M = 4. Assuming b = 1 and taking t = 2 gives (4+1+6+8)/1024 = 19/1024 before the factor six. Lean takes (U, H, M, b) as caller hypotheses. It does not formalize this example, derive H from inTree overlap or instantiate b via IsRBREscapeBounded.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/aryaethn/leanvm-pq-soundness/blob/7f9bcd2644339fd7328864d3b4dca4751f825d76/leanvm_pq_soundness_theoremA_v0.10.md#L922-L975",
+      "relationship": "Lemma D Claim 3 counts individual targets. Q2-II Steps 2 and 4 give the recorded escape argument and the quantum mass bound. This extension uses a common excluded set and whole-orbit costs and stops at recorded mass."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/DuplexSplitDatabase.lean#L1264-L1273",
+      "relationship": "card_badOutputs_newTargets_le bounds the untrimmed count of outputs hitting newTargets using a uniform inTree size bound and the rate cardinality. Here H and M bound output counts directly after removing U."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/DuplexSplitFlip.lean#L263-L277",
+      "relationship": "flip_imp_escapeAt classifies a fresh nonzero-rate flip as a cycle, a target hit or an escape with a prefix unique up to Pfx.Eqv. Here pullback handles zero rate and escapeCover turns varying witnesses into one prefix charge."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/ProjectorEvent.lean#L116-L139",
+      "relationship": "This general selector bound takes database instability as input. It supplies neither the trimmed instability estimate nor the implication from recorded verifier acceptance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/929b77321cb73a29a9cf611d00d1137e8136f5e5/research/submissions/claim3-bad-output-exact-census.json",
+      "relationship": "The census counts hits for one target set through a union of capacity trees. Here the costs after excluding U control fresh database updates and final verifier mass."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/929b77321cb73a29a9cf611d00d1137e8136f5e5/research/submissions/q2-duplex-state-restoration-framing-refutation.json",
+      "relationship": "The variable-length framing counterexample concerns the unrestricted targets. This result requires GroupShapeDetermined and checks only recorded replays."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/929b77321cb73a29a9cf611d00d1137e8136f5e5/research/submissions/sponge-joint-recording.json",
+      "relationship": "The recorded event there is a rate or capacity collision between sponge paths, not acceptance of a bad duplex claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/929b77321cb73a29a9cf611d00d1137e8136f5e5/research/submissions/t1-label-projector-commutator-constant-six-frontier.json",
+      "relationship": "The general commutator constant is known. This proof uses the library bound and makes no claim of sharpness for duplex verification."
+    }
+  ],
+  "research_direction": "T1 Wave 2 Q2: recorded verification in the fixed zero-rate part of the QROM duplex state-restoration argument",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/aryaethn/leanvm-pq-soundness/blob/7f9bcd2644339fd7328864d3b4dca4751f825d76/leanvm_pq_soundness_theoremA_v0.10.md#L922-L975",
+        "title": "Post-quantum soundness of leanVM's Fiat-Shamir compilation: Theorem A, v0.10",
+        "authors": [
+          "Aria Naraghi"
+        ],
+        "relationship": "Lemma D Claim 3 bounds partition instability. Q2-II Steps 2 and 4 explain why recorded acceptance of a bad claim implies escape and how instability controls final mass.",
+        "priority_evidence": "The pinned draft states Claim 3 at line 934 and gives Steps 2 and 4 at lines 967 and 969 to 972, before this Lean extension."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/ProjectorEvent.lean#L116-L139",
+        "title": "VCVio ProjectorEvent: database events of a query computation with a truncated compressed oracle",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The proof applies sum_norm_labelProjector_mulVec_sq_le_six_mul_sq_sum_sqrt to the duplex label. The factor six and the dependence on selected query mass come from this theorem.",
+        "priority_evidence": "The VCVio main revision pinned for Wave 2 already states the selector inequality at lines 116 to 139 for a general database label."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/DuplexSplitFlip.lean#L263-L277",
+        "title": "VCVio DuplexSplitFlip: Lemma D, Claim 3 and the flip statement",
+        "authors": [
+          "Aria Naraghi",
+          "VCVio Contributors"
+        ],
+        "relationship": "classifyFlip invokes flip_imp_escapeAt for nonzero-rate inputs. Its escape case gives equivalence of prefixes, not a uniform count over all outputs.",
+        "priority_evidence": "The Wave 2 verifier pins this DuplexSplit revision as pqTheoryVcvioPr1547Commit. Lines 263 to 277 already give the three-way classification."
+      }
+    ],
+    "discovery_basis": "Discovery refers only to the new Lean bridges (zero-rate pullback, current-move escape transfer via moves_eq_of_grpBlocks_eq, trimmed-orbit instability budget, and recordedEscape replay assembly), not to the underlying Q2-II/Lemma D paper structure, DuplexSplitFlip, or ProjectorEvent theorems credited in provenance.sources. External foundations: Naraghi's Lemma D Claim 3 and Q2-II Steps 2 and 4 give the counting, recorded escape and mass arguments. The Wave 2 pin of VCVio change 1547 supplies the DuplexSplit modules, including the flip classification and replay lemmas. ProjectorEvent supplies the general selector inequality. This Lean extension proves pullback for zero-rate updates and uses moves_eq_of_grpBlocks_eq in transferEscape and escapeCover to charge one prefix. It proves the trimmed-orbit instability budget under caller-supplied counts, formalizes the recordedEscape replay induction and assembles the recorded verifier mass bound with ProjectorEvent. The comparison covers the cited draft, pinned modules and research records, not all literature."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/q2-duplex-trimmed-orbit-recorded-verifier-mass.json",
+    "reproduce": "Run pnp check research/submissions/q2-duplex-trimmed-orbit-recorded-verifier-mass.json --lean with the pq-theory policy image and Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "contributions": "Developed the trimmed orbit bound, formalized the common escape charge and recorded verifier reduction, and checked the Lean proof with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The zero-rate replies come from fixed f. The per-prefix escape count uses the resulting chains, not independently sampled challenge vectors. The theorem assumes the counts, the group shape condition and the stated matrix evolution. It bounds squared mass without assuming normalization. It does not account for missing replay entries, average over f or bound unrestricted qromStateRestorationAdvantage."
+}
