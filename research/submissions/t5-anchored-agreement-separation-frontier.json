@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: sharp anchor-separation frontier for interleaved Reed-Solomon candidate sets, zero collapse at n + K <= 2a + 2, exact at L = 2 (formal)",
+  "claim": "Let F be a field, domain : ι ↪ F with n = |ι|, K the RS dimension, a the agreement threshold, κ an interleaving index type, U the M = |F| - n field points outside the domain, P = U.offDiag the ordered distinct anchor pairs, and r = min((K - 1) - (2a - n), M). (1) If K ≤ n, Code.Lambda of the interleaved code at radius 1 - a/n is at most L and P is nonempty, then a uniform pair in P fails to separate ReedSolomon.AnchoredAgreement.candidateSet with probability at most min(1, C(L,2) r (r - 1) / (M (M - 1))), sharpening the pinned bound C(L,2)(K - 1)^2 / (M (M - 1)) of prob_not_injOn_candidateSet_offDiag_le: two distinct candidates agree on at least 2a - n domain points, so their difference has at most r roots outside the domain. (2) If n + K ≤ 2a + 2 every distinct outside pair separates the candidate set, with no Lambda or K ≤ n hypothesis. (3) For nonempty κ, a ≤ n, 1 ≤ K ≤ n and 2a ≤ n + K - 1 there is a received word with at least r (r - 1) failing pairs, so (2) is sharp at n + K = 2a + 3 (M ≥ 2, K ≥ 3); when n = 2a - ((K - 1) - r) and n + 3(K - 1) < 3a, Lambda ≤ 2 holds automatically and the failing count equals r (r - 1) exactly, matching (1) at L = 2. (4) The new bound is never larger than the pinned one and is strictly smaller whenever L ≥ 2 and K ≥ 2. A ZMod 47 example (n = 39, a = 13, K = 3, M = 8) attains (1) at L = 3 with 6 of 56 pairs failing, half the pinned 12/56.",
+  "novelty": "No ledger PR treats the pinned ArkLib AnchoredAgreement separation probability: searches for anchored agreement, candidateSet, anchor separation and prob_not_injOn return only #2785 (closed; evaluation on the domain itself separates candidate tuples iff K ≤ |ι|), #2703 (closed; raw evalTuple collision maximum, no candidate set or Lambda) and merged #2941 (cubic anchor reconstruction in a different file). The overlap-root saving (K - 1) to (K - 1) - (2a - n), the unconditional zero-collapse regime n + K ≤ 2a + 2 with its sharpness witness, and the exact L = 2 attainment are new.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/Interleaved/AnchoredAgreement.lean (prob_not_injOn_candidateSet_offDiag_le, prob_not_injOn_candidateSet_le)",
+      "relationship": "Pinned baseline with failure probability C(L,2)(K - 1)^2 / (M (M - 1)). This result replaces (K - 1)^2 by r (r - 1), proves zero failure for n + K ≤ 2a + 2, and gives matching constructions."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2785 (closed)",
+      "relationship": "Separation of candidate tuples by evaluation on the domain itself iff K ≤ |ι|; does not treat outside anchor pairs or failure probabilities."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2703 (closed)",
+      "relationship": "Maximum raw evalTuple collisions with replacement; no candidate set, no Lambda bound, no offDiag pairs."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2941 (merged)",
+      "relationship": "Exact cubic anchor reconstruction in AnchoredReconstruction.lean; a different statement and file."
+    }
+  ],
+  "research_direction": "Summit T5 anchored agreement and list-decoding separation for interleaved Reed-Solomon codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-26: GitHub PR searches in MuncleUscles/pq-theory for anchored agreement, candidateSet, anchor separation and prob_not_injOn (about 40 PRs read by title; #2785, #2703, #2941 read), and origin/research has no artifact using candidateSet or prob_not_injOn. The overlap-root argument, the zero-collapse regime and all constructions were derived directly and checked in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-anchored-agreement-separation-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-anchored-agreement-separation-frontier.json --lean. Locally compiled inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent team under one wallet: an Antigravity agent found the sharpened bound, the constructions and wrote the Lean proof; Claude set the target area, checked novelty against the ledger, reviewed the statement and packaged the submission."
+  },
+  "limitations": "Exactness of (1) is proved for L = 2 and in one L = 3 example; for L ≥ 3 with positive overlap the union bound is not always sharp, and for K ≥ 4, L ≥ 4 simultaneous attainment is open. Only pairs (t = 2) get the full frontier; the t-anchor embedding count is an upper bound only. Above probability 1 the cap is not claimed to be attained."
+}
