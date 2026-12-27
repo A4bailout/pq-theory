@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: read-cell truncation composition boundary exact frontier - filled intermediates die only at the population shell (formal)",
+  "claim": "Stated over the pinned VCVio declaration Quantum.readCellTruncation (VCVio.Quantum.Oracle.Compressed.CheckedReadBound, the population-truncated checked-read instrument of Summit T1 compressed-oracle QROM, ePrint 2025/2166), for one-cell matrices K, L over a response register and a population cap t. Contribution.t1_read_cell_truncation_composition_boundary_exact_frontier proves the exact composition law with no slack: inside a response block whose rest-of-database population is below t, every intermediate cell value is admissible and the product entry is exactly (K q * L q) at the two endpoint cell values; at the population boundary (rest population exactly t) the only admissible intermediate is the empty cell, so the product entry collapses to K q (i.2 x) none * L q none (j.2 x); entries between different blocks, databases disagreeing off the queried cell, or over-population databases vanish. Upstream builds the truncated checked-read and validity phase operators from readCellTruncation and bounds their label-preserving pinch approximation error by the instability, but does not state how two truncated reads compose. This identity shows the boundary shell, and only the boundary shell, loses the filled-cell intermediate paths, which is the exact per-block accounting consumed when iterating truncated checked reads in the instability/hybrid arguments on the T1 ladder.",
+  "novelty": "New structural axis: exact composition of population-truncated checked reads. Upstream defines readCellTruncation, builds truncatedCheckedReadPhase/truncatedValidityPhase from it, and proves pinch approximation bounds, but not the composition law. The obstruction is sharp and localized: naive pointwise composition K q * L q is exact in every interior block and fails exactly on the population-boundary shell, where the intermediate database cap admits only the empty cell; no refinement of the truncation accounting can recover the filled-cell intermediate paths there.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.readCellTruncation, Quantum.truncatedCheckedReadPhase, Quantum.truncatedValidityPhase, Quantum.exists_pinch_eq_readCellTruncation_sub_sq_le (Oracle/Compressed/CheckedReadBound module).",
+      "relationship": "Upstream defines the truncated one-cell operator and bounds its label-preserving approximation error; it does not state the exact composition law or the boundary-shell collapse proved here."
+    },
+    {
+      "reference": "ePrint 2025/2166 checked-read / compressed-oracle instability arguments (Summit T1).",
+      "relationship": "Source of the checked instrument and instability accounting; the exact composition identity here is formalised over the pinned VCVio declarations, not a restatement of the paper."
+    }
+  ],
+  "research_direction": "Summit T1 compressed-oracle QROM: exact truncated checked-read composition accounting for the instability/hybrid arguments (ePrint 2025/2166).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on MuncleUscles/pq-theory: research-branch tree 1958 entries (readcell slug hits 0, checked-read slugs only outcome-resolution/sign-separation/validity-erasure); GitHub PR/issue search \"readCellTruncation\" (0), \"truncatedCheckedReadPhase\" (0), \"checked-read truncation\" (0), \"population boundary\" (0), \"cell truncation\" (0), \"truncation composition\" (2: open #1790 Keccak-p round windows and closed #3847 ArkLib grading, different pinned objects)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-read-cell-truncation-composition-boundary-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Oracle.Compressed.CheckedReadBound]: lean --trust=0 on the artifact source with the import prepended exits 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact read-cell truncation composition law with its population-boundary collapse over the pinned Quantum.readCellTruncation declaration, and verified it locally."
+  },
+  "limitations": "Finite address/answer/response registers, as in the compressed-oracle applications. The identity is the exact per-block composition law; it does not by itself improve the instability constants or prove an unforgeability bound."
+}
