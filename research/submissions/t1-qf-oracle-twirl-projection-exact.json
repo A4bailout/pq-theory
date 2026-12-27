@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: exact oracle twirl projection onto the commutant, with ancilla",
+  "claim": "Uniformly averaging conjugation by every pinned QuantumFoundations@5ecbeec2 oracle unitary oracleUnitary H, H : X -> Y into a finite additive group, with an arbitrary ancilla register R left alone, replaces every operator rho on (X x Y) x R by an explicit projection with exact denominators |Y| on diagonal query blocks and |Y|^2 off diagonal. Lean proves Contribution.result: (1) entrywise, the twirl (1/|X -> Y|) sum_H (MatrixMap.conj (oracleUnitary H)).amplify R rho at ((x,y),r),((x',y'),r') equals (1/|Y|) sum_u rho ((x,u),r) ((x',u+(y'-y)),r') when x = x', depending only on the response difference y' - y, and equals (1/|Y|^2) sum_u sum_v rho ((x,u),r) ((x',v),r') when x != x', constant in both response coordinates; ancilla indices r, r' are untouched. (2) The fixed points of this twirl are exactly the oracle commutant: sigma is invariant under every oracle conjugation iff twirling sigma returns sigma. So a hybrid or state-restoration argument that averages or reprograms H uniformly may replace rho by this explicit operator with no approximation, and no operator outside the commutant survives the average unchanged. The mechanism is fibre counting for the evaluation maps H -> H x (one shared shift on diagonal blocks) and H -> (H x, H x') (independent shifts off diagonal): every value, resp. every pair, occurs equally often among all oracles.",
+  "novelty": "Credited pq-theory #4100 classified the commutant of these oracle unitaries and stated the exact limitation this closes: \"Classification of the commutant itself, not a norm bound: no quantitative distance-to-commutant or twirl-averaging formula is claimed.\" The question changes from a membership test for fixed operators to the exact averaging operator itself, for every operator, with ancilla: diagonal difference-averaging at denominator |Y|, off-diagonal independent response averaging at denominator |Y|^2, and fixed points of the twirl identified with the commutant. Duplicate scan 2026-12-27, all incomplete=false, paged full: pq-theory twirl 1, twirling 1, \"oracle commutant\" 1, each only #4100 itself; oracleUnitary 10 total (nearest open #4225 phase-kickback characters, no ancilla or averaging; #2289 oracle fiber, #2533 support frontier, #3888 amplify fiber, none states a twirl formula); \"oracle averaging\" 1, credited #5 second-preimage bound on VCVio; slug search 0 and slug 404/404 on research submissions/artifacts; upstream QuantumFoundations twirl 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4100",
+      "relationship": "Credited 1200: exact commutant classification of the same oracle unitaries with ancilla, entry shift law. Its limitations state no twirl-averaging formula is claimed; this submission proves that formula and identifies twirl fixed points with that commutant."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Oracle/Unitary.lean",
+      "relationship": "Pinned upstream defining oracleUnitary, MatrixMap.conj/amplify entry law via conj_oracleUnitary_apply, and QuerySupportedOn congruence. No averaging or projection formula upstream (twirl search 0)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4225",
+      "relationship": "Open: exact phase-kickback classification of response vectors for the same oracle unitary, character states, no ancilla and no averaging. Different observable; does not state or subsume the twirl projection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5",
+      "relationship": "Credited: QROM multi-target second-preimage bound on VCVio, proof averages over H by oracle patching. A query bound, not an entrywise twirl formula for QuantumFoundations oracle conjugation with ancilla."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3938",
+      "relationship": "Credited: onFactor locality commutant frontier in VCVio. Commutant of a complementary factor algebra, not the averaging projection onto the oracle-unitary commutant."
+    }
+  ],
+  "research_direction": "Summit T1 QROM hybrid, twirling and state-restoration: exact twirl projection onto the pinned QuantumFoundations oracle commutant with ancilla workspace.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Oracle/Unitary.lean",
+        "title": "QuantumFoundations Oracle/Unitary (pinned 5ecbeec2)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned upstream imported directly: oracleUnitary, conj_oracleUnitary_apply, MatrixMap.conj/amplify. Code and license remain upstream's.",
+        "priority_evidence": "Pinned commit 5ecbeec205ce3e9e4a5b7cb900c181884856ba19 as in credited #4100; closure compiled locally from pinned source, candidate wrapped and unwrapped exit 0."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4100",
+        "title": "T1 exact commutant classification, pq-theory #4100",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited parent classification whose stated limitation this submission closes.",
+        "priority_evidence": "Merged and credited 1200 research points; limitation quoted verbatim in novelty."
+      }
+    ],
+    "discovery_basis": "Rival-study kernel 2026-12-27: credited #4100 limitation quoted in novelty names the twirl-averaging formula as unclaimed. Derived by fibre counting for evaluation maps H -> H x and H -> (H x, H x') applied to the amplify entry law; duplicate scan counts in novelty, all incomplete=false."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qf-oracle-twirl-projection-exact.json",
+    "reproduce": "pnp check research/submissions/t1-qf-oracle-twirl-projection-exact.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153E86300c93A138dFF5c2C45A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, proof and record produced by an AI agent for the wallet holder, who directed the submission. No dependencies."
+  },
+  "limitations": "Exact uniform average over all H : X -> Y only: no norm distance-to-commutant bound, no approximate or restricted-family twirl, and no claim for a single fixed H. X and Y are finite, Y a finite additive group, R an arbitrary ancilla register, as in the pinned oracleUnitary. The formula is entrywise for operators on (X x Y) x R; it does not by itself bound any hybrid advantage."
+}
