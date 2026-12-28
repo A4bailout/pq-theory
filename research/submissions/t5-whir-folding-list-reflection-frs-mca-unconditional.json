@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: WHIR folding reflects Reed-Solomon lists at large radii, with folded-code error bounds at every radius",
+  "claim": "Let w be a smooth coset evaluation domain of size 2^n over a field with decidable equality, with 1 <= k <= d <= n. Start with Reed-Solomon (RS) degree bound 2^d and blocks of size 2^k. After round t, let R_t be RS on w.subdomain t with degree below 2^(d-t). Let C_t be folded RS (FRS) at the same degree bound with 2^(n-k) symbols of width 2^(k-t), using the first 2^(n-k) domain points and the subgroup rotation at index 2^(n-k) modulo the domain size. For t = 1 the rotation is nonzero and the parameters are admissible. A linear equivalence takes R_1 exactly to C_1 and preserves relative block distance as relative Hamming distance on symbols for all words. Reflection means that the image of the original radius-delta block list under folding equals the list around the folded received word, using remaining blocks after one round and ordinary Hamming distance after k rounds. If delta >= 1 - rate(R_1), reflection holds for every received word and every coefficient choice, for one and k rounds. For uniform field sampling and every delta >= 0, let E be the worst one-round failure probability over received words. Then epsCa(C_1, delta, delta) <= E <= MCA(C_1) <= MCA(R_1), where MCA is mcaError at delta for the degree-one powers generator (1, a). For each received word the k-round failure probability is at most the sum of MCA(C_t) for t = 1 through k. At delta = 1/2 there is a smooth domain over ZMod 17 with (n,d,k) = (4,2,2) below the threshold and MCA(C_1) <= 6/17 < 9/17 <= MCA(R_1). Over ZMod 5 with (2,1,1) there is a domain at the threshold with E = 0 < 1/5 <= MCA(R_1).",
+  "novelty": "ArkLib bounds folding failures below one minus the rate using scalar mutual correlated agreement (MCA). Keeping whole blocks instead gives an upper bound that can be strictly smaller. Packing indices x + j*2^(n-k) identifies the cosets with FRS symbols. If the odd part extends on the matching blocks by a polynomial q, the even part p - a*q lifts the candidate p for every coefficient a, without uniqueness. At large radii one can retain enough blocks for agreement while keeping at most 2^(d-1) points for interpolation. At any radius a failed lift forces an MCA witness on blocks. Expanding those blocks gives a scalar witness. For the correlated agreement lower bound, interpolate both rows of an arbitrary affine line to realize all its combinations as folds of one received word. A nearby preimage would give joint agreement via the folds at 0 and 1. For w(i) = 3^i modulo 17, each two-entry symbol determines a linear polynomial. A bad coefficient needs an inconsistent pair of symbols, and each pair accounts for at most one coefficient. In contrast, the scalar rows x^4 and x^7 on 9^i give nine bad coefficients: 0, 3, 5, 6, 7, 10, 11, 12, 14. For w(i) = 2^i modulo 5, two copies of (0,1) give a scalar witness at coefficient 4 despite deterministic reflection.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Folded.lean#L51-L56",
+      "relationship": "Distinguishes the enlarged FRS alphabet from flat words with a coset metric. The linear isometry connects these representations and identifies their codes."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Folding/ListDecodability.lean#L527-L680",
+      "relationship": "The one-round and iterated reflection theorems require scalar MCA budgets and a strict radius cutoff. Here the bound uses the actual FRS error at every radius, with pointwise equality at and above the cutoff."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/BlockRelDistance.lean",
+      "relationship": "Defines disagreement on coset blocks and the block balls. The isometry transports that exact distance to Hamming distance on tuples, not just the minimum distance."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean#L423-L435",
+      "relationship": "Identifies the degree-one powers generator with the affine line. The new comparison transports its projected-code failure sets between the block and scalar alphabets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/cb712de78e4514a5052623bd0830245245e50ea3/research/submissions/t5-whir-smooth-domain-block-fibre-frontier.json",
+      "relationship": "Gives fibre sizes and translates on smooth domains. Here the reindexing also preserves code membership and distance, enabling the comparison of agreement errors."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/eaa7045ed5544bfed28da6b54290b748cc799775/research/submissions/t5-whir-quotient-constraint-folding-multiround-soundness.json",
+      "relationship": "Studies quotient constraints and multiround query soundness. The event here is inequality of two decoding lists under ArkLib folding, not query acceptance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e2d651101ac5b5602352c348450a44f03b7382c9/research/submissions/frs-exact-profile-radius-frontier.json",
+      "relationship": "Uses an exact profile for a capacity-regime FRS MCA budget under generator assumptions. Here the rotation comes from the domain, and the result compares actual errors without assuming a profile bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8c7cd358feabea5a7f94934b4ef3ba54d75e4d04/research/submissions/t5-frs-um-order-two-subspace-design-profile-exact-odd-s.json",
+      "relationship": "Computes an order-two subspace design profile for odd folding widths. The present comparison concerns reflection and scalar versus block MCA for power-of-two widths."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and correlated agreement bounds for WHIR folding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The starting points were the distinction between the two block metrics in ArkLib and the uniqueness cutoff in its list reflection proof. Extending the odd part separately removes the need for uniqueness and isolates the common block set as the relevant agreement test. The comparison is against the cited ArkLib development and related merged T5 results, not a claim of exhaustive literature coverage or priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-folding-list-reflection-frs-mca-unconditional.json",
+    "reproduce": "Check WhirFrsMca.result in the accompanying formal bundle with Lean 4.36.0 and ArkLib at 08dd9464aa25b80202f3877103676d59f24aa013. The shared law is instantiated for arbitrary smooth domains and for domains over ZMod 17 and ZMod 5."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the isometry, list lifting argument, error comparisons and finite-field examples, and formalized the result in Lean with AI assistance."
+  },
+  "limitations": "The deterministic results use smooth coset domains and the stated degree and block sizes. The probability bounds use uniform field sampling and independent coefficients across rounds. The one-round bounds need not coincide, and the sum is an upper bound rather than an exact k-round error. The examples separate particular bounds, not all parameters. List equality does not imply unique decoding or prove security of the full WHIR protocol."
+}
