@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: optimal forbidden interval for four-hit quadratic lists: a positive shortfall is at least |A|(|A|-1), attained",
+  "claim": "Selected theorem FourHitsGap.result (Lean 4.36.0, Mathlib only; imports exactly #4122's five; declared dependency #4122 pr-4122-835ea24ab160-b9b52e659bd9, whose root FourHits.census is applied first; axioms propext, Classical.choice, Quot.sound). Ladder: Summit T5 — Reed-Solomon proximity gaps and correlated agreement bounds (\"list-size\"), in #4122's direction (quadratic lists at Boolean centres).\nSetting (#4122): F any field, A and B disjoint finite sets, a = |A|, L the census list of degree-≤2 coefficient triples with two distinct zeros in A and two distinct ones in B. #4122 proves 4|L| = |E|, where E is the set of ((x, y), z) in A.offDiag × B with x + y - z in B and x + y - z ≠ z, so 4|L| ≤ a(a - 1)|B|; and if the shortfall D = a(a - 1)|B| - 4|L| is below a - 2 then D = 0.\n(1) If 4|L| < a(a - 1)|B| then 4|L| + a(a - 1) ≤ a(a - 1)|B|: a positive shortfall is at least a(a - 1), so a Boolean centre (0 on A, 1 on B) whose list is not maximal has |L| ≤ a(a - 1)(|B| - 1)/4: it has lost a whole B-site.\n(2) If B minus one point z₀ has zero shortfall (x + y - z ∈ B∖{z₀} and x + y - z ≠ z for all x ≠ y in A and z in B∖{z₀}), then 4|L| + a(a - 1) = a(a - 1)|B|: the shortfall is exactly a(a - 1). B = {z₀} (L empty) is an instance for every A, so a(a - 1) is the optimal gap length; instances with L nonempty are in the limitations. For every a ≥ 2 it exceeds #4122's a - 2.\nThe bundle lemma FourHitsGap.main proves (1) for the triple count |E| of arbitrary finite A, B, without disjointness.\nProof. D = Σ over ordered pairs (x, y) of g(x + y), with g(s) = #{z in B : not (s - z in B and s - z ≠ z)}. Let T be the translation stabilizer of B and M = |T|. If no pair has g = 0, D ≥ a(a - 1). Otherwise fix a good sum s₀ (s₀ - B = B, no z in B with 2z = s₀). (i) A pair is good iff x + y - s₀ ∈ T; when 2 ≠ 0 the period is halved by the doubling bijection of T. (ii) For t ∉ T the bottoms {z in B : z - t ∉ B} are counted by g(s₀ + t) and form a nonempty union of T-cosets, so g ≥ M. (iii) Generalised arc lemma, 2 ≠ 0: g(s₀ + t) ≥ M + 1. Walk ℓ, ℓ + t, ... from a bottom ℓ until it leaves B (pigeonhole); the mirror u of the last point is a bottom. If u - ℓ ∉ T the bottoms meet two cosets (≥ 2M); otherwise halving u - ℓ and the parity of the walk give either a midpoint of s₀ (excluded) or w in B with 2w = s₀ + t, one more count. (iv) Per-point charging: each x has at most K - 1 good partners (K = M in characteristic 2, M + 1 otherwise), so every x with a bad partner contributes ≥ a - 1. If some x* has only good partners, either every pair is good or the other a - 1 points each have ≥ a - 2 bad partners and K ≥ a, so D ≥ (a - 1)a(a - 2) ≥ a(a - 1). For (2), the row z₀ has no hit and every other row is full.",
+  "novelty": "New argument (#4122's proof body is not reused): the good pair sums form one coset s₀ + T of the translation stabilizer T of B; every other sum loses a whole T-invariant set of sites, plus one more in odd characteristic and characteristic 0 by a generalised arc lemma (a progression walk from a bottom of B and a parity split on its length); per-point charging turns these into the quadratic bound. #4122's gap proof uses a clean pivot per pair and gives a threshold linear in a; only its root census is applied, to identify the triple count with 4|L|. The doubling bijection on the stabilizer, which #1319 and #4122 also use, is re-proved because #4122's helpers are private.\nThis closes #4122's stated limitation 'No optimality of the gap length is claimed.' with the exact optimum and attainment. The forbidden interval is 0 < D < a(a - 1), quadratic rather than linear, attained over every field with more than a elements (L empty), and with L nonempty for a = 2 in every field with at least 5 elements (not formalized). FourHitsGap.main shows the gap is a property of the triple count itself.\nConsumer: #4122's census of quadratic four-hit lists at punctured Boolean centres. Any such centre without the maximal list has at most a(a - 1)(|B| - 1)/4 of these messages. The ingredients (periods of a finite set, coset unions, reflection parity) are standard elementary tools; the claim is their combination and the exact value.\nSearch, 27 Dec 2026: all pq-theory PRs through #4284, titles and bodies (4122, FourHits, four-hit, shortfall, gap length, punctured Boolean, quadratic lists) found only #4122. A literature search on stabilizer counts (Kneser, Kemperman), symmetric sets and non-periods found no statement of this bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4122 (credited, helvb): Summit T5: a forbidden near-maximum interval for quadratic lists at four Boolean hits",
+      "relationship": "Declared dependency. Its root FourHits.census (the characterization of L and 4|L| = |E|) is applied first and fixes the setting. Its gap (\"if the scaled shortfall is strictly less than |A|-2 then it is zero\") uses a clean pivot per pair and is linear in a; its limitations say \"No optimality of the gap length is claimed.\" This record determines the optimal gap length a(a - 1) by a different argument (stabilizer cosets, arc walk, charging) and proves attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1319 (credited, pavan20006): Summit T5.2: exact four-hit list mass and additive coset rigidity for quadratic block shifts in RS(q,2)",
+      "relationship": "The source of the reflection counting and of the doubling bijection on the translation stabilizer that #4122 adapts. The doubling step is re-proved here (lemma halve); the coset structure of the good sums, the cost per bad sum, the arc walk and the charging are not in it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1696 (open, vigneshwar999): exact Reed-Solomon list at the two-valued threshold 2(k-1): equal-shape nodal pairs, every field, every k",
+      "relationship": "#4122 follows its equal-shape characterization for the census count. This record uses that count only through #4122's root."
+    },
+    {
+      "reference": "Kneser's theorem and Kemperman's structure theory for sumsets in abelian groups (stabilizer and period arguments)",
+      "relationship": "Standard background tools: periods of finite sets, coset unions and reflection parity. No theorem from this literature is used or claimed; the bound here is about the shortfall of x + y - z hits and is proved directly."
+    }
+  ],
+  "research_direction": "T5 Reed–Solomon threshold list sizes on punctured Boolean centres",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout read #4122's limitation 'No optimality of the gap length is claimed' and brute-forced the minimum positive shortfall over small fields and characteristic-0 windows: it is a(a - 1) in every case. A proof run wrote the coset, cost and arc-walk argument and checked each step exhaustively (F_3 to F_13, GF(4) to GF(16), GF(9), integer windows, non-disjoint sets) with no violation. An independent review re-derived every step with its own brute force and literature search. The argument was then formalized on #4122's census."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/four-hit-forbidden-gap.json",
+    "reproduce": "Run pnp check research/submissions/four-hit-forbidden-gap.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only, imports exactly #4122's five; dependency pr-4122-835ea24ab160-b9b52e659bd9). Selected theorem FourHitsGap.result; canonical statement 16435 B, no bundle definitions in it. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4122-835ea24ab160-b9b52e659bd9",
+      "use": "FourHitsGap.result opens with FourHits.census A B dis: its conjunct 1 is the characterization of L in the root, and its conjunct 2 (4|L| = |E|) turns the triple-count bound of FourHitsGap.main into (1) and the row count of the attaining B into (2). Its conjuncts 3 and 4 and its private helpers are not used.",
+      "importance": "The census is what makes the triple-count bound a statement about quadratic list size, which puts the result on Summit T5. Without it the record would have to re-prove #4122's count of four marked triples per message. Everything else (coset structure, cost per bad sum, arc walk, charging, attainment) is new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the exact forbidden interval a(a - 1) and its attainment, the good-sum coset, the cost bound per bad sum and the generalised arc lemma, and formalized per_neg, halve, refl_per, good, walk, cost, good_card, count, gap, main and FourHitsGap.result on #4122's census. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Attainment with |B| ≥ 2 (4|L| > 0) is covered only through the sufficient condition in (2), a nonempty zero-shortfall B∖{z₀}; equality is not characterized. For a = 2 the pair {u, x + y - u} works in every field with at least 5 elements; for a ≥ 3 brute force finds such sets in GF(8), GF(16), GF(9), GF(25) and GF(27). These instances are not formalized. For a ≥ 3 over prime fields and characteristic 0, #4122's rigidity gives such a set a nonzero period, which a nonempty finite set disjoint from A cannot have there, so (2) attains only with |B| = 1 (L empty). Whether a(a - 1) is attained with |B| ≥ 2 there is open; by brute force the minimum positive shortfall with |B| ≥ 2 is 8 and 16 for a = 3 and 4 in F_7, F_11 and F_13. Disjointness is used only for the census identity 4|L| = |E|. The count is #4122's: it excludes constant messages and needs two agreements on each side. No general list-decoding bound is claimed. Not an enrolled milestone."
+}
