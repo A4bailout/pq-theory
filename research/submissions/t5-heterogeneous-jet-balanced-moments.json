@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact heterogeneous-jet agreement moments and balanced observation budget minimization",
+  "claim": "For the pinned ordinary-derivative multiplicity encoder on a finite field in the characteristic regime k <= char, let I enumerate all coordinates and P enumerate all degree-<k polynomial messages. With per-coordinate prefix depths m_i <= s, define A(p,y) as the positions where the retained jets of message p and received word y agree. For every t the sum of choose(|A(p,y)|,t) over P is at most B_t(m)=sum over size-t subsets S of q^(k-sum_{i in S} m_i) (natural truncated subtraction), attained at the zero centre. Moreover there exists a profile m' with the same total and same upper bound s, all depths differing by at most one, such that for every received word and every order t the moment at m' is no greater than the zero-centre moment at m. The balance choice is independent of the received word and t.",
+  "novelty": "The retained-prefix observation map has exact rank min(k,sum m_i), via injectivity at the total dimension and monotonicity of the domain, then exact affine-fibre cardinality. Counting incidences with t-subsets gives the attainable moment bound even when subset depths straddle k. The nonlocal new step is discrete convexity of q^max(0,k-c) through saturation: pair subsets under swapping unequal-depth sites, show transferring one observation from the deeper site to the shallower never increases any moment, and iterate with strictly decreasing sum of squared depths to reach a balanced profile. This relates observation allocation to exact worst-case list moments and applies simultaneously to all orders; the selected theorem compares actual native moments, not merely stipulated bounds. For q=5,k=4,n=4, depths (1,1,3,3) versus (2,2,2,2), B_1 drops 260 to 100 and B_2 drops 30 to 6. Independent finite-field tests matched 3180 fibre bounds across 288 profiles and checked 1098 moments (and 2922 numerical tail inequalities); the allocation law matched 2971440 exhaustive cases, including 1463895 strict improvements.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Multiplicity.lean",
+      "relationship": "Native ordinary derivative encoder, root multiplicity and uniform dimension/distance theorems; no heterogeneous-depth moment allocation theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+      "relationship": "Full-domain Reed-Solomon factorial moments; not a variable-depth observation budget optimization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/400",
+      "relationship": "Rejected arbitrary punctured scalar RS extension; the added contribution here is not another domain-size specialization but the global simultaneous balancing minimization law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3484",
+      "relationship": "Uniform multiplicity generalized Hamming weights; concerns subcode support rather than attainable moments and minimization across profiles."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/892",
+      "relationship": "Unaccepted heterogeneous Hermite/Hasse jet rank and shortening; rank counting is not claimed as novel here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4324",
+      "relationship": "Native bivariate Guruswami-Sudan graph Hasse-matrix rank over heterogeneous multiplicities; a different interpolation object."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4388",
+      "relationship": "Partial-jet characteristic-three MCA transfer using ordered-pair incidence; not resource allocation or list moments."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4117",
+      "relationship": "Exact worst-case list-size geometry at two full jets in dimension three; this theorem optimizes attainable factorial moment bounds across variable retained-depth profiles, with no claim of tail-bound sharpness."
+    }
+  ],
+  "research_direction": "Summit T5: exact list-moment bounds and optimal distribution of heterogeneous jet observation depth.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived weighted-prefix fibre counts, saturated exponential exchange inequality, and simultaneous minimization by finite descent; checked finite examples independently."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-heterogeneous-jet-balanced-moments.json",
+    "reproduce": "Run pnp check research/submissions/t5-heterogeneous-jet-balanced-moments.json --lean under the pinned policy. The artifact appendix contains the independent finite-field and allocation screening code."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "OpenAI",
+      "harness": "Codex",
+      "effort": "high"
+    },
+    "contributions": "Derived and formalized native prefix observation rank, exact agreement moments, tail bound, discrete convex pair-exchange and balanced-profile existence; independent numerical screening."
+  },
+  "limitations": "Requires ordinary jet prefixes and k <= ringChar F (or characteristic zero), finite fields and distinct evaluation points. The moments count polynomial messages (equal to distinct full-jet codewords in the injective regime); zero-depth coordinates represent no observation and always agree. The elementary list-tail moment implication and uniform-centre phase are not separate conclusions of the root. The allocation law minimizes the attainable worst-case moment bound under fixed total and maximum depth, not arbitrary decoding error or actual decoder running time. It is not an MCA bound or a solution of the full proximity gap."
+}
