@@ -1,0 +1,91 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: every-field degree-ell curve floor-and-budget MCA frontier for subspace-design, arbitrary-order FRS, and UM codes",
+  "claim": "Theorem SubspaceDesignCurveFloorMca.subspace_design_frs_um_curve_floor_mca_every_field (Lean 4.36.0 over ArkLib@08dd9464, baseline-only statement with zero custom definitions, composing credited bricks pr-3709-e7438a155402-e4be6f1b6890 and pr-3163-50b8fef04c8a-55b0c22788f1) establishes for every nonempty index set iota (n = |iota|), finite sampleable field F (with no n < |F| restriction), folding width s, degree ell >= 1, and integer t > 0, with integer-rank pinning budget aPin(ell, t) = ((2 * ell * t - 1) * (2 * ((ell + 1) * t - 1) * t + 3)) / 3 + 1: (1) for every nonzero (s, tau)-subspace-design code C <= (iota -> Fin s -> F), at delta = 1 - tau ((ell + 1) * t) - 3 / (2 * t), mcaError (univariatePowersGenerator F ell) C delta <= ((ell * (floor(delta * n) + 1) * t + aPin(ell, t)) / |F|); (2) for every admissibly folded Reed-Solomon code frsCode domain k s omega with omega != 0, k <= orderOf omega (no primitive-generator or s * n < |F| requirement), and 4 * ell * t^2 < s, at delta = 1 - k / (s * n) - 2 / t, mcaError (univariatePowersGenerator F ell) (frsCode domain k s omega) delta <= ((ell * (floor(delta * n) + 1) * t + aPin(ell, t)) / |F|); (3) for every univariate multiplicity code umCode domain k s with (ringChar F = 0 or k <= ringChar F) and 4 * ell * t^2 < s over any finite field, at delta = 1 - k / (s * n) - 2 / t, mcaError (univariatePowersGenerator F ell) (umCode domain k s) delta <= ((ell * (floor(delta * n) + 1) * t + aPin(ell, t)) / |F|); (4) for t >= 2, aPin(ell, t) <= a iff every m : Nat satisfying a * (3 / (2 * t)) <= m * (((ell + 1) * t - 1) + 3 / (2 * t)) satisfies 2 * ell * t <= m; and (5) for t >= 2, aPin(ell, t) < 3 * ell^2 * t^3, at ell = 1 also aPin(1, t) < ceil((8 * t^3 + 6 * t) / 3), and for every delta < 1, ell * (floor(delta * n) + 1) * t + aPin(ell, t) < ell * n * t + 3 * ell^2 * t^3.",
+  "novelty": "Simultaneously closes the explicit open gaps noted in credited #2154 ('does not prove ... the smaller alignment threshold of LXYYZ26 Theorem 4.9'), credited #3163 ('The LXYYZ26 FRS milestone (frs_curve_mcaError_le) is not re-derived [without the generator hypothesis]; corollary (1) is the GG25 route'), and credited #3729 (which treated only affine lines ell = 1 under n < |F|). Four new steps drive the result: (1) exploiting both integer integrality gaps in terminal curve pinning—finrank(curveCloseSpan) <= (ell + 1) * t - 1 and |A_S| > 2 * ell * t - 1—reduces the exact retention budget to aPin(ell, t) ~ (4 / 3) * ell * (ell + 1) * t^3, strictly beating #2313's 4 * ell^2 * t^3, #2312/#2154's 3 * ell^2 * t^3, and even #3729's affine-line ceil((8 * t^3 + 6 * t) / 3) (e.g. 16 vs 26 at ell = 1, t = 2; 668 vs 1296 at ell = 4, t = 3), with its two-sided iff proved in (4); (2) proving sharpSubspaceProfile s R ((ell + 1) * t) <= R + 1 / (2 * t) for all ell >= 1 under 4 * ell * t^2 < s via 4 * ell * t^2 - (2 * (ell + 1) * t^2 + (ell - 1) * t - 1) = (ell - 1) * (2 * t^2 - t) + 1 > 0; (3) composing with pr-3163's arbitrary-order sharp FRS subspace-design theorem so frsCode at 1 - rho - 2/t needs only omega != 0 and k <= orderOf omega; and (4) boosting strong curve decodability to b' = ell * (floor(delta * n) + 1) + 1 and composing with pr-3709 to remove n < |F| over every finite field.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #3709 (pr-3709-e7438a155402-e4be6f1b6890, CurveMCAAnyField.result)",
+      "relationship": "Imported directly as a verified dependency: supplies IsCurveDecodable ell C delta a b -> mcaError <= a / |F| at b >= ell * (floor(delta * n) + 1) + 1 without n < |F|."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #3163 (pr-3163-50b8fef04c8a-55b0c22788f1, FrsOrd.result)",
+      "relationship": "Imported directly as a verified dependency: supplies the sharp FRS subspace-design theorem for arbitrary nonzero omega with distinct powers on Iio k, while explicitly leaving the 1 - rho - 2/t FRS curve MCA route open."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PRs #2313 (gg25-subspace-design-curve-mca), #2312 (lxyyz26-frs-curve-mca), and #2154 (lxyyz26-um-curve-mca)",
+      "relationship": "Prove degree-ell curve MCA bounds with full-length ell * n * t alignment and cubic budgets 4 * ell^2 * t^3 (#2313) or 3 * ell^2 * t^3 (#2312, #2154), with #2312 requiring orderOf omega = |F| - 1. Our bound strictly improves all three at every ell >= 1, t >= 2."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR #3729 (subspace-design-mca-floor-exact-frontier)",
+      "relationship": "Treats only ell = 1 affine lines for general subspace-design codes under n < |F| with budget ceil((8 * t^3 + 6 * t) / 3). We generalize to all ell >= 1, remove n < |F|, cover arbitrary-order FRS and UM at 1 - rho - 2/t, and strictly improve even the ell = 1 budget."
+    }
+  ],
+  "research_direction": "Summit T5: every-field degree-ell curve mutual correlated agreement floor-and-budget frontier for subspace-design, FRS, and UM codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3709",
+        "title": "LXYYZ26 Theorem 4.9 curve MCA over every finite field without n < |F|",
+        "authors": [
+          "MuncleUscles/pq-theory contributors"
+        ],
+        "relationship": "Credited dependency supplying the every-field conversion from IsCurveDecodable at b = ell * (floor(delta * n) + 1) + 1 to mcaError <= a / |F|.",
+        "priority_evidence": "Credited record pr-3709-e7438a155402-e4be6f1b6890 on MuncleUscles/pq-theory research branch."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3163",
+        "title": "FRS and UM sharp subspace-design order and characteristic frontier",
+        "authors": [
+          "MuncleUscles/pq-theory contributors"
+        ],
+        "relationship": "Credited dependency supplying the sharp FRS subspace-design theorem under distinct powers of omega without requiring a primitive field generator.",
+        "priority_evidence": "Credited record pr-3163-50b8fef04c8a-55b0c22788f1 on MuncleUscles/pq-theory research branch."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/2133",
+        "title": "How to Fold Linear Error-Correcting Codes with Optimal Proximity Gaps",
+        "authors": [
+          "Zhe Li",
+          "Chaoping Xing",
+          "Yizhou Yao",
+          "Chen Yuan",
+          "Ruiqi Zhu"
+        ],
+        "relationship": "Motivates combining Theorem 4.9's floor-alignment threshold with FRS and UM degree-ell curve decodability.",
+        "priority_evidence": "Public preprint on IACR ePrint Archive (ePrint 2026/2133)."
+      }
+    ],
+    "discovery_basis": "Inspected credited records #2154, #2312, #2313, #3163, #3709, and #3729 on origin/research and all open PRs; identified that modularly composing pr-3709 and pr-3163 with integer-rank-tightened degree-ell curve pinning removes n < |F| and primitive-generator requirements while cutting both alignment and cubic pinning terms across general subspace-design, FRS, and UM codes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-subspace-design-frs-um-curve-floor-mca-every-field.json",
+    "reproduce": "Run pnp check research/submissions/t5-subspace-design-frs-um-curve-floor-mca-every-field.json under Policy v7 (Lean 4.36.0, ArkLib@08dd9464). Verified locally via Policy v7 modular stage compilation, ExportBaseline.lean + audit_driver.py (noSelfDefsInStatement, baselineOnlyStatement, proof_body_uses = ['pr-3709-e7438a155402-e4be6f1b6890', 'pr-3163-50b8fef04c8a-55b0c22788f1'], axioms [Classical.choice, Quot.sound, propext]), and all six independent proof kernels."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3709-e7438a155402-e4be6f1b6890",
+      "use": "Applies (_root_.B_54ce21a5...CurveMCAAnyField.result C delta hdelta_lt A_tot).1 at b = ell * (floor(delta * n) + 1) + 1 inside mcaError_curve_floor_of_weak_and_list to convert boosted IsCurveDecodable into mcaError <= A_tot / |F| without assuming n < |F|.",
+      "importance": "Essential for dropping the n < |F| field-size restriction across general subspace-design, folded Reed-Solomon, and univariate multiplicity codes while using the floor-alignment threshold ell * (floor(delta * n) + 1) + 1."
+    },
+    {
+      "id": "pr-3163-50b8fef04c8a-55b0c22788f1",
+      "use": "Applies _root_.B_86a15f37...FrsOrd.result.2.2.1 with pow_injOn_Iio_orderOf in Part (2) to obtain the sharp subspace-design property for frsCode domain k s omega whenever omega != 0 and k <= orderOf omega.",
+      "importance": "Essential for relaxing the folded Reed-Solomon folding-factor hypothesis in Part (2) from primitive field generator orderOf omega = |F| - 1 to arbitrary nonzero omega of multiplicative order at least k."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-3.1-pro",
+      "harness": "antigravity"
+    },
+    "contributions": "Derived the integer-rank and strict-seed retention threshold aPin(ell, t), proved its two-sided optimality iff and strict domination over 3 * ell^2 * t^3 and ceil((8 * t^3 + 6 * t) / 3), proved the degree-ell sharp subspace-design profile bound under 4 * ell * t^2 < s, and formalized the modular every-field floor-alignment curve MCA proof composing pr-3709 and pr-3163."
+  },
+  "limitations": "Upper bounds mutual correlated agreement for univariatePowersGenerator F ell (ell >= 1); in Part (1) for arbitrary profile functions tau, C != bot is assumed so IsSubspaceDesign.profile_nonneg guarantees tau((ell + 1) * t) >= 0 and delta < 1 (Parts (2) and (3) for frsCode and umCode hold for all k >= 0 including k = 0). Exact optimality of aPin(ell, t) in Part (4) is proved with respect to the terminal pinning potential inequality at worst-case span rank (ell + 1) * t - 1, not claimed as a lower bound on mcaError itself."
+}
