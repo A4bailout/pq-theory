@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the loss l(k-1)/|S| of VCVio's coordinate-wise extractor (FMN24 Lemma 2.31) is optimal, with the exact two-coordinate value (formal)",
+  "claim": "Theorem CssSharp.result (imports VCVio.CryptoFoundations.CoordinateFork.Extraction at the pinned VCVio 27feb655; no dependencies). Upstream sub_div_le_prEvent_extracted_coordExtract (CoordinateFork/Extraction.lean, lines 119-132; Lemma 2.31 of Fenzi, Moghaddas and Nguyen, FMN24) bounds the success of the coordinate-wise extractor coordExtract by acceptRatio - l(k-1)/|S| for every l-coordinate-wise k-special-sound extractor. We prove this loss is optimal, and give its exact value for two coordinates. With n = |S| and F(k,n) = max over t <= n of (k-1+min(t,k-1))(n-t):\n1. For every Sigma protocol with two challenge coordinates over any nonempty finite alphabet, every k, every such extractor, first message and prover table law: acceptRatio - F(k,n)/n^2 <= Pr[coordExtract returns a valid witness].\n2. This is attained for every n >= 1 and k <= n+1 (alphabet Fin n): a protocol for a statement with no witness that is still coordinate-wise k-special sound accepts with ratio exactly F(k,n)/n^2, and the extractor never succeeds. For every l, the verifier accepting exactly the challenges with exactly one coordinate below k-1 is k-special sound in the same way and accepts with ratio l(k-1)(n-k+1)^(l-1)/n^l.\n3. Hence for every l, k and c < l(k-1) some n gives such a protocol violating the pinned bound with c in place of l(k-1): the constant l(k-1) is optimal.\n4. F(k,n) = 2(k-1)(n-k+1) once n >= 3k-4: the exact loss is upstream's 2(k-1)/n times (n-k+1)/n.\n\nSummit T5 proximity soundness: the knowledge error of the multi-round special-soundness extractor behind proximity proofs.",
+  "novelty": "New in this bundle:\n1. The exact loss of the pinned Lemma 2.31 for two coordinates and every k <= |S|+1 (upper bound and matching protocols), by counting the accepted challenges on sparse rows and columns.\n2. Lower bounds for every l: special-sound protocols with no witness whose acceptance makes l(k-1) the optimal constant of the pinned bound.\n3. The link used for both: with one response value and an empty relation, a verifier is coordinate-wise k-special sound whenever no accepted challenge has k accepted values on every coordinate line (upstream's goodSet is empty).\n\nReused: the pinned extraction chain (coordExtract succeeds whenever the fork does) and the averaging step of le_lintegral_card_goodSet, copied with our pointwise count. Closed, unjudged #3404 (another account) proved the case k = 2, l = 2 at the table level; every k >= 3, the constant for l >= 3 and special-sound protocols attaining the bound are new here.",
+  "limitations": "The exact loss is proved for two coordinates only; for l >= 3 only the leading constant l(k-1) is proved optimal (the exact value differs from l(k-1)(n-k+1)^(l-1) at small n by a brute-force search, not in Lean). The extremal protocols are toy ones built for the bound (empty relation, one response value, a fixed response table), as lower bounds for knowledge error are. The statement is upstream's table model of the prover at a fixed first message; the operational extractor coordExtractOp and averaging over first messages are not restated. Upstream's affine form acceptRatio <= kappa + (1-kappa) p, which charges the loss only against failed challenges, is a different refinement, incomparable with clause 1, and is not treated here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/CoordinateFork/Extraction.lean#L119-L132",
+      "relationship": "Upstream sub_div_le_prEvent_extracted_coordExtract at the pinned VCVio 27feb655: the bound whose loss is shown optimal here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/CoordinateFork.lean#L86-L175",
+      "relationship": "Upstream acceptSet, goodSet, acceptRatio, forkSuccOf and averaging, used or copied."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/ToMathlib/Combinatorics/CoordinateWise.lean#L990-L1191",
+      "relationship": "Upstream counting: the union bound behind the pinned loss, and the affine form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3404",
+      "relationship": "Closed, unjudged PR #3404 (another account): |acceptSet| <= |goodSet 2| + 2(N-1), the case k = 2 of clause 1, with tightness only for the fork (table level), not for a special-sound protocol."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4204",
+      "relationship": "Credited PR #4204 (another account): coordinate-wise challenge trees exist iff k <= |S|; no loss bound."
+    },
+    {
+      "reference": "Fenzi, Moghaddas and Nguyen, 'Lattice-Based Polynomial Commitments: Towards Asymptotic and Concrete Efficiency', ePrint 2023/846, Lemma 2.31 and Lemma 7.1",
+      "relationship": "The extractor upstream formalizes; cited from upstream's references, not re-read."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: statement, constructions, proof and Lean formalization."
+  },
+  "research_direction": "Summit T5 proximity soundness: exact knowledge error of the coordinate-wise special-soundness extractor (FMN24 Lemma 2.31)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-28 searched the 1,082 credited pq-theory records and their sources, and PRs of every state, for coordExtract, goodSet, forkSuccOf, acceptRatio, Lemma 2.31, FMN24 and coordinate-wise: only #3404 (k = 2, closed) and #4204 (tree existence). The exact two-coordinate value was checked by brute force over all tables for n <= 5 before the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-coordinate-wise-extraction-loss-optimal.json",
+    "reproduce": "pnp check research/submissions/t5-coordinate-wise-extraction-loss-optimal.json --lean"
+  }
+}
