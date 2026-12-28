@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: MCA error stabilizes at two interleaved rows and every strict increase reaches one",
+  "claim": "Contribution.result concerns the worst-case mutual correlated agreement (MCA) error. Let F be a finite field of size q, C a Code.ModuleCode of finite length n over an F-module alphabet, and delta any real radius. Let G be any CoreDefinitions.Generator with a SampleableType seed space and a finite set of at least two coefficient positions. Let e be CoreDefinitions.mcaError for C and E the same error for its row-wise interleaving on any row type with at least two elements, possibly infinite. Both errors use G and delta. Define J as follows: there exist two fixed two-row inputs such that CoreDefinitions.IsMCA holds for every coefficient pair in F^2, including zero. That is, on some set of at least n(1-delta) coordinates, the combination agrees with an interleaved codeword but at least one input agrees with no interleaved codeword on that set. The set may depend on the pair of coefficients. Then (1) E equals the error at exactly two rows, (2) J implies E = 1, (3) not J implies E = e, and (4) q E <= (q+1) e.",
+  "novelty": "The optimized error stops changing after two rows, even when no two-row linear map preserves all events of the given family. For e < 1, strict increase is equivalent to J, a condition on the code and radius alone. In particular e < q/(q+1) forces equality. The cited two-row examples therefore attain the upper factor (q+1)/q at every width of at least two for q other than 2 and 4, resolving the ratio question left open by Jo26Gap in those fields.\n\nKeep a failing row for each coordinate set and input that fails there. This reduces even infinite width to a finite array. For each sufficiently large set, consider the subspace of row functionals making every input fit. A functional outside all the proper such subspaces preserves every bad seed on the same witness set. If they cover, use the cover and transpose idea of InterleaveEveryEll. Choose m in the fewest covering members and l outside one member through m. Each l + t m loses that member, so it must gain one missing m. Transposing the two mixtures makes a pair bad at every coefficient vector, but with as many rows as the original input count.\n\nThe key step is to reduce those rows to two without assuming transfer to C. One functional preserves the q failures chosen for (1,t), another preserves the failure for (0,1). Both preserve every generated fit. Scaling covers all vectors, including zero. Put this pair in two coefficient positions and set the rest to zero. Every seed is now bad. Applying the dichotomy at both widths leaves only the two-row case of the ArkLib bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean#L249-L307",
+      "relationship": "ArkLib proves the Jo26 Theorem 4.2 factor (q^s-1)/(q^(s-1)(q-1)) for positive finite width s. We use it only at s = 2 after proving stabilization. The reverse comparison at lines 179-197 supplies the lower bound e <= E."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode/Projection.lean#L45-L158",
+      "relationship": "Defines goodRowFunctionals and proves that one functional can preserve up to q listed projection failures. We split the q+1 directions of the transposed pair into two groups to which this lemma applies."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/b161d5f9fc1e5d27fe5582997cbf72d22796ff78/research/submissions/t5-jo26-interleaving-mca-quantitative-gap-three-rows.json#L5-L9",
+      "relationship": "Jo26Gap improves the finite-width factor at three or more rows but leaves the optimal ratio open. At q = 3 and s = 3 its bound is 10/7. Stabilization gives 4/3, attained by the existing ternary example."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a4345fc14764bbf06daf69b42b1919fa57165511/research/submissions/jo26-factor-never-attained-s3.json#L5-L6",
+      "relationship": "Jo26Attain rules out positive-error equality in the original bound above two rows. We identify the error at every such width, not just strictness in that bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5148d268543702a9deae5f96a0eafaa4d278cd2d/research/submissions/mca-row-threshold.json#L5-L6",
+      "relationship": "The sharp threshold there concerns one linear compression of a given family. In the saturation case here a new family can attain error one even if that kind of compression fails."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2ec1c158a56b911347ae7d34f18a632f716c129e/research/submissions/interleaving-mca-strict-gain-module-code.json#L5-L6",
+      "relationship": "For odd q the tangent-plane construction has base error q/(q+1) and two-row error one. This supplies odd-field sharpness examples, not a premise of the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/3d2164ebc60948ce0a293deb4873ef5eaeb1ad1b/research/submissions/rs-interleaving-mca-even-char-strict-gain.json#L5-L6",
+      "relationship": "The swapped-tangent construction adds even fields of size at least eight to the two-row examples. Stabilization carries the same errors to all larger widths without changing the generator."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/TensorGenerator.lean#L69-L156",
+      "relationship": "The tensor theorem needs an inner generator bound on an interleaved code. When both arities are at least two and the base bound is below q/(q+1) at each required radius, it transfers unchanged to that premise."
+    }
+  ],
+  "research_direction": "Summit T5: mutual correlated agreement under row-wise interleaving of module codes over finite fields.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/a42c714a43c5159ca82fbb953eda1466da87cda5/research/submissions/interleaving-mca-equality-every-ell-f2-f4.json#L5-L7",
+        "title": "T5: interleaving preserves mcaError for every number of generator coefficients over F2 and F4, by a reduction to two coefficients over every finite field",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Credit for the cover and transpose argument producing two inputs. Its general reduction assumes two-input transfer to the base code at every finite nonempty width. Here a minimum incidence argument and a split of the projective directions give a two-row test without that hypothesis.",
+        "priority_evidence": "The merged InterleaveEveryEll record states Theorem R and describes the earlier proof by maximizing the intersection of covering members."
+      }
+    ],
+    "discovery_basis": "The new result is the unconditional two-row classification over all finite fields. The proof is standalone over ArkLib and uses no declarations from earlier submissions. The novelty comparison is limited to the pinned library and the cited work, not a claim of exhaustive literature priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-mca-two-row-stabilization-and-saturation.json",
+    "reproduce": "Check Contribution.result with Lean 4.36.0 and the Policy v7 verifier for pq-theory using the declared ArkLib import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the two-row compression, saturation criterion, arbitrary-width equality and resulting bound with AI assistance. The covering and transposition idea is credited above."
+  },
+  "limitations": "The theorem compares suprema over input families, not the errors of individual families. The seed is uniform on a finite nonempty space, with no bound relative to the field size. The coefficient count is finite and both it and the row count must be at least two. When e = 1 the two outcomes coincide. The theorem proves the upper bound, not the example constructions or sharpness at q = 2 or q = 4. It does not settle the general Reed-Solomon proximity gap."
+}
