@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Same-root Merkle paths have a unique lossless batch exactly when distinct queries match the batch cost",
+  "claim": "Fix any binary tree shape, selector m, pruning shape b : BatchProof Unit m, label type Y, position-dependent node hash f and root z. Let F relate a leaf index to a value and an authentication path of the required depth. An index is selected exactly when F contains an opening there. Every opening in F must recompute z. Let S be the finite set of all and only the queries in openingQueries id f for those openings. A query records the internal tree position and the ordered pair of child labels. Then (1) b.queryCount <= S.card. (2) Equality holds if and only if the map sending each query to its position and hash output is injective on S. (3) Equality holds if and only if there is exactly one pair of SelectedValues Y m and BatchProof Y m whose addressed batch root is z and whose expansion is exactly F. At each selected index, a value and path belong to F precisely when they equal selectedValueAt and batchToSingleProofAddressed for that pair.",
+  "novelty": "Expansion starts with a batch. The converse here starts with individually accepted paths, possibly several at the same leaf, and determines when a single batch represents the whole relation. Projecting the log to positions gives exactly the ancestors of selected leaves. Their number is the structural batch cost. For reconstruction, one covered path fixes the two child roots at a fork. Agreement at a fixed position and output forces every other covered path through that fork to use the same ordered pair. The proof descends into selected children and stores only the root of each skipped subtree. Coverage gives both directions of exact recovery, and the two upstream disagreement lemmas give uniqueness. Conversely, all expansions of any one batch use a fixed input pair per visited position, forcing equality. This links the local consistency test to the verifier cost used in Merkle multi-extractability. The input shape supplies no labels. Earlier cross-track work already equated structural batch cost with the number of selected-leaf ancestors, which appears here only inside a private helper to anchor the lower bound and reconstruction equivalences.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/Defs.lean#L33-L49",
+      "relationship": "Describes canonical path pruning and explicitly leaves compression and its equivalence with expansion open in this file. The theorem gives an exact criterion for addressed paths, not a new encoding."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Inductive/Batch/Disagreement.lean#L45-L305",
+      "relationship": "Supplies the addressed expander, root preservation and witnesses for unequal selected values or proofs. These compare or expand existing batches. They do not assemble a batch from a relation of openings."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/Query.lean#L34-L66",
+      "relationship": "Defines NodeQuery, its evaluation and the query list for one opening. Here the address map is the identity and the finite set collects distinct queries across the whole family."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Game.lean#L39-L54",
+      "relationship": "OpeningClaim.queryCount charges BatchProof.queryCount for a pruned opening. Its recursion in Inductive/Batch/QueryBound.lean, lines 35-41 relative to the same MerkleTree directory, counts visited internal nodes. This is the cost compared with the path log."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2e8e0bd15a64b47fa51d2ab5f0e78c0b0baaba5a/research/submissions/t1-merkle-two-opening-collision-realizable-exact-frontier.json#L5-L6",
+      "relationship": "Gives a collision or a consistent partial tree for two unaddressed openings. Here the target is one unique pruned proof and its values for an arbitrary relation, with an exact query criterion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1e695df1f8ecfbc2f7d224b236c2236e2659ff86/research/submissions/t1-addressed-extraction-address-local-determinism.json#L5-L6",
+      "relationship": "Uses agreement at a fixed address and response to recover a single chain from a log. Here that condition is necessary and sufficient on the exact query set for simultaneous lossless batching."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/eff066f7711abf60e190ef96484a5eac11f7a392/research/submissions/merkle-batch-verifier-work-exact.json#L5-L6",
+      "relationship": "Proves BatchProof.queryCount equals the number of ancestors of selected leaves and counts proof digests. Our private helper uses that same ancestor count, whereas our theorem establishes the query lower bound, the local injectivity equivalence, and unique lossless batch reconstruction from arbitrary openings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/0a0af20d68cd8e56be9178c0afd4816ee7bc23bb/research/submissions/t1-merkle-batch-verifier-cache-replay-exact-frontier.json#L5-L6",
+      "relationship": "Characterizes cache replay for a supplied batch opening. The present question is whether the individual openings admit a common batch in the first place."
+    }
+  ],
+  "research_direction": "Summit T1: deterministic binding of multiple addressed Merkle openings and exact batch verifier costs in multi-extractability.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original proof over the pinned VCVio definitions. The proposed equivalence concerns exact recovery of an opening relation, not the known idea of pruning shared paths. The novelty comparison is limited to the cited VCVio development and related pq-theory results, with no claim of priority for Merkle multiproofs in general."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-addressed-merkle-lossless-batch-compression-exact.json",
+    "reproduce": "Run pnp check research/submissions/t1-addressed-merkle-lossless-batch-compression-exact.json --lean under pq-theory Policy v7 with Lean 4.36.0 to verify Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact query bound and lossless reconstruction criterion in Lean with AI assistance, using the existing VCVio batch and path APIs."
+  },
+  "limitations": "The Unit proof fixes a nonempty pruning shape, not any label or opening. The finite log must be exact. Counts distinguish tree positions and ignore repeated calls, so they are not counts after merging addresses or measures of proof length in bytes. No honest tree or globally injective hash is assumed. This deterministic equivalence does not bound the probability of extraction failure or prove quantum security."
+}
