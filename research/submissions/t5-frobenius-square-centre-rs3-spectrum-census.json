@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Frobenius-square centre (f x)^2 vs RS(r^2,3), r=2m+1>=7: exact spectrum {<=4,r-1,r,r+1,2r-1} and list census",
+  "claim": "For a finite field K with a nontrivial involutive automorphism f (f additive, multiplicative, f(f x)=x, f theta != theta for some theta), 2 != 0 in K, whose fixed subtype {x | f x = x} has r = 2m+1 >= 7 elements, let A(a,b,c) be the number of x in K with (f x)^2 = a + b*x + c*x^2 (agreement of the Frobenius-square centre x |-> (f x)^2 = x^(2r) over GF(r^2) with the quadratic decoder a+b*x+c*x^2), and L(k) the number of triples (a,b,c) with A(a,b,c)=k. The verified statement proves: |K| = r^2; every agreement level satisfies A <= 4 or A in {r-1, r, r+1, 2r-1} (the gap 5..r-2 is empty and nothing exceeds 2r-1, although 2r-1 is far above the Johnson agreement threshold r for length r^2, dimension 3); the top level A = 2r-1 forces a = b = 0 and c = u^2 for a norm-one u (u * f u = 1); and the exact list sizes at the four large levels are L(2r-1) = m+1, L(r-1) = (m+1)(r-1), L(r) = (r+1)(r-1), L(r+1) = (m+1)(r-1).",
+  "novelty": "Exact agreement spectrum and complete large-level list census for the Frobenius-square centre (f x)^2 against dimension-three Reed-Solomon decoders over the quadratic extension GF(r^2), r odd >= 7, in involution-abstract form. This centre is not the Frobenius centre x^p (spectrum {0,1,p} against lines / RS(k) with top level p) and not a norm centre x^(r+1) or x^(r^2+r+1): squaring after Frobenius creates the two extra near-top levels r-1 and r+1 flanking r, plus a top level 2r-1 attained by only m+1 decoders, with a proved empty gap 5..r-2. The proof is not factorial moments and not interleaving: conjugating the agreement equation gives sigma x = alpha x^2 + beta x + gamma, so for b != 0 and N(c) != 1 a quartic bound caps agreement at 4, while N(c) = 1 forces the decoder to be a square (gamma + beta x)^2 with N(beta)=1 and sigma gamma = -gamma/beta (level exactly r, sign of beta pinned by that condition, giving (r+1)(r-1) decoders); the degenerate b = 0, N(c)=1, sigma a = -a sigma c family splits by whether c is a square in the norm-one group (levels r-1 vs r+1, (m+1)(r-1) each); norm-one squares and nonsquares are counted by the two-to-one squaring map on the norm-one group of order r+1. No open or credited pq-theory submission states this centre, spectrum, or census.",
+  "prior_art": [
+    {
+      "reference": "Frobenius centre x^p exact spectrum {0,1,p} vs RS(q,2), and Frobenius centre x^p vs RS(p^2,k) cliff (merged research submissions frobenius-centre-spectrum, frobenius-centre-rs-dimension-k-cliff)",
+      "relationship": "Centre x^p against lines / degree<k decoders, top agreement p, no levels above p. Here the centre is (f x)^2 = x^(2r) against quadratics over GF(r^2): top level 2r-1, extra levels r-1, r, r+1 with exact list sizes, empty gap 5..r-2."
+    },
+    {
+      "reference": "Norm centre x^(r+1) vs RS(r^2,2) and cubic norm centre x^(r^2+r+1) vs RS(r^3,2) exact spectra (merged research submissions norm-centre-rs2-spectrum, cubic-norm-centre-rs3-spectrum)",
+      "relationship": "Norm monomials against dimension-two codes, single large level. Here dimension three, centre (f x)^2, four large levels r-1, r, r+1, 2r-1 each with exact census, and a top-level classification a=b=0, c a norm-one square."
+    },
+    {
+      "reference": "Interleaved inverse-pair and inverse-fifth joint spectra vs RS(q,3)^2, characteristic 2 (credited PRs #3943, #4066)",
+      "relationship": "Own credited work: rational centres, interleaving, factorial moments, characteristic 2, agreement at most 4. This is a single Frobenius-square centre in odd characteristic, agreement up to 2r-1, proved by conjugation to a sigma-affine/quartic dichotomy plus norm-one group counting, no moments."
+    },
+    {
+      "reference": "One-point Hermitian code C_{r+1} weight census (PR #4294, rejected as off-ladder)",
+      "relationship": "That was an AG-code weight census, not a centre-versus-RS proximity statement. This submission is squarely a T5 centre spectrum/list census against RS(r^2,3); only the involution trace/norm toolkit is shared."
+    }
+  ],
+  "research_direction": "T5: exact agreement spectra and list sizes for centres against Reed-Solomon codes (proximity gaps / correlated agreement)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched merged research submissions and open PRs on MuncleUscles/pq-theory for Frobenius-square / (f x)^2 centre against RS dimension 3; closest are frobenius-centre x^p spectra and norm-centre spectra, neither states levels {r-1,r,r+1,2r-1} or this census. Spectrum and census derived by conjugating the agreement equation and counting norm-one squares/nonsquares; brute-force verified over GF(49) (r=7: levels 0:44088, 1:39837, 2:25752, 3:5904, 4:1968, 6:24, 7:48, 8:24, 13:4) and GF(81) (r=9: 8:40, 9:80, 10:40, 17:5, nothing in 5..7 or above 17) before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frobenius-square-centre-rs3-spectrum-census.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-frobenius-square-centre-rs3-spectrum-census.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x258C5D5a7C0Cc4d8bF1cBdD43749360edE154049",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Derived the exact spectrum {<=4, r-1, r, r+1, 2r-1} and large-level list census for the Frobenius-square centre (f x)^2 vs RS(r^2,3), r=2m+1>=7, in involution-abstract form (conjugation dichotomy: quartic bound vs decoder-square form; degenerate b=0 split by norm-one squareness; sign of beta pinned at level r), formalized in Lean with Mathlib only (axioms propext/Classical.choice/Quot.sound, statement pp.all about 12.1KB), brute-force verified over GF(49) and GF(81)."
+  },
+  "limitations": "Dimension 3 only (quadratic decoders), odd r >= 7 only (r = 2m+1, m >= 3, 2 != 0); small levels 0..4 are bounded but not individually censused, and no claim is made for r <= 5, even r, characteristic 2, higher-degree decoders, or other centres. The involution is assumed nontrivial; r is the fixed-subtype cardinality, so K = GF(r^2) is a conclusion, not a hypothesis."
+}
