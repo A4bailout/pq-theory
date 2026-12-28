@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 weighted-agreement MCA threshold strictness sharp: at alpha=1 probability equals mcaError = 1/|F| yet no weighted common agreement",
+  "claim": "Over pinned ArkLib@08dd9464 ProximityGap.WeightedAgreement.exists_weighted_agreement_of_prob_gt_mcaError (BCIKS20 weighted correlated agreement: if Pr{let x <- uniform S}[agree_set mu (fun i => sum_j G x j . U j i) carrier >= alpha] > mcaError G C (1-alpha) for a carrier inside C, then some T and codewords V j in C have alpha <= mu_set mu T and U j i = V j i on T), the strict inequality is best possible. For every finite field F, every length n >= 1, and every coordinate weighting mu with mu i = 1 for all i, taking the affine-line generator, the zero code, the constant-one stack U, carrier {0} and alpha = 1: the weighted-agreement event probability is exactly 1/|F|, mcaError at radius 1-alpha = 0 is exactly 1/|F| (the unique MCA-bad seed of the constant-one stack is x = -1, and every stack has at most one bad seed), so the probability is not strictly greater than mcaError, and the weighted common-agreement conclusion fails outright: no T and zero-code V satisfy 1 <= mu_set mu T with U agreeing with V on T. Hence > in the pinned theorem cannot be relaxed to >= in general.",
+  "novelty": "Pinned ArkLib proves the weighted-agreement implication only under a strict probability threshold and never examines the endpoint. This settles the endpoint exactly and uniformly: for all finite fields, all lengths n >= 1 and all constant-one weightings, both sides of the threshold equal 1/|F| while the conclusion is false, with the exact bad-seed characterization x = -1 for the extremal stack. It is a sharpness/equality-frontier result for a named BCIKS20 correlated-agreement theorem on the T5 ladder, not a counting-bound attainment.",
+  "prior_art": [
+    {
+      "reference": "ArkLib ProximityGap.WeightedAgreement.exists_weighted_agreement_of_prob_gt_mcaError (pinned 08dd9464, BCIKS20/WeightedAgreement/Exact.lean)",
+      "relationship": "The pinned strict-threshold theorem whose endpoint this settles; it gives no equality case."
+    },
+    {
+      "reference": "ArkLib ProximityGap.WeightedAgreement agree/agree_set/mu_set (pinned 08dd9464, ProximityGap/Basic.lean)",
+      "relationship": "Definitions of weighted agreement used verbatim in the statement."
+    },
+    {
+      "reference": "pq-theory PR #2644 (closed unmerged): weighted correlated agreement spectrum",
+      "relationship": "Different statement (weightedCorrelatedAgreement value spectrum); no threshold endpoint, not credited."
+    },
+    {
+      "reference": "pq-theory PR #4153 (closed, verification failed): t5-weighted-agreement-threshold-sharp",
+      "relationship": "Same endpoint statement by same contributor; v1 failed isolated verification on a cast-of-sum rewrite pattern mismatch, this v2 changes only the proof shape (rational sum cast once) and resubmits under a new slug."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps: BCIKS20 weighted correlated agreement MCA threshold endpoint sharpness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-27: 1022 pq-theory research slugs scanned, no weighted-agreement threshold slug (nearest rs-weighted-mca-repetition-spectrum, rs-johnson-mutual-weighted-correlated-agreement); GitHub PR search exists_weighted_agreement zero hits and code search in pq-theory zero hits, so no credited card or brick carries this endpoint; weighted+agreement+mcaError returned three closed-unmerged unrelated PRs and agree_set+mu_set one closed-unmerged spectrum PR #2644. Target chosen as a sharpness/equality frontier on a pinned T5 lemma, a different family from curve-mismatch counting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-weighted-agreement-threshold-sharp-v2.json",
+    "reproduce": "Bundle imports ArkLib.Data.CodingTheory.ProximityGap.BCIKS20.WeightedAgreement.Exact, ArkLib.Data.CodingTheory.ProximityGenerator.AffineGenerator and Mathlib.Tactic at ArkLib@08dd9464 / Mathlib fc4f59e5, Lean 4.36.0; theorem Contribution.result. v2 fixes the v1 isolated-verifier failure: pinned agree/mu_set are cast-of-sum (real cast of a rational weighted sum), so the weighted sum is computed in ℚ first and cast once, and empty-sum simplifications include Rat.cast_zero. Mirror-verified with cast-of-sum pinned definitions as stubs, lean --trust=0 -DmaxHeartbeats=20000 exit 0; triviality probe 0/5 statement parts closable by fixed tactics; no bare simp in source."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8904c297421c32d38B3035061a5aC55d69a866ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection, triple dedupe, endpoint counterexample design (zero code, constant-one weights/stack, alpha=1), exact mcaError computation via bad-seed uniqueness, weighted-agreement event computation, Lean formalization and mirror verification."
+  },
+  "limitations": "The extremal example uses the zero code, constant-one weights and alpha = 1; it settles the strictness of the threshold as stated for arbitrary generators/codes/carriers but does not address endpoints for nontrivial codes, nonconstant weights, or alpha < 1, nor any quantitative stability near the threshold."
+}
