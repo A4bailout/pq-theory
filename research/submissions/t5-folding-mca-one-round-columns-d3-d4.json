@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact one-round ArkLib foldingMcaError on the columns n = d + 3 and n = d + 4 at every threshold, saturation 1 for A ≤ d + 1 (formal)",
+  "claim": "Selected theorem FoldOneCols.result (Lean 4.36.0, pinned ArkLib@08dd9464 with its Mathlib fc4f59e5, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only the pinned ReedSolomon.foldingMcaError domain r d A (argument order r d A) at r = 1: two received words (f0, f1), uniform challenges (θ, α, β) ∈ F³, candidates of degree ≤ d + 1 agreeing with f1 + (α + βx)(f0 + θ f1) on A + 1 points, witnesses of degree ≤ d losing at most one point. For every finite field F (q = |F|, written in ℝ), every finite domain ι ↪ F (n = |ι|) and every d:\n(1) Saturation: if n ≥ d + 3, then foldingMcaError domain 1 d A = 1 for every A ≤ d + 1.\n(2) Column n = d + 3: foldingMcaError domain 1 d (d + 2) = (2q − 1)/q², and the error is 0 for A ≥ d + 3.\n(3) Column n = d + 4: foldingMcaError domain 1 d (d + 2) = ((2q − 1)q + (d + 3)((q − 1)² + 1))/q³, foldingMcaError domain 1 d (d + 3) = (2q − 1)/q², and the error is 0 for A ≥ d + 4.\nWith (1), parts (2) and (3) give the value at every threshold A on both columns, for every domain, field and d; no value depends on the domain.\nWitnesses: (x^(d+1), 0) makes every challenge exceptional for A ≤ d + 1; (0, x^(d+1)) gives the rows A = n − 1 (exceptional iff θβ = 0); for n = d + 4, A = d + 2 the pair (e_z, x^(d+1)·(1 − e_z)) with a domain point z ≠ 0 attains the bound: the 2q² − q triples with θβ = 0, plus (n − 1)((q − 1)² + 1) further triples, injected from (θ, u, i) with θ ≠ 0, i ≠ z and (1 − θ z^(d+1)) u ≠ z^(d+1).\nUpper bounds: for A ≥ d + 2 a challenge is exceptional iff the folded word fits degree d + 1 on some S with |S| ≥ A + 1 while (f0, f1) have no joint degree-d fit on S minus at most one point. If more than q pairs (α, β) put the folded word into a subspace, then f1, h = f0 + θ f1 and x·h lie in it (θ is heavy); at most one θ is heavy. This gives 2q² − q for A = n − 1. For n = d + 4, A = d + 2, ψ = top Lagrange coefficient on the domain: w fits degree d + 1 on D iff ψ(w) = ψ(xw) = 0, and on D \\ {i} iff ψ(xw) = x_i ψ(w). The per-θ determinant ψ(h)ψ(x²h) − ψ(xh)² is a quadratic in θ. If it is not identically zero, at most two θ are degenerate, the heavy θ among them, and every other θ contributes at most 1 + |B|(q − 1) with |B| ≤ n. If it vanishes identically, two polynomial identities make the three coordinate vectors pairwise parallel, and every non-heavy θ contributes at most q.",
+  "novelty": "New idea in one sentence: at one round and A ≥ d + 2 the exceptional event is \"the folded word fits degree d + 1 on S but (f0, f1) have no joint degree-d fit on S minus one point\", and on n = d + 4 points the two top Lagrange coefficients ψ(w), ψ(xw) turn every θ-slice into a union of the n lines ψ(xw) = x_i ψ(w), whose 2×2 determinant is a quadratic in θ, so at most two θ are degenerate (one of them the unique heavy θ) and the count closes exactly. The credited records settle r = 1 only up to n = d + 2 (#3950, through #3361) and on the strip n ≤ d + r (#3304, #3914); #3284 through the #3950 identity reaches only the corner n = d + 4, A = d + 3 of these columns. This record settles the next two columns n = d + 3 and n = d + 4 at every threshold, including the new cells n = d + 3, A = d + 2 and n = d + 4, A = d + 2, and proves saturation 1 for A ≤ d + 1 on every domain with n ≥ d + 3.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2215 (research/submissions/arklib-folding-mca-error-frontier-exact.json, credited)",
+      "relationship": "Frontier for the same pinned foldingMcaError: vanishing for n < A + r (here the zero rows A ≥ n), antitone in A, and a positive lower bound in the CWYZ26 regime. Here exact values replace that lower bound on both columns."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3304 (research/submissions/arklib-folding-mca-error-strip-exact.json, credited)",
+      "relationship": "Exact value 1 − (1 − 1/q)^r for n ≤ d and the lower bound on the strip. It records the column n = d + r + 1 with A > d as open. This record works at r = 1 on the two columns after that one."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914 (research/submissions/arklib-folding-mca-error-exact-whole-strip.json, credited)",
+      "relationship": "Exact value on the whole strip n ≤ d + r. At r = 1 that is n ≤ d + 1; the columns n = d + 3 and n = d + 4 are outside it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3361 (research/submissions/t5-equal-degree-mca-error-strip-exact.json, credited)",
+      "relationship": "Single-round equal-degree errors in the regime n < d + s and at the boundary n = d + 1, s = 1. #3950 uses them for the column n = d + 2. They are not used here: our columns correspond to n = d′ + 2 and n = d′ + 3 with d′ = d + 1, outside its regimes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3950 (research/submissions/t5-folding-one-round-equal-degree-bridge-column-exact.json, credited)",
+      "relationship": "Identity foldingMcaError domain 1 d A = equalDegreeMcaError domain (d + 1) (A + 1) 1 and the exact column n = d + 2. This record continues to the columns n = d + 3 and n = d + 4. The r = 1 unfolding of foldWords and foldPolynomials (both by rfl) follows its pattern. It is not a dependency, because the proof works on the pinned foldingMcaError directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3284 (research/submissions/rs-affine-combiner-error-exact-line-condition.json, credited)",
+      "relationship": "Equal-degree error exactly (2q − 1)/q² when n + d + 1 + 2s ≤ 2A (plus its other conditions). Through the #3950 identity this covers only the corner n = d + 4, A = d + 3 of these columns. The cell n = d + 3, A = d + 2 misses that condition by one, and the corner is reproved here directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4105 (research/submissions/folding-mca-column-r2-exact-n3.json, credited)",
+      "relationship": "Two rounds on the column n = d + 3 at A = d + 1 (exact at n = 3, lower bound for every d). It is a different r. This record is the complete one-round column n = d + 3, plus n = d + 4."
+    }
+  ],
+  "research_direction": "Summit T5 exact values of the CWYZ26 Reed-Solomon folding MCA error at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3950",
+        "title": "Summit T5: one ArkLib folding round equals the single-round equal-degree MCA error; exact foldingMcaError on the open column n = d + 2 (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Previous column n = d + 2 at r = 1; this record extends it to n = d + 3 and n = d + 4.",
+        "priority_evidence": "Credited and merged; verified 2026-12-28."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3304",
+        "title": "Summit T5: ArkLib foldingMcaError exact value 1-(1-1/q)^r in the boundary strip, the case left open by the credited frontier (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the open column question (n = d + r + 1 and beyond, A > d).",
+        "priority_evidence": "Credited and merged."
+      }
+    ],
+    "discovery_basis": "Brute force on 2026-12-28 (C programs over GF(q), q ≤ 11; the fast checker was cross-checked against a literal enumeration of the pinned definition and against #3950's n = d + 2 values on 32 cells). It gave the column n = d + 3 (70 cells) and the line 2(A + 1) = n + d + 2 at n = d + 4 (11 cells, d ≤ 2), which led to the closed forms. The joint-fit reformulation, the Lagrange-coordinate determinant argument and the witness (e_z, x^(d+1)(1 − e_z)) were then found by hand and checked numerically at d = 0, 1, 2 and q = 7, 11 before the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folding-mca-one-round-columns-d3-d4.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-folding-mca-one-round-columns-d3-d4.json --lean. Selected theorem: FoldOneCols.result (no dependencies). Compiled locally with Lean 4.36.0 against ArkLib@08dd9464 (Mathlib fc4f59e5): no errors, no warnings; #print axioms gives [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Computed the columns by brute force, found the joint-fit reformulation, the Lagrange-coordinate determinant count and the witnesses, and proved the full table in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "(1) Only one round (r = 1), and only the columns n = d + 3 and n = d + 4 are complete. For n ≥ d + 5 only the saturation rows A ≤ d + 1 and the zero rows A ≥ n are proved. No q-independent saturation threshold beyond A ≤ d + 1 exists: for A ≥ d + 2 whether the error reaches 1 depends on q (exhaustive search: at q = 9, n = 5, d = 0, A = 2 no family saturates on any domain and the maximum error is 665/729, while at q ≤ 8 that cell saturates), so the saturation row A ≤ d + 1 proved here is the only threshold valid for every field.\n(2) The corner n = d + 4, A = d + 3 also follows from #3284 part (5) through the #3950 identity, and the zero rows A ≥ n are #2215 part (2). Both are reproved here without dependencies so that the statement is one self-contained table.\n(3) The joint-fit reformulation needs A ≥ d + 2. Nothing is claimed about badFoldingRoundError or about r ≥ 2 (for the two-round column see #4105)."
+}
