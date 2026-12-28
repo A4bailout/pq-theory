@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: salted Merkle P2 error comBoundError at most 24 min(2s+1, 2*2^dmax-1)/N, attained by one encoding - CDHZ Lemma 8.8's 2s+1 capped (formal)",
+  "claim": "Theorem SaltedInst.result (imports VCVio.CryptoFoundations.MerkleTree.Salted.Commutativity at the pinned VCVio 27feb655; no dependencies). Part 1: for every query encoding, every k and depths d i <= dmax, the P2 error comBoundError (multiExtract enc d) s is at most 24 min(1, min(2s+1, 2*2^dmax - 1)/N), N = |Y|, at every query bound s. Upstream proves 24 min(1, (2s+1)/N) (CDHZ Lemma 8.8). So from s = 2^dmax on the error no longer grows with s: it is at most 24 (2*2^dmax - 1)/N. Part 2: the bound is exact. If Y has a least element y0 and N >= 2*2^dmax, take one oracle of depth dmax and the encoding with node input (a, b) and leaf input (y0, y0) for every payload. Then comBoundError equals 24 min(2s+1, 2*2^dmax - 1)/N at every s. So 2s+1 is attained while s < 2^dmax and is loose by the factor (2s+1)/(2*2^dmax - 1) beyond.\n\nUpstream: comBoundError (VCVio/Quantum/VC/Proof/Commutativity.lean, lines 498-504; the error of CDHZ Lemma 9.2) is 24 times the largest instability of one online extraction label. For salted Merkle trees, SaltedMerkle.comBoundError_le (Salted/Commutativity.lean, lines 49-56) bounds it through card_onlineLabel_changes_le and instability_onlineLabel_le (Salted/Instability.lean, lines 37-105).\n\nMechanism: a fresh answer y changes the extraction only if y is a label the extractor's tree walk reaches (upstream targetsWith, at most one per vertex). Upstream allows any root or half-preimage of the whole database, a set that grows with s. Under the encoding of Part 2 every reached label changes the extraction. A heap-shaped database with min(s, 2^dmax - 1) entries reaches min(2s+1, 2*2^dmax - 1) distinct labels.\n\nSummit T1 (QROM): multi-extractable salted Merkle bounds of Chiesa, Di, Hu and Zheng (ePrint 2025/2166).",
+  "novelty": "New in this bundle:\n1. A P2 error of salted Merkle extraction that stops growing with the query bound: comBoundError <= 24 min(1, min(2s+1, 2*2^dmax - 1)/N). Upstream and credited #3991 have P2 <= 24(2t+1)/N.\n2. A finer stability lemma: the extraction is unchanged unless the new answer is a label reached by the tree walk. Upstream's Lemma 8.6 form excludes the root and every half-preimage of the database.\n3. A lower bound for CDHZ Lemma 8.8, which no credited record has: the exact value of comBoundError at every s for an explicit encoding and database. It shows 2s+1 attained for s < 2^dmax and the tree-size value attained beyond.\n\nReused by name: card_onlineLabel_changes_le (the 2s+1 half of Part 1), targetsWith_length_le (at most 2*leafCount - 1 reached labels; also item 8 of credited #2595), resolvePair_update, resolvePair_eq_some and Database.instability_eq_iSup. The lift from counts to comBoundError follows upstream's instability_onlineLabel_le. Credited #4008 proved the same law, min(node budget, 2*keys + roots), attained for the shared-oracle extractor (upstream MultiExtractability); new here are the salted extractor and the step to comBoundError, and Part 1's reached-label stability lemma for every encoding. Credited #3991 replaced upstream's tree-size P3 budget E(B), B = n(2*2^dmax - 1), by E(min(t,B)): a query-count cap added to P3; it keeps P2 <= 24(2t+1)/N.",
+  "limitations": "The upper bound holds for every encoding. Exactness is shown for one encoding, in which the least node input is also the leaf input of every payload (Msg and Salt are Unit, one oracle). For domain-separated encodings, with leaf and node inputs disjoint, the true maximum is lower in the cases we computed (4 instead of 5 at s = 2, depth 2); this is checked numerically, not in Lean. Equality needs N >= 2*2^dmax. Only the instability term comBoundError is bounded. The capped ComBound follows from upstream's comBound_compressedVCOracle by the monotonicity step upstream's comBound uses, but it is not stated here, and the downstream salted Merkle error fields are not recomputed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Instability.lean#L37-L105",
+      "relationship": "Upstream card_onlineLabel_changes_le (2|D|+1 changing answers, via half-preimages) and instability_onlineLabel_le: the bound sharpened here; the first is used by name."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Commutativity.lean#L38-L56",
+      "relationship": "Upstream comErrorBound and comBoundError_le, 24 min(1, (2s+1)/N): the P2 bound for salted Merkle trees that Part 1 caps and Part 2 shows exact."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/Commutativity.lean#L498-L504",
+      "relationship": "Upstream definition of comBoundError (24 times the largest online instability, CDHZ Lemma 9.2), the quantity bounded and computed here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Extractor.lean#L83-L167",
+      "relationship": "Upstream treeWith, targetsWith and targetsWith_length_le (at most 2*leafCount - 1 reached labels), used by name for the tree-size count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3991",
+      "relationship": "Credited PR #3991 (another account): replaced upstream's tree-size P3 budget E(B), B = n(2*2^dmax - 1), by E(min(t,B)), a query-count cap added to P3; it keeps P2 <= 24(2t+1)/N, which this bundle caps."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2595",
+      "relationship": "Credited PR #2595 (another account): half-preimage support with sharp factor 2 and the label count of an always-answering resolver; no instability or P2 statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4008",
+      "relationship": "Credited PR #4008 (another account): attainment of the shared-oracle Merkle extracted-label cap of another upstream module (MultiExtractability), not the salted extractor or its P2 error."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4226",
+      "relationship": "Our credited PR #4226: the constant 24 of P2's commutation bound, ComBound with error comBoundError, is optimal for some extractor; this bundle bounds and computes comBoundError itself for salted Merkle extraction."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T1 (QROM): exact constants of the pinned multi-extractable salted Merkle error bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-28 searched the 1,106 credited pq-theory records and their sources, and PRs of every state up to #4367, for onlineLabel, comBoundError, Lemma 8.8, instability and salted: no bound on comBoundError below 2s+1 and no lower bound. The exact count was found with a plain-Python model of the pinned extractor, exhaustive at N = 5, s <= 2, depth <= 2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-salted-merkle-p2-instability-tree-size-cap-exact.json",
+    "reproduce": "pnp check research/submissions/t1-salted-merkle-p2-instability-tree-size-cap-exact.json --lean"
+  }
+}
