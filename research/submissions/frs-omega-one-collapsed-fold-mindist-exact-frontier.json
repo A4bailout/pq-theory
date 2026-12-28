@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact collapsed-fold FRS distance: omega=1 gives n-k+1, intra-orbit admissibility necessary",
+  "claim": "Summit T5 exact frontier over pinned ArkLib@08dd9464: for every nonempty finite domain, 2<=k<=n and fold width s>=2, at omega=1 the printed inter-orbit admissibility clause holds for frsCode domain k s 1, the pinned Folded.Admissible fails, the exact minimum block distance is n-k+1, and it is strictly below the admissible folded formula n-floor((k-1)/s). Hence the intra-orbit clause omitted from ABF26 Definition 2.14 is necessary for the folded-RS distance formula; without it the printed admissibility does not force the claimed distance.",
+  "novelty": "Pinned Folded.lean docstring (lines 88-91) records only the single ZMod 11, s=2, k=2 instance (true distance 4 vs formula 5); no in-tree theorem gives the exact distance at omega=1 in general. Live search 2026-12-28 pq-theory: minDist_frsCode omega one 0, frsCode admissible intra-orbit 0, Folded.Admissible false 0; nearest merged #2551 is the encoder-kernel frontier, a distinct element. Formula delta: exact n-k+1 versus admissible n-floor((k-1)/s), gap k-1-floor((k-1)/s) >= 1.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Folded.lean",
+      "relationship": "Pinned Folded.Admissible/frsCode/minDist_frsCode; docstring lines 88-91 records the omega=1 collapse instance showing the intra-orbit clause is not redundant. This submission proves the exact distance for the whole collapsed family."
+    }
+  ],
+  "research_direction": "Summit T5 folded Reed-Solomon admissibility necessity exact frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Folded.lean",
+        "title": "ArkLib ReedSolomon Folded admissibility and minDist_frsCode",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "relationship": "Pinned definitions and admissible distance formula; omega=1 exact distance not in tree.",
+        "priority_evidence": "Pinned ArkLib 08dd9464 source read 2026-12-28; live pq-theory dedup searches returned 0 for minDist_frsCode omega one / frsCode admissible intra-orbit / Folded.Admissible false."
+      }
+    ],
+    "discovery_basis": "Reserve attack 2026-12-28: documented omega=1 collapse instance in pinned Folded.Admissible docstring formalized as exact distance for the full collapsed family plus printed-clause necessity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/frs-omega-one-collapsed-fold-mindist-exact-frontier.json",
+    "reproduce": "Bundle v2 imports [ArkLib.Data.CodingTheory.ReedSolomon.Folded], theorem Contribution.result; local Lean 4.36.0 assembled-form --trust=0 -DwarningAsError=true passes, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD026558CEE0e60137D5873868df8f0bdA1D3F2b4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "PR author: ridhitaakhtee-collab; statement, proof and local verification by Muse."
+  },
+  "limitations": "Collapsed fold omega=1 only; no claim for other low-order omega, no list-size or MCA consequence, and no claim for k<2, k>n or s<2."
+}
