@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: RS Boolean batching at d = 4t, one or two bad challenges: joint radius 3t below n = 6t, 5t, 7t (all fields, t); failure at n = 6t for every t >= 2",
+  "claim": "Selected theorem SixRS.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound; statement uses only Mathlib constants in the encoding of #3799: error sets as Set.ncard of {a | a in D and ...}, joint fit v0 : F[X], v : Fin 3 -> F[X]; rendered statement about 21.8 KB). Setting: F a field, D a finite subset of F (n = |D|), the RS code of polynomials of degree < k on D with 4t + k <= n + 1 (minimum distance >= 4t), words w and x 0, x 1, x 2, batched word w + sum_{i in S} x i for S subset of {0,1,2}; every challenge except the bad ones B1, B2 is t-close to a codeword c S. Up to the symmetries of the cube a bad pair is at Hamming distance one, three or two; the statement takes the representatives {empty, {0}} (distance one), {empty, univ} (distance three), {univ, {0}} (distance two) and B1 = B2 = empty (seven good challenges). Part 1 (every field, every t, k, n): the words are jointly 3t-close (one set of at most 3t points outside which w and all x i agree with codewords of degree < k) if 4t + k <= n, and at distance exactly 4t: for distance one or three when n < 6t; for distance two when n < 6t and (n <= 5t or char F = 2); for seven good challenges when n < 7t. Part 2: for every t >= 2 and every field with a primitive 2t-th root of unity zeta and b 0, b 1, b 2 nonzero with pairwise distinct b l ^ (2t), both the distance-one and the distance-three pair fail at n = 6t, k = 2t + 1 (distance exactly 4t): there are words and codewords with D.card = 6t, all six good batched words t-close and no joint 3t-closeness. So for distance one and three the least failing length at distance 4t is exactly n = 6t over such fields. These are the length thresholds behind #4248's open note; the concurrent open #4377 and #4386 give single failing instances at t = 2 and claim no threshold.",
+  "novelty": "New idea in one sentence: every pair of the six good vertices of a distance-one or distance-three bad pair lies in a common good parallelogram of the cube, so either some good plane is consistent (then a plane plus a fifth vertex gives joint radius 3t, #3258's good-face lemma through a unimodular change of words) or all planes are minimum-weight and the six error sets are pairwise disjoint t-sets, impossible when n < 6t; the matching failure at n = 6t uses half-fibres {zeta^j beta : j < t} of X^(2t) over three values, and its farness proof reduces to the fact that no three half-fibre polynomials are affinely dependent (compare their coefficients of X^(t-1) and X^(t-2)). For distance two only two good planes exist; when both are inconsistent their shared corners take 2t points away from the tetrahedron {x, y, z, xyz}, which is an affine basis when 2 != 0 and gives joint error <= n - 2t <= 3t for n <= 5t; in characteristic 2 the tetrahedron is itself a plane and the six-disjoint-sets argument applies. Seven good challenges contain six good planes covering all 21 pairs, giving n < 7t.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4248 (research/submissions/t5-five-boolean-challenges-joint13-distance-4t.json, credited)",
+      "relationship": "Its limitation states: \"No threshold classification for five-good sets in general k is claimed, and no claim is made that six or seven challenges suffice at d=4t.\" This contribution settles six and seven good challenges at d = 4t: they suffice below the critical lengths above, and six fail at n = 6t; #4248 treats five good challenges at one instance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4377 (open, concurrent, opened 2026-12-28 by another contributor)",
+      "relationship": "One code (ZMod 17, t = 2, n = 12 = 6t, k = 5) where every six-set fails, no threshold claimed. Here: the sufficient side for every field, t, n, k (n < 6t; n <= 5t or char 2 for distance two) and failure at n = 6t for every t >= 2 for distance one and three; at t = 2 that failure overlaps the parameters of #4377 (n = 6t, k = 2t + 1) for those two pairs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4386 (open, concurrent, opened 2026-12-28 by another contributor)",
+      "relationship": "One code (ZMod 29, t = 2, n = 14 = 7t, k = 7) where every seven-set fails. Here: seven good challenges suffice for every n < 7t, every field and t; together with #4386 the seven-challenge threshold at t = 2 over ZMod 29 is n = 7t (combination not formalized)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799 (credited)",
+      "relationship": "Proves joint radius 3t at d = 4t when all eight (all 2^m) challenges are good; here one or two challenges are bad, and the statement reuses its encoding of the hypotheses and of the joint fit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3260 (credited)",
+      "relationship": "Our all-good cube argument for m = 3 at d = 4t (joint radius exactly 3t when n < 8t); here bad challenges remove faces, so the proof works with the good planes that remain, including diagonal planes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 (credited)",
+      "relationship": "Our dichotomy for m = 3 at d = 4t: joint radius <= 3t unless every face is disjoint (good_face / bad_face); its two lemmas are reused here, applied to diagonal planes through unimodular changes of words, and the disjoint alternative is shown to occur exactly from n = 6t on for six good challenges."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2913 and research/submissions/rs-batching-two-bad-challenges-exact.json (credited)",
+      "relationship": "Bad challenges at distance > 4t (4t + k <= n): N good give Nt/(N - 2^(m-1)), and the exact two-bad values; the 4t + k <= n case of Part 1 is included only for completeness and is weaker than these. The new content is distance exactly 4t."
+    }
+  ],
+  "research_direction": "Summit T5: exact joint radii of Reed-Solomon Boolean batching at the unique-decoding boundary d = 4t with bad challenges.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4248",
+        "title": "T5: five Boolean challenges do not force joint radius 3t at distance 4t: #3258's disjoint-face alternative is attained with joint 13 > 12 at t=4 (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the open question (six or seven challenges at d = 4t).",
+        "priority_evidence": "Credited and merged; limitation text verified 2026-12-28."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799",
+        "title": "T5.1 Reed-Solomon Boolean batching at distance 4t: joint radius 3t for every number of batched words, every field and length",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "All-good case and statement encoding.",
+        "priority_evidence": "Credited and merged; verified 2026-12-28."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258",
+        "title": "T5: RS batching at distance exactly 4t, three batched words: joint radius <= 3t unless every face of the challenge cube is disjoint",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Good-face and bad-face lemmas reused (our own, MIT).",
+        "priority_evidence": "Credited and merged."
+      }
+    ],
+    "discovery_basis": "Read #4248's open note; searched the evidence index and open PRs for six/seven Boolean challenges at distance 4t (none found). Classified the six-sets by the Hamming distance of the bad pair, found by hand the good planes of each type and the plane/bad-plane dichotomy, located the thresholds 6t / 5t / 7t, and found the half-fibre construction after the fibre-of-X^t split proved degenerate in exhaustive searches over F_13, F_17, F_19 (t = 2, 3). Distance-two failure at n = 5t + 1 and the sizes beyond 6t were explored numerically (Python, prime fields)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-boolean-batching-distance-4t-six-seven-challenges.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-boolean-batching-distance-4t-six-seven-challenges.json --lean. Selected theorem: SixRS.result (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Classified the bad pairs, found the plane arguments and the half-fibre counterexample, and proved both parts in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Failure is proved only at the least failing length n = 6t, for distance one and three, t >= 2 and fields with a primitive 2t-th root of unity and three distinct values b^(2t) (for example F_p with p = 1 mod 2t and p >= 6t + 1); t = 1 and other fields are not covered. For n > 6t failure was seen numerically for some configurations (others are close), not proved. Distance two: the sufficient condition n <= 5t (2 != 0) is sharp on paper (a construction at n = 5t + 1, k = t + 2 with a combinatorial farness proof for t >= 3, and exhaustive searches over F_11 and F_13 for t = 2), but that failure is not formalized; in characteristic 2 the threshold between n < 6t and failure is unknown. Seven good challenges: n < 7t suffices; failure at n = 7t is not proved here (the concurrent open #4386 reports a t = 2 instance), so sharpness for t >= 3 is open. Each symmetry class is stated for one representative bad pair; the other pairs follow by the cube symmetries (translations and coordinate permutations), which are not formalized here except the translation S -> complement of S used inside the proof. The 4t + k <= n case is known and weaker than #2913 / the two-bad exact result. Only m = 3 batched words; sampled-challenge soundness is not addressed."
+}
