@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: one appended entry destabilizes Merkle checkpoints iff it resolves a reached unresolved node",
+  "claim": "Over the pinned VCVio online-invariant layer for stateful Merkle multi-extractability (VCVio@27feb655), upstream ExtractorState.StableAt says every recorded commitment checkpoint extracts the same partial tree at the current cumulative log, and the pinned module proves stability is preserved by cached entries and by fresh responses outside the live target set, but it does not classify when one appended entry destroys stability. This submission proves that exact boundary: starting from a stable log, appending one query/response entry destabilizes the recorded checkpoints if and only if the entry resolves a previously unresolved reached internal node of some recorded checkpoint, that is, some checkpoint's extracted tree carries the entry's response at an internal position whose address is the entry query's address and whose children lookup in the stable log is still empty. A fresh answer therefore breaks checkpoint stability exactly when it is the first answer completing a reached but unresolved node; every other appended entry, cached or fresh, leaves all recorded checkpoint extractions unchanged. Stated directly over the pinned ExtractorState.StableAt, Checkpoint.extractedTree and MerkleTreeExtractor.children declarations with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio MultiExtractability.OnlineInvariant module defines ExtractorState.StableAt and proves stability preservation for cached appends, for fresh responses outside the live or fixed target set, and for whole suffixes with no fresh target, plus the converse that a destabilizing suffix contains a target response; it states no exact one-entry classification of destabilization. This submission proves that iff, with the witness an internal position of a recorded checkpoint whose extracted label is the appended response, whose address matches the appended query, and whose children lookup in the stable log is empty. No merged or open pq-theory PR mentions StableAt, destabilization, tree_ne_append, liveTargetSet, DelayedObservation or LateOpeningFailure (live GitHub search 2026-12-28, zero hits), no research-branch slug mentions stable, destabilization, evolution or unresolved, and the bricks index has zero StableAt, tree_ne_append, liveTargetSet and destabilization hits. Distinct from the Merkle batch verifier cache-replay iff (#4254, merged), which characterizes single batch-opening acceptance by cache contents rather than checkpoint stability under log growth, from the adaptive-prefix potential endpoint frontier (#4128, merged), which concerns endpoint maxima of a stopping potential, and from the multi-checkpoint Merkle ROM numerator computation (#3269, merged), which evaluates an error numerator rather than the deterministic stability boundary. The sequential Merkle commitment resume composition family (#4342, merit rejected) is not retried: this is a stability classification, not a run composition law.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/OnlineInvariant.lean",
+      "relationship": "Pinned upstream defines ExtractorState.StableAt and proves cached-append, outside-target append, no-fresh-target suffix preservation and target existence for destabilizing suffixes. It states no exact one-entry destabilization iff; this submission proves it."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Evolution.lean",
+      "relationship": "Pinned upstream proves a changed extraction after an append has a live-target response and a first live hit in a changing suffix. It does not characterize the change by a reached unresolved internal node, nor lift it to recorded-checkpoint stability; this submission proves that exact classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4254",
+      "relationship": "Merkle batch verifier acceptance is exactly its cache execution tree, with deterministic cache replay, merged. Different family: single batch-opening acceptance versus cache contents, not checkpoint extraction stability under one appended log entry."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4128",
+      "relationship": "Adaptive-prefix stopping potential endpoint exact frontier, merged. Different family: endpoint maxima of a stopping potential, not the destabilization boundary of recorded Merkle checkpoints."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3269",
+      "relationship": "Multi-checkpoint Merkle extractability shared-ROM error numerator computed exactly, merged. Different family: an error-term numerator, not the deterministic one-entry stability classification."
+    }
+  ],
+  "research_direction": "Summit T1 stateful Merkle multi-extractability: exact one-entry destabilization frontier for recorded checkpoints",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/OnlineInvariant.lean",
+        "title": "VCVio CryptoFoundations MerkleTree MultiExtractability OnlineInvariant (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines checkpoint stability and its preservation rules; the exact one-entry destabilization iff is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its OnlineInvariant module states no destabilization classification."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-28 live: research-branch slugs 1123 with no stable, destabilization, evolution or unresolved slug; bricks index zero StableAt, tree_ne_append, liveTargetSet, DelayedObservation and destabilization hits; GitHub searches StableAt, destabilization, tree_ne_append, liveTargetSet, DelayedObservation, LateOpeningFailure, checkpoint stability and unresolved node checkpoint zero hits in pq-theory; near prior #4254, #4128 and #3269 merged and distinguished in prior_art; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-checkpoint-destabilization-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.MerkleTree.MultiExtractability.OnlineInvariant at VCVio@27feb655) and audit Contribution.t1_merkle_checkpoint_destabilization_exact_frontier; local assembled lean --trust=0 exit 0 with only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact one-entry destabilization frontier for recorded Merkle checkpoints: from a stable log, appending one entry breaks checkpoint stability iff it resolves a reached unresolved internal node of some recorded checkpoint, proved by a skeleton induction classifying when one appended entry changes the extracted partial tree, then lifting through StableAt; self-contained Lean proof over the pinned VCVio declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The iff classifies destabilization by a single appended entry from a stable log; it does not bound the probability that a fresh answer hits a reached unresolved node, does not treat multi-entry suffixes beyond iterating the one-entry step, and makes no concrete signature unforgeability claim."
+}
