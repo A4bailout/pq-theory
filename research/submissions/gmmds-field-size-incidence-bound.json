@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: GM-MDS over finite fields at |K| = n once n > C(m,2), closing #4341's field-size limitation there; explicit bound max(n, n+⌊m(m-1)/n⌋-1, 2m-2)",
+  "claim": "Selected theorem GMInc.result (Lean 4.36.0; pinned ArkLib@08dd9464 and Mathlib with #4341's imports; declared dependency credited #4341; axioms propext, Classical.choice, Quot.sound). Credited #4341 (GMFin.result) realizes generic zero patterns over finite fields with |K| ≥ n + m - 1 and states as its limitation: 'The size n + m - 1 is not shown to be necessary'. This record answers that for n > C(m,2): there |K| = n suffices, and |K| ≥ n is necessary for n distinct points. Four parts, in #4341's own statement form (pinned Finset.IsGenericZeroPattern, degreeLT, ReedSolomon.code):\n(1) K a finite field, σ a finite type with n elements, S : Fin m → Finset σ a generic zero pattern. If Nat.choose m 2 < n and n ≤ |K|, there are an embedding α : σ ↪ K and linearly independent g ℓ ∈ degreeLT K m with g ℓ (α i) = 0 for i ∈ S ℓ. This is #4341 part (1) with n + m ≤ |K| + 1 replaced by C(m,2) < n.\n(2) Same hypotheses: a basis c of ReedSolomon.code α m with c ℓ i = 0 for i ∈ S ℓ (a generator matrix with the zero pattern S, #4341 part (2); its hypothesis m ≤ n follows from C(m,2) < n).\n(3), (4) The same conclusions under n + ⌊m(m-1)/n⌋ ≤ |K| + 1, 2m ≤ |K| + 2 and n ≤ |K| (part (4) also m ≤ n), i.e. |K| ≥ max(n, n + ⌊m(m-1)/n⌋ - 1, 2m - 2) = n + O(m²/n). For m ≤ n this is never larger than #4341's n + m - 1, and for 2 ≤ m ≤ n it is strictly smaller.\nProof. After pinned exists_pad, let r u be the number of padded sets containing the point u; then Σ r ≤ m(m-1), so N_s = #{v : r v ≥ s} satisfies N_s·s ≤ m(m-1). The point of largest incidence is moved to ∞ (deleted from every set): the coefficient determinant stays nonzero, by the pinned symbolic GM-MDS theorem over the fraction field and a change of coordinates (det_erase_ne_zero). The other points get pairwise distinct values one at a time in decreasing order of incidence: #4341's degree count (GMFin.degreeOf_det_le, degree ≤ r u in the point u) leaves at most r u bad values, so a value exists when N_{r u} + r u ≤ |K| + 1 (greedy); the private padding points take any values. An unused value c is then moved to ∞ by the Möbius map h ↦ Y^(m-1) h(c + 1/Y) (mob), which brings the first point back to 0 and makes all points affine and distinct (core). The profile count N_s·s ≤ m(m-1) gives N_s + s ≤ n + 1 when m(m-1) < 2n (arith_choose) and the explicit bound in general (arith_explicit). Cases with n + m ≤ |K| + 1 (including m = 0, n = 0) are #4341's GMFin.result itself, cited first in the proof; the Reed-Solomon form copies #4341's gm_mds_rs proof (rs_of_realize).\nConsumers: #4341's parts (1) and (2) (GM-MDS generator matrices of Reed-Solomon codes, Dau-Song-Yuen) now hold on the full field F_q with n = q points whenever q > C(m,2).",
+  "novelty": "Closes #4341's stated limitation ('The size n + m - 1 is not shown to be necessary') for n > C(m,2): |K| = n suffices there. The general bound |K| ≥ max(n, n + ⌊m(m-1)/n⌋ - 1, 2m - 2) improves #4341's n + m - 1 by about m - m²/n. Not new, and credited: the per-variable degree count (degree of the point variable ≤ number of sets containing it) and the sequential choice of distinct points; Song and Cai (arXiv 1801.02315; Lemma 1(iv) bounds the degree of each point by its column weight ⌈k(k-1)/n⌉, Lemma 2 is the sequential choice) use both for sparsest balanced patterns and get |K| ≥ n + ⌈k(k-1)/n⌉, and #4341 uses the degree count with the uniform bound m - 1. The Möbius change of coordinates of the projective line is standard; it is used here to save one field element. New here, as far as we found: the uniform profile count N_s ≤ m(m-1)/s for arbitrary generic zero patterns (which orders the points), the point sent to ∞ and brought back, and the resulting threshold n > C(m,2) for |K| = n. Greaves-Syatriadi (Theorems 2.5, 2.6) reach |K| = n and n + 1 for nested patterns and Chen-Zhang reach |K| = n for sparsest balanced patterns with n ≤ 2k; none states a bound for all generic patterns below n + m - 1. Formally new on the track: no credited or open record proves GM-MDS below n + m - 1.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4341 (credited, another wallet): GM-MDS over finite fields for pinned ArkLib, |F| ≥ n + m - 1, RS generator form",
+      "relationship": "Declared dependency, cited first in the proof: GMFin.result covers the cases n + m ≤ |K| + 1; GMFin.degreeOf_det_le (degree count) and GMFin.card_filter_mem_le are used; the RS form copies its gm_mds_rs proof. This record replaces its field-size hypothesis by C(m,2) < n and closes its stated limitation in that range."
+    },
+    {
+      "reference": "W. Song, K. Cai, Generalized Reed-Solomon codes with sparsest and balanced generator matrices, ISIT 2018, arXiv 1801.02315",
+      "relationship": "Lemma 1(iv) (degree of each point ≤ its column weight ⌈k(k-1)/n⌉) and Lemma 2 (sequential distinct-point substitution, q ≥ n + degree) give q ≥ n + ⌈k(k-1)/n⌉ for sparsest balanced patterns. The same mechanism is used here; new is the profile count for arbitrary generic patterns and the step at ∞."
+    },
+    {
+      "reference": "S. Lovett, MDS matrices over small fields: a proof of the GM-MDS conjecture, FOCS 2018, arXiv 1803.02523",
+      "relationship": "Proves |F| ≥ n + k - 1 (Theorem 1.2), formalized by #4341. Pinned ArkLib's symbolic GM-MDS theorem (Lovett's Theorem 1.7 / Conjecture 1.3) is used unchanged."
+    },
+    {
+      "reference": "H. Yildiz, B. Hassibi, Optimum linear codes with support constraints over small fields, arXiv 1803.03752",
+      "relationship": "Independent proof of the GM-MDS conjecture with |F| ≥ n + k - 1. No profile refinement."
+    },
+    {
+      "reference": "S. H. Dau, W. Song, C. Yuen, On the existence of MDS codes over small fields with constrained generator matrices, ISIT 2014, arXiv 1401.3807",
+      "relationship": "The GM-MDS conjecture (Reed-Solomon generator matrix with a prescribed generic zero pattern, part (2) here) and the degree-plus-Vandermonde route to n + k - 1."
+    },
+    {
+      "reference": "G. Greaves, J. Syatriadi, Reed-Solomon codes over small fields with constrained generator matrices, IEEE Trans. Inf. Theory 2019, arXiv 1808.06306",
+      "relationship": "Theorems 2.5 and 2.6: q ≥ n for nested patterns and q ≥ n + 1 when |S_i| ≤ i - 1. Special patterns only; no bound for all generic patterns. Not used."
+    },
+    {
+      "reference": "T. Chen, X. Zhang, Sparse and balanced MDS codes over small fields, arXiv 2011.05634",
+      "relationship": "q ≥ n for sparsest balanced patterns with n ≤ 2k, citing Song-Cai's n + ⌈k(k-1)/n⌉. Special patterns only. Not used."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ToMathlib/RingTheory/Polynomial/GenericZeroPattern.lean and ArkLib/ToMathlib/Combinatorics/SetFamily/GenericZeroPattern.lean",
+      "relationship": "Pinned definitions and theorems used unchanged: Finset.IsGenericZeroPattern, exists_pad, linearIndependent_prod_X_sub_C_of_isGenericZeroPattern, linearIndependent_iff_det_coeff_ne_zero, linearIndependent_map_of_det_coeff_ne_zero, linearIndependent_map_algebraMap_iff."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon field size: GM-MDS zero patterns over the full field F_q, closing #4341's open size",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4341",
+        "title": "Summit T5: GM-MDS over finite fields for pinned ArkLib (Lovett Thm 1.2, |F| ≥ n + m - 1), RS generator form, AGL24 rigidity at RS domains",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Declared dependency; its stated limitation is the question answered here for n > C(m,2); its degree count and RS proof are reused with credit.",
+        "priority_evidence": "Credited pq-theory record pr-4341-edf6855565a5-749e9e281d6f on the research branch."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1801.02315",
+        "title": "Generalized Reed-Solomon codes with sparsest and balanced generator matrices",
+        "authors": [
+          "W. Song",
+          "K. Cai"
+        ],
+        "relationship": "Per-variable degree bound and sequential distinct-point substitution, used here for arbitrary generic patterns with a profile count and a step at infinity.",
+        "priority_evidence": "ISIT 2018; arXiv 1801.02315."
+      }
+    ],
+    "discovery_basis": "Paper proof by a maths agent from #4341's stated limitation, then an independent review (which found the Song-Cai precedent and fixed the padding count), then the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gmmds-field-size-incidence-bound.json",
+    "reproduce": "Run pnp check research/submissions/gmmds-field-size-incidence-bound.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2; #4341's imports; dependency pr-4341-edf6855565a5-749e9e281d6f). Selected theorem GMInc.result; axioms propext, Classical.choice, Quot.sound; no sorry, no native_decide."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4341-edf6855565a5-749e9e281d6f",
+      "use": "GMFin.result (part 1) is applied first in the proof for every case with n + m ≤ |K| + 1, including m = 0 and n = 0. GMFin.degreeOf_det_le bounds the degree of the coefficient determinant in each point by its incidence, which drives the greedy choice of points, and GMFin.card_filter_mem_le bounds incidences by m - 1. The Reed-Solomon form copies the proof of its gm_mds_rs.",
+      "importance": "The degree count of #4341 is the engine of the argument (sorted by incidence here), and #4341's result supplies the cases outside the new range. The statement is #4341's parts (1) and (2) with the field-size hypothesis replaced, answering #4341's own stated limitation for n > C(m,2)."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Proved here: exists_avoid, greedy_fin, greedy, mob and its lemmas, reflect_prod_X_sub_C, det_erase_ne_zero, core, realize, arith_choose, arith_explicit, le_of_choose_lt, gm_mds_choose, gm_mds_explicit and GMInc.result. Not ours: #4341's GMFin.result, degreeOf_det_le and card_filter_mem_le (used through the declared dependency) and its gm_mds_rs proof (copied into rs_of_realize, CC0); pinned ArkLib's definitions, padding and symbolic GM-MDS theorem; Mathlib; the degree mechanism of Song-Cai. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "For n ≤ C(m,2) this record does not settle whether |K| = n suffices (Greaves-Syatriadi's Theorems 2.5 and 2.6 treat special nested patterns at |K| = n and n + 1). The thresholds are where this method stops, not where the truth stops: at n = C(m,2) the pattern whose points are the pairs of sets has every incidence 2 and the method needs n + 1. The method is #4341's degree count and Song-Cai's sequential substitution with a profile count and a standard change of coordinates; the new content is the profile count, the step at ∞ and the threshold. Existence only: no algorithm and no explicit points. Sets only: multiplicity patterns (Lovett's Theorem 1.7, Corollary 1.8) are not treated. Parts (3), (4) are weaker than #4341 when m > n + 1. #4341's AGL24 rigidity part is not restated with the new field size."
+}
