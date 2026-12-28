@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Tightened all-depth offline checker bound and sharp constant 2 for salted Merkle extractability",
+  "claim": "Let N = |Y| be the hash output alphabet size and let E(m) = 1 - (1 - 1/N)^(2*m). The theorem result establishes four unconditional statements over VCVio@27feb655 with zero custom definitions in its statement.\n\nFirst, for all valid salted Merkle instances with nonempty Msg and Salt at arbitrary depths d : Fin k -> Nat with k >= 1, every encoding enc, every tuple code, every opening budget qs, every OpeningClaim c, every finite reference register B, and every joint substate rho on B x (Fin k -> Database X Y), the offline challenger mismatch amplitude satisfies\n  (Pr[offlineChallenger accepts mismatch])^(1/2) <= badMass(rho)^(1/2) + (ofReal(1 - (1 - 1/N)^(2 * q1 chk qs)) * ofReal(tr(rho)))^(1/2),\nwhere badMass(rho) is the diagonal probability mass of rho on tuples with at least one collisionful database. This replaces the upstream 4 * (q1 / N) checker term in offlineChallenger_amplitude_le with the exact distinct-cell discrepancy term 1 - (1 - 1/N)^(2 * q1) without adding any adversary bad-event hypothesis.\n\nSecond, given a depth-0 instance (all d i = 0) under those shared assumptions and any valid error function err satisfying the premise OfflineExtractable.{0, 0} over compressedVCOracle with the fixed extractor SaltedMerkle.multiExtract, every 1 <= m <= k satisfies E(m) <= err m m 0 m.\n\nThird, for all natural numbers n and q with n > 0, Bernoulli's inequality yields 1 - (1 - 1/n)^(2*q) <= (2*q) / n, so the checker term in the first conjunct is bounded linearly by 2 * q1 chk qs / N (and hence by 2 * qs * (dmax + 1) / N when every d i <= dmax), halving the upstream linear checker constant from 4 to 2.\n\nFourth, for every real c < 2 there exists n > 0 (depending on c) such that min(1, (sqrt(merkleOfflineBadError n 1 1) + sqrt(max(0, c / n)))^2) < E(1). Combined with the second conjunct at k = m = 1, no linear checker constant c < 2 holds uniformly for all valid depth-0 instances with |Y| = n.",
+  "novelty": "Upstream VCVio@27feb655 bounds the two checked read batches on c.W and c.W^c separately around extraction using two_batch_reference_distance_le, incurring a factor-of-2 Cauchy-Schwarz loss (checker constant 4, or 8 in its monotone facade). The first conjunct eliminates that split directly inside the all-depth salted Merkle offline challenger.\n\nThe private pinching Gram lemma shows that when extraction operators factor as T_1(a) T_2(b) with identity Gram sums sum_a T_1(a)^H T_1(a) = I and sum_b T_2(b)^H T_2(b) = I, and where Q_2, P_2 commute with every T_1(a) while every T_2(b) commutes with Q_1, P_1, the pinched Gram sum collapses to the sum over b of T_2(b)^H (Delta^H Delta) T_2(b) for Delta = Q_2 Q_1 - P_2 P_1, preserving any supplied Loewner upper bound r * I with no factor-of-2 loss. Instantiating this on the coordinatewise factorization of SaltedMerkle.multiExtract across c.W and c.W^c (for injective c.idx, and the single constant branch for non-injective c.idx) together with filled_partial_distance, MatrixMap.finish_comparison, and offlineFinish_partial_le_bad yields the exact checker term 1 - (1 - 1/N)^(2 * q1 chk qs).\n\nThe second conjunct constructs an explicit m-query depth-0 adversary with opening batch W = univ that queries a fixed leaf payload on the first m independent compressed oracles. The proof calculates that extraction recovers each selected payload with probability (1 - 1/N)^2 per index and (1 - 1/N)^(2*m) jointly, forcing E(m) <= err m m 0 m for any err satisfying the OfflineExtractable.{0, 0} premise. The third conjunct proves the linear constant-2 upper envelope via Bernoulli's inequality. The fourth conjunct proves that for each real c < 2 there exists a positive n (depending on c) where merkleOfflineBadError n 1 1 vanishes and c / n falls strictly below (2*n - 1) / n^2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/OfflineSecurity.lean",
+      "relationship": "Upstream proves offlineChallenger_amplitude_le with checker term 4 * (q1 chk qs / |Y|) by invoking two_batch_reference_distance_le at lines 85-89. The first conjunct sharpens that exact theorem for SaltedMerkle at all depths to 1 - (1 - 1/|Y|)^(2 * q1 chk qs)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/CheckerDistance.lean",
+      "relationship": "Lines 67-74 prove filled_partial_distance (exact distinct-cell discrepancy), lines 275-279 prove reference_filledBatch_partial_distance (raw-length bound), and lines 298-327 prove the factor-of-2 lossy two_batch_reference_distance_le. The first conjunct uses filled_partial_distance on the concatenated batch log instead of two_batch_reference_distance_le."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/CheckerComparison.lean",
+      "relationship": "Lines 123-195 prove offlineFinish_partial_le_bad and lines 230-238 call MatrixMap.finish_comparison (defined in QuantumFoundations/MatrixMap/Comparison.lean, line 46) for the upper bound. The first conjunct reuses offlineFinish_partial_le_bad and finish_comparison with the pinched Gram bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/MultiExtractable.lean",
+      "relationship": "Lines 1159-1165 define offlineChallenger_weight_eq_retained (used in both the upper and depth-0 lower bounds) and line 1211 defines offlineChallenger_over_budget (used in the upper bound only, while the lower bound proves the opening count equals m directly), alongside filledBatch and checkPassProjector in VCVio/Quantum/VC/Proof/Extraction.lean."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Extract.lean",
+      "relationship": "Lines 85-110 define SaltedMerkle.extLeaf, extract, and multiExtract, whose coordinatewise factorization across c.W and c.W^c drives the first conjunct and whose depth-0 behavior drives the second conjunct."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Merkle/Offline.lean",
+      "relationship": "Upstream defines merkleOfflineBadError and proves offline extractability with linear checker constant 4 (and 8 in its monotone facade). The fourth conjunct compares against merkleOfflineBadError at t = wVC = 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/38d163d622ca9f698483475b331ec90efee14776/research/submissions/checker-two-log-distinct-cell-budget-frontier.json",
+      "relationship": "That merged result bounds the two-log checker discrepancy around an arbitrary contraction using distinct logged cells. Here coordinatewise pinching removes the factor-of-2 split inside the actual all-depth SaltedMerkle offline challenger."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/59ea904be49e4cedf05dd61932c6ae47f757f0bd/research/submissions/t1-vcvio-lemma-9-3-extraction-error-attained-by-phase-queries.json",
+      "relationship": "That merged result proves exact attainment of 1 - (1 - 1/N)^(2L) for extraction correctness (P3) via phase queries in a toy scheme. The present result instead proves the sharp constant-2 offline checker bound (P4) and matching depth-0 lower bound for SaltedMerkle."
+    }
+  ],
+  "research_direction": "Summit T1: sharp offline extractability checker constant for salted Merkle commitments in the separate-oracle QROM",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/OfflineSecurity.lean",
+        "title": "Offline extractability with checked reads",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "I sharpened offlineChallenger_amplitude_le for SaltedMerkle at all depths by replacing the two_batch_reference_distance_le call with coordinatewise pinching and filled_partial_distance.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 proves the factor-of-2 lossy 4 * (q1 / |Y|) bound by invoking CheckerDistance.lean lines 298-327 at OfflineSecurity.lean lines 85-89."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/CheckerComparison.lean",
+        "title": "Outcome-preserving checker comparison",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "I reused offlineFinish_partial_le_bad together with MatrixMap.finish_comparison (QuantumFoundations/MatrixMap/Comparison.lean line 46) while replacing the measured_two_batches_distance_le step with the pinched Gram bound.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 applies finish_comparison to the unpinched two-batch distance bound at CheckerComparison.lean lines 230-238."
+      }
+    ],
+    "discovery_basis": "Discovery covers the sharpened all-depth SaltedMerkle offlineChallenger_amplitude_le bound replacing 4 * (q1 / |Y|) with exact 1 - (1 - 1/|Y|)^(2 * q1) via coordinatewise pinching across c.W and c.W^c, the explicit m-query depth-0 compressed-oracle adversary establishing E(m) <= err m m 0 m in Quantum.OfflineExtractable.{0, 0}, the linear constant-2 upper envelope via Bernoulli's inequality, and the existential separation showing that for every real c < 2 there exists n > 0 (depending on c) refuting a uniform linear checker constant c. My comparison covers the pinned VCVio files and the cited merged pq-theory records, not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-p4-offline-checker-pinching-sharp-constant-two.json",
+    "reproduce": "Run pnp check research/submissions/t1-vcvio-p4-offline-checker-pinching-sharp-constant-two.json --lean with the pinned pq-theory configuration and verifier image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "With AI assistance, I proved the tightened all-depth salted Merkle offline challenger amplitude bound with exact checker term 1 - (1 - 1/|Y|)^(2 * q1) via coordinatewise two-batch pinching, constructed the explicit m-query depth-0 compressed-oracle adversary forcing E(m) <= err m m 0 m under the OfflineExtractable.{0, 0} premise, proved the linear constant-2 upper envelope, and proved the existential separation refuting any uniform linear checker constant c < 2."
+  },
+  "limitations": "The first conjunct sharpens the offline challenger amplitude inequality directly and leaves the upstream bad-database event bound merkleOfflineBadError unchanged rather than repackaging both into a single OfflineExtractable instance theorem. The second conjunct takes OfflineExtractable.{0, 0} as a premise for an arbitrary valid err and uses depth 0, one independent compressed random oracle per commitment index, a single fixed leaf payload, opening batch W = univ (so it does not test two nonempty batches), and the fixed SaltedMerkle.multiExtract extractor. It proves E(m) <= err m m 0 m rather than optimality across all possible error functions, restricted adversaries, fixed deeper trees, or alternative extractors. In the fourth conjunct, n depends on c, the exported statement is existential rather than constructing a concrete scheme, and it rules out uniform constants c < 2 rather than every fixed instance (for example, at c = 3/2 and n = 2 both sides are equal). No concrete hash security, efficient extraction runtime, or shared-oracle result is claimed."
+}
