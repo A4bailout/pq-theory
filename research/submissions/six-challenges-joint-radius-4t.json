@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: no six Boolean challenges force joint radius 3t at distance 4t: for every set of at most six, RS words (t=2, n=12, k=5) reach joint radius 7 = d-1",
+  "claim": "Answer to credited #4248's open item 'no claim is made that six or seven challenges suffice at d=4t': six never suffice. Root SixChallenges.six_boolean_challenges_never_force_joint_radius_3t_at_distance_4t (Mathlib only, no dependencies, no bundle definitions in the statement).\nSetting (#3258, #4248): RS code of polynomials of degree < k on D; words w, x, y, z; Boolean challenges w + v1 x + v2 y + v3 z, v in {0,1}^3. A challenge is t-close if some codeword differs on at most t points of D; the joint radius is the least J such that some codeword 4-tuple differs (in some word) on at most J points. Here F = ZMod 17, D = {1,...,9,13,15,16}, n = 12, k = 5, t = 2, so 4t + k = n + 1 and d = 8 = 4t exactly.\nTheorem: for every set S of at most six Boolean challenges there are words with every challenge in S 2-close, every codeword 4-tuple disagreeing on at least 7 points and some on at most 7. Joint radius exactly 7 = d - 1 = 3t + 1, above the 3t forced by all eight challenges (#3260, #3799). All 28 six-sets are covered formally, including every superset of #4248's five.\nConsequences. (a) At d = 4t, m = 3, no theorem valid for all t, n, k and fields can derive joint radius 3t from at most six t-close challenges; at t = 2 nothing below the interpolation ceiling n - k is forced. (b) Credited #2913 proves joint radius <= Nt/(N - 2^(m-1)) when 4t + k <= n (3t at m = 3, N = 6) and leaves open for N <= 3*2^(m-2) 'whether a weaker distance hypothesis suffices'. Here six good challenges at 4t + k = n + 1 give 3t + 1, so at m = 3, N = 6 its distance hypothesis cannot be relaxed to 4t + k <= n + 1 for any six-element good set (witnessed at t = 2, n = 12, k = 5). Weaker hypotheses of another form (larger t, n >= 8t) are not addressed.",
+  "novelty": "New: a negative answer for six challenges at the boundary d = 4t, for every six-set at once, with the exact joint radius (both bounds). #4248 showed five challenges do not suffice, with constant codewords (k = 1, t = 4, joint 13). The words here use a different mechanism with k = 5 = 2t + 1. The twelve points split into pairs of error sets inside three 4-sets A, B, C whose vanishing quartics are linearly dependent (a pencil, for example cosets of the fourth roots of unity). The curls of the inconsistent planes are then multiples of these quartics that satisfy one linear relation, so all six challenges stay 2-close while no 6-point set fits all four words. One code over ZMod 17 carries all three symmetry classes, so the relabelling lemmas, proved in Lean, give all 28 six-sets formally.\nProof. Three class representatives (edge, face diagonal or antipodal pair dropped) are explicit words and codewords. Lower bound: six agreement points T would make the degree-5 Lagrange functional vanish on every word; decide checks that on each of the 924 six-subsets of D some word has a nonzero functional. #3258's relabellings (swap coordinates; w -> w + x, x -> -x) are proved to preserve closeness and both joint bounds; a kernel check maps each six-set to a representative.\nAt m = 3, N = 6 it shows #2913's d > 4t cannot be relaxed to d = 4t (at t = 2).\nConsumer: the T5.1 rung, Boolean batching soundness at the unique-decoding boundary d = 4t (#2896, #3258, #3260, #3799). A #3799-type theorem (3t for all t, n, k, fields) needs at least seven challenges; with #3799 the count is 7 or 8.\nSearch, 28 Dec 2026: all pq-theory PRs through #4376, titles and bodies ('six challenges', 'seven challenges', 'six Boolean', 'joint radius', '4t', '4248', 'Boolean batching'). It finds only the lane records #1970, #2130, #2896, #2913, #3258, #3260, #3799, #4034, #4248 and #4256, none with six or seven challenges at d = 4t.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4248 (credited, YFiN99): five Boolean challenges do not force joint radius 3t at distance 4t (joint 13 > 12 at t = 4, k = 1)",
+      "relationship": "Its limitation 'no claim is made that six or seven challenges suffice at d=4t' is the question answered here for six, over every six-set and with the same notions of closeness and joint radius. Its words, proof and k = 1 constant-block construction are not used; its value at t = 4 stands."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 (credited, Mojtabaa09): RS batching at distance exactly 4t, three batched words: joint radius <= 3t unless every face of the challenge cube is disjoint",
+      "relationship": "The setting (any field, D, degree < k, 4t + k <= n + 1), the relabelling symmetry of the cube and the conjecture 'max = 3t' for all eight challenges (proved by #3799). The relabellings are re-proved here as Lean lemmas (Good.sw12, Good.sw23, Good.fl1); no proof is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2913 (credited, Mojtabaa09): RS Boolean batching with bad challenges needs only distance > 4t for every m: N good of 2^m give joint radius Nt/(N-2^(m-1))",
+      "relationship": "At m = 3, N = 6 its bound is 3t under 4t + k <= n, and it leaves open whether a weaker distance hypothesis suffices for N <= 3*2^(m-2). These words show it cannot be relaxed to 4t + k <= n + 1 there, for any six-element good set (t = 2); other weakenings are not addressed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799 (credited, brilliantnodes) and #3260 (credited, Mojtabaa09): at distance 4t, all eight challenges give joint radius 3t",
+      "relationship": "The positive side of the same rung. With them, the number of challenges needed at d = 4t is 7 or 8. #3799 also states the interpolation ceiling d - 1 that the upper bound here uses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896 (credited, Mojtabaa09): subset-sum batching at distance d <= 4t has joint radius exactly d - t",
+      "relationship": "The lower bound 3t at d = 4t with all challenges close; the lane's starting point."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2130 (credited, instasamer) and #4034 (credited, instasamer): Boolean batching with bad challenges and over arbitrary good sets",
+      "relationship": "The good-set framework. #4034 notes that the least distance that suffices for a general good set is not determined; this record shows d = 4t does not suffice for the bound 3t on good sets of size six at m = 3 (t = 2). Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970 (credited, filipmm): Boolean subset-sum batching of any linear code doubles the correlated-agreement radius (distance > 4t gives 2t)",
+      "relationship": "The all-challenges regime above 4t; background only."
+    }
+  ],
+  "research_direction": "Summit T5.1: Reed-Solomon Boolean batching soundness at the unique-decoding boundary d = 4t",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout read #4248's limitation, split the six-sets into three relabelling classes and built words from pencil fibres, checked exhaustively. An independent review re-checked all 28 six-sets and found #2913's open item. A pencil search put all three classes on one domain of ZMod 17, so the relabelling proof is formal."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/six-challenges-joint-radius-4t.json",
+    "reproduce": "Run pnp check research/submissions/six-challenges-joint-radius-4t.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only, no dependencies). Selected theorem SixChallenges.six_boolean_challenges_never_force_joint_radius_3t_at_distance_4t; canonical statement 24,944 B, no bundle definitions in it. Axioms: propext, Classical.choice, Quot.sound. The finite checks use decide +kernel."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Built the words for the three classes of six-sets on one Reed-Solomon code over ZMod 17, and formalized the Lagrange-functional certificate (kill, bridge, lower_of), the relabelling lemmas (Good.sw12, Good.sw23, Good.fl1), the cover of all 28 six-sets and the root theorem. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "The formal content is one code: F = ZMod 17, n = 12, k = 5, t = 2 (d = 8). It is a counterexample at these parameters, not a statement for every field, length or t. At t = 2 the value 7 = d - 1 equals 3t + 1. Constructions at t = 3 (q = 19, 37) give joint radius 10 = 3t + 1 numerically, not d - 1 = 11. They are not formalized, and no general-t value is claimed. The result is not comparable with #4248's 3t+1 and 13t/4 families (k = 1, t >= 4), and #4248's witness stands. Whether seven challenges suffice at d = 4t (#4248's other case) is open. So the minimal number of challenges for soundness at d = 4t (7 or 8) is not determined, and no threshold is claimed. m >= 4 batched words are not treated. The pencil construction explains how the words were found and is not formalized; the Lean proof is the finite certificate. The upper bound 7 is interpolation, as noted in #3258, #3260 and #3799. This is a deterministic count over fixed challenge sets; no sampled-protocol soundness error is formalized. Challenge coefficients are the elements 0 and 1 of ZMod 17. Not an enrolled milestone."
+}
