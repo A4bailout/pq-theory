@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: KKH26 first price factor exact on the full field - max useful family C(q,khat)/q, cap for every c >= 1 (formal)",
+  "claim": "Summit T5 (list decoding), stated over the pinned ArkLib CodingTheory.AdditiveSetListDecoding.IsUsefulFamily, no own definitions in any statement. For every finite field F and khat with (khat : F) != 0, some (univ, khat, 1)-useful family S attains |S| * |F| = C(|F|, khat) exactly, and every (univ, khat, c)-useful family with c >= 1 has card at most |S|: the maximum useful-family size on the full field is C(q, khat)/q, so the first |F| factor of the KKH26 pigeonhole price cannot be removed and at c = 1 it is exact. Mechanism: translation S -> S + t shifts e1(S) by khat*t and t -> khat*t is a bijection, so the e1 fibers of khat-subsets are exactly uniform. Satisfiability example: F = ZMod 5, khat = 2, e1 = 0 fiber {{1,4},{2,3}} card 2, 2*5 = 10 = C(5,2). Downstream: the KKH26 price-bound chain (#4042/#3536/#3673) can now decide that the first price factor is not lossy.",
+  "novelty": "Credited #4042 proves C(h,khat) <= |F|^c * Lambda by e1..ec signature pigeonhole and states in limitations that no matching upper bound or sharpness of the |F|^c price is claimed; this piece closes the first-factor part of that explicit gap, in the reverse direction (exact maximum useful-family size with attainment, not a list lower bound). Credited #3536 packing cap C(q,khat-1)/khat is strictly weaker here by the factor q/(q-khat+1) and has no attainment; mechanism differs (translation uniformity vs intersection packing). The hypothesis (khat:F) != 0 is necessary (GF(4), khat=2 fibers 2,2,2 break the cap). Live gh searches 2026-12-28 (open+closed): KKH26 hits all merged (#3673/#4042/#3536/#3502/#2080), usefulFamily only #4042, IsUsefulFamily/subset-sum-fiber/translation-fiber zero hits; no same-topic open or closed piece.",
+  "limitations": "Caps the useful-family mechanism on the full field H = univ only, not Lambda itself (lists not arising from useful families are untouched). Sharpness of the full |F|^c price for c >= 2 is not claimed: small-field enumeration shows e1,e2 fibers are not uniform (ratio 1.10-2.36 at c = 2), so a gap remains there. Requires (khat : F) != 0, which is necessary by the GF(4) counterexample. No statement for proper subsets H of F.",
+  "research_direction": "Summit T5: exact maximum KKH26 useful-family size on the full field; first |F| price factor sharpness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4042",
+      "relationship": "KKH26 pigeonhole Lambda frontier C(h,khat) <= |F|^c * Lambda; limitations explicitly claim no matching upper bound or sharpness of the |F|^c price. This piece closes the first-factor sharpness part, reverse direction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3536",
+      "relationship": "KKH26 useful-family packing frontier; cap C(q,khat-1)/khat in this regime is strictly weaker by q/(q-khat+1) and has no exact attainment."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations mining 2026-12-28 over credited #4042 (sharpness of |F|^c price explicitly not claimed); small-field enumeration probe found e1 fibers exactly uniform at c = 1 (ratio 1.0000 for p in {3,5,7,11,13}, all khat) and non-uniform at c >= 2, fixing scope to the first factor; closest-5 full-text plus closed double-check live via gh search issues --include-prs 2026-12-28. Translation-uniformity mechanism; satisfiability example F = ZMod 5, khat = 2 described in claim/docstring.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4042",
+        "title": "Summit T5: KKH26 pigeonhole useful-family Lambda frontier (credited)",
+        "authors": [
+          "kakolibissas03-sys"
+        ],
+        "relationship": "Pigeonhole price bound; limitations leave matching upper/sharpness unclaimed, first factor closed here.",
+        "priority_evidence": "Merged/credited 2026-12-27; limitations read live via gh 2026-12-28."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3536",
+        "title": "Summit T5: KKH26 useful-family packing frontier (credited)",
+        "authors": [
+          "wushang77"
+        ],
+        "relationship": "Packing cap, strictly weaker in the full-field regime, no attainment.",
+        "priority_evidence": "Merged/credited 2026-12-25; read live via gh 2026-12-28."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-kkh26-first-price-factor-exact-full-field.json",
+    "reproduce": "pnp check research/submissions/t5-kkh26-first-price-factor-exact-full-field.json --lean (Policy v7, Lean 4.36.0; import ArkLib.Data.CodingTheory.ListDecodability.Bounds.KKH26; no dependencies). Axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: limitations mining over credited #4042/#3536, enumeration probe, Lean formalization, submission drafting."
+  }
+}
