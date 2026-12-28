@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: GM-MDS over finite fields for pinned ArkLib (Lovett Thm 1.2, |F| ≥ n + m - 1), RS generator form, AGL24 rigidity at RS domains",
+  "claim": "Selected theorem GMFin.result (Lean 4.36.0; pinned ArkLib@08dd9464 and Mathlib; no dependencies; axioms propext, Classical.choice, Quot.sound; statement 16,948 bytes). Ladder: Summit T5, field size of Reed-Solomon codes. Pinned ArkLib proves Lovett's GM-MDS theorem over the polynomial ring of the points and realizes it only over infinite fields; its GenericZeroPattern.lean says 'Not proved here: [Lov18, Theorem 1.2] (finite fields with |F| ≥ n + k - 1)'. Three parts, in the pinned definitions:\n(1) K a finite field, σ a finite type with n elements, S : Fin m → Finset σ with Finset.IsGenericZeroPattern m S (every nonempty I has #(⋂_{ℓ ∈ I} S ℓ) + #I ≤ m). If n + m ≤ |K| + 1 and n ≤ |K|, there are α : σ ↪ K and linearly independent g : Fin m → K[X], g ℓ ∈ degreeLT K m, with (g ℓ).eval (α i) = 0 for i ∈ S ℓ. This is pinned Polynomial.exists_embedding_linearIndependent_of_isGenericZeroPattern with [Infinite K] replaced by the field size of Lovett's Theorem 1.2.\n(2) If also m ≤ n: some α : σ ↪ K and linearly independent c ℓ ∈ ReedSolomon.code α m with c ℓ i = 0 for i ∈ S ℓ: a generator matrix of the Reed-Solomon code of dimension m on α with zero pattern S (the GM-MDS conjecture, Lov18 Conjecture 1.1).\n(3) H : ι → Finset (Fin (s + 1)) k-weakly partition-connected (pinned IsWeaklyPartitionConnected), N = #{i | (H i).Nonempty}, 2N ≤ |K| + k + 1 and |ι| ≤ |K|: ReedSolomon.IsRigid H k α at some injective domain α : ι ↪ K. Pinned ReedSolomon.exists_isRigid_of_isWeaklyPartitionConnected, the AGL24 step behind the pinned list-size theorems (rung T5.2), needs [Infinite K].\nProof. Pad S to sets of size m - 1 (pinned exists_pad); the coefficient determinant D of the polynomials ∏_{j ∈ S ℓ} (X - C (X j)) is a nonzero polynomial in the points (pinned symbolic independence). Row ℓ has degree at most 1 in X t, and 0 unless t ∈ S ℓ, so degreeOf t D ≤ #{ℓ | t ∈ S ℓ} ≤ m - 1: a point lies in at most m - 1 sets of a generic zero pattern. The ordered difference product V of the points has degree at most n - 1 in each variable, so every degreeOf of D·V is at most n + m - 2 < |K|, and Mathlib's combinatorial Nullstellensatz (MvPolynomial.eq_zero_of_eval_zero_at_prod_finset) gives distinct points with D ≠ 0. (2): evaluation is injective on degree < m ≤ n at distinct points. (3): the pinned FullRank proof with (1) in place of its infinite-field step (N points, m = N - k), the points extended injectively to the empty edges.",
+  "novelty": "New on this track: Lovett's Theorem 1.2 over finite fields of size n + m - 1 in the pinned definitions, its Reed-Solomon generator form, and the pinned AGL24 rigidity step at an injective domain of a finite field. Pinned ArkLib names the gap twice: the GenericZeroPattern.lean docstring ('Not proved here: [Lov18, Theorem 1.2] (finite fields with |F| ≥ n + k - 1)') and docs/kb/papers/Lov18.md ('Conjecture 1.1 / Theorem 1.2 (existence over finite fields with |F| ≥ n + k − 1) and Corollary 1.8 are not formalized'). Credited #91 (900, another wallet) proves the generalized GM-MDS independence over the polynomial ring, Mathlib only; its good points for list sizes need a field above an exponential bound; credited #3708 (900, another wallet) refutes Lovett's Conjecture 1.5; rejected #3935 treats one multiplicity pattern at complex roots of unity. None gives a field of size n + m - 1. The new step is the per-variable degree count of the coefficient determinant, which with the difference product and the Nullstellensatz turns the pinned symbolic theorem into a field-size threshold.\n(3) needs 2N ≤ |K| + k + 1, a bound that does not grow with s. The count of pinned card_filter_not_isRigid_mul_le yields a rigid injective domain when |K| - n + 1 > n s (k - 1), a larger field whenever s (k - 1) > 0; open #4241 (another wallet) sharpens its factor to s C(k, 2). Said openly: the pinned per-variable bound degreeOf_det_submatrix_le (s (k - 1)) with the same Nullstellensatz step would give |K| ≥ n + s (k - 1) (not formalized here), so (3) gives the smaller field exactly when s (k - 1) > 0 and 2N - k - 1 < n + s (k - 1).\nNot new, said openly: the theorem is Lovett's (Lov18; also Yildiz and Hassibi), the argument is the per-variable degree route, written here. The proof of (3) is copied from pinned FullRank.lean (ArkLib, Apache 2.0) with its private span lemma: 40 code lines are shared with that file and 14 with GenericZeroPattern.lean; none with any of our stopped pq-theory items.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91 (credited)",
+      "relationship": "Another wallet. Generalized GM-MDS independence over the polynomial ring of the points (Lovett; Yildiz and Hassibi), Mathlib only, not over ArkLib's definitions; good points for its list-size bound need a field above an exponential bound. No finite field of size n + m - 1. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3708 (credited)",
+      "relationship": "Another wallet. Refutes Lovett's Conjecture 1.5 (multiplicity patterns under V(k)) as pinned ArkLib transcribes it; another statement of the same paper. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3935 (rejected)",
+      "relationship": "Another wallet. Independence of one Lovett multiplicity pattern at complex roots of unity; another question. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/686 (credited)",
+      "relationship": "Ours. List size two at the generalized Singleton radius needs an exponentially large field on every Reed-Solomon domain; why (3), one hypergraph at a time, gives no list-size bound over fields of linear size. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4044 (credited)",
+      "relationship": "Another wallet. Exact IsRigid threshold for last-anchored agreement hypergraphs at every domain; (3) treats every weakly partition-connected hypergraph, with a field-size condition. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4241 (open)",
+      "relationship": "Another wallet, undecided. Sharpens the pinned rank-loss count of non-rigid domains to the factor s C(k, 2); compared in the novelty. Not used."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon field size: GM-MDS zero patterns and AGL24 rigidity over finite fields",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1803.02523",
+        "title": "MDS matrices over small fields: A proof of the GM-MDS conjecture",
+        "authors": [
+          "S. Lovett"
+        ],
+        "relationship": "Theorem 1.2 (existence over finite fields with |F| ≥ n + k - 1), formalized here for sets in the pinned ArkLib form, with the Reed-Solomon generator form (Conjecture 1.1). Paper cited as pinned ArkLib cites it; it was not opened from the working environment.",
+        "priority_evidence": "Cited by pinned ArkLib@08dd9464 as [Lov18] (GenericZeroPattern.lean, docs/kb/papers/Lov18.md: arXiv 1803.02523)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ToMathlib/RingTheory/Polynomial/GenericZeroPattern.lean",
+        "title": "ArkLib GenericZeroPattern.lean at the pin",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned definitions and theorems used: IsGenericZeroPattern, exists_pad, the symbolic independence and the determinant lemmas; its infinite-field realization is the model of (1). Its docstring names Theorem 1.2 as not proved.",
+        "priority_evidence": "Pinned ArkLib commit 08dd9464, the verifier image's ArkLib; equal on ArkLib main (upstream check)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/ReedSolomon/FullRank.lean",
+        "title": "ArkLib FullRank.lean at the pin",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Its proof of exists_isRigid_of_isWeaklyPartitionConnected and its private span_range_eq_degreeLT are copied for (3) (Apache 2.0), with (1) in place of the infinite-field step and an injective extension to the empty edges.",
+        "priority_evidence": "Pinned ArkLib commit 08dd9464, the verifier image's ArkLib; equal on ArkLib main (upstream check)."
+      }
+    ],
+    "discovery_basis": "Started on 27 Dec 2026 from the pinned docstring and the Lov18 note of ArkLib, which name Theorem 1.2 as not proved. A brute-force search over small prime fields (278 random generic zero patterns) found every pattern realizable; it is not evidence, the Lean proof is.\nSearch on 28 Dec 2026 (data of 05:05 UTC): the titles of the evidence index in all statuses (3,369 entries), the 1,094 merged records and the records of the 241 open heads that carry one (of 243 open heads, up to #4338), 29 terms (GM-MDS, generic zero pattern, Lovett, Yildiz, Hassibi, Dau, Theorem 1.2, MDS, generator matrix, field size, and the words of the mechanism: Nullstellensatz, Vandermonde, degreeOf, Schwartz-Zippel, IsRigid, weakly partition-connected, intersection matrix, rank loss). No record found gives these results; the 8 merged records near the subject treat other statements. Open heads near the subject: #4241, #4273, #4317 (read; another question)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gm-mds-finite-fields-and-agl24-rigidity.json",
+    "reproduce": "Run pnp check research/submissions/t5-gm-mds-finite-fields-and-agl24-rigidity.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2; imports three pinned ArkLib modules (GenericZeroPattern, ReedSolomon, FullRank) and Mathlib's Combinatorics.Nullstellensatz; no dependencies). Selected theorem GMFin.result. The official verifier (pnp 6e34c177, policy 35337bf5) passed on 27 Dec 2026: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 16,948 bytes (hash 4d610dc3), probe 3 parts, 0 fallen. No native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the theorem (Lovett), ArkLib's definitions, its symbolic GM-MDS independence, padding and determinant lemmas, the proof of the AGL24 rigidity step and its private span lemma (copied from FullRank.lean, Apache 2.0), Mathlib (among it the combinatorial Nullstellensatz). Ours: the per-variable degree count of the coefficient determinant, the ordered difference product and its degree bound, the finite-field realization with its edge cases, the Reed-Solomon generator form, the finite-field rigidity at an injective domain, the comparison, and the Lean development. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Existence only: no algorithm and no explicit points. The size n + m - 1 is not shown to be necessary; the brute-force search (not part of the proof) found every tested pattern realizable already at |K| = n. Sets only: the multiplicity patterns of Lov18 Theorem 1.7 (vanishingFamily) and Corollary 1.8 are not treated. (3) gives one rigid domain per hypergraph, not one domain for all hypergraphs at once, so it gives no list-size bound; our credited #686 shows that list size two at the generalized Singleton radius needs an exponentially large field on every domain. (3) is the weaker bound when N is large against s k (see the novelty). Not an enrolled milestone."
+}
