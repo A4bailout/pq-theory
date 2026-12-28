@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: KKH26 useful families on a multiplicatively invariant domain - all-zero signature or scaling cap |S|*h <= c*C(h,khat) (formal)",
+  "claim": "Summit T5 (list decoding), stated over the pinned ArkLib CodingTheory.AdditiveSetListDecoding.IsUsefulFamily, no own definitions in any statement. For a finite field F, a multiplicatively invariant domain H (0 not in H and x in H iff t*x in H for every t in H), and a KKH26 useful family S of khat-subsets of H with signature length c, either every member has all-zero signature e_i = 0 for 1 <= i <= c, or |S| * |H| <= c * C(|H|, khat); in fact c may be replaced by any index i with 1 <= i <= c and lam i != 0.",
+  "novelty": "Credited #4042 proves C(h,khat) <= |F|^c * Lambda by signature pigeonhole and states in limitations that no matching upper bound or sharpness of the |F|^c price is claimed; credited #3536 caps a useful family by intersection packing, weak near-full (khat close to h). This piece caps the useful-family mechanism itself on a multiplicatively invariant domain H at every c: a nonzero signature value forces |S|*|H| <= i*C(|H|,khat) via the scaling orbit H x S -> khat-subsets with fibers <= i (t^i = a root bound), stronger than packing exactly when c*C(h-khat+c,c) < h, e.g. khat=h-1, c=2, h>6 (cap 2 versus packing h/3). The all-zero-signature exception is necessary (cube roots of unity, khat=3, c=2: 1*3 > 2*C(3,3)). Distinct from open #4364 (H = full field, c=1 exact max by translation): domain shape, arbitrary c, dichotomy structure and mechanism all differ.",
+  "limitations": "Caps the useful-family mechanism, not Lambda itself; no statement for the all-zero signature (the displayed counterexample shows none is possible at this strength) and none for domains that are not multiplicatively invariant. In the regime khat << h the packing cap of #3536 can be stronger; the scaling cap is the stronger bound exactly when c*C(h-khat+c,c) < h.",
+  "research_direction": "Summit T5: KKH26 useful-family mechanism cap on multiplicatively invariant (smooth) domains; price-factor lossiness near-full.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4042",
+      "relationship": "KKH26 pigeonhole Lambda frontier C(h,khat) <= |F|^c * Lambda; limitations explicitly claim no matching upper bound or sharpness of the |F|^c price. This piece bounds the useful-family mechanism from above."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3536",
+      "relationship": "KKH26 useful-family packing frontier (distinct members meet in at most khat-c-1 points). Scaling cap is stronger when c*C(h-khat+c,c) < h."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4364",
+      "relationship": "Open depth piece: full-field H, c=1 exact max C(q,khat)/q by translation uniformity. Different domain shape, arbitrary c here, dichotomy, scaling-orbit mechanism."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations mining 2026-12-28 over credited #4042 (no matching upper bound claimed) and #3536 packing weak regime near-full; small-field probe H=F_p^*, p in {5,7,11,13}, c=2, no counterexample; closest-5 full-text plus closed double-check live via gh search issues --include-prs 2026-12-28.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4042",
+        "title": "Summit T5: KKH26 pigeonhole useful-family Lambda frontier (credited)",
+        "authors": [
+          "kakolibissas03-sys"
+        ],
+        "relationship": "Pigeonhole price bound C(h,khat) <= |F|^c * Lambda; limitations explicitly claim no matching upper bound or sharpness of the |F|^c price. This piece bounds the useful-family mechanism from above on a multiplicatively invariant domain.",
+        "priority_evidence": "Merged/credited; limitations read live via gh 2026-12-28."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3536",
+        "title": "Summit T5: KKH26 useful-family packing frontier (credited)",
+        "authors": [
+          "wushang77"
+        ],
+        "relationship": "Packing cap, weak near-full (khat close to h); scaling cap is stronger exactly when c*C(h-khat+c,c) < h.",
+        "priority_evidence": "Merged/credited; read live via gh 2026-12-28."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4364",
+        "title": "Summit T5: KKH26 first price factor exact on the full field (own, open)",
+        "authors": [
+          "xiaoyu7799"
+        ],
+        "relationship": "Full-field H=F, c=1 translation exactness; this piece is the multiplicative-invariance scaling dichotomy for arbitrary c and proper invariant H, different mechanism and scope.",
+        "priority_evidence": "Own open PR, read live via gh 2026-12-28."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-kkh26-scaling-cap-multiplicative-domain.json",
+    "reproduce": "pnp check research/submissions/t5-kkh26-scaling-cap-multiplicative-domain.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: limitations mining over credited #4042/#3536, enumeration probe, Lean formalization, submission drafting."
+  }
+}
