@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact degree of AGL24 intersection-matrix minors, sharpened rank-loss bound, zero-collapse frontier and exact K4 Menelaus count (formal)",
+  "claim": "For ArkLib's AGL24 intersection matrix (ListDecodability/Bounds/ReedSolomon/IntersectionMatrix.lean, RankLoss.lean): (1) For any commutative ring R, hypergraph H : ι → Finset (Fin (s+1)) and row selector ρ : Fin s × Fin k → IntersectionRow H, the square minor det((intersectionMatrix R H k).submatrix ρ id) is homogeneous of exact degree s·C(k,2). (2) For a finite field F and a k-weakly partition-connected H : Fin n → Finset (Fin (s+1)), the set S of non-rigid injective domains α : Fin n ↪ F satisfies |S|·(|F| - n + 1) ≤ s·C(k,2)·|Fin n ↪ F|, sharpening card_filter_not_isRigid_mul_le, whose degree factor is s·n·(k-1). (3) Both degree bounds are attained simultaneously over every field: for n = 1 + s(k-1), the hypergraph with one full hyperedge and k - 1 parallel copies of each star edge {j, s} is k-weakly partition-connected and has a nonzero minor of total degree exactly s·C(k,2) and degree exactly s(k-1) in variable 0. (4) Zero collapse: if s ≤ 1, k ≤ 1, or s = k = 2, every injective domain is rigid for every k-weakly partition-connected H. (5) For the complete graph K4 (six edges on four vertices) at k = 2 over a finite field of size q, K4 is 2-weakly partition-connected, an injective domain f : Fin 6 ↪ F is non-rigid iff it satisfies the Menelaus equation (f3 - f0)(f4 - f1)(f5 - f2) = (f3 - f1)(f4 - f2)(f5 - f0), and the number of non-rigid injective domains is exactly q(q-1)(q-5)(q-2)(q-4) in characteristic 2 and q(q-1)(q-5)(q-3)^2 otherwise.",
+  "novelty": "origin/research contains no artifact using card_filter_not_isRigid, degreeOf_det_submatrix_le or intersectionMatrix. Ledger PRs on the AGL24 stack treat different statements: #4044 (merged) the IsRigid threshold for last-anchored hypergraphs, #4161 (open) certificate bank sizes, #2875 (merged) hypergraph weight slack, #3551 (merged) existence of weakly partition-connected subfamilies. The exact minor degree s·C(k,2), the sharpened rank-loss inequality, the simultaneous attainment, the zero-collapse frontier and the exact K4 non-rigidity count with its characteristic-2 bifurcation are new.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ListDecodability/Bounds/ReedSolomon/RankLoss.lean (card_filter_not_isRigid_mul_le) and IntersectionMatrix.lean (degreeOf_det_submatrix_le)",
+      "relationship": "Pinned baselines with degree factor s·n·(k-1); this result replaces it by the exact homogeneous degree s·C(k,2), shows attainment, and gives exact counts in small cases."
+    },
+    {
+      "reference": "Alrabiah, Guruswami, Li (AGL24), random Reed-Solomon codes achieve list-decoding capacity",
+      "relationship": "Source of the intersection-matrix / rigidity framework formalized in ArkLib."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #4044, #2875, #3551 (merged) and #4161 (open)",
+      "relationship": "Other AGL24 statements (rigidity threshold for last-anchored hypergraphs, weight slack, subfamily existence, certificate banks); no minor-degree or non-rigidity count."
+    }
+  ],
+  "research_direction": "Summit T5 random-domain Reed-Solomon list decoding: rank loss of AGL24 intersection matrices",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-27: GitHub PR searches in MuncleUscles/pq-theory for isRigid, RankLoss, intersectionMatrix and partition-connected (#4044, #4161, #2875, #3551 read), and origin/research has no artifact using these names. The degree computation, constructions and the K4 count were derived directly and checked in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-intersection-matrix-rank-loss-sharp-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-intersection-matrix-rank-loss-sharp-frontier.json --lean. Locally compiled inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent team under one wallet: an Antigravity agent found the results and wrote the Lean proof; Claude set the target area, checked novelty against the ledger, reviewed the statement and packaged the submission."
+  },
+  "limitations": "Exact tightness of the non-rigidity probability for general s ≥ 4 or k ≥ 3 is open; only K4 (s = 3, k = 2) has an exact count. The sharpened RandomDomain.lean corollary is not included."
+}
