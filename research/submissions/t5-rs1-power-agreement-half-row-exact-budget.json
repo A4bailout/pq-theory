@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact half-agreement budget (e+2)l + 2 floor(l/(e-1)) for ArkLib RS power agreement at n = 2e (formal)",
+  "claim": "Let F be a field, d : ι ↪ F an injective domain with n = |ι| = 2e and e ≥ 2, and consider ArkLib UniformExactPowerAgreement for dimension one, threshold e and curve degree at most l. (1) For every batched word w : Fin (l+1) → ι → F, the exceptional parameter set has size at most (e+2)l + 2⌊l/(e-1)⌋. (2) For l = 1 and e ≥ 3 the least universal budget is exactly e + 2 over every field; at e = 2 the value 6l is attained by a six-pair construction (four slopes with distinct pair sums). (3) Whenever l distinct l-th roots of 1 and of e + 1 distinct values exist, no budget below (e+2)l is universal (power-fiber construction). (4) For every polynomial data Q, G, A_i with P_i = Q + G ∏_{j≠i} A_j of degree at most l, each with l distinct roots, pairwise disjoint root sets disjoint from the l + 2⌊l/(e-1)⌋ distinct roots of G ∏ A_j, no budget below (e+2)l + 2⌊l/(e-1)⌋ is universal; such data exist over ℂ, so (1) is sharp there. The extra term 2⌊l/(e-1)⌋ comes from a class of e - 1 equal columns: with D outside parameters and minimum omission count t, every other column is omitted at least k = max(t, D - l - t) times, forcing (e-1)k ≤ l and D ≤ l + 2k. This completes the exact budget of the half-agreement row that PR #3757 left open (it settled n ≥ 2e + 1).",
+  "novelty": "PR #3757 (merged, ours) determined the exact budget (e+1)l for n ≥ 2e+2 and (e+2)l at n = 2e+1 but left the half-agreement row n = 2e open. Searches for PowerAgreement, UniformExactPowerAgreement and half agreement curve in MuncleUscles/pq-theory return no other PR on this ArkLib quantity (#3328, #3832, #76 concern different line/affine-space statements). The value (e+2)l + 2⌊l/(e-1)⌋, its non-linear correction term, the omission-count argument that produces it and the matching product construction are new.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 UniformExactPowerAgreement (ReedSolomon power agreement for constant messages)",
+      "relationship": "The pinned definition whose universal exceptional budget is determined here at n = 2e."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3757 (merged)",
+      "relationship": "Exact budget (e+1)l for n ≥ 2e+2 and (e+2)l at n = 2e+1 for the same quantity; this result settles the remaining row n = 2e, where the answer gains the extra term 2⌊l/(e-1)⌋."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #3328, #3832, #76 (merged)",
+      "relationship": "Exceptional challenges on interleaved RS lines and affine spaces; different quantities, no power-agreement budget."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon power agreement: exact exceptional budgets across all agreement rows",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-27: GitHub PR searches in MuncleUscles/pq-theory for PowerAgreement, UniformExactPowerAgreement and half agreement curve (all results read by title; #3757 read in full as our own prior result). The upper bound, the omission-count lemma and the constructions were derived directly and checked in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs1-power-agreement-half-row-exact-budget.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs1-power-agreement-half-row-exact-budget.json --lean. Locally compiled inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent team under one wallet: a Codex agent found the exact value, the omission-count argument and the constructions and wrote the Lean proof; Claude set the target, checked novelty against the ledger, reviewed the statement and packaged the submission."
+  },
+  "limitations": "Lean proves the upper bound over every field and the lower bounds under explicit root-splitting hypotheses; existence of data satisfying them is argued over ℂ in the record, not in Lean. A particular small field can have a smaller optimum. Only dimension one is treated."
+}
