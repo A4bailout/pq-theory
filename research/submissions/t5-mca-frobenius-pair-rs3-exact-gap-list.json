@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: MCA pair (x^p,x^(2p-1)) vs RS(p^2,3), p>=11: gap p to 2p-1, bad seeds (p^2-1)/2 (formal)",
+  "claim": "Theorem McaPair.result (Lean 4.36.0, pinned ArkLib polynomialOfCoeffs intake root, dependencies []). Prime p at least 11, F of characteristic p with |F|=p^2, seed r in F, dimension-three Reed-Solomon message polynomialOfCoeffs c, c=(c0,c1,c2), against the MCA centre x^p+r*x^(2p-1) on the whole field; agreement counts are written out in full in the statement with no candidate-defined declaration. (1) Gap and classification: agreement is at most p or exactly 2p-1, and agreement exactly 2p-1 holds iff (1-4*r^(p+1))^((p-1)/2)=-1, c0=0, c1=-r^p, c2=0, so the top attainer -r^p*x is unique when it exists. (2) Exactly (p^2-1)/2 bad seeds r satisfy the nonsquare condition.",
+  "novelty": "Differentiators first. Open #2294 is dimension two for the single centre x^(2p-1), spectrum {0,1,2,3,2p-1}; it has no seed, no quadratic decoder, no bad-seed count and no good-seed list. Credited #924 is the single Frobenius centre x^p against RS(p^2,k), list p(p+1) at p; here the pair centre x^p+r*x^(2p-1) creates a second level at 2p-1 for exactly half the seeds. Mechanism: a non-line quadratic agreeing at x makes (x,x^p) a common point of the agreement cubic rY^2+XY-(aX^3+bX^2+cX)=0 and its Frobenius-conjugate swap; the linear subresultant elimination gives an explicit degree-9 resultant in x with leading coefficient -(a^p)^2*a^3*r^2, so non-lines agree in at most 9<p points for p at least 11 (at most 4 when r=0 by Frobenius composition, at most 3 for a=0,c nonzero,r nonzero by a cubic in the unit variable t=x^(p-1)). Lines are counted exactly by unit-circle fibres: agreement 1+(p-1)*#{t in mu_{p+1}: r t^2+t=b}, two unit roots iff b=-r^p and 1-4r^(p+1) is a prime-field nonsquare, bad seeds counted by the norm map r to r^(p+1) with fibres p+1 over (p-1)/2 bad norms, and h(t)=t+r t^2 is injective on mu_{p+1} exactly for good seeds (proved internally, not stated, to stay inside the canonical gate). Duplicate search live 2026-12-27 paged to total: MCA pair Frobenius quadratic agreement 0, x^(2p-1) quadratic agreement 0, mutual correlated agreement RS(p^2,3) 0, Frobenius monomial pair bad seed 0; correlated agreement Frobenius pair total 2 (closed #4068 multi-seed curve batching, closed #30 quartic pencil, neither is this centre). Refill-hour recheck 2026-12-27: duplicate totals unchanged, #4068 now closed unmerged, slug still free on research and main.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2294",
+      "relationship": "Open. Dimension two, single centre x^(2p-1) vs RS(p^2,2), spectrum {0,1,2,3,2p-1}. Here dimension three with the seeded pair centre x^p+r*x^(2p-1): gap p to 2p-1 for quadratics, unique top attainer classified by a prime-field nonsquare condition, exact bad-seed count (p^2-1)/2, none stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/924",
+      "relationship": "Credited. Single Frobenius centre x^p vs RS(p^2,k), list p(p+1) at p. Here adding the seed term r*x^(2p-1) creates the 2p-1 level for exactly half the seeds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4068",
+      "relationship": "Closed unmerged. Multi-seed curve batching forcing criterion over field extensions. Different objects: no Reed-Solomon centre, no agreement spectrum, no bad-seed count."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list-decoding, MCA pair x^p+r*x^(2p-1) vs RS(p^2,3): exact gap and bad seeds",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2294",
+        "title": "Summit T5.2/T5.4: centre x^(2p-1) vs RS(p^2,2) exact spectrum cliff {0,1,2,3,2p-1}",
+        "authors": [
+          "unknown"
+        ],
+        "relationship": "Dimension-two single-centre spectrum. This record is the dimension-three seeded pair, where quadratics need resultant elimination against the Frobenius-conjugate cubic.",
+        "priority_evidence": "Gap at most p or exactly 2p-1 for quadratics, top iff (1-4r^(p+1))^((p-1)/2)=-1 and word -r^p*x, bad seeds (p^2-1)/2."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/924",
+        "title": "Summit T5.2/T5.4: Frobenius centre x^p vs RS(p^2,k) list cliff",
+        "authors": [
+          "unknown"
+        ],
+        "relationship": "Single Frobenius centre list p(p+1) at p, recovered here only at seed r=0 and excluded from the good-seed list.",
+        "priority_evidence": "Seeded pair gap and bad-seed count."
+      }
+    ],
+    "discovery_basis": "Unit variable t=x^(p-1) makes the centre x*(t+r t^2), so lines are counted by unit-circle fibres and the top level is a discriminant nonsquare condition. Non-line quadratics are bounded by eliminating y=x^p between the agreement cubic and its Frobenius-conjugate swap: the linear subresultant P(x)y+Q(x) gives resultant rQ^2-xPQ-(a x^3+b x^2+c x)P^2 of degree 9 with leading coefficient -(a^p)^2 a^3 r^2, below p for p at least 11. Bad seeds are counted through the norm map with fibre size p+1, and injectivity of t+r t^2 on the unit circle for good seeds is proved internally."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-mca-frobenius-pair-rs3-exact-gap-list.json",
+    "reproduce": "Lean 4.36.0 --trust=0 on artifact imports plus source; axioms propext, Classical.choice, Quot.sound only; canonical, triviality and evidence measured locally in the build lane."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Produced by an AI coding agent run by the PR author, the contributor of record. The agent found the MCA pair spectrum, the resultant elimination bound and the norm-map bad-seed count, formalised them in Lean, and measured canonical size locally."
+  },
+  "limitations": "Prime p at least 11 only: the resultant bound for non-lines is 9, which is below p exactly in this regime; p=7 is not claimed here even though the same spectrum is visible computationally, and p=5 genuinely fails. Whole-field domain, dimension three, one seed r. Agreement values strictly below p for non-line quadratics are bounded (9, 4 or 3 by case) but not classified level by level; the exact statements are the gap, the top classification and the bad-seed count. The good-seed list at p (p+1 lines) is proved in an internal lemma but not stated, because stating it pushed the canonical statement over the size gate."
+}
