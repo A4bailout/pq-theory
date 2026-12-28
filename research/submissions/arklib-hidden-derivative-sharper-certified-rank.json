@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: halving the ArkLib hidden-derivative certified rank bound, with the optimal constant and the consumer hypothesis weakened",
+  "research_direction": "ArkLib hidden-derivative interpolation: how much of the certified enlarged rank bound is slack, and what is the optimal free-order constant",
+  "claim": "SharperCertifiedRank.certifiedEnlargedRankBound_sharpened states four laws about ReedSolomon.HiddenDerivative.certifiedEnlargedRankBound (ArkLib@08dd9464) in pinned constants only. First, a sharper general estimate: 2 d times the certified rank is at most (m (m + 1) + 2 m d) (m + M + 1) Lambda_d(W + m), obtained by keeping the contact thresholds ceil((m - r) / d), which decrease in r, and summing them exactly instead of replacing each by a uniform k with m <= d k as certifiedEnlargedRankBound_le_of_le_mul does. Second, at the free-order parameters m = M = d^3 this gives 2 d^8 Lambda_d(W + d^3), exactly half of the pinned certifiedEnlargedRankBound_le_four_mul_d_pow_eight. Third, the constant 2 is least: any c for which the same bound holds for every d and W satisfies 2 <= c, because at d = 1 the certified rank equals twice the higher-jet count, so the second and third laws together determine the optimal constant. Fourth, the improvement is carried through to the statement the interpolation argument consumes: n certified rank bounds stay below the dimension of the exact interpolation space under the scalar hypothesis n (2 d^8 R) < (K - 1) H^3, in place of the pinned n (4 d^8 R) < (K - 1) H^3.",
+  "novelty": "The pinned estimate loses a factor of two twice over, and the module says so nowhere. certifiedEnlargedRankBound_le_of_le_mul replaces every contact threshold by a uniform bound, although the thresholds decrease in the T-degree r while the strip they multiply grows only linearly, and certifiedEnlargedRankBound_le_four_mul_d_pow_eight then rounds d^5 (2 d^3 + 1) up to 4 d^8. Summing the thresholds exactly recovers both factors and halves the free-order constant, and the d = 1 case shows the halved constant is attained, so this is not one more upper bound but the optimal one for that estimate. The fourth law is the point of the exercise: the hypothesis of n_mul_certifiedEnlargedRankBound_lt_finrank_exactInterpolationSpace is weakened by the same factor, so every parameter set with n (2 d^8 R) < (K - 1) H^3 <= n (4 d^8 R), which the pinned chain cannot serve, now satisfies the rank-versus-dimension inequality the hidden-derivative interpolation argument rests on. No merged or open pq-theory PR mentions certifiedEnlargedRankBound, contactThreshold, weightedHigherJetCount or the FreeOrderDimension module.",
+  "limitations": "The certified bound is itself an upper bound obtained from an exhibited part of the kernel, not the exact rank, so halving it sharpens the pinned estimate of that bound and not the rank of the enlarged constraint map. Optimality is of the constant in the free-order shape c d^8 Lambda_d(W + d^3) and is forced by d = 1; for large d the general law leaves the lower-order m d correction, which a more careful treatment of the boundary strips could remove. The real-parameter consequences of the module, which pass through the shell estimate and the three scalar inequalities, are not restated; only the arithmetic hypothesis they feed is weakened.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Source of certifiedEnlargedRankBound, contactThreshold, weightedHigherJetCount, goodHigherExponents and exactInterpolationSpace, and of the two estimates this result sharpens; the statement uses only these pinned definitions and Mathlib."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned certified rank estimate, observed that it replaces a decreasing sequence of contact thresholds by its largest value and then rounds the resulting polynomial up, summed the thresholds exactly, and proved the sharper bound, its optimality and the weakened consumer hypothesis against the pinned commit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the slack, derived the laws and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-hidden-derivative-sharper-certified-rank.json",
+    "reproduce": "pnp check research/submissions/arklib-hidden-derivative-sharper-certified-rank.json --lean"
+  }
+}
