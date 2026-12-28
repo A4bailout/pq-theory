@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: printed profile list size 3 at rate (n-2m)/n forces m(s+3) <= 2n",
+  "claim": "Summit T5, over pinned ArkLib CodingTheory.IsSubspaceDesign, Code.Lambda, LinearCode.alphabetRate. For every field F, s>=1, m>=1, n>=1 and code C<=(F^s)^n that is a subspace design for the printed profile tau r=s*R/(s-r+1) on 1<=r<=s (1 outside), R=alphabetRate C=(n-2m)/n, Lambda(C,(1-R)/2)>=3 at radius m/n forces m*(s+3)<=2n and 3m<=n; at m=1, s<=2n-3, so s>=2n-2 forces Lambda<=2 at rate (n-2)/n. Root consequences: dim C=s*(n-2m), tau 1=R, s+3<=2n, s*m<=dim C. Proof: r=1 bound gives nonzero weight>=2m, so three centre supports are disjoint of size exactly m; difference plane span{c1-c0,c2-c0} vanishing sum>=2n-3m against r=2 cap 2s(n-2m)/(s-1), giving m(s+3)<=2n.",
+  "novelty": "Credited #3863: Lambda>=2 forces s|dim C and n-dim C/s even; automatic at rate (n-2m)/n, no s bound. Credited #4109 realizes Lambda>=2 at s=1 and names s>=2 and larger lists open. Open #4272: Lambda>=3 forces rate>=1/3, no alphabet-exponent threshold. This is the codimension-2m threshold Lambda>=3 => m(s+3)<=2n (m=1: s<=2n-3), via the r=2 vanishing sum of the difference plane; neither neighbour implies any s bound. Live search 2026-12-28 incl. closed returns only #3863/#4109/#3610/#4272.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3863",
+      "relationship": "Credited list-2 condition Lambda>=2 => s|dim C, n-dim C/s even; automatic at (n-2m)/n, no s bound, no Lambda>=3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4109",
+      "relationship": "Credited s=1 Lambda>=2 realization; limitations name s>=2 and L>=3 open. Here: necessary s-threshold, codim 2m."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4272",
+      "relationship": "Open Lambda>=3 => rate>=1/3, disjoint supports; no s bound, weaker for large s."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3610",
+      "relationship": "Credited printed profile cannot force list 1 at rate 1/n; witness family, different regime."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "Pinned IsSubspaceDesign and printed profile; no list-3 threshold upstream."
+    }
+  ],
+  "research_direction": "Summit T5: subspace-design printed-profile list-size-3 parameter threshold over pinned ArkLib.",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations of credited #4109 (s>=2, L>=3 open) and #3863 (list-2 parity), open #4272 rate threshold. Mechanism: weight>=2m, disjoint centre supports, vanishing sum>=2n-3m vs r=2 cap 2s(n-2m)/(s-1). m=1 threshold sharp on paper (kernel construction, Lambda=n-2, not formalised). Live double search incl. closed: only prior_art neighbours.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4109",
+        "title": "T5: printed subspace-design profile at s = 1 is realized with Lambda >= 2 at rate (n-2)/n for every n >= 3, closing #3863 sufficiency",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited result whose limitations name s >= 2 realization and larger-list classification as open.",
+        "priority_evidence": "Merged and credited; limitations read from the merged submission JSON; live search 2026-12-28 returns no s-threshold for Lambda >= 3."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-printed-profile-list3-codim2m-threshold.json",
+    "reproduce": "Check Contribution.printed_list3_threshold, pinned Lean 4.36.0/Policy v7, over IsSubspaceDesign/Code.Lambda/alphabetRate. Local compile PASS, no sorry."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalisation of the list-size-3 alphabet-exponent threshold for the printed profile."
+  },
+  "limitations": "Necessary only: sufficiency (Lambda>=3 when m(s+3)<=2n; m=1 kernel construction Lambda=n-2 for s<=2n-3) not formalised; Lambda>=2 for s>=2n-2 at rate (n-2)/n open. Rate exactly (n-2m)/n; other rates unclassified."
+}
