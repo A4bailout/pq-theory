@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: polynomial generator independence necessity exact frontier - sub-1 zero-evading error iff defining family linearly independent",
+  "claim": "Directly over the pinned ArkLib@08dd9464 declarations CoreDefinitions.IsZeroEvadingGenerator, CoreDefinitions.IsPolynomialGeneratorOf and PolynomialGenerator.poly_gen_is_zero_evading (ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean), Contribution.result proves the exact necessity frontier for polynomial proximity generators on Summit T5. Fix a finite field F, seed sets S i nonempty, a family P of multivariate polynomials, and a generator G evaluating P at uniform seeds, with strict degree bound maxTotalDegree P < minSeedCard S. Then (1) G is zero-evading with some error eps < 1 if and only if P is linearly independent over F; and (2) sharpness is total: if P is dependent, IsZeroEvadingGenerator G eps holds if and only if eps = 1, because a nonzero annihilating test vector is orthogonal to every generator output. Sufficiency is the pinned Schwartz-Zippel bound eps = maxTotalDegree/minSeedCard < 1. Necessity shows linear independence of the defining family is the exact security boundary of the polynomial proximity generator, not a convenience hypothesis: any dependence collapses zero-evading error to exactly 1.",
+  "novelty": "Upstream ArkLib@08dd9464 proves only sufficiency: poly_gen_is_zero_evading assumes IsPolynomialGeneratorOf, whose first component is linear independence, and bounds the error by maxTotalDegree/minSeedCard. Neither upstream nor any pq-theory submission states that independence is necessary for sub-1 error, nor that dependence forces error exactly 1 via an annihilating test vector. Dedup 2026-12-20, live re-scan 2026-12-25: GitHub search (open+closed) IsPolynomialGeneratorOf 0, poly_gen_is_zero_evading 0, LinearIndependent zero-evading 0; minSeedCard only open #3578 (affine seed grid, distinguished in prior_art); polynomial generator independence only merged #2457. Near neighbours are concrete-generator spectra (affine-space merged #2457, affine seed-grid open #3578, monomial closed #2315, eq closed #2399) and the tensor composition law credited as #2418; none characterizes when a general polynomial generator can have sub-1 zero-evading error.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean (CoreDefinitions.IsZeroEvadingGenerator, CoreDefinitions.IsPolynomialGeneratorOf, PolynomialGenerator.poly_gen_is_zero_evading, PolynomialGenerator.minSeedCard)",
+      "relationship": "Pinned declarations the root statement names and constrains; upstream proves sufficiency of linear independence plus degree bound for zero-evading error maxTotalDegree/minSeedCard, not its necessity or the exact error-1 collapse under dependence proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2418 (merged, credited 475) t5-tensor-zero-evading-generator-exact-frontier",
+      "relationship": "Tensor composition law for zero-evading error over the same pinned module and imports; no polynomial generator, no linear-independence condition, no necessity direction."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2457 (merged 2026-12-20) affine-space generator zero-evading exact spectrum",
+      "relationship": "Exact spectrum of one concrete affine generator (dot-product fiber 0 or q^(l-1), uniform, sharp); does not characterize sub-1 error for a general polynomial generator or state independence necessity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2315 (closed, unmerged) zero-evading monomial generator exact spectrum",
+      "relationship": "Exact spectrum of the concrete monomial generator; no general polynomial family, no dependence collapse."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2399 (closed, unmerged) eq generator zero-evasion exact frontier",
+      "relationship": "Exact error of the concrete eq generator; no general polynomial generator characterization."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3578 (closed, unmerged; live rescan 2026-12-28) affine-space generator zero-evading exact frontier over a seed grid (max prod n / min n, attained, collapse iff min n = 1)",
+      "relationship": "Concrete affine-space generator on a seed grid, mentioning minSeedCard only as the grid seed-count quantity; it does not state any condition on a general polynomial family P, no linear-independence necessity, and no dependence collapse to error exactly 1. The present result is the general polynomial-generator frontier: sub-1 zero-evading error iff the defining family is linearly independent, with total error-1 collapse under dependence."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3873 (closed, unmerged) T5 exact polynomial-generator frontier for the pinned ArkLib affine-space generator",
+      "relationship": "Shows the concrete affine-space generator is a polynomial generator via the explicit linearly independent family Fin.cons 1 (fun i => MvPolynomial.X i), with seed restrictions and a maxTotalDegree dichotomy. It does not characterize sub-1 zero-evading error for a general polynomial generator, state independence necessity, or prove the dependence collapse to error exactly 1 proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4359 (closed, invalid terminal 2026-12-28) same slug, first submission of this result",
+      "relationship": "Same result by the same author; isolated verifier stopped it before merit review for no_self_defs_in_statement because candidate-defined local Fintype/SampleableType instances (mirroring upstream local instances) were embedded in the root statement via minSeedCard/IsZeroEvadingGenerator. This resubmission removes all candidate-defined instances: the root statement quantifies over arbitrary Fintype/SampleableType instance variables, with a private instance-independence lemma transporting the pinned upstream bound. No other change to the mathematical claim."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity generators: exact necessity of linear independence for sub-1 zero-evading error of pinned ArkLib polynomial generators",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+        "title": "ArkLib.Data.CodingTheory.ProximityGenerator.Basic at 08dd9464 (IsZeroEvadingGenerator, IsPolynomialGeneratorOf, poly_gen_is_zero_evading)",
+        "relationship": "Pinned declarations the root statement names and constrains; local ArkLib checkout is exactly this commit and the assembled proof compiles against it.",
+        "priority_evidence": "pq-theory Policy v7 Wave2 pins ArkLib@08dd9464; objective Summit T5 includes Reed-Solomon proximity gaps and correlated agreement, whose generator layer is this module.",
+        "authors": [
+          "Katerina Hristova"
+        ]
+      }
+    ],
+    "discovery_basis": "Collision check 2026-12-20: GitHub issue search (open+closed) IsPolynomialGenerator 0, IsPolynomialGeneratorOf 0, poly_gen_is_zero_evading 0, minSeedCard 0, maxTotalDegree zero-evading 0, LinearIndependent zero-evading 0, annihilating test vector 0; IsZeroEvadingGenerator only #2418 (merged tensor law) and #2356 (closed zero-code MCA), both disclosed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-polynomial-generator-independence-necessity-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-polynomial-generator-independence-necessity-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact iff characterizing sub-1 zero-evading error of a pinned ArkLib polynomial generator by linear independence of its defining family under the strict degree bound, including the sharp annihilating-test-vector collapse to error exactly 1 under any dependence."
+  },
+  "limitations": "Zero-evading layer only: no MCA/mcaError bound, proximity-gap or list-decoding claim. The strict degree bound maxTotalDegree P < minSeedCard S is essential for sufficiency; at equality the pinned bound reaches 1 and the iff is not claimed. Seeds are uniform over nonempty finite seed sets, exactly as in the pinned upstream theorem."
+}
