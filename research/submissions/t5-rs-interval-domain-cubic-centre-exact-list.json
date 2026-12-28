@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Interval-domain cubic centre x^3 exact agreement spectrum per p mod 4",
+  "claim": "For a prime p >= 5, let D = {1, ..., (p-1)/2} in ZMod p (consecutive evaluation domain), centre x^3, and lines u*x+v. Let A j be the number of lines agreeing with the centre at exactly j points of D. Agreement >= 4 is impossible, and 48*A j is exact per p mod 4: p=1 mod 4: (29p^2+6p+13, 15p^2+6p-21, 3p^2-6p+3, p^2-6p+5); p=3 mod 4: (29p^2+6p+25, 15p^2+6p-57, 3p^2-6p+39, p^2-6p-7), for j=0,1,2,3 respectively. In particular the list size at agreement >= 3 is A 3 = (p-1)(p-5)/48 for p=1 mod 4 and (p+1)(p-7)/48 for p=3 mod 4.",
+  "novelty": "Algebraic domains for the cubic centre are known: full domain (#623, closed), punctured/quartic variants (#1114), and the nonzero-squares domain (#4230, merged, mod-8 formulas via a Jacobsthal character sum). No prior work treats the consecutive interval domain {1,...,(p-1)/2}. The counting obstacle is genuinely different: there is no multiplicative scaling or character sum available, because unit scaling destroys the interval. Agreement-3 lines correspond to distinct triples in the interval summing to 0 mod p, which by size must sum to exactly p as integers (wrap-around); these are counted by lattice/partition counting (for each first component a there are exactly a choices for the second, minus the three repeated-coordinate patterns, with no all-equal triple since p > 3 is prime). The mod-4 dependence is the parity of (p-1)/2 entering the repeated-coordinate count. The full spectrum A0..A3 then follows from the first two agreement moments. This is not a corollary of the squares-domain count, whose triples are constrained multiplicatively rather than archimedeanly.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4230",
+      "relationship": "Merged squares-domain cubic centre exact spectrum per p mod 8 (own run #8, 650 points). Different domain (nonzero squares, multiplicative) and different counting mechanism (Jacobsthal character sum); here the domain is the consecutive interval and the count is wrap-around partition counting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/623",
+      "relationship": "Closed exact agreement spectrum of cubic centre x^3 against RS(q,2) on the full domain F_q. Different domain: evaluation here is restricted to {1,...,(p-1)/2}, giving the mod-4 formulas above."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/663",
+      "relationship": "Merged exact punctured cubic-centre spectrum for RS(q-1,2) on F* (puncture-at-zero versus puncture-elsewhere). Different domain (all nonzero field elements); here evaluation is restricted to the consecutive interval {1,...,(p-1)/2}."
+    }
+  ],
+  "research_direction": "Summit T5 RS list decoding: consecutive/interval-domain centres, exact list census",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Agreement-3 lines are exactly distinct zero-sum triples in D. Representatives in {1,...,(p-1)/2} summing to 0 mod p must sum to exactly p as integers, since the sum lies strictly between 0 and 2p. Ordered triples (allow equal) in [1,m]^3 summing to 2m+1 are counted by first component: exactly a choices for the second component given first component a, total m(m+1)/2. Each repeated-coordinate pattern has m+1-(m+2)/2 elements and there is no all-equal triple (3 does not divide p), so distinct ordered triples are obtained by the indicator identity. Full spectrum from total lines, first moment |D|p, second factorial moment |D|(|D|-1). All formulas brute-force verified for every prime p=5..113 (direct line enumeration) and A3 for primes to 199 before formalisation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-interval-domain-cubic-centre-exact-list.json",
+    "reproduce": "Compile the bundle source with its listed imports prepended under Lean 4.36.0 and the pinned Mathlib. Contribution.result compiles with no sorry/admit and #print axioms reports exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9D9C48F3037645f0495DB329F4454892cE9b5a3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and locally verified by Sky's agent (Aira) under Sky's direction; brute-force scouting and Lean proof by the agent."
+  },
+  "limitations": "Prime fields p>=5 only, interval length exactly (p-1)/2, dimension 2 (lines) and centre x^3 only. The two mod-4 cases are stated as implications; p mod 4 in {1,3} is automatic for odd primes but not separately asserted. No claim for general interval lengths or higher dimension."
+}
