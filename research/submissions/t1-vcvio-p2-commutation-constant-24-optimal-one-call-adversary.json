@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the constant 24 of VCVio's P2 commutation bound for the compressed VC oracle is optimal, approached by a one-call adversary (formal)",
+  "claim": "Theorem P2Comm.result (Lean 4.36.0; imports VCVio.Quantum.VC.Proof.Commutativity at the pinned VCVio 27feb655; no dependencies; the statement names upstream definitions only). Upstream comBound_compressedVCOracle (VCVio/Quantum/VC/Proof/Commutativity.lean, lines 812-915) proves P2's commutation field ComBound for k compressed oracles with error 24 times the supremum, over the oracle index, the extraction tuple and the other databases, of the instability of the online label at t + 1 (comBoundError, lines 498-505). The constant 24 is optimal: for every c < 24 there is n >= 1 such that, with answers Y = (ZMod 2)^n and for every uniform answer measure, some multi-extractor and encoding into ZMod 2 make ComBound fail with error c times that supremum. With the upstream theorem: P2's commutation field holds for all extractors with constant c iff c >= 24.\n\nThe witness has one compressed oracle on one point. The extractor outputs the bit \"the cell holds the tuple's commitment\"; every such label has instability at most 1/N, N = 2^n. A one-call adversary queries (x, 0), copies the answer h into the commitment, puts the next query in the Fourier state of a character chi with chi(h) = -1 and the extraction register in |->. The proof computes its ordinary commutation error comError at t = 1 as exactly 24 (N-1)^3/N^4, so its ratio to the supremum is at least 24 (1 - 1/N)^3, which tends to 24.\n\nSummit T1 (QROM): the exact constant of the P2 commutation error in the multi-extractable vector commitment framework of Chiesa, Di, Hu and Zheng (ePrint 2025/2166, Lemma 9.2, constant 80 there).",
+  "novelty": "New in this bundle:\n1. The first lower bound for P2's commutation error against VCVio's compressed VC oracle, and the proof that the constant 24 of comBound_compressedVCOracle cannot be lowered at the level of adversary runs, not only of operators.\n2. A one-call P2 adversary in VCVio's runtime (a call and an isometry under mixedExtractRuntime) with its exact commutation error 24 (N-1)^3/N^4. The new step is the extraction label aimed by the commitment at the answer the adversary received; upstream's operator witness uses a fixed database state.\n3. The one-cell identity: on the compressed cell state after one call with answer h, the commutator of the sign of \"the cell holds h\" with the phase cell of a character with chi(h) = -1 has squared norm 24 (N-1)^2/N^3.\n\nReused by name: upstream's row identity sum_norm_phaseCell_sub_sq, instability_decide_eq_some_le, comError_of_pure and the compressed and phase oracle action lemmas. The run lemmas follow the pattern of our #4141's source (adapted, not imported). Credited #1734 and upstream CommutatorSharp give the operator-level constant 24; #3441 the exact one-cell operator norm.",
+  "limitations": "The theorem states the sharp side only: the half \"c = 24 suffices\" is upstream's comBound_compressedVCOracle, cited and not re-proved (naming it exceeds the 384 MiB export cap). The ratio is at least 24 (1 - 1/N)^3, so 24 is approached as N grows; the theorem does not say whether any instance attains 24. The witness uses one oracle, one point and bit-string answers, and only P2's ordinary-query clause is violated; the read clause is not addressed. The supremum of the instabilities is bounded by 1/N, not computed. The adversary uses the instruments interpretation, where a local step can be any subinstrument.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/Commutativity.lean#L498-L915",
+      "relationship": "Upstream comBoundError and comBound_compressedVCOracle at the pinned VCVio 27feb655: the P2 commutation bound with constant 24 whose optimality is proved here. Upstream has no lower bound for P2's commutation error."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CommutatorSharp.lean#L790-L1081",
+      "relationship": "Upstream optimality of 24 for the operator ||[V, O^(t)]||^2 <= 24 I, with the label 'the cell holds y0' and a column of the commutator at a fixed database state. Its row identity and instability bound are used by name; its witness is an operator column, not an adversary run."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1734",
+      "relationship": "Credited PR #1734 (another account): exact commutator constants of classical reads of the compressed oracle, XOR 24, checked read 24, validity 16, at the operator level. Here the constant of the P2 commutation error, defined over adversary runs, is shown optimal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3441",
+      "relationship": "Credited PR #3441 (another account): the exact one-cell commutator norm 24/N - 36/N^2 of upstream's witness. An operator norm; this record's one-cell value 24 (N-1)^2/N^3 is that of a state an adversary produces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4062",
+      "relationship": "Credited PR #4062 (another account): the constant 2 of the label-controlled commutator bound (Lemma 5.10) is optimal, in the same 'holds with c iff c >= constant' form, for another bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4131",
+      "relationship": "Open PR #4131 (another account): the checked-read commutator constant 24 at the operator level. A neighbour; not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3331",
+      "relationship": "Credited PR #3331 (another account): shared P2's commutation field holds with the universal constant 4. Another oracle and the trivial constant; no lower bound."
+    },
+    {
+      "reference": "Chiesa, Di, Hu and Zheng, 'How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions', ePrint 2025/2166, Lemma 9.2 and Theorem 5.4",
+      "relationship": "The framework (multi-extractors, P2) and the commutation bound with constant 80 that upstream lowers to 24. Cited from upstream's references, not re-read."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the adversary, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T1 (QROM): exact constants of the pinned compressed-oracle commutation and extraction bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-27 searched all 1,037 credited pq-theory submissions and artifact sources for comBoundError, comBound_compressedVCOracle, compressed_online_of_instability and instability_online_keys_le (no hits), and PR titles of every state for comBound, P2 commutation, Commutativity, onlineLabel and commutator 24: only operator-level constants and #3420 (closed). The adversary and its value 24 (N-1)^2/N^3 per branch were found and checked by exact numerical simulation for N = 2 to 64 before the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-p2-commutation-constant-24-optimal-one-call-adversary.json",
+    "reproduce": "pnp check research/submissions/t1-vcvio-p2-commutation-constant-24-optimal-one-call-adversary.json --lean"
+  }
+}
