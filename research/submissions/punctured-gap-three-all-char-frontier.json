@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 punctured gap-three Reed-Solomon list classified by scaling invariants in every characteristic, all agreement levels",
+  "claim": "On Summit T5 (Reed-Solomon proximity gaps and correlated agreement bounds, including list-size bounds), PuncturedGapThreeAllChar.result closes the characteristics excluded by credited #3626 for the punctured gap-three list. For every finite field F of any characteristic (characteristics 2 and 3 included), every k >= 1, and every centre h of degree exactly k+3, writing alpha, beta, gamma for the normalised top coefficients h.coeff (k+2), h.coeff (k+1), h.coeff k divided by h.coeff (k+3), there is a single function f of the scaling-invariant tuple (beta/alpha^2, gamma/alpha^3, gamma^2/beta^3, chi(alpha), chi(beta), gamma^e), with chi the quadratic character and e = (q-1)/3 if 3 divides q-1 else q-1, such that for every agreement level a the number of codewords of degree below k agreeing with h on exactly a points of the punctured domain F* equals f of that tuple at a. In particular the top level a = k+3 and the second level a = k+2 are classified in characteristics 2 and 3, where chi degenerates and the cubic map is Frobenius. The statement also identifies this count, when k <= q-1, with the number of codewords of ArkLib ReedSolomon.code on the punctured domain F* at agreement a from h, so the classification is stated for the deployed Reed-Solomon code itself.",
+  "novelty": "Credited #3626 proves the same invariant tuple classifies the punctured top-level list only in characteristic not 2 or 3, and its limitations explicitly exclude characteristics 2 and 3. Credited #3474 and #3491 classify the full-field gap-three list in every characteristic but count agreement on all of F, not the punctured domain F*. This result settles the punctured excluded characteristics, including binary fields, and at every agreement level simultaneously. The new content is that the tuple stays complete when chi degenerates in characteristic 2 (square roots unique) and when cubing is Frobenius in characteristic 3: the three scaling-orbit strata alpha nonzero, alpha = 0 with beta nonzero, and alpha = beta = 0 are checked separately in the degenerate characteristics. Duplicate searches over credited and open pq-theory records and GitHub search for punctured gap-three characteristic 2 and scaling invariants punctured on 2026-12-27 returned no matching result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3626",
+      "relationship": "Closest precedent: same scaling-invariant tuple classifies the punctured top-level gap-three list in characteristic not 2 or 3; limitations explicitly exclude characteristics 2 and 3. This result closes those characteristics and all agreement levels."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3474",
+      "relationship": "Full-field gap-three classification in every characteristic when p does not divide k+3; agreement counted on F, not punctured F*."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3491",
+      "relationship": "Full-field gap-three classification when p divides k+3; agreement counted on F, not punctured F*."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon list-size bounds, punctured gap-three list classification in excluded characteristics",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3626",
+        "title": "Punctured gap-three list classified by scaling invariants on F*, with pair-counting bound",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Stated gap this result settles: characteristics 2 and 3 explicitly excluded.",
+        "priority_evidence": "Limitations text of credited #3626 in the 2026-12-26 corpus snapshot (credited 964, open 289); GitHub searches on 2026-12-27 for punctured gap-three characteristic 2 returned no matching result."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3474",
+        "title": "Gap-three Reed-Solomon top-level list classified by the j-invariant in every characteristic",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Full-field analogue in excluded characteristics; punctured domain not treated.",
+        "priority_evidence": "Credited #3474 statement and limitations in the 2026-12-26 corpus snapshot."
+      }
+    ],
+    "discovery_basis": "Credited #3626 excludes characteristics 2 and 3 for the punctured scaling-invariant classification; checking the three scaling-orbit strata in the degenerate characteristics (chi trivial and unique square roots in characteristic 2, cubic Frobenius in characteristic 3) shows the same tuple remains complete, and the orbit transport is level-independent, giving all agreement levels at once."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/punctured-gap-three-all-char-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/punctured-gap-three-all-char-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the punctured gap-three scaling-invariant classification in every characteristic at all agreement levels."
+  },
+  "limitations": "Classification only: no closed form for the list size as a function of the invariants is claimed, and at k = 2 the values fluctuate at elliptic-trace scale inside invariant classes, as in credited #3626. Agreement is counted on the punctured domain F* only; punctures at other points and higher gap are not claimed. Minimality of the invariant tuple is not claimed."
+}
