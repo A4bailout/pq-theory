@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact anchor-separation count for three interleaved RS candidates, below the union bound when a < 2n/3 (#3887's open L = 3)",
+  "claim": "Selected theorem ThreeCand.result (Lean 4.36.0; pinned ArkLib@08dd9464 ReedSolomon.AnchoredAgreement and Mathlib; no dependencies; axioms propext, Classical.choice, Quot.sound; statement 30,777 bytes). Ladder: Summit T5, anchored-agreement reconstruction of interleaved Reed-Solomon codes, where two anchors outside the domain must separate the candidate list.\nSetting of the pinned module and of credited #3887: F a finite field, domain : ι ↪ F (n = |ι|), received : ι → κ → F, C = candidateSet domain received K a (tuples of polynomials of degree < K with at least a agreements), P = (univ.map domain)ᶜ.offDiag (the M (M - 1) ordered outside pairs, M = |F| - n); (s, t) fails when evalTuple ![s, t] is not injective on C. With natural subtraction let r = (K - 1) - (2a - n), D = 3(K - 1) + n - 3a, T = min(3r, max(r, D)), f(x) = x(x - 1) and Ev = f(r) + f(T - r) if T ≤ 2r, else 2f(r) + f(T - 2r).\n(1) If C has at most 3 elements, at most Ev pairs fail; if 6(K - 1) + 3n < 8a, C has at most 3 elements; a uniform pair fails with probability (failing count)/(M (M - 1)).\n(2) If a ≤ n, 6(K - 1) + 3n < 8a, a ≤ 2(K - 1), 2a ≤ n + (K - 1), F has a primitive m-th root of unity, m = (K - 1) - (3a - 2n), and n + 3K ≤ |F|, then for every nonempty κ some domain S ⊆ F of size n and word w (received x k = w x) give exactly Ev failing pairs.\n(3) Ev ≤ 3f(r), the union bound C(3,2) r (r - 1) of #3887 at L = 3; Ev < 3f(r) when D < 3r and r ≥ 2; Ev = 3f(r) when 2n ≤ 3a.\n(4) For every m > 0 and N some prime p > N has a primitive m-th root of unity in ZMod p. (5) Ev 40 26 15 = 4 (union bound 6).\nSo in the window of (2), over such fields, the worst failure probability over all domains of size n and all received words is exactly Ev/(M (M - 1)), strictly below #3887's bound when a < 2n/3 and r ≥ 2.\nProof. Root budget: for distinct candidates i, j the common agreements x_ij plus the outside points ρ_ij where they coincide are at most K - 1 (a nonzero coordinate difference of degree < K). Column loads: |A_i| + |A_j| ≤ x_ij + n and |A_1| + |A_2| + |A_3| ≤ Σ x_ij + n, so ρ_ij ≤ r and Σ ρ_ij ≤ D. Every failing pair lies in some coincidence set, so at most Σ f(ρ_ij) fail, and the exchange f(x) + f(y) ≤ f(r) + f(x + y - r) gives Ev. Four candidates would give 2 Σ|A_i| ≤ Σ x_ij + 3n (C(s,2) ≥ 2s - 3 per column), against 6(K - 1) + 3n < 8a. Attainment: the pencil c1 = B(X^m - t13), c2 = λB(X^m - t23), c3 = 0, λ = (t13 - t12)/(t23 - t12), B the product over a base set; c_i - c_j is a multiple of B(X^m - t_ij), so two candidates coincide exactly on the base and one fibre of x ↦ x^m; the domain takes parts of the fibres, the base (3a - 2n points when 3a > 2n) and further points, in three parameter cases.",
+  "novelty": "Settles for three candidates the case that credited #3887 (1,200) leaves open: 'for L ≥ 3 with positive overlap the union bound is not always sharp'. #3887 proves the bound C(L,2) r (r - 1)/(M (M - 1)) and its exactness at L = 2 and in one L = 3 example without forced overlap (a = n/3; there Ev = 6, its count). Here the exact worst count for at most three candidates is found, attained in the window of (2), and below the L = 3 union bound when a < 2n/3 and r ≥ 2 (n = 40, a = 26, K = 15: 4 failing pairs instead of 6).\nNew: (a) three candidates force Σ x_ij ≥ 3a - n, which with the root budget caps the total outside coincidence D, not only each pair; (b) the convexity fill that turns the caps r and D into Ev; (c) the list bound 3 for 6(K - 1) + 3n < 8a; (d) the pencil whose pairwise coincidence sets are fibres of x ↦ x^m, with a base factor when 3a > 2n; (e) prime fields with the needed roots of unity (Mathlib's Nat.exists_prime_gt_modEq_one).\nNot new, said openly: the setting, the failing-pair notion and the per-pair root budget are #3887's, proved again here (7 generic code lines shared with its source, no lemma used); the first inclusion-exclusion step on column loads is the one #3887 uses for Lambda ≤ 2. A total-overlap count from column loads also drives credited #4106 (475, another wallet), whose two-anchor bound needs a² < n(K - 1); the window 6(K - 1) + 3n < 8a never meets it (6a² - 8an + 3n² > 0). Credited #3925 packs candidate sets, another question. At most 2 generic lines are shared with any of our stopped pq-theory items.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3887 (credited)",
+      "relationship": "Another wallet. The setting, the bound C(L,2) r (r - 1)/(M (M - 1)), its exactness at L = 2 and its open case L ≥ 3 with positive overlap (quoted in the novelty), settled here for three candidates. Its per-pair root budget is proved again here; no lemma is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4106 (credited)",
+      "relationship": "Another wallet. Total overlap from column loads gives a two-anchor bound for larger lists when a² < n(K - 1); a regime that the window of (2) never meets. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3925 (credited)",
+      "relationship": "Another wallet. Exact packing decomposition of interleaved RS candidate sets (the supremum of their size); no anchors. Not used."
+    }
+  ],
+  "research_direction": "Summit T5 anchored-agreement reconstruction of interleaved Reed-Solomon codes: exact anchor-separation failure for small candidate lists",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3887",
+        "title": "Summit T5: sharp anchor-separation frontier for interleaved Reed-Solomon candidate sets, zero collapse at n + K <= 2a + 2, exact at L = 2 (formal)",
+        "authors": [
+          "author of PR #3887 (wallet 0x184de39FC02616D4A1e4e8E56A37F838eD42aD29)"
+        ],
+        "relationship": "Gave the question (its limitations), the setting and the per-pair root budget, proved again here. The total-overlap cap, the convexity fill, the list bound 3, the pencil construction and the comparison are new here.",
+        "priority_evidence": "Credited pq-theory record (1,200 points), PR #3887, head commit 2cd5cec9."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4106",
+        "title": "Beyond-Johnson interleaved lists and a two-anchor bound from total overlap",
+        "authors": [
+          "author of PR #4106 (wallet 0xd5994dab72861D3258B98449a9444f35D5aEFEbE)"
+        ],
+        "relationship": "Uses a total-overlap count from column loads in another regime (a² < n(K - 1)); named for the idea, nothing from its source is used.",
+        "priority_evidence": "Credited pq-theory record (475 points), PR #4106, head commit 43cccf97."
+      }
+    ],
+    "discovery_basis": "Started on 27 Dec 2026 from the limitations of credited #3887. A random search over received words in small prime fields found no break of (1); a script checked that the pencil attains Ev in all three parameter cases (for example n = 40, a = 26, K = 15 over ZMod 113: 4 failing pairs). These computations are not evidence; the Lean proof is.\nSearch on 28 Dec 2026 (data of 00:02 UTC): the titles of the evidence index in all statuses (3,320 entries), the 1,076 merged records and the records of the 257 open heads that carry one (of 259 open heads, up to #4299), 22 terms (anchor, separation, candidate set, evalTuple, interleaved, three candidates, union bound, and the words of the mechanism: pencil, fibre, roots of unity, root budget, overlap, inclusion-exclusion, ordered pairs, the numbers of the neighbours). No record found gives these results; the 5 merged records near the subject treat other bounds, list sizes or other questions. Open heads near candidate sets or anchor separation: none."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-anchored-agreement-three-candidate-exact-separation.json",
+    "reproduce": "Run pnp check research/submissions/t5-anchored-agreement-three-candidate-exact-separation.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2; imports pinned ArkLib's ReedSolomon.Interleaved.AnchoredAgreement and three Mathlib modules; no dependencies). Selected theorem ThreeCand.result. The official verifier (pnp 6e34c177, policy 35337bf5) passed on 27 Dec 2026: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 30,777 bytes (hash 203bdec3), probe 1 parts, 0 fallen. No native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting, the failing-pair notion, the per-pair root budget and the first inclusion-exclusion step (#3887), ArkLib's definitions (candidateSet, evalTuple), Mathlib (among it the primes congruent to one modulo m). Ours and new: the total-overlap cap for three candidates, the convexity fill and the exact count Ev, the list bound three, the pencil construction with its three parameter cases, the comparison with the union bound, and the Lean development. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Exactness is proved only in the window of (2), which forces 3n/5 < a, and over fields with a primitive m-th root of unity and n + 3K ≤ |F|; elsewhere (1) is an upper bound for lists of at most three candidates. Lists of four or more are not treated: for them #3887's union bound stands. Unlike #3887, (1) does not cap r by M, so for r > M it can exceed the M (M - 1) pairs that exist. The construction repeats one received word in every column; other arrays are covered by (1) only. Only pairs of anchors are treated; no reconstruction algorithm and no protocol soundness are formalized. Not an enrolled milestone."
+}
