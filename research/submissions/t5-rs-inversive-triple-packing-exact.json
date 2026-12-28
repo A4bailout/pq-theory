@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: Exact Reed-Solomon list sizes beyond Johnson on norm-one circles, with error sets determined by triples",
+  "claim": "CircleList.result. Let F be a field with decidable equality and K a finite subfield of size s >= 3. Take d >= 2, Q = s^d, n = Q+1 and an element of order n in F. Set t = s+1, k = n+1-2s and A = n-t. Then A^2 < n(k-1). For every embedding of n positions into F and every received word, the list of polynomials of degree < k agreeing in at least A positions is finite and its size times C(t,3) is at most C(n,3). Take D to be the successive powers of the element of order n, starting at 1, and w(i) = D(i)^(n-s). This list attains equality. Every member disagrees with w at exactly t positions. Each triple of positions lies in the error set of exactly one member. For any three distinct erroneous nodes a,b,c of a member, put z = 1/(b-a) and g = 1/(c-a) - z. Its entire set of erroneous nodes is {a} union {a + 1/(z + u g) : u in K}.",
+  "novelty": "At distance 2t-1, padding error sets to size t lets one count pairs. At distance 2t-2 here, a shared pair guarantees only k-1 common correct positions. A shared triple guarantees k. The main step is to realize every triple for one received word. In the coordinate v = 1/(x-a), the circle satisfies v^Q = -a - a^2 v. The line z + K g stays in this fiber and avoids zero. On the line v^s = alpha v + beta with beta nonzero. Transforming back gives a monic error locator X^s(X-r) + R with deg R <= 1 and r outside the error set. If H is the product of X-x over the remaining nodes, set P = X^(n-s) - H(X-r). The identity X^s P = 1 + HR gives the degree bound, and the factor X-r preserves every intended error. Triple coverage then forces equality and rules out shorter error sets. Thus the classical sublines from inversive geometry occur as exactly the error sets of this Reed-Solomon list, a Steiner system S(3,s+1,Q+1).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/053fefa495091576c410695e0023b221b352b14b/research/submissions/rs-two-t-minus-one-lists-steiner.json#L5-L6",
+      "relationship": "The pair bound at distance 2t-1 is tight on domains closed under subfield affine lines. Here the distance is 2t-2 and the circle realizes a triple bound with a different locator and word."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/9e4c12e7f447ca0d3ffa969be012a627fc91ce75/research/submissions/rs-subspace-polynomial-lists-beyond-johnson.json#L5-L6",
+      "relationship": "This counts affine agreement witnesses on a full field to give a lower bound. Here the exact maximum follows from packing errors on arbitrary domains and attaining the bound on a circle."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/AgreementList.lean#L55-L121",
+      "relationship": "ReedSolomon.closePolynomialSet defines the list. We apply closePolynomialSet_finite, but count triples of errors rather than samples of k agreements."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Agreement.lean#L70-L85",
+      "relationship": "The complement of polynomialAgreementSet gives the error positions. Its membership test transfers the locator calculation to coordinate indices."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/PrimitiveRootDomain.lean#L28-L35",
+      "relationship": "ReedSolomon.primitiveRootDomain supplies the injective evaluation map for the word attaining the maximum."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Finset/SampleIncidence.lean#L94-L117",
+      "relationship": "The set incidence theorem gives the upper bound once interpolation shows that distinct padded error sets intersect in at most two positions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/EvaluationDomain.lean#L214-L236",
+      "relationship": "Lagrange.nodal_rootsOfUnityPoints identifies the product over all nodes with X^n - 1. Splitting that product gives the identity for X^s P."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/FiniteDomainQuotient.lean#L65-L78",
+      "relationship": "Polynomial.zeroOn_iff_nodal_dvd turns vanishing on the proposed block into divisibility. Monicity and degree then identify the locator."
+    }
+  ],
+  "research_direction": "T5.2: Sharp list-size bounds for Reed-Solomon codes beyond the Johnson radius",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/053fefa495091576c410695e0023b221b352b14b/research/artifacts/rs-two-t-minus-one-lists-steiner.json#L12-L13",
+        "title": "Reed-Solomon radius-t lists at distance 2t-1: trinomial t-sets, pair packing, and Steiner equality on subfield-affine domains",
+        "authors": [
+          "cgmello"
+        ],
+        "relationship": "The idea of padding short error sets before counting comes from this proof. The present proof uses ArkLib incidence on triples and constructs the circle witnesses independently.",
+        "priority_evidence": "The cited commit contains the earlier pad_exists and packing_close proofs for pairs."
+      }
+    ],
+    "discovery_basis": "The comparison covers the cited pq-theory results and ArkLib, not the full literature on MDS list decoding or inversive geometry. The claimed contribution is the exact circle list with explicit recovery from triples and its standalone Lean proof, not priority for subline geometry or incidence counting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-inversive-triple-packing-exact.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-inversive-triple-packing-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the triple bound, circle construction, corrected locator and exact error recovery with AI assistance."
+  },
+  "limitations": "The maximum is over domains and words for these parameters. Only the specified circle word is shown to attain it. The hypotheses hold, for example, in F = GF(Q^2) with K = GF(s) since Q+1 divides Q^2-1. The exact error count implies that the same word has an empty list at radius t-1. For s = 4 and d = 3 this gives RS(65,58) with 4368 candidates at radius five and none at four. These are consequences, not separate formal statements. The theorem does not classify all maximizers or prove correlated agreement."
+}
