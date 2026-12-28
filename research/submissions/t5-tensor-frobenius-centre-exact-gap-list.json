@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: tensor RS(2x2) vs Frobenius centre (xy)^p, p>=5: top p^3+p^2-p list p+1, second p^3-p, else <=2p^2-1 (formal)",
+  "claim": "Theorem TensorFrob.result (Lean 4.36.0, pinned ArkLib polynomialOfCoeffs intake root, dependencies []). Prime p at least 5, F of characteristic p with |F|=p^2. Tensor Reed-Solomon words a+b*x+(c+d*x)*y on the grid F x F, written in the statement as polynomialOfCoeffs ![a+b*x, c+d*x] evaluated at y with coefficients c=(a,b,c,d) in Fin 4 -> F, against the Frobenius tensor centre (x*y)^p; the agreement count over all pairs (x,y) is written out in full with no candidate-defined declaration. (1) Agreement exactly p^3+p^2-p iff a=b=c=0 and d^(p+1)=1. (2) Agreement exactly p^3-p iff b=c=0, a nonzero, d^(p+1)=1 and d*a^p+a=0. (3) Every other tensor word agrees in at most 2p^2-1 points, and this bound is sharp (the zero word). (4) Exactly p+1 values of d satisfy d^(p+1)=1, so exactly p+1 words attain the top level. The second level list size p^2-1 is proved in an internal lemma but not stated, to stay inside the canonical gate.",
+  "novelty": "This is a tensor (product) code centre, not a univariate RS(.,3) quadratic centre: the code is the 2x2 tensor of degree-<2 Reed-Solomon rows, the centre is (x*y)^p, and the top two agreement levels are p^3+p^2-p and p^3-p with exact lists p+1 and p^2-1 and a cliff down to 2p^2-1. Credited #924 is the univariate Frobenius centre x^p against RS(p^2,k), list p(p+1) at p; it has no tensor word, no second level and no row-norm obstruction. Closed #3928 is the same tensor code against the quadratic centre x^2 in one coordinate, a five-level spectrum with top agreement 2q; here the Frobenius tensor centre forces whole rows to agree or fail together. Mechanism: fixing x, the row equation alpha+beta*y=x^p*y^p is a linearized equation. For x nonzero it has exactly p solutions iff beta^(p+1)=x^(p+1) and beta*alpha^p+x*alpha=0 (explicit solution y=-alpha/(2*beta), coset of a p-element kernel), exactly 0 solutions if the norm condition holds but the image condition fails, and exactly 1 solution otherwise. The norm-condition rows are then bounded by a Hermitian norm equation: for c nonzero, (c+d*x)^(p+1)=x^(p+1) has at most p+1 solutions x, by completing the norm square (x+t)^(p+1)=K when d^(p+1) is not 1 and by a linearized polynomial of degree p when it is. Only when c=0 and d^(p+1)=1 can every row be a norm row, and then the image condition is the linearized equation d*b^p*x^p+b*x+(d*a^p+a)=0, whose identical vanishing gives exactly the top and second families. Duplicate search live 2026-12-27 paged to total: tensor Frobenius centre xy agreement 0, tensor code x^p y^p list gap 0, bivariate Frobenius centre tensor Reed Solomon census 0, product code Frobenius centre exact spectrum 0, tensor Reed Solomon centre p^3 agreement attainers 0; tensor product code Reed Solomon exact list agreement total 3 (merged #4207 tensor MCA error at one erasure, closed #3928 tensor quadratic centre x^2, merged #3082 codimension-one tensor-curve MCA), read inside, none is this centre or spectrum.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/924",
+      "relationship": "Credited. Univariate Frobenius centre x^p vs RS(p^2,k), list p(p+1) at p. Here the tensor centre (x*y)^p against 2x2 tensor words: top p^3+p^2-p with list p+1, second p^3-p with list p^2-1, cliff to 2p^2-1, none stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3928",
+      "relationship": "Closed. Same tensor code against quadratic centre x^2 in one coordinate, five-level spectrum, top agreement 2q. Here the Frobenius tensor centre (x*y)^p, where rows agree in p points or fail by a norm condition, giving top agreement p^3+p^2-p."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4207",
+      "relationship": "Open. Exact MCA error of the tensor of two affine lines on RS[n,n-2] at one erasure. Different objects: seed counts for batched words, no tensor centre agreement spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3082",
+      "relationship": "Closed. Codimension-one tensor-curve MCA error exact frontier. Different objects: syndrome polynomial seed counts, no list sizes for a centre."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list-decoding, tensor RS(2x2) vs Frobenius centre (xy)^p: exact top two levels, lists and cliff",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/924",
+        "title": "Summit T5.2/T5.4: Frobenius centre x^p vs RS(p^2,k) list cliff",
+        "authors": [
+          "unknown"
+        ],
+        "relationship": "Univariate Frobenius centre list p(p+1) at p. This record is the tensor centre (x*y)^p, where the row equation is linearized and the norm-condition rows obey a Hermitian norm equation.",
+        "priority_evidence": "Top p^3+p^2-p iff a=b=c=0 and d^(p+1)=1, second p^3-p iff b=c=0, a nonzero, d^(p+1)=1 and d*a^p+a=0, else at most 2p^2-1, lists p+1 and p^2-1."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3928",
+        "title": "Summit T5: tensor Reed-Solomon quadratic centre x^2 five-level spectrum",
+        "authors": [
+          "unknown"
+        ],
+        "relationship": "Same tensor code, quadratic centre in one coordinate, top agreement 2q. The Frobenius tensor centre here has a different row mechanism and a top level of order p^3.",
+        "priority_evidence": "Exact top two levels and cliff for (x*y)^p."
+      }
+    ],
+    "discovery_basis": "Fixing x turns the tensor agreement equation into the linearized row equation alpha+beta*y=x^p*y^p. Its solution count is p, 0 or 1 according to the norm condition beta^(p+1)=x^(p+1) and the image condition beta*alpha^p+x*alpha=0, with explicit solution y=-alpha/(2*beta) in the p case. The norm-condition rows satisfy a Hermitian norm equation with at most p+1 solutions unless c=0 and d^(p+1)=1, by completing the norm square. In the exceptional case the image condition is one linearized equation in x, and its identical vanishing separates the top family a=b=c=0 from the second family b=c=0, d*a^p+a=0, a nonzero. Brute force at p=5 over all 390625 tensor words gives spectrum top 145 count 6, second 120 count 24, next 49, matching p^3+p^2-p, p^3-p and 2p^2-1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-tensor-frobenius-centre-exact-gap-list.json",
+    "reproduce": "Lean 4.36.0 --trust=0 on artifact imports plus source; axioms propext, Classical.choice, Quot.sound only; canonical, triviality and evidence measured locally in the build lane."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Produced by an AI coding agent run by the PR author, the contributor of record. The agent found the tensor Frobenius centre spectrum, the linearized row classification and the Hermitian norm row bound, formalised them in Lean, and measured canonical size locally."
+  },
+  "limitations": "Prime p at least 5, whole grid F x F, tensor dimension 2x2 only. Agreement levels at or below 2p^2-1 are bounded sharply but not classified level by level; the exact statements are the top two levels, their iff classifications, their exact list sizes and the cliff. The second list size p^2-1 (pairs (d,a) with d^(p+1)=1, a nonzero, d*a^p+a=0) is proved in an internal lemma but not stated, because stating it pushed the canonical statement over the internal size gate; it follows from the stated iff classification by the fibre count p-1 over each of the p+1 values of d. The tensor word is given by its coefficient parametrisation a+b*x+(c+d*x)*y through the pinned polynomialOfCoeffs row form; no upstream tensor code name is claimed, since ArkLib at the pin has no tensor product code definition for this grid code."
+}
