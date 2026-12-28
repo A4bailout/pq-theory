@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: unequal-radii common Reed-Solomon list at slack centre distance has at most two decoders when 3(n-k+1) > 2(r1+r2)+4s",
+  "claim": "Summit T5 (list decoding), stated over pinned ArkLib ReedSolomon.code and hammingDist, no own definitions in any statement. For every field F, domain embedding alpha, 1<=k<=n=Fintype.card, radii r1,r2 and slack s>=1, centres w1,w2 with hammingDist w1 w2 + s = r1+r2: if 2*(r1+r2)+4*s < 3*(n-k+1) then there do not exist three pairwise distinct codewords of ReedSolomon.code alpha k each within r1 of w1 and r2 of w2; the unequal-radii common list at slack centre distance has at most two decoders, including past the uniqueness threshold. Satisfiability example (described, not formalized in root): n=20,k=10,r1=r2=6,s=2 gives 32<33, centre distance 10, common list nonempty (zero codeword), past uniqueness since 2*6>11. Downstream unequal-radii/common-list consumers get the slack-regime cap that credited tight-distance results leave unclaimed.",
+  "novelty": "Credited #4055 determines the unequal-radii common list only at tight centre distance r1+r2 and states in limitations that slack distances below r1+r2 are not claimed; credited #1909 gives the equal-radii tight cap of two past uniqueness, likewise no slack or unequal radii. The conclusion region here (s>=1, possibly past uniqueness) is disjoint from both. New mechanism: per-decoder defect count t(c) (outside-disagreement departures plus neither-centre coordinates) obeys budget t(c)<=s, pairwise defect packing n-k+1<=|selection symdiff|+t(c)+t(c'), and the three selection symdiffs sum to at most twice the centre distance; summing gives 3(n-k+1)<=2(r1+r2)+4s. The 4s term is not obtainable by substituting into #4055 (defect is identically zero at tight distance). Live gh searches 2026-12-28 (open+closed): 'unequal radii slack common list', 'common list slack', 'budget law Reed Solomon list', 'at most two decoders', 'slack centre' all empty; 'unequal-radii' only known #4055/#1909 merged and product-form closed pieces. This is the intersection cap, not the product of individual list sizes.",
+  "limitations": "Cap two only in the stated slack regime 2(r1+r2)+4s<3(n-k+1); exact maximum list size and sharpness of the 4s term not claimed (parity-slice constructions reaching two are a paper note only). The sharper split budget 2a+z<=s is not formalized; only the merged defect budget t(c)<=s needed for the cap. No Johnson-type bound, no statement at tight distance (that is #4055/#1909), satisfiability example described in claim/docstring, not formalized in root.",
+  "research_direction": "Summit T5: unequal-radii common-list (intersection) cap in the slack centre-distance regime over pinned ArkLib ReedSolomon.code.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4055",
+      "relationship": "Unequal-radii common list at tight centre distance r1+r2 (uniqueness threshold, sharp); limitations state slack distances below r1+r2 are not claimed. This piece covers exactly that slack region s>=1, disjoint conclusion region."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1909",
+      "relationship": "Equal-radii tight cap of two past uniqueness; does not claim slack or unequal radii. Adjacent tight case, not covering."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations mining 2026-12-28 over credited #4055 (slack distances explicitly not claimed) and #1909, closest-5 full-text plus closed double-check live via gh search issues --include-prs, incremental recheck before drafting. Defect-budget + defect-packing + triple-selection pointwise indicator-sum mechanism; satisfiability example n=20,k=10,r1=r2=6,s=2 verified by hand (described, not formalized in root).",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4055",
+        "title": "Unequal-radii common list at tight centre distance (credited)",
+        "authors": [
+          "zuotu295"
+        ],
+        "relationship": "Tight-distance unequal-radii common list; limitations leave slack regime unclaimed, which this piece closes with cap two.",
+        "priority_evidence": "Merged/credited before 2026-12-28; limitations read live via gh 2026-12-28."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1909",
+        "title": "Equal-radii tight cap of two past uniqueness (credited)",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Equal-radii tight cap; no slack or unequal radii claimed.",
+        "priority_evidence": "Merged/credited before 2026-12-28; read live via gh 2026-12-28."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-unequal-radii-slack-common-list-cap-two.json",
+    "reproduce": "pnp check research/submissions/t5-unequal-radii-slack-common-list-cap-two.json --lean (Policy v7, Lean 4.36.0; import ArkLib.Data.CodingTheory.ReedSolomon; no dependencies). Axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: limitations mining over credited #4055/#1909, defect-budget/packing design, Lean formalization, submission drafting."
+  }
+}
