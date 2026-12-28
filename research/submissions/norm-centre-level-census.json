@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: exact level census of #3965's cubic norm centre vs RS(r^3,2): 6*L3 = (r^3-1)(r^3-3r^2+r+2e), e by r mod 3, all four levels",
+  "claim": "Selected theorem NormCentreLevelCensus.result (Lean 4.36.0, ArkLib@08dd9464; imports exactly #3965's five; declared dependency #3965 pr-3965-ee1fff525b1d-1f4976af1647, whose root CubicNormCentreSpectrum.cubic_norm_centre_exact_spectrum is applied; axioms propext, Classical.choice, Quot.sound).\nSetting, word for word #3965's: field F with |F| = r³, r = p^m, p ≥ 3 prime, m ≥ 1; centre w(x) = x·x^r·x^(r²) (the norm to F_r); A(a, b) = #{x ∈ F : w(x) = a + bx}; L i = #{(a, b) ∈ F² : A(a, b) = i}, the level census of RS(r³, 2) against w. #3965 proves L(r² + r + 1) = r − 1, that only levels 0, 1, 2, 3, r² + r + 1 occur, and the total, first- and second-moment equations.\nWith ε = 0 if p = 3, ε = 1 if r ≡ 2 (mod 3), ε = −1 if r ≡ 1 (mod 3) (Lean: if p = 3 then 0 else if p^m % 3 = 2 then 1 else −1), the root proves in ℤ with explicit casts:\n(1) L 2 = (r³ − 1)(r² − r − ε);\n(2) 6·L 3 = (r³ − 1)(r³ − 3r² + r + 2ε);\n(3) 2(L 1 − 1) = (r³ − 1)(r³ − r² + 3r + 2ε);\n(4) 3(L 0 − (r³ − r)) = (r³ − 1)(r³ − 2r − ε).\nThe new content is (2). (1), (3) and (4) then follow from (2) and #3965's moment equations by linear arithmetic. Example: r = 5 gives (L0, L1, L2, L3) = (4832, 7255, 2356, 1178); r = 3 (characteristic 3) gives (206, 352, 156, 13).\nProof of (2), with k = {x : x^r = x} and Tr, e₂, N the symmetric functions of x, x^r, x^(r²). (i) For b ≠ 0, x ↦ a + bx maps the agreement triples of (a, b) bijectively to ordered triples of distinct roots in k of X³ − Tr(a)X² + (e₂(a) − N(b))X − N(a). Lemma A: the characteristic cubic of a never has three distinct roots in k (a root t ∈ k forces a = t). With #3965's fibres #{N x = ν} = r² + r + 1 (ν ∈ k*) this gives 6·L3 = (r² + r + 1)·W, W = Σ over ordered distinct t ∈ k³ of J(e₁t, e₃t), J(s, n) = #{a : Tr a = s, N a = n}. (ii) J(s, n) = G(s, n) + 3 for n ≠ 0, G(s, n) = #{(x, y, z) ∈ k³ : x + y + z = s, xyz = n}: a known fact (Lidl–Niederreiter; for s ≠ 0 it is eq. (5.1) of Moisio 2008), reproved here by an elementary pencil count. (iii) Triples with a zero coordinate contribute 3(r − 1). Inclusion–exclusion over repeated coordinates reduces the rest to M − 3R₁ + 2R₀, where M = (r − 1)(r³ − 3r² + 5r − 5) and R₁ = (r − 1)(r² − 3r + 4) come from linear-system counts. R₀ = (r − 1)(r − 2 + ε) counts the nodal cubic x + y + z = 3a, xyz = a³ by slopes through its node; ε enters as 1 − #{λ ∈ k : λ² + λ + 1 = 0}, which is 1 if p = 3, 0 if r ≡ 2 (mod 3) (Frobenius) and 2 if r ≡ 1 (mod 3) (an element of order 3 by Cauchy's theorem).",
+  "novelty": "Closes the gap #3965 names in its limitations: \"The individual counts at levels 0, 1, 2, 3 are not determined here\". This record determines all four exactly, characteristic 3 included, with ε = ±1 by r mod 3 and ε = 0 in characteristic 3. #3965's three moment equations cannot give them (four unknowns). The new step is the closed form of L3: Lemma A (no characteristic cubic has three distinct roots in F_r), the reduction of L3 to trace–norm fibres summed over ordered 3-subsets of F_r, and the evaluation of that sum by pair counts and a node count that produces ε.\nIntersection-distribution frame: L is the intersection distribution of f(x) = x^((q−1)/(r−1)) on F_q, q = r³; L0 is its non-hitting index. Li–Pott (2020) ask to \"Determine the non-hitting index and the intersection distribution of other classes of polynomials\" (Open Problem 5); their Table 3.1 has no norm exponent. Huczynska–Klawuhn–Paterson (2025) give for x^e, e | q − 1, only the top level, deg(S_f) = e (Thm 3.15), and ask \"to describe more precisely the intersection between monomials and y=ax+b lines with a,b≠0\" (open problem 1). This record gives the full distribution for the cubic norm monomial.\nNot claimed: J(s, n) = G(s, n) + 3 for the trace–norm fibres of F_(r³). It is textbook (Lidl–Niederreiter: the characteristic polynomial is irreducible or a cube), and for s ≠ 0 it is eq. (5.1) in the proof of Moisio 2008 Thm 5.1. It is reproved here elementarily only to avoid a Galois-theory formalization.\nConsumer: the number of RS(r³, 2) codewords at each distance from w, i.e. the weight distribution of the [r³, 3] code spanned by 1, x, w: (r³ − 1)·L_i words of weight r³ − i outside RS(r³, 2). Duplicate search 28 Dec 2026, all pq-theory PRs through #4300: nothing determines the levels.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3965 (credited, Hayakt): cubic norm centre N_3(x)=x^(r^2+r+1) vs RS(r^3,2) exact spectrum {0,1,2,3,r^2+r+1}, list r-1 above Johnson",
+      "relationship": "Declared dependency; same definitions, hypotheses and census L. Its root gives the norm fibres, |F_r| = r and the three moment equations used here. Its limitations say \"The individual counts at levels 0, 1, 2, 3 are not determined here\"; this record determines them."
+    },
+    {
+      "reference": "S. Li, A. Pott, Intersection distribution, non-hitting index and Kakeya sets in affine planes, Finite Fields Appl. (2020), arXiv:2003.06678",
+      "relationship": "Defines the intersection distribution (lines meeting the graph of f in i points) and the non-hitting index v0, and computes them for x^d, d in {p^i, p^i+1, (q-1)/2, (q+1)/2, q-2, q-1} (Table 3.1). Open Problem 5: \"Determine the non-hitting index and the intersection distribution of other classes of polynomials\". #3965's census is the intersection distribution of the norm monomial x^((q-1)/(r-1)), q = r^3, not treated there; this record determines it, v0 = L0 included."
+    },
+    {
+      "reference": "S. Huczynska, L. Klawuhn, M. B. Paterson, The Intersection Distribution: New Results and Perspectives, arXiv:2510.04675 (2025), Finite Fields Appl. (2026)",
+      "relationship": "Thm 3.15 gives, for x^e with e a proper divisor of q-1 (e = r^2+r+1 included), only deg(S_f) = e, the top level already in #3965. Its open problem 1 asks \"to describe more precisely the intersection between monomials and y=ax+b lines with a,b≠0\". This record gives every level for the cubic norm monomial."
+    },
+    {
+      "reference": "M. Moisio, Kloosterman sums, elliptic curves, and irreducible polynomials with prescribed trace and norm, Acta Arith. 132(4) (2008), DOI 10.4064/aa132-4-3, arXiv:0706.2112, Theorem 5.1",
+      "relationship": "Thm 5.1 gives N_3(a, b) = #{x in F_(q^3) : Tr = a, N = b} (a nonzero) as the point count of y^2 + cy + xy = x^3, c = b/a^3; its proof, eq. (5.1), is N_3(a, b) = N(c0) + 3 with N(c0) = #{x + y + z = 1, xyz = c0}, i.e. Lemma J = G + 3 here for s nonzero. Used as a known lemma, not claimed."
+    },
+    {
+      "reference": "R. Lidl, H. Niederreiter, Finite Fields, Cambridge Univ. Press, Thm 2.14 and the characteristic-polynomial discussion of Ch. 2",
+      "relationship": "The characteristic polynomial over F_r of an element of F_(r^3) is irreducible with three roots in F_(r^3), or a cube. That is the fact behind J = G + 3. This record proves it elementarily (root in F_r forces a cube; pencil count; global count) without Galois theory."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: exact agreement distributions of RS(r^3,2) against norm centres (intersection distribution of the norm monomial)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3965",
+        "title": "Summit T5.2/T5.4: cubic norm centre N_3(x)=x^(r^2+r+1) vs RS(r^3,2) exact spectrum {0,1,2,3,r^2+r+1}, list r-1 above Johnson, cliff 4..r^2+r empty",
+        "authors": [
+          "Hayakt"
+        ],
+        "relationship": "Setting, census L, moment equations and the open level counts named in its limitations; extended here by the closed form of level 3. Declared dependency.",
+        "priority_evidence": "Merged 2026-12-27 and credited (325); its submission cubic-norm-centre-rs3-spectrum is on the research branch."
+      }
+    ],
+    "discovery_basis": "A scout on 28 Dec 2026 read #3965's limitation. Brute force over GF(p^3) suggested the closed form of level 3, and a proof run wrote the argument: Lemma A, the trace–norm fibre sum, the pair counts and the node count. Every intermediate identity and all five closed forms were checked by brute force over 18 fields (r up to 32, about 10^9 lines). An independent review reran its own brute force over 10 fields (r = 3 to 27, all three ε cases) and re-derived each step. The argument was then formalized on #3965's root."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/norm-centre-level-census.json",
+    "reproduce": "Run pnp check research/submissions/norm-centre-level-census.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; ArkLib@08dd9464; imports = #3965's five; dependency pr-3965-ee1fff525b1d-1f4976af1647). Selected theorem NormCentreLevelCensus.result; canonical statement 15742 B, no bundle definitions in it. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3965-ee1fff525b1d-1f4976af1647",
+      "use": "NormCentreLevelCensus.result applies CubicNormCentreSpectrum.cubic_norm_centre_exact_spectrum with the same hm, hp3, hcard. Conjunct (i) at the constant lines (nu, 0) gives the norm fibres #{N x = nu} = r^2 + r + 1, and with (ii) gives |F_r| = r. Conjunct (i) for b nonzero gives agreement at most 3. Conjuncts (ii), (iv), (v) and (vi) (L_T = r - 1 and the three moment equations) turn the new level-3 closed form into levels 2, 1 and 0.",
+      "importance": "The fibre size and |F_r| enter the reduction of level 3 to trace-norm fibre sums, and the moment equations give the other three levels. Without the dependency these would have to be re-proved (#3965's helpers are private). The new level-3 count is what the moments alone cannot provide."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the level-3 closed form and its proof (Lemma A, the fibre-sum reduction, the pair counts and the node count giving the mod-3 dichotomy). Formalized six_L3, J_eq (elementary proof of the cited trace-norm lemma), W_split, incl_excl, Mc_val, R1_val, R0_val, the rho evaluations and NormCentreLevelCensus.result on #3965's root. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Scope is #3965's: dimension-two RS code on the whole cubic field F_(r³), r = p^m with p ≥ 3. No norm centre from extensions of degree ≥ 4 and no higher-dimensional code is treated. Levels 2, 1 and 0 are linear consequences of level 3 and #3965's moment equations, so the new content is level 3 alone. The trace–norm fibre identity J = G + 3 is a known result (Lidl–Niederreiter; Moisio 2008 Thm 5.1), reproved here elementarily, not claimed. The record gives counts only: it does not describe which lines lie at each level beyond the constant lines handled in #3965, and it states no MCA, correlated-agreement or list-size bound beyond this census. The proof relies on #3965's norm-fibre size and |F_r| = r, both obtained from #3965's root conjuncts (i) and (ii). Not an enrolled milestone."
+}
