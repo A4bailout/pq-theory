@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact per-oracle-query P3 extraction lower bound and constant-2 sharpness for VCVio salted Merkle commitments",
+  "claim": "Within the pinned Wave 2 VCVio salted Merkle multi-extractability framework (at universe level 0), for any family of k depth-zero salted Merkle vector commitments over a finite abelian group Y with |Y| >= 2, nonempty Msg and Salt, and any 1 <= n <= k: (1) every error function kappa satisfying Quantum.ExtractionCorrect.{0, 0} against the pinned compressedVCOracle, SaltedMerkle.multiExtract, and SaltedMerkle.scheme satisfies Quantum.q2 (fun i => SaltedMerkle.nonadaptiveCheck enc (d i)) = 1 and ENNReal.ofReal (1 - (1 - ((|Y| - 1) / |Y|) * (1 - (1 - |Y|^-1)^2))^n) <= kappa n n 0 n, evaluated at query budget t = n (1 query per selected oracle across n oracles), ordinary VC oracle mass wVC <= n, multi-extraction mass wME = 0, and n checked commitments, and (2) for every real constant c < 2 and every n >= 1, there exists N0 : Nat such that for every N >= N0, c * n / N < 1 - (1 - ((N - 1) / N) * (1 - (1 - N^-1)^2))^n, proving the leading constant 2 of VCVio's sharpened linear Lemma 9.3 corollary (extractionCorrect_compressedVCOracle_two_mul) asymptotically sharp across n oracles.",
+  "novelty": "Proves a direct non-asymptotic lower bound on every valid Quantum.ExtractionCorrect error function for pinned depth-zero VCVio salted Merkle vector commitments (SaltedMerkle.scheme, SaltedMerkle.multiExtract, Quantum.compressedVCOracle) for all 1 <= n <= k, constructed by an explicit coherent program making 1 query per selected oracle (t = n total queries across n oracles) in the zero-sum orthogonal state |psi_perp> with ordinary VC oracle mass wVC <= n and multi-extraction mass wME = 0 (non-vacuous because upstream Quantum.extractionCorrect_compressedVCOracle_two_mul supplies an explicit upper bound kappa). Pairs this concrete multi-oracle lower bound with an unconditional asymptotic theorem showing that no linear bound c * n / |Y| with c < 2 can hold for large |Y|, proving sharpness of VCVio's leading constant 2 (sharpening the coefficient 8 stated in Chiesa, Di, Hu, and Zheng, ePrint 2025/2166, Lemma 9.3). The t = 0 extraction vanishing and prefix-population upper-bound regime is explicitly excluded as already covered by prior Summit T1 work.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ca1abcbee3b029fcf48adc12ab432b344288fc5e/research/submissions/t1-salted-merkle-extraction-total-population-cap.json",
+      "relationship": "Establishes the t = 0 extraction vanishing boundary and prefix-population upper bound for salted Merkle P3 extraction, explicitly disclaiming matching lower bounds. This submission excludes t = 0 and proves the matching multi-oracle lower bound and constant-2 sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/9c6c3404bc89e1c4631cf37f7391140f2b34a7bb/research/submissions/vcvio-commutation-bound-cap-four-attained-zero-call-converse.json",
+      "relationship": "Proves lower bounds for property P2 commutation error (including salted Merkle at zero calls). This submission proves lower bounds for property P3 extraction correctness at 1 query per oracle (t = n total queries across n oracles)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Defs.lean#L326-L345",
+      "relationship": "Defines SaltedMerkle.scheme (line 326) and SaltedMerkle.nonadaptiveCheck (line 337) analyzed in SaltedMerkleP3.result."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Extract.lean#L105-L120",
+      "relationship": "Defines SaltedMerkle.multiExtract (line 105) analyzed in SaltedMerkleP3.result."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/MultiExtractable.lean#L1223-L1240",
+      "relationship": "Defines Quantum.ExtractionCorrect (line 1229) with arguments (t, wVC, wME, n) where wVC bounds total ordinary VC oracle mass and wME bounds multi-extraction mass."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/Extraction.lean#L797-L820",
+      "relationship": "Proves upstream P3 upper bounds extractionCorrect_compressedVCOracle (line 797), the sharpened linear corollary extractionCorrect_compressedVCOracle_two_mul (line 805, constant 2), and extractionCorrect_compressedVCOracle_eight_mul (line 813, constant 8)."
+    },
+    {
+      "reference": "Chiesa, Di, Hu, and Zheng, 'How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions', IACR ePrint 2025/2166, Theorem 8.4 and Lemma 9.3",
+      "relationship": "Introduces the QROM multi-extractable vector-commitment P3 framework and the linear extraction bound with coefficient 8 that VCVio sharpens to constant 2."
+    }
+  ],
+  "research_direction": "Summit T1 (QROM): exact multi-extractable Merkle P3 lower bounds and leading-constant sharpness in pinned VCVio.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original Lean 4.36.0 formalization over pinned Wave 2 VCVio@27feb655 and QuantumFoundations@5ecbeec2, scoped to complement the prefix-population upper bound at https://github.com/MuncleUscles/pq-theory/blob/ca1abcbee3b029fcf48adc12ab432b344288fc5e/research/submissions/t1-salted-merkle-extraction-total-population-cap.json with a concrete multi-oracle lower bound on pinned SaltedMerkle commitments."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-qrom-salted-merkle-p3-extractability-tightness-frontier.json",
+    "reproduce": "Verify SaltedMerkleP3.result with the pinned Policy v7 full Lean 4.36.0 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and verified the per-oracle-query (t = n across n oracles) ExtractionCorrect lower bound for depth-zero VCVio salted Merkle commitments and its asymptotic constant-2 sharpness theorem in Lean 4 with AI assistance. All prior-art boundaries verified against commit-pinned sources."
+  },
+  "limitations": "All results hold in the separate ideal quantum random oracle model with one independent random oracle per vector-commitment index, matching the pinned VCVio formalization. The ExtractionCorrect lower bound is stated at universe level 0 and specializes to depth-zero salted Merkle trees with nonempty Msg and Salt, one coherent query per selected oracle (t = n total queries across n oracles), ordinary VC oracle mass wVC <= n, and multi-extraction mass wME = 0. No shared-oracle bound, concrete hash instantiation, or depth >= 1 Merkle lower bound is claimed."
+}
