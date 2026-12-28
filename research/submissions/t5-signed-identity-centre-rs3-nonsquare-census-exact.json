@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: signed-identity centre x^(2m+2) vs RS(4m+3,3), -1 non-square: gap, exact census at 4 and 3 (formal)",
+  "claim": "Theorem SignedId.result (Lean 4.36.0, pinned ArkLib polynomialOfCoeffs intake root, dependencies []). Let F be a finite field with q=|F|=4*m+3, m at least 2, so -1 is a non-square. The centre word is x^(2*m+2)=x^((q+1)/2), which as a function is the signed identity chi(x)*x: x on quadratic residues, -x on non-residues, 0 at 0. Agreement in the statement, written out in full with no candidate-defined declaration, counts points of the whole field where the dimension-three Reed-Solomon message polynomialOfCoeffs c, c=(c0,c1,c2), equals the centre. (1) Agreement above 4 holds iff c0=0, c1=1 or c1=-1, c2=0; the two maximizers X and -X agree in exactly 2*m+2=(q+1)/2 points, so the interval 5..2*m+1 is empty. (2) Exactly (2*m+1)*m^2 quadratics agree in exactly 4 points. (3) Exactly (2*m+1)*(4*m+1) quadratics agree in exactly 3 points.",
+  "novelty": "Differentiators first. Open #1517 is the same signed-identity centre against RS(q,3) only when -1 is a square (q at least 13), and states the restriction is essential because when -1 is a non-square the agreement-4 count is not polynomial in q. That stated limitation is false in the form needed here and this record closes it: for q=4*m+3 the agreement-4 count is exactly (2*m+1)*m^2=(q-1)*(q-3)^2/32 and the agreement-3 count is exactly (2*m+1)*(4*m+1)=(q-1)*(q-2)/2, with the same top classification and empty interval 5..2*m+1. The mechanism is different from the -1-square case: negation swaps residues and non-residues, so for each residue product P there is exactly one non-residue square root of P, and ordered root triples (r1,r2,s1) with r1,r2 distinct residues, s1 a non-residue and s1^2 not equal r1*r2 are in 4-to-1 correspondence with agreement-4 words; agreement-3 words split into the c0=0 type and the two double-root types, counted by the same ordered-root fibres. Credited #1599 (1200) is every monomial centre x^e against RS(q,k), k at most e: scaling orbits, stabiliser gcd law and monomial-codeword agreement. It gives no gap above 4 and no exact level counts at 3 or 4 for e=(q+1)/2, k=3; here the non-monomial quadratics are classified and counted exactly. Duplicate search live 2026-12-27 paged to total: signed identity centre chi(x) x RS(q,3) total 1 (open #1517, -1 square); signed identity non-square census total 0; monomial centre exponent half q plus one quadratic census total 0; slug files 404 on research and main, submissions and artifacts. Filing-hour recheck in the build lane.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1517",
+      "relationship": "Open. Same signed-identity centre chi(x)*x against RS(q,3), q at least 13, only when -1 is a square, with exact census there; it states the -1-square restriction is essential and the non-square agreement-4 count is not polynomial. Here q=4*m+3, -1 non-square, and the agreement-4 and agreement-3 counts are the exact polynomials (2*m+1)*m^2 and (2*m+1)*(4*m+1), with top classification and gap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1599",
+      "relationship": "Credited 1200. Every monomial centre x^e against RS(q,k), k at most e: scaling-orbit decomposition, stabiliser gcd law, free slice and monomial-codeword agreement. No exact agreement-3 or agreement-4 census and no gap above 4 for e=(q+1)/2, k=3; those are proved here by ordered root triples."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list-decoding: signed-identity centre census in the -1 non-square regime",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1517",
+        "title": "Summit T5: exact signed-identity centre chi(x)*x spectrum and census for RS(q,3), -1 square",
+        "authors": [
+          "unknown"
+        ],
+        "relationship": "Open record for the -1-square regime stating the non-square agreement-4 count is not polynomial. This record is the complementary -1 non-square regime q=4*m+3 with exact polynomial censuses at 4 and 3.",
+        "priority_evidence": "Agreement above 4 iff c=X or c=-X; exactly (2*m+1)*m^2 words at agreement 4 and (2*m+1)*(4*m+1) at agreement 3."
+      }
+    ],
+    "discovery_basis": "Write A for agreement points on residues plus 0, where the centre is x, and B for agreement points on non-residues, where it is -x. A genuine quadratic meets each fibre in at most 2 points, and linear words are classified directly, giving the gap and the two maximizers. Agreement 4 forces two distinct residue roots r1,r2 of c-x and two distinct non-residue roots s1,s2 of c+x with r1*r2=s1*s2; ordered triples (r1,r2,s1) with s1^2 not equal r1*r2 count (2*m+1)*(2*m)*(2*m) because negation swaps the residue classes and each residue product has exactly one non-residue square root, and each word has 4 ordered triples. Agreement 3 splits into c0=0 type, double B-root type and double A-root type, counted by the same ordered-root fibres."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-signed-identity-centre-rs3-nonsquare-census-exact.json",
+    "reproduce": "Lean 4.36.0 --trust=0 on artifact imports plus source; axioms propext, Classical.choice, Quot.sound only; canonical exact 19910, triviality and evidence measured locally in the build lane."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Produced by an AI coding agent run by the PR author, the contributor of record. The agent found the non-square census closing the stated limitation in open #1517, formalised the ordered-root fibre counting in Lean, and measured canonical size locally."
+  },
+  "limitations": "Whole-field domain, dimension three, q=4*m+3 with m at least 2 (so q at least 11 and -1 a non-square). Levels 0, 1 and 2 are not counted here; the exact statements are the top classification with its empty interval and the censuses at agreements 4 and 3. The -1-square regime is open #1517 and is not reproved here."
+}
