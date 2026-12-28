@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib balancedDigitCapacity exact frontier: zero iff b<=2 or d=0, strict iff 3<=b, trichotomy at b=3,4 (formal)",
+  "claim": "Contribution.result proves, over the pinned ArkLib.Lattices.Ajtai.balancedDigitCapacity and digitOnesValue declarations (ArkLib/Commitments/Functional/Hachi/Gadget/Core.lean) at ArkLib@08dd9464, the exact frontier of the positive balanced-digit capacity C(b,d) = (b-1-b/2) * digitOnesValue b d, where digitOnesValue b d is the all-ones base-b value. For every base b and digit count d: C(b,d) = 0 iff b <= 2 or d = 0; for every d', C(b,d) < C(b,d') iff 3 <= b and d < d', so capacity is strictly monotone in the digit count exactly above base 2; for every d', C(b,d) = C(b,d') iff b <= 2 or d = d'; for 0 < d, C(b,d) is below, equal to, or above digitOnesValue b d exactly when b <= 2, b = 3 or b = 4, or 5 <= b respectively; the parity closed forms 2*C(b,d) = (b-2)*digitOnesValue b d for even b and 2*C(b,d) = (b-1)*digitOnesValue b d for odd b; and the recurrence C(b,d+1) = C(b,d) + (b-1-b/2)*b^d with, for 1 <= b, the closed form (b-1)*C(b,d) = (b-1-b/2)*(b^d-1).",
+  "novelty": "New exact frontier for the pinned balanced-digit capacity at ArkLib@08dd9464: upstream proves only monotonicity in the digit count, the geometric identity (b-1)*digitOnesValue b d + 1 = b^d, and concrete values at the Hachi profile (base 16, tau 5 and 4). The zero iff (b <= 2 or d = 0), strict monotonicity iff (3 <= b and d < d'), equality iff, the exact trichotomy of capacity against the all-ones value with the sharp bases 3 and 4 where they coincide, the even/odd parity closed forms, and the capacity recurrence are not stated upstream. Dedup re-run 2026-12-28 over title and body, all history: balancedDigitCapacity returns only our own closed #4321 (same statement, proof-error invalid before merit, resubmission invited by its tracker), digitOnesValue and balancedDigit return 0, and no other work states this classification.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4321",
+      "relationship": "Our own earlier submission of this identical root statement, closed invalid before merit review: the isolated verifier reported Candidate.lean:40:6 'No goals to be solved' (a rewrite closed a reflexive goal in the Mathlib environment, leaving a surplus tactic), and its tracker 8149326225 instructs fixing the error and opening a new PR with a fresh signed claim. This submission is exactly that: root statement unchanged, proof repaired. No merit verdict was ever reached on the statement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Commitments/Functional/Hachi/Gadget/Core.lean",
+      "relationship": "Upstream defines digitOnesValue and balancedDigitCapacity and proves digitOnesValue_mono, balancedDigitCapacity_mono (non-strict monotonicity in digits only) and pred_mul_digitOnesValue_succ. It states no zero, strict-monotonicity or equality classification, no trichotomy against digitOnesValue, no parity closed form and no capacity recurrence; this package proves exactly that frontier."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Commitments/Functional/Hachi/Params.lean",
+      "relationship": "Upstream evaluates digitOnesValue and balancedDigitCapacity at the concrete Hachi profile (16,5) and (16,4) and proves tau minimality from monotonicity. Concrete values only; no general base/digit classification is stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4133",
+      "relationship": "Closed unmerged Hachi rhoDigits quotient-digit truncation piece over a different pinned declaration (RingSwitch.RhoDigits). It does not name balancedDigitCapacity or digitOnesValue (body search 0) and states no capacity classification; disclosed and distinguished."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4134",
+      "relationship": "Closed unmerged companion rhoDigits piece, likewise a different declaration and frontier; no balancedDigitCapacity zero/strict/equality/trichotomy law. Disclosed and distinguished."
+    }
+  ],
+  "research_direction": "Summit T5 lattice commitments: pinned ArkLib Hachi balanced digit capacity exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Commitments/Functional/Hachi/Gadget/Core.lean",
+        "title": "Pinned ArkLib Hachi balanced digit capacity source at ArkLib@08dd9464",
+        "relationship": "Pinned declarations ArkLib.Lattices.Ajtai.balancedDigitCapacity and digitOnesValue proved about in the root statement.",
+        "priority_evidence": "Upstream Gadget/Core.lean proves only non-strict monotonicity in digits and the geometric identity for digitOnesValue; no zero/strict/equality classification, trichotomy, parity form or capacity recurrence; see prior_art.",
+        "authors": [
+          "ArkLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "All-history GitHub search MuncleUscles/pq-theory re-run 2026-12-28 (title and body, no in:title restriction): balancedDigitCapacity total 1, solely our own closed PR #4321 (same statement, invalid on a proof tactic error before merit review, tracker 8149326225 explicitly invites a fixed resubmission as a new PR with a fresh signed claim; this is that resubmission with the root statement unchanged and the proof repaired); digitOnesValue total 0; balancedDigit total 0; previous slug arklib-hachi-balanced-digit-capacity-exact-frontier total 1, solely #4321; Hachi total 4 (#4321 plus closed #4133/#4134 rhoDigits and #3613, different declarations, distinguished in prior_art). No external or merged work states this frontier. Live policy rechecked 2026-12-28: pq-theory main 9d0ba3b6e424, policyHash 35337bf53ade, ArkLib@08dd9464 unchanged."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-hachi-balanced-digit-capacity-exact-frontier-v2.json",
+    "reproduce": "Fetch ArkLib/Commitments/Functional/Hachi/Gadget/Core.lean at ArkLib@08dd9464aa25b80202f3877103676d59f24aa013, take digitOnesValue and balancedDigitCapacity verbatim as stub-arklib-hachi-balanced-digit-capacity.lean (Finset sum over range as an equivalent core recursive sum), concatenate the proof source inside namespace Contribution, and run Lean 4.36.0 lean --trust=0; it exits 0 with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x464867f43958BD60A52A3B0CE5021A057bb08AA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Six quantified exact clauses over the pinned balancedDigitCapacity with no self-made definitions in the root: zero iff, strict-monotonicity iff in the digit count, equality iff, the below/equal/above trichotomy against digitOnesValue, even/odd parity closed forms, and the recurrence with geometric closed form."
+  },
+  "limitations": "Scope is exactly ArkLib.Lattices.Ajtai.balancedDigitCapacity and digitOnesValue at ArkLib@08dd9464: the zero, strict-monotonicity and equality classifications in the digit count, the trichotomy against digitOnesValue, the parity closed forms, and the recurrence with geometric closed form stated in the claim. No claim is made about the balanced digit decomposition, reconstruction, Hachi parameters at any concrete profile, or any commitment security statement."
+}
