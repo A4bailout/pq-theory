@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: sharpened RandomDomain list-size bound, exact 2K3 Desargues rigidity boundary and K4-bouquet non-rigidity bounds (formal)",
+  "claim": "For ArkLib's AGL24 random-domain Reed-Solomon stack (RandomDomain.lean, RankLoss.lean, IntersectionMatrix.lean): (1) For a finite field R, 0 < l, real kappa >= k, delta = l/(l+1)·(1 - kappa/n) and m0 = (if k = 2 then 3 else 2), the set S of injective domains alpha : Fin n ↪ R with l < Lambda(code alpha k, delta) satisfies |S|·(|R| - n + 1) ≤ C(k,2)·(Σ_{s=m0}^{l} s·(2^{s+1} - (s+1))^n)·|Fin n ↪ R|, sharpening card_filter_lt_Lambda_mul_le (degree factor n(k-1), sum over 1..l). (2) The doubled triangle 2K3 (s = 2, k = 3, n = 6) is 3-weakly partition-connected; an injective f : Fin 6 → F is non-rigid iff (f4 - f0)(f4 - f1)(f5 - f2)(f5 - f3) = (f5 - f0)(f5 - f1)(f4 - f2)(f4 - f3); and the coordinate permutation (0,2,4,5,1,3) maps non-rigidity of 2K3 at k = 3 exactly onto non-rigidity of K4 at k = 2. (3) For the bouquet H of m copies of K4 glued at one vertex (s = 3m, k = 2, n = 6m) over a finite field of size q, with E = |Fin n ↪ F| and S the non-rigid injective domains: H is 2-weakly partition-connected, |S|·(q - 5) ≤ m·E, and (2m(q - 6)(q - n + 1) - m(m - 1)(q - 4))·E ≤ 2|S|·(q - 4)(q - 5)(q - n + 1).",
+  "novelty": "origin/research contains no artifact using card_filter_lt_Lambda_mul_le, card_filter_not_isRigid or intersectionMatrix. Ledger PRs on the AGL24 stack treat different statements: #4044 (IsRigid threshold for last-anchored hypergraphs), #4161 (certificate bank sizes), #2875 (hypergraph weight slack), #3551 (existence of weakly partition-connected subfamilies), #4241 (open; exact minor degree, sharpened RankLoss bound, K4 Menelaus count). This result is disjoint from #4241: it sharpens the RandomDomain list-size corollary, characterises the second minimal non-collapsing hypergraph 2K3 and its equivalence with K4, and gives matching-order upper and lower bounds for K4-bouquets with s growing.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ListDecodability/Bounds/ReedSolomon/RandomDomain.lean (card_filter_lt_Lambda_mul_le), RankLoss.lean, IntersectionMatrix.lean",
+      "relationship": "Pinned baseline with degree factor n(k-1) summed over s = 1..l; this result replaces it with C(k,2) summed from s = 3 (k = 2) or s = 2, and adds exact and two-sided bounds in families."
+    },
+    {
+      "reference": "Alrabiah, Guruswami, Li (AGL24), random Reed-Solomon codes achieve list-decoding capacity",
+      "relationship": "Source of the intersection-matrix / rigidity framework formalized in ArkLib."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #4044, #2875, #3551 (merged), #4161 and #4241 (open)",
+      "relationship": "Other AGL24 statements; #4241 is the K4 case at a single hypergraph, used here only as context, no clause repeated."
+    }
+  ],
+  "research_direction": "Summit T5 random-domain Reed-Solomon list decoding: rank loss of AGL24 intersection matrices",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-28: GitHub PR searches in MuncleUscles/pq-theory for isRigid, RankLoss, RandomDomain, Lambda and partition-connected, and origin/research has no artifact using these names. The bounds, the 2K3 characterisation and the bouquet estimates were derived directly and checked in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rank-loss-bouquet-d3-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rank-loss-bouquet-d3-frontier.json --lean. Locally compiled inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent team under one wallet: an Antigravity agent found the results and wrote the Lean proof; Claude set the target area, checked novelty against the ledger, reviewed the statement and packaged the submission."
+  },
+  "limitations": "The bouquet bounds differ by a constant factor (about 3) from the sharpened general upper bound s/(q - n + 1); the exact bouquet count is not closed-form (pairwise intersections depend on cross-ratios). General tightness for arbitrary s and k remains open."
+}
