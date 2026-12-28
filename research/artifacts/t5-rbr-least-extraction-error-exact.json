@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.CryptoFoundations.RoundByRound"
+  ],
+  "source": "/-!\n# Round-by-round extraction: exact least per-round error (Summit T5)\n\nSPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n-/\n\nopen scoped ENNReal\n\nnamespace Contribution\n\ntheorem t5_rbr_least_extraction_error_exact {rounds : ℕ}\n    (games : RoundByRound.KnowledgeExtractionFamily rounds) :\n    ∃ error0 : Fin rounds → ℝ≥0∞, games.ExtractionCondition error0 ∧\n      ∀ error : Fin rounds → ℝ≥0∞,\n        games.ExtractionCondition error ↔ ∀ round, error0 round ≤ error round := by\n  set error0 : Fin rounds → ℝ≥0∞ := fun round =>\n    ⨆ (context : games.Context round.castSucc) (message : games.Message round)\n      (_ : games.doomed round.castSucc context ∧\n        ¬ games.relation (games.statement round.castSucc context)\n          (games.extract round context message)),\n      Pr{let challenge ← games.sampleChallenge round}[\n        games.escapeEvent round context message challenge] with herror0\n  have h0 : games.ExtractionCondition error0 := by\n    intro round context message hdoomed hlt\n    by_contra hrel\n    have hle : Pr{let challenge ← games.sampleChallenge round}[\n          games.escapeEvent round context message challenge] ≤ error0 round :=\n      le_iSup_of_le context (le_iSup_of_le message\n        (le_iSup_of_le ⟨hdoomed, hrel⟩ le_rfl))\n    exact absurd hlt (not_lt.mpr hle)\n  refine ⟨error0, h0, fun error => ⟨fun hEC round => ?_,\n    fun hle round context message hdoomed hlt =>\n      h0 round context message hdoomed (lt_of_le_of_lt (hle round) hlt)⟩⟩\n  refine iSup_le fun context => iSup_le fun message => iSup_le fun h => ?_\n  by_contra hnot\n  rw [not_le] at hnot\n  exact h.2 (hEC round context message h.1 hnot)\n\nend Contribution\n\n",
+  "theorem": "Contribution.t5_rbr_least_extraction_error_exact",
+  "dependencies": []
+}

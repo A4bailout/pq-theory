@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: round-by-round extraction has an exact least per-round error vector - ExtractionCondition iff error dominates it",
+  "claim": "Exact least-error frontier for the pinned Wave 2 generalized round-by-round knowledge extraction layer (VCVio@27feb655, module VCVio.CryptoFoundations.RoundByRound, RoundByRound.KnowledgeExtractionFamily with its doomed-set escapeEvent, uniform sampleChallenge and ExtractionCondition: the extensional clause of Block-Garreta-Tiwari-Zajac Definition 3.12 that underlies round-by-round soundness of IOP/FRI-style proximity protocols in Summit T5). Selected theorem Contribution.t5_rbr_least_extraction_error_exact proves, for every number of rounds and every such family, that a least feasible per-round error vector exists: there is an error0 such that ExtractionCondition error0 holds, and for every error vector, ExtractionCondition error holds iff error0 is pointwise at most error. So the feasible region of per-round extraction errors is exactly the upward closure of a single least vector, namely the per-round supremum of escape probabilities over doomed contexts and prover messages whose directly extracted witness fails the relation. No coordinate of error0 can be lowered, and every coordinatewise larger vector is feasible: the per-round error budget of the extraction clause is sharp with no slack in any round.",
+  "novelty": "Searched fresh on 2026-12-27: GitHub search over pq-theory PR titles and bodies for RoundByRound, ExtractionCondition and escapeEvent all return zero hits, and the local ledger slugs, bricks index and open/merged PR lists likewise have zero hits for roundbyround, knowledgeextraction, extractioncondition and escapeevent. The single neighbouring result touching this pinned object, closed #3976, assumes ExtensionalConditions and bounds an adaptive acceptance fraction by the sum of per-round errors; it does not identify which error vectors are feasible. The pinned module proves the bridge ExtractionCondition iff boundedness of the doomed-subtype transition family, but states no least feasible error. New here is the exact feasibility frontier: a least error vector exists and ExtractionCondition holds exactly for its pointwise upward closure.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/RoundByRound.lean",
+      "relationship": "Pinned RoundByRound.KnowledgeExtractionFamily, escapeEvent, ExtractionCondition and the extractionCondition_iff_isBounded bridge to the doomed-subtype transition family. That characterizes extraction by a bad-event bound for a given error; here the set of feasible errors itself is classified exactly as the upward closure of a least per-round error vector."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3976",
+      "relationship": "Closed neighbour on the same pinned family: assuming ExtensionalConditions with per-round errors, an adaptive acceptance fraction is at most the sum of the errors. That is an upper bound derived from feasibility; here feasibility of the extraction clause is characterized exactly, with a least error vector no coordinate of which can be lowered. No acceptance fraction or sum is claimed."
+    }
+  ],
+  "research_direction": "Summit T5 proximity soundness: exact least per-round error for generalized round-by-round knowledge extraction",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/RoundByRound.lean",
+        "title": "VCVio VCVio.CryptoFoundations.RoundByRound pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned KnowledgeExtractionFamily, doomed-set escapeEvent and ExtractionCondition (extensional Definition 3.12 clause); the root theorem imports this module and classifies exactly which per-round error vectors satisfy the extraction condition.",
+        "priority_evidence": "Pinned commit 27feb655 in the pq-theory Policy v7 Wave 2 stack, read on 2026-12-27; module present at that commit (23313 bytes, identical size to the local source built for verification)."
+      }
+    ],
+    "discovery_basis": "Fresh dedup on 2026-12-27: GitHub search over pq-theory PR titles and bodies (RoundByRound, ExtractionCondition, escapeEvent, theorem name and slug all 0 hits; KnowledgeExtractionFamily and ExtensionalConditions each 1 hit, the distinct closed #3976 sum-of-errors acceptance bound; generic least-extraction-error hits are unrelated Merkle/SLH-DSA/RS results), local ledger slugs, bricks index and open/merged PR lists (roundbyround/knowledgeextraction/extractioncondition/escapeevent 0 hits). Rejected directions this round, all occupied: UniversalHash AU/AXU optimal equality (#2470), SigmaProtocol restrictChallenges exact iff (#4033), SeededFork, ReplayFork, HashChain, ComplementaryChecksum, FirstSuccess, IndexedChain and RadixEncoding frontiers (multiple closed same-family results each), challenge-tree family already claimed as the current pq slot #4204."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rbr-least-extraction-error-exact.json",
+    "reproduce": "pnp check research/submissions/t5-rbr-least-extraction-error-exact.json --lean with the track-pinned tools (Policy v7 Wave 2, pq protocol 6e34c177). Selected theorem Contribution.t5_rbr_least_extraction_error_exact, imports [VCVio.CryptoFoundations.RoundByRound]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned RoundByRound module built from pinned source over Mathlib fc4f59e5 oleans; axioms propext, Classical.choice and Quot.sound only; assembled form (imports + namespace + source, source import lines 0) also exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after fresh three-gate dedup, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: the extensional ExtractionCondition clause of the pinned KnowledgeExtractionFamily only; exact least feasible per-round error vector and its upward-closure characterization. No initial/terminal clause, acceptance-fraction or sum bound, extractor running time, or asymptotic negligibility is claimed."
+}
