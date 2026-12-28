@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: finite-domain quotient exact frontier - false vanishing claim passes at exactly d challenges, budget attained",
+  "claim": "For the pinned ArkLib@08dd9464 finite-domain quotient zero test, let F be a finite field, S T finsets of F with S nonempty, S.card <= d, T.card = d and S disjoint from T. Then the quotient-check budget is exact in both directions: (1) for every f q with f not vanishing on S (not Polynomial.ZeroOn S f), f.natDegree <= d and q.natDegree <= d - S.card, the number of challenges x with f.eval x = q.eval x * (Lagrange.nodal S id).eval x is at most d - the counting form of the upstream probability bound d / |F|; and (2) this is attained: f = Lagrange.nodal T id, q = 0 is a false vanishing claim for S (it is nonzero at every point of S, since S is disjoint from T), has natDegree exactly d, and passes the quotient check at exactly the d points of T. So no budget below d, and no probability bound below d / |F|, holds for this test.",
+  "novelty": "Upstream ArkLib@08dd9464 FiniteDomainQuotient.lean proves only the one-sided bound prob_eval_eq_mul_nodal_le (a false vanishing claim with quotient budget d - S.card passes a uniform challenge with probability at most d / |F|), via sub_mul_nodal_ne_zero and natDegree_sub_mul_nodal_le; it never states that the budget d is attained, exhibits a false claim passing at d challenges, or gives the counting form. The new step is this exact frontier: the counting bound for every false claim and candidate quotient, plus attainment for every nonempty S and every disjoint T of size d by the nodal polynomial of T against the zero quotient, whose passing set is exactly T. Nearest records are different: subspace-polynomial quotient (#2961) concerns additive-subgroup subspace polynomials, projected-quotient proximity (#3343) concerns Reed-Solomon projected quotients, and Lagrange partial-fraction vanishing (#4125) concerns partial-fraction identities; none attains the finite-domain quotient-check budget. Dedup 2026-12-28: GitHub PR search in MuncleUscles/pq-theory for FiniteDomainQuotient, prob_eval_eq_mul_nodal and ZeroOn returned 0 hits; slug t5-finite-domain-quotient-exact-frontier is 404 on research submissions and artifacts.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 Data/Polynomial/FiniteDomainQuotient.lean: prob_eval_eq_mul_nodal_le, sub_mul_nodal_ne_zero, natDegree_sub_mul_nodal_le, Polynomial.ZeroOn",
+      "relationship": "Pinned one-sided quotient-check probability bound and residual facts; exact attainment and the counting form are proved here."
+    },
+    {
+      "reference": "ArkLib@08dd9464 Data/Polynomial/FiniteDomainQuotient.lean: zeroOn_iff_nodal_dvd, ZeroOn.existsUnique_quotient",
+      "relationship": "Pinned vanishing-as-divisibility characterization of the quotient zero test used in the statement."
+    },
+    {
+      "reference": "research records #2961 (subspace-polynomial quotient), #3343 (projected-quotient RS proximity), #4125 (Lagrange partial-fraction vanishing)",
+      "relationship": "Nearest quotient/vanishing records: subspace polynomials, projected quotients and partial fractions, not the finite-domain quotient-check budget or its attainment."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: finite-domain quotient zero tests and exact challenge budgets for vanishing claims.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib finite-domain quotient zero tests",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (FiniteDomainQuotient.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6e34c17741299fb0226976b187af38eb8cc6bcf1."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the blacklisted list (geometric affine rank, GS HasOrderAt, capacity, generator, tiny-code, symbol-map, affine Johnson, RS full-rate, CS-deficit, curve-generator, FullDimension, certificate-bank, IsRigid, WPC, Lambda) and from live-occupied surfaces found by full PR search including closed (Wronskian exact degree merged #3197, Taylor prefix #3447, LogUp #3687, CosetChunks #3315, SplitFold/splitNth, FrobeniusContraction, PointCollision): FiniteDomainQuotient/prob_eval_eq_mul_nodal/ZeroOn had zero PR hits and upstream gives only the one-sided probability bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-finite-domain-quotient-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-finite-domain-quotient-exact-frontier.json; locally the B_test-wrapped assembly (import Init + ArkLib.Data.Polynomial.FiniteDomainQuotient + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact frontier of the pinned finite-domain quotient-check budget: the counting bound d for every false vanishing claim and candidate quotient, and attainment at exactly d challenges by the nodal polynomial of a disjoint d-set against the zero quotient."
+  },
+  "limitations": "Attainment is stated with a disjoint set T of size d supplied as a hypothesis (equivalently |F| >= S.card + d with room for T); when the field is too small to contain such a T the counting bound still holds but attainment at d challenges need not. S is assumed nonempty, since for empty S every f vanishes vacuously and there is no false claim. The probability form d / |F| is upstream prob_eval_eq_mul_nodal_le; the exactness proved here is its counting form."
+}
