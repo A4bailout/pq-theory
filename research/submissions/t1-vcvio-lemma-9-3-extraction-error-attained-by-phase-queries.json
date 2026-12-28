@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the error 1-(1-1/N)^(2 q2) of VCVio's Lemma 9.3 P3 bound for the compressed VC oracle is attained by a Fourier-query adversary (formal)",
+  "claim": "Theorem P3Sharp.result (imports VCVio.Quantum.VC.Proof.Extraction at the pinned VCVio 27feb655; no dependencies). Upstream extractionCorrect_compressedVCOracle (VCVio/Quantum/VC/Proof/Extraction.lean, lines 784-801; CDHZ25 Lemma 9.3) proves P3 (multi-extraction correctness) for the compressed oracles under the conditions of Theorem 8.4 with error extractError chk n = 1 - (1 - 1/N)^(2 n q2) (lines 504-509), N = |Y|. This error is attained: for every finite abelian group Y with a nontrivial character chi (every Y with N >= 2), every L >= 1 and every encoding of extraction outputs, there are a vector commitment family with one oracle on L points, a non-adaptive check with q2 = L and a multi-extractor satisfying Conditions, and an adversary with query bound L, whose P3 experiment (check limit n = 1) reports its event with probability exactly extractError chk 1 = 1 - (1 - 1/N)^(2L).\n\nSo Lemma 9.3's exact error cannot be lowered at n = 1 for any q2 >= 1 and N >= 2. The adversary also attains the bound 1 - (1 - 1/N)^(2t) of credited #3991 at t = L queries. At L = 1 the value is 2/N - 1/N^2, so (arithmetic, not a separate Lean statement) no error c q2 n / N with c < 2 holds for all such families: the leading constant 2 of extractionCorrect_compressedVCOracle_two_mul is optimal.\n\nWitness: the check of opened position q with value y reads cell q and compares; the extractor returns the database. The adversary queries each cell once with its answer register in the Fourier state of chi, so every cell is filled with certainty (upstream Lemma 4.5); a measured classical query leaves a cell empty with probability 1/N and falls short (checked numerically, not in Lean).\n\nSummit T1 (QROM): exact constants of the multi-extraction errors of Chiesa, Di, Hu and Zheng (ePrint 2025/2166).",
+  "novelty": "New in this bundle:\n1. The first lower bound for P3 against VCVio's compressed VC oracle: an adversary whose extraction experiment fails with probability exactly 1 - (1 - 1/N)^(2L), so upstream's Lemma 9.3 error and #3991's E(t) are exact at n = 1 and t = L, for every L >= 1 and N >= 2.\n2. The adversary run in VCVio's coherent runtime: L Fourier-state queries with a cyclic shift of the queried point, ending in the product of the query register and a database whose every cell holds |Y|^(-1/2) chi(y).\n3. For this scheme, the equality form of upstream's per-leaf P3 bound: the challenger's event has weight exactly the sum over extraction outcomes m of (1 - (1-1/N)^(2|dom m|)) times their weight.\n4. A vector commitment, check and extractor satisfying upstream's Conditions with q2 = L.\n\nReused by name: Lemma 4.5 (phaseOracle_mulVec_single_of_eq_none), the overlap identity of the consistency projectors, the checked-read and extraction branch lemmas, the experiment law and a QuantumFoundations trace identity.",
+  "limitations": "The witness has one oracle and check limit n = 1, so the factor n of the exponent 2 n q2 is not shown exact for n >= 2. The vector commitment is a toy scheme chosen to meet Conditions (its commitment carries no data, its check reads the opened cells), not a scheme of interest such as salted Merkle trees, whose true P3 error may be lower. The constant-2 statement is an arithmetic consequence of the L = 1 case, not a separate theorem; the upper bound is upstream's, cited and not re-proved. Y must have a nontrivial complex character, given as a hypothesis (true for every finite abelian group with N >= 2). Local steps of the adversary use the instruments interpretation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/Extraction.lean#L354-L809",
+      "relationship": "Upstream extractError, the pass projector overlap and extractionCorrect_compressedVCOracle(_two_mul) at the pinned VCVio 27feb655: the P3 bound of Lemma 9.3 whose exactness is proved here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Phase.lean#L344-L437",
+      "relationship": "Upstream phase oracle and Lemma 4.5 (a nontrivial-character query fills an empty cell), used by name for the adversary's queries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3991",
+      "relationship": "Credited PR #3991 (another account): P3 with error 1 - (1 - 1/N)^(2t) for t queries, stating 'No matching lower bound ... is claimed'. The adversary here attains that bound at t = L."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2242",
+      "relationship": "Credited PR #2242 (another account): prices the salted Merkle errors, extraction included, without claiming tightness for an actual adversary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3971",
+      "relationship": "Credited PR #3971 (another account): the exact operator angle 1 - (1-1/N)^(2d) between consistency projectors (Lemma 9.5). An operator identity; here the same value is the failure probability of an adversary run."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/441",
+      "relationship": "Credited PR #441 (another account): the recording mass (1-1/N)^(2k) attained by phase queries in a two-stage Merkle cell model. Same per-cell factor, outside the P3 experiment."
+    },
+    {
+      "reference": "Chiesa, Di, Hu and Zheng, 'How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions', ePrint 2025/2166, Lemma 9.3 and Theorem 8.4",
+      "relationship": "The framework (P3, Conditions) and the paper's extraction error 8nq2/N, which upstream sharpens. Cited from upstream's references, not re-read."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the adversary, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T1 (QROM): exact constants of the pinned compressed-oracle commutation and extraction bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-27 searched the 1,062 credited pq-theory records and their sources, and PRs of every state, for extractError, extractionCorrect, extractChallenger, Lemma 9.3 and extraction: only upper bounds, pricing and scalar facts. The adversary's exact value was checked by a numerical model of the run at N = 2, 3 and L = 1, 2 before the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-lemma-9-3-extraction-error-attained-by-phase-queries.json",
+    "reproduce": "pnp check research/submissions/t1-vcvio-lemma-9-3-extraction-error-attained-by-phase-queries.json --lean"
+  }
+}
