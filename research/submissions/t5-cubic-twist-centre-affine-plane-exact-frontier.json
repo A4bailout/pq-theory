@@ -1,0 +1,48 @@
+{
+  "attribution": {
+    "contributions": "Selected uncovered cubic-twist centre frontier from duplicate search over pq-theory research and open PRs, stated the cubic-resonance exact agreement classification, ten-value spectrum, gap and triple-row stratum, wrote Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  },
+  "claim": "CubicTwistFrontier.t5_cubic_twist_centre_affine_plane_exact_frontier proves in Lean 4.36, for every finite field F with q=Fintype.card F and every affine word d*x+e*y+f on the grid F x F, the exact agreement count A with the cubic-twist centre word w(x,y)=x*(y^3+1), stated over baseline field and Finset operations with q, A, s and t let-bound, where s counts resonant heights y with y^3=d-1 and e*y+f=0 and t counts resonant heights with e*y+f!=0: A+t=q+s*(q-1) exactly; s+t<=3; the full spectrum is {q-3,q-2,q-1,q,2*q-3,2*q-2,2*q-1,3*q-3,3*q-2,4*q-3} with A<=4*q-3; there is a gap above q (A<=q or 2*q-3<=A) and below the maximum (A<=3*q-2 or A=4*q-3); the maximum A=4*q-3 holds iff e=0 and f=0 and a^3=d-1 for some a!=0 together with a primitive cube root of unity w!=1, w^2+w+1=0 (the three resonant heights a, w*a, w^2*a switch on as whole rows); A<q iff s=0 and 1<=t; s=0 implies A<=q; q<A implies 1<=s; and 2<=s implies q<A.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-cubic-twist-centre-affine-plane-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-cubic-twist-centre-affine-plane-exact-frontier.json --lean with the pinned Policy v7 verifier (Lean 4.36.0)."
+  },
+  "kind": "lemma",
+  "limitations": "The single cubic-twist centre word x*(y^3+1) against the affine plane (degree-one Reed-Muller) code on the full grid F x F only: general twists x*g(y) for other g, higher-degree Reed-Muller codes, rectangular grids, and a list-size census over all affine words are not classified. The spectrum is a containment: which of the ten values occur depends on q, on whether d-1 is a cube in F and whether F contains primitive cube roots of unity, and on the affine condition e*y+f=0 at the resonant heights. The result is an exact finite-field agreement classification for this centre, not a general Reed-Solomon proximity theorem.",
+  "novelty": "Searched 2026-12-28: the 1109 pq-theory research submissions (research 59b0273) contain hyperbola, square-linear, shear-cubic and quadratic twisted-linear affine-plane centre classifications and no cubic-twist or x*(y^3+1) centre (formula search 0 hits, slug free); 235 open PRs contain no cubic-twist affine-plane centre. The new step is the cubic resonance locus: unlike the quadratic twist x*(y^2+1), whose fibre slope y^2+1-d vanishes at up to two heights giving six spectrum values and maximum 3*q-2, here the fibre slope y^3+1-d vanishes at up to three heights y^3=d-1, each independently switching a whole row on (e*y+f=0) or off, giving A+t=q+s*(q-1) with s+t<=3, the ten-value spectrum {q-3,q-2,q-1,q,2*q-3,2*q-2,2*q-1,3*q-3,3*q-2,4*q-3} with a three-value sub-q miss stratum and a gap above q, and a triple-row maximum stratum e=f=0, d-1=a^3, w^2+w+1=0, w!=1 that no credited affine-plane spectrum exhibits.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory t5-twisted-linear-centre-affine-plane-exact-frontier (PR #4293, merit-rejected)",
+      "relationship": "Quadratic twist centre x*(y^2+1) against the affine plane code: resonance locus y^2=d-1 with at most two heights, six-value spectrum {q-2,q-1,q,2*q-2,2*q-1,3*q-2}, double-row maximum. Different centre and mechanism: here the resonance locus is cubic y^3=d-1 with up to three heights, ten spectrum values, a three-value sub-q miss stratum and a triple-row maximum 4*q-3 gated by primitive cube roots of unity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-shear-cubic-centre-affine-plane-exact-frontier (PR #4183)",
+      "relationship": "Shear-cubic centre x+y^3 against the affine plane code: transverse fibre slope 1-d independent of y, agreement exactly q off the single shear resonance d=1 and q*r on it, spectrum {0,q,2*q,3*q}. Different centre and mechanism: the cubic-twist fibre slope y^3+1-d depends cubically on y, off-locus fibres still contribute one point each so A stays near q rather than collapsing to 0, and the spectrum has ten values up to 4*q-3."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-hyperbola-centre-affine-plane-exact-frontier (PR #3041)",
+      "relationship": "Hyperbolic monomial centre x*y against the affine plane code: spectrum {q-1,2*q-1} from a single resonant column. Different centre and mechanism: here up to three resonant heights switch whole rows on or off independently, giving ten spectrum values and maximum 4*q-3."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-square-linear-centre-affine-plane-exact-frontier (PR #3440)",
+      "relationship": "Degree-three monomial centre x^2*y against the affine plane code with square-root fibre trichotomy in the column direction. Different centre and fibre direction: the cubic-twist centre x*(y^3+1) is linear in x on each fibre over y, its resonance is the cubic locus y^3=d-1, and its maximum stratum is characterised by e=f=0 with d-1 a nonzero cube and a primitive cube root of unity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-binary-quadratic-form-affine-agreement-discriminant-frontier (PR #3804)",
+      "relationship": "Every binary quadratic form against the affine plane code, discriminant/isotropy trichotomy, maximum 2*q. Different object: homogeneous degree-two forms only; the cubic-twist centre x*(y^3+1) is inhomogeneous of degree four, reaches agreement 4*q-3, and its spectrum is governed by hit/miss counts on a cubic resonance locus rather than a discriminant sign."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Slot opened 2026-12-28 after pq-theory #4293 (quadratic twisted-linear centre x*(y^2+1)) was merit-rejected at 0 points; the Portal ethpq runs are complete at the ceiling, so this ticket is for research points toward the 1M GEN pool. Duplicate search over 1109 pq-theory research submissions at research 59b0273 plus 235 open PRs found hyperbola, square-linear, shear-cubic and quadratic twisted-linear affine-plane centre classifications and no cubic-twist x*(y^3+1) centre (formula search 0 hits, slug free). The family was selected for its cubic resonance locus: over y the agreement equation is linear in x with slope y^3+1-d vanishing at up to three heights, each switching a whole row on or off, so the classification is exact with formula A+t=q+s*(q-1), s+t<=3, a ten-value spectrum, a three-value sub-q miss stratum, a gap above q, and a triple-row maximum stratum e=f=0, d-1=a^3, w^2+w+1=0, w!=1. Root stated over baseline field/Finset operations (no candidate-defined declarations in the root; q, the agreement count and the hit/miss counts let-bound once so the canonical rendered statement stays far below the 32768-byte limit); proof by linear-fibre counts, the polynomial root bound for X^3-(d-1), the hit/miss split of the resonance locus, cube-root-of-unity factorisation for the maximum stratum, and a finite arithmetic case split.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T5 RS proximity: cubic-twist centre x*(y^3+1) vs affine plane code exact cubic-resonance frontier, ten-value spectrum, gap and triple-row stratum",
+  "schema_version": 3,
+  "title": "Summit T5: cubic-twist centre x*(y^3+1) vs affine plane code exact frontier - spectrum {q-3..q,2q-3..2q-1,3q-3,3q-2,4q-3}, gap, triple-row stratum (formal)"
+}
