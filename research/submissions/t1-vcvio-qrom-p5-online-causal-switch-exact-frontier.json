@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact online extraction error transition at two coherent queries for VCVio vector-commitment transcripts",
+  "claim": "Within the pinned Wave 2 VCVio online extraction framework (Quantum.OnlineIndistinguishable, VCVio/Quantum/VC/MultiExtractable.lean:1347), three exact results locate the onset of nonzero online extraction error at two total coherent queries. First, for any vector-commitment oracle E, multi-extractor ME, and code, OnlineIndistinguishable E ME code (fun t _ _ _ => if t < 2 then 0 else top) holds (quantifying over every recording unitary U), so every quantum query program making at most one total query (including coherent superposition across hash, extraction, and recording ports) induces identical output distributions in the real and extracted worlds. Second, for any vector-commitment oracle initialized in a single basis state (E.init.matrix s0 s0 = 1), any multi-extractor, code, and recording unitary, every program making at most two total queries where each query selects a single unitary port classically (ordinary hash, extraction, or recording port, excluding classical checked-read ports) induces identical output distributions in the real and extracted worlds, sharpening the pinned two-query salted Merkle upper bound from min 1 (24 * min wVC 2 / |Y|) (min 1 (24/|Y|) at wVC = 1, equaling 24/|Y| for |Y| >= 24) to 0 on the unitary-port runtime. Third, for any pinned salted Merkle instance with k >= 1 trees, a depth-0 first tree, output alphabet size |Y| >= 2, and nonempty Msg and Salt, every valid online indistinguishability bound kappa satisfies 1 / (2 * |Y|) <= kappa 2 1 0 1, witnessed by an explicit two-query coherent program with ordinary hash weight 1, multi-extraction weight 0, and recording weight 1.",
+  "novelty": "Existing online extraction bounds in pinned VCVio (VCVio/Quantum/VC/Merkle/Online.lean:293-294,355-359) yield positive upper bounds starting at two queries (min 1 (24 * min wVC t * (t - 1)^2 / |Y|)) and do not separate coherent superposition across oracle ports from classical port selection. This work proves exact zero error for all one-query coherent programs and all two-query classical unitary-port programs over arbitrary vector-commitment oracles, and establishes a 1 / (2 * |Y|) lower bound on pinned SaltedMerkle.multiExtract (matching the 1/|Y| scaling of the pinned two-query upper bound) via a Hadamard-controlled causal-order switch program using two coherent queries across hash and recording ports.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/MultiExtractable.lean#L1347-L1375",
+      "relationship": "Defines Quantum.OnlineIndistinguishable (P5) and the real/extracted mixed-record transcript runtimes analyzed in P5Frontier.result."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Merkle/Online.lean#L290-L365",
+      "relationship": "Proves the pinned salted Merkle P5 upper bound min 1 (24 * min wVC t * (t - 1)^2 / |Y|), which gives min 1 (24/|Y|) at t = 2, wVC = 1 (equaling 24/|Y| for |Y| >= 24). This submission sharpens two-query classical unitary-port error to 0 and proves a 1/(2|Y|) two-query coherent lower bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Extract.lean#L105-L120",
+      "relationship": "Defines SaltedMerkle.multiExtract instantiated in Part 3 of P5Frontier.result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/9c6c3404bc89e1c4631cf37f7391140f2b34a7bb/research/submissions/vcvio-commutation-bound-cap-four-attained-zero-call-converse.json",
+      "relationship": "Proves lower bounds for property P2 commutation error (including salted Merkle at zero calls). This submission characterizes property P5 online indistinguishability at t = 1 and t = 2 queries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ca1abcbee3b029fcf48adc12ab432b344288fc5e/research/submissions/t1-salted-merkle-extraction-total-population-cap.json",
+      "relationship": "Establishes the prefix-population upper bound for property P3 extraction correctness. This submission is orthogonal and establishes exact P5 online indistinguishability frontiers."
+    },
+    {
+      "reference": "Chiesa, Di, Hu, and Zheng, 'How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions', IACR ePrint 2025/2166, Definition 7.3, Theorem 8.4, and Lemma 9.7",
+      "relationship": "Defines the QROM multi-extractable vector-commitment online indistinguishability property P5 (Definition 7.3), the sufficiency conditions (Theorem 8.4), and the salted Merkle online extraction bound (Lemma 9.7) formalized in pinned VCVio."
+    }
+  ],
+  "research_direction": "Summit T1 (QROM): exact online extraction indistinguishability (P5) frontiers and causal-order switch separation in pinned VCVio.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original Lean 4.36.0 formalization over pinned Wave 2 VCVio@27feb655 and QuantumFoundations@5ecbeec2: proved the one-query coherent vanishing bound by zero-population swap conjugacy of the coherent recording unitary, the two-query classical-port vanishing bound by direct density-matrix evolution from a basis initial state, and the two-query coherent lower bound via an explicit Hadamard-controlled causal-order switch program."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-qrom-p5-online-causal-switch-exact-frontier.json",
+    "reproduce": "Verify P5Frontier.result with the pinned Policy v7 full Lean 4.36.0 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Theorem formulation, Lean 4.36.0 proof development, and verification with AI assistance."
+  },
+  "limitations": "The upper bounds hold strictly in the separate ideal online transcript-recording QROM with fixed initial state and exact query budgets of one coherent query or two classical-port queries. Part 2 restricts to classical port selection over the unitary ports (ordinary hash, extraction, and recording) and does not include classical checked-read ports. The two-query coherent lower bound instantiates a depth-0 first tree in SaltedMerkle with nonempty Msg and Salt and output alphabet size |Y| >= 2. No general-depth tightness proof, classical-port three-query witness, concrete hash instantiation, or full signature unforgeability reduction is claimed."
+}
