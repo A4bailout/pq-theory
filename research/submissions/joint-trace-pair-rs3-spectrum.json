@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: joint trace pair (Tr_3 x, Tr_3 theta x) vs RS(r^3,2)^2 exact spectrum {0,1,r}, census r^4+r^3+r^2 at r, resonant iff kernel direction",
+  "claim": "JointTracePairSpectrum.joint_trace_pair_exact_spectrum. Let F be a finite field of characteristic p >= 3 with |F| = r^3, r = p^m, m >= 1, theta in F linearly independent from 1 over the r-fixed subfield. For the interleaved centre pair (Tr_3 x, Tr_3(theta x)) against pairs of affine lines (a1 + b1 x, a2 + b2 x), the dimension-two Reed-Solomon code squared on the full domain F, the joint agreement (positions where both coordinates agree) takes only the values 0, 1 and r: joint agreement above 1 jumps straight to exactly r, with no level in 2..r-1. Exactly r^4 + r^3 + r^2 of the r^12 line pairs attain level r; the level-1 count satisfies L1 + (r^5 + r^4 + r^3) = r^9 and L0 + L1 + Lr = r^12. The final conjunct identifies the pinned ArkLib ReedSolomon.encode at dimension two with the affine line a0 + a1 x in ReedSolomon.code.",
+  "novelty": "New exact joint (correlated-agreement) spectrum for an interleaved trace pair, not a single-centre spectrum: the two coordinates share agreement positions, and the proof shows the solution set is a coset of a kernel that is either trivial or a one-dimensional fixed-subfield line, forcing the cliff {0,1,r}. Anti-duplicate search 2026-12-27 over open, closed and merged pq-theory PRs found no joint/interleaved trace-pair spectrum (queries: joint trace centre interleaved, interleaved trace centre, joint spectrum cubic trace, correlated agreement cliff trace, Tr theta joint: all 0; nearest joint-agreement trace records are seed-forcing results with different statements). Credited records checked: own trace-product centre PR 3962 (225 pts) is the single-word product Tr_3(x) Tr_3(theta x), whose spectrum does not imply the joint pair cliff or census; credited joint-spectrum records concern inverse/monomial pairs. First and second moments over all r^12 line pairs give the exact census.",
+  "prior_art": [
+    {
+      "reference": "Credited PR 3962: trace-product centre Tr_3(x)*Tr_3(theta x) vs RS(r^3,2) exact spectrum {0,1,2,r,r(r-1),r(2r-1)}, 225 pts",
+      "relationship": "Single received word, product of the same two trace forms. This result is the interleaved pair itself with joint agreement positions; the {0,1,r} cliff and r^4+r^3+r^2 census are not corollaries of the product spectrum."
+    },
+    {
+      "reference": "Credited PR 706: trace centre Tr(x) vs RS(q,2) exact agreement spectrum, four levels and the p-to-q/p cliff, 475 pts",
+      "relationship": "One trace form against one line. Here two independent trace forms are batched and agreement is joint, which collapses the spectrum to {0,1,r}."
+    },
+    {
+      "reference": "Credited PR 3943: complete joint spectrum of interleaved inverse pair (x^-1,(x^-1)^2) vs RS(q,3)^2 in char 2",
+      "relationship": "Joint spectrum genre for a rational inverse pair in characteristic 2 at dimension three. Different centre pair, characteristic, dimension, spectrum and census."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon correlated agreement, exact joint agreement spectrum of the interleaved cubic trace pair",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory PRs (open, closed, merged) 2026-12-27 for joint/interleaved trace-pair spectra and correlated-agreement cliffs (0 hits for the exact object); checked the evidence index credited records including own PR 3962; grepped the pinned ArkLib ReedSolomon module (no joint trace-pair theorem). Brute force over GF(27) gave spectrum {0:511992, 1:19332, 3:117} with 117 = 3^4+3^3+3^2, matching the proved census."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/joint-trace-pair-rs3-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/joint-trace-pair-rs3-spectrum.json under Policy v7. Select JointTracePairSpectrum.joint_trace_pair_exact_spectrum; its conjuncts give the {0,1,r} joint spectrum, the exact census, and the ArkLib dimension-two encoder identification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. The joint trace-pair exact spectrum over RS(r^3,2)^2, including the kernel-coset cliff argument and the two-moment census, was derived and machine-checked in this submission."
+  },
+  "limitations": "Dimension-two code squared on the full cubic field F_(r^3) only, r = p^m with p >= 3 and m >= 1, theta independent from 1 over the fixed subfield (for theta in the fixed subfield the second coordinate is a scalar multiple of the first and the joint spectrum degenerates). It does not treat higher interleaving width, dimension above two, or trace pairs over other extension degrees."
+}
