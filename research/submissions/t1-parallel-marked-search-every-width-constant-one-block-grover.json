@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the pinned width-k parallel marked-search bound (1 + 2q sqrt k)^2/|X| has optimal constant 1 at every width, via block Grover (formal)",
+  "claim": "Theorem SearchWide.result (Lean 4.36.0; imports VCVio.Quantum.Oracle.ParallelSearch at the pinned VCVio 27feb655; no dependencies). The pinned parallel marked-search bound markedSearchAdvantage_le (VCVio/Quantum/Oracle/ParallelSearch.lean, lines 105-118), success <= min 1 ((1 + 2 q sqrt k)^2 / |X|) after q rounds of width at most k (equal to (1 + 2 sqrt(qQ))^2 / |X| at Q = qk), has optimal constant 1 at every width: for large round counts no constant c < 1 in front of it holds.\n\n1. For every width w >= 1 and every c < 1 there is q0 such that for every q >= q0 there is M such that on every finite X with |X| = wM some program with IsTotalQueryBound q, IsWidthBound w and IsPointBound (q w) succeeds with probability above c (1 + 2 q sqrt w)^2 / |X|.\n2. Exact law: for every w >= 1, M >= 2, every finite X with |X| = wM and every r, a program with IsTotalQueryBound (r+1), IsWidthBound w and IsPointBound ((r+1) w) succeeds with probability exactly sin^2((2r+1) arcsin(1/sqrt M)).\n\nPrograms are upstream QComp programs over qromBatchSpec X (ZMod 2) under parallelOracleRuntime (markedFunction y), instruments interpretation, guessing their returned value; success is markedSearchAdvantage. The statement names upstream constants only.\n\nThe program cuts X into w blocks of size M; slot i of every width-w call runs Grover (one call per round, phase kickback) in block i; a final round verifies the w candidates without loss. Summit T1 (QROM): closes the width gap left by #4141.",
+  "novelty": "New in this bundle:\n1. The first programs matching the pinned width-k marked-search bound with its constant 1 (success over bound tends to 1) at widths k > 1, and the proof that the constant 1 cannot be lowered at any width. Credited #2488, which refines the bound round by round, states \"Upper bounds only; no matching parallel algorithm is formalized\"; at uniform widths its bound is the one matched here.\n2. What #4141 (ours, width one) did not need: w Grover searches sharing each batched call, with a product-state semantics, and a verification round that finds the marked block. Without it success drops by the factor w; #4141's width-one program reaches only about 1/w of the width-w bound.\n3. The exact law for every mark, and the limit in both round count and block size.\n\nReused: #4141's width-one semantic lemmas and one-parameter limit, generalised; the product-matrix lemmas follow the source of #2566 (another account), adapted, not imported. That account's credited parallel Grover witnesses (#2566, #2664) reach the shape q^2 w / |X| with constants 1/1024 to 1/128.",
+  "limitations": "The half \"c = 1 suffices\" is upstream's theorem, cited and not re-proved (its proof alone exceeds the 6,000,000-node export cap, as in #4141). At a fixed round count q and width w >= 2 the program's ratio to the bound is at most (2q-1)^2 w / (1 + 2q sqrt w)^2 < 1, since verification costs one round: the constant 1 is approached as q and M grow, not at every q as at width one, and whether some program attains it at fixed q and w >= 2 is not addressed. |X| must be a multiple wM of the width. The law is attained, not shown optimal. The programs use the instruments interpretation, where a local step can be any subinstrument.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelSearch.lean#L37-L118",
+      "relationship": "Upstream markedFunction, markedSearchAdvantage and the two upper bounds at the pinned VCVio 27feb655: the definitions the statement uses and the bound whose constant is shown optimal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4141",
+      "relationship": "Credited PR #4141 (ours): the same bound has optimal constant 1 along Q = q (width one); its limitations say no program there matches wider rounds. This record builds on it and covers every width."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2488",
+      "relationship": "Credited PR #2488 (another account): the bound priced round by round, (1 + 2 sum_j sqrt(kappa_j))^2; upper bounds only. At uniform width w it is (1 + 2 q sqrt w)^2, matched here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2566 and https://github.com/MuncleUscles/pq-theory/pull/2664",
+      "relationship": "Credited PRs by another account: width-k parallel Grover witnesses (#2664 in the permutation model), constants 1/128 and 1/1024. #2566's product-matrix lemmas were our template; nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/147",
+      "relationship": "Credited PR #147 (another account): exact Grover optimality at width one in QuantumFoundations' model. Not used."
+    },
+    {
+      "reference": "Zalka, 'Grover's quantum searching algorithm is optimal', 1999, section on parallel search; Grover, STOC 1996",
+      "relationship": "Block-parallel Grover search and the parallel optimality argument that the upstream bound follows. Cited from memory and not re-read."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T1 (QROM): matching lower bounds for the pinned parallel quantum query bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9711070",
+        "title": "Grover's quantum searching algorithm is optimal",
+        "authors": [
+          "Christof Zalka"
+        ],
+        "relationship": "Parallel search by Grover on blocks, built here in VCVio's parallel oracle runtime with a verification round and its exact success law.",
+        "priority_evidence": "arXiv quant-ph/9711070; cited in the pinned VCVio ParallelSearch.lean."
+      }
+    ],
+    "discovery_basis": "On 2026-12-27 searched all 1,062 credited records and artifact sources, and PR titles and bodies of every state, for markedSearchAdvantage, marked search, parallel or block Grover, ParallelSearch and Zalka: no exact constant at width above one. The law was checked by simulating the full register first."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-parallel-marked-search-every-width-constant-one-block-grover.json",
+    "reproduce": "pnp check research/submissions/t1-parallel-marked-search-every-width-constant-one-block-grover.json --lean"
+  }
+}
