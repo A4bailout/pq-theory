@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: a quantitative gap below Jo26's interleaving factor on mcaError at s ≥ 3 rows: (2k-1)·mcaError(C^⋈κ) ≤ 2(q^s-2)·mcaError(C), k = q^(s-1)(q-1)",
+  "research_direction": "Summit T5: sharpness of the Jo26 / ArkLib field-weighted mcaError interleaving bound at three or more rows",
+  "claim": "Theorem Jo26Gap.result (Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving at ArkLib 08dd9464, the policy's pin, and Mathlib.Tactic; one dependency, credited #3960). The statement uses only pinned CoreDefinitions.mcaError, Generator, Code.ModuleCode and the row-wise interleaving C^⋈κ. For every finite field F with q elements, every finite ι, every F-module alphabet A, every module code C, every finite ℓ, every sampleable seed space S (no bound on |S|), every generator G : Generator S ℓ F, every real radius δ and every finite row type κ with s = |κ| ≥ 3, writing k = q^(s-1)(q-1):\n(1) (2k - 1) · mcaError G (C^⋈κ) δ ≤ 2(q^s - 2) · mcaError G C δ;\n(2) 2(q^s - 2) k < (q^s - 1)(2k - 1), so the factor 2(q^s - 2)/(2k - 1) is strictly below Jo26's factor (q^s - 1)/k of ArkLib's mcaError_moduleInterleavedCode_le_fieldWeighted (Interleaving.lean, line 266; Jo26 Theorem 4.2) for every q.\nThe gap is (q^(s-1)(q-2) + 1)/(k(2k - 1)); at q = 3, s = 3 the factor is 10/7 against 13/9. Summit T5 (interleaving transfer of mutual correlated agreement): #3960's limitations say \"no quantitative gap below Jo26's factor is stated\"; this gives one at every s ≥ 3.",
+  "novelty": "New in this bundle:\n1. A multiplicative bound below Jo26's factor at s ≥ 3 for every field, code, generator and radius. #3960 proves only that the factor is not attained; kimpers' #3028 bounds the bad-seed count B by the sum of floor(b/q^j) over j < s, which equals Jo26's bound whenever q^(s-1) divides the scalar count b.\n2. A stability form of #3960's rigidity step: when two points of a coordinate plane carry no live hyperplane seed, a count of the deficits of the row functionals, of the seeds whose good submodule is not a hyperplane (at most q^(s-2) elements, so at least q^(s-2)(q-1) extra non-members each) and of the seeds whose submodule misses the plane gives the bound directly; otherwise #3960's pair family gives qB ≤ (q+1)b.\nReused by name from #3960 (dependency): the witness sets, the live coefficient vector, the plane points, the two-functional pair family and its slices, and the one-coefficient case.",
+  "limitations": "The bound is not claimed sharp. For odd q and even q ≥ 8 the largest known ratio at s ≥ 3 is (q+1)/q (#2535, #2807, padded with zero rows), and the maximum is open between that and the factor here. At q in {2, 4}, credited #3934 (with #2368 and #2830) proves mcaError(C^⋈κ) = mcaError(C) for every κ and ℓ, so the bound adds nothing there. The gap is small and shrinks as q^(-s); as a bound on bad-seed counts it beats #3028 and #3960 for every b > 98 at q = s = 3 (and at some smaller b). The rows and ℓ are finite and s ≥ 3 is needed; sampling is uniform, as in ArkLib's mcaError.",
+  "prior_art": [
+    {
+      "reference": "S. Jo, Interleaving Stability for Mutual Correlated Agreement and Curve Decodability, IACR ePrint 2026/891, Theorem 4.2; https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean#L225-L307",
+      "relationship": "The bound improved here: mcaError_moduleInterleavedCode_le_fieldWeighted (line 266) with factor (q^s - 1)/(q^(s-1)(q - 1)). ArkLib does not address its sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3960",
+      "relationship": "Credited PR #3960 (another account, the dependency): Jo26's factor is never attained at s ≥ 3. Its limitations leave a quantitative gap open; this record gives one, reusing its pair-family argument."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3028",
+      "relationship": "Credited PR #3028 (another account): B ≤ sum over j < s of floor(b/q^j), equal to Jo26's bound when q^(s-1) divides b. The factor here is below Jo26's at every b and beats the floor bound once b is large (b > 98 at q = s = 3)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2535 and https://github.com/MuncleUscles/pq-theory/pull/2807",
+      "relationship": "Credited PRs (other accounts): Jo26's factor (q+1)/q is attained at s = 2 for odd q and for even q ≥ 8. Padding with zero rows gives the ratio (q+1)/q at every s, the lower end of the open range."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3934",
+      "relationship": "Credited PR #3934 (another account): interleaving preserves mcaError over F_2 and F_4 for every number of generator coefficients, so at q in {2, 4} the ratio is 1 and this bound adds nothing there."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-27 searched the titles and bodies of all pq-theory PRs from #2729 to #4228 (every state) for Jo26, fieldWeighted and interleaving factor, gain or bound, and the 14 credited records that name Jo26: none states a bound below Jo26's factor at s ≥ 3. The stability count was derived by hand and checked on 15,000 random configurations of submodules over F_2, F_3 and F_5 with s = 3, 4 before the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-jo26-interleaving-mca-quantitative-gap-three-rows.json",
+    "reproduce": "pnp check research/submissions/t5-jo26-interleaving-mca-quantitative-gap-three-rows.json --lean"
+  },
+  "dependencies": [
+    {
+      "id": "pr-3960-b7682c39d734-4160f8909bbc",
+      "use": "Uses #3960's lemmas by name: attain, the witness-set lemmas bad_rc and good_ne_top, exists_v, kk_eq, meet, two_pts, wpt_mem, zz_mem, find_pt, slice, basis_vecs, pair_bad, zero_seed and zero_of_subsingleton.",
+      "importance": "Supplies the set-up and the pair-family case (at most one dead point); the two-dead-points stability count, the dimension gap and the final bound are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the stability argument, the bound and the Lean formalization."
+  }
+}
