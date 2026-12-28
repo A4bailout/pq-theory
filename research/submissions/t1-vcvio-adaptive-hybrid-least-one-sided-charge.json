@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "When does adaptive oracle switching admit a depth-free bound? The exact least charge on the original run",
+  "claim": "Switch.result proves two equivalences. Write * for adjoint and d for Quantum.Hybrid.branchDist (squared distance). (1) Fix a QuantumOracleSpec with finitely many answers per port, a local interpretation I and a common private register D. Two subinstrument families have branches given by conjugation by fixed matrices U_r and W_r at each port. Let R0 use U and let R be ctrlRuntime with U on false and W on true. The runtime initialization fields are arbitrary. For any nonnegative extended-real call weights w_i finite at the identity, the following adaptive bound holds iff the port test below holds. For every leaf family, register A, adaptive QuantumComp x and positive semidefinite (PSD) joint operator G on A x (D x Bool), the sum of d over all branches of R.run I x on G is at most d(G) plus the sum over j of R0.queryWeight I w x (S G S*) j, where S selects false. Port test: put H = 1 - sum_r W_r* W_r, F = 1 - sum_r W_r* U_r and E = 1 - sum_r U_r* U_r. At each port there must be a single K with H K = F and max(0, Re tr((K* H K - E) B)) <= w_i(B) for every PSD call input B. (2) For a finite type X and a finite additive abelian group Y, any cutoff t and any Boolean predicate on Database X Y, take U = Quantum.truncatedOracle X Y t and let P be Matrix.labelProjector for the true database label. The theorem constructs a one-answer subinstrument for W = (1 - P) U. For every controlled initialization and weight w finite at the identity, the same adaptive bound over qromSpec X Y, with charges on Quantum.truncatedRuntime X Y t, holds iff max(0, Re tr((U* P U) B)) <= w(B) for every PSD B. The left side is exactly the original post-query bad mass.",
+  "novelty": "VCVio's hybrid adds square roots of weights. Here one call determines exactly when squared distances admit an additive bound with no depth multiplier. Varying the joint input while fixing its false block at the identity forces the range condition H K = F. Completing the square gives the pointwise least charge, attained on the graph of K. The induction retains terminal potential through dependent branches and transports the weights to the original run. The second conjunct applies that criterion to the truncated compressed oracle itself. Orthogonality gives W* W = W* U, so H = F and K = 1 works. Every solution gives K* H K = H. Subtracting E leaves U* P U, excluding loss already incurred by truncation. The gain over square-root accumulation is how these costs add, not a smaller per-call Kraus difference.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Hybrid.lean#L474-L540",
+      "relationship": "The controlled hybrid bounds the square root of terminal distance by adding square roots of Kraus difference weights. It does not characterize additive bounds for squared distance."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Potential.lean#L369-L439",
+      "relationship": "The potential certificate bounds drops over a finite prefix. The new induction retains terminal potential at all leaves and recovers the local condition by immediate return after one query."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/HybridProjected.lean#L153-L181",
+      "relationship": "Simulation transports arbitrary query weights between runtimes. It puts the charges on the original run here but does not determine which weights suffice."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Truncation.lean#L113-L178",
+      "relationship": "Defines the contraction, its one-answer query and truncatedRuntime. The second conjunct uses these to compare the original run with post-query database filtering."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/Pinching.lean#L251-L268",
+      "relationship": "The label projector is an orthogonal projection. Applied to the bad database label, this yields W* W = W* U for the monitored step."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ca3a40d5eba4a95ee04994b1406d8f1f3fd031fa/research/submissions/parallel-qrom-qrpm-semiclassical-o2h-tight.json#L5-L6",
+      "relationship": "The parallel hiding bounds use depth and finding mass in the punctured run. The present bound concerns terminal branch distance and charges only the original run."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ca3a40d5eba4a95ee04994b1406d8f1f3fd031fa/research/submissions/t1-hybrid-ctrl-branch-algebra-exact-frontier.json#L5-L6",
+      "relationship": "Branchwise composition and losslessness describe the controlled operator itself. Here a cross term between the two families determines whether a finite charge exists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ca3a40d5eba4a95ee04994b1406d8f1f3fd031fa/research/submissions/t1-branch-distance-zero-maximum-exact-frontier.json#L5-L6",
+      "relationship": "The static extremal states characterize zero and maximum distance. The question here is how much distance a step can add at a fixed original input."
+    }
+  ],
+  "research_direction": "Summit T1.4: reusable adaptive comparison bounds for compressed oracles, including lossy database monitors.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the port condition from the controlled Gram increment in VCVio. The proof combines a singular Schur complement argument with graph inputs and a terminal potential induction. Specialized the criterion to the pinned truncated runtime with an orthogonal database monitor."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-adaptive-hybrid-least-one-sided-charge.json",
+    "reproduce": "Verify Switch.result in the attached Lean 4.36.0 bundle under pq-theory Policy v7 with VCVio at 27feb655b193341c6405d05ec4b0028284b44779."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the exact one-call charge, the singular range obstruction, the adaptive equivalence and its truncated-oracle specialization in Lean with AI assistance."
+  },
+  "limitations": "The test fixes the Kraus representatives and assumes finite answer types and weights finite at the identity. Necessity quantifies over arbitrary PSD joint operators without a trace bound, not only unit-trace states. No necessity is claimed for identical starts or observed probabilities alone. Total charge can be infinite. The monitor discards the subspace marked by a Boolean database predicate after each truncated query. The theorem neither bounds that bad mass independently nor replaces the truncated runtime by the full oracle."
+}
