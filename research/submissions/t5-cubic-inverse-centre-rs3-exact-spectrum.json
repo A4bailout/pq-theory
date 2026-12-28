@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: cubic-inverse centre x^3+1/x vs RS(n,3) exact agreement spectrum, all characteristics (formal)",
+  "claim": "For every finite field F with q = |F|, Contribution.result gives the complete agreement spectrum of the dimension-3 Reed-Solomon code RS(n,3) of quadratics u+v*x+w*x^2 on the nonzero domain E = {x : x != 0} of size n = q-1, against the single cubic-inverse centre x |-> x^3+1/x, with no characteristic or field-size restriction. Writing f(l) for the agreement count of a quadratic l, N_k = #{l : f(l) = k}, r2 = #{a in E : a*a = 1} and r4 = #{a in E : a*a*a*a = 1}, every quadratic agrees in at most 4 positions and the five levels satisfy exactly 24*N4+6*n^2+6*r4 = n^3+3*n*r2+8*n, 6*N3+24*N4 = n*(n-1)*(n-2), 2*N2+6*N3+12*N4 = n*(n-1)*q, N1+2*N2+3*N3+4*N4 = n*q^2 and N0+N1+N2+N3+N4 = q^3. Four distinct positions a,b,c,d are matched by one quadratic exactly when a*b*c*d = 1: the third divided difference of x^3 is 1 and that of 1/x is -1/(a*b*c*d), equivalently the interpolation error at d through a,b,c is (d-a)*(d-b)*(d-c)*(a*b*c*d-1)/(a*b*c*d).",
+  "novelty": "Summit T5 Reed-Solomon proximity: exact list sizes at every agreement level for a concrete centre against RS(n,3), rather than a generic bound. The quantitative obstacle is the top level one past the dimension: three positions determine the quadratic, and a fourth is governed by the multiplicative condition a*b*c*d = 1, so the fourth factorial moment counts ordered distinct product-one quadruples. Forcing the fourth point to be 1/(x*y*z) makes the three collision loci pairwise disjoint, and inclusion-exclusion leaves only the root-of-unity corrections r2 and r4; this closes all five levels characteristic-free through n,q,r2,r4. Structurally this is a single degree-3 rational centre with a simple pole at 0 and quadratic growth at infinity, not a sine parameter variant and not an interleaved joint centre. It is not affine-equivalent to the credited degree-2 sine/cyclotomic/Eisenstein-type centres: affine input changes, output translations and absorbing quadratic code terms preserve the degree-3 rational map and its pole/growth type, whereas those centres are degree 2; in particular no coordinate permutation such as t=-1-x plus output translation identifies it with them. Swept 2026-12-28: research tree 2,198 entries with cubic-inverse/x3-inverse/inverse-cubic 0 hits (Laurent only the symmetric x^2+(x^2)^-1 RS(n,2) record), credited-slug ledger, and GitHub PR title/theorem search for cubic-inverse, x^3+1/x, x^3+x^-1 and product-one quadruple; no open or merged exact spectrum for x^3+1/x against RS(n,3), nearest neighbours distinguished below. No local bricks index was available, so research-tree plus PR search was used as the substitute.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2594 (closed, unmerged), Laurent centre x^(k+1)+x^-1 vs RS(q,k) exact list at the top distance",
+      "relationship": "Nearest general Laurent family, but only the top-distance list and a different exponent/dimension pairing. Here the fixed centre x^3+1/x against quadratics RS(n,3) has the full five-level spectrum, with product-one quadruples and corrections r2/r4 at every level through the moment system."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2482 (closed, unmerged), square-plus-inverse centre x^2+x^-1 vs RS(q-1,2) exact agreement spectrum",
+      "relationship": "Own prior Laurent centre against lines, governed by three-point collinearity. Here the centre is x^3+1/x against quadratics; the governing condition is the four-point product a*b*c*d = 1, not the dimension-2 condition, and shifted forms absorbing linear terms do not identify the two."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3422 (closed, unmerged), centre x^2+x^-1 vs RS(q,3) exact full agreement spectrum in characteristics 2 and 3",
+      "relationship": "Same code dimension but lower centre exponent and only characteristics 2 and 3. Here x^3+1/x is treated in every characteristic on the nonzero domain, with cap 4 and the product-one quadruple criterion."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3467 (merged), symmetric Laurent centre x^2+(x^2)^-1 vs RS dimension two exact agreement spectrum",
+      "relationship": "Symmetric Laurent centre against lines, with reciprocal symmetry. Here the centre is asymmetric x^3+1/x against quadratics, with a simple pole at 0, quadratic growth at infinity and no reciprocal symmetry."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3828 (closed, unmerged), linear-plus-inverse-square centre x+1/x^2 vs RS dimension two exact frontier at three positions",
+      "relationship": "Dimension-2 frontier result for a different Laurent centre. Here dimension 3 and the complete spectrum at agreements 0 through 4 are exact, not only a frontier level."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1713 (open), Joukowski centre x+1/x vs RS(q,3) exact spectrum",
+      "relationship": "Nearest open RS dimension-3 rational-centre spectrum, but the Joukowski centre has degree 2 and linear growth at infinity. Here x^3+1/x has degree 3, quadratic growth, cap 4 through a quartic agreement equation and the product-one quadruple condition; no affine input/output change identifies them."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4329 (closed, checker-limit canonical statement limit, merit not judged), interleaved biquadratic-Cauchy centre pair (x^4+x^2, 1/(x^2+1)) vs RS(n,3)^2 exact joint spectrum",
+      "relationship": "Prior interleaved joint-centre submission: pairs of quadratics and simultaneous matching. Here a single centre against one RS(n,3) code; neither the code nor the top-level condition (opposite pairs there, product-one quadruples here) coincides."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4113 (merged, credited), Eisenstein centre 1/(x^2+x+1) vs RS(n,2) exact agreement spectrum; PR #2939 (merged, credited), cyclotomic centre x/(x^2+x+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Credited degree-2 denominator centres against lines. Here the centre is degree-3 rational x^3+1/x against quadratics; affine coordinate permutations such as t=-1-x and output translations preserve rational-map degree and pole/growth type, so they cannot identify this centre with those degree-2 centres."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(n,3)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-3 instance on the nonzero domain is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Factorial-moment census for RS(n,3): the first three moments are forced by unique quadratic interpolation through one, two and three centre points; the fourth moment is the ordered distinct product-one quadruple count from the divided-difference identity for x^3+1/x, evaluated by forcing the fourth point 1/(x*y*z) and inclusion-exclusion over its three pairwise disjoint collisions, leaving only r2 and r4 corrections."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cubic-inverse-centre-rs3-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the cubic-inverse centre agreement-spectrum proof: quartic agreement cap 4, unique quadratic through three centre points, interpolation-error/product-one quadruple criterion a*b*c*d = 1, ordered distinct product-one quadruple count by forced fourth point and pairwise-disjoint collision inclusion-exclusion with r2/r4 corrections, and the exact five-level spectrum in every characteristic; verified locally with exact axioms."
+  },
+  "limitations": "Dimension exactly 3 and domain exactly the nonzero field elements; the spectrum is stated through n,q,r2,r4 rather than split into closed forms by characteristic and root-of-unity regime. This is an exact single-centre spectrum at agreement at most 4; it makes no Johnson-regime, capacity, general list-decoding or interleaved-code claim."
+}
