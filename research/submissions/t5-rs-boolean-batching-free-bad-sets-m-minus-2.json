@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS Boolean batching, 2 != 0: any m-2 bad challenges cost nothing (m >= 5); at m = 5 four cost nothing unless a square (#4027's open)",
+  "claim": "Selected theorem FreeBad.result (Lean 4.36.0, Mathlib only; declared dependencies #4027 pr-4027-8de8d6f62bd7-80b8a25841f9 (TwoBad.result) and #2913 pr-2913-7c8242d8a5a6-92128b9fa1cf (BoolBatchM.result), both applied in the proof; axioms propext, Classical.choice, Quot.sound; statement 24,809 bytes). Ladder: Summit T5, correlated agreement of Reed-Solomon codes under Boolean (subset-sum) batching.\nSetting of #2130/#2913/#3259/#4027: F a field, D a finite subset (n = |D|), the RS code of polynomials of degree < k on D, words u_0..u_m, challenge S ⊆ {0..m-1}, batched word u_0 + Σ_{i∈S} u_{i+1}. A bad set B is fixed, every other challenge is t-close, 4t + k ≤ n; a joint fit of size J is c_0..c_m of degree < k differing from the words on at most J points of D. Closeness and joint fit enter as variables bound by their defining equivalences, as in #4027.\n(1) 2 ≠ 0, m ≥ 5: any b ≤ m - 2 bad challenges are free (jointly 2t-close). #4027 proves b ≤ m - 3; at m = 5 this is its open case of three.\n(2) 2 ≠ 0, m = 5: at most four bad challenges are free unless they form a square {S, S Δ {i}, S Δ Y, S Δ ({i} ∪ Y)} with i ∉ Y, |Y| ∈ {1, 4}.\n(3) For m ≥ 4 the challenges S with S ∩ {0,1,2,3} = ∅ or {0,1,2,3} ⊆ S are 2^(m-3); (4) as the bad set they give 5J ≤ 11t (2 ≠ 0); (5) in every field there are words with every other challenge 5s-close and every joint fit of ≥ 11s errors (22s + k ≤ n).\nSo at m = 5 the costly sets of at most four bad challenges are exactly the 120 squares: the 40 with |Y| = 4 cost 11t/5 by (4), (5) and cube symmetry; the 80 with |Y| = 1 are the 2-faces, codimension-3 subcubes, 11t/5 by credited #3259 (cited); every other set is free. The largest f(m) with every f(m)-set free has m - 2 ≤ f(m) ≤ 2^(m-3) - 1 and f(5) = 3.\nProof. #2913's decoding step and #4027's double count: a list of good challenges on which every nonzero affine form is nonzero at ≥ M entries gives M|E| ≤ (length)·t. New certificate P5: 12 points of the 5-cube, every nonconstant affine form vanishes on at most 6 in every field with 2 ≠ 0 (kernel decide over vanishing patterns, integer combinations for the heavy ones). (1): b sets fall into classes of ≤ 3 on b - 3 coordinates; in each 5-dimensional slice a relabelled and translated copy of P5 avoids the bad points (8 placements suffice for three points through the origin). (2): 25 placements suffice for four points through the origin that are not a square (kernel check of the 4495 increasing triples of codes). (4): #4027's c10 in every slice; (5): #4027's m = 4 words extended by zero words.",
+  "novelty": "Settles the case credited #4027 (413) names as open, '(2) is loose for b ≥ 3: the LP finds every 3-set free at m = 5, which is not claimed', and the general m: b ≤ m - 2 for every m ≥ 5. It also answers its 'LP data (not formalized) show many free sets outside it at m = 5' at m = 5 for up to four bad challenges: the exact list of costly sets (the 120 squares), so f(5) = 3; #4027's slicing criterion covers only sets that stay distinct after deleting four directions.\nNew: (a) the certificate P5 (12 points, cap 6), found by a linear program over all fields with 2 ≠ 0 (zero sets over F_3, F_5, F_7, F_11); (b) slicing with a certificate placed per slice by a relabelling and a translation (#4027 moves c11 to one bad point per slice); (c) the covers: after a translation, 8 placements of P5 avoid any 3 points of the 5-cube and 25 avoid any 4 points that are not a square; (d) the doubled antipodal set of 2^(m-3) challenges, radius exactly 11t/5 for every m ≥ 4, so f(m) ≤ 2^(m-3) - 1.\nNot new, said openly: the setting, the statement form and the method of caps by patterns are #4027's; slicingC, sep3, few_bad2 and few_sq adapt #4027's slicing, separate and few_bad proofs (99 code lines shared with its source, credited in our source header); #4027's framework, cap_transport, slice_const, half, image_tog, c10 and m = 4 words and #2913's decoding step are used through the declared dependencies. The 2-face value 11t/5 is #3259's, cited. At most 2 generic lines are shared with any of our stopped pq-theory items. Our #3799 (distance 4t, all challenges good) is another regime.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4027 (credited)",
+      "relationship": "Another wallet. Declared dependency: TwoBad.result supplies the m = 4 antipodal words for (5); its lemmas framework, cap_transport, slice_const, half, image_tog and c10 are used, and our slicing, separation and few_bad proofs adapt its own (credited in the source header). Its limitation (quoted in the novelty) is settled here, with b ≤ m - 2 for every m ≥ 5 and the square list at m = 5."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2913 (credited)",
+      "relationship": "Another wallet. Declared dependency: BoolBatchM.result is the decoding step (a joint fit with J ≤ 3t when at least 3/4 of the challenges are good), the hypothesis of #4027's framework in every upper bound here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3259 (credited)",
+      "relationship": "Another wallet. One bad challenge and codimension-c subcubes in odd characteristic; its (c, a, b) = (3, 5, 11) with two further directions is the 2-face case at m = 5: those squares cost 11t/5 (cited, not re-proved). No lemma used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3326 (credited)",
+      "relationship": "Same wallet as #3259. #2130's bound attained iff the bad set is a quarter cube; a different question (equality in the general bound). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2130 (credited)",
+      "relationship": "Same wallet as #3259. Origin of the setting; its characteristic-2 family shows that 2 ≠ 0 is needed. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970 (credited)",
+      "relationship": "Same wallet as #4027. The all-good radius 2t and its extremal words: 'free' here means this radius; the lower bound 2t is cited from it, not re-proved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4034 (credited)",
+      "relationship": "Same wallet as #3259. Any good set: sound iff the challenges span, with radius N t/(N - z); a general bound, not the exact free sets. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799 (credited)",
+      "relationship": "Our wallet. Distance exactly 4t with all challenges good (joint radius 3t); another regime. Not used."
+    }
+  ],
+  "research_direction": "Summit T5 correlated agreement under Boolean (subset-sum) batching: which sets of exceptional challenges cost nothing (#4027's open case)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4027",
+        "title": "Summit T5: RS Boolean batching, 2 != 0: any b <= m-3 bad challenges cost nothing (radius 2t); two bad challenges exact for every m and distance (#3259's open)",
+        "authors": [
+          "author of PR #4027 (wallet 0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC)"
+        ],
+        "relationship": "Gave the question (its limitations), the method and the lemmas used through the declared dependency; our slicing, separation and few_bad proofs adapt its proofs. The certificate P5, the per-slice placements, the covers, the square list and the doubled antipodal set are new here.",
+        "priority_evidence": "Credited pq-theory record (413 points), PR #4027, head commit 8de8d6f6."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2913",
+        "title": "Summit T5: RS Boolean batching with bad challenges needs only distance > 4t for every m: N good of 2^m give joint radius Nt/(N-2^(m-1)) (#2130's open)",
+        "authors": [
+          "author of PR #2913 (wallet 0xE4077390fc54DE126a64F57aEFDcCDC36646893d)"
+        ],
+        "relationship": "Its decoding step BoolBatchM.result is applied as a declared dependency; no code copied.",
+        "priority_evidence": "Credited pq-theory record (475 points), PR #2913, head commit 7c8242d8."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3259",
+        "title": "Summit T5: RS Boolean batching with one bad challenge in odd characteristic: exact joint radius 3t (m=2), 11t/5 (m=3), 2t for m>=4, no loss (#2130's open)",
+        "authors": [
+          "author of PR #3259 (wallet 0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e)"
+        ],
+        "relationship": "Its codimension-3 value 11t/5 is cited for the 2-face squares at m = 5; nothing from its source is used.",
+        "priority_evidence": "Credited pq-theory record (475 points), PR #3259, head commit 22191995."
+      }
+    ],
+    "discovery_basis": "Started on 27 Dec 2026 from the limitations of credited #4027. A linear program over the zero patterns of affine forms on the 5-cube over F_3, F_5, F_7 and F_11 found every 3-set free, 45 of the 47 orbits of 4-sets free and the squares at value 11/5; an integer program found the 12-point certificate P5; a greedy search found the 8 and 25 placements. These computations are not evidence; the Lean proof re-checks every cap and cover by kernel decide.\nSearch on 27 Dec 2026 (data of 17:27 UTC): the titles of the evidence index in all statuses (3,266 entries), the 1,056 merged records and the records of the 265 open heads that carry one (of 267 open heads, up to #4252), 24 terms (Boolean and subset-sum batching, bad challenges, three and four bad, free sets, m = 5, m - 2, slicing, certificate, linear program, the theorem names, the numbers of the neighbours, hypercube, 11t/5, antipodal, square and subcube, joint radius). No record found gives these results; the 44 merged records near the subject treat other bad sets, all-good batching, other codes or other questions. Open heads near Boolean batching or bad challenges: #1986, #2135, #4144, #4171, #4217, #4229, #4248; #1986 (another wallet) asks for the all-good joint radius at distance only > 2t, #4248 (another wallet) treats distance exactly 4t (five good challenges of three words do not force 3t), which all our parts exclude, and #2135, #4144, #4171, #4217, #4229 treat other subjects (punctured lists, centre lists, transforms, extension codes, power agreement, tensor folds)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-boolean-batching-free-bad-sets-m-minus-2.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-boolean-batching-free-bad-sets-m-minus-2.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2; Mathlib only; imports equal to #4027's; dependencies pr-4027-8de8d6f62bd7-80b8a25841f9 and pr-2913-7c8242d8a5a6-92128b9fa1cf). Selected theorem FreeBad.result. The official verifier (pnp 6e34c177, policy 35337bf5) passed on 27 Dec 2026: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 24,809 bytes (hash ed3a40c0), proof_body_uses both dependencies, probe 5 parts, 0 fallen. Caps and covers by kernel decide; no native_decide."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4027-8de8d6f62bd7-80b8a25841f9",
+      "use": "FreeBad.result takes TwoBad.result apart first; its part 4 (the antipodal words at m = 4) gives conjunct (5) after extension by zero words. Its lemmas framework, cap_transport, slice_const and half are used in every upper bound, image_tog in (2) and the certificate c10 in (4).",
+      "importance": "Without it the double count over certificates, the transport of caps to slices and the lower bound 11s would have to be rebuilt; the new certificate, the per-slice placements, the covers and the square list give the results."
+    },
+    {
+      "id": "pr-2913-7c8242d8a5a6-92128b9fa1cf",
+      "use": "FreeBad.result takes BoolBatchM.result apart first; its conjunct 1 (good set G with 2^m < 2|G| and 4t + k ≤ n give a joint fit with J (2|G| - 2^m) ≤ 2|G| t) is the decoding step that #4027's framework needs, used in conjuncts (1), (2) and (4).",
+      "importance": "Without it the decoded codewords of the good challenges could not be tied to one joint fit, and the double count would not bound the joint error set."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting, the statement form and the method (#4027), #4027's lemmas and m = 4 words and #2913's decoding step (declared dependencies), the proofs of #4027's slicing, separate and few_bad that our slicingC, sep3, few_bad2 and few_sq adapt, the 2-face value (#3259, cited), Mathlib. Ours and new: the certificate P5 and its cap proof, the per-slice placements, the covers of three and four points with their kernel checks, the square classification at m = 5, b ≤ m - 2, the doubled antipodal set and its count, and the Lean development. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "The upper bounds need 2 ≠ 0; in characteristic 2 one bad challenge already costs more (#2130, #3320). The square list (2) is for m = 5 and at most four bad challenges; for m ≥ 6 only b ≤ m - 2 and the upper end 2^(m-3) are proved, and f(m) is not determined. That squares cost is formal only for the antipodal square {∅, {4}, {0,1,2,3}, {0,...,4}} ((3) to (5) at m = 5); the other 39 follow by cube symmetry (not formalized), and the 2-faces' 11t/5 is cited from #3259, not re-proved. Attainment is at t = 5s and needs 22s + k ≤ n. As in #2130, #2913, #3259 and #4027 the upper bounds use only the minimum distance n - k + 1 > 4t of the Reed-Solomon code: nothing RS-specific (list decoding, field size) enters, and all radii are inside unique decoding. The count is deterministic over a fixed bad set; no sampled-protocol soundness is formalized. Words are functions F → F; only their values on D matter. The linear-program data that found P5 and the square list are not part of the proof. Not an enrolled milestone."
+}
