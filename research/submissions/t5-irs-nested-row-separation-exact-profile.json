@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: Sharp simultaneous row compression of interleaved Reed-Solomon lists beyond Johnson",
+  "claim": "Let F be a finite field with decidable equality, n, r, d, b natural numbers with d <= b, and x an injection from Fin n to F. For an array w of n columns and r rows over F, let L_w(a) be ReedSolomon.tupleList x w a d. Its members are tuples of r polynomials of degree at most d that match w in at least a columns. A match requires equality in every row at the evaluation point of that column. A set of rows separates a list if any two members equal as polynomials on those rows are equal. For natural row thresholds t_i write S_s = {i : t_i >= s}.\n\nFor every w with L_w(b) nonempty and L_w(b+1) empty, there exists a profile t with b + sum_i t_i <= n and d + t_i <= b for every i. For every natural s, s*|S_s| <= n-b, S_s separates L_w(d+s), and |L_w(d+s)| <= |L_v(d+s)| where v is w restricted to the rows in S_s. The projected list uses the same field, points and degree bound.\n\nConversely, for every t with b + sum_i t_i = n and d + t_i <= b for every i, there exists an array w with the zero tuple in L_w(b) and L_w(b+1) empty. For every natural s and every row set S, S separates L_w(d+s) if and only if S contains S_s.",
+  "novelty": "The same row thresholds work for all agreement levels at least d. Row i belongs to S_s for exactly t_i positive values of s, so the sum of the widths over s > 0 is at most n-b. The converse forces exactly the prescribed rows at every level for each profile attaining that total.\n\nFor each row i take the largest s for which two members of L_w(d+s) first differ at i. At s = 0 a perturbation vanishing on d matching columns gives such a pair. The pair differences form a triangular matrix. Subtract a best tuple B from both choices in each pair. Row linearity of the determinant lets us select one choice per pair while keeping a nonzero determinant. At each column the selected matches give equal evaluated rows. If B matches, these rows vanish. Otherwise subtract one matching row from the others if any match. Counting B too, each match beyond the first costs one unit of root multiplicity. The degree bound r*d cancels the d matches per selected tuple. For sharpness, reserve b zero columns and choose a polynomial of degree d with roots at d of them. In row i put its evaluations on a block of t_i other columns and zeros elsewhere. The blocks are disjoint. The same determinant bound rules out any better tuple.\n\nAs an arithmetic consequence, if L_w(a) is nonempty and a > d, the best agreement b is at least a. Thus at most floor((n-a)/(a-d)) original rows suffice. In particular 3*a > n+2*d gives at most one. At n = 30 and d = 15 this holds at a = 21 even though 21^2 = 441 < 450 = n*d. At a = b = 20 and any width r >= 2, the profile (5,5,0,...) gives an array on each such domain that requires both of the first two rows.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListDecodability/TupleList.lean#L91-L107",
+      "relationship": "Defines the polynomial tuple list and its membership test. Both sides of the cardinality comparison use this list, with the row type restricted on the right."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/c21912415a507b7059a2c86eda403ccd0b822b9e/research/submissions/t5-rs-tuple-list-johnson-unique-frontier.json#L5-L6",
+      "relationship": "Gives the integer Johnson bound for the same list and sharp uniqueness. Here the conclusion is an injection by row restriction, including when a^2 <= n*d and the Johnson denominator gives no bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a0f24c5032aa24837d9c31dae0d73b04d42886a5/research/submissions/t5-irs-shortened-list-anchor-incidence-budget.json#L5-L6",
+      "relationship": "Our earlier result counts shortened lists and pairs of outside evaluation points that fail to distinguish candidates. Here the distinguishing data are entire original rows, with no extra field points or shortened Johnson gap."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Interleaved/AgreementBounds.lean#L131-L143",
+      "relationship": "Packs all rows over the rational function field to compare maximum list sizes. We keep a subset of rows over F for each received word and characterize when prescribed rows are necessary in the extremal examples."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a8317bafe2800e8dacde06807e5b08b0f57ffc5c/research/submissions/linear-interleaving-direction-criterion.json#L5-L6",
+      "relationship": "Characterizes uniform transfer of a scalar list cap for all linear codes via injective linear functionals. The present bound uses Reed-Solomon degrees and selects coordinates without mixing them or assuming a scalar cap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5148d268543702a9deae5f96a0eafaa4d278cd2d/research/submissions/mca-row-threshold.json#L5-L6",
+      "relationship": "A single linear mixture preserves mutual correlated agreement events across seeds and radii. Here nested subsets of actual rows distinguish every pair of listed polynomial tuples."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f088bc5358aee863426a0834573490544cf5ed03/research/submissions/t5-interleaved-list-ggr11-sharp-frontier.json#L5-L6",
+      "relationship": "Bounds worst-case interleaved list size from scalar list size by a branching recurrence. We compare one array with its own projection and bound the sum of the retained widths over s > 0."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListDecodability/InterleavedJohnson.lean#L95-L111",
+      "relationship": "Bounds the number of interleaved codewords above a Johnson threshold with positive slack. The row budget here does not need that slack and concerns polynomial tuples themselves."
+    }
+  ],
+  "research_direction": "T5.2: Reducing interleaved Reed-Solomon list size bounds beyond Johnson to fewer rows over the same field",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The standalone proof develops our preliminary argument combining first differing rows, determinant multiplicities and a disjoint block construction. It uses the pinned tuple list and library results on determinants, roots and interpolation. The comparison is limited to the cited library and related project results, not a claim of global priority. No external proof was ported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-irs-nested-row-separation-exact-profile.json",
+    "reproduce": "With the pinned pq-theory configuration and Lean 4.36.0 image, run pnp check research/submissions/t5-irs-nested-row-separation-exact-profile.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the row budget and its sharpness construction with AI assistance, formalized both directions in Lean and checked the numerical example."
+  },
+  "limitations": "Sharpness concerns which original rows must be kept, not a gap between worst-case list sizes. The projected list may contain tuples that do not extend to the full list. The converse realizes profiles with total n-b and the stated individual caps. The theorem does not assert minimality of the selected rows for every received word, give a decoding algorithm or supply a numerical bound on scalar list size."
+}
