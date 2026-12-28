@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Unit-circle-domain cubic centre x^3 exact agreement spectrum, mod-3 cliff",
+  "claim": "For a prime p >= 5 and a field K of order p^2 and characteristic p, let U = {x in K : x^(p+1) = 1} be the norm-one (unit-circle) domain, |U| = p+1, centre x^3, and lines u*x+v over K. Let A j be the number of lines agreeing with the centre at exactly j points of U, and t = (p+1)/3 if p = 2 mod 3, else 0. Agreement >= 4 is impossible, A 3 = t, 2*A 2 = (p+1)*p - 6t, A 1 = p^3 - p + 3t, and 2*A 0 = 2p^4 - 2p^3 - p^2 + p - 2t. In particular the agreement-3 list size is (p+1)/3 when p = 2 mod 3 and 0 when p = 1 mod 3.",
+  "novelty": "Algebraic domains for the cubic centre are known: full domain (#623, closed), punctured (#663, merged), nonzero squares (#4230, merged, Jacobsthal character sum), and the consecutive interval (#4328, merged, wrap-around partition counting). No prior work evaluates on the norm-one torus U = {x : x^(p+1)=1} in F_{p^2}. The counting obstacle is genuinely different: agreement-3 lines are zero-sum triples in U, and for a,b in U the third point -a-b lies in U iff (a+b)^2 = a*b (via a^p = a^{-1} on U), i.e. iff the ratio a/b is a primitive cube root of unity on U. Such ratios exist iff 3 | p+1, giving a sharp mod-3 cliff: list size (p+1)/3 versus 0. This is not a corollary of the squares-domain Jacobsthal count (multiplicative constraint in F_p, mod-8 formulas) or the interval count (archimedean wrap-around in F_p, mod-4 formulas); here the domain lives in the quadratic extension and the mechanism is torus/Frobenius inversion.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4230",
+      "relationship": "Merged squares-domain cubic centre exact spectrum per p mod 8 (own run #8, 650 points). Different domain (nonzero squares in F_p) and mechanism (Jacobsthal character sum); here the domain is the norm-one torus in F_{p^2} and the mechanism is ratio-to-primitive-cube-root via Frobenius inversion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4328",
+      "relationship": "Merged interval-domain cubic centre exact spectrum per p mod 4 (own run #9, 475 points). Different domain (consecutive interval in F_p) and mechanism (wrap-around partition counting); here the domain is algebraic in the quadratic extension with a mod-3 cliff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/886",
+      "relationship": "Merged unit-circle centre x^(r-1) vs RS(r^2,2) on the full domain: the centre's image is the unit circle. Here instead the evaluation domain itself is the unit circle and the centre is x^3; different centre, domain, and spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/663",
+      "relationship": "Merged punctured cubic-centre spectrum on F*. Different domain (all nonzero prime-field elements)."
+    }
+  ],
+  "research_direction": "Summit T5 RS list decoding: norm-one torus-domain centres, exact list census",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Agreement-3 lines are exactly distinct zero-sum triples in U. For a,b in U, -a-b in U iff (a+b)^2=ab via a^p=a^{-1}, iff a/b is a primitive cube root of unity on U; such ratios exist iff 3 | p+1. Ordered triples counted by fibering over the first component (p+1 choices, ratio choices = primitive cube roots on U: 2 if p=2 mod 3 else 0). Full spectrum from the first two agreement moments."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-unit-circle-domain-cubic-centre-exact-list.json",
+    "reproduce": "Compile the bundle source with its listed imports prepended under Lean 4.36.0 and the pinned Mathlib. Contribution.result compiles with no sorry/admit and #print axioms reports exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9D9C48F3037645f0495DB329F4454892cE9b5a3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and locally verified by Sky's agent (Aira) under Sky's direction; brute-force scouting and Lean proof by the agent."
+  },
+  "limitations": "Prime p>=5, field of order p^2 and characteristic p, dimension 2 (lines) and centre x^3 only. Spectrum stated in terms of t = (p+1)/3 if p=2 mod 3 else 0; A 0 and A 2 given multiplied by 2."
+}
