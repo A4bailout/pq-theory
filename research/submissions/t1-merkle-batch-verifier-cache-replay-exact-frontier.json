@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Merkle batch verifier acceptance is exactly its cache execution tree - deterministic cache replay frontier",
+  "claim": "Over the pinned VCVio Merkle batch layer (VCVio@27feb655), upstream batchProofEvaluatesInCache_of_mem_support_verifyOpening shows every accepting run of MerkleTreeBatchExtractability.verifyOpening through the caching oracle leaves a BatchProofEvaluatesInCache execution tree in its final cache, the deterministic event decomposition the multi-extractability bound is stated over. This submission proves the exact converse boundary: for every node query model, address key, root, path-pruned batch opening and cache, BatchProofEvaluatesInCache holds in that cache if and only if replaying verifyOpening from that very cache accepts, returns the cache unchanged, and has no other possible outcome. Acceptance is therefore exactly the presence of the execution tree in the cache, with no fresh oracle answer needed and no cache growth on replay. Stated directly over the pinned BatchProofEvaluatesInCache and verifyOpening declarations with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio BatchExtractability module defines BatchProofEvaluatesInCache and proves only the one-direction decomposition from an accepting verifier run to an execution tree in the final cache, plus monotonicity in the cache and acceptance under the cache-completed pure hash. It states no converse, no replay characterization and no determinism of the verifier run from a cache containing the execution tree. This submission proves that exact iff with deterministic replay. No merged or open pq-theory PR mentions BatchProofEvaluatesInCache, verifyOpening, getPutativeBatchRootM or MerkleTreeBatchExtractability (live GitHub search 2026-12-28, zero hits), and the bricks index has zero BatchProofEvaluatesInCache hits. Distinct from the multi-checkpoint Merkle ROM numerator computation (#3269, merged), which evaluates an error numerator rather than verifier acceptance, from Merkle cache-chain root determinism and collision extraction (#2955, merged), which concerns single-path chains, and from addressed multiproof sparse batch writes (#3104, merged), which reconstructs roots after writes rather than characterizing batch verifier acceptance by cache replay.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/BatchExtractability.lean",
+      "relationship": "Pinned upstream defines BatchProofEvaluatesInCache, verifyOpening and getPutativeBatchRootM and proves batchProofEvaluatesInCache_of_mem_support_verifyOpening (accepting run implies execution tree in final cache), cache monotonicity, and pure-hash acceptance from an execution tree. It states no converse replay iff and no determinism; this submission proves both."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3269",
+      "relationship": "Multi-checkpoint Merkle extractability shared-ROM error numerator computed exactly, merged. Different family: an error-term numerator, not the acceptance-versus-cache-execution-tree characterization of the batch verifier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2955",
+      "relationship": "Merkle cache-chain root determinism and distinct-leaf collision extraction exact frontier, merged. Different family: single authentication path chains in a cache, not path-pruned batch openings or verifier replay."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3104",
+      "relationship": "Addressed Merkle multiproofs reconstruct both roots after sparse batch writes, merged. Different family: root reconstruction after writes, not the exact iff between batch verifier acceptance and a cache execution tree."
+    }
+  ],
+  "research_direction": "Summit T1 Merkle multi-extractability: exact cache-replay characterization of path-pruned batch verifier acceptance",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/BatchExtractability.lean",
+        "title": "VCVio CryptoFoundations MerkleTree BatchExtractability (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines the batch verifier and its cache execution tree and proves the accepting-run-to-execution-tree direction. The converse deterministic cache-replay iff is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its BatchExtractability module states no replay converse or determinism for verifyOpening from a cache containing the execution tree."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-28 live: research-branch slugs 1057 with no batch-verifier cache-replay slug; bricks index zero BatchProofEvaluatesInCache, getPutativeBatchRoot and MerkleTreeBatchExtractability hits; GitHub searches BatchProofEvaluatesInCache, verifyOpening, getPutativeBatchRootM, MerkleTreeBatchExtractability and batchToSingleProofAddressed zero hits in pq-theory; near prior #3269, #2955 and #3104 merged and distinguished in prior_art; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-batch-verifier-cache-replay-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.MerkleTree.BatchExtractability at VCVio@27feb655) and audit Contribution.t1_merkle_batch_verifier_cache_replay_exact_frontier; local assembled lean --trust=0 exit 0 with only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact cache-replay iff for the pinned Merkle batch verifier: BatchProofEvaluatesInCache in a cache iff replaying verifyOpening from that cache accepts, returns the cache unchanged and is deterministic, proved by induction on the path-pruned batch proof showing every supported putative-root outcome from such a cache is the recorded root with the cache unchanged, combined with the upstream accepting-run decomposition; self-contained Lean proof over the pinned VCVio declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The characterization is for one path-pruned batch opening replayed from a cache already containing its execution tree; it does not bound the probability that an adversary creates such a tree, does not treat the sequential multi-claim game list, and makes no concrete signature unforgeability claim."
+}
