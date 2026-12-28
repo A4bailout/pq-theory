@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Punctured RS multiset duality at resonance char=k+1: correction -(-1)^p(q/p)([b=0]-[c=0])",
+  "claim": "F finite field, prime characteristic p, q=|F|, H holes, D complement, k=p-1. L(b) counts messages of degree <p-1 agreeing with X^p-bX^(p-1) at >=p points of D (equivalently p-subsets of D summing to b; root anchors this to ReedSolomon.polynomialAgreementSet); R(b) counts multisets of p elements of H summing to b. Then L(b)-L(c)=(-1)^p(R(b)-R(c))-(-1)^p(q/p)([b=0]-[c=0]) for all b,c: the char>k+1 duality survives verbatim off zero at char=k+1 and gains a pure resonance correction q/p at b=0. Root also: constancy off zero with jump at zero, q=p(q/p), sum_b L(b)=C(|D|,p), vanishing for |D|<p, R(0)>0 for nonempty H.",
+  "novelty": "Credited #4124 proves this duality for char>k+1; its limitations require 1..k+1 nonzero, excluding exactly char=k+1. Not a specialisation: that formula is false at b=0 by q/p (brute GF(2,3,4,5,8,9), all hole shapes). Proof stratum changes: translation equidistribution fails at size p (translations preserve p-subset sums), replaced by scaling plus incidence/alternating argument; hole induction runs over all m<=p. Closed #1774 is full-domain only, no hole side.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #4124 credited, punctured RS multiset duality char>k+1",
+      "relationship": "Closest; excludes char=k+1. Here that boundary, arbitrary holes, plus resonance term."
+    },
+    {
+      "reference": "pq-theory #1774 closed, resonant full-field list",
+      "relationship": "Full domain H empty only; no punctured duality or R(b) side."
+    },
+    {
+      "reference": "pq-theory #419 credited, subset-sum equidistribution",
+      "relationship": "Below-resonance base idea; no m=p jump or hole duality."
+    },
+    {
+      "reference": "pq-theory #464 closed, monomial locator subset-sum",
+      "relationship": "Rational domains; no finite-field punctured duality."
+    },
+    {
+      "reference": "pq-theory #719 closed, punctured quartic spectrum",
+      "relationship": "Fixed degree; no multiset duality over deleted coordinates."
+    }
+  ],
+  "research_direction": "T5: punctured RS list duality at resonance characteristic",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Mined #4124 limitations. Brute GF(2,3,4,5,8,9) all holes verified formula; live search incl. closed returns only neighbours above. No external proof used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-punctured-rs-multiset-duality-resonance-char-eq-k-plus-1.json",
+    "reproduce": "Check Contribution.resonant_punctured_duality, Lean 4.36.0 pinned stack; no sorry/native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact resonance law, Lean proof, audit."
+  },
+  "limitations": "Only p=k+1 (centre X^p-bX^(p-1), degree <p-1, agreement >=p); p<k+1 higher resonance not claimed; general proximity gap unresolved. L counts messages, not distinct evaluations when |D|<p."
+}
