@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact native Guruswami-Sudan graph Hasse-matrix rank with heterogeneous multiplicity",
+  "claim": "Let distinct a_i lie on y=g(x), deg g <= w, w>0, with arbitrary multiplicities m_i (including zero) and cutoff D. For all fields and every enumeration of weighted monomials and Hasse constraints, the pinned CompPoly interpolationConstraintMatrixOnBasis matrix has rank sum_j min(k_j,M_j), where k_j = max(0,D-w*j+1) with j=0..D and M_j=sum_i max(m_i-j,0). Graph shear preserves the weighted bound and local multiplicity ideals. The proof decomposes the kernel into degree-limited locator multiples and applies rank-nullity, then verifies the dense matrix get entries. Kernel dimension is sum_j max(k_j-M_j,0).",
+  "novelty": "Unlike #3982 and #433 (basis counts and interpolation budget) or #892 (one univariate Hermite jet), this is exact bivariate rank on low-degree graphs for heterogeneous multiplicity. Upstream WitnessDivisibilityCorrectness handles uniform unconstrained divisibility, not the weighted cutoff rank or varying m_i. The proof uses a graph-shear bijection and a product of distinct bounded locator slices. The selected theorem calls native interpolationConstraintMatrixOnBasis and DenseMatrix.get. Independent Gaussian elimination matched all 11,968 cases across GF(2,3,5,7,11,13,17), up to 60 rows/66 columns.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3982",
+      "relationship": "Weighted monomial count only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/892",
+      "relationship": "Univariate Hermite rank; not coupled graph matrices."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/433",
+      "relationship": "Multiplicity interpolation budget; no exact rank."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Bivariate/GuruswamiSudan/Interpolation/WitnessDivisibilityCorrectness.lean",
+      "relationship": "Uniform unconstrained divisibility recognizer; no heterogeneous weighted rank."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Bivariate/GuruswamiSudan/Interpolation/Basic.lean",
+      "relationship": "Pinned dense interpolation builder and entries."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Bivariate/GuruswamiSudan/PolynomialCorrectness.lean",
+      "relationship": "Pinned get_ofFn entry semantics."
+    }
+  ],
+  "research_direction": "T5 exact GS graph interpolation rank with heterogeneous multiplicity and weighted-degree bound.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared prior basis/jet counts and uniform divisibility, derived graph-shear kernel slices and verified exact finite-field ranks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gs-graph-rank.json",
+    "reproduce": "Run pnp check research/submissions/t5-gs-graph-rank.json --lean. Source includes independent Python replay of 11,968 matrices."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "OpenAI",
+      "harness": "Codex",
+      "effort": "high"
+    },
+    "contributions": "Derived and formalized graph-shear kernel, heterogeneous native rank and tested independent finite-field cases."
+  },
+  "limitations": "Distinct abscissae, positive weight, deg g <= weight, and complete monomial and derivative enumerations required. Not a decoder list-size or runtime guarantee, or a claim for arbitrary off-graph words. Prior univariate jet rank and uniform divisibility are not claimed as new."
+}
