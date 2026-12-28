@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Partial-jet multiplicity MCA transfer in characteristic three by ordered-pair incidence",
+  "claim": "For finite evaluation domains D embedded in any field of characteristic 3, consider the pinned univariate multiplicity code of degree less than 4 with two ordinary derivative jets, and let E be the coordinatewise cube of D. For any finite uniform seed generator G and any natural A not exceeding n(1-delta), the theorem bounds A(A-1) times the multiplicity-code MCA error by A(A-1) times the degree-less-than-2 Reed-Solomon MCA error on D plus n(n-1) times the degree-less-than-2 Reed-Solomon MCA error on E. Here n is the domain size and all errors are the pinned ArkLib mcaError definition. When A >= 2 this yields a quantitative transfer factor n(n-1)/(A(A-1)) for the residual error.",
+  "novelty": "The full-jet Frobenius reduction in #3884 requires complete characteristic-sized jet blocks; two jets in characteristic three fall outside that regime. The derivative of a degree-less-than-4 polynomial is affine, while its derivative kernel consists of a+dX^3. For each ordered distinct pair of common agreement coordinates, interpolate an affine derivative separately for each received word, integrate it by a quadratic lift, and subtract that lift from the received values. On a multiplicity-bad seed that is not derivative-bad, every such witness pair forces a residual Reed-Solomon MCA event on the cubed domain. Thus the same bad seed contributes at least A(A-1) incidences rather than just one to a union bound over n(n-1) pairs. The proof establishes the incidence count, normalizes by the uniform seed cardinality and takes the supremum over received families, using the actual pinned code and mcaError definitions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3884",
+      "relationship": "Full-jet Frobenius reduction; does not cover the partial two-jet characteristic-three case or ordered-pair weighted transfer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3222",
+      "relationship": "Frobenius characteristic restrictions and lower-bound phenomenon, not a partial-jet upper transfer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4117",
+      "relationship": "Degree-three message dimension and two-jet list-size bounds, not degree-four MCA transfer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3561",
+      "relationship": "Mixed derivative/value poisedness, not MCA incidence transfer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2271",
+      "relationship": "Combinatorial exchange count for a scalar RS domain; no derivative-lift residual MCA."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3353",
+      "relationship": "List moments and adaptive loads, not the residual-code error transfer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4163",
+      "relationship": "Exact one-error affine-line MCA for two jets in characteristic greater than 3 at degree bound 2n-4. The present characteristic-three transfer covers arbitrary finite uniform generators and agreement thresholds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3341",
+      "relationship": "Curve-generator MCA in a specific radius range and all-characteristic binding; not a degree-4 partial-jet reduction for general generators using scalar residual MCA."
+    }
+  ],
+  "research_direction": "Summit T5: quantitative partial-jet mutual correlated agreement bounds beyond full characteristic-sized jet blocks.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived a characteristic-three derivative/kernel splitting and an ordered-pair double-counting argument, then formalized it over the pinned ArkLib multiplicity-code, Reed-Solomon code and MCA probability."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-partial-jet-mca-pair-incidence.json",
+    "reproduce": "Run pnp check research/submissions/t5-partial-jet-mca-pair-incidence.json --lean. PartialJet.result is the quantitative theorem; the source includes the algebraic lifting and incidence-counting proof."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "OpenAI",
+      "harness": "Codex",
+      "effort": "high"
+    },
+    "contributions": "Derived and formalized the partial-jet derivative/residual reduction and pair-incidence MCA upper bound using pinned ArkLib definitions."
+  },
+  "limitations": "Restricted to characteristic 3, two ordinary derivative jets, degree less than 4, and finite uniform seed sampling. The cross-multiplied bound is informative only when A >= 2 and the scalar MCA errors are small. It is not a solution of the full Summit T5 problem, a general partial-jet theorem, or a new scalar Reed-Solomon MCA bound. No decoder runtime or complete list-size theorem is asserted."
+}
