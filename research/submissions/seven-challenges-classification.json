@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: seven Boolean challenges suffice at distance 4t when char F = 2 or t is odd: joint radius 3t at every length, for every seven-set (#4248's open case)",
+  "claim": "Seven Boolean challenges suffice at d = 4t whenever char F = 2 or t is odd. Root SevenSuffice.result (Lean 4.36.0, Mathlib only, no dependencies; the statement uses only Mathlib constants).\nSetting of #3258, #3260, #3799: F any field, D a finite subset of F (n = |D|), the RS code of polynomials of degree < k on D, 4t + k <= n + 1 (d >= 4t). A word is t-close if a codeword differs from it on at most t points of D; words are jointly J-close if codewords exist whose disagreement sets have a union of at most J points.\nTheorem. Let m in F^3. If (2 : F) = 0 or t is odd, and w + a x + b y + c z is t-close for every (a, b, c) in {0,1}^3 other than m, then w, x, y, z are jointly 3t-close. No other condition on n, k or F.\nProof (all formalized). (1) The six planes of the punctured cube are parallelograms covering all 21 pairs (the dichotomy #4395 uses for n < 7t). A consistent plane plus a fifth vertex (an integer-affine basis of the cube) gives 3t, by #3799's halving. (2) Otherwise the seven error sets are disjoint t-sets; with R = D minus their union, each curl is a nonzero constant times Z(R) times the three missing block polynomials. Elimination gives three identities and the quadric mu_x l_x a^2 - mu_y l_y b^2 + mu_z l_z c^2 = 0 in the odd block polynomials a, b, c (monic, degree t, pairwise coprime). (3) 2 != 0: over an algebraic closure, beta (b - theta c)(b + theta c) = -alpha a^2 with coprime factors, so each is a unit times a square; both have degree t, so t is even. (4) 2 = 0: the X^(2t) coefficient and Frobenius give a = delta b + (1 + delta) c; with the vertex-0 relation and coprime division by b and c under a degree bound, the block polynomial at 000 lies in span(c, cbar). On E_000 the error is then a constant times Z(R) abar bbar cbar, of degree k - 1; shifting the codeword at 000 by it makes E_100, E_010, E_001 (3t points) a joint error set.\nConsequence (prose, with credited #3799: all eight suffice): field-uniformly, at most seven Boolean challenges (any seven) are needed at d = 4t for every odd t, and over every field of characteristic 2 for every t. Nothing is claimed for even t in odd characteristic.",
+  "novelty": "New argument: conic parity. With seven challenges and every plane inconsistent, #3799's elimination leaves three squares in one pencil, a conic in the odd error locators, where #3799 had four (killed by no_four). Here coprime solutions of the conic over an algebraic closure force even degree when 2 != 0, so odd t admits none. In characteristic 2, a new linear relation a = delta b + (1 + delta) c and a coprime-division step show the error at 000 is a multiple of Z(R) abar bbar cbar on its block without an eighth block; the closing shifted star at 000 is the shape of #3799's cube_two/star_shift.\nResult: the first seven-challenge sufficiency at d = 4t with n >= 7t. #4248 leaves six and seven open. #4395 (open, Mojtabaa09) proves, for the representative omitting the empty challenge, every field and t, seven suffice when n < 7t, where seven disjoint t-sets cannot fit, and writes 'failure at n = 7t is not proved here ..., so sharpness for t >= 3 is open'. Here seven suffice at every n when t is odd (every field) or char F = 2 (every t), so n < 7t is not sharp in those cases; even t >= 4 in odd characteristic stays open. The six-plane dichotomy is #4395's step too.\nThe conic was described, unformalized, as the search mechanism of our credited #4386 (t = 2 counterexample; it disclaims this theorem); this record stands alone and uses neither #4386 nor #4377.\nCopied from credited #3799 (MIT; part from #3260): Z, rc, dlt, vanish, two_le, halve, disj, face_disj, joint_of, out, star0, face3, bad, curl_form (about 260 lines).\nConsumer: T5.1 Boolean batching soundness (#2896, #3258, #3260, #3799): #3799's joint radius 3t at d = 4t tolerates one bad challenge, any of the eight, over binary-field RS for every t and over any field for odd t; #2913 needs d > 4t.\nSearch, 28 Dec 2026, all pq-theory PRs through #4422 ('seven challenges', 'seven Boolean', 'odd t', '3799', '4248', 'Boolean challenges'): only #4395, #4386, #4377 treat six or seven challenges at d = 4t; none covers n >= 7t.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799 (credited, brilliantnodes): RS Boolean batching at distance 4t: joint radius 3t for every number of batched words, every field and length",
+      "relationship": "Same setting and closeness notions; its all-eight hypothesis is weakened to seven under char F = 2 or t odd. Its helpers (Z, rc, halve, face3, bad, curl_form, star0, joint_of and others, about 260 lines, MIT) are copied with credit, since its root theorem needs all eight challenges and cannot be imported. Its no_four lemma does not apply to three squares; the parity lemma replaces it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4248 (credited, YFiN99): five Boolean challenges do not force joint radius 3t at distance 4t (joint 13 > 12 at t = 4, k = 1)",
+      "relationship": "Its limitation 'no claim is made that six or seven challenges suffice at d=4t' is answered here positively for seven when char F = 2 or t is odd, at every length. Nothing of its construction is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4395 (open, Mojtabaa09): RS Boolean batching at distance 4t, six or seven good challenges (sufficiency for n < 7t; six-set sharpness at n = 6t)",
+      "relationship": "Its seven-challenge clause (n < 7t, every field and t, stated for the representative omitting the empty challenge) uses the same six-plane dichotomy as step (1) here. This root carries 'char F = 2 or t odd' throughout, so it does not contain that clause for even t in odd characteristic. It adds every n >= 7t, the conic parity and characteristic-2 arguments, and all eight seven-sets; it answers #4395's open sharpness question for t >= 3 negatively for odd t and in characteristic 2. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4386 and #4377 (both credited 475, filipmm, same author): no seven Boolean challenges force joint radius 3t at d = 4t for t = 2 (ZMod 29); no six for t = 2 (ZMod 17)",
+      "relationship": "Separate pending records. #4386 shows the hypothesis 'char F = 2 or t odd' cannot be dropped field-uniformly at t = 2; it described the conic as its search mechanism and disclaimed this theorem. The relabelling to any seven-set follows #3258's cube symmetries, as also used there. This record does not depend on either."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 and #3260 (credited, Mojtabaa09): RS batching at distance exactly 4t, three words: joint radius <= 3t unless every face is disjoint; exactly 3t for n < 8t",
+      "relationship": "The setting, the face dichotomy and the consistent-face lemma that the six-plane case split uses (through #3799's copies of #3260's lemmas)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2913 (credited, Mojtabaa09): RS Boolean batching with bad challenges needs only distance > 4t for every m: N good of 2^m give joint radius Nt/(N-2^(m-1))",
+      "relationship": "At N = 7, m = 3 it gives 7t/3 above distance 4t. At d = 4t this record gives 3t for seven good challenges when char F = 2 or t is odd, while #4386 shows d - 1 at t = 2 over ZMod 29."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896 (credited, Mojtabaa09) and #1970 (credited, filipmm): subset-sum batching at distance d <= 4t has joint radius d - t; all 2^m close gives 2t above 4t",
+      "relationship": "The lower bound 3t at d = 4t (so 3t here is optimal) and the double count behind #3799's halving."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2130 and #4034 (credited, instasamer): Boolean batching of RS words over an arbitrary good set: radius N t/(N - z); the failing halves classified",
+      "relationship": "The good-set framework; #4034 leaves the least sufficient distance for general good sets open. Here every seven-element good set at m = 3 suffices at d = 4t when char F = 2 or t is odd. Not used in the proof."
+    }
+  ],
+  "research_direction": "Summit T5.1: Reed-Solomon Boolean batching soundness at the unique-decoding boundary d = 4t",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A sketch asked where #3799 uses the eighth challenge and reduced the all-inconsistent seven-challenge case to a conic in the odd error locators; an independent review re-derived every step, searched t = 3 exhaustively over prime fields up to 41 and characteristic 2 at t = 2, and simplified the characteristic-2 step to the vertex 000."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/seven-challenges-classification.json",
+    "reproduce": "Run pnp check research/submissions/seven-challenges-classification.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only, no dependencies). Selected theorem SevenSuffice.result; canonical statement 11106 B, no bundle definitions in it. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Formalized the theorem: the six-plane case split, the block-polynomial identities, the conic parity lemma through an algebraic closure, the characteristic-2 linear relation and coprime-division step, the shifted star at the vertex 000, and the relabelling to any seven-set; about 260 helper lines are copied from #3799 with credit. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Formal content is the sufficiency theorem above. Its hypothesis is shown necessary, field-uniformly, only at t = 2 (#4386, credited). For even t >= 4 a paper pull-back of the ZMod 29 configuration (substituting X^m, or X^m + X when 29 | m, over a finite extension of ZMod 29) indicates that seven fail over some field of characteristic 29 with joint radius > 3t; it is neither formalized nor claimed. Nothing is claimed for a given field of odd characteristic and even t: small fields can satisfy the conclusion (an all-disjoint configuration needs |F| >= 7t; none was found over ZMod 31 at t = 2). The challenge count is stated only as an upper bound (at most seven for odd t); that six fail for odd t >= 3 is not formalized (#4377 is t = 2). For even t in odd characteristic with n < 7t see #4395; that case is not contained here. Three batched words only (m = 3). Deterministic statement over fixed challenge sets; no sampled-protocol soundness. Not an enrolled milestone."
+}
