@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact coset-fibre quantization, strict threshold-regime bound, attainment, rate-threshold sharpness, and safety necessity for ArkLib FRI FoldTrace",
+  "claim": "Let F be a field with decidable equality and uniform sampling, domain be a SmoothCosetFftDomain n F, k <= n, d > 0, and alpha in F. Write K = 2^k, N = 2^(n-k), and C = ReedSolomon.code domain (K * d) (identified with FoldTrace.FinalInCode on FoldTrace.terminal). Then: (1) For every f, tail, theta, delta, t, and tr = FoldTrace.step hk hd f alpha tail, tr.accepting.card = K * (tr.accepting.image sqFoldMapGen).card; if tr.Safe theta and every u in C satisfies delta <= relHammingDist f u, then Pr[tr.Accepts xs] <= (floor(N * (1 - min theta delta)) / N)^t, and whenever theta < delta, tr.FinalInCode implies tr.accepting.card / 2^n < 1 - theta strictly and Pr[tr.Accepts xs] <= ((ceil(N * (1 - theta)) - 1) / N)^t. (2) For every theta, delta and every m <= N with N + d <= 2 * m and delta <= 1 - m / N, there exists f such that tr = FoldTrace.step hk hd f alpha (.terminal 0) satisfies tr.Safe theta, tr.FinalInCode, delta <= relHammingDist f u for all u in C, and Pr[tr.Accepts xs] = (m / N)^t for every t; this attains both quantized bounds in Part (1) across the unique-decoding regime N + d <= 2 * m (taking m = floor(N * (1 - delta)) when 0 <= delta <= theta, and m = ceil(N * (1 - theta)) - 1 when 0 <= theta < delta <= 1 - m / N). (3) For every theta with d <= N and 2^n * (1 - theta) <= K * (d - 1), there exists f such that tr = FoldTrace.step hk hd f alpha (.terminal 0) satisfies tr.Safe theta, tr.FinalInCode, 2^n * (1 - theta) <= tr.accepting.card = K * (d - 1), yet two distinct codewords u1, u2 in C both agree with f on all of tr.accepting. (4) Whenever 1 <= k and d < N, there exists f such that tr = FoldTrace.step hk hd f alpha (.terminal 0) satisfies tr.FinalInCode, f not in C, tr.accepting.card = 2^n, Pr[tr.Accepts xs] = 1 for all t, and not (tr.Safe theta) for every theta >= 0.",
+  "novelty": "ArkLib's Fri.QuerySoundness proves the continuous upper bound (1 - min theta delta)^t (FoldTrace.query_soundness) and unique codeword recovery when d <= tr.accepting.card (FoldTrace.exists_unique_codeword_agree), without characterizing fibre-level quantization, strictness in the threshold-limited regime, attainment, or necessity of hypotheses. Here we establish all four directly on the pinned FoldTrace definitions: (a) pulling back local folding checks along sqFoldMapGen shows tr.accepting is a union of full 2^k-point fibres, tightening the query bound to floor(N * (1 - min theta delta)) / N and proving strict inequality < 1 - theta with ceiling-minus-one bound whenever theta < delta; (b) fibre-constant {0, 1} words have vanishing higher block-interpolant coefficients, making them unconditionally Safe for every theta and alpha via exists_codeword_agree_of_coefficients, while achieving exact distance (N - m) / N in the unique-decoding regime N + d <= 2 * m to attain both quantized bounds; (c) one fibre below the unique-recovery threshold (K * (d - 1) accepting points, for every 0 < d <= N), the explicit vanishing product prod_{x in G} (X^(2^k) - domain.subdomain k x) produces a second distinct codeword agreeing on all accepting points; (d) for k >= 1 and d < N, multiplying a non-codeword fibre indicator by (domain i - alpha) yields a non-codeword (via degree-split coefficient extraction) that folds identically to 0 and passes every query with probability 1, proving FoldTrace.Safe cannot be dropped.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Fri/QuerySoundness.lean",
+      "relationship": "Defines FoldTrace, accepting, Accepts, Safe, FinalInCode, and proves accepting_density_le, query_soundness, and exists_unique_codeword_agree. Our theorem quantizes and strictly strengthens query_soundness, proves exact attainment in the unique-decoding regime, shows sharpness of the rate threshold in exists_unique_codeword_agree one fibre below 2^k * d, and establishes necessity of Safe."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Fri/FoldingSoundness.lean",
+      "relationship": "Provides exists_codeword_agree_of_coefficients and FoldingAgreementFailure, used here to prove that fibre-constant words are unconditionally Safe for every theta and alpha."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-fri-folding-agreement-failure-mca-exact-equivalence.json",
+      "relationship": "PR #4268 analyzes the folding-phase event FoldingAgreementFailure / FoldBad against powers MCA error. The present submission addresses the complementary query-phase structure of Fri.FoldTrace in Fri.QuerySoundness (accepting-set quantization, threshold-regime strictness, query-soundness attainment, unique-recovery rate sharpness, and necessity of Safe)."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/1993",
+      "relationship": "Garreta, Mohnblatt, and Wagner, A Simplified Round-by-round Soundness Proof of FRI, is the paper formalized by ArkLib's Fri.QuerySoundness. Our result characterizes the exact fibre-quantized query-phase frontier of that formalization."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and exact query soundness frontier for FRI",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Analyzing ArkLib's Fri.QuerySoundness revealed that FoldTrace.accepting pulls back along sqFoldMapGen into full 2^k-point coset fibres, yielding a quantized upper bound and strict inequality when theta < delta, while fibre-constant words and linear-annihilator words witness exact attainment, rate-threshold sharpness, and safety necessity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-fri-foldtrace-query-soundness-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-fri-foldtrace-query-soundness-exact-frontier.json --lean with the pinned pq-theory configuration to verify theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x471c63860a2071328056035e1a810ef6ea82bd56",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and formalized in Lean 4.36.0 the coset-fibre quantization, strict threshold-regime bound, unified unique-decoding attainment, vanishing-product non-uniqueness construction, and linear-annihilator safety counterexample for ArkLib's Fri.FoldTrace."
+  },
+  "limitations": "Part (2) proves exact attainment of the quantized query-soundness bounds for single-step traces in the unique-decoding regime N + d <= 2 * m (so that 0 is the closest codeword to the {0, 1} fibre-constant witness); attainment beyond unique decoding (list-decoding / Johnson regime) is not claimed. Part (1) establishes quantization for the first folding step of an arbitrary-depth FoldTrace.step; multi-round total-exponent quantization is not claimed in the theorem statement."
+}
