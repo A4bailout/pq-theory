@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Stacked checkedReadDefect: 24 -> 16 - 28/N + 12/N^2 at p >= 1 and 4 - 4/N at p = 0 (Summit T1)",
+  "claim": "The stacked checkedReadDefect operator (shorthand checkedReadDefectStack) has sharp instability coefficient 16 - 28/N + 12/N^2 at p >= 1 and 4 - 4/N at p = 0, in place of 24. Fix a finite nonempty address type X and a finite abelian answer group Y with uniform answers. Write N = |Y|. For any natural number p, let P_p project onto inputs whose database has at most p filled cells. For a database labelling pi and unitaries U indexed by the labels, put K = MatrixMap.stinespring (Quantum.checkedReadDefect pi U) * P_p. For any real c, the squared L2 operator norm of K is at most c times (Quantum.Database.instability pi (p + 1)).toReal for every label type, labelling, finite auxiliary register and such U if and only if c is at least the stated coefficient. Both formulas give zero at N = 1.",
+  "novelty": "VCVio bounds the stack by a larger operator that allows arbitrary response inputs. The stack starts with a blank response. Keeping that restriction changes even the large-N coefficient. Split by address and by the database with that cell erased, keeping only erased databases of size at most p. For cell compression C, the transition from v to u with outcome a has amplitude C[u,a] C[a,v]. Drop u = v because the two controls agree. At p = 0 keep only the empty input column. For each filled u the sum of squared amplitudes over a and v is then d = (1 - 1/N)/N at zero cutoff and d = 4/N - 7/N^2 + 3/N^3 otherwise. If m answers change the erased label, the affected rows and columns each cost at most m*d in squared Frobenius norm. Completing them jointly after padding with zero columns gives squared commutator norm at most 4*m*d. The source mask cannot increase it and m/N is bounded by instability because the erased database has size at most p. For sharpness, mark one address containing zero and use opposite scalar signs. Instability is 1/N. The empty input column at p = 0 and the marked singleton column at p >= 1 attain 4*d, forcing c >= 4*N*d at each fixed N and p.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CheckedReadBound.lean#L1068-L1123",
+      "relationship": "readDefectStack_eq selects the blank response columns. The proof of l2_opNorm_checkedReadDefectStack_sq_le bounds them by the full operator and obtains 24. The new bound optimizes the restricted stack itself."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/OnlineSecurity.lean#L103-L138",
+      "relationship": "OnlineSecurity.lean:104 proves the fixed-address permutation bound by restricting this stack. Lines 137 to 138 invoke the bound with 24 for permutation matrices."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/OnlineSecurity.lean#L273-L322",
+      "relationship": "The recording argument uses the fixed-address bound at p = t - keys.card. When the occupied keys consume all t slots, only the empty database can enter the read."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Instability.lean#L191-L224",
+      "relationship": "For uniform answers, card_div_le_instability bounds the fraction of fillings that change a label. The theorem sharpens the multiplier, not this probability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/06dc2ad0e684eede41e933c49cca1b346d61a973/research/submissions/t1-checked-read-commutator-constant-twentyfour-frontier.json#L5-L6",
+      "relationship": "The sign commutator of truncatedCheckedRead needs 24 uniformly over answer groups. Its unrestricted response inputs are not available to the retained-outcome stack."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1fe325fa49b3f5ac3e6dc8c76a2ec5ef5bdef109/research/submissions/t1-checked-read-pinch-approximation-constant-six-frontier.json#L5-L6",
+      "relationship": "The sharp 6 measures squared distance from the full truncated read to a label-preserving matrix. It does not determine the sharp commutator bound on blank response inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/8795f800b0f9043184668d67feca118ca68e1330/research/submissions/t1-checked-read-defect-energy-exact-frontier.json#L5-L6",
+      "relationship": "The Frobenius identity sums over input columns for one outcome. Here all outcomes act on the same input, and the operator norm maximizes over unit inputs instead of summing over them."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/cf841ae4192382dbef497e3186247d789bdb43ee/research/submissions/checkedread-residual-row-frontier.json#L5-L6",
+      "relationship": "This gives the optimal residual row constant 6 for a signed phase cell. The retained outcomes instead require products of two compression entries with the cell diagonal removed."
+    }
+  ],
+  "research_direction": "Summit T1.4: sharp compressed-oracle bounds for the checked-read step of P5 online indistinguishability.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CheckedReadBound.lean#L858-L900",
+        "title": "Signed character blocks of a checked read",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "VCVio defines the checked-read defect and factors each entry into a projector entry and a difference of controls.",
+        "priority_evidence": "The pinned file credits Quang Dao and contains the defect formula used here."
+      },
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/PinchingCompletion.lean#L21-L74",
+        "title": "Localized matrix completion",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The general completion theorem turns row and column bounds into one label-preserving approximation. The padded cell matrix and its exact energies are specific to this proof.",
+        "priority_evidence": "The pinned module names Quang Dao as author of the general matrix argument."
+      }
+    ],
+    "discovery_basis": "The two finite-N coefficients come from evaluating the retained outcomes directly and matching their bound on one input column. The comparison is limited to the cited libraries and related pq-theory results. No priority beyond that scope is claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-p5-checked-read-stack-sharp-population-frontier.json",
+    "reproduce": "Verify Contribution.result in the accompanying standalone bundle with the Policy v7 Lean 4.36.0 verifier for pq-theory."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the sharp population-dependent coefficient, proved both directions in Lean and checked the proof with AI assistance."
+  },
+  "limitations": "The result concerns one retained-outcome checked read in the compressed random oracle model. The types are in Lean universe zero. Sharpness is uniform over label-controlled unitaries, not a claim of equality for each labelling or each extractor. The cutoff counts filled input cells rather than total oracle queries. Neither the ordinary-query coefficient nor the overall P5 error is optimized here."
+}
