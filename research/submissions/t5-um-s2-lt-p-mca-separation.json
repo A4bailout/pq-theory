@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: at s = 2 < p, UM MCA error is at least 3/p and exceeds the dimension-2 Reed-Solomon bound 2/p at radius 1/p (prime p >= 7)",
+  "claim": "For every prime p >= 7, on the full domain ZMod p at radius 1/p, the affine-line mutual correlated agreement error of the ordinary-derivative univariate multiplicity code umCode (refl) (2p-4) 2 is at least 3/p, while the affine-line error of the dimension-2 Reed-Solomon code code (refl) 2 at the same radius is at most 2/p. Hence the s = 2 < p multiplicity error strictly exceeds the scalar dimension-2 bound at this radius, for every such prime. Hypotheses are satisfiable (e.g. p = 7: umCode dimension 10, multiplicity 2, radius 1/7).",
+  "novelty": "Credited #3884 proves UM MCA equals a heterogeneous Reed-Solomon MCA only for s >= p (its limitations: the projection test uses s >= p); credited #3222 gives a Frobenius UM line lower bound only for p | k and p <= s at large radius; the LXYYZ26 curve bound (#2154/#2309) needs k <= char or char 0. Here s = 2 < p and k = 2p-4 > p, the complementary regime, and the conclusion is a separation, not an equality or a single bound: an explicit received line has three distinct bad seeds for the UM code (agreement on p-1 points via a degree < 2p-4 interpolant whose derivative jets match, with the false row detected by a syndrome), while for the dimension-2 RS code three bad seeds would force both rows to be degree < 2 polynomials agreeing on >= p-3 >= 4 points, contradiction. Neither side alone gives the separation; deleting either bound destroys the strict comparison that downstream T5 capacity/list-decoding arguments need when choosing s < p.",
+  "limitations": "Only s = 2, k = 2p-4, full domain ZMod p, prime p >= 7, affine lines, radius exactly 1/p. No exact MCA value, no curve (degree >= 2) statement, no s >= 3 or partial-domain extension, and no decoding algorithm. The RS comparison code has dimension 2, not the nominal UM rate; the claim is the stated strict separation at this radius, nothing more.",
+  "research_direction": "Summit T5: s < p multiplicity MCA separation from scalar Reed-Solomon at radius 1/p over pinned ArkLib.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3884",
+      "relationship": "Credited exact UM MCA via Frobenius/heterogeneous RS projection for s >= p; limitations state the test uses s >= p. This record is the complementary s = 2 < p regime and proves separation from, not equality to, scalar RS."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3222",
+      "relationship": "Credited Frobenius UM line lower bound for p | k, p <= s, large radius n(1-delta) <= k/p+1. Here s = 2 < p, k = 2p-4 not divisible by p, radius 1/p, plus a matching RS upper bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3163",
+      "relationship": "Credited: umCode tau subspace-design iff char 0 or k <= char (in its regime). Design failure alone gives no MCA lower bound at radius 1/p and no RS separation; this record supplies both bounds directly."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Multiplicity.lean",
+      "relationship": "Pinned upstream defining umCode ordinary jets; root anchors mcaError/AffineLineGenerator/umCode/ReedSolomon.code. No s < p MCA separation is stated upstream."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations gap of credited #3884 (s >= p only) read live 2026-12-27, cross-checked against #3222 (p <= s lower bound) and #3163 (design characteristic iff); gh search 2026-12-27 night for umCode/mcaError/separation returns no s = 2 < p separation (open/merged/closed).",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3884",
+        "title": "Exact small-characteristic multiplicity-code MCA via Frobenius decomposition and heterogeneous Reed-Solomon projection",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited s >= p equality whose stated limitations leave s < p open; this submission proves the s = 2 separation.",
+        "priority_evidence": "Merged 2026-12-26T19:34:39Z; limitations text read live via gh 2026-12-27."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-um-s2-lt-p-mca-separation.json",
+    "reproduce": "pnp check research/submissions/t5-um-s2-lt-p-mca-separation.json --lean (Theory pin 6e34c177; imports ArkLib Multiplicity, ProximityGenerator.Basic, Mathlib.FieldTheory.Finite.Basic; full local compile PASS, axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement, proof and bundle prepared by the submitting agent; prior art as cited."
+  }
+}
