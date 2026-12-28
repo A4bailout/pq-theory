@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Norm centre x*f(x) vs RS(r^2,3), r=2m+1>=7: exact spectrum {<=4,r,r+1}, gap 5..r-1, and list census",
+  "claim": "For a finite field K with a nontrivial involutive automorphism f (f additive, multiplicative, f(f x)=x, f theta != theta for some theta), 2 != 0 in K, whose fixed subtype {x | f x = x} has r = 2m+1 >= 7 elements, let A(a,b,c) be the number of x in K with x*f(x) = a + b*x + c*x^2 (agreement of the norm centre x |-> x^(r+1) over GF(r^2) with the quadratic decoder a+b*x+c*x^2), and L(k) the number of triples (a,b,c) with A(a,b,c)=k. The verified statement proves: |K| = r^2; every agreement level satisfies A <= 4 or A in {r, r+1} (the gap 5..r-1 is empty and nothing exceeds r+1, although r+1 is above the Johnson agreement threshold r for length r^2, dimension 3); level A = r forces a = b = 0 and c*f(c) = 1; the top level A = r+1 forces either the affine family a = 0, b != 0, c*f(c) = 1, f(b) = -b/c, or a nonzero fixed constant b = c = 0, f(a) = a != 0; and the exact list sizes at the two large levels are L(r) = r+1 and L(r+1) = (r+1)(r-1) + (r-1).",
+  "novelty": "Exact agreement spectrum, large-level classification, and complete list census for the norm centre x*f(x) against dimension-three Reed-Solomon decoders over the quadratic extension GF(r^2), r odd >= 7, in involution-abstract form. Dimension three is a new regime for this centre: against lines (RS(r^2,2)) the only large level is r+1 with list r-1 (nonzero fixed constants), but quadratic decoders create a second large level r (list r+1, decoders c*x^2 with c norm-one) and grow the top list quadratically to (r+1)(r-1)+(r-1) via a new affine family a=0, b!=0, N(c)=1, f(b)=-b/c whose agreement set is 0 plus an affine f-line; the gap 5..r-1 remains empty. The proof is not factorial moments and not interleaving: a=0 factors as x*(f x - b - c x), reducing to affine f-lines (empty, a point, or r points by whether N(c)=1 and f(b)=-b/c); a!=0, c=0, b!=0 is capped at 2 by a quadratic obtained from the conjugated equation; a!=0, c!=0 is capped at 4 by a quartic-form equation with nonzero constant term -f(c)*a^2 obtained by eliminating f x between the equation and its conjugate; norm fibers over nonzero fixed values have exactly r+1 points and the norm-one group has r+1 elements. No open or credited pq-theory submission states this centre against dimension-three decoders, this spectrum, or this census.",
+  "prior_art": [
+    {
+      "reference": "Norm centre x^(r+1) vs RS(r^2,2) exact spectrum {0,1,2,r+1}, list r-1 at r+1 (merged research submission norm-centre-rs2-spectrum)",
+      "relationship": "Same centre against dimension-two decoders (lines): single large level r+1, list r-1. Here dimension three: an extra large level r with list r+1 appears, the top list grows to (r+1)(r-1)+(r-1) through a new affine family, and both large levels are classified."
+    },
+    {
+      "reference": "Cubic norm centre x^(r^2+r+1) vs RS(r^3,2) exact spectrum (merged research submission cubic-norm-centre-rs3-spectrum)",
+      "relationship": "Norm from a cubic extension against lines. Here the quadratic-extension norm against quadratics, with levels {<=4, r, r+1} and a two-family top-level classification; no cubic extension is involved."
+    },
+    {
+      "reference": "Frobenius-square centre (f x)^2 vs RS(r^2,3) exact spectrum {<=4,r-1,r,r+1,2r-1} and census (credited PR #4390)",
+      "relationship": "Own credited work: centre (f x)^2, top level 2r-1, decoder-square form at level r. This is the norm centre x*f(x): top level only r+1, extra level r from norm-one quadratic monomials, proof by x-factorization to affine f-lines plus a constant-term quartic cap, not the decoder-square dichotomy."
+    },
+    {
+      "reference": "X-norm centre x^(r+2) vs RS(r^2,2) and unit-circle centre x^(r-1) vs RS(r^2,2) exact spectra (merged research submissions xnorm-centre-rs2-spectrum, unit-circle-centre-exact-spectrum)",
+      "relationship": "Neighbouring monomial centres against lines. Here the norm monomial itself against dimension-three decoders, where the quadratic term creates the affine top family and the level-r monomial family."
+    }
+  ],
+  "research_direction": "T5: exact agreement spectra and list sizes for centres against Reed-Solomon codes (proximity gaps / correlated agreement)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched merged research submissions (1141 files on upstream/research) and open PRs on MuncleUscles/pq-theory for norm centre against dimension-three / quadratic decoders; closest are norm-centre-rs2-spectrum (lines), cubic-norm-centre-rs3-spectrum (cubic extension, lines), and the credited Frobenius-square centre vs RS(r^2,3) PR #4390, none states levels {<=4,r,r+1} or this census for x*f(x). Spectrum and census derived by x-factorization to affine f-lines and conjugation elimination; brute-force verified over GF(25) (r=5: levels 0:5696, 1:5659, 2:3132, 3:912, 4:192, 5:6, 6:28), GF(49) (r=7: 4:2136, 7:8, 8:54, nothing in 5..6 or above 8), GF(121) (r=11: 11:12, 12:130) and GF(169) (r=13: 13:14, 14:180) before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-norm-centre-rs3-spectrum-census.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-norm-centre-rs3-spectrum-census.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x258C5D5a7C0Cc4d8bF1cBdD43749360edE154049",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Derived the exact spectrum {<=4, r, r+1} with empty gap 5..r-1, the level-r and top-level classifications, and the list census L(r)=r+1, L(r+1)=(r+1)(r-1)+(r-1) for the norm centre x*f(x) vs RS(r^2,3), r=2m+1>=7, in involution-abstract form (x-factorization to affine f-lines; conjugation elimination giving a quadratic cap for c=0 and a nonzero-constant quartic-form cap for c!=0; norm-fiber and norm-one counting), formalized in Lean with Mathlib only (axioms propext/Classical.choice/Quot.sound, statement pp.all about 13.8KB), brute-force verified over GF(25), GF(49), GF(121) and GF(169)."
+  },
+  "limitations": "Dimension 3 only (quadratic decoders), odd r >= 7 only (r = 2m+1, m >= 3, 2 != 0); small levels 0..4 are bounded but not individually censused, and no claim is made for r <= 5, even r, characteristic 2, higher-degree decoders, or other centres. The involution is assumed nontrivial; r is the fixed-subtype cardinality, so K = GF(r^2) is a conclusion, not a hypothesis."
+}
