@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: any b <= m - 3 bad Boolean challenges are free at distance 4t: joint radius 3t in every field, every t and length (#3799's no-bad-challenge gap)",
+  "claim": "Any b <= m - 3 bad Boolean challenges cost nothing at distance 4t: joint radius 3t over every field, for every t and every length. Root FreeBadM.result (Lean 4.36.0, Mathlib only; declared dependency #3799, whose CubeAll.result_all, third, half, joint_all, dlt and dC are applied; result_all is the case B = empty; statement: Mathlib constants only).\nSetting of #2896, #3258, #3799, in #3799's result_all encoding: F any field, D a finite subset of F, the RS code of polynomials of degree < k on D, 4t + k <= |D| + 1 (distance >= 4t). Words w, x_0..x_{m-1}; challenge S, a subset of Fin m; combination w + sum_{i in S} x_i.\nTheorem. Let B be any set of challenges with |B| + 3 <= m. If every combination with S not in B is t-close (some c_S of degree < k differs from it on at most t points of D), then w, x_0, ..., x_{m-1} are jointly 3t-close: polynomials v_0, v_i of degree < k agree with all the words outside one set of at most 3t points of D. Nothing is assumed about the combinations in B. At |B| = 1 this is every m >= 4 with one bad challenge.\nProof (all formalized). t = 0: every good combination is a codeword on D; each x_i is a difference along an edge with both ends good, w = u_S - sum_{i in S} x_i for a good S. Case (a), some face (S; i, j) with four good vertices is inconsistent: #3799's third on the face and on a translate by Y (Y disjoint from {i, j}) whose vertices are all good puts sum_{n in Y} +-x_n in the span of the three face words plus a codeword. A bad challenge beta meets the translate by Y only if beta differs from S outside {i, j} exactly on Y. For a direction l, use Y = {l}; if some bad challenge blocks {l}, pick l' outside {i, j, l} with {l'} and {l, l'} both unblocked: the challenge blocking {l} blocks neither, every other one blocks at most one l', so at most |B| - 1 < m - 3 values are excluded. So every word is covered and the three error sets of the face (3t points) are a joint error set. Case (b), every face with four good vertices is consistent: the codewords are affine on the good challenges, by induction on sub-cubes (split along a direction separating two bad challenges, glue the halves along good vertical faces). At a joint error point the residual is a nonzero affine form, nonzero on >= 2^(m-1) challenges (#3799's half), of which >= 2^(m-1) - |B| are good; double counting gives |E| (2^m - 2|B|) <= 2 (2^m - |B|) t, and 4|B| <= 2^m gives |E| <= 3t.\nSharpness (prose, cited): with #2896's lower bound d - t (k >= 1) the joint radius is exactly 3t. The threshold b <= m - 3 cannot be raised to b = m - 2 at m = 3 (b = 1: #4386, ZMod 29, t = 2) nor at m = 4 (b = 2: the antipodal lift x_3 := -2w - x_0 - x_1 - x_2 of #4386's configuration pairs each combination with its complement, so the 7 good combinations of #4386 give 14 good ones out of 16 and the joint radius is unchanged; a one-line corollary of #4386). Adding zero words to it makes 2^(m-3) bad challenges costly for every m >= 4; for m >= 5, m - 2 <= b < 2^(m-3) is open.",
+  "novelty": "Gaps closed, verbatim: #3799 'No bad challenges (#2130, #2913, #3259, #3320, #3326), no sampled-challenge soundness, no list decoding.'; #4386 'm >= 4 batched words are not treated.'; #4424 'Three batched words only (m = 3).'; #4395 'Only m = 3 batched words; sampled-challenge soundness is not addressed.'\nNew: the first sufficiency result at distance d = 4t with bad challenges for m >= 4 words, and for any number b <= m - 3 of them. #3799 needs all 2^m combinations; at d = 4t every bad-challenge result so far is m = 3 (#4248, #4377, #4386, #4395, #4424); the m >= 4 bad-challenge results (#2130, #2913, #3259, #4027, #4256) need d > 4t. The d > 4t counterparts (2 != 0, radius 2t) are our #4027 (2), max(b,1) + 3 <= m, and #4256, b <= m - 2 for m >= 5, both by certificates on #2913's fit, which needs d > 4t; here d = 4t, radius 3t, any field.\nNew arguments: (i) the translate rule in the inconsistent case: a bad challenge blocks the translate by Y only through its difference pattern off {i, j}, and each one blocks at most one auxiliary direction, which is where b <= m - 3 enters; (ii) affinity of the codewords on the cube minus B by induction on sub-cubes with a separating direction; (iii) the halving count of #3799 less the bad challenges, |E| (2^m - 2|B|) <= 2 (2^m - |B|) t. Neither case is #3799 as a black box: result_all needs every combination, its span_step every translate of a face.\nConsumer: T5.1 batching at d = 4t: a #3799-type argument may drop any m - 3 of the 2^m challenges at no cost, in every characteristic (at d > 4t one bad challenge already costs in characteristic 2: #2130, #3320).\nSearch, 29 Dec 2026, all pq-theory PRs through #4599, titles and bodies ('bad challenge(s)', 'bad set', 'Boolean challenges', 'Boolean batching', 'subset-sum batching', 'joint radius', 'punctured cube', '3799', '4027', '4424'): no other PR treats m >= 4 with bad challenges at d = 4t (our #4575: m = 4 bad edge pairs).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799 (credited, brilliantnodes): RS Boolean batching at distance 4t: joint radius 3t for every number of batched words, every field and length (declared dependency)",
+      "relationship": "Same setting and statement encoding; its all-good hypothesis is weakened to all but any m - 3 challenges. Its result_all (the case B = empty), third (Case a), half (Case b count), joint_all, dlt and dC are applied as declared-dependency lemmas; its 'No bad challenges' limitation is answered at d = 4t."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4424 (credited, filipmm, same author): seven Boolean challenges suffice at distance 4t when char F = 2 or t is odd, m = 3",
+      "relationship": "The m = 3 case of one bad challenge; its limitation 'Three batched words only (m = 3).' is answered for every m >= 4 (with up to m - 3 bad challenges), where no parity condition is needed. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4386 (credited, filipmm, same author): no seven Boolean challenges force joint radius 3t at d = 4t for t = 2 (ZMod 29)",
+      "relationship": "Shows the threshold is sharp at m = 3 (one bad challenge, b = m - 2, costs at t = 2 over ZMod 29), and its antipodal lift shows it at m = 4, b = 2; its limitation 'm >= 4 batched words are not treated.' is answered: b <= m - 3 bad challenges are free over every field. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4395 (credited, Mojtabaa09): RS Boolean batching at distance 4t, six or seven good challenges (m = 3, n < 7t)",
+      "relationship": "Same question at m = 3 with length conditions; its limitation 'Only m = 3 batched words' is answered for up to m - 3 bad challenges at every m >= 4 and every length. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3259 (credited, instasamer): RS Boolean batching with one bad challenge in odd characteristic: 3t (m = 2), 11t/5 (m = 3), 2t for m >= 4, at d > 4t",
+      "relationship": "Closest prior art: one bad challenge for m >= 4, but at d > 4t and with 2 != 0. Here d = 4t and every field, with radius 3t (optimal at d = 4t by #2896). Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4027 (credited, filipmm, same author): two bad Boolean challenges at d > 4t, exact radii; conjunct (2): max(|B|,1) + 3 <= m gives 2t when 2 != 0",
+      "relationship": "The d > 4t counterpart of this theorem, with a different proof that needs 2 != 0. Here d = 4t, radius 3t, every field. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2130 and #2913 (credited, instasamer, Mojtabaa09): Boolean batching with bad challenges: N good of 2^m give joint radius Nt/(N - 2^(m-1)), at distance > 2(m+1)t, resp. > 4t",
+      "relationship": "The halving double count over all good challenges, which needs every face consistent (automatic at d > 4t). At d = 4t a face is controlled only when its four vertices are good; the count here is #3799's halving less the bad challenges, and affinity is proved only on the good challenges. In characteristic 2 their one-bad radius exceeds 2t (#2130 (3), #3320)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896, #3258 and #3260 (credited, Mojtabaa09), #1970 (credited, filipmm): subset-sum batching at d <= 4t has joint radius d - t; RS batching at exactly 4t, three words, and its face dichotomy",
+      "relationship": "#2896's lower bound d - t = 3t shows the bound here is attained; #3258/#3260 give the setting and the face dichotomy behind #3799's third; #1970 is the origin of the double count. Used only through #3799."
+    }
+  ],
+  "research_direction": "Summit T5.1: Reed-Solomon Boolean batching soundness at the unique-decoding boundary d = 4t",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout asked where #3799 uses each challenge; exact rank computations at m = 4, 5 gave the one-bad case, and a sketch for two bad challenges at m >= 5 led an independent maths review to the general rule b <= m - 3 (checked exhaustively for the face rule at m <= 6, and failing at b = m - 2 for m = 4, 5). The review re-derived both cases before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/m-four-words-one-bad-challenge-free.json",
+    "reproduce": "Run pnp check research/submissions/m-four-words-one-bad-challenge-free.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only; dependency #3799 pr-3799-da1b0b8f5944-4b3683272b51, manifest from research). Selected theorem FreeBadM.result; canonical statement 6199 B, no bundle definitions in it; proof_body_uses lists #3799. Statement: any B with |B| + 3 <= m. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3799-da1b0b8f5944-4b3683272b51",
+      "use": "FreeBadM.result applies CubeAll.result_all when B is empty, CubeAll.third to an inconsistent good face and its good translates (Case a), CubeAll.half for the count in Case b, and CubeAll.joint_all, dlt and dC to assemble the joint fit.",
+      "importance": "third is #3799's three-codeword span lemma for an inconsistent face, the core of Case a, and half is its halving bound for a nonzero affine form; the translate rule, the affinity on the good challenges and the count less the bad challenges are new."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting and lower bound (#2896), the all-good theorem and its lemmas third, half, result_all, joint_all (#3799, applied through the dependency), the double-count idea (#1970, #2130). Ours: the translate rule and auxiliary-direction choice (dset, flip, pick, closing), the affinity on the good challenges (aff_ind), the count less the bad challenges (cons_case), the t = 0 case and the Lean formalization; assemble, sp_lin, Sp and the small helpers JA, deg0, outv, fin_sub, hcv are copied verbatim from our own open #4575 (CC0; 77 of 629 source lines of 20 or more characters). Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "The bound b <= m - 3 is sharp at m = 3 and m = 4 (prose above). For m >= 5, b >= 2^(m-3) can cost (zero-padded lift, t = 2, ZMod 29) and m - 2 <= b < 2^(m-3) is not treated, although at d > 4t #4256 frees b = m - 2 (2 != 0, radius 2t); at m = 4 only some bad pairs are settled (Hamming distance 1 in our #4575; the costly lift at distance 4); in particular distance 3 is open. The new content is at d = 4t and t >= 2: at t = 1 and d = 4 (n = k + 3) interpolating every word on the same k points already gives joint radius n - k = 3 = 3t, and at d > 4t #2913 gives (2^m - 1)t/(2^(m-1) - 1) < 3t and #3259, #4027 give 2t in odd characteristic. The formal statement is the upper bound 3t; that it is attained (#2896's lower bound d - t, valid with all challenges good) and the sharpness at b = m - 2 for m = 3, 4 are prose with citations, not Lean conjuncts; the m = 4 lift has been checked by us only through #4386's credited ZMod 29, t = 2 certificate, so it is not a statement about other fields or other even t (#4504, if credited, covers characteristic 29 only). The finer bound 2(2^m - |B|)t/(2^m - 2|B|) in the consistent case is in the proof only. The proof uses only the minimum distance 4t of the code and the RS structure through #3799's lemmas; it says nothing about list decoding. Deterministic statement over a fixed bad set; no sampled-challenge soundness. Not an enrolled milestone."
+}
