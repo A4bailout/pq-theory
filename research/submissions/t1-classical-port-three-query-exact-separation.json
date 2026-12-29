@@ -1,0 +1,50 @@
+{
+  "attribution": {
+    "contributions": "yundoufu001 with Muse Spark: witness design, duplicate sweep, Lean formalization.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xDB976461A6464401a2a5a520E812cD27BC432e2B"
+  },
+  "claim": "Theorem ClassicalThree.result (Lean, VCVio salted-Merkle compressed-oracle recording worlds). For k >= 1 trees with depth-0 first tree, abstract finite types X Y Msg Salt with the stated instances, any query encoding enc, depth function d with d 0 = 0, message m0, salt s0, root rt and transcript code, there exist an explicit classical-port program (record, hash, record) of total query bound 3 and an initial basis state such that the output probability of true is exactly 1 in the Record world and exactly 1 - (|Y|-1)/|Y|^2 in the Record(MultiExtract) world. The exact advantage is (|Y|-1)/|Y|^2, e.g. 1/4 at |Y| = 2. With merged #4331 (two classical unitary-port queries have exact error 0), this pins the classical-port online extraction onset at exactly three queries.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-classical-port-three-query-exact-separation.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0 --trust=0 on artifact imports plus source; canonical statement bytes 15716 measured locally with export.py semantics renderer (untrusted defs 0); axioms propext/Classical.choice/Quot.sound only."
+  },
+  "kind": "lemma",
+  "limitations": "Depth-0 first tree only; explicit witness program, no optimality claim for the constant beyond this witness and no dichotomy over all port sequences; classical checked-read ports excluded; no concrete hash function and no full SUF-CMA claim. Not new: one-coherent-query vanishing, two-classical-port exact 0 and two-coherent lower bound 1/(2|Y|) are #4331; P3 offline bounds (#4278/#4315), all-depth offline bound (#4374) and coherent-port commutation (#3676) are not reproved.",
+  "novelty": "Merged #4331 proves the coherent-query onset at two queries (lower bound 1/(2|Y|), Hadamard-controlled causal-order switch) and exact vanishing for two classical unitary-port queries; its Limitations explicitly leave the classical-port three-query witness unclaimed, and its coherent witness is illegal in the classical-port class. This record supplies that witness with a different mechanism: order sensitivity of a fixed port sequence. The first recording query back-action on the compressed-oracle database is read out by the following hash query and second recording query, which is exactly where the two-query vanishing argument breaks; the separation is computed exactly (1 vs 1 - (|Y|-1)/|Y|^2), not asymptotically. Duplicate sweep 2026-12-29 (extraction / classical-port three / OnlineIndistinguishable / causal-order switch) hits only #4331 in this line; open #4522/#4450/#4474 are decode-injectivity, multi-extraction register and extraction-tree topics, not classical-port online error.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4331",
+      "relationship": "Merged predecessor. Coherent onset at two queries and classical-port two-query exact vanishing; Limitations leave classical-port three-query witness open. No substantive conclusion imported; statement uses only upstream VCVio definitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4374",
+      "relationship": "All-depth offline checker bound; offline axis, not reproved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4278",
+      "relationship": "P3 offline extraction error attainment; not reproved."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4331",
+        "title": "Summit T1: exact online extraction error transition at two coherent queries for VCVio vector-commitment transcripts",
+        "authors": [
+          "unknown"
+        ],
+        "relationship": "Merged predecessor. Coherent onset at two queries (lower bound 1/(2|Y|)) and classical unitary-port two-query exact vanishing; its Limitations explicitly leave the classical-port three-query witness unclaimed, and its coherent causal-order-switch witness is illegal in the classical-port class. No substantive conclusion is imported; the statement uses only upstream VCVio definitions.",
+        "priority_evidence": "Limitations of #4331 explicitly do not claim a classical-port three-query witness (nor general-depth tightness, concrete hash, or full SUF-CMA); the classical-port onset question is left open there."
+      }
+    ],
+    "discovery_basis": "Order sensitivity of a fixed classical port sequence (record, hash, record). The first recording query's back-action on the compressed-oracle database is read out by the following hash query and second recording query, which is exactly where the two-query vanishing argument breaks. The witness is explicit with total query bound 3, and the separation is computed exactly in the salted-Merkle recording worlds: output probability 1 in the Record world versus 1-(|Y|-1)/|Y|^2 in the Record(MultiExtract) world at depth-0 first tree, giving exact advantage (|Y|-1)/|Y|^2 (1/4 at |Y|=2). Duplicate sweep 2026-12-29 over extraction / classical-port three / OnlineIndistinguishable / causal-order switch hits only #4331 in this line."
+  },
+  "research_direction": "Summit T1 online extraction error transitions: classical-port query-model threshold vs coherent threshold",
+  "schema_version": 3,
+  "title": "Summit T1: exact classical-port three-query online extraction separation for VCVio salted-Merkle transcripts (formal)"
+}
