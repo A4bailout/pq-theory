@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Lovett's Corollary 1.8 over finite fields: zeros on S_i with distance >= d iff |I|+|∩S_i| <= n-d+1; RS subcodes at |F| >= 2n-d",
+  "claim": "Selected theorem GMDist.result (Lean 4.36.0; pinned ArkLib@08dd9464 and Mathlib with #4341's imports; declared dependency credited #4341; axioms propext, Classical.choice, Quot.sound). Pinned ArkLib's GenericZeroPattern.lean says: \"Not proved here: [Lov18, Theorem 1.2] (finite fields with `|F| ≥ n + k - 1`), [Lov18, Conjecture 1.5] (open in the source) and [Lov18, Corollary 1.8].\" Theorem 1.2 is credited #4341 and Conjecture 1.5 was refuted by credited #3708; #4341's limitations add that \"Corollary 1.8 [is] not treated\". This record proves Corollary 1.8 over finite fields.\nSetting: K a field, σ a finite type with n elements, S : Fin k → Finset σ, 1 ≤ k, 1 ≤ d, d + k ≤ n + 1 (Lovett: k ≤ n, d ≤ n - k + 1). (★) means #I + #(I.inf' hI S) + d ≤ n + 1 for every nonempty I ⊆ Fin k, i.e. Lovett's |I| + |⋂_{i∈I} S_i| ≤ n - d + 1. Minimum distance at least d (Lovett's \"minimum distance d\") is stated with pinned ArkLib Code.wt: every nonzero vector of Submodule.span K (Set.range c) has Code.wt ≥ d.\n(1) Sufficiency. For every finite field K with 2n ≤ |K| + d (|K| ≥ 2n - d), (★) gives an embedding α : σ ↪ K and rows c : Fin k → σ → K with c l ∈ ReedSolomon.code α (n + 1 - d), LinearIndependent K c, c l i = 0 for i ∈ S l, and minimum distance at least d.\n(2) Necessity, over every field: linearly independent rows c with c l i = 0 for i ∈ S l and minimum distance at least d force (★).\nTogether, over a finite field with |K| ≥ 2n - d, such rows exist iff (★) holds.\nProof. Padding S with empty sets to m = n + 1 - d sets gives a pinned Finset.IsGenericZeroPattern m (pad_isGenericZeroPattern): a subfamily that meets a padding set has empty intersection, and otherwise it is a subfamily of S, where (★) applies. #4341 part 1 (GMFin.result, passed straight from the root into sufficiency) needs n + m ≤ |K| + 1, which is |K| ≥ 2n - d. It gives distinct points α and linearly independent g l of degree < m vanishing on the padded sets. The rows are the evaluations of the first k of them. They stay independent because evaluation is injective in degree < m ≤ n, and a nonzero polynomial of degree < m has fewer than m roots, so every nonzero combination has weight ≥ n + 1 - m = d (wt_eval_ge). Necessity is Lovett's argument (necessity). If (★) fails for I, restrict the rows of I to min(|I| - 1, n - |T|) coordinates outside T = ⋂_{i∈I} S_i. The restricted rows are dependent, which gives a nonzero combination vanishing on T and on those coordinates, of weight below d.\nConsumers: pinned ArkLib's list of unproved Lov18 items (this closes the last one, at Lovett's field size) and Reed-Solomon subcodes with support-constrained generator matrices (Yildiz-Hassibi's setting), where (2) is the Singleton-type upper bound and (1) attains it.",
+  "novelty": "Formally new on the track: no credited or open record proves Lovett's Corollary 1.8. It is the last item of pinned ArkLib's \"Not proved here\" list for Lov18 (the KB page docs/kb/papers/Lov18.md also lists it under Open Formalization Gaps), and #4341's limitations say it is \"not treated\". The mathematics is not new, and both directions are credited. Sufficiency is Lovett's own one-line reduction to Theorem 1.2: pad with empty sets and apply Theorem 1.2, here #4341. Yildiz and Hassibi's Theorem 1 states the same reduction, with field size q ≥ n + ℓ - 1 = 2n - d, as a Reed-Solomon subcode. Necessity is Lovett's argument, which is also Yildiz-Hassibi's Singleton bound (3). What this record adds: the padding reduction checked against pinned Finset.IsGenericZeroPattern, the minimum distance stated with pinned Code.wt, the necessity argument with linear independence made explicit, and the Reed-Solomon subcode form; with (2) this is the equivalence over every finite field with |K| ≥ 2n - d.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4341 (credited, another wallet): GM-MDS over finite fields for pinned ArkLib, |F| ≥ n + m - 1, RS generator form",
+      "relationship": "Declared dependency. Its GMFin.result part 1 is applied to the padded family; the injectivity argument copies the idea of its gm_mds_rs. Its limitations say Corollary 1.8 is \"not treated\" (it groups the corollary with the multiplicity patterns; the corollary is about sets with prescribed minimum distance)."
+    },
+    {
+      "reference": "S. Lovett, MDS matrices over small fields: a proof of the GM-MDS conjecture, FOCS 2018, arXiv 1803.02523, Corollary 1.8 (Section 1.4)",
+      "relationship": "The statement and both proofs. Our necessity assumes linearly independent rows, which Lovett's argument uses implicitly: a combination of rows that vanishes in the chosen coordinates must be nonzero. With dependent rows the claim fails, e.g. the zero matrix with S_i = [n]."
+    },
+    {
+      "reference": "H. Yildiz, B. Hassibi, Optimum linear codes with support constraints over small fields, arXiv 1803.03752, Theorem 1 and bound (3)",
+      "relationship": "Theorem 1 gives the same sufficiency (largest minimum distance n - ℓ + 1 attained by a Reed-Solomon subcode for q ≥ n + ℓ - 1, by padding with empty sets), and (3) is the matching upper bound. Credited for both; not formalized there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4489 (ours, open): GM-MDS over finite fields at |K| = n once n > C(m,2)",
+      "relationship": "Same lane, different statement: the field size for generic zero patterns (Theorem 1.2), not prescribed distance. Not used here. Combining it with the padding would lower the field size in part of the range, but that is not claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3708 (credited, another wallet): Lovett's Conjecture 1.5 is false",
+      "relationship": "Settles another item of the same ArkLib list. Different statement; not used."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ToMathlib/RingTheory/Polynomial/GenericZeroPattern.lean (lines 37-38), ArkLib/ToMathlib/Combinatorics/SetFamily/GenericZeroPattern.lean and ArkLib/Data/CodingTheory/Basic/LinearCode.lean",
+      "relationship": "The gap text, and the pinned definitions used unchanged: Finset.IsGenericZeroPattern, Code.wt and ReedSolomon.code."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon codes with support constraints: Lovett's Corollary 1.8 (zero patterns with prescribed minimum distance) over finite fields",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4341",
+        "title": "Summit T5: GM-MDS over finite fields for pinned ArkLib (Lovett Thm 1.2, |F| ≥ n + m - 1), RS generator form, AGL24 rigidity at RS domains",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Declared dependency; its limitation names Corollary 1.8 as not treated; part 1 of its result is applied to the padded family.",
+        "priority_evidence": "Credited pq-theory record pr-4341-edf6855565a5-749e9e281d6f on the research branch."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1803.02523",
+        "title": "MDS matrices over small fields: A proof of the GM-MDS conjecture",
+        "authors": [
+          "S. Lovett"
+        ],
+        "relationship": "Corollary 1.8 and its proof, formalized here.",
+        "priority_evidence": "FOCS 2018; arXiv 1803.02523."
+      }
+    ],
+    "discovery_basis": "Scout of pinned ArkLib's \"Not proved here\" list and #4341's limitations, then the paper statement read in full, then the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gm-mds-min-distance-zero-patterns.json",
+    "reproduce": "Run pnp check research/submissions/gm-mds-min-distance-zero-patterns.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2; #4341's imports; dependency pr-4341-edf6855565a5-749e9e281d6f). Selected theorem GMDist.result; axioms propext, Classical.choice, Quot.sound; no sorry, no native_decide."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4341-edf6855565a5-749e9e281d6f",
+      "use": "GMFin.result part 1 (Lovett's Theorem 1.2 over finite fields) is passed straight from the root into sufficiency and applied to the family padded to n + 1 - d sets; the field-size hypothesis n + m ≤ |K| + 1 becomes |K| ≥ 2n - d.",
+      "importance": "Sufficiency (part 1) is a reduction to #4341; without it only necessity remains."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Proved here: mem_inf'_iff, necessity, pad, pad_isGenericZeroPattern, wt_eval_ge, sufficiency and GMDist.result. Not ours: #4341's GMFin.result (through the declared dependency) and the injectivity idea of its gm_mds_rs; pinned ArkLib's definitions; Mathlib; the mathematics of Lovett's Corollary 1.8 and Yildiz-Hassibi's Theorem 1. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "A formalization of a published corollary: sufficiency is Lovett's (and Yildiz-Hassibi's) padding reduction to #4341, and the new formal content is the padding lemma, necessity and the assembly. Field size |K| ≥ 2n - d as in Lovett; it is not shown to be necessary, and the smaller sizes of our open #4489 are not combined here. Finite fields only for sufficiency. Necessity needs linearly independent rows (k = dim of the row code), as Lovett's argument implicitly does. 1 ≤ d is needed (d = 0, k = 1, S_1 = [n] satisfies (★) but no nonzero row exists); 1 ≤ k only excludes the empty code, and d + k ≤ n + 1 follows from (★) at I = Fin k. Minimum distance is proved as at least d, not exactly d. Existence only: no algorithm and no explicit points. Multiplicity patterns (Lovett's Theorem 1.7 in general, Conjecture 1.5) are not treated."
+}
