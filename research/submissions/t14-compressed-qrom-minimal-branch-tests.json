@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: A minimal basis of ordinary reads for vanishing tests on all compressed QROM branches",
+  "claim": "Let X be a finite address set, Y a finite additive commutative group and q a natural query budget. Index B by functions g from X to Y that are nonzero at at most q addresses. Column g is the uniform amplitude column on total functions H, set to zero unless H agrees with g wherever g is nonzero, then tabulated and compressed. Zero in g leaves an address unrestricted, including the possibility that H answers zero. (1) B has a left inverse. (2) For each g there is a Boolean program on the unit register with query bound equal to the number of specified addresses. From the unit basis state and the empty database, its true branch has joint matrix equal to the unit identity tensored with the outer product of column g with itself. (3) For any output index type Z and complex matrix T from databases to Z, T B = 0 if and only if conjugation by T on the database alone gives zero on every joint output branch of every adaptive instrument program with query bound q, for every input substate. The workspace is retained. A row of the left inverse separates any omitted test from the rest, so no proper subfamily suffices.",
+  "novelty": "A size cutoff can include directions that no execution needs, while the compressed image of all total tables ignores the query budget. The new step is an attainable basis that makes the two support constraints sufficient for exactly the same zero tests as all bounded runs. At one address use the uniform column and the single-answer columns for nonzero answers. The inverse reads the reference answer and differences from that answer. After tensoring, a difference row cancels at an empty cell. Thus projecting any small database onto the total-table image uses only columns with at most q prescribed answers. Applying this argument to each workspace block proves sufficiency. For necessity, an ordinary basis read acts on encoded tables by retaining exactly the matching functions. Sequencing these reads and returning false on a mismatch realizes each column without normalizing its branch. For example, to certify that a proposed recorder projector P preserves the support of every branch, take T to be the identity minus P and check these columns alone.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Size.lean#L224-L231",
+      "relationship": "The joint post-state size invariant excludes databases with more than q occupied cells. It does not supply attainable tests within that cutoff."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/TotalTable.lean#L33-L110",
+      "relationship": "CompressedTotalTable and its preservation under runs give the second support constraint, without restricting the number of prescribed answers."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Equivalence.lean#L164-L251",
+      "relationship": "The encoding is an isometry, sends the uniform function state to the empty database and intertwines the oracles. Taking a single answer block yields the filter used to realize the tests."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/BasisRead.lean#L37-L59",
+      "relationship": "The branch formula describes one ordinary basis read. The proof constructs bounded Boolean programs for entire prescriptions and relates them to all adaptive programs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5501244e887bd74a94e7cdd4fbc81260cb114164/research/submissions/qrom-exact-sparse-relation-readout.json",
+      "relationship": "The sparse relation readout recovers selected purified tables and computes a Gram matrix. It does not exhibit independent, attainable tests for universal vanishing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5501244e887bd74a94e7cdd4fbc81260cb114164/research/submissions/total-table-range-projector-frontier.json",
+      "relationship": "The unrestricted range projector has a cell factorization and known trace. Here the change of coordinates identifies which columns suffice at a given query budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5501244e887bd74a94e7cdd4fbc81260cb114164/research/submissions/local-table-inverse.json",
+      "relationship": "Local tests recognize the total-table image of a joint operator. They do not address reachability from the empty database at bounded cost."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5501244e887bd74a94e7cdd4fbc81260cb114164/research/submissions/t14-size-projector-dimension-exact.json",
+      "relationship": "The size projector counts every stored answer, including zero. The present family instead uses one free choice and one choice per nonzero prescribed answer at each address."
+    }
+  ],
+  "research_direction": "T1.4 reusable compressed-oracle support invariants for adaptive quantum random oracle programs",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory submissions and Lean artifacts through 5501244e887bd74a94e7cdd4fbc81260cb114164 for total-table support, size cutoffs, basis reads, transcript checks and reachable spans. Checked related open submission titles. Examined compressed-oracle and runtime results in VCVio at 27feb655b193341c6405d05ec4b0028284b44779 and the matrix, support and instrument APIs in QuantumFoundations at 5ecbeec205ce3e9e4a5b7cb900c181884856ba19. The closest results give support, readout or single-read laws. The verified-ethereum Fiat-Shamir and LeanDA results at 782f02f4a2c0981cac05958679d8cb3410941619 also use adaptive queries and basis reads, but bound protocol success rather than characterize the linear support of all branches. This proof was developed from the proposal and pinned APIs, not ported from another repository. These searches do not constitute an exhaustive review of the external literature. No global priority is claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t14-compressed-qrom-minimal-branch-tests.json",
+    "reproduce": "Run pnp check research/submissions/t14-compressed-qrom-minimal-branch-tests.json --lean with the pinned pq-theory verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the transcript basis, the dual support argument, the realizing programs and the Lean proof of the branch equivalence with AI assistance."
+  },
+  "limitations": "This is an exact zero test in the ideal finite compressed quantum random oracle model. The output branches are unnormalized. Independence rules out dropping any of these columns, not every possible alternative testing procedure. The theorem does not assert that every superposition in their span can be prepared, that arbitrary measurement probabilities agree, or that any concrete hash or signature scheme is secure."
+}
