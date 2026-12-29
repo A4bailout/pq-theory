@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: Rank-preserving punctures bound interleaved Reed-Solomon lists, with a forced unit core and Steiner design at equality",
+  "claim": "Let C be a linear code on n positions over a finite field F. Suppose Code.DeterminedByAgreement C k holds: any two codewords agreeing on at least k positions are equal. This includes ReedSolomon.code d k for any injection d of the positions into F. Take natural numbers r, p, k, a, b, t with r = p+1, k < a, n = a+b+p, b+k = a+t and t > 0. For a received array Y with r rows, write Yx for the row combination with coefficient vector x in F^r. Assume Yx belongs to C only when x = 0.\n\nLet L = Code.interleavedAgreementList C a Y consist of all arrays with rows in C that match Y simultaneously in every row on a common set of at least a columns. Write E(U) = Code.disagreementCols U Y. Then |L| * choose(b,t) <= choose(a+b,t).\n\nEquality holds if and only if there is a set G of a+b positions satisfying all three conditions. (1) For each i outside G there are a nonzero x and a codeword c with Yx = c away from i. (2) Every U in L has exactly b errors in G. (3) For each t-subset T of G there is exactly one U in L with T contained in E(U).\n\nIn (1) the residual Yx-c is nonzero at i by independence. For any candidate U, the codeword Ux agrees with c on at least a-1 >= k positions, so Ux = c. Thus all candidates miss the p positions outside G. Inside G their error blocks form a Steiner system S(t,b,a+b).",
+  "novelty": "The new regime is t >= 2 and r >= 2. At error budget e = n-a we have b = e-r+1 and t = 2e-n+k-r+1. The rank boundary n+r = k+2e gives only t = 1. Beyond it, the bound removes r-1 positions from both the universe and the error budget without assuming any common error positions. Nor does it assume a locator dimension, an exact error count or positive Johnson slack.\n\nKeep the row combinations independent modulo the code restricted to the surviving columns. For distinct candidates U,V, deleting a column can break independence only if some nonzero x makes Yx agree with a codeword everywhere else on those columns. Each candidate still has k hits there, so Ux = Vx equals that codeword. For different such deletions the residuals (Y-U)x have disjoint singleton supports on the surviving columns. Their coefficient vectors are independent in the proper kernel of U-V. Thus at most r-1 columns are unsafe.\n\nCount incidences between candidates and safe deletions that leave at least a hits. For u safe columns each candidate survives at least u-a times. Each deletion lowers b and t by one. At t = 0, two candidates would make a residual map from r coefficients into at most r-1 positions injective, after removing a-k hits private to the other candidate. Induction and the binomial recurrence give the bound.\n\nEquality forces u = a+b and exactly a hits per candidate, all safe. Two candidates missing the same t safe positions would have at least 2a-(a+b-t) = k common hits. Thus the t-subsets in the error blocks are disjoint across candidates, and equality makes them cover all t-subsets of G. Conversely this exact cover gives equality by counting.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e4d72ea4e0c57084fc799fd73b8c52aadd2583c2/research/submissions/t5-irs-unit-coset-core-at-rank-boundary.json",
+      "relationship": "At t = 1 the unit-coset theorem identifies all pairwise error intersections even without saturation. Here t can exceed one, the remaining errors need not be disjoint, and equality forces the full core of r-1 positions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1716129c3ef77774f57e3d476547d396dc8cb4ca/research/submissions/t5-irs-one-witness-locator-pencil-exact-list.json",
+      "relationship": "The one-witness result starts from a candidate at t = 1 and counts Reed-Solomon locators in a pencil in the active case. The present induction needs no initial candidate or pencil and treats arbitrary positive t for linear codes determined by k agreements."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ca1e53a1411901a8621c2c1c290a425be77b8966/research/submissions/t5-irs-locator-nullity-weighted-pair-list.json",
+      "relationship": "This related binomial bound uses the dimension of a shared polynomial locator space for a pair list. Here the count uses only row independence modulo C and k-agreement uniqueness. The equality criterion recovers both the exceptional columns and an exact design."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5a52b66134244244969fb5986cc7cb0a8b3c176e/research/submissions/rs-two-t-minus-one-lists-steiner.json",
+      "relationship": "The scalar result counts pairs of errors and gives Steiner equality at a particular polynomial center. Its affine-line construction motivates the illustration below. The new step is to derive the reduced ground set from row rank, not the final count once the blocks are known."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1cb955a81390a3a39e91534f567196507da753e7/research/submissions/t5-heterogeneous-selected-packing-beyond-johnson.json",
+      "relationship": "Packing k-subsets of hits uses pairwise agreement alone and the full set of n columns. That count does not detect which column deletions preserve the independence of the received rows."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1887928905e7c25543aef94093e11b98a346df67/research/submissions/t5-irs-nested-row-separation-exact-profile.json",
+      "relationship": "Row separation selects original rows so that their projection distinguishes candidates at several thresholds. Here we retain all rows and delete columns while preserving independence modulo the restricted code."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/PowerAgreement.lean#L650-L665",
+      "relationship": "ReedSolomon.determinedByAgreement_code at k <= k supplies the code hypothesis for any choice of distinct evaluation points. The packing and equality proofs use no polynomial structure beyond this specialization."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListDecodability/InterleavedJohnson.lean#L97-L111",
+      "relationship": "The Johnson estimate bounds the same interleaved list for arbitrary received rows with positive slack above the agreement threshold. This rank-dependent bound also applies below that threshold."
+    }
+  ],
+  "research_direction": "T5.2: Beyond-Johnson list-size bounds and equality cases for interleaved Reed-Solomon codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the bound by tracking independence through single-column deletions, then tracing equality in the incidence count. Checked the pinned ArkLib list and uniqueness results, the pq-theory research tree at 73c0532b and nearby open work on locator pencils and row selection. The boundary, scalar and locator comparisons are cited for scope. No ledger proof is imported. The literature search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-irs-rank-preserving-punctures-steiner-saturation.json",
+    "reproduce": "Run pnp check research/submissions/t5-irs-rank-preserving-punctures-steiner-saturation.json --lean with the pinned pq-theory Policy v7 verifier. The sole public theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the rank-preserving deletion argument, formalized the packing bound and equality criterion in Lean, and checked the finite-field illustration with AI assistance."
+  },
+  "limitations": "The bound is for a given received array satisfying the rank hypothesis, not a maximum over arbitrary arrays. It does not imply that a design is realizable for every parameter choice or give a decoding algorithm or a general proximity gap.\n\nIllustration outside the Lean theorem: over F_27 take a two-dimensional F_3-subspace D and two extra field points outside D. Use n = 11, k = 5, a = 6, r = 3, b = 3 and t = 2. Receive x^6 in the first row and the two extra-point indicators in the other rows. If a row combination equals a polynomial of degree below five, restriction to D gives a polynomial identity by the root bound on nine points. The first coefficient and the polynomial must vanish, so both indicator coefficients vanish as well.\n\nFor each affine line A in D take the first polynomial X^6 minus the product of X-z over z in D outside A, with both other polynomials zero. The leading terms cancel and the degree-five coefficient vanishes since D and A each sum to zero. The six hits are exactly D outside A. The 12 lines give 12 distinct candidates, attaining choose(9,2)/choose(3,2) = 12. Interpolating on all 462 five-point subsets independently confirms the list. Here a^2 = 36 < 11 * 4 = 44 = n*(k-1). Packing five hits gives choose(11,5)/choose(6,5) = 77. Extending each error set to five positions and packing four-subsets gives choose(11,4)/choose(5,4) = 66, since a shared four-subset would leave five common hits."
+}
