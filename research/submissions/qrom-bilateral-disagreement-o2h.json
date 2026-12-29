@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Two-run one-way-to-hiding for adaptive parallel QROM queries with a minimum at each round",
+  "claim": "Let X be a finite input set and Y a finite additive abelian group, both with decidable equality. Fix tables H and G from X to Y that agree outside a subset S of X. For any local interpretation I, adaptive program x over qromBatchSpec X Y and input substate rho, run x with each table F in {H,G} using parallelOracleRuntime F. Both runs start with rho and the one-dimensional runtime register in its basis state. Each query adds the table answer to the response register in every slot of the batch. For each leaf p (final register and return value), choose a square complex matrix O(p) on the joint output space with 1 - adjoint(O(p))*O(p) positive semidefinite. Use the same O(p) in both runs. Let m(F,p) be the real trace of O(p)*M*adjoint(O(p)), where M is the unnormalized joint output matrix at p in run F. Number the batches from j = 0. For (F,T) equal to (H,G) or (G,H), consider the paths of run F reaching batch j. On each such path let B be the unnormalized call input matrix, P the projector onto batches with at least one address in S, and D the parallel oracle operator for F minus that for T at this batch width. Define hit(F,j) by summing the real traces of P*B*adjoint(P), and gap(F,T,j) by summing the real traces of D*B*adjoint(D). Stopped paths contribute zero to later rounds. Then sum_p (sqrt(m(H,p)) - sqrt(m(G,p)))^2 <= 2 * sum_j min(sqrt(gap(H,G,j)) * sqrt(hit(G,j)), sqrt(gap(G,H,j)) * sqrt(hit(H,j))). The sums are nonnegative extended real sums. No common depth bound or preservation of total mass is required.",
+  "novelty": "At each round the disagreement weight comes from one ordinary run and the hit weight from the other. The smaller product can switch direction between rounds. Taking the minimum after summing all rounds would lose that choice. The bound also retains the sum over individual leaves after different tests at different leaves. For scale, if both hit weights are at most p for d rounds and zero later, the library estimate gap <= 4*hit in the same run gives a budget of 4*d*p. Squaring the one-reference event estimate with the same uniform cap gives 4*d^2*p. The improvement in this comparison uses information about both runs. For the proof, write U and V for the batch unitaries. From (U-V)*P = U-V, unitarity gives adjoint(U-V)*V*P = adjoint(U-V)*V. This puts the projection on the opposite input in the mixed term. Completing a matrix square and applying the trace seminorm triangle inequality bounds the increase in squared branch distance, rather than the distance itself. Apply this in both directions. Cauchy-Schwarz combines the branch weights separately in each direction at each query index. A controlled execution then recovers both ordinary output matrices and all four query weights.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelHybrid.lean",
+      "relationship": "Defines both batch weights, bounds disagreement by four times the hit weight and adds square roots from a single reference run for an event. It imports ParallelReprogramming.lean, which proves (U - V) * P = U - V for the batch hit projector P. Here that factorization puts P on the opposite input in the cross term, so products from both runs bound a sum of squared differences over leaves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e99fa6fc485c4eb2b2bb31e77df425a7a0998f1c/research/submissions/parallel-qrom-qrpm-semiclassical-o2h-tight.json",
+      "relationship": "Proves depth-dependent event bounds using a reference run or a run that removes batches hitting the set. Here both runs use their full tables and no depth multiplier appears outside the round sum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e99fa6fc485c4eb2b2bb31e77df425a7a0998f1c/research/submissions/parallel-qrom-search-round-root-sum.json",
+      "relationship": "Retains the expected width at each round of one reference run for search. The present comparison instead retains the hit and disagreement weights of two fixed-table runs at each round."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e99fa6fc485c4eb2b2bb31e77df425a7a0998f1c/research/submissions/t1-vcvio-adaptive-hybrid-least-one-sided-charge.json",
+      "relationship": "Characterizes additive squared-distance bounds charged only to the original run. Its private terminal-potential induction parallels the potential accounting in bind_pot and run_pot here. This theorem falls outside that one-sided additive class because it takes the roundwise minimum of two nonlinear bilateral charges."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e99fa6fc485c4eb2b2bb31e77df425a7a0998f1c/research/submissions/bbbv-hybrid-oracle-difference-set-frontier.json",
+      "relationship": "Gives a signed two-state identity for diagonal phases on pure vectors. This proof handles adaptive batched addition, mixed inputs, trace loss and a separate common contraction at each leaf."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e99fa6fc485c4eb2b2bb31e77df425a7a0998f1c/research/submissions/qrom-hybrid-argument-baseline-exact.json",
+      "relationship": "Bounds squared distance by twice the total query magnitude at one differing coordinate across two real-amplitude phase-oracle executions. Here the bilateral projected charge pairs the square root of disagreement in one run with the square root of projected hit weight in the other. We aggregate adaptive branches in each direction before taking the roundwise minimum and summing over rounds."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Hybrid.lean",
+      "relationship": "Provides the controlled runtime, its two simulations and both contraction estimates at a leaf. The new step bounds the increase of the squared distance using both selected inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2f33b353b4e4bb0ed7ffded1fe964f7328d8019a/reports/pr-4398-e4ab0fc753e1-f5dd076b2ecd.json",
+      "relationship": "Records a local controlled-step decomposition of squared branch distance into creation, transport and twice the cross trace. It gives no improved multi-call bound. Here projecting the opposite input bounds the increase by a bilateral charge. We accumulate these bounds across adaptive calls, taking the minimum of the two directions separately at each round."
+    }
+  ],
+  "research_direction": "Summit T1.4: Reusable bounds for changes to parallel QROM tables before averaging classical outputs in the compressed-oracle model.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the two-direction trace estimate and roundwise minimum from the pinned parallel projector, controlled runtime and potential results. The search covered pinned VCVio and QuantumFoundations code, merged pq-theory submissions and proof text, and related open research titles. It focused on batch weights, one-way-to-hiding and adaptive hybrid bounds. It was not a full literature search or a review of every open proof. The claim of novelty concerns the specific adaptive inequality, not the general inner-product method."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-bilateral-disagreement-o2h.json",
+    "reproduce": "open-agent check research/submissions/qrom-bilateral-disagreement-o2h.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the two-run inequality, formalized the matrix estimate and adaptive bound in Lean, and checked the proof and related work with AI assistance."
+  },
+  "limitations": "The comparison uses two fixed tables on finite sets with answers in an additive abelian group. Both runs use the same program, local operations, initial substate and test at each given leaf. The right side uses weights from both runs and can be infinite if the round sum diverges. Averaging over random tables and deriving a security bound for a particular hash function or signature scheme require separate arguments."
+}
