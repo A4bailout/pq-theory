@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Adaptive FRI knowledge soundness from full fold-survival profile",
+  "claim": "Let F be a non-binary sampleable field with decidable equality, omega a smooth coset FFT domain of size N = 2^n, s a non-empty fold-exponent schedule (with round folding arity 2^(s i) and total exponent sum(s)), d >= 1 a final degree bound with D = 2^sum(s) * d <= N, l >= 0 a query count, and delta >= 0 a target proximity parameter. Fix any state type sigma, initializer init, and stateful oracle implementation impl for emptySpec0. Let J = min(N - D, floor(N * delta)) and b(j) = ((N - j) / N)^l in NNReal for each integer j. Theorem FriAdaptiveMultirad.result proves that the pinned FRI verifier reduction.verifier satisfies knowledgeSoundnessWith init impl (inputRelation k s d delta) Set.univ (Extractor.extract s d (round_bound hdom) l) with error 1 - sum_{j in 0..J} (b(j) - b(j + 1)) * prod_i (1 - foldingError s d (j / N) i). This bounds the probability that any adaptive prover causes acceptance while the logged Reed-Solomon extractor returns none or an invalid input witness, for all outputs in Set.univ and all query counts l.",
+  "novelty": "The pinned theorem Fri.Spec.knowledge_soundness_with fixes a single agreement threshold theta satisfying min(theta, delta) <= 1 - D / N and bounds failure on outputRelation by the additive sum sum_i foldingError(theta, i) + (1 - min(theta, delta))^l. Here we prove a multi-radius survival bound for the exact same FRI protocol and logged extractor over all outputs Set.univ without changing the verifier, extractor, or query schedule. On a single shared adaptive run up to the query challenge, each integer threshold j / N (0 <= j <= J) has fold-survival probability at least S_j = prod_i (1 - foldingError(j / N, i)), derived from Verifier.badEventState and mul_le_prEvent_bind_of_forall without assuming commitment independence. Whenever the final degree check passes and extraction fails on a pre-query transcript, density recovery forces every surviving j <= J to satisfy j < N - A, where A is the number of accepting queries. Telescoping the query-acceptance increments b(j) - b(j + 1) over surviving indices bounds conditional failure by 1 - sum_{j in 0..J} 1_{survives(j)} * (b(j) - b(j + 1)), and integrating over the shared prefix yields the theorem. For any fixed theta >= 0 with r = min(N - D, floor(N * min(theta, delta))), monotonicity of foldingError and telescoping give 1 - sum_{j=0}^J (b(j) - b(j + 1)) * S_j <= 1 - (1 - b(r + 1)) * S_r <= b(r + 1) + sum_i foldingError(theta, i), strictly improving the single-radius additive and product bounds when l > 0 and S_0 > S_J > 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Fri/Spec/KnowledgeSoundness.lean",
+      "relationship": "Pinned baseline theorem knowledge_soundness_with bounds extraction failure at one fixed threshold theta with additive fold errors and outputRelation. Here we integrate all integer radii j <= J on one adaptive run over Set.univ outputs."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Fri/Spec/ExtractionCorrectness.lean",
+      "relationship": "Provides extractHistory_eq_some_of_density at a single density threshold. Here we apply it simultaneously to every surviving integer radius j / N <= J on the same pre-query transcript."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Fri/Spec/RoundSoundness.lean",
+      "relationship": "Provides foldingBad_prob_le, initialWord_queryHistory, and safeHistory_queryHistory for individual folding bad events, composed here into a multiplicative fold-survival lower bound per radius."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2f5a67ae3c4b932f372a265070a342cc3e55bd34/research/submissions/t5-deep-fri-path-extraction.json",
+      "relationship": "Proves Johnson-regime DEEP-FRI path extraction over quotient towers by combining a multiplicative survivor count with repeated-query acceptance. Here we integrate the full integer-radius survival profile over one adaptive run for pinned ArkLib FRI."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/666b6a72e6a72132b3b9d23daf3e1467114e85de/research/submissions/fri-adaptive-history-cumulative-budget.json",
+      "relationship": "Builds on the multi-round adaptive RS-IOPP soundness theorem at https://github.com/MuncleUscles/pq-theory/blob/5271d17e391a20c5a178d540d6b4a722ce29a488/research/submissions/t5-rs-coset-folding-multiround-iopp-soundness.json (single-threshold additive acceptance count), adding adaptive history filtering and a strict integer-threshold cumulative budget telescoping to |D_0| - |D_R| in the coset-tower model. Here we bound ArkLib FRI knowledgeSoundnessWith across all integer radii up to min(N - D, floor(N * delta))."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f2bf154549254589b88617e7f7acfb09cdd8aef1/research/submissions/t5-fri-foldtrace-query-soundness-exact-frontier.json",
+      "relationship": "Characterizes single-fold FoldTrace coset-fibre quantization and strict query-threshold bounds. Here we compose all rounds of the full multi-round ArkLib FRI verifier and integrate over surviving integer radii."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6a96c1f5016704108560eea232768817b53ff01c/research/submissions/t5-fri-folding-agreement-failure-mca-exact-equivalence.json",
+      "relationship": "Identifies single-fold FoldingAgreementFailure with powers MCA and foldingError. Here we consume foldingError as a black box across all rounds and radii on one adaptive transcript."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2dad8e6c469b64ae65fe2a35e429626c00282751/research/submissions/parallel-qrom-fri-bcs-soundness-tight.json",
+      "relationship": "Proves non-interactive Parallel-QROM Fiat-Shamir and Merkle-root BCS soundness for ArkLib FRI via additive folding-error composition. Here we prove an interactive multi-radius survival bound for the underlying FRI verifier."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps, correlated agreement, and FRI soundness bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the weighted survival bound from the integer density threshold of the pinned logged extractor and the sequential order of FRI challenges in ArkLib, verified from scratch in Lean 4.36.0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-fri-adaptive-multiradius-survival.json",
+    "reproduce": "Replay theorem FriAdaptiveMultirad.result from the version 2 artifact with the pinned Policy v7 Lean 4.36.0 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the adaptive multi-radius FRI survival bound, formalized it in Lean 4.36.0, and verified the proof with AI assistance."
+  },
+  "limitations": "The theorem bounds the failure probability of the pinned FRI verifier and logged Reed-Solomon extractor in terms of the pinned per-fold MCA error function foldingError. It does not prove new individual MCA or proximity-gap estimates for foldingError itself, does not assert tightness against an optimal adaptive adversary across all parameter regimes, and assumes the pinned ideal challenge-sampling specification."
+}
