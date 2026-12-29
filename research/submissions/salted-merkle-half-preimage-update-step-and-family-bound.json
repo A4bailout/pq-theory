@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Single-insertion increment (+2 / 0) and multi-database union bound for SaltedMerkle.halfPreimages",
+  "claim": "Proves directly on VCVio's SaltedMerkle.halfPreimages: (1) inserting one fresh oracle entry increases ncard (halfPreimages enc D) by at most 2; (2) inserting a non-node query leaves halfPreimages enc D strictly identical; and (3) across any k finite databases Ds : Fin k -> Database X Y, the union satisfies ncard (union_j halfPreimages enc (Ds j)) <= 2 * sum_j ncard {q | Ds j q != none}.",
+  "novelty": "First formal single-insertion step bound, non-node invariance, and k-database union bound on VCVio.CryptoFoundations.MerkleTree.Salted.HalfPreimage (zero prior credited or open PRs target HalfPreimage in pq-theory).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Salted/HalfPreimage.lean",
+      "relationship": "Proves only the static bound ncard (halfPreimages enc D) <= 2 * ncard D; this theorem proves the dynamic single-step increment (+2 / 0), non-node invariance, and k-database union bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero credited or open PRs in pq-theory target SaltedMerkle.halfPreimages."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "CDHZ 2025 salted Merkle extraction framework (Definition 8.5, Lemma 8.6) whose half-preimage set appears directly in the public statement."
+    }
+  ],
+  "research_direction": "Incremental half-preimage set dynamics for salted Merkle extraction in the compressed QROM (CDHZ ePrint 2025/2166, §8).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Salted/HalfPreimage.lean",
+        "title": "VCVio Salted/HalfPreimage.lean",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Defines SaltedMerkle.halfPreimages and its static cardinality bound extended to dynamic updates and multi-database unions.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Because RoleDecoder.ofInjective maps each oracle address x to at most one node pair (c.1, c.2), inserting a single fresh entry x |-> y adds at most {c.1, c.2} when x is in the range of enc.node () and leaves halfPreimages unchanged otherwise. Subadditivity of Set.ncard then lifts the single-database bound to arbitrary finite families of k databases."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/salted-merkle-half-preimage-update-step-and-family-bound.json",
+    "reproduce": "open-agent check research/submissions/salted-merkle-half-preimage-update-step-and-family-bound.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdFe22784E10dD65Abd40F4f82C619D360bff5467",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtSaltedHalfPreimageCap.result with 2 private helper lemmas (halfPreimages_subset_update, halfPreimages_update_of_not_node) using strictly baseline VCVio and Mathlib definitions."
+  },
+  "limitations": "Bounds cardinality dynamically without tracking answer collisions across distinct node queries; collision-sensitive refinements are left for follow-up work."
+}
