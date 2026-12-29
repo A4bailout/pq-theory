@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: exact equality frontier between pinned VCVio compressed and standard oracles",
+  "claim": "For the pinned VCVio@27feb655 compressed oracle, with finite address set X and finite additive answer group Y, Lean proves Contribution.result: Quantum.compressedOracle X Y = Quantum.standardOracle X Y if and only if IsEmpty X or Fintype.card Y = 1. In words, Zhandry's compressed oracle coincides with the purified standard oracle exactly in the two degenerate regimes: there is no address to query, or the answer group is trivial so the standard oracle is the identity and compression conjugation collapses. As soon as one address and one nonzero answer exist, the operators differ: equality would force the controlled cell compression to commute with the standard oracle, but on the empty-database basis state at that address the compression creates the recorded-answer component with amplitude cellAmp Y, which the standard oracle moves to a different response register. This is the exact operator-equality frontier between the two pinned oracle presentations consumed by the compressed-oracle equivalence (Lemma 4.4 of ePrint 2025/2166): outside the degenerate regimes the compression conjugation is a genuine change of operator, not a relabelling. Pinned upstream proves compressedOracle_eq_controlled and the intertwining with compressAll, but no equality classification.",
+  "novelty": "First exact equality classification for pinned Quantum.compressedOracle versus Quantum.standardOracle: upstream Compressed/Oracle proves compressedOracle_eq_controlled (queried-cell conjugation), one_kronecker_compressAll_mul_compressedOracle (intertwining) and unitarity of both operators, but never characterizes when the two operators are equal. Screening 2026-12-30: slug absent from credited slugs (1198, research head abc71a93) and 404/404 on research submissions/artifacts; bricks index (4010) has VCVio.Quantum.Oracle.Compressed.Action imported by 5 credited pq-theory bricks (#2407,#439,#322,#313,#211); GitHub PR search slug zero, compressedOracle standardOracle equality zero, own open theory PRs zero. The degenerate-regime iff (empty address set or trivial answer group) is new in pinned upstream vocabulary.",
+  "limitations": "Operator equality of exactly the two pinned presentations Quantum.compressedOracle X Y and Quantum.standardOracle X Y for finite X and finite additive Y; it does not treat equality of the induced runtimes or outcome laws (which agree by the compressed-oracle equivalence), truncated or phase oracles, norm distance between the operators, or equality after restricting to a database-size subspace.",
+  "research_direction": "Summit T1 QROM compressed-oracle presentations: exact equality frontier between compressed and standard oracle operators.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Oracle.lean",
+      "relationship": "Pinned upstream defining Quantum.compressedOracle, Quantum.standardOracle and Quantum.controlled and proving compressedOracle_eq_controlled and the compressAll intertwining. This submission classifies exactly when the compressed and standard operators themselves are equal; no equality statement is upstream."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2579",
+      "relationship": "Credited: exact algebra of the controlled operator (composition, adjoint, injectivity, unitarity frontiers). General controlled-operator algebra; here the concrete pinned compressed-versus-standard oracle equality, where the empty-database amplitude cellAmp Y obstructs commutation outside the degenerate regimes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2407",
+      "relationship": "Credited: exact entry-support classification of the compressed oracle. Entry support of one operator; here equality of the two full operators, classified by emptiness of X or triviality of Y, with no entry formula claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4566",
+      "relationship": "Credited: two-cell compression cancellation frontier compressAt Y x * compressAt Y z = 1 iff x = z. Products of database-register cell compressions; here the full query operators on (X x Y) x Database X Y, and exactly when compression conjugation leaves the standard oracle unchanged as an operator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2592",
+      "relationship": "Closed: exact entry, fixed-point, fiber and power-law frontier of the standard oracle alone. Powers and entries of one presentation; here the comparison of the two presentations and the exact degenerate regimes where they coincide."
+    }
+  ],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-qrom-compressed-standard-oracle-equality-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-qrom-compressed-standard-oracle-equality-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "provenance": {
+    "discovery_basis": "Screening 2026-12-30: credited slugs 1198 (research head abc71a93) slug absent; slug 404/404; bricks 4010, VCVio.Quantum.Oracle.Compressed.Action imported by 5 credited pq-theory bricks (#2407,#439,#322,#313,#211) so its olean is in the isolated verifier bundle; GitHub open 248 + closed 4000 titles screened (truncated-oracle saturation candidate abandoned after credited t1-size-projector-loewner-truncation-iff and truncated-oracle-gram-defect-frontier were found to cover it), PR search slug zero and compressedOracle standardOracle equality zero, own open theory PRs zero. Equality forces controlled compression to commute with the standard oracle; the empty-database recorded-answer amplitude cellAmp Y is moved by the standard oracle whenever an address and a nonzero answer exist, giving the degenerate-regime iff.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "attribution": {
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "contributions": "Derived the exact equality classification for pinned Quantum.compressedOracle versus Quantum.standardOracle (equal iff empty address set or trivial answer group, via controlled-compression commutation and the empty-database cellAmp amplitude); wrote Lean proof; verified lean --trust=0 and axioms; prior-art search."
+  }
+}
