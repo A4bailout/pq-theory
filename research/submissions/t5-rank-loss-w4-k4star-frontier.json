@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact AGL24 non-rigidity count for the 4-wheel W4 and sharp bounds for K4+K1,3 (formal)",
+  "claim": "For ArkLib's AGL24 intersection-matrix rigidity (IntersectionMatrix.lean), over every finite field F of size q: (1) the 4-wheel W4 (s = 4, k = 2, n = 8; spokes {i,4} and rim {0,1},{1,2},{2,3},{3,0}) is 2-weakly partition-connected; (2) an injective α : Fin 8 ↪ F is non-rigid iff (α4-α0)(α5-α1)(α6-α2)(α7-α3) = (α4-α1)(α5-α2)(α6-α3)(α7-α0); (3) with P = (q-3)(q^3-16q^2+83q-139), rw the number of roots of x^2+x+1 and rg the number of roots of x^2-3x+1 in F_q, the number of non-rigid injective domains is exactly 0 for q < 8, q(q-1)(q-7)(P + 8q - 45 + 6rw) in characteristic 2, and q(q-1)(q-7)(P + 2rg + 4(rw-1)) otherwise; (4) K4+K1,3 (s = 3, k = 3, n = 9; doubled spokes {i,3} and base triangle) is 3-weakly partition-connected; (5) α : Fin 9 ↪ F is non-rigid iff an explicit degree-6 equation holds; (6) |S9|·(q-8) ≤ E9 and (7) (q-19)·E9 ≤ |S9|·(q-7)(q-8), where E9 = |Fin 9 ↪ F|.",
+  "novelty": "No PR or origin/research artifact treats rigidity of W4 or K4+K1,3. Ledger AGL24 PRs: #4044, #2875, #3551, #4463 (thresholds and weights), #4341 (GM-MDS), #4241, #4317, #4376 (ours: K4, 2K3 and their bouquets). This result is the first exact non-rigidity count beyond K4 / 2K3, with a three-way arithmetic dependence on char 2, q mod 3 and q mod 5, and the first two-sided 1/q + O(1/q^2) bounds for a k = 3 hypergraph with s = 3. No clause of the earlier PRs is repeated.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ListDecodability/Bounds/ReedSolomon/IntersectionMatrix.lean and RankLoss.lean",
+      "relationship": "Pinned definitions of IsRigid and IsWeaklyPartitionConnected and the generic rank-loss bound (4/(q-7) for W4, 9/(q-8) for K4+K1,3); this result gives the exact W4 count and bounds of order 1/q."
+    },
+    {
+      "reference": "Alrabiah, Guruswami, Li (AGL24), random Reed-Solomon codes achieve list-decoding capacity",
+      "relationship": "Source of the intersection-matrix / rigidity framework."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #4241, #4317, #4376",
+      "relationship": "Earlier K4, 2K3 and bouquet results; this result treats new hypergraphs and repeats no clause."
+    }
+  ],
+  "research_direction": "Summit T5 random-domain Reed-Solomon list decoding: rank loss of AGL24 intersection matrices",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check on 2026-12-29: GitHub PR searches in MuncleUscles/pq-theory for isRigid, wheel, RankLoss and partition-connected (only #4044, #2875, #3551, #4463, #4341 and our #4241/#4317/#4376 match, none on W4 or K4+K1,3), and origin/research has no rigidity artifact. The characterisations and counts were derived directly, checked numerically at small q, and proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rank-loss-w4-k4star-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rank-loss-w4-k4star-frontier.json --lean. Locally compiled inside the pinned verifier image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe2 (Lean 4.36.0, ArkLib@08dd9464): no errors, and #print axioms Contribution.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent team under one wallet: an Antigravity agent found the results and wrote the Lean proof; Claude set the target area, checked novelty against the ledger, reviewed the statement and packaged the submission."
+  },
+  "limitations": "For K4+K1,3 only two-sided bounds are given, not an exact count. Exact counts for general s and k remain open."
+}
