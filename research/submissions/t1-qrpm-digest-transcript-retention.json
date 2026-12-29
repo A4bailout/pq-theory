@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Sharp retention of a recorded digest table under sequential QRPM checks",
+  "claim": "DigestRetention.result takes types S and G with decidable equality, S finite, any dig : S -> G, a partial permutation D : PermDatabase S and a list xs : List S. Assume xs.Nodup and forall x in xs, D.1 x != none. Write d = digestTable dig D and let T consist of all E : PermDatabase S with digestTable dig E = d. Form K as the list product of cmDigestReadProjector S dig x (d x) for x in xs, with the rightmost factor acting first. Let A be the submatrix of K with both rows and columns indexed by T. For each x, r x is the number of y in (D.erase x).UnusedOut satisfying some (dig y) = d x divided in R by the total number of outputs in (D.erase x).UnusedOut. Then (xs.map fun x => 1 - r x).prod ^ 4 is the greatest real c (IsGreatest) such that for every v : T -> C, c * sum i, ||v i|| ^ 2 <= sum i, ||(A *v v) i|| ^ 2.",
+  "novelty": "A digest can leave several full outputs in superposition. The permutation constraint couples addresses, so an independent-cell calculation does not give the minimum. At a cut in the ordered product, the two sides touch disjoint addresses. For any nonzero term between matching endpoints, one side or the other therefore fixes the digest at each address. This forces the whole intermediate table without assuming commutation or inserting intermediate table measurements. Within a read, the digest test similarly reduces the restricted operator to two copies of the restricted compression. Group databases by what remains after erasing x. Each group has k possible outputs of the prescribed digest among u free outputs. Injectivity makes both counts independent of the representative in the digest fiber. On each group the compression block is I - J/u with J the all-ones matrix. Its lower stretch 1 - k/u is attained on the constant vector. The same vector on the whole fiber attains every factor, even though the groups change with x. Two compressions per check and the squared norm give the fourth power. For example, take the first projection on Fin 4 x Fin 3 with just two entries of different digests. Checking each once gives k = 3 and u = 11 at each address, hence a minimum of (8/11)^8 on a nine-dimensional fiber.",
+  "limitations": "This is a static calculation in the ideal compressed permutation model. The initial state lies in one recorded digest table fiber. The list is fixed, with distinct occupied addresses, not necessarily distinct digests. For a unit vector the bound concerns the joint probability of confirming every prescribed digest and ending in that same fiber. It is not a conditional probability or a guarantee of restoring the original vector. It does not cover adaptive or repeated addresses, intervening oracle calls, the full P3 extraction correctness game, Merkle multi-extractability or security of a concrete hash or signature.",
+  "research_direction": "Summit T1.4: reusable compressed permutation bounds for the digest checks in QRPM Merkle extraction correctness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/VC/Merkle/PermMultiExtractable.lean#L158-L236",
+      "relationship": "VCVio defines the Carolan and Majenz digest projector and uses it in permReadStep. The same file defines digestTable at line 539 and PermExtractionCorrect at line 748. Completeness of a single read sums over outcomes. Here we fix one outcome per address and retain the entire initial digest table at the end."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/Compressed.lean#L57-L89",
+      "relationship": "compressPermAt_apply gives the entries of one compression and erase_eq_of_compressPermAt_ne_zero gives its support. We use both to compute the lower stretch on the recorded table and justify restriction of the ordered product."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Consistency.lean#L273-L283",
+      "relationship": "The QROM identity checkProjector_mul_compressedCheckProjector_mul_checkProjector computes a scalar for exact answers by tensor factorization. Permutation outputs cannot be reused across cells, and fixing a digest need not fix a full answer. Here the sharp bound is a minimum over coherent vectors, not a scalar identity on the entire subspace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a04a50b7105b74cc5ce593e98065ef2d61a7e57f/research/submissions/qrpm-mixed-extraction-fiber-variance.json",
+      "relationship": "This bounds the error of commuting extraction past a digest read, summing over possible read outcomes. We keep the order fixed and compute the minimum retained mass for a specified sequence of outcomes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a04a50b7105b74cc5ce593e98065ef2d61a7e57f/research/submissions/qrpm-coherent-batch-order-two-slot-spectrum.json",
+      "relationship": "The two-address compression commutator controls differences between orders of coherent oracle calls. Our operators are prescribed digest checks. We bound a single product from below on a common digest fiber rather than comparing two orders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a04a50b7105b74cc5ce593e98065ef2d61a7e57f/research/submissions/qrpm-cpswap-answer-register-exact-frontier.json",
+      "relationship": "The swap-register law starts from one basis database and sums over the final database for a single query. Here the starting vector can combine all databases with the recorded digests. We restrict the final database to that same fiber after a sequence of digest checks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a04a50b7105b74cc5ce593e98065ef2d61a7e57f/research/submissions/qrpm-perm-merkle-multi-extractable-counterexample.json",
+      "relationship": "This refutes the unrestricted Merkle target via the IV extractor and the zero-query commutation requirement. The retention bound uses no IV extractor and concerns only the fixed digest checks, not that target."
+    }
+  ],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-qrpm-digest-transcript-retention.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/t1-qrpm-digest-transcript-retention.json --lean with the pq-theory Policy v7 verifier ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c. The Lean 4.36.0 image uses VCVio@27feb655 with second merge parent 60ceac56 for the permutation modules and QuantumFoundations@5ecbeec2. Check DigestRetention.result."
+  },
+  "dependencies": [],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The starting point was our local Lean prototype for this result, derived from the pinned permutation compression entries and digest test. The key steps were to follow the support of matrix products at disjoint addresses and find a common minimizing vector. We checked the verifier pins, related VCVio sources, local pq-theory submissions, neighboring worktrees and open submission titles. We found related commutation, recording and oracle equality results, not this ordered digest retention formula. This was not an exhaustive literature search and we make no claim of global priority."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the digest fiber counting and ordered restriction argument, formalized the sharp bound in Lean, checked it against the pinned libraries and prepared the submission with AI assistance."
+  }
+}
