@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: Exact binomial list saturation threshold and one-error list sizes for folded Reed-Solomon codes on partial orbits",
+  "claim": "Let F be any field and D an embedding of a finite index set of size n into F. Take natural numbers s, t, a, r with 2 <= a < n, t > 0 and 1 <= r <= s. Require r+t <= s if r <= (a-1)t. This condition holds for every such r when a*t <= s. Suppose omega^(s+t) = 1 and ReedSolomon.Folded.Admissible holds on the image of D at width s with multiplier omega.\n\nSet k = (a-1)s+r and b = min(a, 1+floor((r-1)/t)). Let L be Code.Lambda for ReedSolomon.Folded.frsCode D k s omega at relative block radius 1-a/n. This counts the largest list of distinct codewords agreeing with one received word on at least a whole blocks. Write C(n,a) for the binomial coefficient. Then\n\nC(n-a+b,b) <= L <= floor(C(n,a)*(b+1)/(a+1)).\n\nIn particular, L = C(n,a) if and only if (a-1)t < r, equivalently k > (a-1)(s+t). When n = a+1, the exact maximum is b+1.",
+  "novelty": "Distance gives at most one codeword per choice of a agreements. It does not say how many choices one centre can realize together. On a set of a+1 blocks, give each candidate an omitted index. These indices are distinct. Fix a candidate p_i omitting i, put d = s+t and write z_j = D(j)^d. For each other omission j, multiply p_j-p_i by (X^d-z_j)/(z_i-z_j). The resulting polynomials agree on every visible site, even on block i. Below saturation their degrees are less than a*s+r+t <= (a+1)s, so they are the same nonzero polynomial. It has a*s visible roots plus t hidden roots for each other omission. This limits the local list to b+1. Counting extensions of a agreements gives the global bound. For the lower bound, use a common core of a-b blocks and cancel the leading term in the orbit label for each choice of b more blocks.\n\nFor example, modulo 101 take D(i) = 2^i for 0 <= i < 10 and omega = 14 = 2^10. Since 2 has order 100, the ten full orbits are disjoint. With s = 8, t = 2 and a = 4, the upper bound is 168 at k = 30, but the exact maximum is 210 at k = 31. Block distance stays 7 and 4^2 < 10*3 puts both radii strictly beyond the distance-based Johnson bound. This is an illustration of the formulas, not a separate formal example.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Folded.lean#L94-L312",
+      "relationship": "Defines the folded code and admissibility used here. Its minimum distance formula gives n-a+1 throughout this range of r, without distinguishing the two sides of the list threshold."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/JohnsonBound/Family.lean#L944-L953",
+      "relationship": "The folded Johnson bound uses s dividing k and a positive margin inside the Johnson radius. The present agreement count can lie strictly beyond that radius and allows every residual dimension when a*t <= s."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean#L388-L409",
+      "relationship": "The capacity bound assumes a generator of the multiplicative group of a finite field. Here the multiplier closes a short cycle, only part of which is observed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4cb3a06ca349076822ac7c7987254f9cc6978d92/research/submissions/frs-um-subspace-design-order-char-frontier.json",
+      "relationship": "Relaxes the generator condition for the capacity bound to order at least k. The partial orbit threshold also covers k strictly larger than the order."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4cb3a06ca349076822ac7c7987254f9cc6978d92/research/submissions/frs-low-order-capacity-list-failure.json",
+      "relationship": "Uses block-constant polynomials in a power of X to exhibit a large list on complete orbits over one field. The missing sites here give an upper bound as well as a construction for each admissible layout."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4cb3a06ca349076822ac7c7987254f9cc6978d92/research/submissions/t5-ragged-frs-packing-singleton.json",
+      "relationship": "Derives weighted packing and sharp lists using distinct powers through the degree limit. Those powers repeat in the short cycles considered here when k > s+t."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4cb3a06ca349076822ac7c7987254f9cc6978d92/research/submissions/t5-frs-sliding-parity-windows-curve-mca.json",
+      "relationship": "Also counts incidences with sets of a+1 blocks. Its local bound counts exceptional curve seeds using sliding parity checks for a generator. Here a common polynomial limits distinct codewords at one fixed centre."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4cb3a06ca349076822ac7c7987254f9cc6978d92/research/submissions/rs-fiber-union-lists.json",
+      "relationship": "The full-fiber construction gives g_S = phi^m - prod_{z in S} (phi - z). With phi = X^(s+t) and m = b, this is the inner polynomial in our lower bound. We add a shared-core multiplier that vanishes on a-b fixed blocks and evaluate on partial fibers. Comparing normalized differences gives our hidden-root upper bound. Together the bounds show that L = C(n,a) if and only if r > (a-1)t."
+    }
+  ],
+  "research_direction": "T5.2: Beyond-Johnson bounds for folded Reed-Solomon lists when each block shows only part of a rotation cycle",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the root count by comparing different omissions at one centre and the lower list by cancelling leading terms on a shared core. The formal proof interpolates the scaled differences directly. Searched pq-theory submission paths and text through research commit 4cb3a06ca349076822ac7c7987254f9cc6978d92, reviewed related folded and interleaved list claims and checked open research titles. Checked ArkLib coding theory at 08dd9464aa25b80202f3877103676d59f24aa013 for folding, distance, Johnson and capacity results and used the polynomial and counting APIs of Mathlib at fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The search was not an exhaustive review of the external literature. No priority claim is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frs-partial-orbit-list-saturation-threshold.json",
+    "reproduce": "Run pnp check research/submissions/t5-frs-partial-orbit-list-saturation-threshold.json --lean with the pinned pq-theory image. The selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the partial orbit argument and the matching core construction, formalized the theorem in Lean and checked the bounds with AI assistance."
+  },
+  "limitations": "The bounds concern worst-case point lists at agreement a, not a decoding algorithm or correlated agreement probabilities. They require the stated periodicity, admissibility and residual dimension condition. For n > a+1 below saturation they need not give a single value. The radius is not beyond Johnson for every choice of parameters."
+}
