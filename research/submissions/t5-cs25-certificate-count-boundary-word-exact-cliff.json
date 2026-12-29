@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CS25 certificate count of the ArkLib boundary word x^k is all-or-nothing with exact cliff at f = n-k, distance exactly n-k (formal)",
+  "claim": "Proves Contribution.result over pinned ArkLib@08dd9464 CodingTheory.EntropyInternal.cs25CertificateCount and rsBoundaryWord (import ArkLib.Data.CodingTheory.ProximityGap.CapacityBounds.Entropy.Counting), the CS25 entropy-counting certificate notion for Reed-Solomon proximity gaps: for a domain of n points, dimension k and error budget f, a set E is a certificate for the boundary word x^k (a codeword of degree below k agreeing with x^k outside E) iff n-k <= |E|. Hence the certificate count is exactly C(n,f) when f >= n-k and exactly 0 when f < n-k, the distance from x^k to ReedSolomon.code domain k is exactly n-k, and at the cliff f = n-k (k <= n) the count is C(n,k). No hypotheses on field, domain, k or f.",
+  "novelty": "Checked 2026-12-30: single-word GitHub search of pq-theory open, merged and closed PRs for cs25CertificateCount, rsBoundaryWord, rsAgreementSpace, certificateCount and boundaryWord each returns 0 hits. Upstream ArkLib proves only rsBoundaryWord_far (distance > f when k+f+2 <= n, off the exact cliff by the last two budgets) and private certificate-count positivity/sum identities; no exact spectrum or exact distance is stated. Nearest credited work is different substance: #3135 closePolynomialSet nonempty/uniqueness thresholds and #2887 sample-incidence list-bound sharpness, neither counts CS25 certificates nor computes this distance. The all-or-nothing law is sharp: below n-k no error set certifies, at and above it every error set does.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Entropy/Counting.lean",
+      "relationship": "Pinned source defining cs25CertificateCount, rsBoundaryWord and rsBoundaryWord_far, whose far bound this result sharpens to the exact distance and certificate cliff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3135",
+      "relationship": "Merged closePolynomialSet threshold frontier; different object (agreement list), no certificate count or boundary-word distance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2887",
+      "relationship": "Merged sample-incidence list-bound sharpness; different object, no CS25 certificates."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: exact CS25 entropy certificate counting at the boundary word and the sharp distance cliff",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Enumerated pinned ArkLib CodingTheory definitions in the T5 proximity-gap capacity-bounds modules on 2026-12-30; cs25CertificateCount and rsBoundaryWord had zero pq-theory claims and only a non-sharp upstream far bound, and the exact all-or-nothing spectrum follows from the roots of X^k-P versus Lagrange interpolation on the complement.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Entropy/Counting.lean",
+        "title": "Internal entropy counting for Reed-Solomon codes",
+        "authors": [
+          "Alexander Hicks",
+          "ArkLib Contributors"
+        ],
+        "relationship": "Supplies the pinned definitions and the non-sharp rsBoundaryWord_far bound sharpened here.",
+        "priority_evidence": "rsBoundaryWord_far (hslack : k + f + 2 <= Fintype.card ι) : Code.distFromCode (rsBoundaryWord domain k) (ReedSolomon.code domain k) > f"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cs25-certificate-count-boundary-word-exact-cliff.json",
+    "reproduce": "Run pnp check on this submission (Policy v7, Lean 4.36.0, ArkLib@08dd9464). Locally, lean --trust=0 exits 0 on the artifact proof assembled after verbatim pinned stubs of cs25CertificateCount, rsBoundaryWord, ReedSolomon.code/evalOnPoints and Code.distFromCode; fixed triviality tactics rfl, simp, decide, omega, constructor+simp and aesop all fail on the root statement (0/6)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted pinned-definition enumeration, novelty screening, proof and local verification."
+  },
+  "limitations": "Exact spectrum is for the boundary word x^k only; certificate counts for arbitrary received words and the CS25 second-moment bounds are not treated."
+}
