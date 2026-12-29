@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact ABF26 toy-problem winning-set density = max(1/|F|, max over hyperplane subcodes of ε_ca); an F₃ code where it is 1 > 2/3 ≥ ε_mca (formal)",
+  "claim": "Proves `result` over ArkLib `ToyProblem.winningSetDensity`, `ProximityGap.epsCa`, `ProximityGap.epsMca` and `Code.minRelHammingDistCode` (pin ArkLib@08dd9464). The root is the conjunction of:\n(1) for every finite index type `ι`, finite field `F` (any `SampleableType F`), `F`-module alphabet `A`, every linear encoder `enc : (Fin k → F) →ₗ[F] (ι → A)` (injective or not, any `k`, including `k = 0`) and every radius `δ : ℝ≥0` (no `δ < 1` or `δ < δ_min` guard; `ι` may be empty): `winningSetDensity enc δ = max (1/|F|) (⨆ v, epsCa (enc '' {m | m ⬝ᵥ v = 0}) δ δ)` in `ℝ≥0∞`. `v = 0` gives `ε_ca(range enc)`; `v ≠ 0` gives the codimension-≤1 subcodes cut out by the constraint;\n(2) over `𝔽₃` there are `enc : 𝔽₃³ →ₗ 𝔽₃⁵` and `δ` with `0 < δ < δ_min(range enc)`, `ε_mca(range enc, δ) ≤ 2/3` and `winningSetDensity enc δ = 1` (for every `SampleableType (ZMod 3)`). By ArkLib's `epsPg_le_epsCa_le_epsMca`, also `ε_ca(range enc, δ, δ) ≤ 2/3`. To keep the canonical statement under the 32,768-byte limit, the root states (2) as `∀ (p n m : ℕ) [Fact p.Prime], p = 3 → n = 3 → m = 5 → ∀ [SampleableType (ZMod p)], ∃ enc : (Fin n → ZMod p) →ₗ[ZMod p] (Fin m → ZMod p), …`, which is the 𝔽₃ statement after substitution; the source also proves `0 < ε_ca(range enc, δ, δ)` (`epsCa_C_pos`), which is not part of the root. The witness is `enc m = (m₀, m₀, m₁, m₂, m₁+m₂)` (a repetition code beside the [3,2,2] parity code, d = 2) at `δ = 1/5`; the hyperplane subcode `v = (1,2,1)` has distance 3 and `ε_ca = 1`.\nProof of (1): if the claimed values are realizable (`⟨a_i, v⟩ = μ_i`), shifting `f_i ↦ f_i − enc a_i` turns 'γ wins' into 'f₁' + γ f₂' is δ-close to `enc '' ker⟨·,v⟩`' and 'violating' into 'the pair is not jointly δ-close to that subcode', so the instance is an `ε_ca` instance of the subcode. Otherwise two winning challenges would make the constraint solvable, so at most one challenge wins. The value `1/|F|` is attained at `v = 0, μ = (0,1), f = 0`. Proof of (2): one error fixes one block, so a word is 1/5-close to C iff a block syndrome vanishes; over F₃ two non-zero affine syndrome lines cannot cover all three challenges, giving ε_ca and ε_mca ≤ 2/3. The pair ((0,0,2,0,0),(0,0,1,2,0)) has all three line points within one error of the subcode but is not jointly close (finite check by `decide`). Axiom-clean (propext, Classical.choice, Quot.sound); no sorry, native_decide or bv_decide.",
+  "novelty": "ArkLib defines `winningSetDensity` as 'the exact combinatorial supremum from ABF26 Definition 6.11' but proves only bounds on it: `epsCa_le_winningSetDensity` (Lemma 6.13, v = 0 only, δ < 1), `listDecoding_le_winningSetDensity` (Lemma 6.12) and `winningSetDensity_le_certifiedGammaError` (ε_mca + Λ/|F|, δ < δ_min, injective encoder). Its audit marks Definition 6.11 'partial' and Remark 6.14 ('the attack only reaches ε_ca, not ε_mca') as intentionally unresolved. This record computes the supremum exactly for every encoder and radius. The best combination-round attack is the CA attack of Lemma 6.13 applied to the worst subcode `enc '' ker⟨·,v⟩`, floored at 1/|F|. The upper bound in terms of hyperplane-subcode CA, the v ≠ 0 lower bounds, the floor and the removal of the δ < 1 and injectivity guards are all new. Part (2) shows the subcodes matter at a non-degenerate radius. The code is not covering (ε_ca(C) > 0) and δ < δ_min, which is ArkLib's own upper-bound regime. There the true density 1 exceeds both ε_ca(C) and ε_mca(C), so the list term of the ε_mca + Λ/|F| bound is necessary. Brute force (F₃, F₅, n ≤ 6) finds this family as the only separation shape at δ = 1/n among small non-degenerate codes (over F₅: density 3/5 vs ε_ca = ε_mca = 2/5); RS codes over F₅ (n ≤ 5) and F₇ (n ≤ 6) show no separation at non-covering radii. Different from credited #2519 and #3254, which compare ArkLib's constrained-code MCA bound `ε_mca(C_v)` (the appended-coordinate code) with the split bound; neither computes `winningSetDensity`.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/SoundnessBounds.lean",
+      "relationship": "Defines ViolatingInstance, winningSetRatio and winningSetDensity, and proves only the lower bounds epsCa_le_winningSetDensity (v = 0, δ < 1) and listDecoding_le_winningSetDensity, and the upper bound winningSetDensity_le_certifiedGammaError. This record gives the exact value."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/Definitions.lean",
+      "relationship": "RelaxedRelationFor and winningSetFor, used verbatim through winningSetDensity."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "epsCa / caError, epsMca and epsCa_eq, used verbatim in the root statement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/docs/kb/audits/open-problems-list-decoding-and-correlated-agreement.md",
+      "relationship": "Rows for Definition 6.11 ('partial'; 'exactly' not claimed) and Remark 6.14 (no CA-to-MCA strengthening asserted)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/ConstrainedCode.lean",
+      "relationship": "Bounds the toy γ-event by ε_mca of the appended-coordinate constrained code; a different object from the hyperplane subcodes used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2519",
+      "relationship": "Credited: constrained-code MCA bound can exceed the split bound (parity code). It concerns ε_mca(C_v), not winningSetDensity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3254",
+      "relationship": "Credited: constrained-code MCA is dominated by the split bound when budgets match. It concerns ε_mca(C_v), not winningSetDensity."
+    },
+    {
+      "reference": "Arnon, Boneh, Fenzi, Open Problems in List Decoding and Correlated Agreement (ABF26), Definition 6.11, Lemma 6.12, Lemma 6.13, Remark 6.14",
+      "relationship": "Def 6.11 defines the winning set and density; L6.12 and L6.13 are the list and CA attacks; Remark 6.14 asks whether attacks reach ε_mca. Here: the exact density, and a code where it exceeds ε_mca."
+    }
+  ],
+  "research_direction": "Summit T5: ABF26 §6 toy problem, exact combination-round soundness",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/SoundnessBounds.lean",
+        "title": "ArkLib ToyProblem SoundnessBounds (winningSetDensity, Lemmas 6.12/6.13, certifiedGammaError)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines the pinned winningSetDensity supremum of ABF26 Definition 6.11 and proves only one-sided bounds on it; this record computes its exact value and separates it from the code's own CA and MCA errors.",
+        "priority_evidence": "Pinned at ArkLib 08dd9464; its docstring states that the matching identification is not asserted there."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/docs/kb/audits/open-problems-list-decoding-and-correlated-agreement.md",
+        "title": "ArkLib audit of ABF26 Open Problems in List Decoding and Correlated Agreement",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Records the 'exactly' of ABF26 Definition 6.11 and Remark 6.14 (attacks reaching only the CA error) as not formally settled; this record settles the combinatorial value and answers Remark 6.14 with a strict separation.",
+        "priority_evidence": "Pinned audit file at ArkLib 08dd9464, read 2026-12-28."
+      }
+    ],
+    "discovery_basis": "Found by reading the pinned ArkLib toy-problem files and audit, then a shift reduction checked by brute force against the literal pinned definitions on 22 small cases and an exhaustive ternary search for separations. Searched pq-theory evidence and open PRs for winningSetDensity, winning-set density and Definition 6.11 on 2026-12-28 and found no overlap; the ABF26 PDF itself was not reachable from our environment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-toy-winning-set-density-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-toy-winning-set-density-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the shift reduction identifying the winning-set supremum with correlated-agreement errors of hyperplane subcodes, checked it by brute force against the literal pinned definitions on 22 cases (including non-RS codes, non-injective encoders, k = 0 and delta >= 1), searched for and found the strict-separation code over F_3, and wrote and compiled the Lean proof."
+  },
+  "limitations": "Identifies the combinatorial supremum winningSetDensity, not the protocol-level game. The ABF26 Def 6.11 'exactly' also needs a lower coupling showing a protocol adversary achieves this acceptance probability, and that is not proved here. The protocol-level lower bound follows only through the existing interfaces. Part (2) is one concrete code over F₃ (n = 5, δ = 1/5), not RS. Brute force found no separation for RS codes at non-covering radii in the sizes searched (F₅ n ≤ 5, F₇ n ≤ 6). The F₅ instance of the same family (density 3/5 > ε_mca = 2/5) is brute force only, not formalized. The CA error used is ArkLib's equal-radius epsCa C δ δ."
+}
