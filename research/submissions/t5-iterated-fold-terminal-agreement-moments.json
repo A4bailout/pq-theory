@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp Reed-Solomon terminal agreement moments after iterated binary folding with biased challenges",
+  "claim": "Let F and S be finite types with F a field with decidable equality. Let w be a SmoothCosetFftDomain n F, and let k, d, b be natural numbers satisfying FoldingContext k d n (so 1 <= k <= d <= n) and 2 * b <= N - K + 1, where N = 2 ^ (n - k) and K = 2 ^ (d - k). Let C be ReedSolomon.code (with w coerced to an embedding Fin (2 ^ n) -> F) (2 ^ d) and let C' be ReedSolomon.code (with w.subdomain k coerced to an embedding Fin N -> F) (2 ^ (d - k)). For any per-round challenge samplers s_map : Fin k -> S -> F, write m = Fintype.card S and L = prod_{j : Fin k} (m - Probability.maxEventCount (fun a u => decide (s_map j u = a))). For any input word f : Fin (2 ^ n) -> F and natural number t, define A f t = sum_{s : Fin k -> S} (N - (Code.distFromCode (ProximityGap.iteratedFoldWord w f k (fun j => s_map j (s j))) C').toNat) ^ t, and define U t = (m ^ k - L) * N ^ t + L * (N - b) ^ t. Then (1) for every f with BlockRelDistance.blockDistanceFromCode k w f C = b and every t : Nat, A f t <= U t, and (2) there exists f with BlockRelDistance.blockDistanceFromCode k w f C = b such that A f t = U t simultaneously for every t : Nat.",
+  "novelty": "Existing ArkLib results bound list-image reflection of iteratedFoldWord using supplied mutual correlated agreement (MCA) errors and strict rate cutoffs, rather than computing exact worst-case agreement moments to the terminal Reed-Solomon code. Here no MCA estimate, safe-trace hypothesis, or sampling regularity condition is assumed, and equality 2 * b = N - K + 1 is included. The upper bound chooses a nearest input codeword u, applies iterated block contraction with a remaining-block parameter to identify the exact terminal Hamming distance (including ties) via minDist_of_le, and shows each dirty block survives folding for at least L seed tuples because each round yields an affine polynomial nonzero at the current domain point by foldWord_k_1_eval_domain. Expanding agreement powers as t-tuples of terminal queries and swapping sums charges at most m^k - L to every tuple hitting a dirty block and at most m^k to each of the (N - b)^t clean tuples, without requiring independence across blocks. Attainment uses one explicit word f(x) = 1_B(x^(2^k)) * prod_{j < k} (x^(2^j) - a_j) for modal outputs a_j of s_map j and a b-element terminal subset B. Inducting on k with an outer function H shows folding evaluates to 1_B(y) * prod_j (alpha_j - a_j), proving exact input distance b via alpha_j = a_j + 1 and exact agreement moment U t for every t simultaneously. When m > 0 with independent uniform seed draws, dividing by m^k * N^t gives the sharp maximum probability of t independent uniform terminal queries with replacement, namely 1 - (1 - 1/q)^k + (1 - 1/q)^k * (1 - b/N)^t for uniform field challenges (q = |F|). Related rs-fold-occupancy-exact-survival counts close pairs for one word rather than bounding all nearest-code agreement moments at fixed block distance b.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Folding/ListDecodability.lean#L59-L679",
+      "relationship": "Provides folding_contracts_block_distance and iterated_folding_reflects_balls. The latter bounds list-reflection failure using supplied MCA errors and strict cutoffs, while this theorem computes the exact worst-case terminal agreement moments without MCA assumptions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Folding.lean#L225-L363",
+      "relationship": "Defines iteratedFoldWord, iteratedFoldWord_succ', foldWord_k_1, and foldWord_k_1_eval_domain, which the artifact combines with inductive arguments for linearity, surviving-discrepancy evaluations, and extremal product-word evaluation."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/BlockRelDistance.lean#L46-L112",
+      "relationship": "Defines disagreementSet, blockDistance, and blockDistanceFromCode used to state the exact input distance hypothesis and track dirty terminal blocks."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean#L450-L475",
+      "relationship": "Provides minDist_of_le for the terminal Reed-Solomon code, combined in the artifact with contraction arguments to identify the folded distance to the nearest terminal codeword throughout 2 * b <= N - K + 1 including ties."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Probability/MaxEventProbability.lean#L47-L60",
+      "relationship": "Defines maxEventCount and card_filter_le_maxEventCount, capturing the largest single-point fiber size of each independent round sampler."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1823871096780d91b26d3c00f7a510c67bdaf38d/research/submissions/t5-whir-folding-list-reflection-frs-mca-unconditional.json",
+      "relationship": "Relates smooth-domain block distance to folded Reed-Solomon distance and compares scalar versus block MCA list-reflection errors, whereas this result characterizes exact terminal agreement moments over biased samplers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1823871096780d91b26d3c00f7a510c67bdaf38d/research/submissions/t5-fri-foldtrace-query-soundness-exact-frontier.json",
+      "relationship": "Studies exact coset-fibre quantization and query soundness for a fixed FoldTrace step. This theorem minimizes over the terminal RS code across all k binary folds and all nonnegative integer powers t simultaneously."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1823871096780d91b26d3c00f7a510c67bdaf38d/research/submissions/t5-cwyz26-shared-folding-survival.json",
+      "relationship": "Computes exact multi-round error for CWYZ26 shared triples (theta, alpha, beta) in ReedSolomon.foldingMcaError at high agreement. Here the object is ProximityGap.iteratedFoldWord with independent biased per-round field samplers."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and exact terminal agreement bounds under iterated binary folding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Analysing how a single input block discrepancy survives iterated binary folding over a smooth coset domain showed that each round eliminates at most the largest fiber of that round sampler, yielding a sharp bound that is simultaneously attained across every power t by one product word. Comparisons are against the cited pinned ArkLib files and merged pq-theory T5 records, not an exhaustive priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-iterated-fold-terminal-agreement-moments.json",
+    "reproduce": "Check IterFoldMoments.result in the formal bundle using Lean 4.36.0, ArkLib 08dd9464aa25b80202f3877103676d59f24aa013, and ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the sharp moment bound, survival induction, and simultaneous extremal word construction, and formalized the proof in Lean with AI assistance."
+  },
+  "limitations": "Applies to smooth coset domains of size 2^n with 1 <= k <= d <= n over finite fields and finite seed spaces under the half-minimum-distance bound 2 * b <= N - K + 1 (equality allowed, where unique decoding need not hold). The counting theorem holds for m = 0 (both sides vanish since k >= 1), whereas dividing by m^k * N^t for the probability interpretation requires m > 0 with independent uniform seed draws across the k rounds and independent uniform terminal queries with replacement against a terminal codeword chosen after the folds. Correlated challenges, radii beyond half minimum distance, and interactive verifier soundness (such as Fiat-Shamir grinding) are not covered."
+}
