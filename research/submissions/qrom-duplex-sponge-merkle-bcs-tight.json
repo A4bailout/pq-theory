@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM Unified Shared-Sponge Duplex Fiat-Shamir & Multi-Block Sponge-Merkle BCS Soundness and Ethereum Bounds",
+  "claim": "Proves a unified Parallel-QROM (`qromBatchSpec`) soundness theorem for stateful `k`-round duplex-sponge Fiat-Shamir combined with multi-block Sponge-Merkle vector commitments over a single shared sponge compression function `H : (Rate x Cap) -> (Rate x Cap)` on pinned `VCVio@27feb655` (`QromDuplexSpongeMerkleBcs.result`, `0` self-defs in statement, `baselineOnlyStatement: true`, `dependencies: []`). Given finite additive abelian groups `Rate, Cap`, finite `Out, Rest`, equivalence `outEq : Rate equiv Out x Rest`, three pairwise capacity-distinct initialization vectors `ivFS, ivLeaf, ivNode : Rate x Cap` (`ivFS.2 != ivLeaf.2`, `ivFS.2 != ivNode.2`, `ivLeaf.2 != ivNode.2`), an injective flatMap-prefix-free nonempty transcript block encoder `fsBlk : Out x Aux -> List Rate` of per-round length `<= Lfs`, an injective nonempty constant-length Merkle node encoder `nodeBlk : Out x Out -> List Rate` of length `Lnode`, and any `k`-round interactive predicate `St` with round-by-round escape count `<= B` (`hSt_pref`, `hSt_zero`, `hSt_rbr`), let `Mfs := k * Lfs`, `Mb := 2 * (Lleaf + h * Lnode)`, `rbrBd q := ((q + Mfs) * sqrt(8 * ((2 * (q + Mfs) + 2) / |Cap| + B / |Out|)) + sqrt(2 * Mfs / |Rate x Cap|))^2`, and `bindBd q := ((q + Mb) * (sqrt(8 * (q + Mb + 2) / |Cap|) + sqrt(8 * (q + Mb) / |Out|)) + sqrt(2 * Mb / |Rate x Cap|))^2`. Then: (1) Deterministic 3-IV Cross-Domain Graph-Injectivity: for every database `D` avoiding the three IV capacities, capacity collisions, and `Out`-rate collisions (`goodDB D`), any two nonempty recorded sponge transcripts from `{ivFS, ivLeaf, ivNode}` producing the same `Out`-block have identical IV, block list, and final state; (2) Parallel-QROM (`qromBatchSpec`) Unified Shared-Sponge BCS IOP Soundness: for every `Q`-point batch quantum program `prog` (`prog.IsPointBound Q`) over any `LocalSig`, interpretation `I`, and initial substate `rho`, (a) duplex-sponge RBR soundness holds with probability `<= rbrBd Q * tr rho`, (b) at `Q = 0` the exact zero-query classical bound `(Mfs^2 / (2 * |Cap|) + k * B / |Out|) * tr rho` holds, (c) multi-block Sponge-Merkle position-binding holds with probability `<= bindBd Q * tr rho`, and (d) simultaneous shared-sponge BCS soundness (`rbrEv or bindEv`) holds with probability `<= (rbrBd Q + bindBd Q) * tr rho` using the same unkeyed compression function; (3) Concrete Ethereum `2^-128` Security Margins: for `sec <= 128`, `B <= 1`, `Mfs <= 2^10`, Keccak-f[1600] (`|Rate| >= 2^1088, |Cap| >= 2^512, |Out| >= 2^256`) achieves `rbrBd Q <= 2^-sec` up to `Q <= 2^60` parallel queries, and unified shared-sponge BCS for Keccak-f[1600] / Poseidon2 / leanPCS (`|Rate|, |Cap|, |Out| >= 2^256`, `Mb <= 2^10`) achieves `rbrBd Q + bindBd Q <= 2^-sec` up to `Q <= 2^38` parallel queries.",
+  "novelty": "Closes the unified shared-sponge Parallel-QROM BCS soundness gap across Summit T1 by combining stateful multi-round duplex-sponge Fiat-Shamir RBR soundness and multi-block Sponge-Merkle position-binding over a single shared sponge compression function `H : (Rate x Cap) -> (Rate x Cap)` with three capacity-separated IVs (`ivFS, ivLeaf, ivNode`). Prior Summit T1 formalizations treated these pieces separately or over monolithic hash functions: PR #4215 proved sequential QROM Merkle-committed RBR soundness for a single monolithic hash function (no sponge capacity/rate state or duplex transcript), PR #4257 proved Parallel-QROM collision/preimage bounds for standalone multi-block sponges (no stateful `k`-round duplex FS or Merkle BCS coupling), PR #4533 proved ArkLib WHIR BCS soundness over abstract monolithic Merkle/FS random oracles, and PR #4561 proved duplex-sponge state-restoration soundness without Merkle vector commitments or cross-domain sponge binding. Specifically, this PR contributes: (i) a self-contained standard-basis rank-1 `cellCompress` compressed-oracle engine (`8 * I` commutator bound without finite-group Pontryagin duality) with purified multi-block classical replay (`replaySpongeQ`, `replaySmQ`, `replayConcatQ`) and `2 * M_rep / |Rate x Cap|` decompression-leak analysis; (ii) 3-IV cross-domain sponge graph-injectivity (`sponge_cross_domain_injective`), multi-block Sponge-Merkle position-binding (`sm_unique_of_good`), and backward-walk/backward-stitch duplex RBR database instability (`instability_rbrBadB_le <= (2t + 2)/|Cap| + B/|Out|`); (iii) exact zero-query fresh-step counting (`classical_zero_query_rbr_le <= (k*Lfs)^2/(2|Cap|) + k*B/|Out|`) lifted to Parallel-QROM (`Q = 0`); and (iv) combined Parallel-QROM shared-sponge BCS IOP soundness (`rbr or bind`) plus zero-approximation symbolic `2^-128` bounds for Keccak-f[1600] (`Q <= 2^60`) and Poseidon2/leanPCS (`Q <= 2^38`).",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #4215 (`qrom-merkle-rbr-state-restoration-tight`)",
+      "relationship": "Proved sequential QROM RBR state-restoration soundness and Merkle binding for a monolithic random oracle without sponge capacity/rate state or duplex chaining. This PR proves unified Parallel-QROM soundness when both stateful multi-round duplex Fiat-Shamir and multi-block Sponge-Merkle commitments share a single unkeyed sponge compression function via three capacity-separated IVs."
+    },
+    {
+      "reference": "pq-theory PR #4257 (`parallel-qrom-sponge-security-tight`)",
+      "relationship": "Proved Parallel-QROM multi-block sponge collision and preimage bounds for standalone sponge hashing without stateful `k`-round duplex Fiat-Shamir RBR soundness or Merkle BCS binding. This PR extends the Parallel-QROM sponge framework to 3-IV cross-domain graph-injectivity, stateful duplex RBR soundness with backward-stitch instability, multi-block Sponge-Merkle position-binding, and unified BCS soundness."
+    },
+    {
+      "reference": "pq-theory PR #4561 (`qrom-duplex-state-restoration-group-shape-tight`) & PR #4533 (`parallel-qrom-whir-bcs-soundness-tight`)",
+      "relationship": "PR #4561 proved Q2 duplex-sponge state-restoration soundness under `GroupShapeDetermined` without Merkle vector commitments or cross-domain IV separation, while PR #4533 proved Parallel-QROM WHIR BCS soundness over abstract monolithic Merkle/FS oracles. This PR unifies stateful duplex-sponge Fiat-Shamir and multi-block Sponge-Merkle position-binding over a single shared sponge compression function with concrete Keccak-f[1600] and Poseidon2/leanPCS bounds."
+    },
+    {
+      "reference": "A. Chiesa, M. Di, C. Hu, Z. Zheng (ePrint 2025/2166) & J. Don, S. Fehr, C. Majenz, C. Schaffner (CRYPTO 2022)",
+      "relationship": "CDHZ25 and DFMS22 developed the compressed-oracle instability and online-extraction techniques for BCS/Fiat-Shamir soundness in the QROM. This PR formalizes the unified shared-sponge Parallel-QROM BCS theorem in Lean 4 on pinned `VCVio@27feb655` with a sharper `8 * I` standard-basis rank-1 commutator constant and explicit `2^-128` Ethereum parameter instantiations."
+    }
+  ],
+  "research_direction": "Summit T1: Parallel-QROM unified shared-sponge duplex Fiat-Shamir and multi-block Sponge-Merkle BCS soundness with concrete Ethereum bounds",
+  "limitations": "Bounds hold in the Parallel-QROM (`qromBatchSpec`) over a uniform random compression function `H : (Rate x Cap) -> (Rate x Cap)` rather than an ideal permutation (QRPM) or concrete permutation such as Keccak-f[1600] or Poseidon2. The standard-basis rank-1 `cellCompress` commutator bound uses constant `8` (compared to `6` in phase-basis bounds) to stay within Policy v7's 6M-node export budget without importing finite-group Pontryagin duality. Merkle binding is stated as position-binding (equal left/right path-direction bitvectors `p1.map Prod.fst = p2.map Prod.fst`), as distinct leaf positions in a tree can open legitimately to the same root.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Alessandro Chiesa",
+          "Zijing Di",
+          "Ziyi Hu",
+          "Zhiyong Zheng"
+        ],
+        "relationship": "Introduces the compressed-oracle instability framework for post-quantum BCS and Fiat-Shamir soundness. This PR adapts and formalizes the framework for a single shared multi-block sponge compression function serving both stateful `k`-round duplex Fiat-Shamir and multi-block Sponge-Merkle commitments in Parallel-QROM on pinned `VCVio@27feb655`.",
+        "priority_evidence": "Published ePrint paper preceding this Lean 4 formalization."
+      }
+    ],
+    "discovery_basis": "Checked all merged and open pq-theory PRs (including PRs #4215, #4257, #4533, #4561) and confirmed no existing submission proves unified Parallel-QROM soundness for both stateful duplex-sponge Fiat-Shamir and multi-block Sponge-Merkle position-binding over a single shared sponge compression function with 3-IV cross-domain graph-injectivity, exact zero-query bound, and concrete Ethereum `2^-128` Keccak-f[1600]/Poseidon2/leanPCS bounds. Built the complete standalone Policy v7 formalization in Lean 4.36.0 across four modular stages (`S0_CompressedEngine`, `S1_SpongeMerkleDuplex`, `S2_BcsTheoremsAndConcrete`, `S3_Main`)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-duplex-sponge-merkle-bcs-tight.json",
+    "reproduce": "Run `pnp check research/submissions/qrom-duplex-sponge-merkle-bcs-tight.json` under Policy v7. Local verification passed completely: standalone `lean --trust=0 -DwarningAsError=true` (8.3s), `source` = 229,030 B (<= 250,000 B), `bundle` = 233,808 B (<= 262,144 B), `bundle_hash` = `cdc630ff61be7e2c985d968d0374da1a5c948f844ae75841bf6d3f1ad1a722b3`, `statement_hash` = `2405cd06bed10cb65819ab0c69aea01d2969c032fcb8bea21d1e915ca06859af`, `formal_statement` = 29,510 B (<= 32,768 B, 0 self-defs, baseline-only), `ndjson` = 263.15 MB / 5,140,818 lines (< 6,000,000 interned nodes, baseline 247.25 MB), axioms = `[Classical.choice, Quot.sound, propext]`, `IntakeProbe` (21.2s, 598 B: `Init`: 66, `Mathlib`: 42, `QuantumFoundations`: 6, `VCVio`: 9, `truncated: false`, `fallen: 0`), and all 6/6 kernels PASS (`leanchecker` 43.7s, `leanchecker-paranoid` 52.3s, `lean4lean` 52.5s, `nanoda_bin` 13.3s, `con-leche` 34.3s, `con-ron` 44.0s; total 240.1s)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the standard-basis rank-1 compressed-oracle replay engine, 3-IV cross-domain sponge graph-injectivity, backward-stitch duplex RBR instability, multi-block Sponge-Merkle position-binding, unified Parallel-QROM shared-sponge BCS soundness theorem, concrete Ethereum parameter bounds, artifact bundle, and submission record were developed by an AI coding agent for the signing wallet."
+  }
+}
