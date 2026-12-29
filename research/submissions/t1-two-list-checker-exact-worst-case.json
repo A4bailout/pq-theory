@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact worst case of the VCVio two-log checker sandwich for equal logs: sup over contractions of ‖FUF − PUP‖ is sin t·(1 + cos t), cos t = (1 − 1/N)^d",
+  "claim": "Selected theorem TwoListExact.result (Lean 4.36.0, pinned VCVio@27feb655, Mathlib; no dependency; axioms propext, Classical.choice, Quot.sound; no sorry). The statement names pinned declarations only (filledCheck, partialCheck, loggedCells, QueryLog.Consistent, the L2 operator norm). Summit T1, the checker of VCVio Proof/CheckerDistance.lean. Write F = filledCheck L, P = partialCheck L, N = |Y|, d = |loggedCells L| and α = (1 − 1/N)^d = cos t.\n(A) For every consistent log L over Fin k × X with Y finite and nonempty, the set of values ‖F·U·F − P·U·P‖ over all matrices U with ‖U‖ ≤ 1 has greatest element √(1 − α²)·(1 + α) = sin t·(1 + cos t) (IsGreatest): every contraction stays below it and one contraction attains it.\n(B) For every c < 2 there is M such that for every log of length one and every alphabet with M ≤ |Y| some contraction U gives ‖FUF − PUP‖ > c·√((|L| + |L|)/|Y|). So the constant 2 of the pinned two_list_distance cannot be lowered with both logs nonempty (L₀ = L₁ = L).\nProof of the upper bound (new). The pinned triple products give PFP = α²P and FPF = α²F. Symmetrize: 2(FUF − PUP) = (F − P)U(F + P) + (F + P)U(F − P), so ‖FUF − PUP‖ ≤ ‖F − P‖·‖F + P‖. Here (F − P)³ = (1 − α²)(F − P) and the C*-identity give ‖F − P‖ ≤ √(1 − α²). With B = F + P and G = FP + PF one has B² = B + G and G² = α²B², so ‖G‖ = α‖B‖ and ‖B‖ ≤ 1 + α.\nWitness. U = (F − P)/√(1 − α²) is a contraction and gives FUF − PUP = √(1 − α²)(F + P). Also ‖F + P‖ ≥ 1 + α, because for α > 0 the matrix αP + FP is nonzero and (F + P)(αP + FP) = (1 + α)(αP + FP) (P ≠ 0 for consistent L); for α = 0 one has FP = 0 and F + P is a nonzero projection. When α = 1 (d = 0) both sides are 0. (B) follows from (A) at d = 1 by an elementary limit: the value is √(2/N − 1/N²)·(2 − 1/N).\nArithmetic consequence (not in the Lean statement): for d ≥ 1 the exact value is strictly below the budget 2√(1 − α²) that the credited two-log distinct-cell record gives for L₀ = L₁ = L, so that budget is not attained there. Statement 27,694 bytes, hash 7bc90899.",
+  "novelty": "The pinned two_list_distance bounds ‖F₁UF₀ − P₁UP₀‖ by 2√((|L₀| + |L₁|)/N) for every contraction, and the credited #2256 sharpens it to the distinct-cell budget √(1 − α₀²) + √(1 − α₁²), attained when L₁ is empty. Its limitations say that it does not claim tightness away from that empty-log case. No record gives the exact worst case when both logs are nonempty. This record gives it for L₀ = L₁ = L consistent, for every number of cells: the supremum over all contractions is sin t·(1 + cos t), and it is attained.\nWhy this is not a corollary of the projector distance: the triangle inequality FUF − PUP = FU(F − P) + (F − P)UP only gives 2 sin t, which is not attained for d ≥ 1. The exact value needs the symmetrized split together with the norm identity ‖F + P‖ = 1 + cos t for two projections at a fixed angle, proved here from the pinned triple products by an algebraic argument (B² = B + G, G² = α²B²), and a witness built from F − P.\nPart (B) places the constant 2 of the pinned bound as asymptotically optimal with both logs nonempty, which the empty-log sharpness of #2256 does not show.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2256 (credited)",
+      "relationship": "Another wallet. The two-log distinct-cell budget √(1 − α₀²) + √(1 − α₁²) for every contraction, its relaxation 2√((cells₀ + cells₁)/N), and sharpness when L₁ is empty, U = 1. This record gives the exact value for L₀ = L₁ nonempty, where that budget is strictly larger than the supremum. No code of #2256 is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4374 (credited)",
+      "relationship": "Another wallet. A sharp constant 2 for the salted-Merkle offline challenger amplitude, with an explicit adversary. A different quantity (the offline checker bound of SaltedMerkle extractability, not the filled versus partial checker sandwich); the shape ‘a constant 2 is optimal’ is shared. No code of #4374 is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3128 (rejected)",
+      "relationship": "Another wallet. Constant 2 of the one-log consistency projector distance through a singleton log, rejected as a routine corollary of the exact one-log distance. This record is about the two-sided sandwich around an arbitrary contraction, whose exact value does not follow from the one-log distance (see the novelty)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+      "relationship": "Pinned upstream: filledCheck, partialCheck, filled_partial_distance_sq, two_list_distance, the triple products of checkProjector and compressedCheckProjector and their submatrix forms, all used as stated."
+    }
+  ],
+  "research_direction": "Summit T1: compressed-oracle extractable binding: exact constants of the VCVio checker distance bounds",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2256",
+        "title": "T1 extractable-binding checker two-log distinct-cell budget: exact root sum, Bernoulli cell budget, sharpness",
+        "authors": [
+          "another wallet (0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc)"
+        ],
+        "relationship": "Gave the two-log budget and left its tightness with both logs nonempty open (its limitations). This record answers that case for equal logs.",
+        "priority_evidence": "Credited pq-theory record (150 points), PR #2256."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio checker distance: filled versus partial checkers, exact one-log distance and raw-length two-log bound",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned definitions and lemmas used as stated.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the Summit T1 stack."
+      }
+    ],
+    "discovery_basis": "Started from a scan of pinned bounds with explicit constants and no record of attainment. A numerical search over random unitaries for N = 2, 3, 4 and one cell gave 1.29904, 1.24226 and 1.15751, equal to sin t·(1 + cos t); the symmetrized split and the eigenvector of F + P were then found on paper and formalized."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-two-list-checker-exact-worst-case.json",
+    "reproduce": "Run pnp check research/submissions/t1-two-list-checker-exact-worst-case.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, VCVio@27feb655). Selected theorem: TwoListExact.result. No dependency. The official verifier (pnp 6e34c177, policy 35337bf5) passed: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 27,694 bytes (hash 7bc90899). Artifact sha256 52605e4da326375d."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the checker projectors, their triple products, the one-log distance and the two-log bound (VCVio); the L2 operator norm and the C*-identity (Mathlib); the two-log distinct-cell budget (#2256). Ours: the exact supremum for equal consistent logs, the symmetrized upper bound for every contraction, the norm identity ‖F + P‖ = 1 + cos t from the triple products, the witness, the asymptotic optimality of the constant 2 with both logs nonempty, and their Lean development. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Only equal logs L₀ = L₁ = L are treated; the exact worst case for two different nonempty logs is left open (the budget of #2256 still bounds it). The log is consistent in (A); for an inconsistent log both projectors vanish upstream and the value is 0, which is not restated. Part (B) is a consequence of (A) and is stated for logs of length one. The arithmetic comparison with the budget of #2256 is in the claim, not in the Lean statement. The result is about the checker matrices around an arbitrary contraction; it does not prove a new extractable-binding or collision bound for any scheme, and the reduction from an adversary's unitaries to a single contraction is the upstream one."
+}
