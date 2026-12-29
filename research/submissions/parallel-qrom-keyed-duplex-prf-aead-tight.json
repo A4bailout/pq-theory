@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM Keyed-Duplex PRF Indistinguishability and Nonce-Respecting Duplex AEAD IND-CPA without Square-Root Loss",
+  "claim": "Proves a Parallel-QROM security theorem for the multi-key keyed duplex construction and a nonce-respecting keyed-duplex (SpongeWrap-style) AEAD over a uniformly random compression function `H : (Rate x Cap) -> (Rate x Cap)` on pinned `VCVio@27feb655` (`ParallelQromKeyedDuplexTight.result`, `0` self-defs in statement, `baselineOnlyStatement: true`, `dependencies: []`). Fix finite additive groups `Rate, Cap, Out` with `|Rate|, |Cap| > 0`, finite `Rest`, `outEq : Rate equiv Out x Rest`, `u` keys `K : Fin u -> Cap`, `L` duplex levels with per-level call budgets `B : Fin L -> Nat`, level sizes `N_0 = u`, `N_{m+1} = B m`, and `eB := sum_m ((c_m * d + 4) * Q * N_m + 2 * q_m * N_m + N_m (N_m - 1) / 2) / |Cap|` with `c_m = 8` if `q_m = 0` else `16` and `q_m = sum_{t > m} B t`. For every two-port `QuantumComp` program over any `LocalSig`, interpretation `I` and initial substate `rho` that makes depth `<= d` and total width `<= Q` parallel quantum queries to `H` plus adaptive classical duplex queries: (1) Keyed-duplex PRF: the output distribution of every event under the real keyed duplex (averaged over `H` and `K`) and under independent uniform per-level tables (averaged over `H` and the tables) differ by at most `eB * tr rho` in both directions; (2) closed form `eB <= ((16 d + 4) Q Ntot + 2 qc Ntot + Ntot (Ntot - 1)/2) / |Cap|` with `Ntot = sum_m N_m`, `qc = sum_t B t`; (3) AEAD correctness: decryption inverts nonce-based keyed-duplex encryption for every `H`, key index, nonce and message; (4) AEAD IND-CPA: for `L >= 2` and positive budgets, every nonce-respecting program's event probabilities under real encryption and under uniformly random ciphertext/tag outputs differ by at most `eB * tr rho`; (5) concrete margins: the closed form plus `2^-lO` is `<= 2^-129` for Keccak-f[1600] sizes (`|Cap| = 2^512`, `d <= 2^64`, `Q <= 2^128`, `Ntot, qc <= 2^40`, `lO = 256`) and for Poseidon2-sized states (`|Cap| = 2^256`, `d <= 2^40`, `Q <= 2^50`, `Ntot, qc <= 2^28`, `lO = 130`), and `(16 * 2^40 + 4) * 2^50 * 2^28 / 2^256 <= 2^-133`.",
+  "novelty": "Prior Summit T1 duplex results on this ledger are unkeyed: PR #4561 proved Parallel-QROM duplex-sponge state-restoration soundness for Fiat-Shamir, PR #4257 proved multi-block sponge collision/preimage bounds, and open PR #4616 combines duplex Fiat-Shamir with Sponge-Merkle binding. None treats secret-capacity keys, PRF security of the keyed duplex, or AEAD. This PR adds: (i) a level-by-level hybrid over the duplex call tree that replaces each level's capacity values by fresh uniform tables, with a stateful two-sided no-square-root reprogramming bound `(8 d + 4) Q p` per hybrid step (no O2H square-root loss), (ii) an exact counting argument for the probability that a level's freshly sampled capacities collide or hit an earlier query (`N (N - 1)/2 / |Cap|` and `2 q N / |Cap|` terms), (iii) a compilation of nonce-respecting keyed-duplex AEAD programs into keyed-duplex programs, giving IND-CPA with the same error term, and (iv) decryption correctness and concrete Keccak-f[1600] and Poseidon2-sized parameter instantiations. The theorem statement is fully unfolded to baseline `VCVio`/`QuantumFoundations` constants.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #4561 (Parallel-QROM duplex state restoration) and PR #4257 (multi-block sponge Parallel-QROM bounds)",
+      "relationship": "Closest prior results on this ledger. Both are unkeyed (public IV, no secret capacity). This PR proves keyed-duplex PRF and AEAD IND-CPA security with a different proof technique: a level-wise hybrid with stateful no-square-root reprogramming instead of compressed-oracle extraction."
+    },
+    {
+      "reference": "J. Daemen, B. Mennink, G. Van Assche, Full-State Keyed Duplex with Built-In Multi-User Support, ASIACRYPT 2017; G. Bertoni, J. Daemen, M. Peeters, G. Van Assche, Duplexing the Sponge, SAC 2011",
+      "relationship": "Classical multi-user keyed-duplex and SpongeWrap analyses with capacity-collision terms of the same shape. This PR gives a machine-checked quantum (Parallel-QROM) counterpart for a random compression function with explicit constants."
+    },
+    {
+      "reference": "J. Czajkowski, L. Groot Bruinderink, A. Hulsing, C. Schaffner, D. Unruh, Post-quantum security of the sponge construction, PQCrypto 2018",
+      "relationship": "Shows sponge-based PRF/indifferentiability-style results in the quantum setting with square-root losses. The present bounds are linear in `Q` and in the hybrid size, with no square-root loss, for the keyed duplex with secret capacity."
+    }
+  ],
+  "research_direction": "Summit T1: Parallel-QROM keyed-duplex PRF and nonce-respecting duplex AEAD security with linear (no square-root) bounds",
+  "limitations": "Bounds hold in the Parallel-QROM over a uniformly random compression function `H : (Rate x Cap) -> (Rate x Cap)`, not for an ideal permutation (QRPM) or a concrete permutation. Duplex queries are classical; only `H` is queried in superposition. AEAD security is IND-CPA for nonce-respecting programs (each key/nonce pair used once, message length at most `L - 2`); ciphertext integrity is not covered. The keyed MAC and KDF corollaries of the same hybrid were left out to fit the 250,000-byte source cap.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2017/498",
+        "title": "Full-State Keyed Duplex With Built-In Multi-User Support",
+        "authors": [
+          "Joan Daemen",
+          "Bart Mennink",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Classical keyed-duplex security analysis whose capacity-collision terms are matched here in the Parallel-QROM with explicit constants.",
+        "priority_evidence": "Published paper preceding this Lean 4 formalization."
+      }
+    ],
+    "discovery_basis": "Checked merged and open pq-theory PRs (including #4257, #4561, #4616 and earlier classical keyed-sponge frontier PRs #677, #1199, #1241, #1578, #2170) and found no Parallel-QROM keyed-duplex PRF or duplex AEAD IND-CPA theorem. Built the standalone Policy v7 formalization in Lean 4.36.0 in four modular stages (engine, duplex hybrid, AEAD and concrete bounds, main bridge)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-keyed-duplex-prf-aead-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-keyed-duplex-prf-aead-tight.json` under Policy v7. Local run: `lean --trust=0 -DwarningAsError=true` 53.7s, source 249,913 B, bundle 253,562 B, bundle_hash `c2b8274eee4d1228cfc5e07043e6f61b0ff6b99123a2ace80ec10b9b06b06e29`, statement_hash `cd702e767b77a8af34173761fc55a2ce1da2ac6772f59c45da01d3cd7dffdc53`, formal_statement 29,631 B (0 self-defs, baseline-only), 4,821,664 interned nodes, axioms `[Classical.choice, Quot.sound, propext]`, IntakeProbe 18.3s (truncated: false, fallen: 0), 6/6 kernels pass (237.9s)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the stateful no-square-root reprogramming engine, the level-wise keyed-duplex hybrid, the AEAD compilation and correctness proof, the concrete parameter bounds, the artifact bundle and this submission record were developed by an AI coding agent for the signing wallet."
+  }
+}
