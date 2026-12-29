@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "STIR degree correction: which challenge sets can all send one far word within Reed-Solomon radius t?",
+  "claim": "Let F be a field with decidable equality, let I be a finite type of size n, let phi : I -> F be injective, and let S be any finite subset of F. Take positive integers d, b and t with d + 2b + 2t <= n. Write RS(k) for ReedSolomon.code phi k, the evaluations of polynomials of degree strictly below k, and use absolute Hamming distance to the code. Set G(r,x) = sum_{j=0}^b (x*r)^j. StirDegCor.result proves the following equivalence. There exists one word f : I -> F at distance strictly greater than t from RS(d) such that, for every r in S, Combine.degCor phi (d+b) d r f is at distance at most t from RS(d+b) if and only if at least one of the following holds: (1) |S| <= b and r^(b+1) = s^(b+1) for all r,s in S. (2) There exists a set E of exactly t+1 indices in I such that for every r in S there is some i in E with G(r,phi(i)) = 0.",
+  "novelty": "The challenge may change both the decoding polynomial and its error positions. Earlier correction proofs already exploit tied shifts within individual supports, so a fixed-support union bound loses information across supports. Multiplier-system and common-factor normalizations assume one shared agreement set or a Bezout certificate, and unrestricted curves let coefficient words vary independently while requiring (d+b)+(b+2)t <= n at these parameters. Here any two decoders p_r and p_s overlap on at least n-2t points, forcing p_r G_s = p_s G_r as polynomials. If the common ratio is a polynomial and some seed is nonzero, it has degree below d. Any t+1 disagreements with f must then include a zero of each multiplier. Otherwise completing each geometric sum to X^(b+1) - (1/r)^(b+1) forces equal powers. The distinct inverse seeds divide out of this binomial, and exhausting its degree would make the ratio polynomial. Conversely the remaining factor gives a reciprocal word, using a linear factor at a domain root to leave at most one exceptional position. An indicator realizes the zero condition, and X^d handles S contained in {0}. As a consequence, each site covers at most b challenges by the polynomial root bound, so a uniform finite-field challenge succeeds on a far word with probability at most b(t+1)/|F|, compared with the generic one-input bn/|F| threshold. The criterion can be strictly sharper: for n=16, d=b=2 and t=5 on the subgroup of order 16, the maximum is one seed over F17 but twelve over F97. Cubing permutes the subgroup in both cases. F17 has no nontrivial cube roots of unity, while over F97 each of six sites contributes two distinct seeds with disjoint pairs across sites.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Stir/Combine.lean#L369-L383",
+      "relationship": "Defines Combine.degCor and lemma degreeCor_eq for its geometric multiplier. Combine.combine_theorem in lines 509 to 529 of the same file gives a sufficient probability threshold with multiplier b for one degree-d input and target d+b. Neither classifies prescribed challenge sets or proves realizability."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/BCIKS20/ErrorBound.lean#L36-L44",
+      "relationship": "The unique-decoding branch of ProximityGap.errorBound gives n/|F| at relative radius t/n here, since 2t <= n-(d+b). This supplies the generic comparison, not a premise of the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a04a50b7105b74cc5ce593e98065ef2d61a7e57f/research/submissions/stir-quotient-degree-correction.json",
+      "relationship": "Proves a fixed-support dichotomy for quotient words, sums the bound over a support family and attains it on one support with roots of unity. Here the radius allows a different support for every seed without a factor counting those supports."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a04a50b7105b74cc5ce593e98065ef2d61a7e57f/research/submissions/stir-adaptive-punctured-shift-quotient-soundness.json",
+      "relationship": "Treats adaptive punctured rounds and pays a binomial support count in the correction step. This result isolates a single geometric correction and determines which seeds can succeed together."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a04a50b7105b74cc5ce593e98065ef2d61a7e57f/research/submissions/rs-curve-exceptional-seed-sets.json",
+      "relationship": "Realizes every set of size at most b(t+1) as the exact close set for unrestricted degree-b curves under the curve length condition. The tied shifts here impose field and domain restrictions even for containment, not equality, of the seed set."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a04a50b7105b74cc5ce593e98065ef2d61a7e57f/research/submissions/rs-curve-upper-bound-every-field.json",
+      "relationship": "Bounds the number of close seeds for arbitrary coefficient words past the curve length condition. A count does not decide feasibility of a specified set under geometric degree correction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a04a50b7105b74cc5ce593e98065ef2d61a7e57f/research/submissions/rs-multiplier-system-exact-joint-list-mass.json",
+      "relationship": "Establishes an exact bijection and mass identity for arbitrary or triangular multiplier systems on one shared fixed agreement set of size at least k+d or above k. Here each challenge uses a different moving error set without a shared agreement set, and the theorem classifies feasible challenge sets with converse constructions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5b2ca0bbc5ec757844501ef7357fb4af162d43f5/reports/pr-105-a9d28cc4417f-d968fc4dba01.json",
+      "relationship": "Archived zero-point report normalizing a fixed common factor across one shared agreement set using a supplied Bezout certificate via repeated multiplier-system cross-multiplication. Here error supports move per seed without a shared set or Bezout input, common factors are derived only in the nonpolynomial branch, and both directions are proved."
+    }
+  ],
+  "research_direction": "Summit T5.3: small-field Reed-Solomon proximity thresholds for STIR degree correction with changing agreement sets",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the criterion from the pinned STIR multiplier by comparing two decoders on their overlap and factoring the resulting binomial at the inverse seeds. Checked the pinned ArkLib definitions and related pq-theory work on fixed supports, adaptive quotients, unrestricted curves and multiplier systems. This was not an exhaustive literature search. No credited proof or external implementation was used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-stir-degree-correction-moving-supports.json",
+    "reproduce": "Run pnp check research/submissions/t5-stir-degree-correction-moving-supports.json --lean with Lean 4.36.0 and the Policy v7 image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c targeting StirDegCor.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the challenge-set criterion and its converse constructions and formalized StirDegCor.result in Lean 4.36.0 with AI assistance."
+  },
+  "limitations": "The word may depend on S. Challenges outside S need not fail, and the two alternatives need not be disjoint. The proof assumes positive d, b and t and d + 2b + 2t <= n. It covers one degree correction, not arbitrary coefficient words, out-of-domain list collisions or full STIR soundness. The probability comparison and finite-field examples illustrate consequences of the criterion and are not separate formal claims."
+}
