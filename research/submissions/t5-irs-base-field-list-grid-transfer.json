@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: Interleaved Reed-Solomon list sizes over the base field via strict growth and width-independent prize grid",
+  "claim": "Let F be a finite field of size q = Fintype.card F, let x : iota -> F be an injective evaluation map, let k, m, e : Nat satisfy 0 < k, k <= Fintype.card iota, and 0 < m, and set r := Fintype.card iota - k. Let C := (ReedSolomon.code x k : Set (iota -> F)) be the scalar Reed-Solomon code, let I := Code.interleavedCodeSet (Fin m) C be its m-fold interleaved code, and let delta := (ProximityGap.gridPt e : Real) = (e : Real) / Fintype.card iota be the e-th relative Hamming error grid radius. Write L := (Code.Lambda C delta).toNat and M := (Code.Lambda I delta).toNat for the maximal point-list sizes. The verified theorem proves three statements simultaneously for all such parameters, including beyond the Johnson radius: (1) Strict growth dichotomy: either L = M, or L < M and q * (r + 1 - e) * (M - L + 1) < e * M in truncating natural-number arithmetic (nontrivial when e <= r, and trivially 0 < e * M when e > r). (2) Width-independent cap clipping: for every nonnegative integer B < q with (B + 1) * r <= 2 * q, min M (B + 1) = min L (B + 1). (3) Exact prize-grid equivalence: whenever r <= 2^128, (Code.Lambda I delta : ENNReal) <= (ProximityGap.prizeThreshold : ENNReal) * q if and only if (Code.Lambda C delta : ENNReal) <= (ProximityGap.prizeThreshold : ENNReal) * q.",
+  "novelty": "ArkLib at 08dd9464aa25b80202f3877103676d59f24aa013 supplies ReedSolomon.pack_comp_mem_code_map, ReedSolomon.Interleaved.agree_lt_of_mem_interleavedCodeSet, ReedSolomon.minDist_of_le, and Code.Lambda_le_of_injective_comp, plus the rational-function bound Lambda_interleaved_le_ratFunc changing the scalar alphabet from F to F(Z). For minimum distance D_min (r + 1 for scalar Reed-Solomon), t5-interleaved-list-ggr11-sharp-frontier preserves Code.Lambda = L both for 2 * e <= D_min and whenever D_min < 2 * e and 3 * e < 2 * D_min (halving quotient 2, giving M <= 1 + (L - 1) = L), while t5-irs-nested-row-separation-exact-profile gives single-row compression there and multi-row compression outside it. The new step proved here stays over base field F across all regimes (including 3 * e >= 2 * D_min) and establishes a strict growth inequality whenever L < M. Projecting a maximizing interleaved list T of size M at Y by every linear functional v : Fin m -> F keeps the image inside a scalar ball of size at most L. Whenever L < M, at least M - L + 1 elements of T lie in nonsingleton fibres of v, and Reed-Solomon separation charges at least r + 1 - e erased error columns to each colliding member. Summing erased-error incidences over all q^m functionals and separating the zero functional (which erases all E >= q * D > D error incidences whenever q >= 2 and D = (r + 1 - e) * (M - L + 1) >= 1) yields strictly q * (r + 1 - e) * (M - L + 1) < e * M for e <= r. Combining this strict inequality with r <= q and the scalar minimum-distance list bound L >= q for e > r gives exact clipping min M (B + 1) = min L (B + 1) for every nonnegative integer B < q with (B + 1) * r <= 2 * q (including r = 0), specializing at B = floor(q / 2^128) to an exact equivalence for ProximityGap.prizeThreshold * q whenever r <= 2^128.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Interleaved/AgreementBounds.lean",
+      "relationship": "Proves Lambda_interleaved_le_ratFunc by packing into the rational-function field F(Z), requiring a scalar bound over F(Z). Our theorem stays over the same base field F and establishes exact cap clipping min M (B + 1) = min L (B + 1) for B < q with (B + 1) * r <= 2 * q and exact prizeThreshold equivalence for r <= 2^128."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/GrandChallenges.lean",
+      "relationship": "Defines ProximityGap.gridPt, prizeThreshold (1 / 2^128), and GrandListResolution comparing interleaved Code.Lambda against prizeThreshold * q. Our theorem reduces that comparison directly to scalar Reed-Solomon over F."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/linear-interleaving-direction-criterion.json",
+      "relationship": "Gives an affine-plane direction criterion for arbitrary linear codes requiring every H-point set in F^2 to admit an injective projection, which fails above O(sqrt(q)). Our theorem applies specifically to Reed-Solomon and preserves exact caps for every nonnegative integer B < q with (B + 1) * r <= 2 * q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/t5-interleaved-list-ggr11-sharp-frontier.json",
+      "relationship": "Proves a general halving-chain upper bound below GGR11 and exact interleaved list preservation up to half minimum distance (2 * e <= D). Our theorem uses Reed-Solomon separation for strict growth q * (r + 1 - e) * (M - L + 1) < e * M and exact clipping whenever B < q and (B + 1) * r <= 2 * q, reaching far beyond half distance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/t5-irs-nested-row-separation-exact-profile.json",
+      "relationship": "Compresses ReedSolomon.tupleList over the same base field F for a single received array w to nested subsets S_s of original rows (yielding single-row reduction when 3 * a > n + 2 * d, corresponding to 3 * e < 2 * D_min). Our theorem bounds worst-case interleaved Code.Lambda across all centres via linear-functional projections and establishes strict growth q * (r + 1 - e) * (M - L + 1) < e * M, exact cap clipping min M (B + 1) = min L (B + 1) for B < q with (B + 1) * r <= 2 * q, and prizeThreshold equivalence for r <= 2^128 outside the 3 * e < 2 * D_min regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/rs-filtered-interleaved-list.json",
+      "relationship": "Establishes a concrete filtered list-size bound for fixed length 262144 and degree below 131072. Our theorem instead proves a general parametric growth inequality and threshold transfer for all Reed-Solomon codes and radii."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ae3bea9be59f5dd9ece03b7e44b81d2218feb870/reports/pr-3486-2caedd0e9c66-577ba657f991.json",
+      "relationship": "Archived rejected submission embedding an interleaved list into the product of row lists without separation or strict growth, yielding routine power-type bounds. Our theorem proves a non-trivial strict growth inequality across non-singleton projection fibres and exact cap clipping for every nonnegative integer B < q with (B + 1) * r <= 2 * q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ae3bea9be59f5dd9ece03b7e44b81d2218feb870/reports/pr-3904-0720394f6151-e26a665870b6.json",
+      "relationship": "Archived rejected submission merely re-exporting ArkLib's pinned GGR11 and unique-decoding lemmas. Our theorem introduces a new double-counting proof over finite base-field linear functionals and extends exact cap preservation beyond unique decoding and half distance."
+    }
+  ],
+  "research_direction": "Summit T5.2: beyond-Johnson list-size growth bounds and base-field interleaved Reed-Solomon grid transfer",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived directly from pinned ArkLib Reed-Solomon separation and finite Code.Lambda attainment by counting erased error columns across nonsingleton linear-functional projection fibres and separating the zero functional. Checked against merged MuncleUscles/pq-theory submissions, pinned ArkLib@08dd9464aa25 ReedSolomon/Interleaved and ProximityGap modules, and archived evidence reports (including prior rejected interleaved list-bound attempts) as of base 74d047ed25d9, without an exhaustive survey of unindexed external literature."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-irs-base-field-list-grid-transfer.json",
+    "reproduce": "Run pnp check research/submissions/t5-irs-base-field-list-grid-transfer.json --lean with pinned Docker image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the erased-error growth inequality and prize-grid equivalence, formalized the proof in Lean 4.36.0, and verified all hypotheses and edge cases with AI assistance."
+  },
+  "limitations": "This theorem transfers list-size bounds between interleaved and scalar Reed-Solomon codes over the same finite base field F, rather than bounding the scalar Reed-Solomon list size itself or computing the crossing index of the grand list-decoding challenge. The clipping identity requires B < q and (B + 1) * r <= 2 * q, and the prize-threshold equivalence requires r <= 2^128. It assumes F is finite and the evaluation map x is injective with 0 < k <= |domain| and 0 < m. It does not establish mutual correlated agreement along affine lines or give a decoding algorithm."
+}
