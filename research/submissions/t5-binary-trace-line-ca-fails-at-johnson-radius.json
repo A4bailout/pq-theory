@@ -1,0 +1,111 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: over F_{2^m} the rate-1/4 Reed-Solomon code on the whole field has CA and MCA error exactly 1 at the Johnson radius 1/2, lists at most q/4+1",
+  "claim": "Selected theorem BinJohnson.result (Lean 4.36.0, pinned ArkLib@08dd9464; no dependency; axioms propext, Classical.choice, Quot.sound; no sorry). Pinned declarations only in the statement. Summit T5.\nFix m >= 3 and a finite field F with |F| = q = 2^m. Let C = ReedSolomon.code (Function.Embedding.refl F) (2^(m-2)): polynomials of degree < q/4 evaluated on all q points, rate 1/4. Then:\n(1) ReedSolomon.sqrtRate = 1/2, so radius 1/2 is the BCIKS20 Johnson radius 1 - sqrtRate.\n(2) Code.Lambda C (1/2) <= q/4 + 1: at that radius every list has at most k + 1 codewords.\n(3) For every tau of binary trace one, with u0 = ReedSolomon.Binary.modifiedPowerWord m and u1 = ReedSolomon.reciprocalWord tau (the pinned trace line): every point u0 + z u1, z in F, is within relative distance 1/2 of C, and the pair is not jointly delta_int-close for any delta_int < 3/4 - 1/q.\n(4) epsCa C (1/2) delta_int = 1 for every such delta_int: the affine-line CA error is maximal, at every proximity loss up to 1/4 - 1/q.\n(5) epsMca C (1/2) = 1.\n(6) For every eps < 1, the (delta, eps)-correlated-agreement property delta_eps_correlatedAgreementAffineLines of C fails at delta = 1 - sqrtRate. ArkLib's BCIKS20 Theorem 1.4 (RS_correlatedAgreement_affineLines) asserts it for delta < 1 - sqrtRate; for this family the strict inequality cannot be relaxed to <=.\nMeaning. At the Johnson radius the list is small (k + 1, by the pinned pairwise Johnson bound) while correlated agreement fails completely: every challenge of one line is bad and the two words are far apart. This is a separation between list decoding and correlated agreement of the kind [ABF26] Theorem 5.4 states, in a form that holds; pinned ArkLib does not state 5.4 (false as printed).\nProof. (3) close points: the pinned exists_polynomial_agree_traceLine_eq_half gives for each z a polynomial of degree < q/4 agreeing with u0 + z u1 on exactly q/2 points, so the Hamming distance is q/2. Not jointly close: joint agreement on S with |S| >= (1 - delta_int) q > q/4 + 1 would make the reciprocal row agree with a degree < q/4 polynomial on more than k + 1 points, against the pinned agree_reciprocalWord_le. (4) the line has probability one and the pair is not jointly close, so the supremum is attained; it is at most one. (5) pinned caError_le_mcaError and mcaError_le_one. (2) pinned Lambda_le_pairwiseJohnson with pairwise agreement D = k - 1 and A = q/2: n(A - D)/(A^2 - nD) = q(q/4 + 1)/q. (1) sqrtRate^2 = (q/4)/q. (6) from (3) and (1) through jointAgreement_iff_jointProximity.",
+  "novelty": "Pinned ArkLib names the gap twice. ReedSolomon/Binary/TraceLine.lean, after building the line: \"This module supplies the exact witnesses and their strict degree bounds. It does not assert that both source words are far from Reed–Solomon, nor does it prove the paper's native-rate, full-field, or mutual-correlated-agreement counterexamples.\" Connections/ListDecodingAndCA.lean: \"ABF26 Theorem 5.4, the characteristic-two separation between list decoding and CA after [BenSassonGKS20] Lemma 3.3, is not stated here. As printed it is false\"; the audit ledger lists 5.4 as missing. This record proves, for the full-field code of degree < q/4 and the pinned line, that the pair is far (not jointly close below 3/4 - 1/q), that the CA and MCA errors are exactly 1 at 1/2, and that the list size there is at most k + 1: a separation that holds, for every m >= 3.\nNearest pinned theorem: exists_rs_epsCa_large_at_johnson_radius ([ABF26] 4.19 after [BCHKS25]) gives epsCa >= n^(2(1-eps))/|F| at the Johnson radius of a rate-1/16 code, for large binary fields; here the value is exactly 1, at rate 1/4, for every m >= 3, with the list bound beside it. Nearest records: #3753 (credited, another wallet) bounds the agreement of u0 alone and says \"No full MCA error computation\"; it is not used here (the far word is u1). Records with every seed of a line bad: #722 (credited, another wallet; full-length RS, line (x^(k+1), x^k), agreement k+1), #755, #778, #958 (agreement n-3, k+2, k+3), #2542 (near capacity): all beyond the Johnson radius. Since epsCa grows with the fold radius, they say nothing at 1/2; here the agreement is 2k = q/2 = sqrt(nk), the Johnson threshold itself. #3905 (rejected) read errorBound at its boundary; (6) is about the CA property. Searched 29 Dec 2026: 3,614 index titles in every status, 1,182 merged records, 300 open heads up to #4594; none has a bad line at the Johnson radius.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Binary/TraceLine.lean",
+      "relationship": "Pinned trace line: modifiedPowerWord, exists_polynomial_agree_traceLine_eq_half (every line point agrees with a degree < q/4 polynomial on exactly q/2 points). Used unchanged for (3). Its docstring names the missing far-word and CA/MCA statements (quoted in the novelty)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Connections/ListDecodingAndCA.lean",
+      "relationship": "Pinned module of list-decoding/CA connections; its docstring says ABF26 Theorem 5.4 is not stated there (false as printed) and points to DKTZ26 for binary separations. The audit docs/kb/audits/open-problems-list-decoding-and-correlated-agreement.md lists 5.4 as missing. This record states a separation that holds."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/BCIKS20/AffineLines/Main.lean",
+      "relationship": "Pinned RS_correlatedAgreement_affineLines (BCIKS20 Theorem 1.4) for delta < 1 - sqrtRate, with the (delta, eps) predicate of ProximityGap/Basic.lean. Part (6) shows the predicate fails at delta = 1 - sqrtRate for every eps < 1 on this family. Nothing below the boundary is claimed."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/JohnsonBound/Pairwise.lean",
+      "relationship": "Pinned Lambda_le_pairwiseJohnson, used for (2), with ReedSolomon.agree_lt_of_mem_code; and pinned ReedSolomon/ReciprocalWord.lean agree_reciprocalWord_le (cap k + 1), used for the far pair in (3)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/JohnsonLower.lean",
+      "relationship": "Pinned exists_rs_epsCa_large_at_johnson_radius ([ABF26] Theorem 4.19 after [BCHKS25] Corollary 1.7): epsCa >= n^(2(1-eps))/|F| at the Johnson radius of a rate-1/16 code over large binary fields. The nearest pinned lower bound; here the value is 1 at rate 1/4. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3753 (credited)",
+      "relationship": "Another wallet. Exact distance q/2 of the power word u0 from the code and the reciprocal cap; its limitations: no full MCA error computation. This record computes the CA and MCA errors and the list bound; the far word used is u1, through the pinned lemma, and nothing from #3753's source is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/722 (credited)",
+      "relationship": "Another wallet. On full-length RS(F_q, k) the line (x^(k+1), x^k) has all q seeds bad at agreement k+1 with no correlated agreement; #755, #778 and #958 (credited) do the same at agreement n-3, k+2, k+3. Those radii are beyond the Johnson radius (#755 just beyond it, at length q-1, where agreement n-2 has only (q-1)/2 bad seeds); this record has a whole bad line at the Johnson radius (agreement q/2 = 2k), in characteristic two. Not used."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/2424",
+      "relationship": "Dao, Kominers, Thaler, Zheng, Counterexamples to Beyond-Johnson Proximity Gaps over Binary Fields (DKTZ26). Source of the trace-line idea that the pinned ArkLib module formalizes. The paper and its own Lean development (outside ArkLib) were not read or used; whether (3)-(5) match its statements word for word was not checked."
+    }
+  ],
+  "research_direction": "Summit T5: correlated agreement at the Johnson radius over binary fields: complete CA and MCA failure beside small lists (pinned trace line)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Binary/TraceLine.lean",
+        "title": "ArkLib, ReedSolomon/Binary/TraceLine.lean: exists_polynomial_agree_traceLine_eq_half",
+        "authors": [
+          "Quang Dao (file header)",
+          "ArkLib contributors"
+        ],
+        "relationship": "The pinned construction this record completes: its half-field witnesses give the close line points. Ours: the far pair, the CA and MCA values, the list bound at the same radius and the boundary failure of the BCIKS20 property, with their Lean proof.",
+        "priority_evidence": "Present at the pinned commit 08dd9464aa25b80202f3877103676d59f24aa013 of Verified-zkEVM/ArkLib, whose docstring records the CA and MCA counterexamples as not proved there."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/2424",
+        "title": "Counterexamples to Beyond-Johnson Proximity Gaps over Binary Fields",
+        "authors": [
+          "Quang Dao",
+          "Scott Duke Kominers",
+          "Justin Thaler",
+          "Kai Zhe Zheng"
+        ],
+        "relationship": "The paper the pinned module follows (key DKTZ26 of the pinned bibliography). Not read here; credited as the origin of the construction.",
+        "priority_evidence": "IACR ePrint 2026/2424, cited as DKTZ26 in pinned ArkLib Connections/ListDecodingAndCA.lean."
+      },
+      {
+        "reference": "https://proximityprize.org/",
+        "title": "Open Problems in List Decoding and Correlated Agreement",
+        "authors": [
+          "Gal Arnon",
+          "Dan Boneh",
+          "Giacomo Fenzi"
+        ],
+        "relationship": "Theorem 5.4 states a characteristic-two separation between list decoding and CA; pinned ArkLib records it as false as printed and does not state it. Read only through the pinned notes.",
+        "priority_evidence": "Manuscript of 2026 accompanying the Ethereum Foundation Proximity Prize, key ABF26 of the pinned ArkLib bibliography."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Theorem 1.4, correlated agreement for RS lines below 1 - sqrt(rho), in ArkLib's form RS_correlatedAgreement_affineLines. Part (6) is at its boundary.",
+        "priority_evidence": "FOCS 2020, key BCIKS20 of the pinned ArkLib bibliography; ePrint 2020/654."
+      }
+    ],
+    "discovery_basis": "Found on 29 Dec 2026 by reading pinned ArkLib's docstrings for named gaps on the T5 ladder against the ledger: TraceLine.lean says the CA and MCA counterexamples are not proved, and ListDecodingAndCA.lean says ABF26 Theorem 5.4 is not stated. On paper first: the reciprocal row agrees with any degree < q/4 polynomial on at most q/4 + 1 points (pinned), so joint agreement on more points is impossible; the pairwise Johnson count at agreement q/2 with pairwise agreement q/4 - 1 is exactly q/4 + 1. Then the Lean proof, about 280 lines over pinned lemmas only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-binary-trace-line-ca-fails-at-johnson-radius.json",
+    "reproduce": "Run pnp check research/submissions/t5-binary-trace-line-ca-fails-at-johnson-radius.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, ArkLib@08dd9464). Selected theorem: BinJohnson.result. No dependency. The official verifier (pnp 6e34c177, policy 35337bf5, intake probe on) passed on 29 Dec 2026: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 27,789 bytes (hash b72668a6), probe 6 parts, 0 closed by its tactics, 0 fallen."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the trace-line construction and its half-field witnesses (ArkLib TraceLine.lean, after DKTZ26), the reciprocal-word agreement cap, the pairwise Johnson bound, every definition (ArkLib, VCVio, Mathlib), and the counterexample idea (DKTZ26). Ours: the statement in pinned terms (the far pair, CA and MCA error exactly 1 at 1 - sqrtRate = 1/2 for the full-field rate-1/4 code for every m >= 3 and every interleaved radius below 3/4 - 1/q, the list bound at the same radius, and the failure of the BCIKS20 (delta, eps) property at its boundary for every eps < 1) and its Lean proof. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "One family: the whole field as domain (n = q = 2^m, m >= 3), degree < q/4 (rate exactly 1/4), radius exactly 1/2. Because n = |F|, bounds of the form n/|F| equal 1 here, and the pinned BCIKS20 Johnson-regime error bound for this code exceeds 1 just below 1/2; so (4)-(6) say that no eps < 1 works at 1/2, not that a nontrivial bound below 1/2 is tight. Smaller domains, challenges from an extension field and other rates are not treated, and DKTZ26's constructions on additive domains are not formalized here.\nThe list bound k + 1 is an upper bound; it is not shown attained, and no exact list size is claimed.\nThe interleaved radius is covered below 3/4 - 1/q; the window [3/4 - 1/q, 3/4) is not settled, and the value at 3/4 and above (where any q/4 points interpolate both rows) is not stated.\nOnly affine lines with uniform challenges from F. The printed parameters of ABF26 Theorem 5.4 (dimension q/8, CA error at least 7/8) are not addressed; pinned ArkLib records that form as false.\nThe mathematics of the line is DKTZ26's, through the pinned ArkLib construction; the paper was not read."
+}
