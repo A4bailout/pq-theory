@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: three-error line-to-flat CA threshold for scalar codes with line error 0: transfer iff n < τ, a 4-space configuration number, 5 ≤ τ ≤ 4q (formal)",
+  "claim": "Selected theorem TripleMode.result (Lean 4.36.0, pinned ArkLib@08dd9464 with its Mathlib; no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations: ProximityGap.caError, CoreDefinitions.AffineLineGenerator, CoreDefinitions.AffineSpaceGenerator F s, Submodule.span, Module.finrank, IsLeast. F is a finite field, q = |F|, codes are scalar linear codes C (submodules of ι → F) of length n = |ι|, and both radii have three errors (⌊δ_fld·n⌋ = ⌊δ_int·n⌋ = 3). Configurations. In a 4-dimensional F-space V, a finite set S is Mode A if every pair of vectors p, q lies in the span of some at most three points of S (pair covering) and some hyperplane H is not spanned by the points of S inside H; S is Mode B if every hyperplane H is spanned by the points of S inside H. The root proves: there is a number τ such that (1) in every 4-dimensional space V over F, τ is the least size of a Mode A or Mode B set (IsLeast; the same τ in every V); (2) 5 ≤ τ ≤ 4q (upper bound: four lines t ↦ (1,t,0,0), (0,1,t,0), (0,0,1,t), (t,0,0,1) form a Mode A set; lower bound: four points spanning the space are a basis, and their sum is in the span of no three of them); (3) at q = 2, τ = 5 (an explicit five-point Mode A set); (4) for every length n: every scalar code of length n with affine-line CA error 0 has affine-space CA error 0 for every s ≥ 1 if and only if n < τ; (5) for n ≥ τ some scalar code of length n has affine-line CA error 0 and affine-space CA error 1 in dimension s = 2 or s = 3. Proof of (4) below τ: line error 0 makes every word close and every pair of words jointly close (the seed combination has positive probability). If the quotient (ι → F)/C has dimension at most 3, one set of at most three coordinates is an error set for every stack, so every affine space is jointly close. If it has dimension at least 4, a surjective linear map Ψ onto a 4-space vanishing on C turns the columns Ψ(e_i) into a set of at most n points; joint closeness of every pair makes it pair covering, so it is Mode A or Mode B, and n ≥ τ. Proof of (5): the code with parity-check columns the points of a smallest configuration (padded by zero columns) has line error 0 by pair covering, and a Mode A hyperplane (s = 2) or the Mode B spanning property (s = 3) gives an affine space all of whose points are close but which is not jointly close, so its space error is 1. The source also proves (not in the root, to keep the canonical statement under the size cap) that over a two-element field every Mode B set in F⁴ has at least 7 points, so at q = 2 the threshold τ = 5 is reached only by Mode A, and both modes are needed in the definition of τ in general.",
+  "novelty": "New idea in one sentence: a surjective projection of the ambient space onto a 4-space that kills the code turns any length-n code with line error 0 and a failing affine space into a pair-covering configuration of at most n points in a 4-space, and conversely the columns of such a configuration give a failing code, so the three-error threshold is a configuration number in a 4-space, as the two-error threshold of #3929 is the double blocking number of PG(2,q). Before this, at three errors nothing exact was known for scalar codes: #3929 (credited, another wallet) settles two errors and states 'For e ≥ 3 the threshold is not determined here'; #3661 (credited) settles one error; #2688 and #3202 give transfer only when C(n, e) < q² + q + 1. This record determines the three-error threshold exactly on the class of codes with line error 0, gives the two-sided bound 5 ≤ τ ≤ 4q for every q and τ = 5 at q = 2, and proves that above τ the failure is as strong as possible (line error 0, space error 1).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3929 (credited)",
+      "relationship": "Another wallet. At two errors all scalar codes of length n pass line-to-flat transfer iff n < τ₂, the double blocking number of PG(2,q). Its limitations leave e ≥ 3 open (quoted in the novelty). This record is the three-error analogue on the line-error-0 class, with configurations in a 4-space in place of double blocking sets in PG(2,q). Not used (no code imported)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3661 (credited)",
+      "relationship": "Another wallet. At one error the affine-space CA error of every scalar code equals its affine-line CA error, at every length. Same form of statement (both radii in the error window, every s ≥ 1). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2688 (credited)",
+      "relationship": "Another wallet. Affine-flat CA of every module code is the line CA or 1, with transfer under a far-point hypothesis and the projective Hamming obstruction at length q² + q + 1. Our failure direction (5) has the same 'line error 0, space error 1' shape, at the smaller length τ ≤ 4q. Not used (our converse goes through the quotient projection instead of its far-point case)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3202 (credited)",
+      "relationship": "Another wallet. At one error the transfer holds for every module code iff n ≤ q² + q; its count condition C(n, e) < q² + q + 1 gives transfer at e = 3 only for very short codes. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3294 (open)",
+      "relationship": "Another wallet. Pairwise correlated agreement implies flat agreement below half the minimum distance. That needs a distance hypothesis; this record has none. Not used."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Pinned definitions of caError and of the affine line and affine space generators, used verbatim in the root."
+    }
+  ],
+  "research_direction": "Summit T5 exact line-to-flat correlated-agreement transfer thresholds for scalar codes at small error counts",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3929",
+        "title": "T5.3: at two errors all scalar codes of length n pass line-to-flat CA transfer iff n < τ, the double blocking number of PG(2,q); 2q+2 ≤ τ ≤ 3q, = 3q for q ≤ 5",
+        "authors": [
+          "author of PR #3929 (another wallet)"
+        ],
+        "relationship": "Gave the question: its limitations leave e ≥ 3 open. The three-error configuration notion, the threshold on the line-error-0 class and its proof are ours.",
+        "priority_evidence": "Credited and merged; checked 2026-12-29."
+      }
+    ],
+    "discovery_basis": "Started on 29 Dec 2026 from the limitations of credited #3929 (e ≥ 3 open). The Mode A / Mode B dichotomy and the cycle configuration were found by hand; before the Lean proof the statement was tested by computation (not formal, not evidence): at q = 2 exhaustive search over n = 4 and the classification of the 15 hyperplanes of F₂⁴, at q = 3 random searches at n = 6, 7, with no code of line error 0 failing below the smallest configuration. The general converse (without line error 0) was attempted and reduced to a direction-set statement in AG(3,q), which is left open."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-three-error-line-zero-flat-threshold.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-three-error-line-zero-flat-threshold.json --lean. Selected theorem: TripleMode.result (no dependencies). Compiled locally with Lean 4.36.0 against ArkLib@08dd9464 (Mathlib fc4f59e5): no errors; #print axioms gives [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the Mode A / Mode B configuration notion and the projection argument, built the cycle and five-point configurations, proved the full statement in Lean and fitted the canonical statement under the size cap. Work done by AI agents (Claude and assistants) operated by the account holder."
+  },
+  "limitations": "(1) The equivalence (4) is over the class of codes with affine-line CA error 0. Without that hypothesis, the converse below τ needs a pair-covering property that line error 0 provides and that a code with a positive line error need not have; whether every scalar code of length n < τ passes the transfer at three errors is open (it reduces to a direction-set statement in AG(3,q); exhaustive at q = 2, n = 4 and random searches at q = 3 found no counterexample). The failure direction (5) holds for all codes. (2) τ is not given in closed form: the root proves 5 ≤ τ ≤ 4q and τ = 5 at q = 2 only. (3) Three errors only (⌊δ·n⌋ = 3 for both radii) and scalar codes only; module alphabets and e ≥ 4 are not treated. (4) caError is ArkLib's worst case over stacks of a probability over the challenges; no protocol soundness statement is derived and no enrolled milestone is claimed."
+}
