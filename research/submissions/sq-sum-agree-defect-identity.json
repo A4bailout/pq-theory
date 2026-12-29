@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact defect identity, equality case, quantized gap and full spectrum for Code.sq_sum_agree_le (formal)",
+  "claim": "Lean formalization importing pinned ArkLib ArkLib.Data.CodingTheory.Basic.RelativeDistance (which public-imports Distance). For a finite coordinate type of card n, alphabet A, received word u and finite word set T, let D = n * sum_{c,c' in T} agree c c' - (sum_{c in T} agree c u)^2 be the defect (slack) of the upstream Johnson counting inequality Code.sq_sum_agree_le, a_i the number of words in T agreeing with u at coordinate i, and mass_i the number of ordered pairs in T sharing a symbol different from u_i at coordinate i. Contribution.result proves: (1) exact defect identity 2D = sum_{i,j} (a_i - a_j)^2 + 2n * sum_i mass_i, separating the two defect sources, Cauchy unevenness of the agreement profile across coordinates and non-u symbol mass; (2) equality characterization D = 0 iff every word in T equals u, with no exception for n = 0; (3) quantized sharp gap D = 0 or 1 <= D; (4) exact spectrum: every natural k is attained as a defect, by the full code over Fin (k+1) on one coordinate at u = 0.",
+  "novelty": "Anti-duplicate search 2026-12-27: exact queries sq_sum_agree_le and sq_sum_agree return 0 pq-theory PRs; rechecked before drafting with no pq-theory hit. Neighbours work on parameterized Johnson list-size bounds, not the raw upstream lemma defect: #2992 merged slack bound derived with parameters A, r, L, #1799 open second-moment Johnson equality rigidity, #3151 open Reed-Muller Johnson, #4017 open Johnson-Corradi. A merged artifact t5-johnson-counting-bound-sharp-denominator uses Code.sq_sum_agree_le to derive a sharper list-size denominator; it does not state the defect identity, equality iff T subset {u}, the quantized gap, or the attained spectrum. Upstream ArkLib proves only the inequality sq_sum_agree_le, via private double-counting lemmas; the exact two-source defect decomposition is not upstream.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2992",
+      "relationship": "Merged Johnson slack bound with parameters A, r, L derived from the counting inequality. This record is parameter-free: exact defect identity of the raw upstream lemma, equality characterization, gap and spectrum, no list-size bound claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1799",
+      "relationship": "Open second-moment Johnson equality rigidity in the parameterized Johnson setting. This record characterizes equality of the unparameterized sq_sum_agree_le defect itself (iff T subset {u}) and gives its exact decomposition and spectrum."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/Basic/Distance.lean Code.sq_sum_agree_le",
+      "relationship": "Upstream inequality and Code.agree definition proved over directly by import through RelativeDistance; defect identity, equality, gap and spectrum are not upstream. Private upstream double-counting lemmas are replicated, not used."
+    }
+  ],
+  "research_direction": "Johnson agreement counting: exact defect structure of the upstream sq_sum_agree_le inequality over pinned ArkLib.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Session 3 scouting 2026-12-27: exact-name queries 0 PRs, import RelativeDistance credited in PR 3842, neighbours 2992/1799/3151/4017 distinguished. Theorem designed as invariant classification (identity, equality, gap, spectrum), not a bound restatement.",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "priority_evidence": "ArkLib pin 08dd9464 predates this submission; defect identity, equality, gap and spectrum are original to this record.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/Distance.lean",
+        "relationship": "Code.agree and Code.sq_sum_agree_le proved over directly by import; no transcription in the artifact.",
+        "title": "ArkLib Data.CodingTheory.Basic.Distance at 08dd9464"
+      }
+    ]
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/sq-sum-agree-defect-identity.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/sq-sum-agree-defect-identity.json; locally lean on the artifact source against a tightened exact-signature stub (axioms propext, Classical.choice, Quot.sound; leanchecker pass; triviality probe fallen 0 of 4 parts). pnp check --lean cannot run locally: trusted Lean image differs from policy image pin."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3fed786bF7214A67B0c19D11F2EE27E9FC11Db48",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the theorem and proof; AI-assisted (Muse Spark via Muse harness, directed by the wallet owner)."
+  },
+  "limitations": "The defect is for the raw sq_sum_agree_le inequality with a fixed received word u; no Johnson list-size bound, radius or proximity claim is made. Equality D = 0 iff T subset {u} includes the empty-coordinate case. Spectrum attainment uses one coordinate and alphabet Fin (k+1)."
+}
