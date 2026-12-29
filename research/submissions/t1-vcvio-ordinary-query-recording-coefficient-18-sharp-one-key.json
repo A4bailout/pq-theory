@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: VCVio's ordinary-query recording coefficient 24 becomes 18, and 18 is sharp, for one key with two label values (formal)",
+  "claim": "Theorem P5Ord.result (Lean 4.36.0; imports VCVio.Quantum.VC.Proof.Online at the pinned VCVio 27feb655; no dependencies; the statement names upstream definitions only). Upstream l2_opNorm_compressed_recordingDefect_source_sq_le (VCVio/Quantum/VC/Proof/Online.lean, lines 729-777), the ordinary-query step of the online extraction proof (used by compressed_online_of_instability, OnlineSecurity.lean line 949), bounds the squared operator norm of the recording defect, the commutator of the recording swap with one ordinary compressed-oracle query on inputs whose database entries plus occupied recording keys number at most t, by any r that dominates 24 times the instability of every occupied-key label. For every real c: this bound holds with c in place of 24 for every extractor with one commitment tuple whose extraction takes at most two values, over every finite X, finite abelian Y with uniform answers, cell type, oracle index and cutoff t, if and only if c >= 18.\n\nWhy: the recording swaps for two labels are two transpositions that share the unsplit cell, so their quotient has order three and the difference of their permutation matrices has squared norm at most 3, not the 4 of a sign. With two label values the defect is a sign-controlled defect tensored with half that difference, and upstream's 24 for the sign part gives 18. For c < 18 the proof's witness has one key, the Boolean label [D(x0) = y0], t = 2 and three record states; for a character chi with chi(y0) = -1 its squared norm is at least 3/4 of upstream's sign witness, which defeats every c with 27 < (18 - c) N, N = |Y|; bit strings Y = (ZMod 2)^n supply N.\n\nSummit T1 (QROM): exact constants of the online extraction error of Chiesa, Di, Hu and Zheng (ePrint 2025/2166).",
+  "novelty": "New in this bundle:\n1. The first change to the ordinary-query coefficient 24 of l2_opNorm_compressed_recordingDefect_source_sq_le, which credited #4385 leaves open (\"Neither the ordinary-query coefficient nor the overall P5 error is optimized here\"): 18 for one key with two label values, with its optimality.\n2. The reason the swap controls are not signs: two recording swaps compose to a map of order three (swap_alt_six), so upstream's sign witness does not transfer; a difference of two permutation matrices with order-three quotient has squared norm at most 3.\n3. A factorization of every two-valued permutation defect as a sign defect tensored with half the permutation difference, and a three-state witness reaching 3/4 of the sign commutator.\n\nReused by name: upstream's sector decompositions (l2_opNorm_recordingDefect_le, l2_opNorm_familyDefect_source_le), its coefficient-24 bound l2_opNorm_source_commutator_sq_le, the witness bound mul_instability_lt_l2_opNorm_commutator_truncatedOracle_sq and instability_comp_le; the assembly follows upstream's proof of the pinned lemma.",
+  "limitations": "The coefficient 18 is proved only for extractors with one commitment tuple and at most two extracted values. For several keys or three or more label values the sharp ordinary-query coefficient stays open between 18 and 24: small exhaustive and structured numerical searches (not part of the proof) found no ratio above 18 - 27/N, but the factorization needs two label values. At finite N the witness ratio is about 18 - 27/N; 18 is approached as N grows, not attained. The result concerns one ordinary query in the recording register; the read port and the overall P5 error are not addressed. Types are in universe zero.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/Online.lean#L472-L777",
+      "relationship": "Upstream recording swap (lines 130-154), permutationDefect, sector decompositions and the coefficient-24 lemma at the pinned VCVio 27feb655; lowered to 18 here for one key with two label values."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CommutatorSharp.lean#L599-L1081",
+      "relationship": "Upstream coefficient 24 for label-controlled unitaries and its optimality through a scalar sign control. Used by name for the sign part and the witness; a recording swap cannot realise that sign, which is why 18 is possible."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4385",
+      "relationship": "Credited PR #4385 (another account): sharp coefficients 16 - 28/N + 12/N^2 and 4 - 4/N for the stacked checked read, in place of 24. Its limitations leave the ordinary-query coefficient open; this record treats that port."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4226",
+      "relationship": "Our credited PR #4226: the constant 24 of VCVio's P2 commutation field is optimal, approached by a one-call adversary. Another bound; not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3441",
+      "relationship": "Credited PR #3441 (another account): the exact one-cell norm 24/N - 36/N^2 of upstream's sign witness, of which the swap witness here reaches 3/4."
+    },
+    {
+      "reference": "Chiesa, Di, Hu and Zheng, 'How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions', ePrint 2025/2166, Definition 9.9 and Lemmas 9.10-9.12",
+      "relationship": "The recording swap and online extraction argument that upstream formalizes; cited from upstream's header."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the analysis, the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T1 (QROM): exact constants of the pinned compressed-oracle commutation and online extraction bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-29 searched PR titles and bodies of every state up to #4522 and all credited pq-theory bundle sources for recordingDefect, swapEquiv, permutationDefect, ordinary query, recording swap and P5: no record states the ordinary-query coefficient. The ratio 3/4 against the sign case was found by an exact model of the pinned operator in plain Python before the Lean proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-ordinary-query-recording-coefficient-18-sharp-one-key.json",
+    "reproduce": "pnp check research/submissions/t1-vcvio-ordinary-query-recording-coefficient-18-sharp-one-key.json --lean"
+  }
+}
