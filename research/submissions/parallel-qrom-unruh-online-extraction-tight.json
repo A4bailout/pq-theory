@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM Straight-Line Online Knowledge Extraction and Multi-Instance Soundness for the Generalized k-Special-Sound Unruh Transform",
+  "claim": "Proves straight-line online knowledge extraction (zero rewinding), simultaneous m-proof extraction, real-oracle multi-instance adaptive soundness, exact constant-1 zero-query soundness, perfect completeness, and concrete post-quantum Ethereum 2^-128 bounds for the generalized domain-separated k-special-sound Unruh transform in the Parallel-QROM (`qromBatchSpec`) on pinned `VCVio@27feb655` (`ParallelQromUnruhOnlineExtract.result`, 0 self-defs in statement, `baselineOnlyStatement: true`, `dependencies: []`). Given arbitrary types `Stmt, Wit, Msg, Commit, Resp`, finite `Chal`, finite oracle domain `X`, finite additive abelian group `Y` with `[UniformAnswerMeasure (X ->ₒ Y)]`, repetitions `t >= 1`, special-soundness parameter `k`, injective domain-separated encodings `inH` (challenge hash) and `inG` (response-commitment hash) with disjoint ranges, a `k`-special-sound Sigma protocol `(rel, ver, ext)` (`hss`), and a challenge decoder `decH : Y -> Fin t -> Chal` with fiber density `<= mu` (`|{y | decH y = J}| * |Chal|^t <= mu * |Y|`), let `rat := ((k - 1) / |Chal|)^t` and `eps Q m := (Q + m*(t + 1)) * sqrt(8 * (mu * rat + (Q + m*(t + 1)) / |Y|)) + sqrt(2 * m*(t + 1) / |Y|)`. Then: (1) Perfect Completeness: every honest Sigma commitment vector `a` and valid full response table `zAll` yields a proof verifying under every oracle `H : X -> Y`; (2) Deterministic Straight-Line Online Extractor & Simultaneous m-Proof Parallel-QROM Extraction: there exists a deterministic extractor `extractWit : Database X Y -> Stmt -> Msg -> (Fin t -> Commit) -> (Fin t -> Chal -> Y) -> Option Wit` such that (a) whenever `extractWit D x msg a g = some w`, `rel x w = true`, and (b) for every `m : Nat`, every `Q`-point batch quantum program `prog` (`prog.IsPointBound Q`) over any `LocalSig`, interpretation `I`, output projections `(outX, outM, outA, outG, outZ)`, and initial substate `rho`, letting `extMass` be the joint compressed-oracle mass where all `m` proofs verify and `extractWit` extracts valid witnesses for all `m` statements simultaneously, the real-oracle acceptance probability `pAcc` satisfies both the tight quadratic bound `pAcc <= min(tr rho, (sqrt extMass + eps Q m * sqrt(tr rho))^2)` and the additive extraction-gap bound `pAcc <= min(tr rho, extMass + (2 * eps Q m + (eps Q m)^2) * tr rho)` with zero `m` multiplier on `Q`; (c) Real-Oracle Multi-Instance Adaptive Soundness (no compressed oracle in the bound): outputting `m` accepting proofs containing at least one false statement occurs with probability `pBad <= min(tr rho, (eps Q m)^2 * tr rho)` (zero square-root loss); (d) Exact Constant-1 Zero-Query Soundness: at `Q = 0`, `pBad <= min(tr rho, mu * rat * tr rho)`; (3) Concrete Post-Quantum Ethereum `2^-128` Margins: for `mu <= 1`, `m*(t + 1) <= 2^20`, Keccak-256 (`|Y| >= 2^256`, `Q <= 2^39`, `rat <= 2^-224`) achieves `(eps Q m)^2 <= 2^-128`, and SHA3-512 (`|Y| >= 2^512`, `Q <= 2^50`, `rat <= 2^-384`) achieves `2 * eps Q m + (eps Q m)^2 <= 2^-128`.",
+  "novelty": "Establishes the first machine-checked Lean 4 straight-line online knowledge extraction theorem (zero quantum rewinding) and simultaneous m-proof Parallel-QROM (`qromBatchSpec`) soundness for the generalized `k`-special-sound Unruh transform (Unruh, EUROCRYPT 2015) over arbitrary domain-separated oracle encodings `(inH, inG)`. Prior Summit T1 Unruh and special-soundness formalizations relied on rewinding or collapsing reductions rather than straight-line compressed-oracle extraction: PR #3103 proved Unruh quantum rewinding with cubic `p^3` loss and Fiat-Shamir measure-and-reprogram without online extraction, PR #3194 characterized the finite-m Unruh12 rewinding frontier, PR #3255 proved Parallel-QROM collapsing reductions without a straight-line witness extractor, and PRs #4215/#4331 treated monolithic Merkle/vector-commitment extraction rather than `k`-special-sound Unruh NIZK transcripts. Specifically, this PR proves: (i) a deterministic database-only witness extractor `unruhExtract` with unconditional `k`-special-soundness validity (`unruhExtract_sound`); (ii) exact per-cell compressed-oracle instability for `badUnruhDB` (`<= mu * ((k - 1)/|Chal|)^t + s / |Y|`) handling `inH`-queries via fiber-product counting, `inG`-queries via recorded commitment lookup (`hitVals.card <= D.size`), and arbitrary unrelated oracle queries in `X \\ (im inH U im inG)` with zero instability; (iii) purified `m*(t + 1)`-query classical verifier replay (`replayUnruhListQ`) coupled to a standard-basis rank-1 `cellCompress` engine (`8 * I`) yielding both `(sqrt P_ext + eps * sqrt(tr rho))^2` and `P_ext + (2*eps + eps^2) * tr rho` with zero `m` multiplier on `Q`; (iv) real-`parallelOracleRuntime` multi-instance adaptive soundness `eps^2 * tr rho` plus exact constant-1 `Q = 0` bound `mu * rat * tr rho`; and (v) symbolic `2^-128` Ethereum bounds for Keccak-256 and SHA3-512.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #3103 (`Parallel-QROM Measure-and-Reprogram, Fiat-Shamir Soundness, Unruh Quantum Rewinding`) & PR #3194 (`Quantum rewinding & special-soundness extraction exact frontier`)",
+      "relationship": "PR #3103 formalized Unruh's 2012 quantum rewinding lemma (cubic `p^3` extraction loss) and DFMS19 measure-and-reprogram in Parallel-QROM, and PR #3194 established the sharp finite-m Unruh12 rewinding frontier. Neither proves straight-line online knowledge extraction (zero rewinding) for the Unruh 2015 NIZK transform or simultaneous m-proof extraction in Parallel-QROM."
+    },
+    {
+      "reference": "pq-theory PR #3255 (`Parallel-QROM Collapsing & Height-h Merkle-Chain Collapsing Bounds, Unruh Reduction, and Tightness`)",
+      "relationship": "Formalized Parallel-QROM collapsing hash bounds and Unruh's collapsing reduction without constructing a straight-line online witness extractor for the `k`-special-sound Unruh NIZK transform or proving simultaneous m-proof extraction and multi-instance adaptive soundness."
+    },
+    {
+      "reference": "pq-theory PR #4215 (`qrom-merkle-rbr-state-restoration-tight`) & PR #4331 (`exact online extraction error transition for VCVio vector-commitment transcripts`)",
+      "relationship": "Formalized QROM online extraction for Merkle-committed RBR and vector-commitment transcripts over monolithic hash functions. This PR extends compressed-oracle online extraction to the generalized `k`-special-sound domain-separated Unruh transform in Parallel-QROM (`qromBatchSpec`) with simultaneous m-proof extraction, exact `Q = 0` soundness, and concrete Keccak-256 / SHA3-512 bounds."
+    },
+    {
+      "reference": "D. Unruh (EUROCRYPT 2015, ePrint 2014/587) & J. Don, S. Fehr, C. Majenz, C. Schaffner (CRYPTO 2022, ePrint 2021/280)",
+      "relationship": "Unruh15 introduced the non-interactive Unruh transform with straight-line QROM online extraction for 2-special-sound Sigma protocols using rewinding-free response commitments `G`, and DFMS22 introduced compressed-oracle online extraction. This PR machine-checks generalized `k`-special-sound domain-separated Unruh online extraction and simultaneous m-proof Parallel-QROM soundness in Lean 4 on pinned `VCVio@27feb655`."
+    }
+  ],
+  "research_direction": "Summit T1: Parallel-QROM straight-line online knowledge extraction and multi-instance soundness for the generalized k-special-sound Unruh transform",
+  "limitations": "Bounds hold in the Parallel-QROM (`qromBatchSpec`) over a uniform random function `H : X -> Y` with injective domain-separated encodings `(inH, inG)` rather than an ideal permutation (QRPM) or a concrete hash such as Keccak-256 or SHA3-512. The theorem formalizes straight-line knowledge extraction and adaptive soundness (plus perfect completeness) rather than zero-knowledge simulation of the underlying Sigma protocol. The standard-basis rank-1 `cellCompress` commutator bound uses constant 8 (versus 6 in phase-basis bounds) to remain within Policy v7's 6M-node export budget without finite-group Pontryagin duality. Extraction mass `extMass` is evaluated on the sequentialized compressed-oracle transcript after purified classical verification replay (`m*(t + 1)` extra queries).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2014/587",
+        "title": "Non-Interactive Zero-Knowledge Proofs in the Quantum Random Oracle Model",
+        "authors": [
+          "Dominique Unruh"
+        ],
+        "relationship": "Introduces the Unruh transform turning Sigma protocols into straight-line online-extractable NIZKs in the QROM. This PR generalizes the construction to arbitrary `k`-special-sound Sigma protocols, arbitrary domain-separated encodings `(inH, inG)`, and simultaneous `m`-proof extraction in Parallel-QROM (`qromBatchSpec`), fully formalized in Lean 4 on pinned `VCVio@27feb655`.",
+        "priority_evidence": "Published EUROCRYPT 2015 paper preceding this Lean 4 formalization."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2021/280",
+        "title": "Online-Extractability in the Quantum Random-Oracle Model",
+        "authors": [
+          "Jelle Don",
+          "Serge Fehr",
+          "Christian Majenz",
+          "Christian Schaffner"
+        ],
+        "relationship": "Develops compressed-oracle straight-line online extraction techniques in the QROM. This PR formalizes compressed-oracle online extraction for the generalized `k`-special-sound Unruh transform with purified multi-proof verifier replay in Parallel-QROM.",
+        "priority_evidence": "Published CRYPTO 2022 paper preceding this Lean 4 formalization."
+      }
+    ],
+    "discovery_basis": "Audited all merged and open pq-theory PRs (including PRs #3103, #3194, #3255, #4215, #4331) and confirmed no existing submission proves straight-line online knowledge extraction (zero rewinding) or simultaneous m-proof Parallel-QROM soundness for the generalized `k`-special-sound Unruh transform. Developed the complete standalone Policy v7 formalization in Lean 4.36.0 across three modules (`U0_CompressedEngine`, `U1_UnruhExtraction`, `U2_Main`)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-unruh-online-extraction-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-unruh-online-extraction-tight.json` under Policy v7. Local verification passed: `lean --trust=0 -DwarningAsError=true` (7.6s), `source` = 204,274 B (<= 250,000 B), `bundle` = 208,701 B (<= 262,144 B), `bundle_hash` = `41bac0e4e37f49e916d2d6c5190ac9666b1d398c38bec069d15d68d307c4d7ce`, `statement_hash` = `3862a3fa3cb0d897f4fc454538fb136e06881210f56ca855bec07700e171b777`, `formal_statement` = 32,119 B (<= 32,768 B, 0 self-defs, baseline-only), `ndjson` = 260.07 MB / 5,079,934 lines (< 6M nodes), axioms = `[Classical.choice, Quot.sound, propext]`, `IntakeProbe` (75.7s, 1,135 B: `Init`: 68, `Mathlib`: 55, `QuantumFoundations`: 6, `VCVio`: 28, `truncated: false`, `fallen: 0`), and 6/6 kernels PASS (`leanchecker` 43.3s, `leanchecker-paranoid` 51.0s, `lean4lean` 52.0s, `nanoda_bin` 13.6s, `con-leche` 36.4s, `con-ron` 43.7s; total 240.0s)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the standard-basis rank-1 compressed-oracle replay engine, deterministic Unruh database extractor, per-cell bad-database instability bound across challenge/commitment/disjoint domains, purified m-proof verifier replay, Parallel-QROM straight-line online extraction and adaptive soundness theorem, concrete Keccak-256 and SHA3-512 bounds, artifact bundle, and submission record were developed by an AI coding agent for the signing wallet."
+  }
+}
