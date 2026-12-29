@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: exact cancellation frontier for pinned VCVio compressed-oracle cell compressions",
+  "claim": "For the pinned VCVio@27feb655 compressed oracle, with finite address set X, finite nonempty alphabet Y, and addresses x z : X, Lean proves Contribution.result: Quantum.compressAt Y x * Quantum.compressAt Y z = 1 if and only if x = z. In words, compressing one database cell and then another cancels to the identity exactly when the two compressions act on the same cell; compressions at distinct addresses never cancel, because the empty-database entry of the product vanishes through the zero (none, none) entry of the one-cell compression at the first address. This is the exact two-cell cancellation frontier for the compressed-oracle database register: an uncompute step that re-compresses a cell undoes the original compression only at the same address, the address-faithfulness input to parallel-query reordering and two-query recording arguments. Pinned upstream proves the same-cell involution compressAt_mul_self, the entry formula compressAt_apply and the piKron algebra, but no cross-cell cancellation classification.",
+  "novelty": "First exact cancellation classification for pinned Quantum.compressAt: upstream Compressed/Basic proves compressAt_mul_self (same cell), compressAll_mul_self, unitarity and the piKron product law, but never characterizes when a product of two cell compressions is the identity. Screening 2026-12-29: slug absent from credited slugs (1172, research head c10441b7) and 404/404 on research submissions/artifacts; bricks index (4010) has compressAt zero title hits and VCVio.Quantum.Oracle.Compressed.Basic imported by 9 credited pq-theory bricks; GitHub PR search slug zero, compressAt cancellation zero, compressAt only #2324/#1899/#2792, own open theory PRs zero. The same-address iff is new in pinned upstream vocabulary.",
+  "limitations": "Classification of when a product of exactly two pinned cell compressions compressAt Y x and compressAt Y z is the identity, for finite X and finite nonempty Y; it does not treat products of three or more compressions, subset compressions, the compressed oracle query itself, or norm/commutator bounds for distinct-cell compressions.",
+  "research_direction": "Summit T1 QROM compressed-oracle database algebra: exact two-cell compression cancellation frontier by address equality.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Basic.lean",
+      "relationship": "Pinned upstream defining Quantum.compressAt, Quantum.cellCompress and Quantum.piKron and proving compressAt_mul_self, compressAll_mul_self, cellCompress_none_none and piKron_mul. This submission classifies exactly when a product of two cell compressions at possibly distinct addresses is the identity; no cross-address cancellation statement is upstream."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1899",
+      "relationship": "Closed unmerged: symmetric-difference group law for subset compressions P_s P_t = P_{s symm-diff t} in a contributor-defined subset-operator vocabulary. Here the pinned upstream two-cell statement compressAt Y x * compressAt Y z = 1 iff x = z, with no subset operator and no group law claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4007",
+      "relationship": "Closed unmerged: two-cell compression commutator frontier with entry formula, support off {x,z} and a sharp 1/m commutator norm bound. Commutator size for distinct cells; here exact identity cancellation of the product itself, classified by address equality with no norm bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2792",
+      "relationship": "Credited: multi-cell piKron vanishing, identity, unitarity and equality are scalar redistribution. General pi-tensor factor classification; here the concrete pinned compressAt operators, where the zero (none,none) cell entry forces distinct-address products to miss the identity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2324",
+      "relationship": "Closed unmerged: two-query compressed-oracle composition collision dichotomy and joint recording masses. Composition of full compressed-oracle queries; here only the database-register cell compressions inside a query, and exactly when two of them cancel."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2410",
+      "relationship": "Closed unmerged: two-query law of the compressed oracle, square is the doubled-cell table oracle and involution iff exponent two. Powers of the full query operator; here a product of two single-cell compressions at two addresses, classified by whether the addresses agree."
+    }
+  ],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-qrom-compress-at-cancellation-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-qrom-compress-at-cancellation-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "provenance": {
+    "discovery_basis": "Screening 2026-12-29: credited slugs 1172 (research head c10441b7) slug absent, compressat/compress-at slug hits none; slug 404/404; bricks 4010 compressAt title zero, VCVio.Quantum.Oracle.Compressed.Basic imported by 9 credited pq-theory bricks (#2796,#2792,#2148,#2131,#1575,#1470,#573,#482,#330) so its olean is in the isolated verifier bundle, and the local module file is byte-identical to the VCVio@27feb655 pin; GitHub open 216 + closed 4000 titles and PR search slug zero, compressAt cancellation zero, nearest #1899/#4007/#2792/#2324/#2410 disclosed. Empty-database entry of the product vanishes at distinct addresses via cellCompress_none_none, giving the iff with upstream compressAt_mul_self.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "attribution": {
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "contributions": "Derived the exact two-cell cancellation classification for pinned Quantum.compressAt (identity iff same address, via the empty-database entry and cellCompress_none_none); wrote Lean proof; verified lean --trust=0 and axioms; prior-art search."
+  }
+}

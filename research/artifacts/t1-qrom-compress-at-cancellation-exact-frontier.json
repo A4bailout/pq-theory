@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Oracle.Compressed.Basic",
+    "Mathlib.Tactic"
+  ],
+  "source": "open Quantum\n\nnamespace Contribution\n\ntheorem result {X Y : Type} [Fintype X] [DecidableEq X] [Fintype Y]\n    [DecidableEq Y] [Nonempty Y] (x z : X) :\n    compressAt Y x * compressAt Y z = 1 ↔ x = z := by\n  constructor\n  · intro h\n    by_contra hxz\n    have hentry := congrArg\n      (fun M : Matrix (Database X Y) (Database X Y) ℂ =>\n        M Database.empty Database.empty) h\n    rw [compressAt, compressAt, piKron_mul, piKron_apply] at hentry\n    have hfactor : ((Pi.mulSingle x (cellCompress Y) :\n          X → Matrix (Option Y) (Option Y) ℂ) x *\n        (Pi.mulSingle z (cellCompress Y) :\n          X → Matrix (Option Y) (Option Y) ℂ) x) (Database.empty x)\n        (Database.empty x) = 0 := by\n      rw [Pi.mulSingle_eq_same, Pi.mulSingle_eq_of_ne hxz,\n        Matrix.mul_one]\n      exact cellCompress_none_none Y\n    rw [Finset.prod_eq_zero (Finset.mem_univ x) hfactor] at hentry\n    simp only [Matrix.one_apply_eq] at hentry\n    exact one_ne_zero hentry.symm\n  · intro hxz\n    subst hxz\n    exact compressAt_mul_self Y x\n\n#print axioms result\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
