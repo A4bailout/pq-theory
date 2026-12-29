@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact multi-round error for CWYZ26 shared-challenge Reed-Solomon folding at high agreement",
+  "claim": "Let x pick n distinct points in a finite field of size q. For any natural numbers r, d and A with A + r <= n, 2n + d + r + 2 <= 3A and C(n-A+2, 2) <= q, both ReedSolomon.foldingMcaError x r d A and ReedSolomon.badFoldingRoundError x r d A equal 1 - (1 - 1/q)^(2r). Each round uses a fresh uniform triple (theta, alpha, beta) shared across all row pairs. Each error takes the supremum over the initial 2^r received rows. Folding fails if some polynomial of degree at most d + r agrees with the final word on a set of at least A + r points, but no input polynomials of degree at most d fold to it while matching all original rows on that set except at up to r shared positions. The second error counts any bad round, using threshold A and one shared lost point per round. For example, n = 256, d = 64, r = 4 and A = 194 give 2n + d + r + 2 = 3A = 582. The final candidate needs 198 matches and may miss 58 points. The field of size 2048 suffices since C(64, 2) = 2016. The earlier one-round field condition would require q >= C(125, 2) = 7750.",
+  "novelty": "The single-round constant (2q-1)/q^2 and triple-agreement argument are prior work. We adapt the C(n - A + 2, 2) fixed-subset pair injection from t5-rational-pair-exceptional-sharp-frontier and t5-relative-affine-fold-claim-or-secant-maximum to shared folding at arbitrary depth. We count at least q(q-1)^2 good next triples after every good prefix, even when failures depend on earlier folds. One input attains both worst cases: foldingMcaError = badFoldingRoundError = 1 - (1 - 1/q)^(2r). This is strictly below the union bound r(2q-1)/q^2 for r > 1. For r > 0, A < n and 2n + d + r + 2 <= 3A imply 2(A-1) > n + d + r. Thus two cancellation witnesses agree on more points than their degree bound and fix the same theta. For any other theta, pack the rows over an extension field. More than q exceptional affine pairs would give two with equal slope. Triple agreement forces all candidates onto one polynomial pair. ArkLib bounds the count by q if the pair violates the witness degree limits. Otherwise fix n-A+2 points where the pair disagrees with at least one word, or all such points if fewer. Each candidate misses at most n-A points. If we took all disagreements, exceptionality itself guarantees two lost matches. In either case two lost matches in the fixed set determine the affine pair, so C(n-A+2, 2) <= q suffices. For sharpness, put X^(d+1) on every input row before sampling. Each round multiplies the common polynomial by 1 + (alpha + beta X)(1 + theta). If any theta = -1 or beta = 0, the final degree is at most d + r and the polynomial agrees everywhere. Even one input witness would need to match X^(d+1) on n - r > d + 1 points. Only (q(q-1)^2)^r sequences avoid these degree drops. Since folding failure implies a bad round, this input attains both bounds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/71cd53cb7102880018b094a5e59103b371868389/research/submissions/rs-affine-combiner-error-exact-line-condition.json",
+      "relationship": "Gives the triple-agreement method and exact one-round equal-degree error. At loss one its field hypothesis is C(2(n-A)+1, 2) <= q. Combining that argument with the fixed-subset pair injection credited below makes C(n-A+2, 2) <= q sufficient after every good prefix."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/41feb0e176991bbfa8884013c72e84ee5dc8192f/research/submissions/t5-rational-pair-exceptional-sharp-frontier.json",
+      "relationship": "t5-rational-pair-exceptional-sharp-frontier proves the fixed-pair bound C(n - A + 2, 2) in this regime and gives an example attaining it. We apply the bound to the polynomial pair recovered in each round. For the two worst-case folding errors we give a separate construction using repeated monomials."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/d41f467081aed57bba84a133ff703d222eedc6ce/research/submissions/t5-relative-affine-fold-claim-or-secant-maximum.json",
+      "relationship": "t5-relative-affine-fold-claim-or-secant-maximum, from the same submitting wallet, fixes at most e + 2 disagreement points for e = n - A. Two lost matches in that set determine the affine challenge. We adapt this pair injection to the packed rows after each good prefix."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean#L330-L411",
+      "relationship": "ArkLib's FoldingRound.lean reduces a bad shared triple to an affine exception or a leading-coefficient cancellation. Folding.lean compares the two errors and gives the union bound used by the enrolled cwyz26-folding-mca-bound milestone. Our equality requires higher agreement than the asymptotic Johnson threshold sqrt(rho), not necessarily higher than the milestone's bound with additive slack. For n = 256, d = 64 and r = 4, we require A >= 194, while the milestone with eta = 1/4 requires A >= 196. This is not a new milestone claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5eb1bacd776a2381926786037dc083bbd33194c3/research/submissions/arklib-bad-folding-round-error-exact-frontier.json",
+      "relationship": "Establishes quantization, monotonicity and saturation criteria for the bad-round error. Here we compute its numerator and show that the folding error has the same value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/7317dc22e183ef2f790bbb5fa31bfdecabba8440/research/submissions/arklib-folding-mca-error-exact-whole-strip.json",
+      "relationship": "Computes folding error for n <= d + r, where a zero slope suffices for failure when A + r <= n. Here n > d + r and a second way to lose degree changes the exponent from r to 2r."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/fda5aefb969c547dee7d7fd9e9dc23b754e4ce5e/research/submissions/t5-folding-one-round-equal-degree-bridge-column-exact.json",
+      "relationship": "Identifies each error with a one-round combiner error at its own threshold when r = 1. That correspondence alone does not count continuations after earlier folds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5d9d71c6bfd585eb369727c01c6224ec2747c6d1/research/submissions/folding-mca-column-r2-exact-n3.json",
+      "relationship": "Studies two rounds at n = d + 3, including an exact value at n = 3. Our hypotheses exclude that column and allow arbitrary depth."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and mutual correlated agreement for CWYZ26 folding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The question was whether the sharp one-round survival fraction could persist along every prefix for one choice of input. Repeating a monomial one degree above the witness bound turns the fold into a product and gives a matching failure count. The formal proof uses the cited single-round ideas but imports only the pinned ArkLib folding module, not a credited bundle."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cwyz26-shared-folding-survival.json",
+    "reproduce": "Check MultiFold.result in the accompanying bundle with Lean 4.36.0 and ArkLib at 08dd9464aa25b80202f3877103676d59f24aa013 under pq-theory Policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Adapted the C(n - A + 2, 2) fixed-subset pair injection from t5-rational-pair-exceptional-sharp-frontier and t5-relative-affine-fold-claim-or-secant-maximum to shared folding at arbitrary depth. Counted surviving prefixes without assuming independent failures and constructed one repeated-monomial input attaining both worst cases. Formalized and checked foldingMcaError = badFoldingRoundError = 1 - (1 - 1/q)^(2r) in Lean with AI assistance."
+  },
+  "limitations": "We require A + r <= n, 2n + d + r + 2 <= 3A and C(n-A+2, 2) <= q, with n distinct field points. For rho = (d + r)/n the agreement condition is A/n >= (2 + rho)/3 + 2/(3n), not the full Johnson range near sqrt(rho). We do not claim the thresholds are necessary. The equality compares worst cases, not the two events for every input. It concerns the specified shared uniform challenges, not independent triples for each row pair or security of a full protocol."
+}
