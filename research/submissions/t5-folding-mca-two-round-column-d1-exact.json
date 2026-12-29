@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact two-round ArkLib foldingMcaError at d = 1 on the column n = d + 3, A = d + 1: #4105's lower bound is attained for q ≥ 4 (formal)",
+  "claim": "Selected theorem FoldD1.result (Lean 4.36.0, pinned ArkLib@08dd9464 with its Mathlib fc4f59e5, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only the pinned ReedSolomon.foldingMcaError domain r d A (CWYZ26 Theorem 5.2 setting: 2^r words, r folding rounds with uniform challenges (θ, α, β), candidates of degree ≤ d + r agreeing on A + r points, witnesses of degree ≤ d losing ≤ r points). For every finite field F with q = |F| ≥ 4 and every 4-point domain ι ↪ F: foldingMcaError domain 2 1 2 = 1 − G(q)/q⁶ with G(q) = q³ + q(q−1)² + 6q(q−1)²(q−2). This is the cell d = 1 of the column n = d + 3, A = d + 1, where credited #4105 proved only the lower bound 1 − G/q⁶ (exact at d = 0) and reported that the bound is not exact for every d (counterexample at d = 4, q = 8).",
+  "novelty": "New idea in one sentence: at d = 1 the good challenges of every family are counted by splitting on the pencil a·α + b·β of the second-round directions: if α, β are dependent the count reduces to the one-direction interfaces, and if independent the number of pencil members with vanishing 2×2 determinant is 0, 1, 2 or 4 (never 3, since the determinant is a quadratic in the four distinct τ_k); classes 0–2 are bounded by partition-intersection counts with q = 4 repairs, and the class with all four determinants zero by a common-kernel / common-image classification that gives at least 10q² − 15q + 6 good lines per θ outside at most q exceptional θ (3q² there). Summing gives at least G(q) good challenges for every family, matching #4105's witness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4105 (research/submissions/folding-mca-column-r2-exact-n3.json, credited)",
+      "relationship": "Same object and column: exact value at d = 0 (n = 3) and the lower bound 1 − G/q⁶ with witness rows (0, x^(d+1), x^(d+1), 0) for every d. It records that the bound is not exact for every d. This record proves the matching upper bound at d = 1, i.e. the exact value on the next cell of the column. The conic infrastructure is adapted from its artifact (CC0-1.0 OR MIT OR Apache-2.0)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914 (research/submissions/arklib-folding-mca-error-exact-whole-strip.json, credited)",
+      "relationship": "Exact value on the whole strip n ≤ d + r. The column n = d + r + 1 studied here is just outside it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3304 (research/submissions/arklib-folding-mca-error-strip-exact.json, credited)",
+      "relationship": "Exact value 1 − (1 − 1/q)^r on the boundary strip; records the column n = d + r + 1 with A > d as open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2215 (research/submissions/arklib-folding-mca-error-frontier-exact.json, credited)",
+      "relationship": "Frontier for the same pinned foldingMcaError (vanishing rows, monotonicity, positive lower bound). Not used as a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2141 (research/submissions/cwyz26-folding-mca-bound.json, credited milestone)",
+      "relationship": "The general CWYZ26 upper bound foldingMcaError_le. This record gives an exact value on one cell, far below that bound's regime of use."
+    }
+  ],
+  "research_direction": "Summit T5 exact values of the CWYZ26 Reed-Solomon folding MCA error at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4105",
+        "title": "T5 folding: exact two-round foldingMcaError on the column n = d + 3, A = d + 1, at n = 3; lower bound for every d",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the open cell and of the lower-bound witness; this record proves the matching upper bound at d = 1.",
+        "priority_evidence": "Credited and merged; checked 2026-12-28."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3304",
+        "title": "Summit T5: ArkLib foldingMcaError exact value 1-(1-1/q)^r in the boundary strip, the case left open by the credited frontier (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the open column question n = d + r + 1, A > d.",
+        "priority_evidence": "Credited and merged."
+      }
+    ],
+    "discovery_basis": "Exhaustive counts over GF(q) for small q at n = 4, d = 1, A = 2 matched 1 − G/q⁶; the pencil-determinant case split, the partition-intersection bounds and the common-kernel / common-image classification were then found by hand and proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folding-mca-two-round-column-d1-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-folding-mca-two-round-column-d1-exact.json --lean. Selected theorem: FoldD1.result (no dependencies). Compiled locally with Lean 4.36.0 against ArkLib@08dd9464 (Mathlib fc4f59e5): no errors; #print axioms gives [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the case split and the class bounds, proved the full upper bound in Lean, and compacted the proof into one self-contained file. Work done by AI agents (Claude and assistants) operated by the account holder."
+  },
+  "limitations": "(1) Exact only at d = 1 (n = 4, A = 2, r = 2) and q ≥ 4; d ≥ 2 on this column stays open (by #4105's counterexample the lower bound is not exact at d = 4, q = 8). (2) Only r = 2; rows A ≤ d of the column and r ≥ 3 are not treated. (3) foldingMcaError is ArkLib's worst case over families of a probability over the challenges; no protocol soundness statement is derived and no enrolled milestone is claimed."
+}
