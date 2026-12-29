@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: joint-proximity Helly number is at most e for every RS code at every e ≥ 2 (short codes: C(n,e) < q^e), and exactly 3 for RS[23,19]/F23 past d/2",
+  "claim": "Proves `RSHelly3.rs_joint_proximity_helly_number_three` about ArkLib's `ReedSolomon.code` and `Code.jointProximity` (pin ArkLib@08dd9464). Joint proximity is the consequent of correlated agreement: all rows agree with codewords on one common set of at least (1−δ)n coordinates. The Helly number at radius δ is the least h such that a stack is jointly δ-close whenever every h linear combinations of its rows are. A dimension count gives e + 1 for every linear code (#3586) (e = ⌊δn⌋). (A) Short codes: for every finite field F with q elements, every length n, every linear code C ⊆ F^n and every 1 ≤ e ≤ n with C(n,e) < q^e, the Helly number at ⌊δn⌋ = e is at most e. (A-RS) Reed–Solomon specialization: for every RS[n,k] (any finite field, any evaluation domain α : ι ↪ F, any k) and every e ≥ 2, the Helly number is at most e, because n ≤ q gives C(n,e) < n^e ≤ q^e. For e = 2 (pairs) this case is already covered by credited #2688; the new range is e ≥ 3; below half the distance credited #3911 already gives the sharper threshold, so (A) and (A-RS) are new for 2e ≥ d. (B) The bound is attained at e = 3, beyond half the distance. Take the full-length RS[23,19] over F23 (domain all of F23, d = 5) and every δ with ⌊23δ⌋ = 3 (e = 3 = ⌈d/2⌉). There are three words that are not jointly δ-close although every two linear combinations of them are jointly δ-close. Pairwise correlated agreement fails, and the Helly number is exactly 3. Method for (A): work in F^n / C. A stack is jointly close off E iff its rows map into the image of C + (words on E), which has dimension ≤ |E|. If the image P of the row span has dimension ≤ e, e words of the span carry it. Otherwise take words y_0..y_e of the span with independent images and, for each a ∈ F^e, the e-word stack y_j − a_j y_e. If every such stack had an agreement set, two different a could not share one: that set would then contain all y_i, giving e + 1 independent vectors in a space of dimension ≤ e. That injection gives q^e ≤ C(n,e). Method for (B): on the full F23 domain RS[23,19] is the common kernel of the moments Σ x^j w(x) (j ≤ 3), by power sums and the ArkLib dimension. A word agrees with a codeword off {x,y,z} iff Σ_t (t−x)(t−y)(t−z) w(t) = 0 (3×3 Lagrange solve). The witness words have moment span orthogonal to the rootless t³ + t + 3. A `decide` table of 553 split-cubic certificates covers every point of P²(F23) (projection from [t³+t+3]), which gives pairwise closeness; non-closeness follows because t³ + t + 3 has no root. The statement binds the F23 code through an equation hypothesis and writes span membership as explicit linear combinations, to keep the canonical render small. Statement-only declarations: ReedSolomon.code, Code.jointProximity, WordStack, Submodule, ZMod, Function.Embedding.refl.",
+  "novelty": "(A) is the e-tuple generalization of the Helly lemma of credited #2688 (ours). That lemma shows that pairs suffice when there are fewer than q²+q+1 agreement sets, for example for n ≤ q at ⌊δn⌋ = 2, so it already contains the e = 2 case of (A-RS). Credited #3202 (filipmm) sharpens its count to C(n,e) < q²+q+1, which at e = 2 is a weaker hypothesis than C(n,e) < q^e and so a stronger result than (A). What (A) adds is e ≥ 3: e-tuples suffice when C(n,e) < q^e. For Reed–Solomon codes the Helly number is at most e for every e ≥ 2 (at e = 2 already by #2688). For e ≥ 3 this improves by one the dimension bound e + 1, which long codes attain (#3586, ours, credited). (B) shows that e is attained at e = 3 for RS[23,19], so pairwise agreement fails there, just past half the distance. Credited #3911 (brilliantnodes; it replaces open #3294) gives the exact thresholds below half the distance for every module code: pairs decide iff e+1 < 1+q+q². So (A) is new only for 2e ≥ d. (B) shows that 2e < d cannot be dropped for Reed–Solomon codes: at 2e = d+1, pairs fail for RS[23,19] although e+1 < 1+q+q². The line CA error at (B)'s radius is 1, so (B) gives no flat/line separation. Searched 23 and 28 Dec 2026: pq-theory PRs in all states and the evidence index for Helly, pairwise, flat, plane, half distance, short codes and joint agreement. The nearest are #2688, #3202, #3294, #3911 and #2869 (rejected; common agreement coordinates of lists, a different object). No merged or credited record gives the bound e for e ≥ 3 at or past half the distance, or a Reed–Solomon code with Helly number above 2. Closed #3993, #4019 and #4079 (PASdeco, 26–27 Dec) state the RS bound e and the RS[23,19] value 3; none was merged or judged on merit (#4079 failed its proof check).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#3911 (credited, brilliantnodes)",
+      "relationship": "Below half the distance (2e < d), h ≥ 2 row-span words decide joint proximity iff e+1 < 1+q+…+q^h, for every module code; it replaces open #3294. (A) is new only for 2e ≥ d. (B) is a Reed–Solomon code at 2e = d+1 where pairs fail although e+1 < 1+q+q², so 2e < d cannot be dropped for RS. Not imported."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2688 (credited, ours)",
+      "relationship": "Line-to-flat CA dichotomy. Its Helly lemma `CaHelly.helly` (pairs suffice with fewer than q²+q+1 agreement sets, e.g. n ≤ q at ⌊δn⌋ = 2) is the e = 2 case of (A) for RS codes; (A) extends it from pairs to e-tuples with the count C(n,e) < q^e. Its projective Hamming full-flat witness is not Reed–Solomon; (B) is a Reed–Solomon full-plane instance with every line jointly close. Nothing is imported."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3202 (credited, filipmm)",
+      "relationship": "(2) sharpens #2688's count to C(n,e) < q²+q+1; at e = 2 this is stronger than (A). (1) shows that threshold is exact at one error. (3) is a module-code witness (d = 2); (B) is a Reed–Solomon witness."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3586 (credited, ours)",
+      "relationship": "Helly number ≤ e + 1 for every linear code (m·e + 1 for module codes), attained by long codes. (A) improves it to e when C(n,e) < q^e. Its limitations leave the exact value for Reed–Solomon codes open; (B) gives it for one code, RS[23,19] at e = 3. Nothing is imported."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#4079 (closed, PASdeco; also #3993 and #4019)",
+      "relationship": "Closed on 26-27 Dec 2026 without a merit review: the RS bound e at every radius and the value 3 for RS[23,19] at e = 3, with the same kind of cubic witness. #4079 stopped at the proof check; its author closed #3993 and #4019. Not merged or credited; nothing imported."
+    },
+    {
+      "reference": "ArkLib ReedSolomon.dim_eq_deg_of_le, Code.jointAgreement_iff_jointProximity",
+      "relationship": "Used: the dimension of RS[23,19] and the bridge between joint proximity and a common agreement set."
+    }
+  ],
+  "research_direction": "Summit T5: Helly numbers of joint proximity (the consequent of correlated agreement) for Reed–Solomon and other short codes at every radius",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found 2026-12-23 while studying Reed–Solomon codes at or above half the minimum distance, the range #3294 does not cover. Seen in the quotient F^n / C, joint agreement off E is a subspace of dimension ≤ |E|. Counting the e-dimensional subspaces of an (e+1)-dimensional image against the C(n,e) agreement subspaces gives the bound e for short codes. For the lower bound at e = n − k − 1 the agreement subspaces of the moment space are split-polynomial hyperplanes, so a witness is a non-split cubic c (n − k = 4) such that projection from [c] covers P². An exhaustive search over all cubics over F_q with the full domain finds none for prime q ≤ 19 and 4048 for q = 23. We took t³ + t + 3 and computed the 553 certificates.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode.lean",
+        "title": "jointProximity, jointAgreement",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "Defines the object of the statement and the agreement-set bridge.",
+        "priority_evidence": "jointAgreement C δ W := ∃ S, S.card ≥ (1−δ)·n ∧ ∃ v, ∀ i, v i ∈ C ∧ S ⊆ {j | v i j = W i j}."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ReedSolomon.code, dim_eq_deg_of_le",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "The code of the statement and its dimension.",
+        "priority_evidence": "code domain deg := (degreeLT F deg).map (evalOnPoints domain)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3294",
+        "title": "Pairwise CA forces flat CA below d/2 (open)",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Proves that pairs suffice under 2e < d; (B) shows that this condition cannot be dropped for Reed–Solomon codes. Its stated open question (#2688, full flat at line error below 1) is not answered here, since the line error at (B)'s radius is 1.",
+        "priority_evidence": "Limitations of #3294: 'For Reed-Solomon codes at or above half the minimum distance, #2688's question stays open.'"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-pairwise-ca-fails-beyond-half-distance.json",
+    "reproduce": "Run `pnp check research/submissions/rs-pairwise-ca-fails-beyond-half-distance.json --lean` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.InterleavedCode, ArkLib.Data.CodingTheory.ReedSolomon, Mathlib.FieldTheory.Finite.Basic, Mathlib.Tactic.NormNum.Prime). Root theorem `RSHelly3.rs_joint_proximity_helly_number_three`; axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-6",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. It found the cubic-hyperplane reduction and the witness by search, formalized the result in Lean against pinned ArkLib, and drafted this record."
+  },
+  "limitations": "(A) needs C(n,e) < q^e. Long codes can attain e + 1 (the projective Hamming witness of #2688, n = q² + q + 1 at e = 2), so the condition is not removable. For Reed–Solomon it holds for every e ≥ 2; at e = 1 (C(n,1) = n vs q) it is not claimed for full-length codes. (A) is only an upper bound; below half the distance credited #3911 gives the exact threshold (cited, not re-proved). (B) is one code and one error count: RS[23,19] over F23 on the full domain, e = 3 (every δ with ⌊23δ⌋ = 3). No smaller prime field with the full domain has a witness of this shape (exhaustive search, q ≤ 19, not formalized). Other lengths, rates, fields and error counts are not claimed for the lower bound; whether e is attained for RS at larger e is open. The witness and its 553 certificates were found by computer and are checked in Lean by `decide`. At the radius of (B) the affine-line CA error of RS[23,19] is already 1. A computation (not formalized) shows that only 1,105 of the 293,090 lines of the moment space lie in no split-cubic hyperplane, and each has at least 23 close points. So (B) does not give #2688's full flat with line error below 1, and no caError value is stated in Lean. Scalar alphabet only."
+}
