@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: the printed subspace-design profile is the sharp FRS/UM profile one dimension up: list size 2 at every s, n, even codimension over large fields",
+  "claim": "The printed subspace-design profile at dimension s*v is the sharp (k-1)-level profile one dimension up, so a one-notch folded Reed-Solomon (FRS) or univariate multiplicity (UM) subcode is a printed design, and one block-product codeword puts a list of size 2 at radius (1-R)/2. Root PrintedListTwo.result (Lean 4.36.0, pinned ArkLib 08dd9464, no dependency), stated over ArkLib's CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate, with the profile and radius verbatim as in #3863 and #4516 (#4358 states the same profile through a local abbrev, #4109 at s = 1).\nTheorem. Let s, v, m >= 1 and n = v + 2m. Let F be a field that is finite with s*n < |F|, or has characteristic 0 or at least s*v + 1 and at least n elements. Then some C <= (Fin n -> Fin s -> F) has dim C = s*v, alphabetRate C = R = v/n, is a subspace design for the printed profile tau r = s*R/(s-r+1) on 1 <= r <= s (1 outside), and has Lambda(C, (1-R)/2) >= 2.\nProof (all formalized). (1) Profile identity: ArkLib's isSubspaceDesign_frsCode_sub_one and isSubspaceDesign_umCode_sub_one give the code enc(degreeLT k) the profile (s*rho - 1/n)/(s-r+1). At k = s*v + 1, s*rho - 1/n = s*v/n = s*R(C), so the two profiles coincide, and IsSubspaceDesign passes to subcodes because it quantifies over subspaces A <= C. (2) Witness: C = enc(degreeLT(s*v - 1)) + span{enc f}, where f has degree s*v and enc f vanishes on the first v blocks. For FRS, take domain i = w^(s*i) for a generator w of the units of F and f = prod_{b<v} prod_{j<s} (X - w^(s*b+j)). For UM, take f = prod_{b<v} (X - a_b)^s. The encoder is injective below degree s*v + 1, so dim C = s*v. (3) The word equal to enc f on blocks v..v+m-1 and 0 elsewhere is within m blocks of both 0 and enc f, and m/n = (1-R)/2.\nConsequences (prose, from credited records, under the same field hypothesis). With #3863: a printed design of dimension D with Lambda((1-R)/2) >= 2 exists iff D = s*v with 1 <= v <= n - 2 and n - v even (v = 0 and v = n give Lambda <= 1). With #4358 (at rate (n-2m)/n, Lambda >= 3 forces m(s+3) <= 2n and 3m <= n): for n > 2m, the maximum Lambda over printed designs at that rate is exactly 2 whenever m(s+3) > 2n or 3m > n. This includes every s >= 2n - 2 at m = 1, the case #4516 and #4358 left open. The converse direction is known only at m = 1, n >= 5 (#4516).",
+  "novelty": "Gaps closed, verbatim: #4109 'for s >= 2 which parameters (s, dim C, n) realize Lambda >= 2 under the printed profile remains open'; #4516 'Lambda >= 2 for s >= 2n - 2 at rate (n-2)/n remain open, as in #4358'; #4358 'Lambda>=2 for s>=2n-2 at rate (n-2)/n open'; #3863 'sufficiency (which parameters realize Lambda >= 2 ...) is not formalized here'. All four are settled over finite fields with s*n < |F|, every field of characteristic 0, and characteristic >= s*v + 1 with |F| >= n.\nNew argument: the profile identity (printed at dimension s*v = sharp for FRS_{sv+1} and UM_{sv+1}) makes every s*v-dimensional subcode of those codes a printed design with no new design bound to prove. A block-product polynomial then supplies the list. Earlier realisations (#3610, #4109, #4516) were explicit codes with hand-proved design bounds at two rates: 1/n (odd n) and (n-2)/n (s <= 2n-3).\nConsumer: ArkLib's ListDecodability/Bounds/SubspaceDesign.lean, whose subspaceDesign_lambda_le docstring shows the printed premise false by an F_2 example at s = 1, n = 3, L = 1 and an exhaustive F_2 sweep at (s, n) in {(1,3), (1,4), (2,3)}. This record gives the L = 1 failure at every s, n and even codimension n - v, inside FRS and UM codes, over the stated fields.\nSearch, 29 Dec 2026, all pq-theory PRs through #4584, titles and bodies ('printed', 'subspace design', 'Lambda', 'isSubspaceDesign_frsCode', 'FRS subcode', 'multiplicity subcode', '#3863', '#4109', '#4358', '#4516'). The only open PR in the lane is #4524, a different statement; #4272 (Lambda >= 3 forces rate >= 1/3) is closed. No PR realises Lambda >= 2 for s >= 2n - 2 or uses FRS or UM subcodes.",
+  "prior_art": [
+    {
+      "reference": "ArkLib (pinned 08dd9464) https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean: isSubspaceDesign_frsCode_sub_one, isSubspaceDesign_umCode_sub_one, IsSubspaceDesign; ReedSolomon/Folded.lean and ReedSolomon/Multiplicity.lean: encoders, Admissible, injectivity lemmas",
+      "relationship": "The design bounds used here: FRS and UM codes are subspace designs for the sharp (k-1)-level profile (Wronskian root counts, ArkLib contributors). Applied at k = s*v + 1 and passed to the subcode C, with the encoders' injectivity on degreeLT."
+    },
+    {
+      "reference": "ArkLib (pinned 08dd9464) https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean: subspaceDesign_lambda_le docstring",
+      "relationship": "Records that [CZ25] Theorem B.5 is false at the printed k-level profile, with an F_2 example at (s, n) = (1, 3), L = 1 and an exhaustive F_2 sweep at (s, n) in {(1,3), (1,4), (2,3)}. This record gives the L = 1 failure at every s, n and even codimension over the stated fields."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4516 (credited, inescz-cyber): printed-profile sufficiency at m = 1, kernel code with Lambda = n - 2 exactly for s <= 2n - 3, every field",
+      "relationship": "Its limitation 'Lambda >= 2 for s >= 2n - 2 at rate (n-2)/n remain open' is answered over the stated fields. It also gives the converse of the #4358 bound at m = 1, n >= 5. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4358 (credited, halihalibt): at rate (n-2m)/n, printed-profile Lambda >= 3 forces m(s+3) <= 2n and 3m <= n",
+      "relationship": "Combined with this record (prose, over the stated fields, n > 2m): the maximum Lambda is exactly 2 whenever m(s+3) > 2n or 3m > n. Its limitation 'Lambda>=2 for s>=2n-2 at rate (n-2)/n open' is answered. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3863 (credited, xiaoyu7799): printed-profile Lambda >= 2 forces s | dim C and n - dim C/s even",
+      "relationship": "Necessity. This record is the matching sufficiency, for 1 <= v <= n - 2, over the stated fields; #3863's condition is not sufficient over F_2 in general (see limitations). Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4109 (credited, xiaoyu7799): printed profile at s = 1 realised with Lambda >= 2 at rate (n-2)/n, every field",
+      "relationship": "Answers its limitation 'for s >= 2 which parameters (s, dim C, n) realize Lambda >= 2 ... remains open'. The two-codeword step (encard_le_Lambda_of_subset_closeCodewordsRel) follows its pattern."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3610 (credited, chuanqili77): printed profile cannot force list size 1, rate 1/n, odd n, every s and field",
+      "relationship": "The v = 1 case, over every field. This record covers every v >= 1 with n - v even, over the stated fields. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3423 (credited, vanthanh1230): FRS and UM codes meet the improved profile (k-r)/(n(s-r+1)), exact at k = s + 1; https://github.com/MuncleUscles/pq-theory/pull/3163 (credited, filipmm, this wallet): the FRS design needs only ord(w) >= k",
+      "relationship": "Neighbouring results on the same ArkLib design theorems; neither realises lists under the printed profile. Not used: this record applies ArkLib's (k-1) profile directly."
+    }
+  ],
+  "research_direction": "Summit T5: subspace-design profiles and list decoding up to capacity (printed vs sharp profile)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A limitation scout read the printed-profile lane (#3610, #3863, #4109, #4358, #4516) and compared the printed profile with the sharp profile of ArkLib's FRS and UM design theorems; the one-dimension shift makes them equal. An independent review checked the design bound over every subspace (full Grassmannian, exact fractions) for six FRS and four UM cases, including s = 2n - 2, and the F_2 [9,5,4] nonexistence."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/printed-design-list-size-two-every-parameter.json",
+    "reproduce": "Run pnp check research/submissions/printed-design-list-size-two-every-parameter.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign at pinned ArkLib 08dd9464; no dependency). Selected theorem PrintedListTwo.result; canonical statement 22396 B. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the FRS and UM subspace-design theorems and the encoder injectivity lemmas (ArkLib contributors), the necessity results #3863 and #4358, and the earlier realisations #3610, #4109 and #4516. Ours: the profile identity (printed at dimension s*v = sharp for FRS_{sv+1} and UM_{sv+1}), the subcode witnesses with block-product polynomials, the two-codeword ball and the Lean formalization. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Field hypothesis: finite with s*n < |F|, or characteristic 0 or >= s*v + 1 with |F| >= n. Small fields of small characteristic stay open. There #3863's condition is not sufficient: s = 1, n = 9, dim C = 5 over F_2 meets it, but no binary [9,5,4] code exists, so no printed design does either. #4516 covers s <= 2n - 3 over every field. What is new: v = 1 is #3610's family. At m = 1, n = 3 and n = 4 have one-line witnesses over every field ({(x,0,x)} and {(a,a,b,b)}). The new content is v >= 2 and n >= 5. The root states Lambda >= 2. The iff with #3863 and the exact maximum 2 from #4358 are prose, not Lean conjuncts. This record makes no claim about Lambda >= 3, for these codes or in general (the general-m sufficiency stays open, as in #4516). The design property comes entirely from ArkLib; the new content is the profile identity, the witness and the coverage. Not an enrolled milestone."
+}
