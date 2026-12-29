@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CA and MCA breakdown in the q^s-ary entropy band for s-MDS, FRS, UM, and interleaved RS codes",
+  "claim": "For finite field F (size q), nonempty finite iota (size n), s, f in N, Q = q^s >= 10, delta = f / n, and 1 - qEntropy Q (f / n) + 2 / n + sqrt((qEntropy Q (f / n) - f / n) / n) <= rho <= 1 - f / n - 2 / n: (1) s-MDS: ModuleCode C <= (iota -> Fin s -> F) with n <= Q, Nat.card {c // c in C.carrier and forall i in T, forall j, c i j = 0} = q^(k - s * T.card) (Nat sub) for T, v with forall c in C.carrier, f < hammingDist v c, and rho = k / (s * n) in band has ProximityGap.epsCa (F := F) C.carrier delta delta = 1 and CoreDefinitions.mcaError (CoreDefinitions.AffineLineGenerator F) C delta = 1. (2) FRS: frsCode domain k s omega (omega != 0, Admissible (univ.map domain) s omega) has epsCa = mcaError = 1 in band. (3) UM: umCode domain k s (ringChar F = 0 or k <= ringChar F) has epsCa = mcaError = 1 in band. (4) IRS: ModuleCode.moduleInterleavedCode F F (Fin s) iota (code domain k0) with k0 / n in band has epsCa = mcaError = 1. (5) Entropy gap: for q >= 2, s >= 1, x in [0, 1], qEntropy (q^s) x - x <= Real.log 2 / (s * Real.log q).",
+  "novelty": "ArkLib's rs_epsCa_eq_one_of_entropy_rate handles scalar s = 1 RS (|F| >= 10). We lift Crites-Stewart second-moment counting to F-linear s-MDS codes over Fin s -> F (q^s >= 10) without s | k via codimension d = s * n - s * f - k, discharge frsCode, umCode (to k = ringChar F via min(s, ringChar F) multiplicities), and IRS, prove mcaError = 1 with epsCa = 1, and bound qEntropy (q^s) x - x <= log 2 / (s * log q).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Entropy.lean",
+      "relationship": "Proves s = 1 RS epsCa = 1 (|F| >= 10). Generalized here to s-MDS, frsCode, umCode, and IRS."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Frs.lean",
+      "relationship": "FRS MCA upper bounds below 1 - rho - 2 / t (s > 4 * t^2, primitive omega). Complementary epsCa = mcaError = 1 regime."
+    },
+    {
+      "reference": "Crites and Stewart, On Reed-Solomon Proximity Gaps Conjectures, IACR ePrint 2025/2046 (2025)",
+      "relationship": "Scalar second-moment CA breakdown. Lifted here to s-MDS codes without s | k."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Entropy/Counting.lean",
+      "relationship": "Supplies cs25OverlapSum, cs25_quadratic_entropy_gap_proof, cs25_shell_power_bound, cs25_entropy_shell_le_choose_proof, and nat_card_lt_pow_pred_of_weighted_bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ed88f33fd97b3727d045ae269dd062734d5e9225/research/submissions/mds-correlated-agreement-counting-barrier-near-capacity.json",
+      "relationship": "Mathlib s = 1 MDS barrier (>= 1 - 2 / a at n = 2 * a). We prove epsCa = mcaError = 1 for s-MDS and ArkLib codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/7d95a06b5cca0c4489b23e6be6d3049da49cb1c5/research/artifacts/t5-heterogeneous-jet-balanced-moments.json",
+      "relationship": "Heterogeneous retained-depth list-moment minimization for multiplicity codes, distinct from second-moment CA/MCA breakdown."
+    }
+  ],
+  "research_direction": "T5 FRS, UM, and IRS proximity-gap breakdown",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scalar-codimension second-moment agreement counting for s-MDS codes and min(s, ringChar F) root-multiplicity boundary words."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frs-um-entropy-epsca-one.json",
+    "reproduce": "Run pnp check research/submissions/t5-frs-um-entropy-epsca-one.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the s-MDS entropy-band CA and MCA breakdown theorem, FRS/UM/IRS instances, and entropy-gap bound in Lean 4.36.0 with AI assistance."
+  },
+  "limitations": "Holds only at grid radii delta = f / n inside the q^s-ary entropy band (q^s >= 10, n <= q^s) for F-affine lines, not curve generators or outside the band. Embedded frsCode, umCode, and IRS require n <= q (s * n < q for admissible frsCode at s >= 2), while s-MDS reaches n <= q^s over F_2 (s = 6, Q = 64, n = 40, f = 19, k = 114). Ordinary-derivative umCode needs ringChar F = 0 or k <= ringChar F."
+}
