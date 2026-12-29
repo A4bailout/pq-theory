@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact moving-set MCA overlap frontier: for two distinct batching seeds alpha, beta over a field F and Reed-Solomon dimension k>0, if the batched words u+alpha*v and u+beta*v agree with degree-<k codewords on agreement sets S and T respectively and the sets overlap in at least k+1 points, then a joint correlated-agreement pair of degree-<k codewords agrees with (u,v) on the whole overlap; and k+1 is sharp, since when |S|=|T|=k+1 and |S cap T|<=k there are words whose batched words vanish on S and T (agreeing with the zero codeword at both seeds) while no degree-<k pair agrees with (u,v) on S union T, so the joint list is empty. This classifies exactly when two-seed mutual correlated agreement with seed-dependent agreement sets implies correlated agreement.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "RsMovingSetMca.moving_set_mca_overlap_frontier. Summit T5, MCA versus CA rung with moving agreement sets. Let alpha != beta be batching seeds over a field F (finite-field F_q instantiation) and k > 0 the Reed-Solomon dimension. For received words u, v, suppose the batched word u + alpha*v agrees on a set S with a degree-<k codeword and u + beta*v agrees on a set T with a degree-<k codeword, where the agreement sets move with the seed as in mutual correlated agreement. If |S cap T| >= k+1, then there is a joint correlated-agreement pair (p,q), both of degree <k, agreeing with (u,v) on the whole overlap S cap T: the seed codewords are combined with the inverse seed difference, and the degree bound k is the exact threshold. Sharpness: if |S| = |T| = k+1 and |S cap T| <= k, there exist u, v whose batched words vanish identically on S and on T respectively, so both seed proximity tests pass against the zero codeword, yet no degree-<k pair agrees with (u,v) on S union T: the joint list is empty. The witness is a single-point spike supported on S minus T, invisible to both seed tests. Hence a two-seed MCA verifier decision is sound for correlated agreement exactly when it checks an overlap of k+1 agreement points; per-seed proximity alone, with overlap at most k, accepts words with empty joint list. The overlap size k+1 is the exact frontier with zero slack.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-moving-set-mca-overlap-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/rs-moving-set-mca-overlap-frontier.json --lean under Policy v7. Select RsMovingSetMca.moving_set_mca_overlap_frontier: two-seed moving-set MCA forces joint correlated agreement on the overlap iff the agreement sets overlap in at least k+1 points, with spike sharpness below the threshold. Root uses only Mathlib declarations, no auxiliary definitions in the root statement."
+  },
+  "kind": "lemma",
+  "limitations": "Stated for two seeds and two received words over a field, with exact agreement sets S and T (the MCA proximity situation at agreement level k+1); list sizes beyond the empty-versus-nonempty joint-list dichotomy, more than two seeds, curve batching, and agreement levels above k+1 with quantitative MCA error bounds are not stated here.",
+  "novelty": "Seed-MCA results fix a common agreement set and classify which seeds force joint agreement on it; folded-RS MCA classifies block overlap for folded codewords. Here the agreement set itself moves with the seed, which is the defining weakness of mutual correlated agreement against correlated agreement, and the classified quantity is the overlap size: k+1 overlapping agreement points force a joint pair on the overlap, while at overlap at most k both seed tests can pass against the zero codeword with an empty joint list over the union. The consumer is the two-seed MCA batching verifier in FRI/STIR-style proximity checks: it must check the k+1 overlap, and the spike witness shows any smaller overlap check is unsound.",
+  "prior_art": [
+    {
+      "reference": "Summit T5: folded RS mutual correlated agreement to one block above overlap, exact beyond-Johnson seed maximum (pq-theory PR 463, credited)",
+      "relationship": "Folded codewords and block overlap. Here unfolded two-seed batching, agreement sets move per seed, and the exact overlap threshold k+1 with empty-joint-list sharpness is classified."
+    },
+    {
+      "reference": "Summit T5: quadratic-curve MCA seed frontier (pq-theory PR 2951, credited) and extension-seed MCA frontier (PR 3148, credited)",
+      "relationship": "Common agreement set fixed, seed curve/extension classified. Here the set moves with the seed and the overlap size is the frontier quantity."
+    },
+    {
+      "reference": "Summit T5: Frobenius-orbit MCA frontier, trace separation exact (pq-theory PR 4006, credited)",
+      "relationship": "Three words, common set, trace-fibre seed classification. Here two words, seed-dependent sets, overlap threshold classification."
+    },
+    {
+      "reference": "Fast Reed-Solomon Interactive Oracle Proofs of Proximity (background)",
+      "relationship": "Background on FRI batching and proximity; the moving-set overlap frontier is proved here from first principles."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched pq-theory PRs via authenticated GitHub API 2026-12-30: slug rs-moving-set-mca-overlap-frontier 0, theorem moving_set_mca_overlap_frontier 0, intersection agreement correlated (nearest: folded-RS overlap PR 463 credited, distinguished), MCA CA agreement sets overlap 0, moving agreement set batching seeds 0, agreement set intersection batching forcing 0, MCA versus CA overlap k+1 0, two seeds different agreement sets (interleaving seed budgets, distinguished). Credited pq-theory slugs in local state: centre spectra, quadratic-curve and extension-seed MCA, Frobenius-orbit MCA. None states the moving-set overlap threshold. Frontier.json grep moving/overlap: no entry.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Ben-Sasson, Bentov, Horesh, Riabzev"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for FRI/MCA batching.",
+        "reference": "https://eccc.weizmann.ac.il/report/2017/134/",
+        "relationship": "Background on FRI proximity and batching; the moving-set MCA overlap frontier is proved here from first principles.",
+        "title": "Fast Reed-Solomon Interactive Oracle Proofs of Proximity"
+      }
+    ]
+  },
+  "research_direction": "T5 moving-set MCA: two seeds force joint correlated agreement iff agreement sets overlap in k+1 points",
+  "schema_version": 3,
+  "title": "Summit T5: moving-set MCA overlap frontier exact - two seeds force joint agreement iff sets overlap in k+1 points (formal)"
+}
