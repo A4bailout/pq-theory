@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact compressed QROM readout on record downsets and a parallel list prediction bound",
+  "claim": "Proves QromDownsets.result over VCVio.Quantum.Oracle.Compressed.Parallel, VCVio.Quantum.Oracle.Compressed.CellRead, and QuantumFoundations.Pure.Tensor (zero custom public definitions). For finite X with DecidableEq X, finite AddCommGroup Y with DecidableEq Y, let mu B D be the uniform probability over H : X -> Y that {i | H i not in B i} lies in D, and C = compressAll X Y * basisMatrix Database.ofFun. First, for B : X -> Finset Y with each B i nonempty and downset D : Finset (Finset X) (S in D and T subset S implies T in D), letting P project onto databases with isSome support in D and R onto tables with forall i, H i in B i, squared l2-operator norm ||P * C * R||^2 = mu B D. Second, for any LocalSig, I, x : QuantumComp L (qromBatchSpec X Y) W A with x.IsPointBound q, SubState rho, and B : (Sigma a, W a) -> X -> Finset Y, qromBatchEvalDistMap I x rho (fun H p => forall i, H i in B p i) {True} <= tsum p, ENNReal.ofReal (mu (B p) (univ.filter fun S => S.card <= q) * ((compressedRuntime X Y).batch.jointPost I x rho p).matrix.trace.re).",
+  "novelty": "Establishes the exact squared l2-operator norm ||P * C * R||^2 = mu B D for nonempty lists B : X -> Finset Y and downsets D, and lifts the bound (without nonempty B p i) to adaptive parallel QROM programs under IsPointBound q. Unlike singleton cylinder bounds summing exact-assignment estimates (e.g. 5/4 before capping vs exact squared norm 1/2 and batch upper bound 1/2 for three size-2 lists over four answers at q = 1, where norm tightness does not imply program attainment), this handles leaf-dependent product lists directly via one-cell Equiv.piSplitAt + cellCompress isometry, downset bit replacement, and batch sequentialization.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Parallel.lean",
+      "relationship": "Provides matrix_jointPost_compressedRuntime_batch and outcomeLawWith_compressedRuntime_batch, without downset norms or list bounds."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Equivalence.lean",
+      "relationship": "Defines evalRow and sequential compressed-oracle equivalence, lifted here to ||P * C * R||^2 = mu B D and parallel list prediction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/qrom-sharp-cylinder-concentration.json",
+      "relationship": "Proves the singleton-list cylinder case (|B i|=1 on fixed coordinates, univ elsewhere, card <= q) in sequential qromSpec, whereas we generalize to arbitrary lists B, downsets D, and leaf-dependent parallel qromBatchSpec."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/qrom-exact-sparse-relation-readout.json",
+      "relationship": "Computes branchwise coherent readout Gram entries over size <= q databases for indexed tables, whereas we prove ||P * C * R||^2 = mu B D and parallel list bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/qrom-affine-readout-spectrum.json",
+      "relationship": "Computes singular values for binary affine tables at weight <= q, whereas we cover general AddCommGroup Y product lists and downsets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/parallel-qrom-direct-product-threshold-tight.json",
+      "relationship": "Proves shared-target parallel direct-product and threshold bounds via exponential potentials, whereas we treat downset readout norms and leaf-dependent product lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/total-table-range-projector-frontier.json",
+      "relationship": "Computes total-table range projector (C B)(C B)^H, whereas we bound ||P * C * R||^2 for downset mask P and list projector R."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/276",
+      "relationship": "Zhandry (CRYPTO 2019) introduced compressed-oracle query recording used here to bound parallel list prediction."
+    }
+  ],
+  "research_direction": "Summit T1: reusable compressed-oracle library theorems for exact downset readout and adaptive parallel QROM list prediction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked pinned VCVio compressed-oracle modules and merged pq-theory T1.4 readout, cylinder, and parallel-QROM submissions, finding no arbitrary-downset product-list norm or adaptive leaf-dependent batch bound. Derived via one-cell compression isometry on isolated coordinates of C * R * v and downset-closed occupancy-to-miss bit replacement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-product-list-record-downsets.json",
+    "reproduce": "Run `pnp check research/submissions/qrom-product-list-record-downsets.json --lean` with `TRUSTED_LEAN_IMAGE=ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c` under pq-theory Wave 2 Policy v7 (Lean 4.36.0)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and proved QromDownsets.result with AI assistance and independent Docker verification."
+  },
+  "limitations": "Applies to finite X, finite AddCommGroup Y, and adaptive qromBatchSpec programs under IsPointBound q in the idealized QROM. Norm equality assumes every B i is nonempty and D is downward closed. The batch bound is a trace-weighted upper bound and does not construct a matching quantum algorithm or treat depth-only bounds."
+}
