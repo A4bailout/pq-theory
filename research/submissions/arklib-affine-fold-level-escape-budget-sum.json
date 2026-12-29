@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Level soundness of the ArkLib relative fold round check: a passing round escapes on at most budget * q challenges, a k-round level on at most k * budget * q",
+  "claim": "Proves Contribution.level_escapes_sum_le_of_check over the pinned ArkLib@08dd9464 (checkAffineFoldLevel, checkAffineFoldRound, roundBlockLength, roundDegreeBound, roundAgreementThreshold, badRelativeAffineFoldChallenges, pairList; no self-defined notion in the statement). Let F be a finite field with q = |F| > 0 and let the evaluation domain have the level's block length, that is |iota| = roundBlockLength kappa R. Fix interleaved words f, g in (Fin t -> iota -> F), linear functionals L0, L1 on tuples, a claim value c, a near-pair predicate Bp and the fold data u0, v, c0, c1. Assume for each round index i that every pair of pairList at threshold roundAgreementThreshold k Aend (i + 1) - 1 and degree roundDegreeBound kappa k which satisfies Bp violates the claim. Then if checkAffineFoldLevel q budget (kappa, R, k, Aend, rounds) returns true: the level has exactly k rounds; the escape set badRelativeAffineFoldChallenges of each round has at most budget * q elements; and those cardinalities sum over the level to at most k * (budget * q), all in the rationals. The companion Contribution.round_escapes_le_of_check gives the single-round bound from checkAffineFoldRound alone.",
+  "novelty": "The library states this connection in prose and never proves it. The docstring of ReedSolomon.checkAffineFoldRound_sound says of its own conclusion: \"This is only the numerical inequality. By ReedSolomon.card_badRelativeAffineFoldChallenges_le_integerAffineCount, it bounds the escapes of a round by budget * q only when every pair of the list at threshold A - 1 that satisfies the predicate Bp also violates the original claim.\" No theorem in the library performs that step. checkAffineFoldRound_sound ends at an inequality between integer counts, the bridge lemma is stated for free parameters, and nothing joins them; checkAffineFoldLevel_round only destructures a passing level into its rounds and says nothing about escapes. This record supplies the join, which needs the checker's cleared-fraction form divided through by q and the checker's n and q reconciled with the ambient Fintype.card iota and Fintype.card F, and then the accumulation over the level, which the library does not state at all. At the research tip e57937ba, 918 records and 339 open PRs: checkAffineFoldLevel, checkAffineFoldRound, badRelativeAffineFoldChallenges and roundBlockLength appear in no record and no open PR, so the round-budget layer is unmined; integerAffineCount appears in one record (arklib-integer-root-budget-exact-frontier), which is about the admissibility arithmetic and proves nothing about escapes or levels. Dated checks are evidence, not a claim that all related work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/RoundCheck.lean, checkAffineFoldRound_sound and checkAffineFoldLevel_round",
+      "relationship": "The numerical round check and the level destructuring, both used here. Their docstrings name the escape bound this record proves as a consequence that the library itself does not carry out."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/RelativeFold.lean, card_badRelativeAffineFoldChallenges_le_integerAffineCount",
+      "relationship": "The bridge from escape cardinality to the integer count, used here at the round's parameters. It is stated for free parameters and is never instantiated at a checked round in the library."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited record arklib-integer-root-budget-exact-frontier",
+      "relationship": "The only credited record touching integerAffineCount. It concerns the admissibility arithmetic of the integer parameters and proves nothing about escape sets, rounds or levels, so it neither contains nor is contained in this result."
+    }
+  ],
+  "research_direction": "Turning the round-budget layer into protocol soundness: the probability form of the escape bound, and rounds whose words and claims actually refold.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A library docstring that asserts a consequence it does not prove: checkAffineFoldRound_sound says its inequality bounds the escapes of a round under a stated hypothesis, and no theorem performs that step."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-affine-fold-level-escape-budget-sum.json",
+    "reproduce": "Formal Lean over ArkLib at the pinned commit 08dd9464aa25b80202f3877103676d59f24aa013 with Lean v4.36.0. Axioms [propext, Classical.choice, Quot.sound] and no others, no sorry, no admit, no native_decide. Build: lake env lean on the artifact source as its only file against a built ArkLib at that commit, importing only ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.AffineCombiner.RoundCheck and ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.AffineCombiner.RelativeFold; the build returns exit 0 with an empty log, warnings included. All source is this record's own; no declaration is copied from another submission. The submitted artifact is 5570 bytes, sha256 d7b863f790ec2ab456fa9c82e04fb565103f4c85b564d6e287daf59086cc3c07; its embedded Lean source is 5147 bytes, sha256 67fc7731bd5908cfdae61c94d6e0e8b38197b1972f29a83864529e14d8c47b50."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The first theorem joining the ArkLib relative fold round checker to the escape set it is designed to bound, and the accumulation of that bound across the rounds of a checked level."
+  },
+  "limitations": "This is the budget accounting of a level, not the composition of a multi-round protocol. One instance is fixed across the rounds: the same words f and g, the same functionals L0 and L1, the same claim value c and the same predicate Bp serve every round, whereas a real execution refolds the words and changes the claim each round, so the sum bounded here is the sum of per-round escape counts for one fixed instance. The degree bound roundDegreeBound kappa k and the block length roundBlockLength kappa R are likewise the level's, constant across its rounds; only the agreement threshold varies with the round index. The violation hypothesis is assumed, not discharged, exactly as the library's bridge lemma assumes it. The conclusion is a bound on cardinalities in the rationals, not on a probability: the step from budget * q escaping challenges to an escape probability of budget / q over a uniform challenge in F squared is not taken. Nothing is proved about soundness of any protocol, nor about Jo26 Theorem 5.2 or multi-round folding with linear claims, which remain open."
+}
