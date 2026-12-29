@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: caching oracle forwarded budget frontier - repeats collapse to distinct uncached (formal)",
+  "claim": "One theorem, Contribution.result, over pinned VCVio OracleSpec.cachingOracle. For every oracle spec, program oa and initial cache: the forwarded per-index query budget is exactly the uncached indicator (1 at indices absent from the cache, 0 at precached indices); on a finite index type the total forwarded budget is at most the number of uncached indices, and at most min(n, that number) when the source program has total budget n, however often it repeats queries; and querying a nodup list of distinct uncached indices (nonempty answers) has exact minimal forwarded total budget equal to the list length. Repetition collapses to distinct uncached count.",
+  "novelty": "Three-proof (a)+(c): upstream cachingOracle.isPerIndexQueryBound_run_simulateQ and isTotalQueryBound_run_simulateQ only preserve the source budget qb or n. Changed question: exact forwarded budget for every program and initial cache. A forwarded query caches its index, so the per-index forwarded budget is the uncached indicator, total forwarded is at most min(source n, number of uncached indices), and distinct uncached queries attain their length exactly, so repetition is free after the first miss and the distinct count is the priced worst case. Corpus 2026-12-29 incomplete=false: cachingOracle+IsPerIndexQueryBound 0, cachingOracle+forwarded 0, withCaching+per-index 0, uncached indices query bound 0, cachingOracle 4 (fresh-hit probability #4036/#4244, one-step support dichotomy #2917 merit 0, Merkle #3373; none states a forwarded budget). Nearest credited budget frontiers #2809 sequentialize and #3008 classical batch are different handlers and preservation iffs, not cache collapse.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/CachingOracle.lean",
+      "relationship": "Pinned cachingOracle and source-budget preservation theorems; exact forwarded collapse frontier proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2917",
+      "relationship": "Closed merit 0 one-step support dichotomy and repeat consistency; no forwarded per-index or total budget for arbitrary programs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2809",
+      "relationship": "Merged sequentialize budget iff for parallel batches; different handler, no caching or distinct-index collapse."
+    }
+  ],
+  "research_direction": "Summit T1 QROM query budgets: caching and lazy random-oracle forwarded-query accounting.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Anchor priced before build from upstream preservation-only scope. Corpus 2026-12-29 incomplete=false totals 0,0,0,0,4 as in novelty. Proof by induction on the program, hit/miss cache cases, erase-one uncached count, nodup sharpness iff. Lean 4.36.0 compile exit 0 unwrapped and checker-wrapped, axioms propext/Classical.choice/Quot.sound, canonical pp.all root 7676 bytes, source 7416 bytes, imports 1, no defs, no match, splitter clean, triviality predicted 0/4.",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "VCVio@27feb655 is the pq-theory pin; cachingOracle and its preservation theorems are pinned upstream declarations.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/CachingOracle.lean",
+        "relationship": "Pinned caching handler whose exact forwarded budget frontier is proved here.",
+        "title": "VCVio caching oracle at the pinned commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-caching-oracle-forwarded-budget-frontier.json",
+    "reproduce": "Lean 4.36.0; compile bundle source with import VCVio.OracleComp.QueryTracking.CachingOracle, lean exits 0 unwrapped and checker-wrapped and #print axioms Contribution.result reports only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153e86300c93a138dff5c2c45a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "I anchored on the upstream preservation-only budget scope, searched the pq-theory corpus (zero hits on cachingOracle forwarded/per-index budget), and proved the exact forwarded collapse frontier with sharp distinct-query witness by program induction."
+  },
+  "limitations": "Syntactic forwarded-query budgets only, not distribution or advantage bounds. Total collapse needs a finite index type; sharpness needs nonempty answer types and a cache missing every listed index. Programmed or seeded handlers are not covered."
+}
