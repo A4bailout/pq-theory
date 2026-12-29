@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: char-2 gap-two list: the trace (k = 0 mod 4) and b = a^2 (k = 1 mod 4) provably change it (#2832 open items); exact values for all k, q = 2^r (formal)",
+  "claim": "Proves the two items credited #2832 left open: 'That the trace changes the count for k = 0 mod 4 was checked only by exhaustive search, not proved' and 'part (1)'s two values differ for k = 5 ... but this is not proved for k > 1'; and gives exact values for every k >= 1. Root GapTwoParity.result (Lean 4.36.0, Mathlib only, no dependencies; baseline-only statement with local lets).\nSetting of #2552 and #2832: F a finite field with 2 = 0, q = |F|, h a centre of degree exactly k+2, L(k,h) = number of polynomials of degree < k agreeing with h in exactly k+2 points of F; a = h_{k+1}/h_{k+2}, b = h_k/h_{k+2}, beta = h_k h_{k+2}/h_{k+1}^2 (= b/a^2), AS = {c^2 + c}, m = k+2.\nPart 1 (parity, every q with k+2 <= q). (B) k = 1 mod 4: if b = a^2 holds for h and fails for h', then L(h) + L(h') is odd, so L(h) != L(h'). (A) k = 0 mod 4: if a, a' != 0, beta is in AS and beta' is not (trace 0 versus trace 1), then L(h) + L(h') is odd, so L(h) != L(h'); and for q = 2^r the odd class is identified: L is odd iff (beta in AS iff (k/4) r is even), i.e. the odd class is Tr(b/a^2) = (k/4) r mod 2.\nPart 2 (exact, q = 2^r, r >= 2). Let Q = 2^(r-2), e = 2^floor((r-2)/2), d = 0 (r even) or e (r odd), P_r = (1+X)^(Q+e)(1-iX)^(Q+d)(1-X)^(Q-e)(1+iX)^(Q-d) in C[X], p_m its X^m coefficient, kappa = 1 (r even) or i (r odd). Then:\nk = 0 mod 4, a, a' != 0, beta in AS, beta' not in AS: q(L - L') = 2 kappa p_m and q^2 (L + L') = 2(C(q,m) + C(q/2,m/2)); a = 0: q^2 L + (q-1) C(q/2,m/2) = C(q,m).\nk = 1 mod 4, b = a^2 for h, not for h': q(L - L') = (2e - 2di) p_m and q(L + (q-1)L') = C(q,m).\nk = 2 mod 4, a != 0: q^2 L + C(q/2,m/2) = C(q,m); a = a' = 0, b = 0, b' != 0: L - L' = p_m and q(L + (q-1)L') = C(q,m) + (q-1)C(q/2,m/2).\nk = 3 mod 4, b = 0, b' != 0: q(L - L') = (2e + 2di) p_m and q(L + (q-1)L') = C(q,m).\nEach pair of equations is linear in (L, L'), so solving it gives L for every centre and every k >= 1 (k = 1, 2 recover credited #2832 (3) and #2552 (B)). Example: F_16, k = 4 gives 28, 31, 32, as #2832 found by search.\nLean names: R k j: k%4=j; H: deg h = k+2; U: a != 0; Z: b = 0; T: beta in AS; S: b = a^2; D: L - L' in C; W: q(L + (q-1)L'); N, N2: C(q,m), C(q/2,m/2); P m: p_m; E, E': 2e, 2di.\nProof. Part 1: S -> S + a is an involution on m-subsets with sum a and pair sum b; its fixed sets are unions of cosets of {0, a} (their sum is a automatically); y -> y^2 + ay maps the cosets onto a^2 AS, an additive subgroup of size q/2, where odd-size subset sums are equidistributed; the count j X = C(q/2 - 1, j - 1) with C(2^n - 1, i) odd (Pascal and Nat.Prime.dvd_choose_pow) makes it odd. Part 2: a ZMod 4 quadratic refinement phi of Tr(xy), built by extending over subgroups, gives (-1)^Tr(e2 S) = i^(phi(sum S) - sum phi); a character sum turns every twisted class count into the X^m coefficient of prod_x (1 + i^(-phi x) X); the Gauss sum identity G^2 = q i^phi(1) fixes the value counts of phi up to a rotation, so the product is P_r with X scaled by a fourth root of unity.",
+  "novelty": "New: #2832 proved invariance only; its limitations say the trace dependence (k = 0 mod 4) was 'checked only by exhaustive search, not proved', that part (1)'s values differ 'is not proved for k > 1', and 'No closed form is given for k >= 4'. #2552 claims no closed form for general k. This record proves both inequalities for every admissible k and q (identifying the odd trace class), and gives exact values in all four residues for q = 2^r, r >= 2, in terms of one explicit polynomial coefficient p_m.\nNew arguments: (i) the translation involution whose fixed sets are coset unions, reduced to odd subset sums in an F_2-hyperplane; (ii) the twisted-product identity turning every class difference into one coefficient p_m. Classical tools, not claimed: Z4-valued refinements of Tr(xy) and their Gauss sum G^2 = q i^phi(1) (Brown 1972; Galois-ring sums of Hammons et al. 1994; Kuz'min 1991 for prescribed first two coefficients); here derived elementarily and applied to split polynomials. The k = 1, 2 values are credited (#2832, #2552).\nCopied with credit, CC0, no formal dependency: #2832's locator reduction, affine transport, characteristic-2 casts and Artin-Schreier lemmas (which #2832 took from #2552), and #2552's k = 2, 3 mod 4 vanishing-pattern invariance. Not used: #2363, #2782, #3491.\nConsumer: Summit T5 full-field Reed-Solomon list sizes at gap two in characteristic 2 (binary-field RS): #2832's invariants now provably separate the lists, and the list size is an exact formula instead of an exhaustive search; the parity rule is a one-line test of which trace class is larger in parity.\nSearch, 28 Dec 2026, all pq-theory PRs through #4447, titles and bodies ('#2832', 'gap-two', 'Tr(b/a', 'trace changes', '0 mod 4', 'Artin', Mojtabaa09's PRs): only the credited lane records #2363, #2552, #2782, #2832 treat this list; none proves the inequalities or the exact values.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2832 (credited, Mojtabaa09): gap-two list in characteristic 2 for k = 0, 1 mod 4: Artin-Schreier trace and b = a^2 invariants, exact k = 1 count",
+      "relationship": "Its two open items (trace dependence for k = 0 mod 4 'checked only by exhaustive search, not proved'; part (1)'s values differ 'not proved for k > 1') are proved here, and its 'No closed form is given for k >= 4' is answered by Part 2's explicit formula through p_m; its exact k = 1 count is the k = 1 case of Part 2, not claimed. Its invariance lemmas (fibre2_mod2, fibre2_mod3), locator reduction, transport and Artin-Schreier lemmas are copied with credit (CC0); its root theorem is not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2552 (credited, Indri5780): gap-two list size in the excluded characteristics: vanishing dichotomy in char 2",
+      "relationship": "Source of the locator reduction and of the k = 2, 3 mod 4 vanishing-pattern invariance (fibre2_pattern, copied with credit, CC0), used for the k = 2, 3 mod 4 exact values of Part 2; its 'No closed form is claimed for general k' is answered in characteristic 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2363 (credited, Indri5780): gap-two centre list size depends only on chi of the depressed invariant",
+      "relationship": "The odd-characteristic start of the gap-two lane; context only, nothing used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2782 (credited, Indri5780): gap-two second-level exact agreement census",
+      "relationship": "Second-level census in the same lane; context only, nothing used. Lower levels are not treated here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3491 (credited, Mojtabaa09): gap-three RS top-level list when p | k+3",
+      "relationship": "The gap-three analogue; nothing used. Whether the involution and refinement arguments extend to gap three is not claimed."
+    },
+    {
+      "reference": "E. H. Brown, Generalizations of the Kervaire invariant, Ann. of Math. 95 (1972) 368-383, https://doi.org/10.2307/1970804",
+      "relationship": "Classical source of Z4-valued quadratic refinements of a nondegenerate F_2 bilinear form and their Gauss sums (Brown invariant); Part 2's refinement phi of Tr(xy) and G^2 = q i^phi(1) are instances, proved here from scratch in Lean."
+    },
+    {
+      "reference": "A. R. Hammons, P. V. Kumar, A. R. Calderbank, N. J. A. Sloane, P. Sole, The Z4-linearity of Kerdock, Preparata, Goethals, and related codes, IEEE Trans. Inform. Theory 40 (1994) 301-319, https://doi.org/10.1109/18.312154",
+      "relationship": "Galois-ring GR(4,r) exponential sums i^T(x) underlying Kerdock codes; the same Z4 lift of the trace form. Part 2 uses an elementary basis-free version (no Galois ring); no result of the paper is claimed."
+    },
+    {
+      "reference": "E. N. Kuz'min, Irreducible polynomials over a finite field and an analogue of Gauss sums over a field of characteristic 2, Siberian Math. J. 32 (1991) 982-989, https://doi.org/10.1007/BF00971203",
+      "relationship": "Counts irreducible polynomials over F_2^r with prescribed first two coefficients through a characteristic-2 Gauss-sum analogue; Part 2 applies the same kind of Z4 character to completely split polynomials (RS gap-two lists), which Kuz'min does not treat."
+    }
+  ],
+  "research_direction": "Summit T5: exact full-field Reed-Solomon list sizes at gap two in characteristic 2",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout read #2832's limitations, found the translation involution and checked the parity rule by brute force for q <= 64; an independent review re-derived each step, verified r <= 7, and supplied the elementary ZMod 4 route to the exact values, which was then checked numerically for r <= 6 before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/char2-gap-two-trace-parity.json",
+    "reproduce": "Run pnp check research/submissions/char2-gap-two-trace-parity.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only, no dependencies). Selected theorem GapTwoParity.result; canonical statement 30686 B, no bundle definitions in it. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Formalized both parts: the involution parity, coset image and odd subset-sum count; the ZMod 4 refinement with its existence proof, the twisted-product and Fourier identities, the Gauss sum and value distribution, the rotation to P_r, and the per-residue assembly with #2832's and #2552's class invariances, which are copied with credit. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Part 1 needs k + 2 <= q (otherwise both lists are 0); (B) proves the k = 1 mod 4 values differ, not which is odd. Part 2 is stated for q = 2^r with r >= 2 (every field of characteristic 2 with at least four elements, through Fintype.card F = 2^r as a hypothesis; q = 2 is excluded). The exact values are given through p_m, the X^m coefficient of P_r computed in C; no further simplification of p_m (e.g. a binomial sum) is formalized, and except for a = 0 (k = 0 mod 4) and a != 0 (k = 2 mod 4) the individual values are obtained by solving the stated difference and (weighted) sum, not stated separately. The k = 1 and k = 2 values are special cases of credited #2832 (3) and #2552 (B). Full field only (all of F as evaluation set); punctured domains and lower agreement levels are not treated. No correlated-agreement or proximity-gap statement, and nothing over ArkLib's definitions. Not an enrolled milestone."
+}
