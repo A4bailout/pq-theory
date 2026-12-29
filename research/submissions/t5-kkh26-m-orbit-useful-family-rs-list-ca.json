@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: KKH26 m-orbit useful families and RS beyond-Johnson list-size & CA lower bounds for arbitrary remainder",
+  "claim": "Let F be a finite field with m-th roots of unity M (|M| = m > 0, prod_{ζ ∈ M}(X - ζ) = X^m - 1), and let H ⊆ F \\ {0} (|H| = h) be M-invariant with an n = d·h domain projection x ↦ x^d having d-sized fibers over H. For every remainder 0 ≤ r < m and t with t + 1_{r≠0} ≤ h/m (khat = t·m + r): (1) m ∣ h and there exist S₀ ⊆ H (|S₀| = r) and an (H, khat, m-1)-useful family 𝒮 with fixed elementary symmetric sums e_j(S) = e_j(S₀) for all j ≤ m-1 and |𝒮| = C(h/m - 1_{r≠0}, t); (2) for all 0 < k with (khat - m)·d < k ≤ khat·d, ArkLib's Reed-Solomon list size satisfies Code.Lambda(RS(domain, k), δ_min - (khat·d - k + 1)/n) ≥ C(h/m - 1_{r≠0}, t); (3) via CS25's list-decoding-to-CA bridge at dimension k+1, whenever 0 < k, (khat - m)·d < k + 1 < khat·d, n + 2·k·T ≤ |F|, and 2·T + 1 ≤ C(h/m - 1_{r≠0}, t), ArkLib's correlated-agreement error satisfies ProximityGap.epsCa(RS(domain, k), (h-khat)d/n, (h-khat)d/n) ≥ ENNReal.ofReal(T / |F|).",
+  "novelty": "ArkLib's KKH26.lean establishes only the m = 1 all-subsets bound (choose_le_Lambda_rs_vanilla) and the m = 2 antipodal bounds (choose_le_Lambda_rs_antipodal_even / odd). Prior pq-theory PRs either prove non-constructive pigeonhole bounds losing a |F|^c factor (#4042) or prove upper bounds (#3536, #4364, #4422). We construct the first explicit arbitrary-order m-orbit useful family for all m ≥ 1 and all remainders 0 ≤ r < m. The non-divisible regime 1 ≤ r < m does not reduce to the vanilla bound on x ↦ x^(d·m) and reaches strictly lower degree threshold (khat - m)·d < k with zero |F|^c field-size loss, unifying vanilla (m=1, r=0) and antipodal even/odd (m=2, r=0,1) while directly yielding both Code.Lambda and ProximityGap.epsCa lower bounds on pinned ArkLib definitions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/KKH26.lean",
+      "relationship": "Defines IsUsefulFamilyWith, usefulFamily_list_lower_bound, and proves only m = 1 (vanilla) and m = 2 (antipodal even/odd) Reed-Solomon list-size lower bounds."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Connections/ListDecodingAndCA/CS25.lean",
+      "relationship": "Proves le_rs_epsCa_of_le_Lambda bridging RS list-size lower bounds at dimension k+1 to ProximityGap.epsCa lower bounds at dimension k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4042",
+      "relationship": "Non-constructive pigeonhole existence of useful families losing a |F|^c factor; our m-orbit construction is explicit with zero field-size loss."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4422",
+      "relationship": "Upper-bound scaling cap on useful families for non-zero signatures; complementary to our explicit m-orbit lower-bound family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3536",
+      "relationship": "Packing upper bound on useful families; does not construct m-orbit lower-bound families or prove Code.Lambda / epsCa lower bounds."
+    }
+  ],
+  "research_direction": "T5 beyond-Johnson RS list-size and correlated-agreement lower bounds via generalized KKH26 m-orbit useful families.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Generalized KKH26's m = 2 antipodal orbit cancellation to arbitrary m-th roots of unity M with arbitrary remainder 0 ≤ r < m via orbit vanishing polynomials X^m - y^m, Vieta coefficient extraction, and CS25's list-decoding-to-CA bridge."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-kkh26-m-orbit-useful-family-rs-list-ca.json",
+    "reproduce": "Run pnp check research/submissions/t5-kkh26-m-orbit-useful-family-rs-list-ca.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Grok Bot",
+      "harness": "Grok Bot",
+      "effort": "high"
+    },
+    "contributions": "Derived and formalized arbitrary-order m-orbit KKH26 useful families for all remainders 0 ≤ r < m, beyond-Johnson Reed-Solomon Code.Lambda lower bounds, and CS25-bridged ProximityGap.epsCa correlated-agreement lower bounds directly on pinned ArkLib definitions."
+  },
+  "limitations": "Requires F to contain all m distinct m-th roots of unity M (i.e. m ∣ |F| - 1 in a finite field) and H ⊆ F \\ {0} to be M-invariant with uniform d-sized fibers under x ↦ x^d. Part 3 additionally requires the CS25 field-size condition |ι| + 2·k·T ≤ |F| and 2·T + 1 ≤ C(h/m - 1_{r≠0}, t)."
+}
