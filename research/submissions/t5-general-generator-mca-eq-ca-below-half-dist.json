@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: universal MCA = CA below half distance for all module codes and nowhere-zero-row generators, curve lower bound, and sharp half-distance cliff",
+  "claim": "Directly on pinned ArkLib definitions (CoreDefinitions.mcaError, ProximityGap.caError, univariatePowersGenerator, ModuleCode, Code.dist): (1) For every ModuleCode C over any field F and F-module A, every generator G : Generator S ℓ F with a nowhere-zero row (∃ j₀, ∀ x, G x j₀ ≠ 0) — covering AffineLineGenerator, AffineSpaceGenerator, univariatePowersGenerator, and TensorGenerator_Explicit — and every δ : ℝ≥0 with 2·δ·|ι| < Code.dist C, mcaError G C δ = caError G C δ δ. (2) For every nontrivial ModuleCode C (including ReedSolomon.code and umCode) and every e, ℓ with 2·e < Code.dist C and δ·|ι| = e, min(e·ℓ, |F|)/|F| ≤ caError (univariatePowersGenerator F ℓ) C δ δ = mcaError (univariatePowersGenerator F ℓ) C δ. (3) Sharpness at exact half distance: over every finite field F, there exists a distance-2 ModuleCode (Fin 2) F F where caError (univariatePowersGenerator F ℓ) C (1/2) (1/2) = 0 while mcaError (univariatePowersGenerator F ℓ) C (1/2) = min(ℓ, |F|)/|F| for all ℓ ≥ 0 (reaching full 0-vs-1 separation for ℓ ≥ |F|).",
+  "novelty": "ArkLib's ProximityGap/Errors.lean (mcaError_eq_epsCa_of_two_mul_lt_dist) proves MCA = CA below half distance only for AffineLineGenerator F on scalar LinearCode ι F. We prove the universal equivalence for arbitrary ModuleCode ι F A (covering Reed-Solomon, univariate multiplicity, folded, and interleaved codes) and every nowhere-zero-row generator (covering curves, affine spaces, and explicit tensor generators) via a single-coordinate support lift with no dimension restriction on A. Combining this with chunked-root polynomial witnesses yields the universal degree-ℓ curve lower bound min(e·ℓ, |F|)/|F| ≤ caError = mcaError below half distance, and we prove sharpness of 2·δ·n < d for all curve degrees ℓ, extending #3656's affine-line separation (1/|F|) to exact curve separation min(ℓ, |F|)/|F| (hitting 0 vs 1 for ℓ ≥ |F|).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Proves caError_le_mcaError for general generators and mcaError_eq_epsCa_of_two_mul_lt_dist only for AffineLineGenerator F on LinearCode ι F; we establish mcaError ≤ caError for all ModuleCode ι F A and all nowhere-zero-row generators."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+      "relationship": "Defines Generator, IsMCA, mcaError, univariatePowersGenerator, AffineSpaceGenerator, and TensorGenerator_Explicit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3656",
+      "relationship": "Proved the half-distance separation epsPg = epsCa' = 0 < epsMca = 1/|F| for the length-2 repetition code under affine lines (ℓ = 1); our Part 3 establishes the exact curve separation caError = 0 vs mcaError = min(ℓ, |F|)/|F| for all curve degrees ℓ ≥ 0 (reaching 0 vs 1 at ℓ ≥ |F|)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3911",
+      "relationship": "Proved flat CA equals line CA below half distance for module codes; complementary to our universal MCA = CA equivalence across nowhere-zero-row generators and our degree-ℓ curve lower bound."
+    }
+  ],
+  "research_direction": "T5 universal MCA = CA equivalence below half distance across module codes and curve/affine/tensor generators with exact half-distance curve cliff.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Generalized ArkLib's unique-decoding MCA = CA reduction from AffineLineGenerator on scalar LinearCode to arbitrary nowhere-zero-row generators on ModuleCode via a support-lifting argument, paired with chunked-root curve witnesses and exact half-distance cliff."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-general-generator-mca-eq-ca-below-half-dist.json",
+    "reproduce": "Run pnp check research/submissions/t5-general-generator-mca-eq-ca-below-half-dist.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Grok Bot",
+      "harness": "Grok Bot",
+      "effort": "high"
+    },
+    "contributions": "Derived and machine-checked universal MCA = CA below half distance for all ModuleCode and nowhere-zero-row generators, the degree-ℓ curve lower bound min(e·ℓ, |F|)/|F|, and the exact half-distance curve cliff min(ℓ, |F|)/|F| on pinned ArkLib definitions."
+  },
+  "limitations": "Part 1 requires strictly below half minimum distance (2·δ·|ι| < Code.dist C) and a nowhere-zero generator row (∃ j₀, ∀ x, G x j₀ ≠ 0); Part 3 proves 2·δ·|ι| < Code.dist C is sharp for every curve degree ℓ ≥ 1."
+}
