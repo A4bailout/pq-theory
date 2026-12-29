@@ -1,0 +1,56 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Selected the uncovered cubic-twist plus quadratic-shear centre by duplicate search, stated the shear-obstruction classification, six-value spectrum and double-row stratum, wrote the Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  },
+  "claim": "TwistShearFrontier.t5_cubic_twist_quadratic_shear_centre_frontier proves in Lean 4.36, for every finite field F with q=Fintype.card F and every affine word d*x+e*y+f on F x F, the exact agreement count A with w(x,y)=x*(y^3+1)+y^2, with q, A, s, t let-bound over baseline operations, s counting resonant heights y^3=d-1 with e*y+f=y^2 and t those with e*y+f!=y^2: A+t=q+s*(q-1); s<=2 and s+t<=3, so the triple-row stratum of the pure cubic twist is annihilated by the quadratic shear; A lies in the six-value spectrum {q-3,q-1,q,2*q-3,2*q-1,3*q-3}, with q-2 and 2*q-2 impossible because the resonant count is never two; and for q>=3, A=3*q-3 iff two distinct resonant heights r1,r2 satisfy e=r1+r2 and f=-(r1*r2), the third resonant height then missing automatically.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-cubic-twist-shear-centre-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-cubic-twist-shear-centre-exact-frontier.json --lean with the pinned Policy v7 verifier (Lean 4.36.0)."
+  },
+  "kind": "lemma",
+  "limitations": "Only the centre x*(y^3+1)+y^2 against the affine plane code on the full grid F x F: other twist/shear pairs x*g(y)+h(y), higher-degree Reed-Muller codes, rectangular grids and a census over all affine words are not classified. The spectrum is a containment; which values occur depends on q and on d-1 being a cube with the required hit pattern. The maximum stratum is stated for q>=3; at q=2 the values 2*q-1 and 3*q-3 coincide. Not a general Reed-Solomon proximity theorem.",
+  "novelty": "Searched 2026-12-29: 1172 pq-theory research submissions (research efff979) contain the pure cubic-twist centre x*(y^3+1) and the shear-cubic centre x+y^3 separately and no twist-plus-shear centre x*(y^3+1)+y^2 (0 hits, slug free); 209 open PRs likewise contain no twist/shear centre. New step: coupling the cubic resonance locus y^3=d-1 to a quadratic hit equation e*y+f=y^2 caps hits at two, annihilating the triple-row maximum 4*q-3 of the pure twist, and the resonant count never being two deletes q-2 and 2*q-2 from the spectrum, leaving six values with maximum 3*q-3 at e=r1+r2, f=-(r1*r2).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-cubic-twist-centre-affine-plane-exact-frontier (PR #4375, 900 pts)",
+      "relationship": "Pure cubic centre x*(y^3+1): hit equation e*y+f=0 is linear, all three resonant heights can switch on, ten values, maximum 4*q-3 at e=f=0. Here the added shear y^2 makes the hit equation quadratic, capping hits at two and annihilating that maximum; six values to 3*q-3."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-shear-cubic-centre-affine-plane-exact-frontier (PR #4183)",
+      "relationship": "Shear-cubic centre x+y^3: fibre slope independent of y, spectrum {0,q,2*q,3*q}. Here the slope y^3+1-d resonates at up to three heights and the shear enters the hit equation, giving six values {q-3,q-1,q,2*q-3,2*q-1,3*q-3}."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory t5-quartic-twist centre (PR #4484, merit-rejected)",
+      "relationship": "Quartic twist x*(y^4+1) escalated the resonance degree and was rejected. This centre instead couples two mechanisms, cubic resonance with quadratic shear obstruction, rather than raising a degree."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-hyperbola-centre-affine-plane-exact-frontier (PR #3041)",
+      "relationship": "Hyperbola centre x*y: spectrum {q-1,2*q-1} from one resonant column. Here up to three resonant heights with at most two hits give six values and a double-row maximum."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-square-linear-centre-affine-plane-exact-frontier (PR #3440)",
+      "relationship": "Monomial centre x^2*y with square-root fibre trichotomy in the column direction. Here x*(y^3+1)+y^2 is linear in x on fibres over y; maximum stratum e=r1+r2, f=-(r1*r2) over two resonant heights."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-binary-quadratic-form-affine-agreement-discriminant-frontier (PR #3804)",
+      "relationship": "Binary quadratic forms vs affine plane, discriminant trichotomy, maximum 2*q. Here an inhomogeneous degree-four centre reaches 3*q-3 via hit/miss counts on a cubic resonance locus gated by a quadratic hit equation, not a discriminant sign."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Slot opened 2026-12-29 after pq-theory #4484 (quartic twist) was finally rejected at 0 points, its provisional acceptance reversed at finality; Portal ethpq runs are at ceiling, so this is for research points toward the 1M GEN pool. Duplicate search over 1172 research submissions at efff979 plus 209 open PRs found no twist-plus-shear centre. Selected for the coupled obstruction: cubic resonance heights gated by a quadratic hit equation, so at most two rows switch on, the resonant count is never two, and q-2/2*q-2 are deleted from the spectrum. Root over baseline operations, q/A/s/t let-bound once; proof by linear-fibre counts, root bound for X^3-(d-1), two-hit sum argument, third-root construction a^2/b, arithmetic case split.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T5 RS proximity: cubic-twist plus quadratic-shear centre x*(y^3+1)+y^2 vs affine plane, exact shear-obstruction frontier",
+  "schema_version": 3,
+  "title": "Summit T5: cubic-twist quadratic-shear centre x*(y^3+1)+y^2 vs affine plane exact frontier, six-value spectrum (formal)"
+}
