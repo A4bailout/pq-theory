@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: #3799's hypothesis d >= 4t is sharp at t = 7 for every m >= 3: at d = 4t-1 all Boolean challenges are 7-close, joint radius >= 22 > 3t (ZMod 59)",
+  "claim": "#3799's hypothesis d >= 4t is sharp at t = 7, for every number m >= 3 of batched words: at distance d = 4t - 1 all Boolean challenges can be t-close while the joint radius exceeds 3t. Root RS4tSharp.result (Lean 4.36.0, Mathlib only, no dependencies; the statement uses only Mathlib constants). Setting of #2896, #3258 and #3799: RS code of polynomials of degree < k on a finite D, d = |D| - k + 1; a word is t-close if a codeword differs from it on <= t points of D; the joint radius is the least size of the union of the disagreement sets of one codeword per word; the challenges are u_0 + sum_{i in S} u_{i+1}.\nTheorem (F = ZMod 59, D = F \\ {0,1,2}, so n = 56; k = 30; d = 27 = 4t - 1 for t = 7; 4t + k = n + 2, one more than #3799's 4t + k <= n + 1). With s_1 = y^29, s_2 = (y-1)^29, s_3 = (y-2)^29 put u_0 = s_1 s_2 s_3 - s_1 s_2 - s_1 s_3 - s_2 s_3, u_1 = 2 s_2 s_3, u_2 = 2 s_1 s_3, u_3 = 2 s_1 s_2 and u_i = 0 for i >= 4. Then (the root writes let F := ZMod 59 and binds D by the equation D = univ \\ {0,1,2}) |D| = 56 and, for these words, (1) for every S the challenge is 7-close, and (2) for every m >= 3 and all codewords c_0..c_m of degree < 30, the words u_0..u_m and the c_i disagree on at least 22 > 21 = 3t points of D.\nProof. s_i(y) = chi(y - b_i) is the quadratic character (Euler's criterion). Sign-cube identity: for S with signs e_i = +1 if i in S, else -1, and c_S = -(e_1 e_2 e_3 + e_2 e_3 X^29 + e_1 e_3 (X-1)^29 + e_1 e_2 (X-2)^29) (degree 29), u_S - c_S = prod_i (e_i + s_i) = 8 s_1 s_2 s_3 [s(y) = e]. So challenge S errs exactly on the sign class N_e, and b = (0,1,2) makes all eight classes 7 points (kernel decide). For (2): on a common agreement set A with |A| >= 35, each u_S - c_S agrees with a polynomial of degree < 30, so each class meets A in 0 points or in all but <= 29 points of A; counting leaves A = five whole classes (56 sets). On each, the Lagrange leading-coefficient functional sum_{y in A} w_A(y) f(y) (nodal weights, Mathlib's Lagrange.nodalWeight) vanishes on degree < 34 but not on one of u_0..u_3 (kernel decide, no native_decide).",
+  "novelty": "New: the first all-good Boolean batching of RS words with joint radius > 3t below distance 4t (for general linear codes rejected #2580 reached (m+1)t; RS was open). It answers, at d = 4t - 1, the range the credited records leave open: #3799 and #3258 'Distances d < 4t are not treated'; #2896: 'for d < 4t ... it lies between d - t and the trivial (m+1)t'; our open #4491 settles m = 2 (cap min(3t, d - 1)) and states 'For m >= 3 and 3t + 2 <= d <= 4t - 1, the maximum lies in [3t, d - 1] and is open'. Here, at d = 4t - 1, t = 7 and n = 8t, it is >= 3t + 1 for every m >= 3: on the same D (n = 56), k = 29 is covered by #3799 (joint radius <= 21 for every all-good tuple), while k = 30 admits joint radius >= 22. So #3799's conclusion 3t fails one step below its distance hypothesis, as #2896 showed #1970's 4t sharp. For m = 2 the cap 3t holds (#4491), so the jump needs three words.\nMechanism, different from the lane's step words (#2896, #4491), additive cosets (#3799, char 2) and pencils/conics (#4377, #4386): the sign-cube identity prod_i (e_i + s_i) = u_S - c_S with s_i quadratic characters, which makes all eight challenges close with eight disjoint error classes on n = 8t points. The character (X - b)^((q-1)/2) itself is classical (Euler's criterion) and used on the track for list-decoding spectra (credited #785; PRs #240, #2245, #4487); only the identity and its use for batching are claimed. The restriction, root-counting and GRS-duality steps are standard.\nConsumer: T5.1 Boolean batching soundness (#1970, #3799): their distance hypothesis cannot be weakened to 4t - 1 in a statement for all t.\nSearch, 29 Dec 2026, of all pq-theory PRs through #4498, titles and bodies ('4t - 1', 'below 4t', 'd < 4t', 'quadratic character', 'Legendre', 'joint radius', 'three words', 'batching', 'sign cube', '#3799'), plus the PRs of Mojtabaa09, brilliantnodes and YFiN99: no PR has joint radius > 3t below d = 4t; for m >= 3 below 4t only #4491 (d <= 3t + 1, value d - 1 <= 3t).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799 (credited, brilliantnodes): RS Boolean batching at distance 4t has joint radius 3t for every number of batched words",
+      "relationship": "Its hypothesis 4t + k <= n + 1 (d >= 4t) is shown sharp at t = 7: here 4t + k = n + 2 and the joint radius is >= 22 > 3t. Its limitation 'Distances d < 4t are not treated' is the question answered at d = 4t - 1. Nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 and #3260 (credited, Mojtabaa09): RS batching at distance exactly 4t, three words: face dichotomy; exactly 3t for n < 8t",
+      "relationship": "Same setting at d = 4t; 'Distances d < 4t are not treated'. The instance here is consistent with the dichotomy (all eight error classes are disjoint) and lives at n = 8t, the hard length of #3260. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896 (credited, Mojtabaa09): RS subset-sum batching at distance d <= 4t has joint radius exactly d - t; #1970's threshold is sharp for RS",
+      "relationship": "Same notions and the same kind of result one level up: #2896 showed #1970's 4t sharp; this record shows #3799's 4t sharp at t = 7. Its open range 'between d - t and the trivial (m+1)t' for d < 4t gets the lower end >= 3t + 1 at d = 4t - 1, t = 7, n = 8t, m >= 3. Padding with zero words as in #2896."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970 (credited, filipmm): Boolean subset-sum batching of any linear code doubles the correlated-agreement radius",
+      "relationship": "The T5.1 soundness rung that #2896, #3799 and this record bound from below; not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4491 (open, filipmm, same author): RS Boolean batching below distance 4t: maximum min(3t, d - 1) for two words",
+      "relationship": "Complementary: for m = 2 the cap 3t holds at every d <= 4t, and #4491 leaves m >= 3 with 3t + 2 <= d <= 4t - 1 open. This record shows that for m >= 3 at d = 4t - 1 (t = 7) the cap fails; #4491's limitations point to this record as its companion. Different words and proof (step words over ordered fields there, quadratic characters over ZMod 59 here). Nothing shared."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4377 and #4386 (credited, filipmm, same author): at d = 4t and t = 2, no six (#4377) or seven (#4386) Boolean challenges force joint radius 3t",
+      "relationship": "They show #3799's 'all challenges' hypothesis cannot be reduced; this record shows its distance hypothesis cannot be reduced. Different hypothesis and construction (pencils/conics there)."
+    },
+    {
+      "reference": "Euler's criterion: chi(a) = a^((q-1)/2) for the quadratic character of F_q, q odd (classical); used on this track for list-decoding spectra in credited #785 and PRs #240, #2245, #4487",
+      "relationship": "The words are products of such characters. Only the sign-cube identity u_S - c_S = prod_i (e_i + s_i) and its use for Boolean batching are claimed as new; the cited records study a different question."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4395 (credited, Mojtabaa09): RS Boolean batching at distance 4t, six or seven good challenges",
+      "relationship": "Same lane at d = 4t only. Disjoint from the d = 4t - 1 question here."
+    }
+  ],
+  "research_direction": "Summit T5.1: Reed-Solomon Boolean batching soundness below the distance d = 4t",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout asked whether #4491's m = 2 cap 3t extends to m >= 3 in the band 3t + 2 <= d <= 4t - 1 and found the quadratic-character sign cube by exact search (two independent checkers, brute force at small q). An independent review re-verified t = 7 and t = 5 with its own code; the builder reproduced t = 7 again before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-batching-four-t-hypothesis-sharp.json",
+    "reproduce": "Run pnp check research/submissions/rs-batching-four-t-hypothesis-sharp.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only, no dependencies). Selected theorem RS4tSharp.result; canonical statement 24073 B, no bundle definitions in it. Axioms: propext, Classical.choice, Quot.sound. Kernel decide only (no native_decide)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the construction by computer search, reproduced the t = 7 instance independently, and formalized it from scratch: closeness via the explicit codewords, the root-count restriction step, the counting lemma, the Lagrange leading-coefficient duality from Mathlib's nodal weights, and the 56-case kernel check. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "One instance is formal: t = 7 over ZMod 59 with n = 8t = 56. Computed only (not formal): the same family over F_(8t+3) gives joint radius > 3t for t = 5, 8, 10, 13, 16, 17, 20, 22 (author's scans), and at t = 5 (F_43, n = 40) the joint radius is exactly 16 = 3t + 1 (exhaustive, confirmed by an independent reviewer). The exact joint radius at t = 7 is not computed (22 <= J <= d - 1 = 26). No proof for general t: it would need 56 non-collinearity statements about character sums. Sharpness is not for every t: for t <= 2, d = 4t - 1 gives d - 1 <= 3t, so interpolation already gives J <= 3t. For t = 3, 4, 6 the construction gives nothing (q = 8t + 3 is not a prime power at t = 4, 6; at t = 3, over F_27, and in trimmed-domain trials the author's searches found J <= 3t), and those are open, as is the lower part of the band, d near 3t + 2. Only n = 8t; for d = 4t - 1 and n < 8t nothing is claimed. It concerns #3799's distance hypothesis, not its 'all 2^m challenges' hypothesis (#4377, #4386). Deterministic all-good batching only: no bad challenges, sampled soundness or list decoding. Polynomials over Mathlib stand in for ArkLib's code definitions, as in #2896 and #3799. Not an enrolled milestone."
+}
