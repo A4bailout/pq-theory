@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: a=3 prime-field Reed-Solomon quadratic list shortfall at least 8 for |B|>=2",
+  "claim": "Summit T5, prime field ZMod p, |A|=3, 2<=|B|, A,B disjoint: for L, the #4122 census list of quadratics with two zeros in A and two ones in B, each q in L gives a word in ReedSolomon.code (Function.Embedding.refl (ZMod p)) 3, and 4|L|+8<=6|B| (shortfall 6|B|-4|L|>=8). Census helpers inlined from #4122, no dependency; root statement has no own definitions.",
+  "novelty": "#4288: positive shortfall >=|A|(|A|-1)=6 at a=3, attained only |B|=1 or extension fields; limitations leave prime-field |B|>=2 attainment of 6 open (brute-force min 8 in F7,F11,F13). Here 6 is excluded in that regime: bad-count parity+translation exclude total bad<=2; total 3 forces (1,1,1), excluded by defect-point power sums. #4122 census gap a-2=1, not optimal.",
+  "limitations": "Prime field ZMod p, |A|=3, |B|>=2 only; no attainment claim (8 attained at p=7,A={0,1,2},B={3,5}, not formalised), nothing for |B|=1, extension fields or |A|>=4.",
+  "research_direction": "Summit T5 four-hit quadratic list shortfall at a=3 over prime fields; closes #4288's open |B|>=2 prime-field case.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4288",
+      "relationship": "Shortfall >=|A|(|A|-1), attained only |B|=1/extension fields; prime-field |B|>=2 attainment of 6 open. Excluded here, giving 8."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4122",
+      "relationship": "Census 4|L|=|E|, gap a-2 not optimal. Census/helpers inlined here, no declared dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations mining 2026-12-28 over credited #4288 (prime-field |B|>=2 shortfall-6 attainment open) and #4122 census; closest-5 full-text (#4288,#4122,#4248,#1319,#1612)+closed double-check (gh search issues --include-prs) 2026-12-28, no coverage.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4288",
+        "title": "Summit T5: optimal forbidden interval for four-hit quadratic lists",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Gap 6 at a=3, prime-field |B|>=2 attainment open; closed here.",
+        "priority_evidence": "Merged 2026-12-28T09:15:41Z; limitations read live via gh 2026-12-29."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4122",
+        "title": "Summit T5: a forbidden near-maximum interval for quadratic lists at four Boolean hits",
+        "authors": [
+          "helvb"
+        ],
+        "relationship": "Census 4|L|=|E| inlined in root proof.",
+        "priority_evidence": "Merged 2026-12-27T15:53:13Z; census read live via gh 2026-12-29."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-four-hit-shortfall-a3-prime-field.json",
+    "reproduce": "pnp check research/submissions/t5-four-hit-shortfall-a3-prime-field.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted formalization."
+  }
+}
