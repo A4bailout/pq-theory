@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: in characteristic 2, six Boolean challenges never force joint radius 3t at d = 4t, for every even t (every six-set; n = 6t, k = 2t+1; #4395's open case)",
+  "claim": "Closes the characteristic-2 case left open by credited #4395, for every even t. #4395 says for distance two: 'in characteristic 2 the threshold between n < 6t and failure is unknown'; for distance one and three its failure family needs a primitive 2t-th root of unity ('t = 1 and other fields are not covered'), and no field of characteristic 2 has one. Root SixChar2.six_boolean_challenges_char2_never_force_joint_radius_3t_even_t (Mathlib only, no dependencies, statement uses only Mathlib constants).\nSetting (#3258, #3799, #4395): RS code of polynomials of degree < k on a finite set D; words w, x, y, z; Boolean challenges w + v1 x + v2 y + v3 z, v in {0,1}^3. A challenge is t-close if some codeword differs on at most t points of D; the words are jointly J-close if one codeword 4-tuple differs (in some word) on at most J points.\nTheorem: for every algebraically closed field F of characteristic 2 and every even t >= 2 there is D in F with |D| = 6t, and for k = 2t + 1 (distance exactly 4t, 4t + k = n + 1) and every set S of at most six Boolean challenges there are words with every challenge in S t-close while every codeword 4-tuple disagrees on at least 3t + 1 points. All 28 six-sets (all three bad-pair types) are covered. At t = 2 the joint radius is exactly 7 = d - 1 (the upper bound n - k = d - 1 is interpolation on k points, #3799; not formalized here).\nConsequence (prose, no dependency, not formalized): #4395's sufficiency below 6t holds in every field of characteristic 2 for all three types. So over every field of characteristic 2 that contains a suitable finite field GF(2^N) (N depending on t; formally, every algebraically closed one) the least failing length at d = 4t is exactly 6t, for every even t and all three types. Failure at 6t over smaller fields of characteristic 2 is not claimed. For distance two this differs from odd characteristic, where #4395 reports (on paper, not formalized) failure already at n = 5t + 1. With our pending #4424 (seven challenges suffice when char F = 2; not yet decided), seven would be the exact challenge count in characteristic 2 at d = 4t for every even t.",
+  "novelty": "New argument: a six-vertex lemma plus composition. If six good challenges have error support exactly their blocks, and the blocks partition D (n = 6t, k = 2t + 1, d = 4t), then any joint error set of at most 3t points is exactly three of the blocks, and for each of the other three challenges the joint codeword differs from that challenge's codeword by a constant times the vanishing polynomial of the remaining two blocks. This is proved by a root count against d. So a far configuration stays far when pulled back through phi = X^m + X^(m-1). In characteristic 2 its fibres over nonzero values are separable, and composition with phi is injective. Then t = 2 lifts to every t = 2m, for every six-set at once.\nBase: the t = 2 words over GF(16) = F2[x]/(x^4+x^3+1) follow the pencil construction of our credited #4377 (ZMod 17), moved to a binary field. All three classes live on one 12-point code, and farness is a nonzero Lagrange functional on each of the 924 six-subsets, decided over a computable GF(16). An embedding into any algebraically closed field of characteristic 2 keeps those certificates.\nLean: GF(16) on Fin 16 (field axioms by decide); Pull.core (the lemma above for the t = 2 base, pulled back through phi for every m); fibre separability by explicit Bezout identities; #3258's relabellings (copied from #4377) and a Boolean cover give all 28 six-sets.\nConsumer: T5.1 Boolean batching soundness at d = 4t over binary fields, as used by binary-field proof systems (#3258, #3799, #4395).\nSearch, 29 Dec 2026: all PRs through #4501 for 'characteristic 2', 'char 2', 'binary', 'GF(16)', 'GF(2^', 'six challenges', '6t', 'even t', 'pull-back', '#4395', 'joint radius 3t', and Mojtabaa09's open PRs: no char-2 six-challenge result. #3320 (char 2, bad challenges) needs d far above 4t.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4395 (credited, Mojtabaa09): RS Boolean batching at distance 4t, six or seven good challenges: joint radius 3t below n = 6t, 5t, 7t; failure at n = 6t over fields with a primitive 2t-th root of unity",
+      "relationship": "Its distance-two limitation 'in characteristic 2 the threshold between n < 6t and failure is unknown', and its 'other fields are not covered' for distance one and three, are answered here for every even t. Its sufficiency below 6t gives the threshold in prose. Its half-fibre failure needs zeta, which characteristic 2 lacks, so it is not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4377 (credited, ours): no six Boolean challenges force joint radius 3t at distance 4t: every six-set, t = 2, n = 12, k = 5, ZMod 17",
+      "relationship": "The pencil construction of the t = 2 base words is #4377's, moved here to GF(16). The relabelling lemmas (Good.sw12, Good.sw23, Good.fl1), the cover and the Lagrange-functional lemmas (kill, bridge) are copied from it, with credit, and generalized to t. New here: binary fields, every even t, and the six-vertex lemma with composition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 (credited, Mojtabaa09): RS batching at distance exactly 4t, three batched words: joint radius <= 3t unless every face of the challenge cube is disjoint",
+      "relationship": "The setting and the relabelling symmetries of the cube, re-proved as Lean lemmas; no proof imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4424 (open, ours): seven Boolean challenges suffice at distance 4t when char F = 2 or t is odd",
+      "relationship": "With it, seven is the exact challenge count at d = 4t in characteristic 2 for every even t (prose only; #4424 is not a dependency and not yet decided)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4386 (credited, ours): no seven Boolean challenges force joint radius 3t at d = 4t (t = 2, ZMod 29)",
+      "relationship": "The odd-characteristic seven-challenge counterpart; shows the same 'certificate on one code plus cover' format. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799 (credited, brilliantnodes) and #3260 (credited, Mojtabaa09): at distance 4t all eight challenges give joint radius 3t",
+      "relationship": "The positive side of the rung; #3799 also gives the interpolation ceiling d - 1 behind the exact value at t = 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4248 (credited, YFiN99): five Boolean challenges do not force joint radius 3t at distance 4t",
+      "relationship": "The five-challenge counterpart in the same lane, over odd characteristic; not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896 (credited, Mojtabaa09) and #2913 (credited, Mojtabaa09): RS subset-sum batching at d <= 4t; bad challenges need only d > 4t",
+      "relationship": "Background for the rung and the distance-4t boundary; not used in the proof."
+    }
+  ],
+  "research_direction": "Summit T5.1: Reed-Solomon Boolean batching soundness at the unique-decoding boundary d = 4t over binary fields",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout read #4395's characteristic-2 limitation and found far GF(16) words by a pencil search; a builder re-checked them with its own script. An independent review found that a t = 2 instance alone would only move #4377's construction to a binary field, and supplied the six-vertex lemma and pull-back for every even t, checked numerically at t = 4 over GF(256). The builder formalized the family."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/six-challenges-char2-fail.json",
+    "reproduce": "Run pnp check research/submissions/six-challenges-char2-fail.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only, no dependencies). Selected theorem SixChar2.six_boolean_challenges_char2_never_force_joint_radius_3t_even_t; canonical statement 14627 B. Axioms: propext, Classical.choice, Quot.sound. The finite GF(16) checks use decide +kernel."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Formalized a computable GF(16) field and its embedding into any algebraically closed field of characteristic 2, the six-vertex pull-back lemma (Pull.core) for every m, separability of the fibres of X^m + X^(m-1), the GF(16) certificates for the three classes on one code, the relabelling lemmas generalized to t, the cover of all 28 six-sets and the root theorem. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Even t only. Odd t in characteristic 2 is open: the pull-back multiplies t, the base is t = 2, and the scout's GF(32) t = 3 data are numerical and not formalized here. t = 1 cannot fail, since joint radius <= n - k = 3t there. The root is stated for algebraically closed fields of characteristic 2; the configuration lives in a finite subfield GF(2^N) with N depending on t (prose). Failure over every field of characteristic 2 is not claimed; over GF(2^r) without the needed subfield it is not known. Only the least failing length n = 6t is treated; n > 6t is not. The threshold statement combines this record with #4395's sufficiency in prose; the combination is not formalized, and nothing is declared as a dependency. The exact value d - 1 is claimed only at t = 2 (interpolation). Pull.core is formalized for the t = 2 base; the six-vertex lemma for other bases is stated in prose only. For t >= 4 the formal bound is > 3t, not an exact value. m = 3 batched words only. Deterministic counts over fixed challenge sets; no sampled-protocol soundness error is formalized. A companion record in odd characteristic, #4504 (seven challenges, the same pull-back lemma), is submitted after this one."
+}
