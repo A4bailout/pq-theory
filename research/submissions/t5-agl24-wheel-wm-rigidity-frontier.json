@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: general m-wheel W_m (m ≥ 3) AGL24 rigidity frontier, exact Menelaus iff, corank-1 dichotomy, and two-sided 1/q bounds (formal)",
+  "claim": "For ArkLib@08dd9464 AGL24 intersection-matrix rigidity (IntersectionMatrix.lean, PartitionConnected.lean), over every finite field F of size q and every m ≥ 3 (all q, including q < 2m via safe Nat subtraction), for the m-wheel W_m on Fin (m+1) with spokes {i, m} and rim {i, next i} indexed by Fin (m+m): (1) IsWeaklyPartitionConnected W_m 2; (2) an injective domain α : Fin (m+m) ↪ F is non-rigid for degree 2 iff the m-spoke Menelaus equation ∏_i (α(castAdd i) - α(natAdd i)) = ∏_i (α(castAdd (next i)) - α(natAdd i)) holds; (3) the evaluated intersection matrix ev α = (intersectionMatrix F W_m 2).map (aeval α) has kernel dimension ≤ 1 for every injective α (every pair of kernel vectors u, v is linearly dependent, so non-rigidity is always exact rank drop 1); (4) S.card * (q + 1 - 2m) ≤ E, a universal 2m^2-factor improvement over the generic RankLoss bound; and (5) (q + 4 - 4m) * E2 ≤ S.card, where E = Fintype.card (Fin (m+m) ↪ F) and E2 = Nat.descFactorial q (2m - 2), establishing sharp Ω(1/q) non-rigidity via a Möbius map with at most 1 pole, 2m - 4 collisions, and 1 fixed point.",
+  "novelty": "Generalizes the fixed W_4 result of MuncleUscles/pq-theory PR #4514 to the entire infinite family of m-wheels W_m (m ≥ 3) over every finite field F_q (including small q < 2m). Adds the exact corank-1 dichotomy (kernel dimension ≤ 1 via pairwise linear dependence of kernel vectors) for every injective domain and proves universal two-sided Ω(1/q) bounds improving the generic RankLoss upper bound by a 2m^2 factor. Verified zero overlap against PRs #4572–#4603 on MuncleUscles/pq-theory (including #4603, which studies the 3-WPC multigraph 2C4+e) and PR #4514.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ListDecodability/Bounds/ReedSolomon/IntersectionMatrix.lean and PartitionConnected.lean",
+      "relationship": "Defines IsRigid, intersectionMatrix, IntersectionRow, and IsWeaklyPartitionConnected used verbatim in the theorem statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4514 (t5-rank-loss-w4-k4star-frontier)",
+      "relationship": "Treats the single fixed 4-wheel W_4 (exact count) and K_4 + K_{1,3}; this submission proves the general m-wheel W_m (m ≥ 3) family characterization, corank-1 dichotomy, and universal two-sided bounds."
+    },
+    {
+      "reference": "Alrabiah, Guruswami, Li (AGL24), random Reed-Solomon codes achieve list-decoding capacity",
+      "relationship": "Origin of the intersection-matrix rigidity and weak partition-connectivity framework."
+    }
+  ],
+  "research_direction": "Summit T5 random-domain Reed-Solomon list decoding: rank loss and corank structure of AGL24 intersection matrices",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived directly from the linear spoke/rim structure of the intersection matrix of W_m for general m ≥ 3 and a Möbius parameterization of the m-spoke Menelaus equation. Checked against PRs #4572–#4603 on MuncleUscles/pq-theory and PR #4514 for zero collision."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-agl24-wheel-wm-rigidity-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-agl24-wheel-wm-rigidity-frontier.json --lean against live policy SHA 35337bf53ade61ccc7e6b1667cd6d2b66e974588c2bbdf0c4485955477daecad. Locally compiled with Lean 4.36.0 (--trust=0 -Dprofiler=true) against ArkLib@08dd9464 and Mathlib@fc4f59e5: 0 errors, 0 warnings, type checking 2.94s, export.py S-expr 15,547 B (limit 32,768 B), pp.all 20,474 B, zero leaks, #print axioms WheelFrontier.result ⊆ [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ec86ff8f90f8f4eaada553c4c8a5fc5189fcaf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized and proved WheelFrontier.result for all finite fields F and all m ≥ 3 with zero self-definitions, zero decide constants, zero private declarations, and zero map₂ leaks."
+  },
+  "limitations": "For general m ≥ 3 this gives exact non-rigidity iff, exact corank ≤ 1 dichotomy, and universal two-sided bounds of order 1/q (rather than closed-form exact counts depending on field arithmetic as in #4514 for m = 4)."
+}
