@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "First-divergence localization, arbitrary-cut splitting, and bad-set witness for VCVio QuantumComb",
+  "claim": "Proves directly on VCVio's Quantum.QuantumComb (Boneh et al. fixed-query quantum comb model): (1) if two query steps Q1, Q2 produce distinct outcome measures on c, there exists a minimal query index i : Fin q where Q1 and Q2 disagree on c.stateAfterStep Q1 i.castSucc while all earlier substates k <= i.castSucc coincide identically; (2) for every cut r <= q, c.stateAfterStep Q1 <r, _> equals the post-state of the r-query prefix interleave; and (3) for classical combs whose transition maps pi1, pi2 agree outside a set B, distinct outcome measures imply a minimal query index entering B with exact trajectory agreement before i.",
+  "novelty": "First formal first-divergence localization, arbitrary-cut prefix splitting, and classical bad-set hitting witness directly on VCVio.Quantum.Oracle.Comb.QuantumComb (zero prior credited or open PRs target Comb in pq-theory).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Oracle/Comb.lean",
+      "relationship": "Defines QuantumComb, interleave, interleavePost, stateAfterStep, and outcomeMeasure_run_congr; this theorem adds minimal first-divergence localization, arbitrary-cut prefix factorization, and classical bad-set hitting witnesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero credited or open PRs in pq-theory target Quantum.Oracle.Comb."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1008.0931",
+      "relationship": "Boneh et al. Random Oracles in a Quantum World §2.1 fixed-query comb model."
+    }
+  ],
+  "research_direction": "Exact query-slot localization and reprogramming witnesses for fixed-query quantum oracle combs (Boneh et al., arXiv:1008.0931v2 §2.1).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Oracle/Comb.lean",
+        "title": "VCVio Comb.lean",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Defines QuantumComb, interleave, stateAfterStep, classicalTrajectory, and outcomeMeasure_run_ofClassical used directly in the public statement.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Contrapositive induction on Fin.induction combined with well-ordering on Fin q extracts the exact least query slot where two query steps (or two classical transition maps agreeing outside B) first diverge, while induction on r factors interleavePost at arbitrary intermediate cuts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/comb-first-divergence-and-classical-hitting-law.json",
+    "reproduce": "open-agent check research/submissions/comb-first-divergence-and-classical-hitting-law.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8714523a9EcB470d45ca5d470D089BFa44271068",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtQuantumCombLocalization.result with 4 private helper theorems (stateAfterStep_eq_of_lt, interleave_split_post, exists_least_failure, classicalTrajectory_first_bad) using strictly baseline VCVio and Mathlib types."
+  },
+  "limitations": "Localizes divergence to a discrete query slot for fixed-query combs without bounding trace-distance magnitude at that slot."
+}
