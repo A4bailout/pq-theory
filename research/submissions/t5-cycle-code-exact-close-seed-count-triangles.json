@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the close seeds of the √n counterexample are exactly the m³ triangles: cycle codes of K_{m,m,m} (n = 3m², e = 3) have exactly m³ close seeds",
+  "claim": "Selected theorem TriSeeds.result (Lean 4.36.0, pinned ArkLib@08dd9464, VCVio, Mathlib; no dependency; axioms propext, Classical.choice, Quot.sound; no sorry). Pinned declarations only in the statement. Summit T5. Two parts.\n(1) For every m ≥ 2 and every finite field F with (3m²)^6 + (m³)² < |F| there are C : Submodule F ((Fin 3 × Fin m × Fin m) → F) and u0, u1 with 3 ≤ Code.uniqueDecodingRadius C, with {r : F | Δ₀(affineLineEvaluation u0 u1 r, C) ≤ 3}.ncard = m³, and with ¬ e_ε_correlatedAgreementAffineLinesNat (F := F) C 3 ε for every ε < m³.\n(2) For all a, b, c, m : ℕ with ab + bc + ca ≤ 3m²: abc ≤ m³. (Among complete tripartite graphs with at most 3m² edges none has more than m³ triangles, so the balanced one is the best of its family.)\nWHAT IS NEW AND WHAT IS NOT. The third conjunct of part 1 is the statement of our credited #4013 and is re-proved in this bundle, not imported; it follows here from the count. The new work is the EXACT count: on the line of that counterexample no seed outside the m³ triangle seeds is within distance three of the code. #4013 proved the lower bound only and its limitations say so (quoted in the novelty). Part 2 formalises the tripartite case of the second gap its limitations name.\nProof of the count. (i) Structure of light cycle words (bundle theorem weight_three_structure, stated without this kit's own definitions): a vertex equation with a single support edge forces that coordinate to vanish, so every vertex of the cycle space carries none or at least two support edges (star_ne_one); with at most three edges and the tripartite count ab + bc + ca ≥ 3 of its touched vertices this forces the support to be empty or a triangle (q3, supp_zero_or_three); on a triangle the three vertex equations make the three values equal, so the word is λ·tri L (wt3).\n(ii) A seed is close iff it is a triangle seed (close_iff): if Δ₀(line r, c) ≤ 3 with c ∈ C then y = line r − c is a cycle word of weight at most three (norm_sub_eq_dist) with w0(y) = 1, so by (i) y = λ·tri L with λ·w0(tri L) = 1, and r = w1(y) = w1(tri L)/w0(tri L) = seed L. The converse is the witness of #4013.\n(iii) Distinct triangles have distinct seeds (seed_inj, from the separation condition of the generic pair), and the triangles number m³ (card_T), so the close set is the image of an injection on a type of m³ elements: ncard = m³ (close_card).\n(iv) Part 2 is the three-term AM-GM over ℕ: 27abc ≤ (a+b+c)³ and (a+b+c)² ≥ 3(ab+bc+ca) give abc ≤ m³ (amgm3, tripartite_opt). The generic pair, the minimum weight, the line, the probability step and the no-fit argument are those of #4013, re-proved here.",
+  "novelty": "Closes two gaps that our own credited #4013 names in its limitations, in its own words: “The number of close seeds of the line is bounded below by m³; that it is exactly m³ is not proved.” and “… the order n^(3/2) cannot be passed, since a graph with n edges has at most (√2/3)·n^(3/2) triangles; that remark is not formalized”. Part 1 of this record gives the exact count, part 2 the tripartite case of the second remark.\nWhy the exact count is not a restatement: the lower bound needs one witness per triangle, which #4013 has; the upper bound needs every light word of the cycle space to be classified, which is the new theorem weight_three_structure. It also says that the family cannot be pushed further by a better choice of the line: m³ is all this code gives at e = 3, so a larger false-witness count at fixed radius needs another family, not another line.\nOrder of the general question, unchanged by this record: between n^(3/2)/√27 (#4013, ours) and o(n²) (#3781, another wallet). Both upper bounds hold for this family as well — #2547 at j = 1 needs only d > 5 and gives n(n−1)/3, and #3781 needs d ≥ 7, which this code has — and the exact count m³ lies far below them: this is an exact value for one family, not a better general bound. Read together with #2547 at j = 2 (d > 7 gives at most n close seeds), the count even shows that the minimum distance of this code is exactly 7 for every m ≥ 4, where m³ > n = 3m²; that inference is not formalised here.\nNot new, said openly: 513 of our 778 code lines stand in the source of #4013 (ours, credited), which is reused as the base of this bundle; the new part is 250 code lines and 24 declarations (the structure theorem, the seed classification, the counting and the AM-GM). Cycle spaces of graphs and the three-term AM-GM are classical; Definition 2.1 and Conjecture 4.3 are Diamond-Gruen's; the definitions are ArkLib's, VCVio's and Mathlib's.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4013 (credited)",
+      "relationship": "OURS, the direct prior art and the base of this bundle's source. It proved that the line of this family has at least m³ close seeds and that correlated agreement fails for every ε < m³. Its limitations name the exact count and the triangle-count remark as open (both quoted in the novelty). This record proves the exact count and the tripartite remark; its third conjunct repeats #4013's statement, re-proved here, which the claim says openly. Not a declared dependency: the bundle is self-contained."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3665 (credited)",
+      "relationship": "Ours. The grid family with n·log₃(n)/3 close seeds at e = 3; the generic part of its proof (the two functionals, the minimum weight, the line, the probability step, the no-fit argument) is in the base of this bundle, through #4013. No exact count is proved there either."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3781 (credited)",
+      "relationship": "Another wallet. At e = 3 and minimum distance at least 7 the close seeds of a line without correlated agreement are o(n²), by triangle removal, over Mathlib predicates and asymptotically. It does not count the seeds of any one family and its hypothesis does not cover this one (distance exactly 7 here, but its bound is asymptotic and tower-type). Nothing from its source is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2547 (credited)",
+      "relationship": "Another wallet. Every linear code with d > e + 2j has at most (j+1)·C(n,e−j)/C(e,j) close seeds without correlated agreement. At e = 3 its j = 1 case needs only d > 5 and bounds the count by n(n−1)/3; this family has d ≥ 7, so that bound holds here too and the exact count m³ lies far below it. Its j = 2 case needs d > 7, which is not known for this code, and the count shows it cannot hold for m ≥ 4, since m³ > n there. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3291 (credited)",
+      "relationship": "Ours. Conjecture 4.3 is false for one [20,12,7] code over F_257 with 21 close seeds. The bridge to ArkLib's definitions goes back to it, through #3665 and #4013. No exact count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2092 (invalid)",
+      "relationship": "Another author; ruled invalid before any merit verdict, no credit. It stated the grid family that #3665 verifies. Its Lean source was not used."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/DG25/Basic.lean",
+      "relationship": "e_ε_correlatedAgreementAffineLinesNat (Definition 2.1) and the TODO that names Conjecture 4.3, used unchanged; Code.uniqueDecodingRadius, affineLineEvaluation and Δ₀ are from the same pinned ArkLib, the probability lemma from the pinned VCVio. The upstream check of this kit shows main is the pin on these files."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/1351",
+      "relationship": "Diamond-Gruen, Proximity Gaps in Interleaved Codes (IACR CiC 1(4)): Definition 2.1 and Conjecture 4.3 (ε = n for general linear codes up to unique decoding). This record settles how far one family can push the failure at e = 3. The paper was not re-read for this record."
+    }
+  ],
+  "research_direction": "Summit T5: correlated agreement for general linear codes in unique decoding: the exact close-seed count of the √n counterexample family at e = 3",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4013",
+        "title": "Summit T5: DG25 Conjecture 4.3 fails by a factor of order √n: cycle codes of K_{m,m,m} (n = 3m², e = 3) have m³ = (n/3)^(3/2) close seeds; #3665 had n·log₃(n)/3",
+        "authors": [
+          "this wallet (0x61A20910667331e7507e2c3B7442816D82446601)"
+        ],
+        "relationship": "Gave the family, the generic part of the proof, which is reused as the base of this bundle, and the two questions this record answers (its limitations). The structure theorem for light cycle words, the seed classification, the exact count and the tripartite optimality are new here.",
+        "priority_evidence": "Credited pq-theory record (475 points), PR #4013, head commit a31bc56f."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3781",
+        "title": "Summit T5: linear codes with d >= 7 have o(n^2) close seeds on a line without correlated agreement at e = 3 (triangle removal; #2547 had n(n-1)/3)",
+        "authors": [
+          "author of PR #3781 (wallet 0xE4077390fc54DE126a64F57aEFDcCDC36646893d)"
+        ],
+        "relationship": "The other side of the general question (o(n²) at distance at least 7). Nothing from its source is used; it is named because it and #4013 together frame the open order.",
+        "priority_evidence": "Credited pq-theory record (475 points), PR #3781, head commit 67d1ac13."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2024/1351",
+        "title": "Proximity Gaps in Interleaved Codes",
+        "authors": [
+          "Benjamin E. Diamond",
+          "Angus Gruen"
+        ],
+        "relationship": "The source of Definition 2.1 and Conjecture 4.3, used in ArkLib's formal form, unchanged.",
+        "priority_evidence": "Published in IACR Communications in Cryptology 1(4), January 2025; Conjecture 4.3 is also named in the TODO of ArkLib's DG25/Basic.lean at the pinned commit 08dd9464."
+      }
+    ],
+    "discovery_basis": "Started on 28 Dec 2026 from the limitations of our credited #4013. On paper first: in the cycle space a vertex meets the support of a word in none or at least two edges, so a word of weight at most three is carried by a closed walk of three edges, which in a tripartite graph is a triangle; hence a close point of the line differs from a codeword by a multiple of a triangle, and the close seeds are exactly the triangle seeds.\nBefore the Lean, a computer check (not evidence), m = 2 over the prime 2,986,063 (924 six-sets, all, none dependent), 8 close seeds; m = 2 over the prime 2,986,063 (924 six-sets, all, none dependent), 8 close seeds; m = 3 over the prime 387,421,219 (296,010 six-sets, all, none dependent), 27 close seeds; m = 4 over the prime 12,230,594,569 (100,000 six-sets, random of 12271512, none dependent), 64 close seeds: in each case the close seeds of the line, solved in closed form over the whole field, are exactly the m³ triangle seeds. The Lean proof does not use the check.\nSearch on 28 Dec 2026 (data of 14:23 UTC): the titles of the evidence index in all statuses (3,461 entries), the 1,121 merged records and the records of the 224 open heads that carry a record of their own (of 226 open heads, up to #4421), 35 terms (DG25, Conjecture 4.3, the predicate, close seeds, tripartite, cycle space, triangle, exact count and others). No record gives an exact close-seed count for a code of minimum distance below 7, and none works with cycle codes of graphs except our own #4013. Open heads that name Conjecture 4.3, the predicate or one of #4013, #3665, #3781, #2547, #2092: none."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cycle-code-exact-close-seed-count-triangles.json",
+    "reproduce": "Run pnp check research/submissions/t5-cycle-code-exact-close-seed-count-triangles.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, ArkLib@08dd9464). Selected theorem: TriSeeds.result. No dependency. The official verifier (pnp 6e34c177, policy 35337bf5) passed on 28 Dec 2026: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 22,231 bytes (hash b291ce44), probe 2 parts, 0 fallen."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: Definition 2.1 and Conjecture 4.3 (Diamond-Gruen); the definitions (ArkLib, VCVio, Mathlib); cycle spaces of graphs and the three-term AM-GM (classical); the upper bounds of #2547 and #3781. Ours and already credited, re-proved in this bundle and not imported: the family, the generic pair of functionals, the minimum weight, the line and its witnesses, the probability step and the no-fit argument, all from our #4013 (513 of 778 code lines). Ours and new here: the structure theorem for cycle words of weight at most three, the classification of close seeds, the exact count m³, the tripartite optimality, and their Lean development (250 code lines). Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "The third conjunct of part 1 is credited work (#4013, ours), re-proved here; only the exact count and part 2 are new. A juror weighing this record should weigh the count and the structure theorem, not the conjunct count.\nThe count is for this one family: lengths n = 3m², radius e = 3, fields with q > n^6 + m^6 (12,230,594,560 at m = 4). Nothing is claimed for other lengths, radii or smaller fields, and the field bound was not optimised.\nThe code is not explicit: the two functionals come from an existence argument, so no concrete prime or code is named.\nThe structure theorem is proved in the bundle (weight_three_structure) but is not part of the selected statement: written without this kit's own definitions it adds about 22,000 bytes, over the 32,768-byte statement limit.\nPart 2 is only about complete tripartite graphs. The remark of #4013 is about every graph with n edges (at most (√2/3)·n^(3/2) triangles); that general bound is still not formalised, and nothing here rules out another code family with more close seeds.\nThe general order stays open between n^(3/2)/√27 and o(n²); this record does not move either side.\nAffine lines only; curves, affine spaces, interleavings and mutual correlated agreement are not addressed. The close set is counted with Set.ncard over the field, so the count is read as a cardinality, not as a probability."
+}
