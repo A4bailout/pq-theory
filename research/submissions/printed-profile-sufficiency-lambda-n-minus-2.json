@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted: limitation-closure hunt over the printed subspace-design profile family (PR #4358 proves Lambda >= 3 at rate (n-2m)/n forces m(s+3) <= 2n and states sufficiency, the m=1 kernel construction with Lambda = n-2 for s <= 2n-3, is not formalised; PR #4109 realised only s = 1 with Lambda >= 2), witness verification of the kernel construction against the objection that the naive kernel gives only Lambda = 2 (exact centre list and maximum list size checked in small cases, design inequality checked in exact rationals with equality at s = 2n-3, sigma = 2), anti-duplication search across the pq-theory track (open printed profile Lambda sufficiency returns zero records; the slug file is absent from the research branch), the projection-rank argument summing to at least sigma + 1, the support argument bounding every list by n - 2, Lean formalisation, and this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x8D008a725A3201F19CE5Cd45cFD9B30DB6e3A71f"
+  },
+  "claim": "Printed-profile sufficiency at m = 1, closing the limitation of PR #4358, over pinned ArkLib CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate. For every field F, every n >= 5 and every 1 <= s <= 2n - 3 there is a code C <= (Fin n -> Fin s -> F) with alphabetRate C = (n - 2) / n which is a subspace design for the printed profile tau r = s * R / (s - r + 1) on 1 <= r <= s (1 outside), R = alphabetRate C, and nevertheless Lambda(C, (1 - R) / 2) = n - 2 exactly. The witness is the kernel, in each internal coordinate j, of x |-> sum_i x i j and x |-> x 0 j + x 1 j, of dimension s * (n - 2). For the design bound, a subspace A of dimension sigma >= 1 has projection ranks summing to at least sigma + 1: forgetting one block where A is nonzero is injective, since a word supported on a single block violates the sum condition, and that block contributes rank at least 1; the resulting inequality is exactly s <= 2n - 3 at sigma = 2, with equality there. The centre y with y 2 = 1 and y i = 0 else has the n - 2 codewords obtained by subtracting 1 at one block k >= 2 in its radius-1/n ball, and no centre has more: list supports are singletons, distinct, and a support in {0, 1} excludes every support outside {0, 1} by the x 0 + x 1 condition. Together with #4358 (s >= 2n - 2 forces Lambda <= 2 at this rate) the threshold s = 2n - 3 is sharp in both directions, and the list size n - 2 is exact, not merely at least 3.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/printed-profile-sufficiency-lambda-n-minus-2.json",
+    "kind": "formal",
+    "reproduce": "Lean: pnp check research/submissions/printed-profile-sufficiency-lambda-n-minus-2.json and hosted preflight; artifact imports ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign in the bundle imports array, no sorry, no native_decide, namespace Contribution closed by exactly one end Contribution. Hosted compile-check run 52338430268 (inescz-cyber/ethpq-compile-check, head d991024c0d3a): isolated ArkLib@08dd9464 build of ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign exit 0, candidate lean --trust=0 exit 0, RESULT PASS, axioms [propext, Classical.choice, Quot.sound], sorry 0, Lean warning 0."
+  },
+  "kind": "lemma",
+  "limitations": "Sufficiency is formalised at m = 1 only: the general-m sufficiency (Lambda >= 3 when m(s+3) <= 2n at rate (n-2m)/n) and Lambda >= 2 for s >= 2n - 2 at rate (n-2)/n remain open, as in #4358. The rate is exactly (n-2)/n and n >= 5; other rates and the printed profile as a capacity premise are not addressed (by #3610 it still cannot replace the sharp (k-1)-level profile).",
+  "novelty": "PR #4358 (merged 2026-12-28) proved necessity only and stated verbatim that sufficiency (Lambda>=3 when m(s+3)<=2n; m=1 kernel construction Lambda=n-2 for s<=2n-3) is not formalised. PR #4109 realised the printed profile only at s = 1 with Lambda >= 2, stating s >= 2 and the larger-list classification remain open. New here: the kernel construction at every 1 <= s <= 2n - 3 with exact Lambda = n - 2, via the projection-rank sum sigma + 1 (upstream gives only the trivial rank sum at least 1) and the support-exclusion upper bound. Search 2026-12-28: open printed profile Lambda sufficiency returns zero records on the track; the slug file is absent from the research branch (404 for artifact and submission).",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #4358 t5-printed-profile-list3-codim2m-threshold (merged 2026-12-28)",
+      "relationship": "Necessity: Lambda >= 3 at rate (n-2m)/n under the printed profile forces m(s+3) <= 2n, so s >= 2n-2 forces Lambda <= 2 at rate (n-2)/n. Its limitations state sufficiency, the m=1 kernel construction Lambda=n-2 for s<=2n-3, is not formalised. This record is that sufficiency, with exact Lambda = n - 2."
+    },
+    {
+      "reference": "pq-theory PR #4109 t5-printed-profile-s1-sufficiency-realization (merged 2026-12-27)",
+      "relationship": "Printed-profile sufficiency at s = 1 only, Lambda >= 2, kernel of sum and x 0 + x 1. This record generalises the kernel to every internal coordinate, every s <= 2n - 3, and exact list size n - 2; the s >= 2 design bound needs the rank-sum sigma + 1 argument absent at s = 1."
+    },
+    {
+      "reference": "ArkLib ArkLib/Data/CodingTheory/SubspaceDesign.lean (pinned 08dd9464): CodingTheory.IsSubspaceDesign",
+      "relationship": "Pinned consumer definition of the subspace-design property; upstream states no printed-profile sufficiency or exact Lambda value for this kernel family."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Limitation-closure hunt 2026-12-28 over fresh merges: PR #4358 states sufficiency (m=1 kernel construction Lambda=n-2 for s<=2n-3) is not formalised, and PR #4109 states s >= 2 printed-profile realisation remains open. The kernel per internal coordinate (sum zero and x 0 + x 1 zero) was witness-checked against the objection that it gives only Lambda = 2: the centre y with y 2 = 1 has exactly the n - 2 codewords subtracting 1 at a block k >= 2 in its radius-1/n ball, and the design inequality from projection ranks summing to at least sigma + 1 is equivalent to s <= 2n - 3 at sigma = 2. Anti-duplication searches for printed-profile sufficiency returned zero open records.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "priority_evidence": "ArkLib/Data/CodingTheory/SubspaceDesign.lean at 08dd9464: CodingTheory.IsSubspaceDesign, (sum_i dim (A inf ker proj i)) / n <= dim A * tau r for finrank A <= r. No printed-profile sufficiency stated upstream.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+        "relationship": "Pinned consumer whose printed-profile sufficiency this record formalises.",
+        "title": "ArkLib.Data.CodingTheory.SubspaceDesign (pinned ArkLib@08dd9464)"
+      }
+    ]
+  },
+  "research_direction": "Printed subspace-design profile: exact sufficiency threshold s <= 2n - 3 with Lambda = n - 2 at rate (n-2)/n",
+  "schema_version": 3,
+  "title": "Printed-profile sufficiency: kernel code at rate (n-2)/n is a printed subspace design with Lambda = n - 2 exactly for s <= 2n - 3"
+}
