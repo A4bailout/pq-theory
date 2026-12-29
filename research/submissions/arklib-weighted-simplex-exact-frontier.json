@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the positivity hypothesis guarding the ArkLib weighted-simplex bounds is necessary, with both extremality criteria and the exact 1-D count",
+  "research_direction": "ArkLib weighted-simplex API sharpness: is the positivity hypothesis guarding its bounds necessary, and which of its counts are extremal",
+  "claim": "WeightedSimplexExactFrontier.natWeightedSimplex_exact_frontier states seven exact laws for Finset.natWeightedSimplex and Finset.natWeightedSimplexShell (ArkLib@08dd9464) in pinned constants only. The core is the necessity of the positivity hypothesis that guards the module. For both membership characterisations, mem_natWeightedSimplex and mem_natWeightedSimplexShell, the characterisation holds for every budget and every vector if and only if every weight is nonzero, so the hypothesis is necessary and not merely sufficient. A zero weight defeats the simplex characterisation at every budget and not only at budget zero: for each weight that vanishes and each budget there is a vector of weighted sum within the budget that the enumeration omits. For the two lower bounds, choose_le_card_natWeightedSimplex_mul_prod and succ_pow_le_factorial_mul_prod_mul_card_natWeightedSimplex, the dichotomy is complete: with every weight nonzero both hold at every budget, and with any weight zero both fail at every budget. Two further laws are complete extremality criteria needing no positivity at all: the count is one exactly when the budget vanishes or every weight exceeds it, and it equals the full coordinate-box count (W + 1) ^ n exactly when the budget vanishes or the weights sum to at most one. The last law is the exact count in one dimension, W / w i + 1, where the library supplies only its two-sided estimate.",
+  "novelty": "ArkLib counts weighted simplices with a finite coordinate box, so its API is the sandwich (W + 1) ^ n <= n! (prod w) # <= (W + sum w) ^ n, guarded throughout by a positivity hypothesis on the weights, and the module remarks in prose at four places that the hypothesis is essential without ever proving it. This result proves it, in the strongest available form, and locates the obstruction. The necessity laws are not failures at one convenient point: the membership obstruction is exhibited at every budget, and both lower bounds are shown to fail at every budget once any weight vanishes, which is the complete dichotomy rather than a counterexample. The two extremality criteria are complete and hold with no positivity hypothesis, so they describe exactly the degenerate regime the library excludes; the saturation criterion sum w <= 1 explains why, showing the box filter is inert exactly when at most one coordinate is weighted. The one-dimensional count is exact where the pinned sandwich is strict, the first exact value for this family outside the all-weights-one stars-and-bars case the library already proves. No merged or open pq-theory PR touches either definition or any theorem in the module.",
+  "limitations": "No exact count is claimed for two or more coordinates with general weights: that is the denumerant problem, which has no closed form, so this result settles hypothesis-necessity and extremality rather than sharpening the sandwich in general. The membership obstruction is exhibited for every budget but is one vector per budget, not a count of the omitted vectors. The shell is treated only through its membership characterisation: whether it is empty for a budget that no combination of weights represents is a question about numerical semigroups and is left open. The ordered-field form of the upper bound is not addressed, its positivity hypothesis serving to keep a denominator nonzero rather than to make the inequality true.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Source of Finset.natWeightedSimplex, Finset.natWeightedSimplexShell and the guarded bounds whose hypothesis this result proves necessary; the statement uses only these pinned definitions and Mathlib."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2486",
+      "relationship": "Our own exact frontier for CodingTheory.IsCurveDecodable: the same result shape in the pinned ArkLib layer, not imported or extended here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened the pinned ArkLib tree for modules no merged or open pq-theory PR had touched, found the weighted-simplex counting module untouched, read its guarded statements and its prose claims of essentiality, then derived each law and proved it against the pinned commit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, derived the laws and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-weighted-simplex-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/arklib-weighted-simplex-exact-frontier.json --lean"
+  }
+}
