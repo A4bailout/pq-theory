@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Optimal subspace-design profile of univariate multiplicity codes across all Frobenius ranks",
+  "claim": "Let F be any field of characteristic p and D an embedding of a finite index set of size n into F. For natural numbers k, s, r assume r >= 2, s <= p, (r-1)*p < k and 2*(k-1) < n*(s-1). Let C = ReedSolomon.Multiplicity.umCode D k s, the code of polynomials of degree below k evaluated with their ordinary derivatives through order s-1. Put b = floor((k-1-(r-1)*p)/s). Among all profiles tau from the natural numbers to the reals satisfying CodingTheory.IsSubspaceDesign s tau C, the least value of tau(r) is 1 - (n-b)/(n*r).",
+  "novelty": "Failure of the usual design bound when p < k leaves open how large a replacement parameter must be. The key quantity is L, the sum of the ranks of the block projections of a d-dimensional subcode. Its sum of kernel dimensions is n*d - L. The proof shows r*L >= d*(n-b) for every d <= r, including ranks above s.\n\nSuppose L < n. A nonzero Wronskian of two messages would vanish to order at least 2*(s-1) at a rank-zero block and s-1 at a rank-one block. Summing gives at least (2*n-L)*(s-1) roots with multiplicity, more than the degree bound 2*(k-1). Thus every pair has zero Wronskian. Comparing leading terms after multiplication by X puts all nonzero message degrees in one residue class modulo p. For d > 0 let a be the least degree of a nonzero message. Imposing zero coefficients at the first d-1 indices a, a+p, ... still leaves a nonzero message. Its degree is at least a+(d-1)*p and below k. Each zero block accounts for at least s roots with multiplicity in a message of degree a. Keeping the remainder after division by s gives the normalized bound even for d < r.\n\nFor sharpness take M to be the product of (X-D(i))^s over any b sites. Messages M*Q(X^p) with degree of Q below r give dimension r, with zero projection on these b sites and rank one elsewhere. For example p=17, n=16, k=61, s=9 and r=4 give b=1 and optimum 49/64.\n\nAt r=2t in this range even the optimum is at least 1-1/(2t). Substituting into the affine-line design bound gives no positive radius. This is a limitation of that bound, not a lower bound on agreement error.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "Line 77 defines the profile using every subcode of dimension at most the input rank. At line 952 isSubspaceDesign_umCode_sub_one needs characteristic zero or k <= p. The present hypotheses imply p < k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f0b48e4d0a11a9250f44422864f26d8bc0f9934d/research/submissions/frs-um-subspace-design-order-char-frontier.json",
+      "relationship": "Part 5 characterizes when the earlier profile holds under the same strict length inequality. A failing plane rules that profile out but does not optimize over all subcodes at a given rank."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f0b48e4d0a11a9250f44422864f26d8bc0f9934d/research/submissions/t5-frs-um-sharp-subspace-design-frontier.json",
+      "relationship": "The improved numerator k-r and exact case k=s+1 for multiplicity codes assume characteristic zero or k <= p. Here leading degrees can coincide modulo p."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f0b48e4d0a11a9250f44422864f26d8bc0f9934d/research/submissions/t5-frs-um-order-two-subspace-design-profile-exact-odd-s.json",
+      "relationship": "This least-value theorem treats rank two for odd s on domains containing a suitable coset, with the same good-characteristic restriction. The new formula holds without a coset or parity condition in a different characteristic range."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f0b48e4d0a11a9250f44422864f26d8bc0f9934d/research/submissions/wronskian-constants-exact-frontier.json",
+      "relationship": "The constants criterion and leading coefficient formula explain why Wronskians can vanish on independent messages. The present proof compares two leading coefficients directly and uses the resulting degree spacing to bound the sum of projection ranks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f0b48e4d0a11a9250f44422864f26d8bc0f9934d/research/submissions/t5-um-third-word-frobenius-pencil-criterion.json",
+      "relationship": "The three-word list criterion forces a pair Wronskian to vanish using ties among three words. Here the count uses projection ranks for arbitrary subcodes, and the conclusion optimizes the design parameter."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f0b48e4d0a11a9250f44422864f26d8bc0f9934d/research/submissions/t5-um-frobenius-ragged-mca-equivalence.json",
+      "relationship": "The Frobenius reduction of mutual correlated agreement treats s >= p over finite fields. Even where s=p it does not determine the best subspace-design parameter."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/SubspaceDesign.lean",
+      "relationship": "At line 246 subspace_design_mcaError_le uses the radius 1-tau(2t)-3/(2t). The least possible tau(2t) determines exactly how far this expression can go when the rank and field hypotheses apply."
+    }
+  ],
+  "research_direction": "T5: Optimal subspace designs for ordinary-derivative multiplicity codes and their role in correlated agreement bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Multiplicity.lean",
+        "title": "Univariate multiplicity codes",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Lines 83 to 97 define the code. The proof adapts the factorial argument at line 112 to use s <= p instead of k <= p and combines the locator construction at line 279 with expansion in X^p.",
+        "priority_evidence": "ArkLib commit 08dd9464aa25b80202f3877103676d59f24aa013 dated 2026-12-17 credits Alexander Hicks at line 4."
+      }
+    ],
+    "discovery_basis": "The new result is the least profile value in this characteristic range. The proof combines a projection-rank count with sparse coefficient sampling and a matching family of shifted Frobenius powers. The standard Wronskian and locator arguments are not claimed as discoveries. The search covered the pinned ArkLib files, related pq-theory submissions and open titles, not the entire literature. No credited proof body is imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-um-exact-frobenius-subspace-design-profile.json",
+    "reproduce": "Run pnp check research/submissions/t5-um-exact-frobenius-subspace-design-profile.json --lean with the pinned pq-theory Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the projection-rank bound, the comparison across dimensions and the matching Frobenius construction with AI assistance."
+  },
+  "limitations": "The optimum is pointwise at the specified rank r. The theorem requires ordinary derivatives, s <= p, (r-1)*p < k and 2*(k-1) < n*(s-1). It does not determine the profile at larger ranks outside this range, classify all extremal spaces or compute the mutual correlated agreement error."
+}
