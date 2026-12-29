@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: shifted-golden centre (x-1)/(x^2+x-1) vs RS(n,2) exact agreement spectrum, all characteristics (formal)",
+  "claim": "For every finite field F with q = |F|, Contribution.result gives the complete agreement spectrum of the dimension-2 Reed-Solomon code RS(n,2) of affine lines u+v*x on the domain E = {x : x*x+x-1 != 0} of size n, against the shifted-golden centre x |-> (x-1)/(x*x+x-1), with no characteristic or field-size restriction. The Lean statement is fully inlined through a bound denominator g = fun x => x*x+x-1: it quantifies over E, the agreement-count function f with f(l) = #{x in E : l.1+l.2*x = (x-1)/g(x)}, the level-count function c with c(m) = #{l : f(l) = m}, q = |F|, n = |E|, and the single correction k = 1+3*b+2*t with b = #{a in E : a*(a-2) = 0} and t = #{a in E : a^3-3*a^2-1 = 0}. Every line agrees with the centre in at most 3 positions, and the numbers c(3), c(2), c(1), c(0) of lines at agreements 3, 2, 1, 0 satisfy exactly 6*c(3)+4*n = n*n+k, 2*c(2)+k = 3*n, 2*c(1)+n*(n+2) = 2*n*q+k and 6*(c(0)+n*q)+k = 6*q*q+2*n*n+n. Agreement is capped by the cubic v*X^3+(u+v)*X^2+(u-v-1)*X+(1-u); by the first three factorial moments, three distinct centre points x, y, z are collinear exactly when x*y*z-(x*y+y*z+z*x) = 1, the forced third point (x*y+1)/(x*y-x-y) lies back in E (denominator norm (x^2+x-1)(y^2+y-1)/(x*y-x-y)^2), and the pairwise disjoint degeneracy loci x*y-x-y = 0, x^2*y-x^2-2*x*y-1 = 0, x*y^2-y^2-2*x*y-1 = 0 contribute exactly k = 1+3*b+2*t (generically b = 2 and k = 7+2*t; in characteristic 5 the point a = 2 is a pole, b = 1 and k = 6).",
+  "novelty": "Summit T5 Reed-Solomon proximity: exact list sizes at every agreement level for a concrete centre against RS(n,2), rather than a generic bound. The quantitative obstacle is the top level, one past the dimension: the list is governed by collinear triples. For this centre the numerator zero sits at x = 1, distinct from both golden poles (roots of x^2+x-1, discriminant 5); an affine input change preserving the denominator and infinity is only the identity or x |-> -1-x, sending the numerator root 1 to -2, so the centre is not affine-equivalent to the credited golden-sine centre (root 0, sent to -1) or the constant-numerator golden centre (root at infinity), and it never degenerates: at the characteristic-5 double pole x = 2 the numerator equals 1. The slope is -(x*y-x-y)/((x^2+x-1)(y^2+y-1)), collinearity is x*y*z-(x*y+y*z+z*x) = 1, and k = 1+3*b+2*t comes from the locus x*y-x-y = 0, counted by a |-> a/(a-1) missing exactly a in {0,1,2}, and the two tangent loci counted by a |-> (a^2+1)/(a*(a-2)), undefined at a in {0,2} and fixed exactly at the t points a^3-3*a^2-1 = 0; the three loci are pairwise disjoint inside E because each overlap forces a pole, and k propagates through all four levels. Swept 2026-12-28: research tree (1,122 submission slugs, shifted-golden 0, golden only credited golden-sine), GitHub PR search shifted golden centre 0 hits, code search shifted-golden 0 (no local bricks index, code search substitute), 236 open PR titles with no golden/sine centre.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #3541 (merged, credited 475), golden-sine centre x/(x^2+x-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Same denominator/domain, numerator x (root 0) not x-1 (root 1): collinearity x*y*z = -(x+y+z)-1, correction from a^2 = -1 and a^3 = -3*a-1. Here slope -(x*y-x-y)/((x^2+x-1)(y^2+y-1)), collinearity x*y*z-(x*y+y*z+z*x) = 1, correction from a*(a-2) = 0 and a^3-3*a^2-1 = 0; denominator-preserving affine maps send root 0 to -1 and root 1 to -2, so not affine-equivalent."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3077 (closed, unmerged), golden centre 1/(x^2+x-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Constant numerator, same golden denominator, slope -(x+y+1)/((x^2+x-1)(y^2+y-1)), affine-linear collinearity. Here numerator x-1, slope -(x*y-x-y)/((x^2+x-1)(y^2+y-1)), collinearity x*y*z-(x*y+y*z+z*x) = 1, correction k = 1+3*b+2*t."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4113 (merged, credited 650), Eisenstein centre 1/(x^2+x+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Constant numerator, Eisenstein denominator discriminant -3, collinearity (x+y+1)*z+x+y+x*y = 0. Here denominator x^2+x-1 discriminant 5, numerator x-1, collinearity x*y*z-(x*y+y*z+z*x) = 1, tangent map a |-> (a^2+1)/(a*(a-2)) fixed locus a^3-3*a^2-1 = 0."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2939 (merged, credited 900), cyclotomic centre x/(x^2+x+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Numerator x, cyclotomic denominator, collinearity x*y*z = x+y+z+1. Here golden denominator x^2+x-1, numerator x-1, collinearity x*y*z-(x*y+y*z+z*x) = 1, correction from a*(a-2) = 0 and a^3-3*a^2-1 = 0."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2741 (merged, credited 475), sine centre x/(x^2+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Sine numerator x over x^2+1, collinearity x*y*z = x+y+z. Here denominator x^2+x-1, numerator x-1, slope -(x*y-x-y)/((x^2+x-1)(y^2+y-1)), correction loci a*(a-2) = 0 and a^3-3*a^2-1 = 0; not a sine parameter variant."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3161 (merged, credited 900), hyperbolic-sine centre x/(x^2-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Numerator x over split poles 1 and -1, collinearity x*y*z = -(x+y+z). Here poles are golden roots of x^2+x-1 (double pole a = 2 in characteristic 5, numerator x-1 nonzero there), collinearity x*y*z-(x*y+y*z+z*x) = 1, correction k = 1+3*b+2*t."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3723 (closed, merit rejected), squared-Cauchy centre x^2/(x^2+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Affine-equivalent to 1/(x^2+1), the reciprocal-sine centre avoided here for that reason. This centre (numerator root 1, golden denominator) is not affine-equivalent to any credited centre: denominator-preserving affine maps send root 1 only to 1 or -2, never to golden-sine root 0 or -1 or infinity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3871 (closed, merit rejected), triple-sine centre x/(x^2+3x+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Own sine-family parameter variant, rejected after the golden-sine credit; that saturation boundary is avoided here. This centre shifts the numerator zero to x = 1 over the golden denominator, changing collinearity to x*y*z-(x*y+y*z+z*x) = 1 and tangent fixed locus to a^3-3*a^2-1 = 0; not a sine parameter change."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(n,2)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 instance on the domain {x : x^2+x-1 != 0} is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Centre-spectrum records on this track (sine, cyclotomic, hyperbolic-sine, golden-sine, Eisenstein centres) plus the shifted-golden collinearity identity: three distinct points of (x-1)/(x^2+x-1) are collinear exactly when x*y*z-(x*y+y*z+z*x) = 1, and the forced third point (x*y+1)/(x*y-x-y) always lies back in the domain since its denominator norm factors as (x^2+x-1)(y^2+y-1)/(x*y-x-y)^2, so the factorial-moment census closes with the single correction k = 1+3*b+2*t."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-shifted-golden-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the shifted-golden-centre proof: cubic cap, unique line through two centre points, slope -(x*y-x-y)/((x^2+x-1)(y^2+y-1)), collinearity x*y*z-(x*y+y*z+z*x) = 1, forced third point (x*y+1)/(x*y-x-y) staying in the domain via denominator-norm factorisation, three pairwise disjoint degeneracy loci giving k = 1+3*b+2*t, exact four-level spectrum in every characteristic; verified locally, exact axioms."
+  },
+  "limitations": "Dimension exactly 2, domain exactly {x : x*x+x-1 != 0}, n = q-s with s in {0,1,2} by discriminant 5 splitting (double pole a = 2 in characteristic 5, numerator x-1 = 1 there, no degeneration); spectrum stated through n and k = 1+3*b+2*t, not split by splitting/characteristic (generically b = 2, k = 7+2*t; characteristic 5: b = 1, t = 1, k = 6). Exact centre spectrum at agreement at most 3; no Johnson, capacity or general list-decoding claim, no higher dimensions."
+}
