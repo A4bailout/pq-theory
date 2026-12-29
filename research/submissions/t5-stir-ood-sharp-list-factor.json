@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "STIR out-of-domain sampling: one word attains both the Johnson list size and the full pair bound on each eligible domain",
+  "claim": "Fix any n distinct evaluation points in a finite field of size q > n. Let a and d be natural numbers with a <= n, n*d < a^2 and d dividing q-1. Set L = floor(n*(a-d)/(a^2-n*d)) and m = L-1. Assume L*a <= n and m*(n+choose(m,2)+1) < (q-1)/d. For the Reed-Solomon code C of degree at most d, take relative Hamming radius delta = 1-a/n. Draw s points independently and uniformly with replacement from outside the domain. Let P_s(g) denote OutOfDomSmpl.listDecodingCollisionProbability, the probability that the polynomials of two distinct codewords in the list around g agree at every draw. StirSharp.result gives one received word f whose list size equals Code.Lambda C delta = L. For every s >= 1, P_s(f) = choose(L,2)*(d/(q-n))^s and P_s(g) <= P_s(f) for every received word g.",
+  "novelty": "Attaining the root bound for one pair does not show that all pair probabilities add in a maximum list. For example, the cited in-domain root-budget refinement in the 2a > n regime gives single-pair (R/m)^s attainment for two-codeword balls, whereas our theorem gives Johnson-regime L*a <= n simultaneous attainment of the full choose(L,2) pair bound and Lambda = L on every eligible domain. For p_x(X) = x + X^d/x and x != y, agreement means X^d = x*y. Choose nonzero dth powers x greedily. After j choices, exclude the j parameters already used and any value whose product with one of them is an old pair product or the dth power of a domain point. This excludes at most j*(n+choose(j,2)+1) values. Each pair gets its own set of d roots outside the fixed domain. Copy each codeword onto a separate block of a positions in one word. The integral Johnson bound rules out extra candidates. The first sample identifies the product, so the choose(L,2) sets of d^s tuples do not overlap. For q=12289, n=256, d=3 and a=64, L=4 and 780 < 4096, so all six pairs contribute.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Stir/OutOfDomSmpl.lean#L39-L234",
+      "relationship": "Defines listDecodingCollisionProbability. The first bound in STIR Lemma 4.5, out_of_dom_smpl_1, assumes a list bound and sums over pairs. It does not prove attainment."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/JohnsonBound/Pairwise.lean#L31-L129",
+      "relationship": "Code.isListDecodable_pairwiseJohnson gives the integer upper bound L from pairwise agreement. It supplies no received word attaining L, whereas our construction attains Lambda = L and the OOD collision bound simultaneously."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4e716e58f3deffc0610a6246838b4337f5e0fe86/research/submissions/t5-rs-ood-disambiguation-end-to-end-iopp-soundness.json",
+      "relationship": "Combines Johnson counting with an upper bound on colliding tuples. Here the matching lower bound holds on every eligible fixed domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/01feb3ad6eff856f0ea30ad515fdf010e81f624f/reports/pr-4545-50a20245c65f-5f73e18c4010.json",
+      "relationship": "Provisional open-PR report proving a 2a > n in-domain root-budget refinement and single-pair (R/m)^s attainment for two-codeword balls. By contrast, our result gives Johnson-regime L*a <= n simultaneous attainment of the full choose(L,2) pair bound for arbitrary L."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/01feb3ad6eff856f0ea30ad515fdf010e81f624f/reports/pr-465-a3c20f88bf70-cc5fc79f967a.json",
+      "relationship": "Archived zero-point report characterizing equality for a fixed polynomial list by disjoint agreement sets of maximum size. It constructs one pair of polynomials, not a Reed-Solomon Hamming ball attaining the Johnson list size around one word."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4e716e58f3deffc0610a6246838b4337f5e0fe86/research/submissions/t5-anchored-agreement-separation-frontier.json",
+      "relationship": "Studies two distinct outside points for interleaved codes, with equality for two candidates and one three-candidate example. STIR allows repeated points."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4e716e58f3deffc0610a6246838b4337f5e0fe86/research/submissions/t5-anchored-agreement-three-candidate-exact-separation.json",
+      "relationship": "Chooses a domain to attain a count for three candidates and two distinct anchors. Here the domain is fixed in advance, with variable list size and any positive sample count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/01feb3ad6eff856f0ea30ad515fdf010e81f624f/reports/pr-3279-8c2605fddbc4-010f0335b62d.json",
+      "relationship": "Archived zero-point report proving Lambda = floor(n/a) for the dimension-one constant-word code (d = 0), which with monotonicity implies Lambda = L alone when L*a <= n. By contrast, our d >= 1 non-constant construction attains Lambda = L together with the full choose(L,2)*(d/(q-n))^s OOD collision probability."
+    }
+  ],
+  "research_direction": "Summit T5: exact Johnson-regime Reed-Solomon list sizes and STIR out-of-domain sampling",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Constructed the list independently by choosing distinct pair products outside the domain power image and assigning disjoint agreement positions. Used pinned ArkLib and Mathlib lemmas, not other submission proofs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-stir-ood-sharp-list-factor.json",
+    "reproduce": "Run pnp check research/submissions/t5-stir-ood-sharp-list-factor.json --lean under pq-theory Policy v7 with Lean 4.36.0 and ArkLib at 08dd9464aa25b80202f3877103676d59f24aa013. The selected theorem is StirSharp.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the pair product construction, proved simultaneous attainment and formalized StirSharp.result in Lean with AI assistance."
+  },
+  "limitations": "The construction requires room for L disjoint blocks of a positions and enough nonzero dth powers. These are sufficient conditions, not a classification of all cases of equality. The result concerns only the first inequality of STIR Lemma 4.5 for positive sample counts with replacement, not distinct anchors, the looser second inequality or full protocol soundness."
+}
