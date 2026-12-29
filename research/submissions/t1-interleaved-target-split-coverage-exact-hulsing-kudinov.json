@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact one-target interleaved-target split coverage mass (Hülsing-Kudinov), strictly below the pinned qh * targetCoverBound for 2+ coverers (formal)",
+  "claim": "Theorem ItsrExact.result (imports VCVio.CryptoFoundations.HardnessAssumptions.KeyedHash.Covering at the pinned VCVio 27feb655, unchanged; no dependencies) computes the exact mass of the pinned interleaved-target split coverage event and lowers its upper bound. Let F m = sum over g <= m of C(m,g) p^g (1-p)^(m-g) (1-(1-s)^g)^k, p = 2^-h, s = 2^-a: on paper E[(1-(1-2^-a)^X)^k] for X binomial with m trials of success 2^-h, the interleaved target subset resilience value of Hülsing and Kudinov (2022). For every tape length q and disjoint position families tgt (qh targets) and cov (qs coverers), the event TapeCoveredSplit h a k q qh qs tgt cov on q independent uniform digests (answerTape) has (1) mass at most qh * F qs; (2) with one target, mass exactly F m, m the number of distinct positions of cov; (3) for every qh >= 1, mass at least F m. (4) F qs <= targetCoverBound h a k qs for every qs, strictly when qs >= 2 and k >= 1.\n\nUpstream proves only upper bounds, the last being mass <= qh * targetCoverBound h a k qs (evalDist_answerTape_tapeCoveredSplit_le_mul_targetCoverBound, Covering.lean lines 874-880), a union over coverer assignments, and its header says: \"No matching lower bound on the mass of the event appears here\" (lines 177-178). So the new bound is never above upstream's, is strictly below it when qh >= 1, qs >= 2 and k >= 1, and is attained for one target with distinct coverers. Example: h = a = 1, k = qs = 2 gives F = 17/64 against targetCoverBound = 3/8.\n\nSummit T1: a concrete bound in VCVio's hash-based signature covering model, the interleaved-target step of SPHINCS+-type schemes.",
+  "novelty": "New in this bundle:\n1. The exact mass of the split coverage event with one target, for all h, a, k and every coverer family, injective or not: the first lower bound for this event, which upstream's header names as absent.\n2. The upper bound qh * F qs, below upstream's qh * targetCoverBound h a k qs, strictly for qh >= 1, qs >= 2, k >= 1: the union over assignments counts a tape covered by several assignments several times, and such tapes have positive mass.\n3. A formal proof of Hülsing and Kudinov's formula in this model, which upstream does not state.\nReused by name: upstream evalDist_answerTape_coverWitness_le, sum_pow_card_image_eq_closedForm and closedForm_eq_mul_targetCoverBound (for part 4), and evalDist_answerTape_tapeCoveredSplit_le_mul_targetCoverBound. Credited #4369 (another account) gave the exact mass of one multi-fiber, a single digest, and says it does not improve the interleaved-target bound; it is not used here.",
+  "limitations": "Exactness is proved for one target only. With two or more targets the mass lies between F m and qh * F qs, and the union over targets is not exact (checked numerically, not in Lean). The model is upstream's abstract one: independent uniform digests on a tape with given disjoint position families; no random-oracle run, game or signature scheme appears, and identifying the families with signing and hash queries is left to an instantiation, as upstream says. F is stated as its finite sum; its reading as a binomial expectation is on paper.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/KeyedHash/Covering.lean#L600-L603",
+      "relationship": "Upstream TapeCoveredSplit, the split coverage event whose mass is computed here; stated over the pinned definition unchanged."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/KeyedHash/Covering.lean#L857-L880",
+      "relationship": "Upstream targetCoverBound and evalDist_answerTape_tapeCoveredSplit_le_mul_targetCoverBound, the bound qh * targetCoverBound improved here; used by name to compare."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/KeyedHash/Covering.lean#L172-L178",
+      "relationship": "Upstream Scope note: the union over witnesses is the source of slack, and no matching lower bound on the mass of the event appears in the module; parts 2 and 3 supply it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4369",
+      "relationship": "Credited PR #4369 (another account): exact card and mass of one multi-fiber of KeyedHash.Covering, a single digest; no bound on the tuple event."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4467",
+      "relationship": "PR #4467 (another account): transports upstream's qh * targetCoverBound to a lazy random-oracle run; it does not change the bound, which this bundle lowers on the tape."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T1 (QROM): exact concrete bounds of the pinned hash-based signature covering model (interleaved target subset resilience)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2022/346",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hülsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "The interleaved target subset resilience formula, the sum over the number of coverers at the target's leaf; proved here as the exact mass of the pinned VCVio event, with its comparison to upstream's bound.",
+        "priority_evidence": "Cryptology ePrint Archive, Report 2022/346 (2022); ASIACRYPT 2022."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-interleaved-target-split-coverage-exact-hulsing-kudinov.json",
+    "reproduce": "pnp check research/submissions/t1-interleaved-target-split-coverage-exact-hulsing-kudinov.json --lean"
+  }
+}
