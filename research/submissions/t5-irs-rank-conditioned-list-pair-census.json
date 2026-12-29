@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: Exact interleaved Reed-Solomon list pair counts with a prescribed row-relation kernel",
+  "claim": "Let F be a finite field of size q, x embed an n-element set into F, and C = ReedSolomon.code x k. Fix width ell, radii e, f with k + e <= n and k + f <= n, subspace K <= F^ell, and integer-valued weight w on subset pairs. Let Omega be the finset of exactly all width-ell interleaved words Y such that Y.mulVec v in C iff v in K for all v (equivalently ker (C.mkQ.comp Y.mulVecLin) = K), and let r <= ell satisfy Nat.card K = q^(ell - r) (so r = ell - finrank K). Set L t Y = Code.interleavedAgreementList C (n - t) Y, masks t = {A | |A| <= t}, D S T = max |S intersect T| (|S| + |T| - (n - k)) (Nat subtraction), and P d = prod_{j < r} (q^d - q^j) (Nat subtraction cast to Z). Then the sum over Y in Omega, U in L e Y, V in L f Y of w (Code.disagreementCols U Y) (Code.disagreementCols V Y) equals q^(k * ell) times the sum over A in masks e, B in masks f of w A B times the sum over I subseteq A, J subseteq B of (-1)^(|I| + |J|) * P (D (A \\ I) (B \\ J)).\n\nIndicator w counts exact support pairs, w = 1 gives the unnormalized mixed list-size moment, and at e = f off-diagonal w gives the unnormalized second factorial moment. Example (not a separate claim): for q >= 16, n = 16, k = 10, ell = 5, dim K = 1, e = f = 5 (beyond Johnson since 11^2 < 16 * 9), any two 5-sets meeting in < 4 sites occur for q^50 * (q^4 - 1)(q^4 - q)(q^4 - q^2)(q^4 - q^3) arrays.",
+  "novelty": "ArkLib bounds one interleaved list above Johnson, counts scalar equal-cardinality mask certificates, and computes scalar pair-space dimensions. Prior ledger proofs treat scalar variance or one centre at 2e = n - k + r. Here we count ordered decoder pairs by exact disagreement supports at two radii across all arrays with kernel K. Steps: (1) decoders supported in S, T correspond to rows in M = agree(S) intersect agree(T), unique on complements under k + e <= n and k + f <= n. (2) finrank M = k + D S T via zero-outside unions and Lagrange interpolation. (3) Splitting M over C gives q^(k * ell) lifts times independent r-tuples in M / C (card_linearIndependent). (4) Double Mobius inversion isolates exact supports.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListDecodability/InterleavedJohnson.lean",
+      "relationship": "Interleaved uniqueness used here and single-list Johnson bound. We give exact pair counts over kernel K."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Entropy/Counting.lean",
+      "relationship": "Scalar equal-cardinality mask certificate pair count. We handle interleaved codes, two radii, kernel K, and exact supports."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Entropy.lean",
+      "relationship": "Scalar equal-cardinality agreement-pair space dimension. We handle two radii, kernel K lifts, and exact-support Mobius inversion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/b90d6a6fd092596263e4dab396001f527d4ae184/research/submissions/mds-list-size-variance-every-dimension.json",
+      "relationship": "Scalar RS list-size variance on unrestricted words. We count interleaved exact support pairs in kernel K."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2501d683ab06990b300ca8a330b45f23844e3ae0/research/submissions/t5-irs-unit-coset-core-at-rank-boundary.json",
+      "relationship": "One full-rank centre at 2e = n - k + r. We sum over all arrays with kernel K."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1716129c3ef77774f57e3d476547d396dc8cb4ca/research/submissions/t5-irs-one-witness-locator-pencil-exact-list.json",
+      "relationship": "One fixed full-rank centre and witness at 2e = n - k + r. We sum exact support pairs over all arrays with kernel K."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/b53ac66fdc93000fb6c8b8740d2fffdf20691653/research/submissions/t5-irs-locator-nullity-weighted-pair-list.json",
+      "relationship": "Bounds joint fits to two fixed arrays. We give exact pair counts for one array over kernel K."
+    }
+  ],
+  "research_direction": "Summit T5.2: exact interleaved RS list pair counts conditioned on row-relation kernel",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived directly for exact-support interleaved decoder pairs in a kernel class. Checked against pq-theory submissions and ArkLib at 08dd9464aa25b80202f3877103676d59f24aa013."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-irs-rank-conditioned-list-pair-census.json",
+    "reproduce": "Run pnp check research/submissions/t5-irs-rank-conditioned-list-pair-census.json --lean using pinned image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and proved the rank-conditioned IRS list pair census in Lean with AI assistance."
+  },
+  "limitations": "Computes unnormalized population sums over a fixed kernel class K, not a worst-case list bound, decoder, proximity gap, or correlated agreement theorem. Requires k + e <= n and k + f <= n so every mask of size <= e or <= f determines at most one codeword and gives exact agreement-space dimension k + |S| without truncation at n. Direct inclusion-exclusion is exponential in e and f."
+}
