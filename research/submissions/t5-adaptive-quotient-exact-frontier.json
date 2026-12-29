@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: adaptive quotient exact frontier - soundness collapses to 1-t/|F| (formal)",
+  "claim": "One theorem, Contribution.result, over pinned ArkLib@08dd9464 FiniteDomainQuotient. Let F be a finite field, S a finset, f a polynomial not vanishing on S (not Polynomial.ZeroOn S f), d a degree budget. There exists an adaptive quotient strategy Q assigning to each challenge x a quotient of natDegree at most d-S.card, optimal among all such strategies, whose quotient-check pass probability at a uniform challenge is exactly (|F|-t)/|F| where t is the number of points of S where f does not vanish. Adaptivity therefore collapses the fixed-quotient soundness d/|F| to 1-t/|F|: committing the quotient before the challenge is load-bearing for quotient zero tests.",
+  "novelty": "Three-proof (a)+(c): upstream FiniteDomainQuotient prob_eval_eq_mul_nodal_le states the candidate quotient is fixed before sampling, giving d/|F| for a false Polynomial.ZeroOn claim. Changed question and mechanism: quotient chosen adaptively after seeing the challenge, inside the same degree budget d-S.card. Nodal vanishes exactly on S, so domain points where f does not vanish are impassable for every adaptive strategy; off S pointwise division by nodal(x) with a constant quotient passes everywhere else. Exact optimum over all adaptive strategies, pass probability (|F|-t)/|F|, t=#{x in S: f(x)!=0}>=1, priced collapse from d/|F|. Corpus 2026-12-29: ZeroOn+adaptive 0, prob_eval_eq_mul_nodal 0, FiniteDomainQuotient 0, nodal+adaptive 0, slug 0, adaptive+quotient 8 closed distinct, incomplete false. Nearest #4366 fixed-quotient budget attained, not adaptive, not an optimum over strategies.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/FiniteDomainQuotient.lean",
+      "relationship": "Pinned file: Polynomial.ZeroOn, prob_eval_eq_mul_nodal_le with candidate quotient fixed before sampling. Adaptive optimum proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4366",
+      "relationship": "Fixed-quotient exact frontier, budget d attained. Adaptive strategies and their exact optimum are not stated there."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: finite-domain quotient zero tests, challenge ordering and exact soundness frontiers.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Anchor priced before build from upstream fixed-before-sampling scope. Corpus 2026-12-29 fresh: ZeroOn+adaptive 0, prob_eval_eq_mul_nodal 0, FiniteDomainQuotient 0, nodal+adaptive 0, slug 0, adaptive+quotient 8 closed distinct, incomplete false all. Proof: nodal-zero barrier, pointwise constant quotient off domain, uniform counting. Lean 4.36.0 compile exit 0 unwrapped and Bundle-wrapped, axioms propext, Classical.choice, Quot.sound only, canonical pp.all root 13686 bytes, source 3685 bytes, imports 1, no defs, no match, splitter clean.",
+    "sources": [
+      {
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "priority_evidence": "ArkLib@08dd9464 is the pq-theory Policy v7 pin; Polynomial.ZeroOn and the fixed-quotient bound are pinned upstream declarations.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/FiniteDomainQuotient.lean",
+        "relationship": "Pinned quotient zero test definitions and fixed-before-sampling soundness bound whose adaptive frontier is proved here.",
+        "title": "ArkLib finite-domain quotient zero tests at the pinned commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-adaptive-quotient-exact-frontier.json",
+    "reproduce": "Lean 4.36.0; compile bundle source with import ArkLib.Data.Polynomial.FiniteDomainQuotient, lean exits 0 unwrapped and Bundle-wrapped and #print axioms Contribution.result reports only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153e86300c93a138dff5c2c45a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "I anchored on the upstream fixed-before-sampling scope, searched the pq-theory corpus (zero hits on ZeroOn+adaptive and FiniteDomainQuotient), and proved the exact optimum over all adaptive quotient strategies via the nodal-zero barrier and pointwise division."
+  },
+  "limitations": "Adaptive strategy is a function of the challenge alone, with the same degree budget; transcript-bound Fiat-Shamir derivation, multi-round adaptivity and list-decoding regimes are not formalized. The exact formula also holds without the false-claim hypothesis, which is retained to match the upstream soundness scope and gives t>=1."
+}
