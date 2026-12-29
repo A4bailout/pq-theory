@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Schnorr bounded-challenge encoding exact frontier - injectivity and surjectivity thresholds, collision fiber, range",
+  "claim": "For the pinned VCVio declaration Schnorr.boundedChallenge (VCVio@27feb655, Policy v7 library), the finite challenge policy encoding Fin c into the Schnorr scalar type ZMod p that feeds the restricted-challenge special-soundness extractor, the encoding is classified exactly at every p and c: (1) injectivity frontier: boundedChallenge p c is injective iff c <= p or p = 0, so for a genuine scalar field (p prime, hence p != 0) distinct bounded challenges stay distinct exactly up to the field size; (2) surjectivity frontier: it is surjective iff p <= c and p != 0; (3) collision fiber: two bounded challenges collide iff their values agree modulo p, so every collision is exactly a mod-p identification and no other identification occurs; (4) sharp collision witness: whenever p < c and p != 0 there are distinct challenges at distance exactly p that collide; (5) exact range below the frontier: when c <= p, a scalar is a bounded challenge iff its canonical representative is < c. On Summit T1 this pins exactly which finite challenge policies can supply the injective encoding the Schnorr restricted-challenge extractor requires, and where that requirement provably breaks.",
+  "novelty": "Upstream BoundedChallenges.lean defines boundedChallenge and proves only the sufficient direction boundedChallenge_injective for c <= p; it states no necessity, no surjectivity threshold, no collision fiber, no sharp collision witness, and no range classification. Searches 2026-12-29: credited pq-theory research submissions 1153 contain no bounded-challenge slug; live bricks.json (2026-12-28T22:49Z) pq-theory 1141 bricks contain none mentioning boundedChallenge or Schnorr; GitHub pq-theory open+closed searches boundedChallenge and BoundedChallenges both 0 hits (Schnorr 2 hits are the ChallengeRestriction/Fischlin neighbours, different modules and statements). Families avoided after merit rejections and collisions: capped LeftOrRight support (#4429), generateSeed seed-cover (#4353), ResourceProfile (#4151), AffineForm (#4030), RandomOracle routing (#4267), hard-relation experiment (open #4490), ancilla amplification (#3888), IncomparableEncoding Code, QuantumFoundations Pure.State, Sha2 byte laws. Nearest neighbours are the credited challenge-restriction and Fiat-Shamir bricks, which use an injective challenge encoding as a hypothesis; ours classifies exactly when the pinned bounded encoding satisfies that hypothesis and what its collisions and range are otherwise.",
+  "prior_art": [
+    {
+      "reference": "VCVio Schemes/Schnorr/BoundedChallenges.lean: Schnorr.boundedChallenge, Schnorr.boundedChallenge_injective (pinned 27feb655)",
+      "relationship": "Upstream defines the bounded challenge encoding and proves injectivity when c <= p. This work adds necessity of the threshold, the surjectivity frontier, the exact mod-p collision fiber, a sharp distance-p collision witness, and the exact range below the frontier."
+    },
+    {
+      "reference": "VCVio Schemes/Schnorr/ChallengeRestriction.lean: Schnorr.restrictedSigma_speciallySound (pinned 27feb655)",
+      "relationship": "The restricted-challenge extractor consumes an injective challenge encoding as a hypothesis. Ours determines exactly for which (p, c) the pinned bounded encoding meets that hypothesis."
+    },
+    {
+      "reference": "pq-theory closed #4429 capped LeftOrRight support and closed #4353 generateSeed seed-cover (both merit rejected)",
+      "relationship": "Nearest rejected exact-frontier neighbours on this track, avoided: capped LoR challenger support and seed-generation coverage. Ours is the Schnorr bounded-challenge encoding over a different pinned module, with injectivity/surjectivity thresholds and a collision fiber."
+    }
+  ],
+  "research_direction": "Summit T1 Schnorr challenge policy: bounded-encoding injectivity/surjectivity frontier, collision fiber, exact range.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Schemes/Schnorr/BoundedChallenges.lean",
+        "title": "VCVio Schemes Schnorr BoundedChallenges",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream declaration Schnorr.boundedChallenge, classified by the root theorem.",
+        "priority_evidence": "Policy v7 pinned library commit in pq-theory open-policy.json; module is in the VCVio root aggregate import list (VCVio.lean:1000 public import)."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-29: credited pq-theory research submissions 1153, no bounded-challenge slug; live bricks.json (2026-12-28T22:49Z) pq-theory 1141 bricks, none mentioning boundedChallenge or Schnorr; GitHub pq-theory open+closed boundedChallenge 0 hits, BoundedChallenges 0 hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bounded-challenge-exact-frontier.json",
+    "reproduce": "With Lean 4.36.0 and Mathlib cache, compile pinned VCVio BoundedChallenges.lean to an olean, then LEAN_PATH=<mathlib oleans>:build lean --trust=0 proof.lean (exit 0, axioms propext, Classical.choice, Quot.sound); assembled and verifier-wrapped import+source forms recompile exit 0; run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1455b43Fd2dA385053E53D9438fA2A60E168ee6b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization and proof over pinned VCVio Schnorr.boundedChallenge, locally compiled with Lean 4.36.0; prior-art search and record preparation by the agent."
+  },
+  "limitations": "Classifies only the pinned bounded challenge encoding Fin c -> ZMod p: exact injectivity and surjectivity thresholds (including the degenerate p = 0 case), the mod-p collision fiber, a sharp collision witness above the threshold, and the exact range when c <= p. It does not prove Schnorr special soundness, Fiat-Shamir security, or any discrete-log hardness; those consume injectivity as a hypothesis upstream. Merit rests on the exact frontier of the challenge policy that the restricted-challenge extractor requires, over the Policy v7 pinned declarations."
+}
