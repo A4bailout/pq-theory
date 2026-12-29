@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.CryptoFoundations.MerkleTree.Addressed.NatIndexed.Congruence"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! # Exact leaf-ancestor domain of reachable Merkle nodes (T1)\n\nIn the pinned VCVio perfect-Merkle-tree congruence library,\n`PerfectMerkleTree.ReachableNode h z t` is the address domain on which\nnode hashes must agree for root, tree, authentication-path and climb\nrecovery to be independent of the natural-index extension\n(`NodeHashAgreement`, `root_extension_independent`,\n`climb_congr_ancestors`): pair hashing at positive level `z` whose\nsubtree fits inside the complete tree of height `h`.  Upstream proves\nonly one direction, `ancestor_reachable`: every leaf ancestor\n`e / 2 ^ z` is reachable.  This is the exact converse frontier with no\nhypotheses: an address is reachable iff it is at a positive level\nwithin the tree and is the ancestor at that level of some leaf\n`e < 2 ^ h`.  Hence the node-hash agreement domain for\nmulti-extractable Merkle extraction is exactly the set of leaf\nancestors, nothing more: agreement outside that set is never needed,\nand every address inside it is forced by some leaf. -/\nnamespace Contribution\n\ntheorem result : ∀ (h z t : Nat),\n    PerfectMerkleTree.ReachableNode h z t ↔\n      0 < z ∧ z ≤ h ∧ ∃ e : Nat, e < 2 ^ h ∧ e / 2 ^ z = t := by\n  intro h z t\n  constructor\n  · rintro ⟨hzpos, hzh, ht⟩\n    have hp : 0 < 2 ^ z := Nat.pow_pos (show 0 < 2 by omega)\n    refine ⟨hzpos, hzh, t * 2 ^ z, ?_, Nat.mul_div_cancel t hp⟩\n    have hsucc : (t + 1) * 2 ^ z = t * 2 ^ z + 2 ^ z := by\n      rw [Nat.add_mul, Nat.one_mul]\n    omega\n  · rintro ⟨hzpos, hzh, e, he, hdiv⟩\n    rw [← hdiv]\n    exact PerfectMerkleTree.ancestor_reachable ⟨e, he⟩ z hzpos hzh\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}

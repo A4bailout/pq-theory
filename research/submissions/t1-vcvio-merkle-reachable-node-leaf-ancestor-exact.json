@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact leaf-ancestor domain of pinned VCVio Merkle ReachableNode - reachable iff positive level in tree and ancestor of some leaf",
+  "claim": "Exact leaf-ancestor frontier of the pinned VCVio perfect-Merkle reachable-node domain: for every height h, level z and index t with no hypotheses, PerfectMerkleTree.ReachableNode h z t iff 0 < z, z <= h, and some leaf e < 2^h has e / 2^z = t. The node-hash agreement domain for Merkle root/tree/auth-path/climb recovery is exactly the set of leaf ancestors.",
+  "novelty": "Fresh dedupe 2026-12-28 (see dedup.log in the fill record): GitHub PR search in MuncleUscles/pq-theory for ReachableNode, NodeHashAgreement, ancestor_reachable and the slug returns 0 PRs in any state; research slugs and the live evidence index contain no reachable-node entry. Pinned VCVio NatIndexed.Congruence defines ReachableNode and NodeHashAgreement and proves only ancestor_reachable (leaf ancestors are reachable) plus extension-independence of root/tree/authPath/climb from agreement on reachable addresses; the exact converse, that every reachable address is a leaf ancestor, is not stated upstream or in the track. Merged #3048 is the sibling classification and #3054/#3492 are verifier/extractor results on climb, different objects from the reachable address domain characterized here.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio.CryptoFoundations.MerkleTree.Addressed.NatIndexed.Congruence: ReachableNode, NodeHashAgreement, ancestor_reachable, root/tree/authPath/climb extension-independence",
+      "relationship": "Upstream proves leaf ancestors are reachable and that agreement on reachable addresses suffices for recovery. This result adds the missing converse as an exact iff for arbitrary h, z, t: reachable addresses are precisely positive-level leaf ancestors, so the agreement domain cannot be shrunk or enlarged."
+    },
+    {
+      "reference": "merged pq-theory PR #3048 (PerfectMerkleTree.climb sibling classification)",
+      "relationship": "Classifies sibling addresses along one authentication path. Different object: no characterization of the full reachable-node domain over all leaves is claimed there."
+    },
+    {
+      "reference": "closed pq-theory PRs #3054/#3492 (Merkle verifier/extractor on climb)",
+      "relationship": "Verification and extraction statements for opened paths. Different object from the exact reachable address domain; neither states the leaf-ancestor iff."
+    }
+  ],
+  "research_direction": "Summit T1 VCVio multi-extractable Merkle: exact reachable-node leaf-ancestor domain",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct analysis of pinned VCVio@27feb655 NatIndexed.Congruence (ReachableNode, ancestor_reachable) after fresh dedupe 2026-12-28. Forward: a reachable (z,t) is the ancestor of leaf e = t * 2^z, which lies below 2^h because (t+1) * 2^z <= 2^h and 2^z > 0, and e / 2^z = t by Nat.mul_div_cancel. Backward: upstream ancestor_reachable applied to the leaf. No hypotheses on h, z or t; the 0 < z and z <= h clauses are sharp, since level 0 and levels above the tree have no pair-hashing node."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-merkle-reachable-node-leaf-ancestor-exact.json",
+    "reproduce": "Lean 4.36.0 with pinned imports ['VCVio.CryptoFoundations.MerkleTree.Addressed.NatIndexed.Congruence']: lean --trust=0 on the artifact source; exit 0 locally against a same-definition stub transcribed from VCVio@27feb655 (ReachableNode verbatim, ancestor_reachable reproved in core Lean), axioms propext/Classical.choice/Quot.sound; pnp check for static diagnostics and statement estimate."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEa638907C9eC408546aE074B2E933b08268D7f27",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean 4.36.0 proof over pinned upstream VCVio@27feb655 definitions with an AI coding assistant; verified locally with lean --trust=0 against identical definitions, axioms within propext/Classical.choice/Quot.sound."
+  },
+  "limitations": "Address-domain characterization only: no collision, binding, extraction or quantum query bound is claimed. It identifies exactly where node-hash agreement is needed for the upstream extension-independence results; security still rests on those upstream theorems and the hash assumptions behind them."
+}
