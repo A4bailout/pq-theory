@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: discriminant-thirteen centre (x-1)/(x^2+x-3) vs RS(n,2) exact agreement spectrum, all characteristics (formal)",
+  "claim": "For every finite field F with q = |F|, Contribution.result gives the complete agreement spectrum of the dimension-2 Reed-Solomon code RS(n,2) of affine lines u+v*x on the domain E = {x : x*x+x-3 != 0} of size n = q-s, where s = #{a : a^2+a-3 = 0} in {0,1,2} counts the discriminant-13 poles in F (a double pole a = 6 in characteristic 13, where the numerator x-1 takes the nonzero value 5), against the discriminant-thirteen centre x |-> (x-1)/(x*x+x-3), with no characteristic or field-size restriction. Writing f(l) for the agreement count of a line l and c_m = #{l : f(l) = m}, every line has f(l) <= 3 and, with k = 1+3*e+2*t, e = #{a in E : a*a-2*a+2 = 0} and t = #{a in E : a*a*a-3*a*a+6*a-1 = 0}, the exact four-level spectrum is 6*c_3+4*n = n*n+k, 2*c_2+k = 3*n, 2*c_1+n*(n+2) = 2*n*q+k and 6*(c_0+n*q)+k = 6*q*q+2*n*n+n. The proof identifies three distinct centre points x,y,z as collinear iff x*y*z-(x*y+y*z+z*x) = -2*(x+y+z)+1; the forced third point (x*y-2*x-2*y+1)/(x*y-x-y+2) always lies back in E because its denominator quadratic takes the value -(x^2+x-3)*(y^2+y-3)/(x*y-x-y+2)^2 there, and the three pairwise disjoint degeneracy loci x*y-x-y+2 = 0, y*(x^2-2*x+2) = x^2-4*x+1 and its swap contribute exactly the correction k. The Lean statement is fully inlined with a counting function c, no local definitions, match or indexing in the root statement.",
+  "novelty": "The centre (x-1)/(x^2+x-3) is a degree-2 rational centre whose numerator root 1 sits at invariant (1-(-1/2))^2/(13/4) = 9/13 relative to the pole pair of discriminant 13 (midpoint -1/2, half-discriminant 13/4); affine changes of input and output preserve this invariant, and 9/13 differs from every credited RS(n,2) centre invariant: sine and hyperbolic-sine and two-pole 0, golden-sine 1/5, cyclotomic -1/3, Eisenstein and linear-split-Cauchy infinity (constant numerator after removing the affine part), shifted-golden 9/5. It is therefore not an affine reparametrisation of a credited centre, and not a sine-family parameter change: the denominator discriminant is 13, so the poles are rational exactly when 13 is a square in F and coalesce to the double pole a = 6 in characteristic 13 with numerator value 5, a regime no credited centre has. The collinearity law x*y*z-(x*y+y*z+z*x) = -2*(x+y+z)+1, the forced-third-point norm identity with the sign -(x^2+x-3)*(y^2+y-3), and the correction k = 1+3*e+2*t with e counting a^2-2*a+2 = 0 (the common denominator of the two tangent loci, whose collision with the tangent equation forces characteristic 13 at the excluded pole) are all specific to this centre. The result is the full four-level spectrum in every characteristic, including characteristics 2 and 13, not only a top-level list count.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #4501 (merged, credited 475), shifted-golden centre (x-1)/(x^2+x-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Closest credited centre: same numerator root 1, but denominator discriminant 5, invariant 9/5, double pole in characteristic 5. Here discriminant 13, invariant 9/13, double pole a = 6 in characteristic 13, collinearity x*y*z-(x*y+y*z+z*x) = -2*(x+y+z)+1 and correction k = 1+3*e+2*t with e from a^2-2*a+2 = 0; affine maps preserve the invariant, so this is not a reparametrisation of #4501."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4580 (closed, merit-rejected 0), linear-split-Cauchy centre x+1/(x^2-x) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Degree-3 centre with split rational poles 0 and 1 and linear growth; after removing the affine part the numerator is constant (invariant infinity). Here degree 2, bounded at infinity, poles of discriminant 13 rational only when 13 is a square, numerator root at invariant 9/13."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4113 (merged, credited 650), Eisenstein centre 1/(x^2+x+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Constant numerator over a discriminant -3 denominator, invariant infinity, double pole in characteristic 3. Here numerator x-1 with root at invariant 9/13 over a discriminant-13 denominator; the tangent loci and correction k = 1+3*e+2*t differ in kind."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2939 (merged, credited 900), cyclotomic centre x/(x^2+x+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Numerator root 0 over discriminant -3, invariant -1/3. Here numerator root 1 over discriminant 13, invariant 9/13; neither the pole splitting behaviour nor the collinearity law coincides."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3541 (merged, credited 475), golden-sine centre x/(x^2+x-1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Sine-family centre, numerator root 0, discriminant 5, invariant 1/5. Here the numerator root is shifted to 1 and the discriminant is 13 (invariant 9/13); this is not a sine parameter variant, and characteristic 13 gives a double pole with nonzero numerator value 5."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3177 (closed, unmerged), two-pole residue-ratio centre a/x+b/(x-1) vs RS(q-2,2) exact agreement spectrum",
+      "relationship": "General residue ratio but only for split rational poles 0 and 1, domain always q-2. Here the poles have discriminant 13 and are irrational whenever 13 is a nonsquare, so the domain size n = q-s varies with the splitting of 13 and the centre is outside the split-pole family."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4112 (closed, unmerged), quadratic-pole centre 1/(x^2+a*x+b) list classification and exact k=2 evaluation, char != 3",
+      "relationship": "Constant numerator over a general quadratic denominator, with a characteristic restriction. Here the numerator is x-1 (root at invariant 9/13, not infinity), the full four-level spectrum is given in every characteristic including 13, where the denominator is a square and the numerator does not vanish at the double pole."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3825 (closed, unmerged), cubic rational pole centre x^3/(x-1) vs RS dimension two exact agreement frontier",
+      "relationship": "Degree-3 centre with a single rational pole and quadratic growth. Here degree 2 with a discriminant-13 pole pair and no growth at infinity; pole count, growth degree and invariant 9/13 all separate the centres."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact agreement spectra and list sizes for concrete centres against RS(n,2)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction whose dimension-2 instance on the domain {x : x^2+x-3 != 0} is analysed here.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; agreement of a codeword with a centre word is the proximity quantity computed exactly here."
+      }
+    ],
+    "discovery_basis": "Centre-spectrum template from credited Summit T5 RS(n,2) centres (sine/cyclotomic/Eisenstein/shifted-golden), with a new discriminant-13 centre (x-1)/(x^2+x-3) chosen for its invariant 9/13, distinct from every credited centre invariant, and its characteristic-13 double pole with nonzero numerator; collinearity x*y*z-(x*y+y*z+z*x) = -2*(x+y+z)+1 and the correction k = 1+3*e+2*t derived by hand and checked by brute force over prime fields p = 2..37 and GF(4), GF(8), GF(9), GF(16), GF(25) before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-disc-thirteen-centre-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the discriminant-thirteen-centre proof: cubic agreement cap, unique line through two centre points, collinearity x*y*z-(x*y+y*z+z*x) = -2*(x+y+z)+1 by divided differences with the norm identity (x^2+x-3)*(y^2+y-3)*(z^2+z-3)+(x+y+z+x*y+y*z+z*x+4)^2 = (x*y*z+2*(x*y+y*z+z*x)+5*(x+y+z)+11)*(collinearity defect), forced third point always back in the domain, three pairwise disjoint degeneracy loci giving k = 1+3*e+2*t, exact four-level spectrum in every characteristic; verified locally, exact axioms."
+  },
+  "limitations": "Dimension 2 only: no claim for RS(n,3), interleaved or folded codes, and no classification of the extremal lines beyond their exact counts c_0..c_3. The correction k = 1+3*e+2*t is left as the two root counts e and t in E rather than a closed form in q, since both depend on the splitting of the quadratics a^2-2*a+2 and a^3-3*a^2+6*a-1 over F; the domain size n = q-s likewise depends on whether 13 is a square in F."
+}
