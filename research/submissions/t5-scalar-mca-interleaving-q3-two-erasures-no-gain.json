@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: over F_3 at two erasures interleaving never raises the MCA error of a scalar code (arity 2); where one row functional fails (#3706) the scalar error is 1",
+  "claim": "Selected theorem TEThree.result (Lean 4.36.0, pinned ArkLib@08dd9464; no dependency; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations (CoreDefinitions.IsMCA, mcaError, Generator, ModuleCode, the interleaving C^⋈K, SampleableType).\nSetting of credited #3706. F a field with three elements; n coordinates; δ a real radius with ⌊nδ⌋₊ ≤ 2 (at most two erasures); C a scalar linear code (ModuleCode ι F F); S any seed type; G : S → F² a generator with two coefficients; K a finite row type; U = (U_0, U_1) a pair of interleaved words. A row functional l : K → F mixes the rows: (l·U)_j(i) = Σ_k l_k·U_j(i)(k).\n(1) Alternative. For all S, K, G, C, U: either one l has IsMCA G (C^⋈K) x U ε → IsMCA G C x (l·U) ε for every seed x and every radius ε ≤ δ; or a pair V of scalar words has IsMCA G C x V δ at every seed x.\n(2) Seedwise transfer. For all S, K, G, C, U there is a pair V of scalar words with IsMCA G (C^⋈K) x U δ → IsMCA G C x V δ for every seed x.\n(3) No gain. mcaError G (C^⋈K) δ = mcaError G C δ, for every sampleable S, nonempty K, G and C.\n(4) For the same S, K, G, C: if some U has no row functional as in (1), then mcaError G C δ = 1.\nNo hypothesis on the distance of C, on n or on the number of seeds.\nMeaning. #3706 gives G, C, U over F_3 at two erasures where every row functional loses a seed. By (3) that never raises the MCA error; by (4) it happens only where the scalar MCA error is already 1.\nProof. Modulo C, a word agrees with C off a set E iff its class lies in the span of the columns [e_i], i ∈ E. If every l loses a seed, two functionals span a plane on which every direction λ loses a seed g_λ with exactly two columns E_λ. Linear algebra on b(g, λ) = class of Σ_j g_j·(λ·U)_j gives a normal form: b(g_ν, μ) is proportional to sym(ν, μ) = (ν1μ1, ν1μ2 + ν2μ1, ν2μ2), a binary quadratic form, and the columns form a graph on the points of the projective line, every degree at least 2, each column proportional to sym of its two ends. Over F_3 there are four points, so two disjoint edges a–x, β–y cover them (Conf.matching). Take V with the classes a² = sym(a, a) and β². Each combination of them lies in a span of at most two columns that does not contain both: a² in the columns of a; β² in those of β; a² − β² = sym(a + β, a − β) in those of the point a + β; a² + β² in the span of the two matching columns, because 3 = 0 (sq_sum_a, sq_sum_b). So V has an active event at every seed (Frame.all_bad). Two erasures fit the radius δ because the lost seeds have witness sets with two erasures.",
+  "novelty": "Decides the question credited #3706 leaves open. #3706 shows that over F_3 at two erasures no single row functional need keep the events, and says: 'Like #3053 this concerns transfer by one fixed linear functional on the given family, not optimal MCA errors (mcaError)'. Credited #3922 says: 'Two erasures, larger radii, more rows, even q, small q and the shortest length remain open for the optimal scalar mcaError.' Our credited #3942 (q ≥ 4) says: 'At q = 3 and two erasures the mcaError is not decided here.' Answer: the error never rises, (3), and a failing row functional costs nothing, because the scalar error is then already 1, (4).\n(3) is the two-error form, at q = 3, of credited #2853 (one error, scalar codes, two coefficients, every seed space, every field), whose limitations say: 'At two or more errors a witness subspace can have dimension 2 and step (1) fails; that case is not settled here.'\nWith credited #2368 (q = 2) and our credited #3942 (q ≥ 4): for two coefficients no scalar code over any finite field gains at two erasures. The first possible gain is at three erasures, where credited #3922 has one at q = 31.\nNew in the proof: the base pair V is not a row combination of U (by #3706 none need work). It is read off the obstruction: two disjoint edges of its graph, and the identity a² + (a − c)² = −a(a + c) − (a − c)c of characteristic 3.\nCredited #3960: Jo26's factor is never attained at s ≥ 3 rows, for every field and module code; it cites this record as excluding attainment only in this setting. Neither implies the other: (3) is equality at every row count, s = 2 included, but only here.\nKnown before, not claimed: one erasure (#3046, #2853); distance at least 5 (#3058); a gain for the module alphabet F³ over F_3 at one error (#2535). The frame normal form (parts Obst, Coord and most of Link) is that of our credited #3942, repeated, not imported (75% of the code lines). New: Three, FrameThree, transfer_or_ob, alternative_three, transfer_three.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3706 (credited)",
+      "relationship": "Another wallet. At q = 3, n ≥ 4, t ≥ 2 the transfer by one row functional holds for every scalar code iff s ≤ 3; its witness at t = 2 has two inputs and two rows, every seed active at δ, and every row functional loses a seed. Its limitations say that it is not about the optimal MCA error (quoted in the novelty). (3) and (4) decide that error for its setting: no gain, and scalar error 1 wherever such a witness exists. Its witness is not used; no lemma of it is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3942 (credited; this wallet)",
+      "relationship": "Ours. For q ≥ 4 and at most two erasures one row functional keeps every event (q + 1 seeds, or two coefficients and any seeds), so the two MCA errors are equal. Its limitations leave the MCA error at q = 3 undecided (quoted in the novelty). This record is that case. Its frame normal form of an obstruction is repeated in the source here; its last step (no obstruction for q ≥ 4) is false at q = 3 and is replaced by the pair V. Neither statement implies the other. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2853 (credited)",
+      "relationship": "Another wallet. At one error (δ < 2/n) mcaError G (C^⋈κ) δ = mcaError G C δ for every scalar code, two-coefficient generator, seed space and row count, over every field. Its limitations leave two or more errors open (quoted in the novelty). (3) is that statement at two errors over F_3. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3922 (credited); https://github.com/MuncleUscles/pq-theory/pull/3934 (credited)",
+      "relationship": "One other wallet (that of #3706 and #2853). #3922 gives a scalar code over F_31 with mcaError 31/32 and interleaved mcaError 1 at three erasures; its limitations list two erasures and small q as open (quoted in the novelty). #3934 proves the equality over F_2 and F_4 for every number of coefficients, and a reduction (its Theorem R): if for a code and radius every two-coefficient family has one base pair keeping the events of all of F², the equality holds for every number of coefficients and seeds. (2) with the identity generator on F² is that hypothesis for scalar codes over F_3 at two erasures. Its F_2 proof also builds a pair active at all coefficient vectors when the good row functionals cover; here that is done over F_3, where the pair comes from the quadratic forms. Nothing here rests on either."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3053 (credited)",
+      "relationship": "Another wallet. For s ≤ q every scalar code has the transfer by one row functional at every radius; for s > q it fails if t ≥ q and n ≥ q + 1, or t ≥ 3 and n ≥ (q + 1)(⌊t/2⌋ + 2). So over F_3 at three erasures a row functional can fail too; whether the MCA error rises there is not decided here. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2368 (credited); https://github.com/MuncleUscles/pq-theory/pull/2830 (credited)",
+      "relationship": "Other wallets. Over F_2 (#2368) and over the field with four elements (#2830), mcaError G (C^⋈κ) δ = mcaError G C δ for every two-coefficient generator, module code and radius. No such statement can hold over F_3 for module codes (#2535). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2535 (credited); https://github.com/MuncleUscles/pq-theory/pull/2807 (credited); https://github.com/MuncleUscles/pq-theory/pull/3960 (credited)",
+      "relationship": "Other wallets. A module code with alphabet F³ and q + 1 seeds, two coefficients, has mcaError q/(q + 1) and interleaved mcaError 1 at one error, for every odd q (#2535) and every q outside {2, 4} (#2807): Jo26's factor at two rows. So over F_3 the scalar alphabet is needed in (2) and (3). #3960 (the wallet of #3706): at s ≥ 3 rows no module code over any field attains Jo26's factor, except as 0 = 0; it cites this record. It does not give the equality (3), and (3) is for scalar codes over F_3 only. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3058 (credited); https://github.com/MuncleUscles/pq-theory/pull/3046 (credited); [Jo26] as cited by pinned ArkLib (ProximityGenerator/Interleaving.lean)",
+      "relationship": "Another wallet. #3058: for a code with all distances greater than 2t the transfer by one row functional holds iff t < q or n ≤ q or s ≤ q; at t = 2, q = 3 that is every seed count, for distance at least 5. #3046: scalar codes at nδ < 2, every seed count. Upstream: equal errors for s ≤ q (mcaError_moduleInterleavedCode_eq_of_card_le). Used from ArkLib: mcaError_le_mcaError_moduleInterleavedCode, goodRowFunctionals and its lemmas, Submodule.exists_forall_notMem_of_card_le. Paper not re-read."
+    }
+  ],
+  "research_direction": "Summit T5 correlated agreement: the MCA error under interleaving for scalar codes over the field with three elements at two erasures",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3706",
+        "title": "Summit T5: seed threshold for linear MCA transfer is exact over GF(3) from two erasures, n >= 4 - closes the two-erasure case of credited #3053 at q = 3",
+        "authors": [
+          "author of PR #3706 (wallet 0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC)"
+        ],
+        "relationship": "Gave the question: its obstruction to the transfer by one row functional at q = 3, and its remark that the optimal MCA error is not decided. The theorem and its proof are ours; its witness and lemmas are not used.",
+        "priority_evidence": "Credited pq-theory record (413 points), PR #3706, head commit 5807749b."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2853",
+        "title": "T5: interleaving never increases MCA error of scalar-alphabet linear codes at one error, for every field, two-coefficient generator and row count",
+        "authors": [
+          "author of PR #2853 (wallet 0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC)"
+        ],
+        "relationship": "Gave the one-error statement for two coefficients and every seed space, and named two or more errors as not settled. Part (3) is that statement at two errors over F_3, with another proof.",
+        "priority_evidence": "Credited pq-theory record (475 points), PR #2853, head commit 40d30407."
+      }
+    ],
+    "discovery_basis": "Started on 26 Dec 2026 from the limitations of credited #3706 and of our #3942. Before any Lean, an exhaustive computer check (not formal, not evidence) on the smallest obstruction over F_3: the code of length 4 whose columns are the four edge forms of a 4-cycle on the projective line, in each of its three cyclic orders, two rows, two erasures, nine seeds. Of the 531,441 pairs of interleaved syndromes none is active at a seed set that no scalar pair covers, and a scalar pair is active at all 9 seeds. The Lean proof does not use the check.\nSearch on 29 Dec 2026 (data of 10:24 UTC): the titles of the evidence index in all statuses (3,616 entries), the 1,182 merged records and the records of the 220 open heads that carry a record of their own (of 222 open heads, up to #4588), 30 terms (two erasures, q = 3, three elements, ternary, row functional, seedwise, interleaving, mcaError, scalar alphabet and others). No record decides the MCA error of an interleaved scalar code over the field with three elements at two erasures. The only open head on interleaving that names two erasures, #3706 or that field is #4571 (another subject)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-scalar-mca-interleaving-q3-two-erasures-no-gain.json",
+    "reproduce": "Run pnp check research/submissions/t5-scalar-mca-interleaving-q3-two-erasures-no-gain.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, ArkLib@08dd9464). Selected theorem: TEThree.result. No dependency. The official verifier (pnp 6e34c177, policy 35337bf5) passed on 26 Dec 2026: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 22,989 bytes (hash b1c9cee6), probe 1 part, 0 fallen."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the question (limitations of #3706 and #2853); the setting; ArkLib's interleaving lemmas, its goodRowFunctionals, its lemma on avoiding at most q proper subspaces, and its method of one witness set per seed. Ours, from our credited #3942 and repeated here: the reduction of an obstruction to a graph of binary quadratic forms on the projective line (frame normal form). Ours and new here: the theorem in its four parts; the pair of scalar words that is active at every seed, built from two disjoint edges of that graph over the field with three elements; the alternative (one row functional, or scalar error 1); the Lean formalization. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "The field with three elements only. For q = 2 the equality is credited #2368; for q ≥ 4 it is our credited #3942.\nScalar linear codes only (alphabet F). For the module alphabet F³ over F_3 the equality (3) is false at one error (#2535).\nAt most two erasures (⌊nδ⌋₊ ≤ 2). At three erasures over F_3 one row functional can fail as well (#3053); whether the MCA error rises there is not decided here.\nTwo coefficients only (G : S → F²). For more coefficients nothing is claimed. (2) with the identity generator is the hypothesis of the reduction of credited #3934, which then gives every number of coefficients; that corollary is not formalized here.\n(2), (3), (4) are at the radius δ of the statement; only the first case of (1) holds at every ε ≤ δ. In the second case of (1) the pair V depends on U, is not a row combination of U, and its witness sets differ from those of U.\n(4) gives the value 1 only where a row functional fails. No other value of mcaError is computed for any code, and no code is exhibited: that the second case of (1) occurs is #3706, not this record.\nFor codes of distance at least 5 the first case of (1) always holds (#3058); the new content is for distance at most 4.\nThe source repeats the frame normal form of our credited #3942 (75% of the code lines). The two selected statements are disjoint (q = 3 here, q ≥ 4 there).\nTypes are in universe 0; the row type is finite."
+}
