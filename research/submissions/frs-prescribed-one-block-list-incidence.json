@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Count folded Reed-Solomon centres with prescribed one-block list corrections",
+  "claim": "Let F be a finite field of size q, let iota be a finite index type, let D : iota -> F be an injective evaluation domain, let omega in F be nonzero, and let k, s, u be natural numbers with 2 <= s, u < s, and k + s + u = s * |iota|. Assume ReedSolomon.Folded.Admissible (Finset.univ.map D) s omega, and let T be a subset of iota with |T| >= 2. Write C for ReedSolomon.Folded.frsCode D k s omega and t = min u (orderOf omega - s). Then the cardinality of {y : iota -> Fin s -> F | forall i in T, exists c in Code.closeCodewords C y 1, c i != y i} equals q^k * (q^(s - u - (|T| - 2) * t) - 1), using natural-number truncated subtraction on the exponent.",
+  "novelty": "In the redundancy regime s + u with 0 <= u < s, every admissible folded Reed-Solomon layout has block distance 2, so distance alone and generator-only capacity bounds do not separate which one-block corrections coexist. This theorem computes the exact number of received words whose radius-1 block Hamming list contains a correction at every site of an arbitrary prescribed set T of size at least 2, over every fixed admissible domain and every multiplier order. In particular, each additional prescribed site beyond two reduces the remaining exponent by t = min u (orderOf omega - s), truncated at zero, so the count is positive exactly when (|T| - 2) * t < s - u and the nominal per-site step saturates at u once orderOf omega >= s + u. When orderOf omega < s + u, cyclic wraparound forces the lowest and highest u - t parity-check moments to vanish because distinct starts have distinct (orderOf omega)-th powers. After removing both tails, the scaled middle syndrome subspace matches the intersection of local Vandermonde kernels at nodes omega^a / D i (a < t), yielding a converse simultaneous lift across all sites in T.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Folded.lean#L94-L312",
+      "relationship": "Defines Admissible, frsCode, foldedDomain, frsCode_eq_map_rsCode, dim_frsCode, and minDist_frsCode used to establish distance 2 and dimension k."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Dual.lean#L173-L189",
+      "relationship": "Proves mem_code_iff_checkMatrix_mulVec_eq_zero for scalar ReedSolomon.code, which combines with Folded.lean frsCode_eq_map_rsCode to characterize frsCode as the kernel of the nodal-weight parity-check moments."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability.lean#L84-L87",
+      "relationship": "Defines Code.closeCodewords for the radius-1 block Hamming list appearing in the theorem statement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/JohnsonBound/Family.lean#L944-L953",
+      "relationship": "Proves frs_lambda_le_johnson_mds, an upper bound on list size requiring s dividing k rather than exact prescribed-site counts."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean#L394-L409",
+      "relationship": "Proves frs_lambda_le_capacity, a worst-case capacity upper bound assuming omega is a multiplicative generator rather than an arbitrary admissible order."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/ReedSolomon.lean#L575-L583",
+      "relationship": "Proves rs_codimension_one_list_size for plain scalar Reed-Solomon codes, contrasting with the folded distance-2 regime analyzed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/0884cce1e11a6d76a7bea509695a9d2ce2f8c364/research/submissions/t5-frs-sliding-parity-windows-curve-mca.json",
+      "relationship": "Bounds exceptional curve seeds for generator-order folded Reed-Solomon mutual correlated agreement rather than counting radius-1 list centres for prescribed block sets at arbitrary admissible orders."
+    },
+    {
+      "reference": "https://github.com/playfaculty/pq-theory/blob/6f9fe1f638b879389b970614fe1616e92ef5aeca/research/submissions/t5-frs-partial-orbit-list-saturation-threshold.json",
+      "relationship": "Unmerged open work proving worst-case partial-orbit Code.Lambda bounds under periodicity omega^(s+t) = 1 with 0 < t and r + t <= s. It does not count received words for prescribed sets T or cover orderOf omega = s and orderOf omega > s + u."
+    }
+  ],
+  "research_direction": "Summit T5 folded Reed-Solomon radius-one list-size counts and multiplier-order thresholds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived directly from the parity-check moment characterization of folded Reed-Solomon codes over ArkLib at commit 08dd9464aa25b80202f3877103676d59f24aa013, checked on finite-field examples including the F_61 family with starts 1, 2, 4, 8, 16, width 4, dimension 14, and multipliers 11, 9, 3, and formally proved in Lean 4 without external proof ports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/frs-prescribed-one-block-list-incidence.json",
+    "reproduce": "Verify research/submissions/frs-prescribed-one-block-list-incidence.json with the pinned image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c (Lean 4.36.0, Mathlib fc4f59e5, ArkLib 08dd9464aa25b80202f3877103676d59f24aa013). The theorem Contribution.result compiles with zero warnings and depends only on propext, Classical.choice, and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the prescribed one-block incidence formula, verified small finite-field layouts numerically, and formalized the complete Lean 4 proof with AI assistance."
+  },
+  "limitations": "The theorem applies strictly to radius-1 ordinary block Hamming lists in the distance-2 redundancy regime k + s + u = s * |iota| with 2 <= s and u < s. It fixes a finite admissible evaluation domain with nonzero multiplier and prescribes at least two sites in T, allowing arbitrary extra corrections outside T. It does not prove bounds for decoding radius 2 or higher, lower-rate codes, plain scalar high-rate Reed-Solomon list decoding, correlated agreement, or proximity gaps. The F_61 separation values at |T| = 3 (3720, 60, and 0 times 61^14) are direct algebraic instantiations of the proved formula rather than separate Lean theorems."
+}
