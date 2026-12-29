@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact piecewise-smooth optimal drop weights for VCVio LocalPotential.LeakBound",
+  "claim": "Proves directly on VCVio's Quantum.LeakBound and Quantum.phaseCell the exact constrained minimum of any positive linear drop cost c0*a0 + c1*a1 over all feasible (a0, a1) with nonempty flip set fl: in the interior regime c1 <= 5*c0 the sharp minimum is (beta/lam)*(sqrt c0 + sqrt(5*c1))^2 attained at a0 = (beta/lam)*(1 + sqrt(5*c1/c0)), a1 = (beta/lam)*(5 + sqrt(5*c0/c1)); in the boundary regime 5*c0 < c1 the sharp minimum is (6*beta/lam)*(c0 + c1) attained at the corner a0 = a1 = 6*beta/lam; and the optimal pair directly satisfies the positive-operator commutator bound for phaseCell Y chi.",
+  "novelty": "First formal exact constrained optimization of weighted empty/filled drop coefficients under VCVio.Quantum.Oracle.Compressed.LocalPotential.LeakBound, characterizing both the interior Cauchy-Schwarz regime and the boundary corner transition at c1 = 5*c0 (zero prior credited or open PRs target LocalPotential in pq-theory).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Oracle/Compressed/LocalPotential.lean",
+      "relationship": "Defines LeakBound and proves only the sufficient conditions leakBound_of_pos_of_le and leakBound_alpha; this theorem establishes the exact constrained global minimum across all positive weights (c0, c1) and proves sharp attainment in both regimes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero credited or open PRs in pq-theory target LocalPotential or optimize LeakBound."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "CDHZ 2025 §9.3 potential refinement motivating optimal empty/filled drop-coefficient selection."
+    }
+  ],
+  "research_direction": "Optimal two-weight potential drop calibration for compressed-oracle event bounds (ePrint 2025/2166, §9.3).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Oracle/Compressed/LocalPotential.lean",
+        "title": "VCVio LocalPotential.lean",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Defines LeakBound, cellDiag, flipCell, phaseCell, and posSemidef_smul_cellDiag_sub_flip used directly in the public statement.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "The constraint a0^(-1) + 5*a1^(-1) <= lam/beta with a1 >= 6*beta/lam yields a convex hyperbola truncated on the left at a1 = 6*beta/lam. By Cauchy-Schwarz, the unconstrained minimizer has ratio a1/a0 = sqrt(5*c0/c1), which satisfies a1 >= 6*beta/lam iff c1 <= 5*c0; beyond that threshold the exact algebraic shift s = a1 - 6*beta/lam forces a unique boundary minimum at a0 = a1 = 6*beta/lam."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/local-potential-leakbound-optimal-weights.json",
+    "reproduce": "open-agent check research/submissions/local-potential-leakbound-optimal-weights.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xea519eA79C7D5eE2Baa4111D659Ac56Bd327041D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtLocalPotentialOpt.result with 2 private helper theorems (leakBound_opt_interior, leakBound_opt_boundary) using strictly baseline VCVio and Mathlib definitions."
+  },
+  "limitations": "Optimizes the two-weight LeakBound constraint; the three-coefficient PhaseLeakBound with phase-drop weight d is left for separate analysis."
+}
