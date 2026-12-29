@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Cauchy-Schwarz weighted history-event hybrid bound sqrt(q * Delta) for VCVio QuantumComp",
+  "claim": "For VCVio's weighted quantum history-event hybrid (VCVio.Quantum.Comp.HistoryEventHybrid, zero candidate-defined symbols in the public statement), given rank-varying disagreement bounds delta(n) for n < q with total budget sum_{n < q} delta(n) <= Delta, we prove: (1) the per-rank root bound sqrt(mass s_1) <= sqrt(mass s_0) + sum_{n < q} sqrt(delta(n)); and (2) the Cauchy-Schwarz total-budget bound sqrt(mass s_1) <= sqrt(mass s_0) + sqrt(q * Delta), sharpening the uniform-rank bound q * sqrt(Delta) by up to a factor of q when query-rank disagreement is non-uniform across adaptive quantum queries.",
+  "novelty": "Upstream VCVio.Quantum.Comp.HistoryEventHybrid.rpow_inv_two_meanHistoryEventMass_le assumes a uniform per-rank bound delta and proves q * sqrt(delta) via rpow_inv_two_tsum_le_of_le_add_tsum_of_cutoff (which yields sqrt(q * sum_n m_n)). Our theorem establishes the strictly tighter heterogeneous per-rank root sum sum_{n < q} sqrt(delta(n)) (improving sqrt(q * Delta) by up to a factor of sqrt(q) when disagreement concentrates on a single query rank) and derives the total-budget bound sqrt(q * Delta) via finite-range Cauchy-Schwarz.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/27feb655/VCVio/Quantum/Comp/HistoryEventHybrid.lean",
+      "relationship": "Upstream proves the uniform per-rank bound q * sqrt(delta); this theorem generalizes to heterogeneous per-rank bounds delta(n) and adds the Cauchy-Schwarz total-budget bound sqrt(q * Delta)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/27feb655/VCVio/Quantum/Comp/HistoryHybrid.lean",
+      "relationship": "Provides the underlying trace-level quantum history hybrid bound wrapped by HistoryEventHybrid."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2019/628",
+      "relationship": "Zhandry's compressed-oracle and quantum hybrid framework; Cauchy-Schwarz across query ranks converts a total expected operator-norm disagreement budget Delta into sqrt(q * Delta) distinguishing advantage."
+    }
+  ],
+  "research_direction": "Tighten adaptive quantum hybrid and extraction bounds in VCVio (Summit T1) under heterogeneous per-rank disagreement budgets.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/27feb655/VCVio/Quantum/Comp/HistoryEventHybrid.lean",
+        "title": "VCVio HistoryEventHybrid.lean",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Defines historyEventMass and proves rpow_inv_two_historyEventMass_le and rpow_inv_two_meanHistoryEventMass_le.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Formal inspection of VCVio.Quantum.Comp.HistoryEventHybrid showed rpow_inv_two_meanHistoryEventMass_le charged a uniform per-rank bound delta at every rank n < q (yielding q * sqrt(delta)), losing up to a factor of sqrt(q) when only a total budget sum_{n < q} delta(n) <= Delta is available."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantum-history-event-hybrid-cauchy-schwarz.json",
+    "reproduce": "open-agent check research/submissions/quantum-history-event-hybrid-cauchy-schwarz.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves both the heterogeneous per-rank weighted history-event hybrid bound sum_{n < q} sqrt(delta(n)) and the Cauchy-Schwarz total-budget bound sqrt(q * Delta) over VCVio.Quantum.Comp.HistoryEventHybrid, with zero candidate-defined symbols in the public statement."
+  },
+  "limitations": "Does not instantiate delta(n) for a specific oracle construction (such as QROM compressed oracles) or prove matching tightness of the Cauchy-Schwarz step."
+}
