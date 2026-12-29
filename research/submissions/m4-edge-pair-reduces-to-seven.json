@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: at d = 4t an edge pair of bad Boolean challenges is free iff one bad challenge with one word fewer is; free for all n >= 4 words if char 2 or t odd",
+  "claim": "At distance 4t, per field, an edge pair of bad Boolean challenges among m + 1 words is always free exactly when one bad challenge among m words is; the proof gives more (Theorem E): the words are jointly 3t-close or the edge word is a codeword. So at n = 4 batched words an edge pair is free when char F = 2 or t is odd, and under that condition it is free for every n >= 4 (for n >= 5 also in every field by our pending #4570). Root EdgePair.result (Lean 4.36.0, Mathlib only; declared dependencies #3799 and #4424, both applied; imports = the union of theirs; the statement uses only Mathlib constants).\nSetting of #2896, #3258, #3799, #4424, in #3799's result_all encoding: F any field, D a finite subset of F, the RS code of polynomials of degree < k on D, 4t + k <= |D| + 1 (d >= 4t). Words w, x_0..x_m (n = m + 1 batched words), challenge S a subset of Fin n, combination w + sum_{i in S} x_i. Edge pair: fix b; the two challenges b and b + {m} (S with S \\ {m} = b) are not assumed close; every other combination is t-close (if m is in b, every challenge is good).\n(1) If 2 = 0 or t is odd, then for every m >= 3, w, x_0..x_m are jointly 3t-close. Our pending #4570 (same author, another argument) proves any b <= n - 3 bad challenges free in every field; this covers one bad challenge for n >= 4 and edge pairs for n >= 5, so (1) is new only at n = 4.\n(2) Per field, D, k, t and m >= 3: one bad challenge among m words is always free (jointly 3t-close) iff an edge pair among m + 1 words is always free.\n(3) Theorem E, no parity condition: the words are jointly 3t-close, or x_m agrees on D with a codeword.\nProof (all formalized). Translate b to the empty set. Q = the challenges containing direction 0, all good. Step 1: an inconsistent vertical face (S; i, m) of Q. #3799's span_step on the all-good sub-batch through a direction of S puts every other word in the span of three face words plus a codeword; x_0 comes from a second sub-batch, or, when S = {0}, from #3799's third on the face translated by e_r - e_0. The three error sets are a joint error set (3t). Step 2: otherwise the vertical step c_{S+m} - c_S is constant on Q. Step 3: every face of Q consistent: #3799's cons_all on Q gives 2t; the vertex {1} adds t. Step 4: an inconsistent face (S; i, j) of Q below m, curl kappa != 0. Four parallelograms (bottom, top, two mixed) have curl +-kappa. By #3799's bad and face_disj, E_S and E_{S+m} are disjoint from E_{S+i} and E_{S+i+m}. Since e_{S+m} - e_S = e_{S+i+m} - e_{S+i} = x_m - delta on D, x_m = delta on D. (1): in case (b) the first m words have the single bad challenge b; induction on m from #4424's SevenSuffice.result at m = 3. (2), right to left: zero padding (x_m := 0).",
+  "novelty": "Gaps answered: our credited #4386, 'm >= 4 batched words are not treated.', and #4424, 'Three batched words only (m = 3).', at n = 4 words for edge pairs; and #3799, 'No bad challenges (#2130, #2913, #3259, #3320, #3326)', with the exact reduction (2).\nNew: (i) the per-field equivalence (2), one bad challenge at m words iff an edge pair at m + 1 words, for every m >= 3; (ii) Theorem E for every m: joint 3t, or the edge word is a codeword, by Step 4's four-parallelogram support argument once the vertical steps are constant and a face below is inconsistent; (iii) the edge pair at n = 4 words is free when char F = 2 or t is odd. For n >= 5 freeness of edge pairs also follows, in every field, from our pending #4570 (any b <= n - 3 bad challenges free; same author, far-face dichotomy, different proof). Here (1) at n >= 5 comes from the induction on #4424 and is not claimed as new. No result of #4570 is used; CC0 helper code is shared with it (see attribution).\nContrast with three words: at n = 3 the edge pair fails at |D| = 6t for every t >= 2, odd t included (#4395, Part 2); at n = 4 it is free for odd t. Contrast with d > 4t: at n = 4 in odd characteristic the bad set {b, b + {m}} (a codimension-3 subcube) has exact radius 11t/5 (attained at t = 5s), above the all-good 2t (#3259 with c = 3, cited by #4027); in characteristic 2 one bad challenge already costs (#2130).\nConsumer: T5.1 Boolean batching soundness (#2896, #3258, #3799): at d = 4t with four words, two challenges differing only in one word may be dropped (char 2 or odd t).\nSearch, 29 Dec 2026: all pq-theory PRs through #4599, open and closed, titles and bodies ('edge pair', 'two bad', 'bad pair', 'bad set', 'Hamming distance 1', 'subcube', 'bad challenge', 'punctured cube', 'subset-sum batching', 'm >= 4', 'zero padding', '3799', '4386', '4424', '4570'). Apart from our #4570, no PR treats bad challenges at d = 4t for more than three words.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799 (credited, brilliantnodes): RS Boolean batching at distance 4t: joint radius 3t for every number of batched words (declared dependency)",
+      "relationship": "Same setting and encoding. Its third, bad, face_disj, cons_all, span_step, result_all, joint_all, dlt and dC are applied through the dependency. Its all-good hypothesis is weakened here to all but an edge pair."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4424 (credited, filipmm, same author): seven Boolean challenges suffice at distance 4t when char F = 2 or t is odd (declared dependency)",
+      "relationship": "SevenSuffice.result is the base case m = 3 of the induction in (1). Its limitation 'Three batched words only (m = 3).' is answered for edge pairs at every n >= 4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4386 (credited, filipmm, same author): no seven Boolean challenges force joint radius 3t at d = 4t, t = 2 (ZMod 29)",
+      "relationship": "Its limitation 'm >= 4 batched words are not treated.' is answered for edge pairs. Zero padding of its configuration (prose) gives a costly edge pair at n = 4, t = 2. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4570 (pending, filipmm, same author): any b <= m - 3 bad Boolean challenges are free at distance 4t (joint radius 3t, every field)",
+      "relationship": "Companion record, different statement and proof (far-face dichotomy). It frees every edge pair for n >= 5 words in every field (b = 2 <= n - 3), so for n >= 5 this record adds only (2) and Theorem E; at n = 4 (b = 2 > n - 3) it does not apply, and its limitation names the distance-1 pair as this record's. The translation of the bad challenge, sub_sum, sub_step (the sub-batch use of span_step), the assembly and the t = 0 case are adapted from its earlier CC0 source. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3259, #4027 and #4256 (credited; instasamer, filipmm, brilliantnodes): bad Boolean challenges at distance > 4t, odd characteristic",
+      "relationship": "Contrast. At d > 4t an edge pair at n = 4 (a codimension-3 subcube, #3259 with c = 3) costs 11t/5 > 2t, attained at t = 5s (cited by #4027 as '11t/5 (m = 4, d = 1: #3259)'). Here at d = 4t it costs nothing beyond 3t under the parity condition. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4395 (credited, Mojtabaa09): RS Boolean batching at d = 4t with one or two bad challenges, three words: joint radius 3t below |D| = 6t, 5t, 7t; failure at |D| = 6t",
+      "relationship": "Treats the three-word edge pair (bad pair at Hamming distance one): free for |D| < 6t, costly at |D| = 6t for every t >= 2. This record treats n >= 4 words at every length, where the edge pair is free for odd t. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4504 (pending, filipmm, same author): seven Boolean challenges fail at distance 4t for every even t (characteristic 29)",
+      "relationship": "Pending: if credited, (2) with zero padding gives a costly edge pair at n = 4 for every even t. Cited as pending, not relied on."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896, #3258 and #3260 (credited, Mojtabaa09): subset-sum batching at d <= 4t has joint radius d - t; the face dichotomy at d = 4t",
+      "relationship": "#2896's lower bound d - t = 3t shows the bound is attained. #3258/#3260's face dichotomy underlies #3799's lemmas used here. Not used directly."
+    }
+  ],
+  "research_direction": "Summit T5.1: Reed-Solomon Boolean batching soundness at the unique-decoding boundary d = 4t",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Exact searches above m = 3 bases with one bad vertex (x4search.py: ZMod 29 base of #4386, ZMod 37, GF(16), GF(32), GF(25), GF(49)) found only codewords as fourth words over all-inconsistent bases, which suggested Theorem E. A paper proof was written for four words. An independent maths review re-checked every step (52 exact geometry checks, random tests over GF(2) to GF(11)) and the lattice condition for m <= 6 before the general-m formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/m4-edge-pair-reduces-to-seven.json",
+    "reproduce": "Run pnp check research/submissions/m4-edge-pair-reduces-to-seven.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only; dependencies #3799 pr-3799-da1b0b8f5944-4b3683272b51 and #4424 pr-4424-bed5fcf59345-e6a34adcaf86, manifest from research). Selected theorem EdgePair.result; canonical statement 30277 B, no bundle definitions in it; proof_body_uses lists both dependencies. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3799-da1b0b8f5944-4b3683272b51",
+      "use": "Theorem E applies CubeAll.span_step to all-good sub-batches and CubeAll.third to a translated face (Step 1), CubeAll.cons_all (Step 3), CubeAll.bad and face_disj to four parallelograms (Step 4), CubeAll.result_all to sub-batches at t = 0, and joint_all, dlt, dC in the assembly.",
+      "importance": "span_step and third carry #3799's whole inconsistent-face analysis (cube_odd, alldisj_dep); without them Step 1 could not be closed. The edge-pair case split, the constant vertical step, Step 4's support argument and the reduction (2) are new."
+    },
+    {
+      "id": "pr-4424-bed5fcf59345-e6a34adcaf86",
+      "use": "EdgePair.three restates SevenSuffice.result in #3799's encoding (one bad challenge among three words, char 2 or odd t); it is the base case of the induction giving conjunct (1) for every m >= 3.",
+      "importance": "It supplies the parity half of the result. Theorem E reduces every edge pair to one bad challenge with one word fewer, and #4424 settles three words; without it (1) would have no base case."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting and lower bound (#2896), the all-good theorem and its lemmas third, bad, face_disj, cons_all, span_step, result_all, joint_all (#3799, applied through the dependency), the three-word parity theorem (#4424, ours, applied through the dependency), the translation of the bad challenge, sub_sum, sub_step (the sub-batch use of span_step), the assembly and the t = 0 case (adapted from our pending #4570's earlier CC0 source; with the amended #4570, which reuses helpers from this record, 81 of the 632 code lines of 20 or more characters are shared). Ours: Theorem E (the edge-pair case split, the constant vertical step, the four-parallelogram support argument), the translated-face step for S = {0}, the induction from three words, the zero-padding converse and the Lean formalization. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Edge pairs only (two bad challenges at Hamming distance 1) and n >= 4 words (three-word edge pairs are #4395's). At n = 4 words, bad pairs at Hamming distance 2 or 3 are not treated (distance 4 can cost: the antipodal lift in #4570). For n >= 5, other bad pairs and bad sets of size <= n - 3 are covered by our pending #4570, not by this record. The formal equivalence (2) is about being always free; that the maximal radii also agree once they exceed 3t follows from Theorem E and zero padding but is prose.\nNecessity of the parity condition, field-uniformly, is credited only at t = 2: zero padding of #4386's ZMod 29 configuration gives a costly edge pair at n = 4 (prose, via (2) right to left). For even t >= 4 the failure rests on our pending #4504; it is not established here. Nothing is claimed for a fixed field of odd characteristic with even t beyond the equivalence (2).\nFor n >= 5 the parity hypothesis in (1) comes from the induction from #4424; our pending #4570 removes it (any b <= n - 3 free in every field), so (1) is new only at n = 4. Nothing here depends on #4570.\nThe bound 3t is an upper bound. That it is attained is #2896's lower bound d - t (prose). New content only at d = 4t and t >= 2: at t = 1 interpolation already gives 3t, and d > 4t is #2913 / #3259 / #4027.\nComputed remark, not formalized and outside the statement: an m = 3 configuration over GF(49) (characteristic 7, t = 2, |D| = 14, k = 7) with one bad challenge and joint radius > 3t was found. By zero padding it gives a costly edge pair at n = 4 over GF(49).\nDeterministic statement over fixed challenge sets; no sampled-challenge soundness, no list decoding. Uses only #3799's RS lemmas and the distance 4t. Not an enrolled milestone."
+}
