@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4 QRPM: Success versus failure for predicting q + 1 distinct graph pairs with q coherent calls",
+  "claim": "Let S be a finite additive commutative group with decidable equality and N elements. Set k = q + 1 and assume N >= 2*k. In the quantum random permutation model, sample one uniform permutation phi of S. Take any local operation interpretation, initial substate and computation with at most q total queries on every path, counting coherent forward and inverse calls together. Two arbitrary functions of the returned leaf p specify k pairs (a(p,i), b(p,i)). Success means that the k inputs are distinct and phi(a(p,i)) = b(p,i) for every i. Let W be the mass of successful returns and F the mass of all other returns under qrpmEvalDistMap. With m = floor(N/k) - 1 and D = (m + 1)^k - m^k, the bound is k*m^k * W <= D * F.",
+  "novelty": "The computation chooses the entire list through its output. The proof does not require query measurements or a fixed relation restricting the pairs. At each leaf, arrange m spare points per reported input and cyclically shift the allocation in k ways. Simultaneous swaps give a grid around each successful permutation. At each basis address, either query direction depends on at most one grid coordinate. Product tests with zero row sums track cancellation in factors of the density matrices through the actual runtime, including local operations with infinitely many possible outcomes. Cauchy-Schwarz bounds the center mass by D/m^k times the other masses on one grid. The inverse images of the reported outputs recover every swap choice, and one changed row identifies the shift. Thus all k grids per successful permutation can be summed without charging any failure twice. This yields the factor k on the left. A use in duplex transcript checks is to decode k reported full states as outputs and reconstruct the next input by resetting the rate to zero while retaining the previous capacity. The bound covers a correct replay with distinct inputs, without needing a record of measured queries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/Model.lean",
+      "relationship": "The Wave 2 overlay defines the two ports and gives an exact single-pair guessing probability for lossless zero-query runs from trace one. Here the comparison is between two return masses for q + 1 pairs after up to q calls, without either normalization assumption."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/Compressed.lean",
+      "relationship": "A nonzero transition of the compressed permutation oracle increases database size by at most one. Database size does not decide whether a returned list of pairs agrees with the sampled permutation. The new inequality concerns that agreement in the ideal runtime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f2fbb49cdb4134c87e919dfdecbb7700effccbbe/research/submissions/parallel-qrpm-maxdepth-relation-sponge-dm-tight.json",
+      "relationship": "The parallel relation bound controls finding an edge in a fixed relation of bounded forward and inverse degrees. Here all k pairs may vary with the output and the test requires all k edges to be correct simultaneously."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/f2fbb49cdb4134c87e919dfdecbb7700effccbbe/research/submissions/qrpm-perm-sponge-extract-binding-counterexample.json",
+      "relationship": "The counterexample concerns two inverse queries and a specific extractor in a compressed experiment. This bound is for reporting full pairs in the ideal experiment, without any extractor. It does not resolve the extraction problem."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/DuplexStateRestoration.lean",
+      "relationship": "The overwrite rule in duplexChain gives a concrete way to decode the pairs from a reported starting input and full split states. Predicting such a list on distinct inputs is more restrictive than reporting a partial transcript or a final state."
+    }
+  ],
+  "research_direction": "Summit T1.4: reusable two-sided quantum random permutation bounds for checking full-state duplex transcripts with distinct inputs.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "We compared the ideal zero-query lemma, compressed database growth and the parallel relation bound. The key step was to vary the spare-point assignment by a cyclic shift so a failed permutation identifies its unique originating grid. The proof works directly with the Wave 2 runtime and uses no credited proof dependencies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrpm-one-more-graph-prediction.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrpm-one-more-graph-prediction.json --lean using the pinned pq-theory Policy v7 verifier and its Lean 4.36.0 Wave 2 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the shifted swap argument and formalized the cancellation, runtime induction and counting proof in Lean with AI assistance."
+  },
+  "limitations": "This is an ideal permutation bound, not a compressed-oracle simulation, a sponge binding or state restoration theorem, or a security claim about a concrete permutation. Repeated inputs count as failure. W + F may be below one. If it is zero the inequality is trivial, otherwise the success fraction among returns is at most D/(k*m^k + D). For q = 0 this gives at most 1/N. The theorem requires N >= 2*k. At N = 2*k we have m = 1 and D = 2^k - 1. When D >= k*m^k, replacing F by one gives a trivial upper bound of at least one, although the bound on the fraction among returns remains below one. No optimality is claimed."
+}
