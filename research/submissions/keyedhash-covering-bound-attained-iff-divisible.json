@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the interleaved-target coverage bound is attainable exactly at the multiples of 2^a, and at one index at every size",
+  "claim": "Proves CoveringAttainment.exists_attaining_iff over the pinned VCVio@27feb655 (KeyedHash.Covering.Digest, KeyedHash.Covering.Covered, uniform sampling and evalDist; no candidate-defined notion in the statement). Fix a hypertree height h, a digit width a and k indices, so a digest is a leaf among 2^h together with one digit among 2^a per index, and Covered L z says each digit of z is matched by an entry of L at the leaf of z. The pinned KeyedHash.Covering.evalDist_covered_le bounds the probability that a uniform digest is covered by a fixed list L by |L| / (2^h * 2^a). Then for 2 <= k and every q <= 2^h * 2^a: some list of size exactly q attains that bound if and only if 2^a divides q. The companion CoveringAttainment.evalDist_covered_eq_of_one shows the hypothesis 2 <= k is the exact boundary: at k = 1 the covered set is the list itself, so every list of every size attains the bound with equality. Also proved on the way: CoveringAttainment.card_satList_eq, that the saturating list has exactly |S| * 2^a entries, where the pin bounds its size only from above.",
+  "novelty": "The file asserts this and proves nothing. The module header of VCVio/CryptoFoundations/HardnessAssumptions/KeyedHash/Covering.lean states of its own bound: \"The bound |L| / (2 ^ h * 2 ^ a) is therefore attained at those list sizes, the multiples of 2 ^ a. ... At a size that is not a multiple of 2 ^ a the bound need not be attained.\" No theorem in the pin carries out either half. The attained half rests on card_satList_le, which is only an inequality, and the non-attained half is nowhere stated. Settling it also shows the header's wording is weaker than the truth in one direction and stronger in another: it is not that the bound 'need not' be attained at a non-multiple, it CANNOT be, for 2 <= k; and divisibility of |L| is not sufficient for a given list, since 2^a identical entries cover one digest, so the criterion is an existence statement over lists of that size and not a property of the list. The mechanism is per-leaf: the covered set is the union over leaves of the product of the per-coordinate digit sets, while the pin's bound spends one coordinate's fibre only, so equality forces every nonempty leaf to hold exactly 2^a entries surjective in every coordinate, which is the saturating shape.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/HardnessAssumptions/KeyedHash/Covering.lean, evalDist_covered_le and evalDist_covered_satList_eq",
+      "relationship": "The bound whose attainment is settled here and the saturating-list equality used for the attained direction. The file's header names the non-attainment at other sizes as a fact it does not prove, and bounds the saturating list's size only from above."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/OracleComp/Constructions/SampleableType/Measure.lean, evalDist_uniformSample_le_of_encard_le and evalDist_uniformSample_eq_encard_div",
+      "relationship": "The uniform-mass lemmas used to pass between cardinality and probability. They are general facts about uniform sampling and carry no statement about coverage."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited corpus at research head 73847dcd",
+      "relationship": "Screened: no submission mentions evalDist_covered_le, satList, targetCoverBound, TapeCovered, CacheCovered, Covering.Digest or interleaved-target coverage, and five open-PR searches on the same terms return nothing. This file has not been submitted against before."
+    }
+  ],
+  "research_direction": "The exact maximum at a non-multiple, and whether the tuple and split formulations are attained at their own closed forms.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A module header that asserts a non-attainment it does not prove: Covering.lean says the fixed-list bound need not be attained at sizes that are not multiples of 2^a, and no theorem in the file states or proves it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keyedhash-covering-bound-attained-iff-divisible.json",
+    "reproduce": "Formal Lean over VCVio at the pinned commit 27feb655b193341c6405d05ec4b0028284b44779 with Lean v4.36.0. Axioms [propext, Classical.choice, Quot.sound] and no others, no sorry, no admit, no native_decide. Build: lake env lean on the artifact source as its only file against a built VCVio at that commit, importing only VCVio.CryptoFoundations.HardnessAssumptions.KeyedHash.Covering; the build returns exit 0 with an empty log, warnings included. The selected statement contains no assignment. The submitted artifact is 12273 bytes, sha256 5edc164cef79b557d01688715d61d42a329186e662406a640e3e110f05206b5d; its embedded Lean source is 11817 bytes, sha256 fab77c9e719900df19ff4c6dd924becfd651377f6415f8cf55b5bc416f2d0cf7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The attainment criterion for the interleaved-target coverage bound, the contrast at one index that makes its hypothesis exact, and the exact size of the saturating list."
+  },
+  "limitations": "This settles attainment of the fixed-list bound only. It does not improve the bound, and it says nothing about the tuple formulation TapeCoveredReuse, the split formulation TapeCoveredSplit, targetCoverBound or the random-oracle cache statement, which are where the file's usable figures come from. The criterion is an existence statement over lists of a given size: it does not characterise which particular lists attain the bound, though the proof shows every attaining list has exactly 2^a entries at each nonempty leaf, surjective in every coordinate. The exact maximum at a size that is not a multiple of 2^a is not computed here. The bound q <= 2^h * 2^a is needed for the attained direction only, since a saturating list of that size must fit in the leaves."
+}
