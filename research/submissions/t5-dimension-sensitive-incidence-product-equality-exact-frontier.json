@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: dimension-sensitive incidence product equality exact frontier - vanishing, unit, first-factor and degree-power tightness",
+  "claim": "For the pinned ArkLib@08dd9464 dimension-sensitive incidence product P(d) = dimensionSensitiveIncidenceProduct n A k b d with k <= A <= n, whose factor at dimension t+1 is ((n-k+t+1)*b)/(A-k+t+1) and which charges each dimension in the hidden-derivative / direct jet-list agreement bound, the equality cases are exact. P(d) = 0 iff b = 0 and d is nonzero. P(d) = 1 iff d = 0 or (b = 1 and A = n). P(d) is at most the d-th power of its first factor ((n-k+1)*b)/(A-k+1), with equality iff d <= 1 or A = n or b = 0: for d >= 2, A < n and b >= 1 the second factor is strictly smaller than the first, so the first-factor power bound is strict. P(d) is at least b^d, with equality iff d = 0 or A = n or b = 0. Finally P(d) < P(d+1) for a given d iff b is nonzero and not (b = 1 and A = n), so outside the degenerate unit case the dimension charge strictly increases with dimension.",
+  "novelty": "Upstream ArkLib@08dd9464 ToMathlib/Combinatorics/Enumerative/IncidenceProduct.lean defines dimensionSensitiveIncidenceProduct and proves only inequalities and identifications for it: monotonicity in dimension, the b^d factorization (dimensionSensitiveIncidenceProduct_eq_pow_mul), the first-factor power bound for b = 1 (dimensionSensitiveIncidenceProduct_le_first_pow), the d <= 1 bound, and the gap bound (1/delta)^r. It never classifies when any of these bounds is tight, when the product vanishes or equals one, or when the dimension step is strict. The new step is that complete equality frontier for general b: vanishing iff b = 0 with d nonzero, unit iff d = 0 or (b = 1 and A = n), first-factor power equality iff d <= 1 or A = n or b = 0, degree-power b^d equality iff d = 0 or A = n or b = 0, and strict dimension increase iff b nonzero outside the unit case. This is the charge consumed by ArkLib's direct jet-list bound (directJetStageCharge / directJetCommonOrderSum in Data/CodingTheory/ReedSolomon/ListDecodability/DirectJetList.lean), so tightness of the first-factor and b^d estimates is exactly when that list-size charge can or cannot be improved by dimension. Nearest records are different: the sample-incidence sharpness record (#2887) concerns a different incidence count, and the injective tuple-intersection record (#4651, in flight) counts injective tuple intersections, not this dimension product. Dedup 2026-12-30: GitHub PR search in MuncleUscles/pq-theory for dimensionSensitiveIncidenceProduct, incidenceProduct, directJet, dimension sensitive incidence and stage charge returned no relevant hits for this product; slug t5-dimension-sensitive-incidence-product-equality-exact-frontier is 404 on research submissions and artifacts.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ToMathlib/Combinatorics/Enumerative/IncidenceProduct.lean: dimensionSensitiveIncidenceProduct, dimensionSensitiveIncidenceProduct_mono_dimension, dimensionSensitiveIncidenceProduct_eq_pow_mul, dimensionSensitiveIncidenceProduct_le_first_pow, dimensionSensitiveIncidenceProduct_le_one_div_pow_of_gap",
+      "relationship": "Pinned definition and inequality bounds; the equality/vanishing/unit/strictness classification is proved here."
+    },
+    {
+      "reference": "ArkLib@08dd9464 Data/CodingTheory/ReedSolomon/ListDecodability/DirectJetList.lean: directJetStageCharge, directJetCommonOrderSum, directJetStageCharge_sum_le_commonOrderSum",
+      "relationship": "T5 consumer: the direct jet-list agreement bound charges dimensionSensitiveIncidenceProduct at each separant stage; tightness cases delimit when that charge is exact."
+    },
+    {
+      "reference": "research records #2887 (sample-incidence sharpness) and #4651 (injective tuple intersection, in flight)",
+      "relationship": "Nearest incidence-count records: different pinned surfaces, neither classifies this product's equality cases."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: dimension-sensitive incidence charging in hidden-derivative and direct jet-list agreement bounds.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib dimension-sensitive incidence product",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (ToMathlib/Combinatorics/Enumerative/IncidenceProduct.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6e34c17741299fb0226976b187af38eb8cc6bcf1."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the blacklisted list (Johnson average-distance/equidistant extremal, tuple-list, nodal divisor, partition-connected, bivariate factor, geometric affine rank, regular-jet, GS HasOrderAt, capacity parameters, certificate-bank, IsRigid, generator-variant, tiny-code, symbol-map, affine-line Johnson, RS full-rate MCA, agreement CS-deficit, curve-generator) and from live-occupied surfaces found by full PR search including closed (reciprocal word, multiplicity code, nested evaluation tree, divergence of sets, list specification, sample incidence): dimensionSensitiveIncidenceProduct and directJet had zero PR hits and upstream proves only inequalities for the product."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-dimension-sensitive-incidence-product-equality-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-dimension-sensitive-incidence-product-equality-exact-frontier.json; locally the B_test-wrapped assembly (import Init + ArkLib.ToMathlib.Combinatorics.Enumerative.IncidenceProduct + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact equality frontier of the dimension-sensitive incidence product: vanishing, unit, first-factor power tightness, b^d tightness, and strict dimension increase classifications."
+  },
+  "limitations": "The classification is for the incidence product itself under k <= A <= n; it does not by itself improve the direct jet-list bound, whose stage charges also carry jet-weight and separant factors."
+}
