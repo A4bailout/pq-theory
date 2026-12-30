@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon list disambiguation on WHIR full-field sample blocks with a list-free Johnson collision bound and one-draw cyclotomic sharpness",
+  "claim": "Let F be a finite field of size q with decidable equality. Take any WHIR ProductEncoding E of message length 2^c on n positions and any received word w. A candidate is a message whose encoding agrees with w on at least a positions. Let B count ordered s-tuples from all of F, with repetitions allowed, on which some two distinct candidates agree on every weight of the block of OutOfDomainSample.ofProductEncoding E. Set d = 2^c - 1, N = n^s, A = a^s and D = d^s. For a <= n, n*d < a^2 and s > 0, we have 8*(A^2 - N*D)*max(B - N, 0) <= N*(A - D)^2. For every positive integer r and natural c with 2^c = 3*r + 1 and 18*r dividing q - 1, put U(t) = {x in F : x^t = 1}. Form S by removing U(6*r) minus U(2*r) from U(18*r). Use ProductEncoding.powMultilinear on the inclusion of S into F and take w(x) = 0 if x^(9*r) = 1 and w(x) = x^(6*r) otherwise. Then |S| = 14*r and B = 18*r for a = 7*r and s = 1.",
+  "novelty": "The [merged OOD bound](https://github.com/MuncleUscles/pq-theory/blob/021c1ef32d1ba394c79b058f121d8eb3b6625162/research/submissions/t5-rs-ood-disambiguation-end-to-end-iopp-soundness.json) charges every pair up to the Johnson cap. The [merged two-anchor bound](https://github.com/MuncleUscles/pq-theory/blob/43cccf976b676f5014cbe4259685c3dd0fe8f82e/research/submissions/t5-irs-shortened-list-anchor-incidence-budget.json) uses total overlap but retains the list size M. For WHIR we keep the [pinned pair bound](https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/OutOfDomainSample.lean#L123-L137) but replace the pair factor in [Sample.lean](https://github.com/Verified-zkEVM/ArkLib/blob/0dff5590c8f90e4849782d922f5b28b5704fdad9/ArkLib/ProofSystem/Whir/Security/Sample.lean). Each domain tuple where two candidates match the word uses one of their D possible collisions. Let B_out count bad tuples with at least one exterior point. Double counting and Cauchy-Schwarz give `2*N*B_out <= N*M*(A-D) - (A^2-N*D)*M^2`. Completing the square removes M. At q = 65537, n = 4096, d = 1023, a = 2049 and s = 2, at most 319910864 of 4295098369 tuples collide. Charging every pair at the Johnson cap of 512 gives 136902737664. The [pending STIR sharpness submission](https://github.com/MuncleUscles/pq-theory/blob/fddbeb482f4fc71c5b827491a78385c9c07e1b3a/research/submissions/t5-stir-ood-sharp-list-factor.json) assumes `L*a <= n`. Our antipodal family attains the one-draw coefficient 1/8 at `4*a = 2*n`. Unlike the [pending STIR frontier submission](https://github.com/MuncleUscles/pq-theory/blob/50a20245c65fb8719253ba3b27aca65fe7de362a/research/submissions/t5-stir-ood-collision-exact-frontier.json), we count mixed tuples as well as exterior ones.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/021c1ef32d1ba394c79b058f121d8eb3b6625162/research/submissions/t5-rs-ood-disambiguation-end-to-end-iopp-soundness.json",
+      "relationship": "The closest merged T5 theorem combines the Johnson list cap with the pair union bound choose(|L|, 2) * (k - 1)^s for OOD disambiguation over Mathlib. Rather than substitute the cap, we eliminate the unknown list size |L| by optimizing incidences jointly across all candidates on pinned ArkLib WHIR blocks. We prove sharpness for one draw."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/43cccf976b676f5014cbe4259685c3dd0fe8f82e/research/submissions/t5-irs-shortened-list-anchor-incidence-budget.json",
+      "relationship": "This merged T5 result bounds interleaved Reed-Solomon lists beyond the Johnson radius. It uses total overlap to bound collisions at two distinct exterior anchors while retaining the list size L. We treat full-field WHIR blocks strictly inside the Johnson radius, eliminate L and give an equality family for one draw."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/d701c130a96c83da6316b5ef13abc8c261336c98/research/submissions/parallel-qrom-whir-bcs-soundness-tight.json",
+      "relationship": "This merged T1+T5 theorem composes Parallel-QROM Fiat-Shamir and BCS soundness for multi-round ArkLib WHIR using standard Johnson list-size bounds. We isolate block sampling for one Reed-Solomon ball around a fixed word and prove a list-free incidence bound with one-draw sharpness."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/OutOfDomainSample.lean#L123-L137",
+      "relationship": "For an arbitrary list of M messages, the pinned ArkLib list theorem gives choose(M,2)*d^s for a product-encoding block. We use the block_pair_le bound d^s for one pair but replace the arbitrary-list estimate by counting forced overlaps around a common word before optimizing over M."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/0dff5590c8f90e4849782d922f5b28b5704fdad9/ArkLib/ProofSystem/Whir/Security/Sample.lean",
+      "relationship": "The upstream WHIR round security proof uses collisionProbBound with a pair factor based on a candidate list cap. We replace that counting estimate for a fixed Reed-Solomon ball and the full-field block sampler, and exhibit equality for one draw."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/4e92e74ccb1e374d962e36595b7c53e8cf6c24fb/ArkLib/ProofSystem/Whir/Instances/BinaryAffine/Security.lean#L268-L280",
+      "relationship": "The binary affine WHIR instance budgets choose(L,2) times the per-pair block probability. Our bound applies to product encodings over any finite field and has no L parameter. The equality family requires 18*r to divide q - 1, so it lies outside characteristic two."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/fddbeb482f4fc71c5b827491a78385c9c07e1b3a/research/submissions/t5-stir-ood-sharp-list-factor.json",
+      "relationship": "Pending submission: For STIR exterior sampling in the disjoint-list range L*a <= n, one word attains both the Johnson list cap and the full pair bound under additional field conditions. Our bound eliminates L. The four candidates in our equality family share domain positions in pairs at 4*a = 2*n."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/50a20245c65fb8719253ba3b27aca65fe7de362a/research/submissions/t5-stir-ood-collision-exact-frontier.json",
+      "relationship": "Pending submission: The STIR frontier deducts forced roots per pair for sampling from the domain complement and identifies the zero-collision threshold. Our second moment across all candidates controls full-field draws with replacement, including mixed tuples."
+    }
+  ],
+  "research_direction": "Summit T5: explicit Johnson-regime bounds on simultaneous agreement of Reed-Solomon candidates under WHIR block sampling.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "We worked directly from the ProductEncoding and OutOfDomainSample definitions in ArkLib@08dd9464. For each candidate we chose exactly a positions where it matched the word. We double-counted pairs of candidates on the resulting s-tuples. Cauchy-Schwarz gave a lower bound on forced overlap, and completing the square eliminated the list size. For equality, we paired x with -x in the cyclotomic domain and chose the received word so each of four polynomials matches it once per antipodal pair. The comparisons cover the cited ArkLib files and related pq-theory records, not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-list-free-johnson-ood.json",
+    "reproduce": "Run pnp check research/submissions/t5-whir-list-free-johnson-ood.json --lean with the pq-theory Policy v7 configuration to verify WhirOodJohnson.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the incidence argument and equality construction, formalized the theorem in Lean and prepared the comparison with prior work with AI assistance."
+  },
+  "limitations": "The bound counts tuples for a single fixed word and the product-encoding sampler over the entire field. It is not a bound for exterior-only draws or a proof of end-to-end WHIR security. Equality concerns one draw with the stated dimension and field divisibility conditions. It does not assert optimality for each larger block or a count of all candidates."
+}
