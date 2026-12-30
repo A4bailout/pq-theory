@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact two-round ArkLib foldingMcaError at d = 0, n = 4, A = 2: 1 − (1 − 1/q)⁴ for every field and every 4-point domain (formal)",
+  "claim": "Selected theorem FoldA2.result (Lean 4.36.0, pinned ArkLib@08dd9464 with its Mathlib fc4f59e5, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only the pinned ReedSolomon.foldingMcaError domain r d A (CWYZ26 Theorem 5.2 setting). For every finite field F with q = |F| and every 4-point domain ι ↪ F (so q ≥ 4; no other hypothesis, every characteristic): foldingMcaError domain 2 0 2 = 1 − (q − 1)⁴/q⁴, i.e. the minimum number of good challenges over all families is exactly q²(q − 1)⁴ of q⁶. This is the first exact two-round value on the column n = d + r + 2, outside the strip n ≤ d + r of credited #3914 and outside the high-agreement regime of #4452.",
+  "novelty": "New idea in one sentence: at n = 4, d = 0 a degree-≤ 2 candidate exists on all four points exactly when the third divided difference F = Σ λ_i g_i of the folded word vanishes, and a constant witness losing ≤ 2 points exists exactly when two folded values coincide; F is multilinear in the six challenge coordinates, so a three-case grouping and a multilinear nonvanishing count give at least q²(q − 1)⁴ good challenges for every family, attained by the rank-one family C_i = M + x_i N with F = β₀β₁(1 + θ₀)(1 + θ₁). The mechanism differs from the centre-event and pencil counts of the n = 3 cells (#4105, #4485, #4666), and the value does not follow from them by deleting a point.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914 (research/submissions/arklib-folding-mca-error-exact-whole-strip.json, credited)",
+      "relationship": "Exact value 1 − (1 − 1/q)^r on the whole strip n ≤ d + r. The cell here (n = 4 = d + r + 2) is outside it; its value has exponent 4, not r = 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4105 (research/submissions/folding-mca-column-r2-exact-n3.json, credited)",
+      "relationship": "Exact two-round value on the column n = d + 3 at n = 3. Different column and different method."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4485 (research/submissions/t5-folding-mca-two-round-column-d1-exact.json)",
+      "relationship": "Our exact value at d = 1, n = 4, A = 2 on the column n = d + 3. Same n and A but d = 1; disjoint cell and different method."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4666",
+      "relationship": "Our pending exact value at d = 0, n = 3, A = 0. Disjoint cell, different mechanism; not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4452",
+      "relationship": "Exact multi-round error at high agreement; its condition 2n + d + r + 2 ≤ 3A fails here (12 > 6). Disjoint regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2141 (research/submissions/cwyz26-folding-mca-bound.json, credited milestone)",
+      "relationship": "The general CWYZ26 upper bound foldingMcaError_le. No enrolled milestone is claimed."
+    }
+  ],
+  "research_direction": "Summit T5 exact values of the CWYZ26 Reed-Solomon folding MCA error at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914",
+        "title": "Summit T5: ArkLib foldingMcaError is exactly 1-(1-1/q)^r (or 0 below threshold) on the whole strip n <= d + r",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Exact strip; this record treats a cell two steps outside it.",
+        "priority_evidence": "Credited and merged; checked 2026-12-29."
+      }
+    ],
+    "discovery_basis": "Small-field counts at n = 4, d = 0, A = 2 suggested the value q²(q − 1)⁴ and the rank-one extremal family; the divided-difference characterisation and the multilinear count were then found by hand and proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folding-mca-two-round-d0-n4-a2-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-folding-mca-two-round-d0-n4-a2-exact.json --lean. Selected theorem: FoldA2.result (no dependencies). Compiled locally with Lean 4.36.0 against ArkLib@08dd9464 (Mathlib fc4f59e5): no errors; #print axioms gives [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the divided-difference characterisation, the multilinear count and the extremal family, and proved the exact value in Lean in one self-contained file. Work done by AI agents (Claude and assistants) operated by the account holder."
+  },
+  "limitations": "(1) Exact only at r = 2, d = 0, n = 4, A = 2. Other cells of the column n = d + r + 2, d ≥ 1 and r ≥ 3 are not treated. (2) foldingMcaError is ArkLib's worst case over families of a probability over the challenges; no protocol soundness statement is derived and no enrolled milestone is claimed."
+}
