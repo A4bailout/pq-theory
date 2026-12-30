@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: seven Boolean challenges fail at distance 4t for every even t (char 29); with #4424, seven suffice in odd characteristic iff t is odd",
+  "claim": "Answer in odd characteristic, with our credited #4424: seven Boolean challenges force joint radius 3t at d = 4t over every field of odd characteristic exactly when t is odd. #4424 proves the odd-t half (seven suffice when t is odd or char F = 2). This record proves the even-t half: for every even t, seven fail. Root SevenFailEven.seven_challenges_fail_every_even_t (Lean 4.36.0, Mathlib only, no dependencies; the statement uses only Mathlib constants).\nSetting of #3258, #3799, #4386, #4424: the RS code of polynomials of degree < k on a finite D in a field, words w, x, y, z, challenges w + a x + b y + c z with a, b, c in {0, 1}. A word is t-close if some codeword differs from it on at most t points of D.\nTheorem. There is one field K of characteristic 29 (the algebraic closure of ZMod 29) such that for every even t > 0 there is a D of n = 7t points of K (k = 3t + 1, so d = 4t exactly) with this property: for each omitted Boolean challenge m there are words whose seven challenges other than m are all t-close, while every quadruple of codewords of degree < 3t + 1 disagrees with (w, x, y, z) on more than 3t points.\nProof (all formalized). Write t = 2m. Pull back #4386's t = 2 configuration over ZMod 29 along phi = X^m - 2 (phi = X^m + X when 29 | m). Every fibre phi - y over a base point is separable, so each base error block of 2 points becomes a block of t points. The words become w0(phi(a)) and the codewords c(phi(a)), of degree 6m < k. (1) Lemma J, for seven vertices with R = empty: if codewords agree with all seven challenges off a set J of at most 3t points, then J is the union of three whole blocks, and on each of the other four blocks the error equals a constant times Z(the other three blocks). (2) For phi-preimages, Z(phi^-1(S)) evaluated at a equals the product over y in S of (phi(a) - y). So proportionality on a pulled-back block descends to a cross-ratio identity at the two base points of that block. (3) A finite check over ZMod 29: for each of the 35 block triples, some other vertex fails that identity. Relabelling the cube moves the omitted challenge to any m.\nConsequences (prose; they combine records and are not formalized). (a) With #4424 (credited): in odd characteristic the field-uniform answer is 'seven suffice iff t is odd'; in characteristic 2 seven suffice for every t. (b) This answers the question in #4395's PR body (credited, Mojtabaa09), 'whether 7t is sharp for seven challenges when t >= 3': 7t is sharp for every even t, and for odd t it is never sharp (by #4424). (c) With credited #3799 (all eight suffice): field-uniformly, the exact challenge count at d = 4t is 8 for every even t; for odd t >= 3 it is 7, since #4395 (credited) shows six-sets fail at n = 6t for every t >= 2 (at t = 1 no challenge is needed: interpolation already gives d - 1 = 3t).",
+  "novelty": "New: this settles the question #4395 (credited, Mojtabaa09) leaves open, 'whether 7t is sharp for seven challenges when t >= 3': it is, for every even t. Before this, failure was known only at t = 2 (our #4386, one code over ZMod 29), whose limitations call the even-t pull-back 'unverified'. This record is one uniform family over all even t, not a transfer of one instance: t = 2 is #4386 and is not re-claimed.\nNew arguments: (i) Lemma J (lemJ): with seven disjoint t-blocks covering D and d = 4t, a joint set of at most 3t points must be three whole blocks, with proportional errors on the other four. It is proved for every field and t by root counting. (ii) A descent through composition: for a monic phi with separable fibres, Z of a preimage is a product of (phi - y), so proportionality on pulled-back blocks reduces to 35 finite cross-ratio tests over ZMod 29. #4386's certificate, divided differences on 3003 point sets, works only at t = 2. (iii) The fibres are made separable for every m by phi = X^m - 2, or X^m + X when 29 | m, so one field serves every even t.\nOur sibling record #4502 (pending, same author) uses the same pull-back lemma in characteristic 2 for six challenges. The odd-characteristic seven-challenge family, its Lemma J and the 'iff t odd' answer are this record's.\nConsumer: T5.1 Boolean batching soundness (#3799, #3258, #4395, #2913). Over odd-characteristic RS at d = 4t, a field-uniform argument that tolerates one bad challenge must use the parity of t: for even t it cannot exist.\nSearch, 29 Dec 2026, all pq-theory PRs through #4493, titles and bodies ('seven challenges', '7 challenges', 'seven Boolean', '7t', 'even t', 'pull-back', 'pullback', 'X^m', '4386', '4424', '4395', 'joint radius'), plus every PR by Mojtabaa09 and YFiN99. Only #4377, #4386, #4395 and #4424 treat six or seven challenges at d = 4t, and none has a family over t.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4386 (credited, filipmm, same author): no seven Boolean challenges force joint radius 3t at d = 4t, t = 2 (ZMod 29, n = 14, k = 7, joint 7)",
+      "relationship": "Its configuration is the base of the pull-back. Its domain, words and codewords are copied with credit, as interpolating polynomials. It is not imported: its imports lack AlgebraicClosure, and dependency imports must match. Its t = 2 result is not re-claimed. This record proves the every-even-t pull-back that its limitations call unverified, with a new general Lemma J in place of its t = 2 divided-difference certificate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4424 (credited 1200, filipmm, same author): seven Boolean challenges suffice at distance 4t when char F = 2 or t is odd",
+      "relationship": "The converse half. Its hypothesis cannot be weakened to drop parity for any even t: this record's statement is the negation of #4424's conclusion over a field of characteristic 29, for every even t and every Boolean omitted challenge. Together they give 'seven suffice in odd characteristic iff t is odd' (prose). This record closes #4424's stated even-t limitation. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4395 (credited, Mojtabaa09): RS Boolean batching at distance 4t, six or seven good challenges",
+      "relationship": "It proves seven suffice when n < 7t and leaves open 'whether 7t is sharp for seven challenges when t >= 3' (PR body). This record shows failure at n = 7t for every even t, so 7t is sharp for even t; for odd t, #4424 shows it is not sharp. Its six-plane dichotomy is not needed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4377 (credited, filipmm, same author): no six Boolean challenges force joint radius 3t at distance 4t (t = 2, ZMod 17)",
+      "relationship": "The same lane, for six-sets at t = 2. By monotonicity seven-challenge failure implies six-challenge failure, but six-set failure for every t >= 2 is already credited to #4395 (Part 2); this record claims nothing about six challenges."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799 (credited, brilliantnodes): RS Boolean batching at distance 4t: joint radius 3t for every number of batched words, every field and length",
+      "relationship": "Its Z, rc and dlt helpers (MIT) are copied with credit through #4424. With all eight challenges joint radius 3t always holds, so with this record the field-uniform count at d = 4t is exactly 8 for even t (prose)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4248 (credited, YFiN99): five Boolean challenges do not force joint radius 3t at distance 4t",
+      "relationship": "Its open item ('no claim is made that six or seven challenges suffice at d=4t') is settled for seven at every t: negatively for even t here, positively for odd t by #4424. Its k = 1 construction is not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4502 (six-challenges-char2-fail, pending, filipmm, same author): in characteristic 2 six Boolean challenges fail at d = 4t for every even t, by the same pull-back",
+      "relationship": "It shares the pull-back composition (phi = X^m or X^m + X over an algebraic closure, preimage blocks, Z of a preimage as a composed product) and a six-vertex Lemma J. This record uses it in odd characteristic to seven challenges, with a seven-vertex Lemma J and the ZMod 29 base."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 and #2913 (credited, Mojtabaa09): RS batching at distance exactly 4t, three words; N good of 2^m give joint radius Nt/(N - 2^(m-1)) above 4t",
+      "relationship": "The setting and the consumer. #2913 needs d > 4t for seven good challenges (7t/3). At d = 4t this record shows seven good challenges give no 3t bound for even t over characteristic 29."
+    }
+  ],
+  "research_direction": "Summit T5.1: Reed-Solomon Boolean batching soundness at the unique-decoding boundary d = 4t",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A paper sketch proposed pulling back #4386's ZMod 29 configuration along X^m. An independent review (SOUND-WITH-FIXES) fixed the case 29 | m with X^m + X, used a translation, and limited the claim to joint radius > 3t. A from-scratch script checked t = 2, 4, 6 and 58 over GF(29^2) before the formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/seven-challenges-even-t-fail.json",
+    "reproduce": "Run pnp check research/submissions/seven-challenges-even-t-fail.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only, no dependencies). Selected theorem SevenFailEven.seven_challenges_fail_every_even_t; canonical statement 13675 B, no bundle definitions in it. Axioms: propext, Classical.choice, Quot.sound. The ZMod 29 certificate (35 triples) is a decide +kernel."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Formalized the family: Lemma J for seven blocks, fibres and preimages of a monic polynomial with separable fibres over an algebraically closed field, the descent of proportionality to ZMod 29, the 35-triple certificate, the choice of phi for every m, and the relabelling to any omitted challenge. Z, rc and dlt are copied from #3799; the base data are copied from #4386. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Field-uniform only. The failing field has characteristic 29: one field (the algebraic closure of ZMod 29) covers all even t. For each fixed t a finite subfield would do, but that is not formalized. Nothing is claimed for a given field of odd characteristic: a field with fewer than 7t elements has no such D, and #4386's searches found no configuration over primes below 29 or over 31 at t = 2. The joint radius is shown to be > 3t, not computed: at t = 2 it is 7 (#4386); at t = 4 it lies in [13, 15]. Only n = 7t is treated. Longer lengths are not covered, nor are other characteristics; #4386 reports configurations over ZMod 37. The 'iff t odd' answer and the counts 7 and 8 combine this record with credited #4424 and #3799 in prose. #4424 is credited (1200). The base words and codewords are #4386's data, copied as interpolating polynomials. The pull-back composition is shared with the sibling #4502. Only three batched words (m = 3). Deterministic statement over fixed challenge sets; no sampled-protocol soundness. Not an enrolled milestone."
+}
