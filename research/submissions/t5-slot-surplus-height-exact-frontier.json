@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: slot-surplus height exact frontier - canonical height is the least height beating total weight, floor-binding dichotomy",
+  "claim": "For the pinned ArkLib@08dd9464 slot-surplus height H = Finset.slotSurplusHeight s w floor rows = max floor (s.sum w / (s.card - rows)) with rows < s.card, which sets the canonical certificate height in the first-order hidden-derivative height counting, the height is exactly characterized. H equals the floor iff the total weight s.sum w is below (floor + 1) * (s.card - rows), and H exceeds the floor iff (floor + 1) * (s.card - rows) is at most the total weight. Moreover H itself beats the total weight, s.sum w < (H + 1) * (s.card - rows), and H is the least height at least floor with that property: every h >= floor with s.sum w < (h + 1) * (s.card - rows) satisfies H <= h. Finally, when every weight is at most floor, the coefficient slots at height H strictly exceed rows * (H + 1) and the slot count plus total weight is exactly s.card * (H + 1), so the surplus is exactly (s.card - rows) * (H + 1) - s.sum w, a positive quantity minimized by the least such height.",
+  "novelty": "Upstream ArkLib@08dd9464 ToMathlib/BigOperators/LinearBudget.lean defines slotSurplusHeight and proves only the strict slot surplus rows_mul_slotSurplusHeight_add_one_lt_sum_tsub and the rectangle identity sum_tsub_add_sum_eq_card_mul; it never says when the floor binds, when the height exceeds the floor, or that the height is the least one beating the total weight. The consumer firstOrderCertificateHeight in Data/CodingTheory/HiddenDerivative/Interpolation/FirstOrder/HeightCounting.lean therefore has no exact threshold for when its canonical height is forced above the multiplicity floor mu by the total Y0-weight, nor a minimality guarantee delimiting how far the height (and hence the certificate slot count) can be lowered. The new step is that complete frontier: floor-binding iff total weight below (floor + 1) * (card - rows), floor-exceeding iff the reverse inequality, attainment at H, least-height minimality, and the exact slot rectangle at H. Nearest records are different surfaces: the dimension-sensitive incidence product record (#4734, in flight) classifies a multiplicative dimension charge, and the injective tuple-intersection record (#4651) counts tuple intersections; neither characterizes this height. Dedup 2026-12-30: GitHub PR search in MuncleUscles/pq-theory for slotSurplusHeight, add_sum_le_mul_add_mul and LinearBudget returned zero hits; slug t5-slot-surplus-height-exact-frontier is 404 on research submissions and artifacts.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ToMathlib/BigOperators/LinearBudget.lean: Finset.slotSurplusHeight, Finset.rows_mul_slotSurplusHeight_add_one_lt_sum_tsub, Finset.sum_tsub_add_sum_eq_card_mul",
+      "relationship": "Pinned definition and strict-surplus/rectangle bounds; the floor-binding dichotomy and least-height characterization are proved here."
+    },
+    {
+      "reference": "ArkLib@08dd9464 Data/CodingTheory/HiddenDerivative/Interpolation/FirstOrder/HeightCounting.lean: firstOrderCertificateHeight, firstOrder_rowTotal_mul_height_lt_columnSlotCount",
+      "relationship": "T5 consumer: the canonical first-order certificate height is slotSurplusHeight at floor mu; the dichotomy says exactly when total Y0-weight forces it above mu."
+    },
+    {
+      "reference": "research records #4734 (dimension-sensitive incidence product, in flight) and #4651 (injective tuple intersection)",
+      "relationship": "Nearest charging/counting records: different pinned surfaces, neither characterizes the slot-surplus height."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: canonical certificate height in first-order hidden-derivative height counting.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib slot-surplus height",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (ToMathlib/BigOperators/LinearBudget.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6e34c17741299fb0226976b187af38eb8cc6bcf1."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the blacklisted list (injective tuple intersection, Johnson average-distance, dimension-sensitive incidence, tuple-list, nodal-divisor, partition-connected, bivariate-factor, geometric affine rank, regular-jet, GS HasOrderAt, capacity-parameters, certificate-bank, IsRigid, generator-variant, tiny-code, symbol-map, affine-line Johnson, RS full-rate MCA, agreement CS-deficit, curve-generator, finite-domain quotient) and from live-occupied surfaces found by full PR search including closed (line-agreement exceptional #4203, affine-zero dichotomy #3545, scaling substitution #4731, correlated midpoint #2515, reciprocal word, multiplicity code, nested evaluation tree): slotSurplusHeight and LinearBudget had zero PR hits and upstream proves only the strict surplus."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-slot-surplus-height-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-slot-surplus-height-exact-frontier.json; locally the B_test-wrapped assembly (import Init + ArkLib.ToMathlib.BigOperators.LinearBudget + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact frontier of the slot-surplus height: floor-binding dichotomy, attainment, least-height minimality, and exact slot rectangle at the canonical height."
+  },
+  "limitations": "The characterization is for the canonical height itself under rows < s.card; it does not by itself improve the first-order list bound, whose slot count also depends on the exponent support and row budget."
+}
