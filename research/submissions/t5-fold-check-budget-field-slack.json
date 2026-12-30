@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: affine fold round/level checks are slack-monotone in budget and field size, with a least passing budget",
+  "claim": "Over pinned ArkLib@08dd9464 RoundCheck (ReedSolomon.checkAffineFoldRound, ReedSolomon.checkAffineFoldLevel): a passing fold round still passes at any larger budget and at any larger field size q, and a passing level still passes under both increases jointly; consequently whenever some budget passes a given round witness (m,D,B), there is a least passing budget, the exact budget frontier of that witness; and the pinned soundness conclusion (IntegerAffineParams, the Johnson gap n*d<(A-1)^2, and q*integerAffineCount+2*J(n,d,A-1)*q^2 <= budget*q^2) is inherited at any larger budget with the inequality repriced. The budget occurs on both sides of the last test through the truncated subtraction budget-J(n,d+1,B)-2*J(n,d,A-1), so this slack is not definitional.",
+  "novelty": "New slack/frontier law, not a restatement: the pinned RoundCheck file proves soundness of a passing round (checkAffineFoldRound_sound) and destructures a passing level (checkAffineFoldLevel_round), and merged #4440 accumulates escapes over a level and #3894 proves completeness of the integer-parameter test, but nothing records monotonicity in budget or field size, the least passing budget, or soundness inheritance under repricing. Scout 2026-12-30 over merged+open+closed pq-theory PRs (plain phrases, >=8s apart): 'fold budget monotone' 0, 'budget monotonicity affine fold' 0, 'larger budget passing round' 0, 'least passing budget fold' 0, 'checkAffineFoldRound' only #4440 merged/#3898 closed (level soundness), 'checkAffineFoldLevel' only #4440/#3898/#4541 closed, 'checkIntegerAffineParams' only #3894 merged (completeness, a different statement).",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 RoundCheck.lean (pinned)",
+      "relationship": "Foundation: checkAffineFoldRound, checkAffineFoldLevel and checkAffineFoldRound_sound composed here; it proves soundness at one budget/field size only, with no slack, frontier or repricing law."
+    },
+    {
+      "reference": "pq-theory PR #4440 (merged, credited)",
+      "relationship": "Nearest neighbour: level soundness and escape-budget accumulation over a passing level at a fixed budget; does not address larger budgets/field sizes or least passing budget."
+    },
+    {
+      "reference": "pq-theory PR #3894 (merged, credited)",
+      "relationship": "Completeness iff for checkIntegerAffineParams alone; different test and statement, no budget/field-size slack."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/MCA: CWYZ26 affine fold round/level witness checks and deployment budget repricing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned ArkLib RoundCheck.lean end to end: the budget appears both as the cap in the Johnson-budget test and inside the truncated subtraction of the cleared-fraction count test, and q appears in the choose test and as a factor of the count test, yet the file's soundness theorem is stated at a single (q,budget). Scout 2026-12-30 over merged+open+closed PRs found no slack/frontier statement for these checks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-fold-check-budget-field-slack.json",
+    "reproduce": "Run pnp check research/submissions/t5-fold-check-budget-field-slack.json --lean; local hard-stub gate Lean 4.36 --trust=0 -DwarningAsError=true exit 0 with verbatim pinned RoundCheck definitions and soundness signature, axioms propext/Classical.choice/Quot.sound plus the pinned soundness theorem, triviality simp/decide/omega/rfl all fail, pp.all 3205B."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved budget and field-size slack monotonicity for the pinned affine fold round and level checks, existence of a least passing budget for any passing round witness, and inheritance of the pinned soundness conclusion at larger budgets; scouted merged+open+closed PRs on posting day and ran the full local Lean/triviality/canonical/bundler gate."
+  },
+  "limitations": "Slack is upward only: a larger budget or field size never breaks a passing witness, but no claim that the least passing budget is attained by the cleared-fraction test alone or has a closed form, and no escape-probability claim beyond the pinned soundness inequality repriced at the larger budget. Field-size monotonicity is about the Boolean check's q parameter, not about changing the actual field of a deployment."
+}
