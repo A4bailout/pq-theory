@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "T5.2: the even-domain hypothesis of the RS(2) agreement-three list bound is necessary, with the parity-free bound that survives",
+  "claim": "ParityNecessity.even_hypothesis_necessary shows the even-size hypothesis in the agreement-three list bound of merged PR 646 (Match.upper: over a finite field, a domain D with 2 | D.card and any word w, the affine maps agreeing with w on at least three sites of D number at most D.card*(D.card-2)/6) cannot be dropped. Over ZMod 7 with D = univ (card 7, odd), the word with values 0,0,0,1,1,3,2 at 0,...,6 has exactly six affine maps agreeing on three or more sites, and 6*6 = 36 > 35 = 7*(7-2), so the bound fails verbatim on an odd-size domain; the parity-free bound 36 <= 42 = 7*(7-1) still holds. ParityNecessity.parity_free_bound proves the surviving bound for every finite field, domain and word: (lines D w).card * 6 <= D.card * (D.card - 1), by the single-site count (lines through one site cover two further sites each, disjointly, inside the D.card - 1 other sites).",
+  "novelty": "PR 646 proves the bound under an even-size hypothesis and records only that even domain size is required, without settling necessity. This settles it: the parity hypothesis is necessary, witnessed explicitly at the smallest odd size where the local count can open a gap, and the exact parity-free replacement n(n-1) is proved unconditionally, separating the two bounds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/646",
+      "relationship": "The credited record whose even-size hypothesis this refutes; its bound and definitions are the statement being tested."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4732",
+      "relationship": "Same-topic submission closed 2026-12-30 as terminal invalid before merit review (no_self_defs_in_statement: a candidate-defined Fact (Nat.Prime 7) instance in the statement closure); merit was never judged. This is an independent formalization with no top-level instance and a pure-Mathlib root statement."
+    }
+  ],
+  "research_direction": "T5.2 beyond-Johnson list-size bounds for Reed-Solomon codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened credited pq-theory records for a hypothesis that could fail at a concrete parameter; the single-site pair count shows a gap can only open at odd domain size, and the seven-element domain was checked directly, then proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs2-agreement3-even-domain-parity-necessity.json",
+    "reproduce": "pnp check research/submissions/rs2-agreement3-even-domain-parity-necessity.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4cf663394040F05d714C5b1c32e0Ec38dE8A7066",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Independent formalization of the odd-domain counterexample and the parity-free bound, with AI assistance.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "The counterexample is at one explicit parameter (n = 7 over ZMod 7); which odd domain sizes admit a violation is not classified here, and even domains are untouched, where the PR 646 bound stands."
+}
