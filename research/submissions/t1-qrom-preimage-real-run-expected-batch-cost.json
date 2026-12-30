@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Multi-target QROM preimage bound from expected clipped square-root costs on batches actually reached",
+  "claim": "Let X be finite and Y a finite additive abelian group, both with decidable equality. Fix a target set T(x) in Y for each x in X, a local interpretation, a parallel quantum oracle program, an initial substate of trace M, and a function from output leaves to X. Sample H uniformly from X to Y once for the entire run. Write delta = (max_x |T(x)|)/|Y|, taking the empty maximum as zero. The probability mass of returning a leaf decoded as x with H(x) in T(x) is at most min(M, delta*M + E_H[C(H)]). Here C(H) is the total weight on the runtime for H starting from the product of the given substate and the runtime initial state. Each call of width k contributes min(1, 8*sqrt(k*delta)) times the trace of its incoming call state. The expectation is the uniform average over the same tables used to evaluate success. There is no conditioning on return and no assumed bound on the number or widths of calls.",
+  "novelty": "The cost uses the mass reaching a batch on the actual table, even when earlier answers affect stopping. It takes the square root and clips the price before averaging. A bound on reference traffic would not give this cost. For each fixed avoiding table the proof pairs its execution with the executions obtained by patching it with uniform labels. At each node let a be mean actual trace, b reference trace and d mean squared branch distance. The proof caps (sqrt(delta*b) + sqrt(d))^2 at a before passing to continuations. Local outcomes contract this quantity in sum. At a call, disagreement is estimated on the common reference state. If the cap is inactive, the reverse branch comparison gives sqrt(b) <= 2*sqrt(a). If active, the cap cannot grow. This converts the reference estimate into a charge against a without dividing by branch mass. Averaging the patched tables recovers both the event and the cost. For a numerical comparison, take M = 1 and delta = 1/4096. Suppose a table-independent choice runs 512 width-one calls with probability 1/256 and otherwise returns immediately, with no loss. The expected charge is 512/(256*8) = 1/4. The whole-program round profile instead sums roots to 512/16 = 32, so its bound clips at one. This compares the two formulas, not all possible analyses of that example.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/c3020777be89f49366f04330a9341d2d95884b51/research/artifacts/parallel-qrom-search-round-root-sum.json",
+      "relationship": "The parallel round-root theorem uses reference widths for hidden sets. Its relational preimage bound needs a profile dominating expected width at each round for every table. Here each reached batch has its own price on the sampled run."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/c3020777be89f49366f04330a9341d2d95884b51/research/artifacts/parallel-qrom-maxdepth-preimage-mtcr-wotsc-tight.json",
+      "relationship": "The first part bounds the same address-dependent preimage event using worst-case round and total point limits. Those limits are absent here. The new estimate need not be better for short fixed schedules."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/c3020777be89f49366f04330a9341d2d95884b51/research/artifacts/t1-vcvio-adaptive-hybrid-least-one-sided-charge.json",
+      "relationship": "The one-sided charge criterion controls squared distance for arbitrary joint inputs. For distinct unitary steps its defect equation has zero left side but nonzero right side. Here the quantity controlled is a capped event estimate averaged over labels, starting the two runs together."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelPreimage.lean",
+      "relationship": "The pinned fixed-target theorem uses a uniform table and an avoiding reference under two pathwise budgets. This proof retains the same-table test and allows a finite target set at each address."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelHybrid.lean",
+      "relationship": "Supplies the parallel Kraus representation and the incidence bound for the union of queried slots on a common input. The proof derives the factor-four disagreement bound on the projected state to avoid the operator norm dependency."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Hybrid.lean",
+      "relationship": "Supplies controlled steps, both branch simulations and square-root comparisons. The new induction uses both comparison directions and clips the potential inside the program tree."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/ToMathlib/MeasureTheory/Measure/UniformTable/Target.lean",
+      "relationship": "The uniform predicate patch identity and the single-address incidence formula supply the sampling law. The proof applies the identity separately to success and actual execution cost."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/Comparison.lean",
+      "relationship": "The trace comparison for complete Kraus families bounds a single batch after projecting onto tuples that meet the disagreement set. It does not by itself transfer the charge to actual incoming mass."
+    }
+  ],
+  "research_direction": "T1.2 (A2): preimage security in the quantum random oracle model with adaptive parallel batches and stopping.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The proof combines a trace cap at each program node with the reverse selector inequality in the pinned controlled hybrid. Comparison covered the cited pinned sources and related parallel search and one-sided charge results in the research tree. This was not an exhaustive literature search and does not establish priority outside those comparisons."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-preimage-real-run-expected-batch-cost.json",
+    "reproduce": "From the research checkout with the pinned pq-theory verifier, run pnp check research/submissions/t1-qrom-preimage-real-run-expected-batch-cost.json --lean to check result under Policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the capped comparison, formalized the program induction and table averaging in Lean, and checked the proof and comparisons with AI assistance."
+  },
+  "limitations": "The table is an ideal uniform function. The program, local interpretation, input, targets and decoder are fixed before sampling it. This is a returned-address event, not a compressed database event, a concrete hash guarantee or a signature proof. A full target row or infinite expected charge leaves only the trace cap. Zero input mass or all empty targets give zero success mass. Empty batches cost zero. The constant 8 is not claimed optimal."
+}
