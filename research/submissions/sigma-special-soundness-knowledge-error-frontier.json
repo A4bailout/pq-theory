@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sigma special soundness: exact 1/|Chal| knowledge-error frontier (formal)",
+  "claim": "One theorem, Contribution.root, over pinned VCVio SigmaProtocol. For every ProbComp sigma protocol, specially sound, and false statement x (no witness), the following are equivalent: every randomized cheating responder (randomized commitment before uniform challenge, randomized response) accepts with probability at most 1/|Chal|; and there is no commitment with two distinct accepting challenges whose extractor support is empty. Moreover 1/|Chal| is sharp: for every challenge there is an explicit specially sound protocol (commitment equals challenge, Unit statement/witness/response) and responder attaining acceptance exactly 1/|Chal|. An extractor-escape pair forces acceptance at least 2/|Chal|.",
+  "novelty": "Three-proof: (1) pinned VCVio SigmaProtocol.SpeciallySoundAt validates only witnesses in support (extract ...); it states no knowledge-error bound and is vacuous when extractor support is empty. Changed question: from fixed-commitment existence to ALL randomized cheating responders (commitment chosen before uniform challenge, response randomized given commitment and challenge) plus attainment. (2) Corpus firstness 2026-12-30, code search repo:MuncleUscles/pq-theory incomplete=false: SpeciallySound 0, SigmaProtocol 0, knowledgeError 0, cheating 0, extract_sound 0; issue dup recheck same hour incomplete=false: SpeciallySound+knowledge 0, sigma+knowledge+error 0, extract+support+empty 0, SpeciallySound+card 0. (3) Priced consequence in root: no extractor-escape pair caps every randomized false-statement responder at exactly 1/|Chal|; one escape pair gives a deterministic responder acceptance at least 2/|Chal|, so the cap fails; and 1/|Chal| is attained by an explicit specially sound protocol, so the constant cannot be lowered. Nearest rejected #4139/#4394/#4033 price no knowledge error and quantify no randomized responders.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SigmaProtocol.lean",
+      "relationship": "Pinned SigmaProtocol, SpeciallySound/SpeciallySoundAt and extract_sound_of_speciallySoundAt. No knowledge-error bound for randomized responders is stated there; the exact frontier and attainment are proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4139",
+      "relationship": "Nearest rejected sigma work (HVZK uniformity). It prices no knowledge error and does not characterize extractor-support emptiness."
+    }
+  ],
+  "research_direction": "Sigma protocols and special soundness: exact knowledge-error frontiers for randomized cheating responders.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Anchor priced before build from SpeciallySoundAt support-vacuous limitation. Corpus 2026-12-30 fresh incomplete=false: SpeciallySound 0, SigmaProtocol 0, knowledgeError 0, cheating 0, extract_sound 0. Proof: escape pair gives 2/|Chal| deterministic responder; no-escape makes accepting challenges subsingleton via extract_sound_of_speciallySoundAt, then uniform counting over randomized commitment/response; sharpness by commitment-equals-challenge protocol attaining 1/|Chal|. Lean 4.36.0 compile exit 0 unwrapped and Bundle-wrapped, measure exit 0, axioms propext, Classical.choice, Quot.sound only, canonical pp.all root 7466 bytes, source 8179 bytes, imports 1, triviality 0/2, no simp, no match.",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "VCVio SigmaProtocol.SpeciallySound is the pinned upstream declaration used in the root statement.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SigmaProtocol.lean",
+        "relationship": "Pinned sigma protocol definitions and special-soundness extractor whose knowledge-error frontier is proved here.",
+        "title": "VCVio sigma protocols at the pinned commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sigma-special-soundness-knowledge-error-frontier.json",
+    "reproduce": "Lean 4.36.0; compile bundle source with import VCVio.CryptoFoundations.SigmaProtocol, lean exits 0 unwrapped and Bundle-wrapped and #print axioms Contribution.root reports only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa221cca04c7073153e86300c93a138dff5c2c45a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "I anchored on the support-vacuous scope of pinned SigmaProtocol.SpeciallySoundAt, searched the pq-theory corpus (zero hits on SpeciallySound, SigmaProtocol, knowledgeError, cheating, extract_sound), and proved the exact knowledge-error frontier for all randomized cheating responders with sharpness attainment."
+  },
+  "limitations": "Single-round sigma protocol with uniform challenge and commitment chosen before the challenge, as in the pinned model. Multi-round, Fiat-Shamir transcript-bound, and non-uniform challenge regimes are not formalized. Sharpness protocol is the minimal commitment-equals-challenge example showing the constant 1/|Chal| cannot be lowered in general."
+}
