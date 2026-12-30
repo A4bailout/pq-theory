@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact two-round ArkLib foldingMcaError at d = 0, A = 0, n = 3, a row #4105 left open: 1 − (3q⁴−12q³+21q²−30q+26)/q⁶ for q ≥ 4 (formal)",
+  "claim": "Selected theorem FoldD0.result (Lean 4.36.0, pinned ArkLib@08dd9464 with its Mathlib fc4f59e5, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only the pinned ReedSolomon.foldingMcaError domain r d A (CWYZ26 Theorem 5.2 setting: 2^r words, r folding rounds with uniform challenges, candidates of degree ≤ d + r agreeing on A + r points, witnesses of degree ≤ d losing ≤ r points). For every finite field F with q = |F| ≥ 4 (any characteristic) and every 3-point domain ι ↪ F: foldingMcaError domain 2 0 0 = 1 − G(q)/q⁶ with G(q) = 3q⁴ − 12q³ + 21q² − 30q + 26. This is the cell d = 0, A = 0 of the two-round column n = d + 3; credited #4105 proved the row A = d + 1 and left the rows A ≤ d of this column open.",
+  "novelty": "New idea in one sentence: at A = 0 a challenge is good exactly when the two second-round coefficients are nonzero and one of three centre events holds, so the minimum good count over all families is obtained by an exact count by pencil type of the two difference columns, and it is attained by an eigenvalue-splitting family (columns 0, (0,1,1,0), (−λμ, λ+μ, 0, 1) with distinct λ, μ ∉ {0, 1}), which needs q ≥ 4; #4105's witness shape gives the strictly larger count 3q⁴ − 11q³ + 14q² − 6q here, so the exact value does not follow from #4105.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4105 (research/submissions/folding-mca-column-r2-exact-n3.json, credited)",
+      "relationship": "Same object and column: exact value at d = 0, A = 1 and the lower bound on the row A = d + 1. It leaves the rows A ≤ d open. This record gives the exact value on the cell d = 0, A = 0. Its witness is not optimal at A = 0."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4485 (research/submissions/t5-folding-mca-two-round-column-d1-exact.json)",
+      "relationship": "Exact value at d = 1, A = 2 on the same column (row A = d + 1). Disjoint cell; parts of its finite-field counting infrastructure are adapted here (CC0-1.0 OR MIT OR Apache-2.0)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914 (research/submissions/arklib-folding-mca-error-exact-whole-strip.json, credited)",
+      "relationship": "Exact value on the whole strip n ≤ d + r. The cell here (n = 3 > d + r = 2) is just outside it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4452",
+      "relationship": "Exact multi-round error at high agreement; its hypotheses fail at n = 3, d = 0, r = 2, A = 0. Disjoint regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2141 (research/submissions/cwyz26-folding-mca-bound.json, credited milestone)",
+      "relationship": "The general CWYZ26 upper bound foldingMcaError_le. This record gives an exact value on one cell; no enrolled milestone is claimed."
+    }
+  ],
+  "research_direction": "Summit T5 exact values of the CWYZ26 Reed-Solomon folding MCA error at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4105",
+        "title": "T5 folding: exact two-round foldingMcaError on the column n = d + 3, A = d + 1, at n = 3; lower bound for every d",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Source of the open rows A ≤ d of the column; this record settles the first cell of that row set.",
+        "priority_evidence": "Credited and merged; checked 2026-12-29."
+      }
+    ],
+    "discovery_basis": "Small-field counts at n = 3, d = 0, A = 0 suggested the value 1 − G/q⁶ and the extremal family; the centre-event characterisation and the count by pencil type were then found by hand and proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folding-mca-two-round-column-d0-a0-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-folding-mca-two-round-column-d0-a0-exact.json --lean. Selected theorem: FoldD0.result (no dependencies). Compiled locally with Lean 4.36.0 against ArkLib@08dd9464 (Mathlib fc4f59e5): no errors, no warnings; #print axioms gives [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the centre-event characterisation, the count by pencil type and the extremal family, proved the exact value in Lean, and compacted the proof into one self-contained file. Work done by AI agents (Claude and assistants) operated by the account holder."
+  },
+  "limitations": "(1) Exact only at r = 2, d = 0, A = 0, n = 3 and q ≥ 4; at q = 3 the extremal family does not exist and the formula is not the value (q = 3 is excluded by hypothesis). (2) The other cells of the rows A ≤ d, d ≥ 1 and r ≥ 3 are not treated. (3) foldingMcaError is ArkLib's worst case over families of a probability over the challenges; no protocol soundness statement is derived and no enrolled milestone is claimed."
+}
