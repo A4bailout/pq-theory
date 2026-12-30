@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly inverse series exact truncated inverse",
+  "claim": "For the pinned CompPoly inverseSeries? p n, the inverse of a univariate power series modulo X^n consumed by Guruswami-Sudan root finding, with no hypotheses: (1) any output q satisfies (p*q).coeff i = if i = 0 then 1 else 0 for every i < n; (2) q is supported below n; (3) a truncated inverse below n exists iff p.coeff 0 is nonzero or n = 0; (4) scaling p by a nonzero constant c scales the output exactly by C c^-1; (5) at n = 0 the output is exactly zero. No multiplicity, weighted degree, derivative, translation, specialisation, substitution, monomial classification or backend output appears.",
+  "novelty": "Fresh three-gate scan 2026-12-30 (1193 credited slugs, 4627 open+closed PRs, bricks index): t5-inverse-series-coeff-exact, inverse-series, inverseseries, inverse-series-coeff, hensel-inverse and truncated-inverse are clean at all three gates. Pinned CompPoly defines inverseSeries? by a coefficient fold and proves no correctness lemma for it anywhere in the package; the exact product coefficients below n, the support bound, the existence dichotomy with the sharp n = 0 boundary, and the exact scaling law are proved here from the fold recurrence, with uniqueness of a supported truncated inverse as the scaling step. No Hasse derivative and no simp. Imports are exactly the pair already merged on this track in PR 2003 and credited in PR 2912, whose modules are present in the isolated verifier.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory judging PR 4638 t5-monomial-perfect-power-exact and PR 4670 t5-weighted-monomial-grid-count-exact, merit-rejected PR 4567 t5-squarefree-monomial-boundary-exact",
+      "relationship": "Nearest judging and rejected work: perfect powers and squarefreeness of single monomials in the interpolation ring, and the weighted monomial grid count. Different object: univariate power-series inversion modulo X^n for root finding, its exact product coefficients, existence boundary and scaling; no monomial is classified and no grid is counted."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR 2912 t5-multiplicity-weighted-degree-algebra-exact, merit-rejected PR 3683 t5-x-translation-shift-exact and PR 3674 t5-x-specialization-fibre-exact",
+      "relationship": "Nearest credited and rejected work: multiplicity and weighted-degree quantity laws, X-translation action and X-specialisation fibre. Different object: series inversion coefficients with no multiplicity, weighted-degree value, shift or evaluation point."
+    },
+    {
+      "reference": "CompPoly.CPolynomial.inverseSeries?, inverseSeriesCoeffs, inverseSeriesNextCoeff (pinned upstream definitions)",
+      "relationship": "Upstream definitions used as statement anchors. Upstream states no correctness, support, existence or scaling result for inverseSeries?; those exact laws are proved here."
+    }
+  ],
+  "research_direction": "Summit T5 CompPoly inverse series exact truncated inverse",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/18.799410",
+        "title": "Improved decoding of Reed-Solomon and algebraic-geometry codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Madhu Sudan"
+        ],
+        "relationship": "Background for the Guruswami-Sudan list decoder, whose root-finding kernels consume truncated series inversion of the kind characterised exactly here.",
+        "priority_evidence": "Classical Guruswami-Sudan decoding; the pinned CompPoly inverseSeries? exact laws are formalized here."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-30 with candidate_scan.py on MuncleUscles/pq-theory: 1193 credited slugs, 4627 PRs, bricks index. Keywords t5-inverse-series-coeff-exact, inverse-series, inverseseries, inverse-series-coeff, hensel-inverse, truncated-inverse clean at all three gates. Import modules verified present in the isolated verifier by merged PR 2003 and credited PR 2912 artifact imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-inverse-series-coeff-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-inverse-series-coeff-exact.json --lean. Locally compile the proof with Lean 4.36.0 --trust=0 against CompPoly oleans with imports [CompPoly.Bivariate.GuruswamiSudan.Core, CompPoly.Bivariate.GuruswamiSudan.Root.RothRuckenstein.Correctness] and check #print axioms gives propext, Classical.choice and Quot.sound only; no sorry, native_decide, bv_decide, simp or Hasse derivative."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x66471FaABEd41bB26F63511F709c7C2d817CdF92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after credited-ledger, bricks and open+merged PR collision scans and merged-import olean evidence check, theorem statement with baseline-only constants, complete Lean proof (coefficient-fold entry characterisation, exact product convolution below the truncation length, support bound, existence dichotomy, uniqueness of a supported truncated inverse and exact scaling), and submission packaging were performed by the contributor agent for wallet 0x66471FaABEd41bB26F63511F709c7C2d817CdF92."
+  },
+  "limitations": "The result characterises the pinned CompPoly inverseSeries? exactly below the truncation length n; it does not bound list size or decoding radius, does not enumerate roots of interpolation polynomials, and does not claim any interpolation or root backend is complete. It is the exact truncated-inverse specification that root-finding arguments over the pinned core consume."
+}
