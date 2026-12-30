@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Fujisaki-Okamoto delta-correctness loss is tight - OW-CPA versus plaintext-checking advantage gap attains the least delta",
+  "claim": "Exact tightness of the delta-correctness loss term in the pinned Wave 2 Fujisaki-Okamoto module (VCVio@27feb655, module VCVio.CryptoFoundations.FujisakiOkamoto.Defs), the HHK17 transform underlying post-quantum KEM security proofs. The pinned module proves that for a delta-correct explicit-coins scheme the usual OW-CPA advantage and the plaintext-checking OW-CPA advantage of HHK17 Definition 2.1 differ by at most delta (absDiff_OW_CPA_Advantage_le). Selected theorem Contribution.t1_fo_delta_correctness_tightness_exact proves this loss cannot be improved in general: there is an explicit-coins scheme over Bool messages, unit keys, Bool coins and Bool ciphertexts (encrypt xor with the coins, decrypt the identity) and an OW-CPA adversary (guess the challenge ciphertext) such that the pair of the advantage gap ENNReal.absDiff (OW_CPA_Advantage) (OW_CPA_PcoAdvantage) and the least correctness parameter sInf {delta | deltaCorrect delta} equals (1/2, 1/2) exactly. Decryption of an honest ciphertext fails exactly when the coin is true, so deltaCorrect holds precisely for delta at least 1/2; the adversary recovers the message exactly when the coin is false (advantage 1/2), while the plaintext-checking experiment always accepts its guess (advantage 1). Hence the delta term in the FO OW-CPA to plaintext-checking hop is attained, not merely an upper bound.",
+  "novelty": "Searched fresh on 2026-12-30: GitHub search over pq-theory PR titles and bodies for FujisakiOkamoto, deltaCorrect, gammaSpread, OW_CPA_Advantage, OW_CPA_PcoAdvantage, OW_CPA_PcoExperiment, ExplicitCoins, absDiff_OW_CPA, the theorem name and the slug all return zero hits, and the local ledger slugs, bricks index and open/closed PR lists likewise have zero hits for every one of these symbols. The only Fujisaki mentions are the open parallel-QROM FO frontier #3886 and the closed implicit-rejection frontier #2662, neither of which mentions deltaCorrect or the OW-CPA advantages. New here is the exact tightness witness for the pinned delta loss: a scheme whose least delta is 1/2 together with an adversary whose advantage gap is exactly 1/2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/FujisakiOkamoto/Defs.lean",
+      "relationship": "Pinned deltaCorrect, gammaSpread, OW-CPA and plaintext-checking experiments and advantages, and the absDiff at most delta bound. No tightness witness or least-delta computation exists there; both are proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3886",
+      "relationship": "Open neighbour: parallel-QROM Fujisaki-Okamoto frontier. It does not mention deltaCorrect or the OW-CPA advantage gap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2662",
+      "relationship": "Closed neighbour: Fujisaki-Okamoto implicit-rejection frontier. It does not mention deltaCorrect or the OW-CPA advantage gap."
+    }
+  ],
+  "research_direction": "Summit T1 Fujisaki-Okamoto: the delta-correctness loss in the OW-CPA plaintext-checking hop is exactly tight",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/FujisakiOkamoto/Defs.lean",
+        "title": "VCVio Fujisaki-Okamoto definitions pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned deltaCorrect, OW-CPA and plaintext-checking advantages and the absDiff at most delta bound; the root theorem imports this module and shows the delta loss is attained.",
+        "priority_evidence": "Pinned commit 27feb655 in the pq-theory Policy v7 Wave 2 stack, read on 2026-12-30."
+      }
+    ],
+    "discovery_basis": "Fresh dedup on 2026-12-30: GitHub search over pq-theory PR titles and bodies (FujisakiOkamoto, deltaCorrect, gammaSpread, OW_CPA_Advantage, OW_CPA_PcoAdvantage, OW_CPA_PcoExperiment, ExplicitCoins, absDiff_OW_CPA, theorem name and slug all 0 hits; only Fujisaki mentions are open #3886 parallel-QROM FO and closed #2662 implicit-rejection, neither mentioning deltaCorrect), local ledger slugs, bricks index and open/closed PR lists (every symbol 0 hits in every file). The pinned module carried the delta upper bound but no witness attaining it and no least-delta computation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-fo-delta-correctness-tightness-exact.json",
+    "reproduce": "pnp check research/submissions/t1-fo-delta-correctness-tightness-exact.json --lean with the track-pinned tools (Policy v7 Wave 2, pq protocol 6e34c177). Selected theorem Contribution.t1_fo_delta_correctness_tightness_exact, imports [VCVio.CryptoFoundations.FujisakiOkamoto.Defs]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned Fujisaki-Okamoto module and its pinned import closure (VCVio@27feb655 over Mathlib fc4f59e5 oleans, only meta lint imports stripped locally); axioms propext, Classical.choice and Quot.sound only; assembled form (imports + namespace + source, source import lines 0) also exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after fresh three-gate dedup, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: exact tightness of the delta-correctness loss at delta = 1/2 for the pinned OW-CPA versus plaintext-checking advantage gap, witnessed by one explicit Bool scheme and adversary. No bound for a concrete KEM instantiation, no gamma-spread statement, and no asymptotic security claim is made; the witness shows the general delta term cannot be lowered without extra hypotheses."
+}
