@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: first exact three-round ArkLib foldingMcaError: 1 − (1 − 1/q)⁶ on the whole diagonal n = d + 5, A = d + 2, every d, field and domain (formal)",
+  "claim": "Selected theorem FoldR3.result (Lean 4.36.0, pinned ArkLib@08dd9464 with its Mathlib fc4f59e5, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only the pinned ReedSolomon.foldingMcaError domain r d A. For every d ≥ 0, every finite field F with q = |F| and every (d + 5)-point domain ι ↪ F (no other hypothesis, every characteristic): foldingMcaError domain 3 d (d + 2) = 1 − (q − 1)⁶/q⁶. These are the first exact values of the three-round (r = 3) folding MCA error outside the strip n ≤ d + r of credited #3914.",
+  "novelty": "New idea in one sentence: for three rounds the two-round case split on the middle layers breaks down, and is replaced by one multilinear degree lemma on the challenge slice that handles both middle layers at once; a candidate on all d + 5 points exists exactly when the (d + 4)-th divided difference of the folded word vanishes, which gives at least q³(q − 1)⁶ good challenges for every family and every d, attained by the family x_i^(d+1)·J.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4687 and https://github.com/MuncleUscles/pq-theory/pull/4674",
+      "relationship": "Our pending two-round (r = 2) results on the diagonal n = d + 4, A = d + 2, value 1 − (1 − 1/q)⁴. This record treats r = 3 with a different middle-layer argument; not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914 (research/submissions/arklib-folding-mca-error-exact-whole-strip.json, credited)",
+      "relationship": "Exact value 1 − (1 − 1/q)^r on the whole strip n ≤ d + r. The cell here (n = 4 = d + r + 2) is outside it; its value has exponent 4, not r = 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4105 (research/submissions/folding-mca-column-r2-exact-n3.json, credited)",
+      "relationship": "Exact two-round value on the column n = d + 3 at n = 3. Different column and different method."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4666",
+      "relationship": "Our pending exact value at d = 0, n = 3, A = 0. Disjoint cell, different mechanism; not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4452",
+      "relationship": "Exact multi-round error at high agreement; its condition 2n + d + r + 2 ≤ 3A fails here (12 > 6). Disjoint regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2141 (research/submissions/cwyz26-folding-mca-bound.json, credited milestone)",
+      "relationship": "The general CWYZ26 upper bound foldingMcaError_le. No enrolled milestone is claimed."
+    }
+  ],
+  "research_direction": "Summit T5 exact values of the CWYZ26 Reed-Solomon folding MCA error at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914",
+        "title": "Summit T5: ArkLib foldingMcaError is exactly 1-(1-1/q)^r (or 0 below threshold) on the whole strip n <= d + r",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Exact strip; this record treats a cell two steps outside it.",
+        "priority_evidence": "Credited and merged; checked 2026-12-29."
+      }
+    ],
+    "discovery_basis": "Small-field counts at r = 3 suggested the value q³(q − 1)⁶ of q⁹ independent of d; the unified multilinear degree lemma and the extremal family were then found by hand and proved in Lean for every d."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folding-mca-three-round-diagonal-n-d5-a-d2-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-folding-mca-three-round-diagonal-n-d5-a-d2-exact.json --lean. Selected theorem: FoldR3.result (no dependencies). Compiled locally with Lean 4.36.0 against ArkLib@08dd9464 (Mathlib fc4f59e5): no errors; #print axioms gives [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the unified multilinear degree lemma for three rounds and the extremal family, and proved the exact value for every d in Lean in one self-contained file. Work done by AI agents (Claude and assistants) operated by the account holder."
+  },
+  "limitations": "(1) Only r = 3 and the diagonal n = d + 5, A = d + 2; other cells and r ≥ 4 are not treated. (2) foldingMcaError is ArkLib's worst case over families of a probability over the challenges; no protocol soundness statement is derived and no enrolled milestone is claimed."
+}
