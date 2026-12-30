@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: AHIV22 Lemma 4.3 holds for every Reed-Solomon code under 2e < d instead of e < d/3, new on the full field n = |F|; it fails at d = 2e",
+  "claim": "Theorem RSLemma43UD.result (Lean 4.36.0, pinned ArkLib@08dd9464, no declared dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations: ReedSolomon.code, WordStack, Matrix.rowSpan, Code.dist (‖·‖₀), Code.distFromCode (Δ₀), interleaving ⋈| and L^⋈κ. Target: ArkLib's AHIV22 Lemma 4.3, dist_interleaved_code_to_code_lb (AHIV22Support.lean:226), which assumes hF: |F| > e and he: e < ‖L‖₀/3. (1) For every finite field F, finite index type ι, domain α : ι ↪ F, degree bound deg, row type κ, stack U and radius e: if 2e < ‖RS‖₀ and e < Δ₀(⋈|U, RS^⋈κ), then some word of rowSpan U is more than e from RS. So he can be relaxed to unique decoding for every Reed-Solomon code, and hF follows. For n < |F| this already follows from credited #388 part 2; the new case is n = |F|. (2) The range is exact: the same statement with 2e ≤ ‖RS‖₀ is false; by (1) every counterexample has d = 2e. Witness: F = ZMod 5, the full field as domain, deg = 2 (d = 4), e = 2, rows (1,0,0,0,0) and (0,1,1,0,0): the interleaved distance exceeds 2 but every row-span word is within 2 (kernel decide). Proof. Lemma pencil_rs (projective line bound): if k ≥ 1, k + 2e ≤ n and every a·u + b·v is e-close, then u, v have a joint fit off at most e positions. Over K = RatFunc F with θ = X, the words u₀ = v, u₁ = u − θv satisfy u₀ + z u₁ = (u + b v)/(b + θ) at z = 1/(b + θ), and u₀ at z = 0, so the q + 1 points of the projective line give q + 1 > n distinct close affine seeds over K. #358's theorem over K gives a joint fit, which descends to F by Lagrange interpolation. Then ArkLib's proof of Lemma 4.3 goes through with one step replaced: nearest-codeword decoding is linear on the row span because any two row-span words have a joint fit (pencil_rs plus uniqueness under 2e < d), where ArkLib used 3e < d. ArkLib's private common-support lemma finishes as before (copied, credited). The cases e = 0, deg = 0, deg > n and n = 0 are handled (deg_bounds). Also proved in the bundle, not in the root: prob_ud, the consumer prob_of_bad_pts with he replaced by 2e < d and bound n/|F| (line bound from #358 over F), and pencil_rs itself. The source of credited #358 (Mojtabaa09, record pr-358-08c96a3dae9e-ffbad0c6ea98, CC0) is copied verbatim into the bundle (source lines 10-1292, byte-identical, its own header crediting #26 and #17 kept), nothing renamed, with no declared dependency. Reason: compiled under the pinned ArkLib imports this statement needs, #358's proof of its trusted declaration SharpUD.lagrange_orthogonality_mul_X_pow (a simp [mul_assoc] step) elaborates to a different term, and the official verifier rejects the closure (\"Candidate changed trusted declaration\"; checked with three import sets, down to ArkLib.Data.CodingTheory.ReedSolomon alone). Its main theorem SharpUD.rs_unique_decoding_sharp_curve_ca is used unchanged and its credit belongs to #358; nothing of #358 is re-proved or claimed here.",
+  "novelty": "Answers the question left open in our credited #3827 (\"For Reed-Solomon codes, the setting of prob_of_bad_pts, the question whether e < d/3 can be relaxed inside unique decoding stays open\") and the Reed-Solomon case of h = 1 in credited #3911 (\"For h = 1 with 2e < d ≤ 3e [...] the true condition is not determined\"; \"single words decide under 3e < d (Lemma 4.3). No Reed–Solomon statement is in Lean\"): yes, on pinned ArkLib's own lemma, for every RS code, with no field-size hypothesis beyond n ≤ |F|, and the range is exact (fails at d = 2e). The new case is the full-field domain n = |F|. For n < |F| the conclusion already follows from credited #388 part 2 (more than n|F|^r close points of an affine family force a joint fit), applied to the row span; and the probabilistic results BCIKS20 (unique decoding, error n/|F|) and Diamond-Gruen 2024 (interleaved proximity gaps to the unique-decoding radius) have error ≥ 1 at n = |F|, so they say nothing there. At n = |F| an affine chart over F holds only q close seeds, and #358 needs more than n. Moving the chart to the non-rational point θ of F(θ) is a standard change of coordinates on the projective line; what is new is applying it to #358 to get the projective line bound and with it Lemma 4.3 at n = q. Not new: #358's theorem (used unchanged, source copied for a verifier reason, see claim), ArkLib's proof skeleton and common-support lemma (with pencil_rs, #3911's h = 2 case would give the κ-row step too), and the consumer prob_ud (it is #388 part 2's contrapositive; #388's own family shows that d/|F| fails under 2e < d, e.g. 17/25 > 3/5 at q = 5). Pinned prob_of_bad_pts is correct under its e < d/3.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/358 (credited, Mojtabaa09): sharp unique-decoding correlated agreement - more than l·n close seeds force a joint fit",
+      "relationship": "The core. Its theorem SharpUD.rs_unique_decoding_sharp_curve_ca is applied unchanged over RatFunc F (for pencil_rs) and over F (for prob_ud). Its source is copied verbatim (CC0; source lines 10-1292, byte-identical, with #358's own header), not declared as a dependency, because under ArkLib imports its trusted declaration lagrange_orthogonality_mul_X_pow re-elaborates differently and the verifier rejects the closure. Nothing of #358 is re-proved or claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/388 (credited, Mojtabaa09): exact unique-decoding correlated agreement - l*n for curves, n*|F|^(r-1) for affine spaces",
+      "relationship": "Part 2 (affine spaces) already gives the conclusion of this record for n < |F|; this record's new case is n = |F|. The consumer bound n/|F| (prob_ud) is the contrapositive of part 2, and part 3's family shows that d/|F| fails under 2e < d (17/25 > 3/5 at q = 5)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3827 (credited, ours): AHIV22 Lemma 4.3 needs e < d/3 inside unique decoding for general codes",
+      "relationship": "Shows he cannot be relaxed for general linear codes (a ternary repetition code). Its limitation names the Reed-Solomon question that this record answers: yes, for every RS code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3911 (credited, brilliantnodes): below half the distance h ≥ 2 row-span words decide joint proximity, any module code",
+      "relationship": "Leaves h = 1 (single words) open for 2e < d ≤ 3e and states that no Reed-Solomon statement is in Lean. This record settles h = 1 for every RS code in 2e < d. Not used in the proof: with pencil_rs its h = 2 case would also give the κ-row step; the bundle uses ArkLib's argument instead."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/AHIV22Support.lean (dist_interleaved_code_to_code_lb, line 226; exists_common_support_of_wt_le, line 80) and AHIV22.lean (prob_of_bad_pts, line 344)",
+      "relationship": "The pinned lemma relaxed here, its proof skeleton (reused, with the 3e < d additivity step replaced), its private common-support lemma (copied with credit), and its consumer prob_of_bad_pts, which is correct under e < d/3."
+    },
+    {
+      "reference": "E. Ben-Sasson, D. Carmon, Y. Ishai, S. Kopparty, S. Saraf, Proximity Gaps for Reed-Solomon Codes, FOCS 2020 / JACM 2023 (BCIKS20), unique-decoding regime",
+      "relationship": "Probabilistic unique-decoding proximity gap with error n/|F|: for n < |F| it gives the row-span conclusion; at n = |F| the error is 1. The deterministic full-field case is what is new here."
+    },
+    {
+      "reference": "B. E. Diamond, A. Gruen, Proximity Gaps in Interleaved Codes, IACR CiC 1(4), 2024 (ePrint 2024/1351)",
+      "relationship": "Interleaved proximity gaps up to the unique-decoding radius, probabilistic; for Reed-Solomon codes it inherits the line error n/|F|, which is 1 on the full field, so it does not give the deterministic statement proved here."
+    },
+    {
+      "reference": "S. Ames, C. Hazay, Y. Ishai, M. Venkitasubramaniam, Ligero, CCS 2017; Des. Codes Cryptogr. 2023 (ePrint 2022/1608), Lemma 4.3",
+      "relationship": "Source of Lemma 4.3, stated with e < d/3. This record relaxes it to 2e < d for Reed-Solomon codes and shows the range is exact."
+    }
+  ],
+  "research_direction": "Summit T5 proximity gaps: deterministic row-span proximity (AHIV22 Lemma 4.3) for Reed-Solomon codes in the unique-decoding range",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/AHIV22Support.lean",
+        "title": "AHIV22 support material: row-span bound (Lemma 4.3)",
+        "authors": [
+          "Katerina Hristova",
+          "František Silváši",
+          "Chung Thai Nguyen",
+          "Elias Judin"
+        ],
+        "relationship": "Pinned lemma relaxed from e < d/3 to 2e < d for Reed-Solomon codes; proof skeleton and common-support lemma reused with credit.",
+        "priority_evidence": "ArkLib commit 08dd9464 pinned by the pq-theory policy; file identical inside the pinned v7 image."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/358",
+        "title": "T5: sharp unique-decoding correlated agreement - more than l·n close seeds force a joint fit",
+        "authors": [
+          "Mojtabaa09"
+        ],
+        "relationship": "Main theorem applied unchanged over RatFunc F and over F; source copied verbatim (CC0) for the verifier reason stated in the claim.",
+        "priority_evidence": "Credited pq-theory record pr-358-08c96a3dae9e-ffbad0c6ea98 on the research branch."
+      }
+    ],
+    "discovery_basis": "Paper proof by a maths agent from the open question in #3827/#3911, then an independent review. Exhaustive syndrome-space checks (own code, two independent implementations): every pencil with all q + 1 projective points e-close has a joint fit on the full field for q ≤ 19 at e ≤ 3 and q ≤ 11 at e = 4; no 3-dimensional all-close span at e = 2; the d = 2e control fails as expected."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ahiv22-rs-full-unique-decoding.json",
+    "reproduce": "Run pnp check research/submissions/ahiv22-rs-full-unique-decoding.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2, ArkLib@08dd9464). Selected theorem RSLemma43UD.result; axioms propext, Classical.choice, Quot.sound. The bundle also proves pencil_rs and prob_ud."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Proved line_joint_fit, descend, close_poly, deg_bounds, pencil_rs, lemma43_ud, prob_ud, mem_code_two, the F5 sharpness witness and RSLemma43UD.result against pinned ArkLib. Copied verbatim, not authored here: credited #358's source (Mojtabaa09, CC0, with its header crediting #26 and #17; copied only because its trusted declaration lagrange_orthogonality_mul_X_pow does not re-elaborate under ArkLib imports; nothing of it is re-proved or claimed), ArkLib's exists_common_support_of_wt_le and vecSupport helpers (Apache-2.0, private upstream), and mem_rowSpan_two from our credited #3827. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "For n < |F| the main statement is a consequence of credited #388 part 2; the new case is n = |F|. The mathematical core is #358 applied over F(θ) after a standard change of chart, and the κ-row step is ArkLib's own proof. Exactness is shown by one witness at d = 2e (q = 5, k = 2, e = 2), not for every Reed-Solomon code with d ≤ 2e. The consumer prob_ud (bound n/|F|) is proved but not part of the selected statement and is not new (#388 part 2); at n = |F| it is empty, and there the deterministic Lemma 4.3 is the whole content. Nothing is claimed for general linear codes in 2e < d ≤ 3e, where #3827 shows the lemma fails. No list-size or mcaError bound beyond these statements. #358's source is inside the bundle by copy, not by dependency, so its credit is by citation only; in substance #358 is this record's dependency. Types are in universe 0 (ArkLib allows κ : Type*)."
+}
