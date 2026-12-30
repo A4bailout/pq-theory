@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: tight overlay-collapse security bundle closes #3738 exponent-two gap: frontier, attaining overlay and obstructions for every table",
+  "claim": "Closes the open case in credited #3738's limitations on Summit rung T1: #3738 settles uniform overlay collapse only under exists y, y+y != 0 and states the exponent-2 regime is excluded. One Lean theorem, Contribution.overlay_collapse_exponent_two_bundle (0 self-definitions in the root; pinned VCVio Quantum.AdditiveOracle.overlayCall and additiveOracleRuntime), proves five faces for arbitrary finite additive Y, address map and two overlays: (1) the hypothesis-free frontier: a single overlay agrees with the two sequential calls against every table H iff a missing side forces missing-or-some-0 and a both-missing address forces exponent two; (2) attainment with explicit collapsed overlay (some 0 both-missing, none mixed through some 0, sum both-present) under the mixed condition and exponent two; (3) exponent two iff negation is identity and subtraction equals addition; (4) everywhere-missing overlays satisfy the mixed condition with constant some 0 attaining overlay (binary/XOR codomains included); (5) a mixed missing/some v with v != 0 address violates the mixed condition, hence never collapses. Downstream QROM overlay composition/query-budget accounting over binary codomains gets the criterion #3738 excluded, with the attaining overlay named.",
+  "novelty": "Credited #3738 limitations verbatim: the hypothesis exists y, y+y != 0 is essential and in exponent-2 response groups the missing/missing pair also collapses, so its boundary is exact only under that hypothesis. This closes that declared open case and bundles the frontier with the explicit attaining overlay, the exponent-two algebraic characterization, the everywhere-missing constant attaining overlay, and the mixed-missing obstruction, for every table. Companion answer: hypothesis deleted, conclusion changed by the exponent-two clause, attainment object exhibited pointwise, downstream binary-codomain composition covered. Collision double-check 2026-12-29: local pq corpus overlay/overlayCall search returns only #3738 credited frontier plus closed #2734 fixed-table and #3389 visibility/parallel bounds, different statements; prior gh searches overlayCall collapse/exponent/missing/binary returned 0 open/closed/merged except #3738.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3738",
+      "relationship": "Closest credited precedent: uniform overlay-collapse exact frontier under exists y, y+y != 0, missing side forces some 0; limitations state exponent-2 groups are excluded and the boundary is exact only under that hypothesis. This removes the hypothesis and adds the exponent-two dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2734",
+      "relationship": "Closed unmerged fixed-table effective-table group frontier for sequential overlays; fixed H addition law, not the uniform-over-all-H single-overlay collapse criterion and no exponent-two boundary."
+    }
+  ],
+  "research_direction": "Summit T1 QROM overlay composition: tight uniform collapse frontier with attaining overlay and obstructions for every response group, including binary codomains",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3738",
+        "title": "Summit T1: uniform overlay-collapse exact frontier for pinned VCVio overlayCall",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Limitations-stated open case: exponent-two regime excluded under exists y, y+y != 0; this closes that case with frontier, attaining overlay and obstructions.",
+        "priority_evidence": "Credited #3738 limitations read verbatim 2026-12-29; exponent-two exclusion is the declared open case closed here."
+      }
+    ],
+    "discovery_basis": "Limitations-first mining of credited #3738: its exponent-2 exclusion is a named true gap; constant-table probes show both-missing collapse is equivalent to exponent two, giving the hypothesis-free frontier."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-overlay-collapse-exponent-two-bundle.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-overlay-collapse-exponent-two-bundle.json"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Exactly two sequential overlay calls on a shared address map, uniform over every fixed table H, as instrument equality; parallel overlay calls, adaptive address maps and k-fold iteration are not treated. No query-complexity bound beyond the collapsed single overlay call itself is proved. The attaining overlay is exhibited pointwise; mixed missing/some v with v != 0 is an obstruction in every group, and both-missing collapse is possible exactly in exponent two."
+}
