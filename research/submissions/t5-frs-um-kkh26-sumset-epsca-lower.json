@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: KKH26 sum-set correlated-agreement lower bounds for folded Reed-Solomon and univariate multiplicity codes",
+  "claim": "Let F be a finite field, let iota be a finite index type with an embedding domain : iota -> F of size n = d * h, let H be a finite subset of F whose fibers under x |-> x^d each have size d, and let S_fam be a family of k_hat-element subsets of H. For any folding parameter s and exclusive degree bound k > 0 satisfying max(0, s * k_hat - 2) * d < k <= (s * k_hat - 1) * d (using saturating natural-number subtraction Nat.sub, forcing s * k_hat >= 2 and k > 0), at equal affine-line radii delta = (1 - k_hat / h).toNNReal (which equals 1 - rho - 1 / (s * h) at k = (s * k_hat - 1) * d whenever k_hat <= h, as holds whenever S_fam is nonempty), the verified theorem proves four statements over alphabet Fin s -> F. (1) For ReedSolomon.Folded.frsCode domain k s omega, whenever Admissible (univ.map domain) s omega holds, omega != 0, and sum_{j : Fin s} omega^(j * d) != 0, we have |sumSet S_fam| / |F| <= ProximityGap.epsCa (frsCode domain k s omega) delta delta. (2) For ReedSolomon.Multiplicity.umCode domain k s, whenever s < ringChar F, we have |sumSet S_fam| / |F| <= ProximityGap.epsCa (umCode domain k s) delta delta. (3) Over a prime field ZMod q with a smooth domain of size n = 2^a * 2^b, b >= 1, k_hat <= 2^(b - 1), (2^b)^(2^(b - 1)) < q, orderOf omega = q - 1, s * n < q, and k > 0 with max(0, s * k_hat - 2) * 2^a < k <= (s * k_hat - 1) * 2^a, we have (2^k_hat * choose(2^(b - 1), k_hat)) / q <= ProximityGap.epsCa (frsCode domain k s omega) delta delta at delta = (1 - k_hat / 2^b).toNNReal. (4) Under the same smooth prime-field hypotheses with s < q in place of omega and s * n < q, the same lower bound (2^k_hat * choose(2^(b - 1), k_hat)) / q <= ProximityGap.epsCa (umCode domain k s) delta delta holds for umCode.",
+  "novelty": "ArkLib's CodingTheory.AdditiveSetListDecoding.sumSet_card_div_le_epsCa and prior merged KKH26 pq-theory submissions treat only plain Reed-Solomon codes (s = 1). Here we lift the direct KKH26 sum-set lower bound to both folded Reed-Solomon (frsCode) and univariate multiplicity (umCode) codes at arbitrary folding parameter s >= 1, reaching radius 1 - rho - 1 / (s * h) (gap 1 / (s * h) below capacity 1 - rho). A single block-encoder reduction unifies both families via the degree-(s * k_hat * d) product prod_{a in S, j < s} (X^d - a * v_j) with v_j = omega^(j * d) for frsCode and v_j = 1 for umCode, cancelling the top two terms of X^(s * k_hat * d) - gamma * (sum v_j) * X^((s * k_hat - 1) * d). For umCode we adapt the degree-free factorial-scaled Hasse-derivative root-multiplicity argument (previously formalized under s <= ringChar F or char 0 in prior pq-theory multiplicity work) to s < ringChar F, avoiding the stronger k <= ringChar F requirement used in ArkLib's Multiplicity.lean even when the witness degree exceeds the characteristic. On smooth prime-field domains we transport CodingTheory.AdditiveSetListDecoding.two_pow_mul_choose_le_card_sumSet across arbitrary cosets and automatically discharge both Admissible and nonvanishing of the geometric shift sum from orderOf omega = q - 1 and s * n < q.",
+  "limitations": "These results establish lower bounds on affine-line correlated agreement error epsCa rather than exact values or upper bounds. The general folded Reed-Solomon bound requires Admissible, nonzero omega, and a nonvanishing shift sum sum_{j < s} omega^(j * d) != 0. The general univariate multiplicity bound requires s < ringChar F both because ArkLib defines umCode using ordinary iterated derivatives rather than Hasse derivatives and to keep the constant shift sum (s : F) nonzero. The explicit smooth prime-field bounds inherit the exponential field-size condition (2^b)^(2^(b - 1)) < q from ArkLib's two_pow_mul_choose_le_card_sumSet, and the smooth folded Reed-Solomon bound additionally requires orderOf omega = q - 1 and s * n < q. No asymptotic prime-supply theorem or general Reed-Solomon proximity-gap conjecture is proved.",
+  "research_direction": "Summit T5: KKH26 near-capacity correlated agreement lower bounds for folded Reed-Solomon and univariate multiplicity codes",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/KKH26.lean",
+      "relationship": "Proves CodingTheory.AdditiveSetListDecoding.sumSet_card_div_le_epsCa only for plain Reed-Solomon codes (s = 1), provides the code-independent coset-projection lemma Smooth.exists_pow_projection_structure, and imports two_pow_mul_choose_le_card_sumSet from KKH26SumSet.lean. We generalize the sum-set CA lower bound to frsCode and umCode for arbitrary s >= 1."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Multiplicity.lean",
+      "relationship": "Defines umCode and umEvalOnPoints and proves root-multiplicity divisibility under k <= ringChar F. We prove near-capacity epsCa lower bounds for umCode under s < ringChar F, even when k > ringChar F."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Frs.lean#L186-L210",
+      "relationship": "Establishes the capacity-regime affine-line mcaError upper bound frs_mcaError_le for folded Reed-Solomon codes (Folded.frsCode) at radius 1 - rho - 2 / t under s > 4 * t^2. Our theorem proves lower bounds on the distinct affine-line correlated agreement error epsCa for frsCode in a complementary non-asymptotic parameter regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2c27758111b8f3223d33b6a72081a8180426ce33/research/submissions/lxyyz26-um-curve-mca.json",
+      "relationship": "Proves the capacity-regime curve mcaError upper bound um_curve_mcaError_le for univariate multiplicity codes (umCode) at radius 1 - rho - 2 / t under s > 4 * ell * t^2 and good characteristic. Our theorem proves lower bounds on the distinct affine-line correlated agreement error epsCa for umCode in a different parameter regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/da651621652f80cc38a167eae1896f2ccc41b242/research/artifacts/multiplicity-deep-hole-characteristic-dichotomy-census.json",
+      "relationship": "Proves degree-free ordinary-derivative root-multiplicity divisibility pow_dvd_of_jets_eq_zero_good under ringChar F = 0 or s <= ringChar F via factorial_smul_hasseDeriv for covering-radius censuses. We apply that degree-free jet-divisibility technique under s < ringChar F inside our umCode epsCa lower bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/963be7120bf08fb941474a944beb14e10ee1ed9f/research/submissions/um-small-char-mca-list-collapse.json",
+      "relationship": "Proves subset-sum lower bounds on mcaError for umCode in the complementary small-characteristic regime where prime p divides k and p <= s. Our theorem treats affine-line epsCa lower bounds in the large-characteristic regime s < ringChar F over general regular fibers and smooth prime-field cosets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1ce010d9e4566012998640d1574b1c6be7fb3f01/research/submissions/t5-kkh26-direct-sumset-antipodal-char2-epsca.json",
+      "relationship": "Extends the plain Reed-Solomon (s = 1) KKH26 sum-set bound on smooth and characteristic-2 domains. It does not treat folded Reed-Solomon or univariate multiplicity codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6275a94aeff672a9ef8e1af488e45d277803da5a/research/submissions/t5-bchks25-sharp-ca-list-frs-um-general.json",
+      "relationship": "Studies conditional upper bounds from epsCa to list size Code.Lambda for RS, Folded.frsCode, and umCode via BCHKS25 methods, rather than unconditional KKH26 sum-set epsCa lower bounds."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Unified the KKH26 sum-set correlated-agreement lower bound across folded Reed-Solomon and univariate multiplicity codes via a shared block-encoder template using shifted vanishing products prod_{a in S, j < s} (X^d - a * v_j), a degree-free iterated-derivative divisibility lemma under s < ringChar F, and coset-transported prime-field subset-sum counts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frs-um-kkh26-sumset-epsca-lower.json",
+    "reproduce": "Run pnp check research/submissions/t5-frs-um-kkh26-sumset-epsca-lower.json --lean using the pinned pq-theory v7 Docker image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the unified block-encoder KKH26 sum-set lower bound for folded Reed-Solomon and univariate multiplicity codes, the degree-free derivative divisibility argument, and the smooth prime-field instantiations, and formalized the complete Lean 4.36.0 proof with AI assistance."
+  }
+}
