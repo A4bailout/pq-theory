@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact list size of ArkLib folded Reed-Solomon codes at k = s(n-1)-1, radius 1/n, for every folding multiplier (formal)",
+  "claim": "Selected theorem FrsLambdaExact.result (Lean 4.36.0, pinned ArkLib; no dependencies; axioms propext, Classical.choice, Quot.sound). For any finite field F, n = |ι| >= 2 blocks given by an embedding domain : ι ↪ F, folding width s >= 1 and nonzero ω with ReedSolomon.Folded.Admissible (image of domain) s ω, let C = ReedSolomon.Folded.frsCode domain (s(n-1)-1) s ω. Then Code.Lambda C (1/n), the largest number of codewords within relative block distance 1/n of one received word, is exactly min(n, s) when ω^s != 1, and exactly n when s >= 2 and ω^s = 1.",
+  "novelty": "New idea: at k = s(n-1)-1 a word within one block of a codeword is determined by the error block and an (s-1)-dimensional moment condition; the moments are the coefficients a_r = (-1)^r e_r(1, ω, ..., ω^(s-1)), which satisfy a_(r+1)(ω^(r+1) - 1) = a_r(ω^r - ω^s). This recurrence decides when the moment system has a solution for each set of erroneous blocks, giving the upper bound (min(n,s), or n when ω^s = 1) and an explicit received word attaining it. The credited #4527 gives exact list sizes at agreement a for ω of finite order s+t (t > 0); at n = a+1 and t = 1 it gives min(n,s), which is the case ω^(s+1) = 1 of this result. Here no periodicity of ω is assumed, and the case ω^s = 1 (value n, not min(n,s)) is new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4527",
+      "relationship": "Credited (another wallet): Code.Lambda for frsCode at agreement a under ω^(s+t) = 1, t > 0. Our case ω^(s+1) = 1 is its n = a+1, t = 1 special case; its hypotheses exclude ω^s = 1 and non-periodic ω."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1852",
+      "relationship": "Folded RS list sizes beyond unique decoding via pair-sum fibres; different regime, does not give this value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3163",
+      "relationship": "List-size upper bounds at other radii; not exact here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4755",
+      "relationship": "Ours, pending: MCA error of univariate multiplicity codes, different code and quantity; not a dependency."
+    }
+  ],
+  "research_direction": "Summit T5 exact list sizes of ArkLib folded Reed-Solomon codes",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Small-field exhaustive list counts at k = s(n-1)-1 showed the values min(n,s) and n; the moment recurrence and the attaining received word were then found by hand and proved in Lean.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frs-code-list-size-radius-one-over-n-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-frs-code-list-size-radius-one-over-n-exact.json --lean. Selected theorem: FrsLambdaExact.result (no dependencies). Checked axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Moment recurrence, upper bound and attaining word found and proved in Lean by AI agents (Claude Code and teammate agents) operated by the account holder; one self-contained file."
+  },
+  "limitations": "(1) One dimension only, k = s(n-1)-1 (the largest dimension for which radius 1/n is beyond unique decoding), and one radius, 1/n. (2) Requires ArkLib's Admissible hypothesis and ω != 0. (3) Worst-case list size only; no decoding algorithm, correlated agreement or proximity-gap statement, and no enrolled milestone is claimed."
+}
