@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Reed-Solomon correlated agreement at the Johnson radius in every characteristic: distance 1 - 1/p^4, error n^(2(1-eps)) at radius 1 - 1/p^2",
+  "claim": "The pinned library proves BCHKS25 Corollary 1.7 only in characteristic two: over every sufficiently large field of characteristic two there is a Reed-Solomon code of relative minimum distance 15/16 whose correlated-agreement error at field radius 3/4 is at least n^(2(1-eps)) over the field size. This record proves the same statement over every prime characteristic p, with the constants that move with p. For every prime p and every eps > 0 there is a field size q0 such that over every field of characteristic p with at least q0 elements there are a domain and a rate for which the Reed-Solomon code has relative minimum distance exactly 1 - 1/p^4 and, for every interleaved radius below 1 - 1/p^3, its correlated-agreement error at field radius 1 - 1/p^2 is at least |domain|^(2(1-eps)) over the field size. At p = 2 the three constants are 15/16, 7/8 and 3/4, so the library's theorem is the characteristic-two case. The radius is the Johnson radius of the distance at every p, since 1 - sqrt(1 - (1 - 1/p^4)) = 1 - 1/p^2, so the whole family sits exactly at the Johnson radius and not merely near it.",
+  "novelty": "The pinned construction is base-two throughout: its graphs are graphs of matrices over the two-element field, its separator is a product over two-element tuples, and the step that turns a graph into a polynomial invokes the library's two-linearized subspace-polynomial theorem, whose predicate is trivial outside characteristic two. A record already in the ledger establishes exactly that triviality, so the characteristic-two theorem gives nothing for odd p and the generalization cannot be an instantiation of it. The substantive new work is the machinery that replaces the base-two step: Ore's theorem for p-linearized polynomials, that the subspace polynomial of any finite additive subgroup of a field of characteristic p has nonzero coefficients only at powers of p; the base-p form of the two-top-terms degree bound; the p-ary root-polynomial identity, that the root polynomial of a nonzero functional on a b-dimensional space over the p-element field is (X^p - X)^(p^(b-1)) and so equals X^(p^b) - X^(p^(b-1)); and the resulting lambda invariant, which is -1 for every nonzero functional and 0 for the zero functional, and is what makes the p^(2b) parameter matrices distinguishable at a generic tuple. The nearby ledger records are a beyond-Johnson list-size and correlated-agreement lower bound, which lies at a larger radius and so gives no bound at the Johnson radius, and a near-capacity characteristic-two additive-subgroup bound at a different radius regime for a different error functional.",
+  "limitations": "The bound is for the three constants named, in the regime where the field is large enough for the separator to have a nonvanishing point; it gives no bound at a radius other than 1 - 1/p^2, and nothing beyond the Johnson radius. The interleaved hypothesis stays strictly below 1 - 1/p^3, which is what the monomial-stack argument needs. The field size threshold is the separator's total degree plus one and is not optimized.",
+  "research_direction": "Reed-Solomon correlated-agreement lower bounds at the Johnson radius, beyond characteristic two",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/JohnsonLower.lean",
+      "relationship": "The pinned characteristic-two construction this record generalizes, with its separator, graph decomposition and the public theorem that is the p = 2 case."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/Polynomial/SubspacePolynomial.lean",
+      "relationship": "The subspace polynomial and its two-linearized theory, whose base-two predicate the p-linearized development replaces; the characteristic-free parts, monicity, degree and the range-as-product rewriting, are used unchanged."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/1586",
+      "relationship": "BCHKS25, whose Corollary 1.7 is the characteristic-two statement; the construction here follows its shape with base-p additive polynomials in place of base-two ones."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned Johnson-radius module to see where its characteristic-two hypothesis is actually used, and found that it is needed in exactly one step, the graph-to-polynomial decomposition, through the library's two-linearized subspace-polynomial theorem, while everything downstream is characteristic-free. Proved Ore's theorem for p-linearized polynomials to replace that step, then followed the construction through with the constants that move with p."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-johnson-radius-ca-lower-bound-every-characteristic.json",
+    "reproduce": "Lean 4.36.0 against the pinned ArkLib at 08dd9464: lake env lean --trust=0 exits 0 on the bundle, whose imports are ArkLib.Data.CodingTheory.ProximityGap.CapacityBounds.Frs, ArkLib.Data.Polynomial.SubspacePolynomial and five Mathlib modules. #print axioms reports propext, Classical.choice and Quot.sound only, for Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved Ore's theorem for p-linearized polynomials and the base-p top-polynomial bound, computed the p-ary root polynomial and its lambda invariant, carried the separator, graph decomposition and agreement argument through in characteristic p, and assembled the Johnson-radius correlated-agreement lower bound with the constants 1 - 1/p^4, 1 - 1/p^3 and 1 - 1/p^2."
+  }
+}
