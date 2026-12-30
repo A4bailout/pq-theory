@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM (MAXDEPTH) Tight Online Extraction, Binding, and Adaptive Zero-Knowledge for Commit-and-Open / MPC-in-the-Head",
+  "claim": "Proves unified Parallel-QROM (`MAXDEPTH`) security for generalized `tau`-round `N`-party Commit-and-Open / MPC-in-the-Head (MPCitH) Fiat-Shamir NIZKs and signatures (covering IKOS, Picnic3, FAEST, SDitH, MQOM, RYDE, and Mirath) on pinned `VCVio@27feb655` and `QuantumFoundations@5ecbeec2` (`ParallelQromCommitOpenMpcithTight.result`, 0 self-defs in statement, `baselineOnlyStatement: true`, `dependencies: []`). Over a live two-port stateful `QuantumRuntime` (`Port := Nat + QS`) supporting parallel hash batches of arbitrary width with depth bound `d` (`MAXDEPTH`) and total query point bound `Q`, given injective domain-separated hash encodings `inCh` (Fiat-Shamir challenge) and `inCom` (per-party view commitments) with disjoint ranges, a challenge decoder `decCh : Y -> Fin tau -> Chal` with fiber bound `<= mu`, opening sets `openSet : Chal -> Finset (Fin N)`, and view verifier `checkView`, define `mpcErr d Q m bBad mu := sqrt(8*d*Q*mu*bBad^tau/|Y|) + sqrt(32*Q^3/|Y|) + sqrt(2*m*mu*bBad^tau/|Y|) + sqrt(2*m*tau*N/|Y|)`, `bindErr d Q := (sqrt(32*d*Q^2/|Y|) + sqrt(8/|Y|))^2`, and `zkErr d Q p_view eps_mpc := 8*sqrt(d*Q/|Salt|) + 4*sqrt(d*Q*p_view) + eps_mpc`. The theorem establishes six results simultaneously: (1) Perfect Completeness: under view locality `hLoc`, every honest transcript with unopened views masked verifies under every oracle `H : X -> Y`; (2) Standalone Liu-Zhandry `MAXDEPTH` Parallel-QROM Commitment Binding: outputting two distinct views `v1 != v2` with `H (inCom x s i j v1) = H (inCom x s i j v2)` occurs with probability `<= bindErr d Q * tr(rho)`; (3) Tight Straight-Line `m`-Proof Online Extraction, Multi-Instance Adaptive Soundness, and Exact Zero-Query Soundness: under partial-view soundness `pSnd rel ext bBad`, there exists a zero-query (`d = Q = 0`) straight-line online extractor `(B, rhoB, proj, exW)` over `LocalSig.instruments` with `tr(rhoB) = tr(rho)` satisfying `avgV <= (sqrt(Pr[B extracts all m valid witnesses]) + mpcErr d Q m bBad mu * sqrt(tr rho))^2` (zero rewinding, zero `Q^(2*tau)` loss, zero `m` factor on `d*Q` or `Q^3`), multi-instance adaptive soundness `avgV <= (mpcErr d Q m bBad mu)^2 * tr(rho)` whenever every output has an unsatisfiable statement, and exact constant-1 zero-query soundness `avgV <= (mu*bBad^tau/|Y|) * tr(rho)` at `d = Q = 0, m = 1`; (4) Adaptive Parallel-QROM (`MAXDEPTH`) Zero-Knowledge: under unopened-view conditional min-entropy `p_view` and bounded-test MPC view privacy `eps_mpc`, real-vs-simulated distinguishing advantage with adaptive proof oracle access is `<= zkErr d Q p_view eps_mpc * tr(rho)`; (5) Generalized `(N - 1)`-out-of-`N` MPCitH Specialization: any injective `miss : Chal -> Fin N` with `j != miss c -> j in openSet c` upgrades full-view soundness to `pSnd rel ext 1`; and (6) Concrete Ethereum Keccak-256 (`<= 2^-132` soundness, `<= 2^-134` binding) and NIST `MAXDEPTH` SHA3-512 (`d <= 2^64, Q <= 2^120`: `<= 2^-142` soundness, `<= 2^-200` binding, `<= 2^-160` ZK) security margins.",
+  "novelty": "Establishes the first machine-checked Lean 4 unified Parallel-QROM (`MAXDEPTH`) security proof for Commit-and-Open / MPC-in-the-Head (MPCitH) Fiat-Shamir NIZKs and signatures combining straight-line `m`-proof online knowledge extraction, Liu-Zhandry `MAXDEPTH` commitment binding, exact zero-query soundness, adaptive `MAXDEPTH` zero-knowledge, and the `(N - 1)`-out-of-`N` specialization in one theorem with zero self-definitions. Prior Summit T1 formalizations did not treat Commit-and-Open / MPCitH protocols or `MAXDEPTH` commitment binding and adaptive ZK: PR #4683 proved Unruh online extraction (no binding, no ZK, and total-point `Q` rather than `MAXDEPTH` `d*Q` scaling); PR #4616 proved duplex Fiat-Shamir and Sponge-Merkle BCS; PR #4672 proved keyed-duplex PRF/AEAD; PRs #3103/#3194/#3255 proved Unruh rewinding and collapsing reductions without straight-line extraction or adaptive ZK. New proof steps include: (i) a depth-aware (`d`-step, `Q`-point) standard-basis rank-1 compressed-oracle engine (`C0_Engine`/`C0b_CompEngine`) proving `MAXDEPTH` Liu-Zhandry commitment binding `O(d*Q^2/|Y|)` via per-batch diagonal spectral norms; (ii) an MPCitH database extractor (`mpcExtract`) with disjoint-domain per-batch instability across `inCh` (`mu*bBad^tau/|Y|` fiber counting) and `inCom` (unique-preimage collision avoidance `O(Q^3/|Y|)`), plus purified `m`-proof verifier replay (`replayMpcVerify`) eliminating `Q^(2*tau)` loss; (iii) a 5-hop Parallel-QROM adaptive ZK hybrid (`C2_MpcithZK`) via a custom Parallel-QROM phase-O2H lemma bounding salt-collision (`8*sqrt(d*Q/|Salt|)`) and unopened-view guessing (`4*sqrt(d*Q*p_view)`); (iv) a generalized `(N - 1)`-out-of-`N` lifting lemma for any injective `miss : Chal -> Fin N`; and (v) symbolic Keccak-256 and NIST `MAXDEPTH` SHA3-512 parameter verification.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #4683 (`parallel-qrom-unruh-online-extraction-tight`)",
+      "relationship": "Proved straight-line `m`-proof online extraction for the `k`-special-sound Unruh transform in Parallel-QROM using total-query (`Q`) bounds without commitment binding or zero-knowledge. This PR proves `MAXDEPTH` (`d`, `Q`) online extraction, Liu-Zhandry `O(d*Q^2/|Y|)` commitment binding, adaptive `MAXDEPTH` zero-knowledge, and `(N - 1)`-out-of-`N` specialization for Commit-and-Open / MPCitH Fiat-Shamir protocols."
+    },
+    {
+      "reference": "pq-theory PR #4616 (`qrom-duplex-sponge-merkle-bcs-tight`) & PR #4672 (`parallel-qrom-keyed-duplex-prf-aead-tight`)",
+      "relationship": "Formalized shared-sponge duplex Fiat-Shamir / Sponge-Merkle BCS and keyed-duplex PRF / AEAD security on `VCVio`. Neither addresses Commit-and-Open / MPC-in-the-Head view-commitment extraction, `MAXDEPTH` Liu-Zhandry commitment binding, or adaptive Parallel-QROM zero-knowledge."
+    },
+    {
+      "reference": "pq-theory PR #3103 (`Parallel-QROM Measure-and-Reprogram, Fiat-Shamir Soundness, Unruh Quantum Rewinding`) & PR #4215 (`qrom-merkle-rbr-state-restoration-tight`)",
+      "relationship": "PR #3103 formalized Unruh rewinding and measure-and-reprogram without straight-line extraction or adaptive ZK, and PR #4215 treated Merkle-committed RBR soundness. This PR provides straight-line `m`-proof online extraction without rewinding, `MAXDEPTH` commitment binding, and adaptive ZK for Commit-and-Open / MPCitH protocols."
+    },
+    {
+      "reference": "J. Don, S. Fehr, C. Majenz, C. Schaffner (CRYPTO 2022, ePrint 2021/280) & Q. Liu, M. Zhandry (CRYPTO 2019, ePrint 2018/1070)",
+      "relationship": "DFMS22 introduced compressed-oracle straight-line online extraction for Commit-and-Open / MPCitH protocols (Picnic3, FAEST, SDitH, MQOM, RYDE, Mirath), and LZ19 proved tight `O(d*Q^2/|Y|)` `MAXDEPTH` Parallel-QROM collision bounds. This PR machine-checks a unified `MAXDEPTH` Commit-and-Open / MPCitH extraction, binding, adaptive ZK, and `(N - 1)`-out-of-`N` theorem in Lean 4 on pinned `VCVio@27feb655`."
+    }
+  ],
+  "research_direction": "Summit T1: Parallel-QROM (MAXDEPTH) tight online extraction, commitment binding, and adaptive zero-knowledge for Commit-and-Open / MPC-in-the-Head",
+  "limitations": "Security bounds hold in the idealized Parallel-QROM (`MAXDEPTH` depth `d` and total points `Q`) over a uniform random function `H : X -> Y` with injective domain-separated encodings `(inCh, inCom)`, rather than an ideal permutation (QRPM) or a concrete hash such as Keccak-256 or SHA3-512. Adaptive zero-knowledge is proved for a single adaptive proof query (`Option (Stmt * Msg)` log) via a 5-hop Parallel-QROM phase-O2H hybrid; multi-proof adaptive ZK follows by standard hybrid composition. The standard-basis rank-1 `cellCompress` commutator engine uses constant 8 (giving `sqrt(32*Q^3/|Y|)` and `sqrt(32*d*Q^2/|Y|)`) to remain within Policy v7's 6M-node export cap without finite-group Pontryagin duality.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2021/280",
+        "title": "Online-Extractability in the Quantum Random-Oracle Model",
+        "authors": [
+          "Jelle Don",
+          "Serge Fehr",
+          "Christian Majenz",
+          "Christian Schaffner"
+        ],
+        "relationship": "Introduces compressed-oracle online extraction for Commit-and-Open / MPC-in-the-Head Fiat-Shamir protocols in the QROM. This PR formalizes the full `MAXDEPTH` Parallel-QROM simultaneous `m`-proof online extraction, commitment binding, adaptive zero-knowledge, and `(N - 1)`-out-of-`N` specialization in Lean 4 on pinned `VCVio@27feb655`.",
+        "priority_evidence": "Published CRYPTO 2022 paper preceding this Lean 4 formalization."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/1070",
+        "title": "Revisiting Post-Quantum Fiat-Shamir",
+        "authors": [
+          "Qipeng Liu",
+          "Mark Zhandry"
+        ],
+        "relationship": "Establishes `MAXDEPTH` Parallel-QROM collision resistance scaling as `O(d*Q^2/|Y|)` via compressed oracles. This PR formalizes standalone `MAXDEPTH` commitment binding and integrates it into the unified Commit-and-Open / MPCitH security theorem.",
+        "priority_evidence": "Published CRYPTO 2019 paper preceding this Lean 4 formalization."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/1525",
+        "title": "On the Security of the Picnic3 Signature Scheme in the QROM",
+        "authors": [
+          "Carsten Baum",
+          "Cyprien Delpech de Saint Guilhem",
+          "Daniel Kales",
+          "Emmanuela Orsini",
+          "Peter Scholl",
+          "Greg Zaverucha"
+        ],
+        "relationship": "Analyzes Commit-and-Open / MPC-in-the-Head signature schemes (Picnic3 and NIST PQ round-2 MPCitH descendants FAEST, SDitH, MQOM, RYDE, Mirath) in the QROM. This PR provides a fully machine-checked Lean 4 `MAXDEPTH` Parallel-QROM security theorem covering the generalized protocol family.",
+        "priority_evidence": "Published MPC-in-the-Head QROM analysis preceding this Lean 4 formalization."
+      }
+    ],
+    "discovery_basis": "Audited all merged and open pq-theory PRs (including PRs #3103, #4215, #4616, #4672, #4683) and confirmed no existing submission proves `MAXDEPTH` Parallel-QROM online extraction, commitment binding, and adaptive zero-knowledge for Commit-and-Open / MPC-in-the-Head Fiat-Shamir protocols. Developed the standalone Policy v7 formalization in Lean 4.36.0 across six modules (`C0_Engine`, `C0b_CompEngine`, `C1a_CompHelpers`, `C1b_MpcithExtraction`, `C2_MpcithZK`, `C3_Main`)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-commit-open-mpcith-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-commit-open-mpcith-tight.json` under Policy v7. Local verification passed: `lean --trust=0 -DwarningAsError=true` (36.9s), `source` = 249,038 B (<= 250,000 B), `bundle` = 252,555 B (<= 262,144 B), `bundle_hash` = `aff31b736f4b7591ab8114fe0d24cc5e4b99fee4b8f297c2e6028421a887b6d0`, `statement_hash` = `d5200d0274362ebdb1b33fd1c59886ca11a8acc3f4cc247ad2241b68a5b00d1c`, `formal_statement` = 32,154 B (<= 32,768 B, 0 self-defs, baseline-only), `ndjson` = 258.57 MB / 4,774,148 interned nodes (< 6M), axioms = `[Classical.choice, Quot.sound, propext]`, `IntakeProbe` (102.5s: `Init`: 49, `Mathlib`: 51, `PolyFun`: 3, `QuantumFoundations`: 11, `VCVio`: 15, `truncated: false`, `fallen: 0`), and 6/6 kernels PASS (`leanchecker` 42.7s, `leanchecker-paranoid` 51.2s, `lean4lean` 51.6s, `nanoda_bin` 13.0s, `con-leche` 34.3s, `con-ron` 43.1s; total 235.9s)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the `MAXDEPTH` Parallel-QROM compressed-oracle and phase-O2H engines, Commit-and-Open / MPC-in-the-Head online witness extractor, Liu-Zhandry commitment binding proof, purified multi-proof verifier replay, 5-hop adaptive zero-knowledge hybrid, `(N - 1)`-out-of-`N` specialization, concrete Ethereum Keccak-256 and NIST `MAXDEPTH` SHA3-512 margins, artifact bundle, and submission record were developed by an AI coding agent for the signing wallet."
+  }
+}
