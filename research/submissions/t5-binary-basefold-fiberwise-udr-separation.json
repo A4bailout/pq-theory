@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: BinaryBasefold fiberwise closeness strictly stronger than unique-decoding closeness for steps>=1, exact 2^steps distance scaling (formal)",
+  "research_direction": "Summit T5 Reed-Solomon proximity / folding: exact separation of fiberwise vs Hamming unique-decoding closeness for the BinaryBasefold round RS codes.",
+  "claim": "For the pinned ArkLib BinaryBasefold round codes (ReedSolomon.code on the additive-NTT domain S^(i) with degree bound 2^(ell-i), over a binary subfield Fq of L), upstream proves uniqueDecodingClose_of_fiberwiseClose: fiberwise closeness (2*fiberwiseDistance < d_{i+steps}) implies Hamming unique-decoding closeness (2*distFromCode < d_i), and at steps=0 the two notions coincide. We prove the converse fails sharply for every steps>=1 and every destIdx=i+steps<=ell, with no extra parameter hypothesis: (1) exact scaling d_i - 1 = (d_{i+steps} - 1) * 2^steps, so the fiberwise radius is smaller by the exact factor 2^steps; (2) separation with attainment: spreading t=ceil(d_{i+steps}/2) errors one per quotient fiber of S^(i)->S^(i+steps) gives a word f that is UniqueDecodingClose at round i but not FiberwiseClose, quantitatively d_{i+steps} <= 2*fiberwiseDistance(f), i.e. f sits exactly at the fiberwise threshold while strictly inside the unique-decoding radius. Hence the fiberwise hypothesis in BinaryBasefold soundness cannot be relaxed to ordinary unique-decoding closeness once at least one folding step is taken, and steps>=1 is the exact threshold (steps=0 is an iff upstream).",
+  "novelty": "Upstream ArkLib (BinaryBasefold/Code.lean @08dd9464) proves only the forward implication fiberwise=>UDR, the steps=0 iff, and the pair bound hammingDist <= pairFiberwiseDistance * 2^steps; it states no converse failure, no separation witness, and no exact scaling identity d_i-1=(d_{i+steps}-1)*2^steps as a standalone frontier. Track search 2026-12-31 (open+closed+merged): FiberwiseClose occurs in zero PRs, BinaryBasefold only in merged #4002 (DG25 scalar-code transfer, different surface), basefold neighbours are merged #160 (self-defined BaseFold folding correlated agreement, Mathlib-only, no BinaryBasefold definitions) and merged #3485 (RS folding transport); no binius/fiberwise slug exists in the research tree. This is the quantitative bound + attainment + failure-outside-the-regime frontier of the pinned fiberwise-closeness surface: the exact 2^steps loss between the two radii entering BinaryBasefold proximity soundness over the small (binary) field.",
+  "prior_art": [
+    {
+      "reference": "pinned ArkLib Binius.BinaryBasefold.uniqueDecodingClose_of_fiberwiseClose, fiberwiseClose_steps_zero_iff_uniqueDecodingClose, hammingDist_le_pairFiberwiseDistance_mul_pow_two, codeDistance_eq (ArkLib@08dd9464, BinaryBasefold/Code.lean)",
+      "relationship": "upstream forward implication, steps=0 iff and pair fiber bound only; no converse separation, witness, or exact scaling frontier"
+    },
+    {
+      "reference": "merged pq-theory PR #160 rs-basefold-folding-sumcheck-soundness",
+      "relationship": "self-defined BaseFold 2-to-1 folding correlated agreement with Mathlib-only imports; does not use BinaryBasefold code/FiberwiseClose definitions or compare closeness radii"
+    },
+    {
+      "reference": "merged pq-theory PR #3900 WHIR smooth coset domain block fibre exact frontier",
+      "relationship": "WHIR block-fibre census on a different code/domain; no BinaryBasefold fiberwise-vs-UDR separation or 2^steps radius scaling"
+    },
+    {
+      "reference": "merged pq-theory PR #4002 DG25 scalar-code transfer without radius hypothesis",
+      "relationship": "only BinaryBasefold-mentioning PR; scalar-code correlated-agreement transfer, different statement and surface"
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Fresh pq hunt 2026-12-31 04:20 WIB (~70 angles screened anti-duplicate open+closed+merged, pinned ArkLib@08dd9464 surface audit): BinaryBasefold/FiberwiseClose/fiberwise surface virgin (0 PR hits for FiberwiseClose, no research slug), nearest candidate developed to fire-ready same day: scope confirmed in-ladder T5 (round code is literally ReedSolomon.code, folding domains, unique-decoding radius, binary small field), Binius Code module built locally via lake (6352 jobs), exact canonical rendered bytes measured, separation witness constructed and proved. pq slot empty (0 open Renktkt PRs), intake admission open, pin unchanged (main e0624aad, research 61b096b1)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-binary-basefold-fiberwise-udr-separation.json",
+    "reproduce": "Run pnp check research/submissions/t5-binary-basefold-fiberwise-udr-separation.json --lean. Locally compiled with Lean 4.36.0 against pinned ArkLib@08dd9464 (imports ArkLib.ProofSystem.Binius.BinaryBasefold.Code + Mathlib.Tactic; Binius Code module built locally via lake): exit 0, axioms exactly [propext, Classical.choice, Quot.sound], sorry=0, _private=0, namespace end Contribution, exact canonical rendered bytes 5571 < 32768, canonical-gate predicted 13842 PASS."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5E558BD7778d2A66EAAE8f13892D52Cf59EEC21C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Fresh in-ladder T5 hunt, anti-duplicate audit, found the virgin BinaryBasefold fiberwise-closeness surface, derived the exact 2^steps scaling and the one-error-per-fiber separation witness at the fiberwise threshold, proved and verified locally."
+  },
+  "limitations": "Separation is stated for destIdx<=ell (active rounds, where codeDistance_eq applies) and steps>=1; at steps=0 the notions coincide upstream. The witness attains d_{i+steps}<=2*fiberwiseDistance but the exact fiberwise distance of the witness (vs the zero codeword it is exactly ceil(d_{i+steps}/2)) is not claimed as a separate equality. No list-decoding/Johnson-regime analogue is claimed."
+}
