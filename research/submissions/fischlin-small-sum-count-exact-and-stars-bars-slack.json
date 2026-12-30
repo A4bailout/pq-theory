@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the exact count of small-sum Fischlin hash tuples, and the exact frontier where the stars-and-bars error constant is attained",
+  "claim": "Proves SmallSum.knowledgeSoundnessError_lt_iff over the pinned VCVio@27feb655 (Fischlin.smallSumCount and Fischlin.knowledgeSoundnessError, both as the pin defines them; the statement names no definition introduced by this record). The quantity is the number of hash tuples in (Fin (2 ^ b)) ^ rho whose entries sum to at most S, the accepting set of the Fischlin verifier, which the pin defines and never evaluates. This record evaluates it, in both regimes where a closed form exists: for rho = k + 1 and a sum budget below the hash range, S < 2 ^ b, it is exactly C(S + rho, rho) (SmallSum.smallSumCount_eq); once rho * (2 ^ b - 1) <= S it is the whole space (2 ^ b) ^ rho (SmallSum.smallSumCount_eq_pow). Against the stars-and-bars figure (S + 1) * C(S + rho - 1, rho - 1) that the pin's knowledge-soundness theorem substitutes in its final step, and that knowledgeSoundnessError carries, the exact count is attained exactly in the degenerate cases: the two agree if and only if rho = 1 or S = 0, and the count is smaller otherwise (SmallSum.smallSumCount_le_starsBars, SmallSum.smallSumCount_lt_starsBars_iff). The headline is that frontier at the level of the error term itself: the error computed from the exact count equals knowledgeSoundnessError Q rho b S exactly when rho = 1 or S = 0, and is strictly smaller in every other case.",
+  "novelty": "The accepting set of the Fischlin verifier is a finite, exactly countable set that the pin defines as Fischlin.smallSumCount and never counts: the knowledge-soundness proof bounds it by stars and bars in a private lemma and carries that figure into the published error (Q + 1) * (S + 1) * C(S + rho - 1, rho - 1) / 2 ^ (b * rho). The exact size of that set is a new quantity with a named consumer, knowledgeSoundnessError, and it is not obtained by rewriting with the library: the private lemma is unusable, and the count needs a bijection onto bounded natural tuples valid only below the hash range, a decomposition into fibres of fixed sum, and a hockey-stick induction. Having the exact value makes the published constant's attainment a decidable question, and this record decides it: the stars-and-bars figure is exact precisely when there is one coordinate or no budget, which is the frontier the Fischlin paper and the pin both leave open. The saturated regime closes the opposite end, where the accepting set is everything and the error term carries no information at all. The pin's theorem is untouched and remains true; what is new is the exact size of the set it is about, and where its constant is sharp.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/Fischlin/KnowledgeSoundness/Potential.lean, smallSumCount and its private stars-and-bars lemma",
+      "relationship": "The definition this record counts exactly. The pin bounds it above by (S + 1) * C(S + rho - 1, rho - 1) and never evaluates it; the bounding lemma is private, so it is neither reused nor restated here."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/Fischlin/KnowledgeSoundness/Induction.lean, knowledgeSoundness, and Extraction.lean, knowledgeSoundnessError",
+      "relationship": "The security theorem whose error term carries the over-estimate, and the definition of that term. Both are used as stated; the headline compares the stated term with the one the same proof bounds, and does not reprove or modify the security theorem."
+    },
+    {
+      "reference": "Fischlin, Communication-Efficient Non-Interactive Proofs of Knowledge with Online Extractors, CRYPTO 2005, Theorem 2",
+      "relationship": "The source of the transform and of the error shape. The paper states the bound with the same stars-and-bars factor and does not identify when it is attained, which is what the frontier here settles."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited corpus at research head 4724959",
+      "relationship": "Screened: no submission mentions smallSumCount, knowledgeSoundnessError, stars and bars or piAntidiag, and the three records citing Fischlin are QROM injectivity and multicollision results about a different object. Five open-PR searches on the same terms return nothing of this subject."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PRs 3040 (fischlin-online-extraction-error-frontier) and 4307 (OpenPRE fiber coefficient 3 is exact), both rejected on merit, and credited PR 3565 (VCVio constant-digit-sum slice maximal exact frontier)",
+      "relationship": "Screened against closed submissions, not only credited ones. 3040 is the only other Fischlin frontier attempted: it restates the extraction guarantee's shape, acceptance minus error with a 2^-k threshold and query bookkeeping, and introduces no new quantity; 4307 argues a constant is optimal with a small witness. Neither evaluates a set the library leaves uncounted. The credited 3565 is the matching genre: a count over tuples under a digit-sum constraint together with an attainability equivalence, which is the shape of this record."
+    }
+  ],
+  "research_direction": "The exact count in the middle regime, where the hash range truncates some tuples but not all, by inclusion-exclusion over the capped coordinates.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A published security bound whose final proof step replaces an exactly countable finite set by a stars-and-bars over-estimate, with the exact count never stated."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fischlin-small-sum-count-exact-and-stars-bars-slack.json",
+    "reproduce": "Formal Lean over VCVio at the pinned commit 27feb655b193341c6405d05ec4b0028284b44779 with Lean v4.36.0. Axioms [propext, Classical.choice, Quot.sound] and no others, no sorry, no admit, no native_decide. Build: lake env lean on the artifact source as its only file against a built VCVio at that commit, importing only the module named in the imports array; the build returns exit 0 with an empty log, warnings included. The imports are supplied in the artifact's imports array and do not appear in the source. The selected statement contains no assignment. The submitted artifact is 8171 bytes, sha256 5fc822dceea1f5d191f7c6fb2f826c4fd770eaf7ed71c4eb8001c134269bc5c1; its embedded Lean source is 7807 bytes, sha256 b3fc71266661e9b01eb8403774575568ca9b17ceb6ae8bb598d9f5dec1256f26."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The exact small-sum count below the hash range, the saturated count, the exact condition for the stars-and-bars bound to be strict, and the lift of that condition to the stated knowledge-soundness error term."
+  },
+  "limitations": "The exact count is proved in two regimes, below the hash range and above saturation, and the middle regime is left to inclusion-exclusion; the headline equivalence is therefore stated for S < 2 ^ b, which is the regime the transform is used in but not the whole parameter space. The number of coordinates is written rho = k + 1, so rho = 0 is excluded, as it is in the pin's own knowledge-soundness theorem. The record compares error terms and does not reprove knowledge soundness with the sharper term: the pin's theorem bounds the experiment by the stated error, and the sharper error would follow from its own proof only by reworking the private potential argument, which this record does not do. Nothing here is a claim about the Fischlin transform's security itself: the exact count is a statement about a finite set, and the frontier a statement about where the published constant equals it."
+}
