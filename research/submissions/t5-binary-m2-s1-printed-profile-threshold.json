@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact binary m=2 s=1 printed-profile threshold n<=8, with the universal-field m=2 n=6 realization",
+  "research_direction": "Summit T5: exact binary printed-profile threshold at m=2 and m=2 realization",
+  "claim": "Over pinned ArkLib CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate, with the printed profile tau r = s*R/(s-r+1) on 1<=r<=s (1 outside) and R = alphabetRate C: (1) Exact binary m=2, s=1 threshold. For every n>=6, over ZMod 2 at rate (n-4)/n, there exists a printed subspace design C with Lambda(C, (1-R)/2) >= 3 if and only if n<=8. Thus n in {6,7,8} is exactly the binary range, realized by the [6,2,4]_2, [7,3,4]_2 simplex and [8,4,4]_2 extended Hamming codes, while every n>=9 admits no such design. (2) Universal-field m=2, n=6 realization. For every field F and every 1<=s<=3, the block code {(x+y, x+y, x, x, y, y)} has rate 1/3, is a printed subspace design, and has Lambda >= 3, meeting n=3m and, at s=3, the #4358 boundary m(s+3)=2n.",
+  "novelty": "Merged #4590 proved the finite-field sphere-packing obstruction and that universal general-m sufficiency fails for m>=2, and its limitations state that existence/realization cases are not claimed in that record. This submission is not a split of that obstruction: it proves a new exact threshold and a realization that #4590 left unclaimed. #4358 proved only necessity, m(s+3)<=2n and 3m<=n. #4516 proved m=1 sufficiency over every field. #4109 realized Lambda>=2 at s=1 and m=1. #4272, rejected on merit, mentioned the binary n=6 example only in prose. #4585 realized Lambda>=2 over large fields and states no Lambda>=3 claim. New here: the binary m=2, s=1 existence-and-Lambda>=3 question is settled exactly at n<=8 versus n>=9, and m=2, n=6 is realized over every field for 1<=s<=3.",
+  "limitations": "The exact cutoff is for binary m=2, s=1. It does not classify binary s>=2, other characteristics, or m>=3. The universal-field realization is only at n=6 and 1<=s<=3. Whether printed designs with Lambda>=3 exist for m>=3 over infinite or large finite fields remains open, as stated in #4590. The coordinate-wise product-code obstruction is not claimed here.",
+  "dependencies": [],
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #4590 (merged 2026-12-30)",
+      "relationship": "Proved the finite-field sphere-packing obstruction for m>=2. Its limitations say existence/realization cases are not claimed. This record supplies the unclaimed exact binary m=2, s=1 threshold and the universal-field n=6 realization, rather than restating the obstruction."
+    },
+    {
+      "reference": "pq-theory PR #4358 (merged 2026-12-28)",
+      "relationship": "Proved necessity: Lambda>=3 at rate (n-2m)/n forces m(s+3)<=2n and 3m<=n. It did not realize m=2 or pin a binary cutoff."
+    },
+    {
+      "reference": "pq-theory PR #4516 (merged 2026-12-29)",
+      "relationship": "Proved universal-field sufficiency at m=1. It did not treat the m=2 binary threshold or the n=6, Lambda>=3 realization."
+    },
+    {
+      "reference": "pq-theory PR #4109 (merged 2026-12-27)",
+      "relationship": "Realized printed-profile sufficiency at m=1, s=1 with Lambda>=2. This record is the m=2, Lambda>=3 threshold and realization."
+    },
+    {
+      "reference": "pq-theory PR #4272 (closed, not accepted)",
+      "relationship": "Claimed Lambda>=3 forces rate>=1/3 and described the binary n=6 example only in prose. This record formalizes that realization over every field for 1<=s<=3 and pins the binary cutoff."
+    },
+    {
+      "reference": "pq-theory PR #4585 (merged 2026-12-29)",
+      "relationship": "Realized the printed profile with Lambda>=2 over large fields and states no Lambda>=3 claim. This record proves Lambda>=3 realizations at m=2."
+    },
+    {
+      "reference": "ArkLib ArkLib/Data/CodingTheory/SubspaceDesign.lean (pinned 08dd9464)",
+      "relationship": "Pinned declarations CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate, used directly in the root with zero custom definitions."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-binary-m2-s1-printed-profile-threshold.json",
+    "reproduce": "Run pnp check --lean on the submission with the pinned pq-theory Policy v7 image. Local Lean 4.36.0 compilation of the source against ArkLib@08dd9464 exits 0, with axioms propext, Classical.choice and Quot.sound."
+  },
+  "attribution": {
+    "wallet": "0x318845423d544183fC850B8b5186A5595DD0671F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted research and Lean 4 formalization of the exact binary m=2, s=1 printed-profile threshold and the universal-field m=2, n=6 realization over pinned ArkLib@08dd9464."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Merged #4590 left existence and realization cases unclaimed. The binary sphere-packing specialization gives n<=8, and the [6,2,4], simplex and extended Hamming codes realize n=6,7,8. The block code {(x+y,x+y,x,x,y,y)} realizes m=2, n=6 over every field for 1<=s<=3.",
+    "sources": [
+      {
+        "title": "ArkLib.Data.CodingTheory.SubspaceDesign (pinned ArkLib@08dd9464)",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+        "relationship": "Pinned consumer definitions of CodingTheory.IsSubspaceDesign and LinearCode.alphabetRate.",
+        "priority_evidence": "ArkLib at 08dd9464 defines the subspace-design predicate without this printed-profile threshold."
+      }
+    ]
+  }
+}
