@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Winternitz checksum gate accepts exactly the checksum words",
+  "claim": "Over the pinned VCVio Winternitz incomparable encoding (VCVio@27feb655, Construction 5 of DKKW25 for WOTS+C), a word of n0 payload digits followed by checksumWidth n0 w checksum digits is a checksum codeword if and only if the payload digit sum plus the base-2^w decoding of the checksum digits equals the maximum payload digit sum n0*(2^w-1). Upstream proves the checksum words form an incomparable code, that the encoding never fails, and the target-collision advantage bound, but states no membership characterization of the code: the exact acceptance boundary of the checksum gate was open. This submission proves the gate equation is precisely code membership, for every positive digit width w and every payload length n0, with no extra hypotheses: no word outside the checksum code passes the gate, and every codeword passes it. The proof extracts each checksum digit from the decoded value by a digit-extraction lemma for bounded digit lists and identifies the word with the Winternitz word of its payload part. Stated directly over the pinned Winternitz.checksumWordCode, Winternitz.checksumWidth and Winternitz.maximum declarations with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio IncomparableEncoding.Winternitz module defines maximum, checksumWidth, complement, checksum, word and checksumWordCode, proves word_eq_of_le (coordinatewise domination between checksum words forces equality), incomparableCode_checksumWordCode, zero encoding error and the target-collision advantage bound. It states no characterization of which words belong to checksumWordCode. This submission proves the exact gate frontier: membership in checksumWordCode iff payload digit sum plus decoded checksum digits equals maximum, for all n0 and positive w. No merged or open pq-theory PR mentions checksumWordCode, Winternitz.word, Winternitz.checksum or ofDigits_checksum (live GitHub search 2026-12-30, zero hits), no research-branch slug mentions checksum (1253 slugs; winternitz slugs are only tagged-winternitz-qrom-chain-inversion and winternitz-work-spectrum), and the bricks index has zero checksumWordCode hits. Distinct from the Winternitz total chain work spectrum (#3036, merged), which classifies digit sums of whole words rather than the membership gate; from the constant-sum slice maximality frontier (#3565, merged) and domination count frontier (#3205, merged) for abstract incomparable codes, which do not treat the Winternitz checksum code; from target-sum grinding exhaustion (#3702, merged), a different encoding (Construction 6) and a failure-mass statement; and from the Merkle extraction, observer and recording families (#4701, #4591, #4518, merit rejected, not retried), which concern Merkle transcript extraction rather than the WOTS+C checksum gate.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/IncomparableEncoding/Winternitz.lean",
+      "relationship": "Pinned upstream defines the Winternitz checksum words and code, proves incomparability, domination rigidity, zero error and the advantage bound. It states no membership characterization; this submission proves the exact checksum-gate iff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3036",
+      "relationship": "Winternitz total chain work spectrum: digit-sum quotient classes of whole checksum words, merged. Different family: work spectrum of codewords, not the exact membership gate for arbitrary words."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3565",
+      "relationship": "Constant-sum slice of an abstract incomparable code is maximal, merged. Different family: abstract constant-sum codes, not the Winternitz checksum code whose digit sum is not constant."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3702",
+      "relationship": "Target-sum encoding grinding exhaustion frontier, merged. Different encoding (Construction 6 target-sum) and a failure-mass statement, not Winternitz checksum membership."
+    }
+  ],
+  "research_direction": "Summit T1 WOTS+C Winternitz encoding: exact checksum-gate membership frontier for the incomparable checksum code",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/IncomparableEncoding/Winternitz.lean",
+        "title": "VCVio CryptoFoundations IncomparableEncoding Winternitz (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines the Winternitz checksum code and proves its incomparability and security bounds; the exact gate characterization is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its Winternitz module states no membership iff for checksumWordCode."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-30 live: research-branch slugs 1253 with no checksum slug and only two winternitz slugs (chain inversion, work spectrum), both distinguished above; bricks index zero checksumWordCode hits; GitHub searches checksumWordCode, Winternitz.word, Winternitz.checksum, ofDigits_checksum and IncomparableEncoding.Winternitz zero hits in pq-theory, checksumWidth hits only #3036 work spectrum, distinguished in prior_art; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-winternitz-checksum-gate-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.IncomparableEncoding.Winternitz at VCVio@27feb655) and audit Contribution.t1_winternitz_checksum_gate_exact_frontier; local assembled lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact checksum-gate frontier for the Winternitz incomparable code: a payload-plus-checksum word belongs to checksumWordCode iff its payload digit sum plus the decoded checksum digits equals the maximum payload digit sum, proved for all payload lengths and positive digit widths via a bounded-digit extraction lemma and payload/checksum decomposition over the pinned VCVio declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The iff characterizes membership in the checksum code for positive digit width w; it does not bound forgery probability, does not treat the message hash or chain inversion, and makes no concrete signature unforgeability claim."
+}
