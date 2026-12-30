@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: separant-chain stage costs summed exactly; ArkLib RS capacity list bound 4m²(4m/δ)^d n^d cut by 1/(d+2) + 1/(2m), given per-word certificates",
+  "claim": "Selected theorem StageSumList.result (Lean 4.36.0, pinned ArkLib@08dd9464, Mathlib; no dependency; axioms propext, Classical.choice, Quot.sound; no sorry); the statement names only pinned and Mathlib declarations.\nBackground (upstream, not ours): finite_solutions_card_le_sq_totalJetDegree_of_agreementGap bounds a family S of degree < k solutions of a nonzero differential equation Q of total jet degree ≤ ν, each agreeing with the received word in ≥ A ≥ k + δn places, by #S ≤ ν²(2ν/δ)^d n^d, charging every stage of the separant chain the worst cost. prescribed_geometric_lambda_bound turns this into Λ(RS, capacityRadius) ≤ ⌈4m²(4m/δ)^d n^d⌉, d = ⌈exp(ξ/δ)⌉, m = ⌈100 d² H_(d−1)⌉.\n(1) Unconditional, under exactly the hypotheses of the pinned count: #S ≤ (2/δ)^d n^d ∑_{v=1}^{ν} v^(d+1) ≤ (2/δ)^d n^d (ν^(d+2)/(d+2) + ν^(d+1)), i.e. the pinned bound times 1/(d+2) + 1/ν.\n(2) Capacity clause, conditional: it takes as a hypothesis, for every received word, a SymbolicReceivedCurve.Certificate with the prescribed parameters; the checked theorem does not construct it. With it and the other hypotheses of the pinned capacity bound: Λ(RS[domain, k], capacityRadius) ≤ ⌈(4m/δ)^d n^d (4m²/(d+2) + 2m)⌉, exactly (1/(d+2) + 1/(2m)) times the pinned bound; with the pinned d ≥ 48000 that is below 1/48002 + 1/(2m) of it (arithmetic, not in the statement).\nProof. A stage of total jet degree v is charged, by the pinned regularBranchRatBudget_of_agreement at that stage, v·R(v)^d with R(v) = n(1 + 2K(v − 1))/(A − k + 1) ≤ (2v/δ)n; the pinned boundedSolution_card_le_separantChainStageSum sums the charges; the stage degrees are distinct and lie in [1, ν]; ∑_{v ≤ ν} v^p ≤ ν^(p+1)/(p+1) + ν^p by induction. The capacity parameters are re-derived from x + 1 ≤ exp x. Statement 26,890 bytes, hash 5f911748.",
+  "novelty": "Every count and definition used is upstream, including the stage-dependent sum boundedSolution_card_le_separantChainStageSum and the first-order charge sums of FirstOrderStageSum; the pinned total-jet-degree count does not use that freedom and charges every stage the worst cost. New: each stage is charged at its own total jet degree, and since the stage degrees are distinct the total is at most ∑_{v ≤ ν} v^(d+1). The order in ν drops from ν^(d+2) to ν^(d+2)/(d+2), with d ≥ 48000 at capacity; no parameter, rounding step or lemma is changed, and the count is carried to the Reed–Solomon list bound Λ at the capacity radius. No merged, open (to #4636) or decided record improves either bound; rejected #2842 (stage-charge closed forms) and #4049 (capacity parameter facts) bound no count or list.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464",
+      "relationship": "Pinned upstream, used as stated: the separant chain and stage-dependent sum (RecursiveCount, SeparantChain, FirstOrderStageSum), the per-stage budget (TaylorChartBaseChange), the capacity certificates and the list-to-Λ reduction (CurveCertificate, WeightedSupportCertificate, CodewordBound). Sharpened: finite_solutions_card_le_sq_totalJetDegree_of_agreementGap and prescribed_geometric_lambda_bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2973 (credited)",
+      "relationship": "Another wallet. Least factor q/(q − H) of the total-jet-degree root count; a different step. No code used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4428 (credited)",
+      "relationship": "Another wallet. Halves the certified interpolation rank by summing decreasing thresholds: the same kind of argument at a different step. No code used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2842 (rejected)",
+      "relationship": "Another wallet. Closed forms of the first-order stage-charge definitions, rejected as routine; no solution count or list bound. No code used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4049 (rejected)",
+      "relationship": "Another wallet. Facts about the capacity parameter functions, rejected as routine; no list bound. No code used."
+    }
+  ],
+  "research_direction": "Summit T5: Reed–Solomon list sizes: the hidden-derivative list bound at the capacity radius",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464",
+        "title": "ArkLib hidden-derivative list decoding: separant-chain recursion and capacity list bound",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The pinned bounds sharpened here and every lemma used.",
+        "priority_evidence": "Pinned ArkLib commit 08dd9464 in the Summit T5 stack."
+      }
+    ],
+    "discovery_basis": "Read the pinned total-jet-degree count and saw that every stage is charged at the largest total jet degree although the stage degrees strictly decrease; checked by exact rational computation that the stage sum is below the pinned budget (4,000 random parameter sets) and that ∑ v^p ≤ ν^(p+1)/(p+1) + ν^p (p ≤ 14, ν ≤ 80)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-separant-chain-stage-sum-capacity-list.json",
+    "reproduce": "Run pnp check research/submissions/t5-separant-chain-stage-sum-capacity-list.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, ArkLib@08dd9464). Selected theorem: StageSumList.result. No dependency. The official verifier (pnp 6e34c177, policy 35337bf5) passed: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 26,890 bytes (hash 5f911748). Artifact sha256 71d1075a55429d2f."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the separant chain, the stage-sum count, the per-stage budget, the capacity certificate and its construction, the parameters and every definition in the statement (ArkLib). Ours: the stage-dependent charging, the distinct-degree reindexing to Icc 1 ν, the power-sum bound, the capacity corollary and their Lean development. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Clause (2) takes one SymbolicReceivedCurve.Certificate per received word as a hypothesis; the checked theorem does not construct it. The pinned exists_prescribed_symbolic_weightedSupport_certificate supplies it and the composition compiles against the pin, but together with this proof it exceeds the verifier's 384 MiB export bound, so the unconditional capacity bound is not checked here. Clause (1) is unconditional. The order n^d and the base 4m/δ are unchanged; no lower bound is claimed. Characteristic 0 or at least n, as in the pin."
+}
