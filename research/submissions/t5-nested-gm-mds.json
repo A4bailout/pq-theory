@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: nested GM-MDS at |K| = n and n + 1 (Greaves-Syatriadi Thms 2.5/2.6), exact zero pattern at arbitrary points",
+  "claim": "Summit T5 (GM-MDS / Reed-Solomon proximity), stated over pinned ArkLib Finset.IsGenericZeroPattern and Mathlib degreeLT. Clause 1: for every finite field K, finite index type sigma, m and S : Fin m -> Finset sigma that is a generic zero pattern with the nested prefix condition |{i : forall j <= l, i in S j}| = m-1-l, and for every embedding alpha : sigma -> K (no cardinality hypothesis; |K| = n is the optimal case), there are m linearly independent polynomials g l of degree < m whose zero set at the points alpha i is exactly S l (iff). Clause 2: with only |S l| <= l (no generic/MDS hypothesis) and |sigma| + 1 <= |K|, the same conclusion holds for every alpha, via an extra point a outside the range of alpha.",
+  "novelty": "Credited #4489 realizes generic zero patterns at |K| = n only for n > C(m,2); its limitations leave n <= C(m,2) open and point to Greaves-Syatriadi nested patterns. This piece formalizes the nested cases (Thms 2.5/2.6) in the same pinned form, covering the n <= C(m,2) region at the optimal |K| = n, strengthened three ways over #4341/#4489: exact zero pattern (iff, not only subset), arbitrary evaluation points (forall alpha, not exists alpha; clause 1 needs no cardinality hypothesis), and clause 2 drops the generic/MDS hypothesis entirely since the construction g l = prod_{S l}(X - alpha i) * (X - a)^(m-1-l) never uses it. Downstream: exact-zero-pattern generating polynomials for Reed-Solomon-type codes over any chosen field/points in the nested regime.",
+  "limitations": "Nested patterns only (order-dependent prefix condition on Fin m labels); the general n <= C(m,2) GM-MDS case remains open. No Reed-Solomon basis/code form is included. Clause 1 has no cardinality hypothesis because the forall-alpha form recovers q >= n when an embedding exists. Explicit construction only; no algorithmic complexity bound.",
+  "research_direction": "Summit T5: nested GM-MDS exact zero patterns at |K| = n and n+1 over pinned ArkLib, closing the n <= C(m,2) gap left by credited #4489",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4489",
+      "relationship": "Credited generic zero patterns at |K| = n for n > C(m,2), subset conclusion and exists-alpha only; its limitations leave n <= C(m,2) open and cite Greaves-Syatriadi nested patterns, which this piece formalizes with iff and forall-alpha."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4341",
+      "relationship": "Credited GM-MDS form over the same pinned Finset.IsGenericZeroPattern/degreeLT anchors; does not cover the nested n <= C(m,2) region, exact zero patterns, or clause 2 without the generic hypothesis."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1808.06306",
+      "relationship": "Greaves-Syatriadi, Theorems 2.5/2.6: nested GM-MDS patterns at |K| = n and n+1 on paper; this is the machine-checked form, strengthened to exact zero pattern at arbitrary points and clause 2 without genericity."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations mining 2026-12-30 over credited #4489 (n <= C(m,2) explicitly open, pointing at Greaves-Syatriadi Thms 2.5/2.6 nested patterns); closest #4341/#4489/#4605/#4592/#1651 checked in the probe window, no nested exact-zero-pattern formalization found.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4489",
+        "title": "GM-MDS generic zero patterns at |K| = n (credited #4489)",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Credited generic zero patterns at |K| = n for n > C(m,2), subset conclusion and exists-alpha only; its limitations leave n <= C(m,2) open and cite Greaves-Syatriadi nested patterns, which this piece formalizes with iff and forall-alpha.",
+        "priority_evidence": "Cited from credited #4489 limitations and probe closest-5 check 2026-12-30."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4341",
+        "title": "GM-MDS pinned form (credited #4341)",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Credited GM-MDS form over the same pinned Finset.IsGenericZeroPattern/degreeLT anchors; does not cover the nested n <= C(m,2) region, exact zero patterns, or clause 2 without the generic hypothesis.",
+        "priority_evidence": "Cited from credited #4489 limitations and probe closest-5 check 2026-12-30."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1808.06306",
+        "title": "Greaves-Syatriadi nested GM-MDS, arXiv:1808.06306",
+        "authors": [
+          "Greaves",
+          "Syatriadi"
+        ],
+        "relationship": "Greaves-Syatriadi, Theorems 2.5/2.6: nested GM-MDS patterns at |K| = n and n+1 on paper; this is the machine-checked form, strengthened to exact zero pattern at arbitrary points and clause 2 without genericity.",
+        "priority_evidence": "Cited from credited #4489 limitations and probe closest-5 check 2026-12-30."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-nested-gm-mds.json",
+    "reproduce": "pnp check research/submissions/t5-nested-gm-mds.json --lean (Policy v7, Lean 4.36.0; import ArkLib.ToMathlib.RingTheory.Polynomial.GenericZeroPattern)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: limitations mining over credited #4489, nested construction and independence induction design, Lean formalization, submission packaging."
+  }
+}
