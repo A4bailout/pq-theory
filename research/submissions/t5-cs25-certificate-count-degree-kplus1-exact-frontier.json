@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CS25 certificate count of a degree-(k+1) centre is exact at every radius, prescribed-sum cliff at f = n-k-1",
+  "claim": "Contribution.result, baseline-only (Wave2 noSelfDefs/baselineOnly): root references only pinned ArkLib cs25CertificateCount, ReedSolomon.evalOnPoints and Mathlib Polynomial/Finset. For any finite field F, domain embedding domain : iota -> F with n = card iota, dimension k with k+1 <= n, and centre polynomial P of natDegree exactly k+1, the CS25 certificate count of the evaluation word of P for the Reed-Solomon code of dimension k is computed exactly at every radius f: (1) 0 for f + k + 1 < n; (2) at the cliff f = n - k - 1, exactly the number of (k+1)-subsets A of the domain index set whose domain points sum to -P.coeff k / P.leadingCoeff; (3) the full binomial count C(n,f) for f >= n - k. This is the exact frontier one degree above the code: the first radius where certificates can appear and their exact number there, decided by the prescribed-sum subset count, with no loss term; positivity of the cliff count is exactly the existence of a prescribed-sum (k+1)-subset.",
+  "novelty": "Credited #4675 (merged 2026-12-30) computes cs25CertificateCount only for the boundary word x^k, where the count is all-or-nothing with cliff at f = n-k. Here the centre is an arbitrary polynomial of degree exactly k+1: the cliff moves to f = n-k-1 and the count there is neither 0 nor full but exactly the prescribed-sum (k+1)-subset count, a genuinely new quantity depending on P.coeff k / P.leadingCoeff,. GitHub search 2026-12-30: 'cs25 certificate count' only #4675; 'CS25 certificate degree' 0; 'prescribed sum Reed Solomon certificate' no same-root hit. The proof characterises agreement on k+1 points via the coefficient of X^k in P-Q and the root set of the degree-(k+1) difference polynomial.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4675",
+      "relationship": "Merged credited: CS25 certificate count of the boundary word x^k is all-or-nothing with cliff at f = n-k and distance exactly n-k. This submission is the next degree rung: arbitrary degree-(k+1) centre, cliff at f = n-k-1 with exact prescribed-sum subset count (not all-or-nothing), and distance n-k-1 or n-k decided by that count. Different centre class, different cliff radius, different count."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Entropy/Counting.lean",
+      "relationship": "Pinned ArkLib module defining cs25CertificateCount (CodingTheory.EntropyInternal) used as the root anchor; the exact evaluation for degree-(k+1) centres is proved here, not in the pinned source."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact CS25 certificate counts and distance frontier for centres one degree above the code.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4675",
+        "title": "CS25 certificate count of the boundary word x^k (credited)",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Closest credited result; this work is the degree-(k+1) rung above it.",
+        "priority_evidence": "PR #4675 merged 2026-12-30T09:34:53Z, head 4cf529d8; its artifact imports ArkLib.Data.CodingTheory.ProximityGap.CapacityBounds.Entropy.Counting and proves the x^k boundary-word count only."
+      }
+    ],
+    "discovery_basis": "GitHub search 2026-12-30 via helper (status 200): 'cs25 certificate count' total 1 (#4675 merged), 'CS25 certificate degree' 0, 'prescribed sum Reed Solomon certificate' 2 unrelated, 'certificate count centre polynomial' 3 unrelated; latest open pq-theory PRs #4783-#4789 none same root. Small-case brute force GF(5) k=1 and GF(7) k=2 verified the exact formula at every radius before proof repair."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cs25-certificate-count-degree-kplus1-exact-frontier.json",
+    "reproduce": "Compile artifact source assembled as imports field (ArkLib.Data.CodingTheory.ProximityGap.CapacityBounds.Entropy.Counting) plus source, Lean 4.36.0 --trust=0 against pinned ArkLib@08dd9464/Mathlib; exit 0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x76951a21c4665Cd1eaF95A4a5fA0Eb031aD887cb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized the exact CS25 certificate count at every radius for degree-(k+1) Reed-Solomon centres, the prescribed-sum cliff count at f = n-k-1, and the resulting exact distance dichotomy."
+  },
+  "limitations": "Centres of natDegree exactly k+1 only; higher-degree centres, MCA/proximity error bounds and a stated distance-to-code corollary are not claimed in the root (the distance dichotomy was removed from the statement for canonical-size safety). The cliff count is given as the prescribed-sum subset count, not evaluated in closed form for specific domains."
+}
