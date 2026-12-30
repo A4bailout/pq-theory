@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: rectangle-difference degree exact frontier - degree s iff h*b^s + s*v*a*b^(s-1) is nonzero, degree drop iff it vanishes",
+  "claim": "For the pinned ArkLib@08dd9464 rectangle difference polynomial over a characteristic-zero field, with s >= 1, the natural degree is exactly characterized. It equals s iff h * b ^ s + s * v * a * b ^ (s - 1) is nonzero, and it is strictly below s iff that expression vanishes, so the degree-(s+1) cancellation upstream either stops exactly at s or drops further, with no gap. When b is nonzero the criterion simplifies to h * b + s * v * a nonzero. In particular zero translation h = v = 0 gives the zero polynomial.",
+  "novelty": "Upstream ArkLib@08dd9464 ToMathlib/Polynomial/RectangleDifference.lean proves only natDegree_rectangleDifference_le (degree at most s) and coeff_rectangleDifference_self (the degree-s coefficient); it never states when the degree actually attains s versus dropping below, nor the simplified b-nonzero criterion. The consumer in ToMathlib/RingTheory/MvPolynomial/AffineHilbertBidegree.lean uses the degree bound and coefficient to count exponent vectors in a rectangle minus its translate for hidden-derivative dimension counts; the exact frontier says precisely for which side lengths and translations that count is genuinely of order N ^ s. Nearest records are different surfaces: the credited dimension-sensitive incidence product (#4734) and slot-surplus height (#4744) records neither characterize this polynomial degree. Dedup 2026-12-31: GitHub PR search in MuncleUscles/pq-theory for rectangleDifference, natDegree_rectangleDifference and coeff_rectangleDifference returned zero hits (rectangle difference hits #1597/#276 are Keccak theta rectangles, unrelated); slug t5-rectangle-difference-degree-exact-frontier is 404 on research submissions and artifacts.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ToMathlib/Polynomial/RectangleDifference.lean: Polynomial.rectangleDifference, Polynomial.natDegree_rectangleDifference_le, Polynomial.coeff_rectangleDifference_self",
+      "relationship": "Pinned definition, degree upper bound and degree-s coefficient; the attainment/drop dichotomy is proved here."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ToMathlib/RingTheory/MvPolynomial/AffineHilbertBidegree.lean (rectangleDifference consumer)",
+      "relationship": "Hidden-derivative dimension consumer: uses the degree bound and coefficient; the dichotomy delimits when the rectangle count has exact degree s."
+    },
+    {
+      "reference": "research records #4734 (dimension-sensitive incidence product, credited) and #4744 (slot-surplus height, credited)",
+      "relationship": "Nearest credited records: different pinned surfaces, neither characterizes the rectangle-difference degree."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: hidden-derivative exponent counting via rectangle differences.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib rectangle-difference polynomial",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (ToMathlib/Polynomial/RectangleDifference.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 569772d0bd99f3a3685e2e730782998efbca2e32."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the blacklisted list (injective tuple intersection, Johnson average-distance/equidistant, dimension-sensitive incidence product, slot-surplus height, tuple-list, nodal-divisor, partition-connected, bivariate-factor, geometric affine rank, regular-jet, full-dimension-plus-one, GS HasOrderAt, capacity-parameters, certificate-bank, IsRigid, generator-variant, tiny-code, symbol-map, affine-line Johnson, RS full-rate MCA, agreement CS-deficit, curve-generator, finite-domain quotient) and from live-occupied surfaces: rectangleDifference had zero PR hits and upstream proves only the degree upper bound and coefficient."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rectangle-difference-degree-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rectangle-difference-degree-exact-frontier.json; locally the B_test-wrapped assembly (import Init + ArkLib.ToMathlib.Polynomial.RectangleDifference + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact degree frontier of the rectangle-difference polynomial: degree s iff h*b^s + s*v*a*b^(s-1) nonzero, degree below s iff it vanishes, simplified criterion for b nonzero, zero translation gives zero."
+  },
+  "limitations": "The characterization is for s >= 1 over a characteristic-zero field; it does not by itself improve the hidden-derivative dimension bound, whose exponent also depends on the support geometry."
+}
