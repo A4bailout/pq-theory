@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Finite-range bound for refreshing one late random address in the parallel QROM",
+  "claim": "Fix any adaptive VCVio qromBatchSpec program P on finite X with finite abelian answer group Y, any local interpretation and input substate, and any output leaf p. Assume P.IsPointBound Q. Write sigma for the purified batch jointPost matrix at p and m for its trace. For each x choose a nonnegative weight mu(x) and any joint effect E(x) between zero and identity on the output register and table. Compare acceptance on sigma with acceptance after adding y to H(x) in the table register, leaving the output register unchanged. The address x is available to the test but y is uniform on Y and hidden. Let D be the sum over x of mu(x) times the absolute difference of these two acceptance masses, averaging over y before taking the absolute value. Put n = |Y|, M = m times the sum of the weights, C = maximum total weight of a subset of at most Q addresses, and R = min(C m, (n-1) M/n). Then (n-1) D^2 <= (n-2) R D + (n-1) R (M-R).",
+  "novelty": "The estimate concerns a mixture of shifted states, not a coherent swap with an accessible second table. Separating the zero shift lets the answer count enter both the quadratic and its cutoff. The sum of the nonzero shifts acts after compression by n-1 on blank rows and by -1 on recorded rows. Completing two squares for an effect and its complement cancels their cross terms. Summing the resulting linear bounds before optimizing charges each supported database at most C. This gives a test bound without a round factor or division by m. For instance, a signing simulation can choose a distribution after seeing a request at p. With uniform weights on N possible addresses and Q/N small, the leading term in the upper bound is m sqrt(Q/N).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6759a739536293ea6b15f47088945ad47c394e3b/research/artifacts/adaptive-qrom-weighted-refresh.json",
+      "relationship": "Main.adaptiveRefresh gives an extremal pure-state distance for coherent swaps with a selector and both databases. The present bound averages out the shift and treats arbitrary mixed leaves and address-dependent effects."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6759a739536293ea6b15f47088945ad47c394e3b/research/artifacts/qrom-independent-refresh-exact-stability.json",
+      "relationship": "Computes trace overlap with an independent refresh kernel. Overlap is not the absolute acceptance gap for a test of the mixed output at a revealed address."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6759a739536293ea6b15f47088945ad47c394e3b/research/artifacts/parallel-qrom-maxdepth-adaptive-reprogramming-mtcr.json",
+      "relationship": "Bounds differences of square roots of game probabilities over multiple stages using depth and work. Here there is one late change, a general address law and a finite-range bound on acceptance mass itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6759a739536293ea6b15f47088945ad47c394e3b/research/artifacts/qrom-adaptive-batch-challenge-refresh.json",
+      "relationship": "Accounts for recorded mass and loss along a blank archive trajectory for challenge batches. Here the shift mixture needs no archive parameter and the budget comes directly from P.IsPointBound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Parallel.lean",
+      "relationship": "Supplies the compression isometry relation between joint leaf matrices and their equal traces, before any late change to the table."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Size.lean",
+      "relationship": "Supplies sequential database support. The proof transfers this to batches and bounds the weighted contribution of the recorded addresses on each diagonal entry."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Oracle/Basis.lean",
+      "relationship": "The basis permutation isometry and column evaluation rules implement the additive shifts used in the test comparison."
+    }
+  ],
+  "research_direction": "T1.4 reusable compressed-oracle estimates for a late randomized signing step in the ideal parallel QROM",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the finite-range curve from complementary measurement squares and the two row factors of the shift sum. Checked the pinned compressed-oracle library and searched prior results on weighted swaps, refresh overlap, challenge batches and parallel reprogramming. The novelty claim is for this bound, not for the idea of adaptive reprogramming."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-late-point-refresh-finite-range.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-late-point-refresh-finite-range.json --lean with the pinned pq-theory Policy v7 image and Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the measurement and database estimates, formalized the bound in Lean and checked its scope against related work with AI assistance."
+  },
+  "limitations": "One late address in the ideal additive QROM, not a multistage XMSS reduction or a claim about a real hash. The weights may depend on the fixed leaf but do not inspect its hidden table. The substate need not be normalized and the weights need not sum to one. D measures weighted mass, not a conditional probability. Zero state or zero weights give zero gap. For n = 1 the shift is the identity and the displayed inequality is just 0 <= 0. For n >= 2, Q = 0 forces D = 0. For n = 2 the bound reduces to D^2 <= R (M-R). Once C m reaches (n-1) M/n the bound only gives the cap (n-1) M/n. No optimality or attaining program is claimed."
+}
