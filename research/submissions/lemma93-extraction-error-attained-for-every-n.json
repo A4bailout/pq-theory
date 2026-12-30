@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The Lemma 9.3 P3 extraction error is attained for every oracle limit n and every check budget, closing #4278's n >= 2 limitation",
+  "claim": "Credited pq-theory#4278 exhibits a Fourier-query adversary attaining the Lemma 9.3 P3 extraction error, but only at oracle and check limit `n = 1`, and states as its first limitation that the factor `n` in the exponent `2 n q2` is therefore not shown exact for `n ≥ 2`. This record closes that case. For every finite `Y` carrying a nontrivial additive character `χ ≠ 0`, every `n ≥ 1` and every `L ≥ 1`, there exist `n` vector commitments with nonadaptive checks and a multi-extractor satisfying `Conditions` with `q2 chk = L`, together with an adversary obeying the query bound `n * L`, whose instrumented failure probability EQUALS `extractError chk n`, and that quantity equals `1 - (1 - 1/|Y|) ^ (2 * n * L)` exactly. The exponent's dependence on `n` is therefore attained and not merely an upper bound, for every `n` and every `q2` simultaneously, with the witness supplied explicitly rather than asserted to exist.",
+  "novelty": "Upstream VCVio proves only the leading-order upper bound `extractError_le_two_mul` and never exhibits a case of equality. #4278 supplied the first witness and confined it to `n = 1`, naming the general `n` as open; this record supplies the witness for all `n ≥ 1` and all `L ≥ 1` at once, which is the same move that earned #4516 its credit against #4358's stated limitation. It is deliberately NOT in the register that was rejected: closed #2244 swept the properties of the `extractError` formula itself (bounds, the `= 0` and `= 1` cases, monotonicity in `n`) and was rejected on merit, while #4278 was credited for ATTAINMENT by an explicit adversary. This record is attainment, generalised in the parameter #4278 left open, and proves no property of the formula that #2244 already listed.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#4278 (merged, credited 1200)",
+      "relationship": "Attains the same error with a Fourier-query adversary at n = 1 only, and states as its first limitation that the factor n of the exponent 2 n q2 is not shown exact for n >= 2. This record closes exactly that limitation and inherits its two caveats, which are restated in the limitations field."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#4516 (merged, credited 1200)",
+      "relationship": "Credited for closing the stated limitation of credited #4358. The same relation this record bears to #4278, cited as the precedent for the genre rather than for any mathematical content."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2244 (closed, rejected on merit)",
+      "relationship": "Claimed the exact frontier of the extractError formula itself: at most 1, zero iff n = 0 or q2 = 0 or |Y| = 0, one iff the complementary conditions, and monotone in n. Independent verification passed and the validators rejected it on merit and novelty. This record proves none of those properties; it exhibits a witness attaining the error, which is the register #4278 was credited in."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2165 (closed)",
+      "relationship": "An earlier attempt at the same exact-error statement by the same author as #2244. Its closing notice asks for a fix and a fresh check rather than reporting a verdict, so it stopped before merit review and settles nothing about the subject."
+    },
+    {
+      "reference": "VCVio Quantum/VC/Proof/Extraction.lean, extractError and extractError_le_two_mul",
+      "relationship": "Defines the quantity and proves only the leading-order upper bound, feeding the error into extractionCorrect_compressedVCOracle. No case of equality is established upstream."
+    }
+  ],
+  "research_direction": "Whether the same attainment holds for adaptive checks, where q2 is not determined by the check budget alone.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the limitations field of a credited submission on the same lemma, which names the general oracle limit as unproven, and built the witness for arbitrary n and q2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lemma93-extraction-error-attained-for-every-n.json",
+    "reproduce": "git clone https://github.com/dtumad/VCVio && cd VCVio && git checkout 27feb655b193 && lake exe cache get && lake build VCVio.Quantum.VC.Proof.Extraction, then place the artifact source in a file importing that module and run lake env lean -M 12000 on it: exit 0 with no output, about 11 seconds. #print axioms P3SharpN.result gives exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, proof and verification."
+  },
+  "limitations": "The two caveats of #4278 are inherited and not removed. The vector commitment is a toy scheme whose check reads the opened cells and compares them with the opened values, so attainment is shown for that scheme and not for every commitment satisfying Conditions. The upper bound itself remains upstream's; this record establishes equality for the exhibited witness, not a new bound. Checks are nonadaptive throughout, and Y must carry a nontrivial additive character."
+}
