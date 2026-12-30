@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The disjointness hypothesis of the VCVio split coverage bound is necessary: a shared position makes the bound false, not merely loose",
+  "claim": "Proves SplitDisjointnessNecessary.split_disjointness_necessary over the pinned VCVio@27feb655. The library's KeyedHash.Covering.TapeCoveredSplit carries a docstring asserting that if the target and coverer families share a position then every tuple satisfies the event, and that the bounds below it are then FALSE RATHER THAN MERELY LOOSE. Neither assertion is proved anywhere in the pinned library, although the analogous claim for TapeCoveredNoFresh is proved, as tapeCoveredNoFresh_of_pos. This record proves both. Given any shared position tgt n0 = cov j0 and 0 < k: (1) every tape satisfies TapeCoveredSplit, since that target covers itself at the constant coverer assignment; (2) the split event therefore has mass exactly 1 under the independent uniform digest tape; (3) whenever qh * qs ^ k < 2 ^ h * 2 ^ (a * k), the right-hand side of evalDist_answerTape_tapeCoveredSplit_le is strictly below 1, because every witness is charged at least one leaf and the witness count is qh * qs ^ k; and hence (4) the inequality that theorem concludes is FALSE at those parameters. So its disjointness hypothesis is necessary for the statement and not merely for the proof, exactly as the docstring claims without proof. The statement names no declaration this record introduces; both helper lemmas are private.",
+  "novelty": "The pinned library asserts this in prose and proves it for the neighbouring event only. The distinction the docstring draws, false rather than loose, is precisely the part that prose cannot settle: looseness would leave the inequality true, and establishing falsity needs both the mass and a bound on the right-hand side at the same parameters. No submission in any state names TapeCoveredSplit except three, all in this family: merged #4526 computes the exact one-target mass under disjointness, and our own open #4642 and #4649 are the fixed-list attainment criterion and the two-target union value. All three ASSUME disjointness as upstream's own hypothesis and none asks whether it can be dropped; #4642 states expressly that it says nothing about TapeCoveredSplit, and #4649 lists the pointwise disjointness among hypotheses it inherits without comment. The sufficient condition qh * qs ^ k < 2 ^ h * 2 ^ (a * k) is also new: it is the first statement of when the split bound's right-hand side is a nontrivial probability at all, rather than a sum that may exceed one.",
+  "prior_art": [
+    {
+      "reference": "VCVio KeyedHash/Covering.lean, the TapeCoveredSplit docstring and evalDist_answerTape_tapeCoveredSplit_le",
+      "relationship": "The definition's docstring says a shared position makes every tuple satisfy the event and that the bounds are then false rather than merely loose, and the bound's own docstring repeats that disjointness is necessary for the statement and not merely for this proof. Neither is proved in the pinned tree. This record proves both, and adds the parameter condition under which the right-hand side is below one."
+    },
+    {
+      "reference": "VCVio KeyedHash/Covering.lean, tapeCoveredNoFresh_of_pos",
+      "relationship": "The same argument for the neighbouring TapeCoveredNoFresh event, which the library does prove: without the freshness clause the event holds for every nonempty tuple. It is about a single position family with no target and coverer split, so it does not give the split statement, but it shows the library formalises this kind of claim where it chooses to, and did not here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#4526 (merged, credited)",
+      "relationship": "Computes the exact one-target split coverage mass under the disjointness hypothesis. It assumes disjointness throughout and does not ask whether it is needed; this record is about the hypothesis rather than the value."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#4642 and #4649 (both open and undecided; submitted from this same wallet)",
+      "relationship": "The fixed-list attainment criterion and the two-target union value. #4642 states expressly that it says nothing about the TapeCoveredSplit formulation, and #4649 inherits the pointwise disjointness as an upstream hypothesis without examining it. Neither overlaps this claim, which is about whether that hypothesis can be dropped at all."
+    }
+  ],
+  "research_direction": "The exact parameter frontier at which the split bound stops being a probability below one.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the docstrings of the split coverage definition and its bound for assertions the pinned tree never proves, then checked which neighbouring event the library had bothered to formalise."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/split-coverage-disjointness-is-necessary.json",
+    "reproduce": "Formal Lean over VCVio at the pinned commit 27feb655b193341c6405d05ec4b0028284b44779. Build: lake env lean -M 12000 on the artifact source as its only file against a built VCVio at that commit, importing only VCVio.CryptoFoundations.HardnessAssumptions.KeyedHash.Covering; exit 0 with an empty log, warnings included, both plainly and wrapped in a fresh namespace. #print axioms on the theorem gives exactly [propext, Classical.choice, Quot.sound]; no sorry, no admit, no native_decide, no maxHeartbeats; scopes balanced one to one. The statement is 790 characters and holds a single := , the final one before by, with no tactic block inside it. Both helper lemmas are private, so the checker reports reachableDefinitions []. The submitted artifact is 5957 bytes, sha256 dbab5d2a6024aaa050297a6577c868c927edd73b04b8037853f75e339c484e3b."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proof of the two assertions the split coverage docstring makes without proof: that a shared position makes the event the whole space of mass one, and that the bound is then false rather than loose; together with the witness-count condition under which its right-hand side is a probability below one."
+  },
+  "limitations": "Falsity is shown at the parameters where the witness count qh * qs ^ k is smaller than 2 ^ h * 2 ^ (a * k). That condition is sufficient and is not shown necessary: for larger families the right-hand side may exceed one on its own, and the bound is then vacuously true even with a shared position, so the exact frontier is left open and is the stated research direction. The mass is computed for the independent uniform digest tape the pin uses, not for a random-oracle run or any game, so the corresponding statement for the transported bound is not claimed. Only the split formulation is treated: the tuple formulation TapeCoveredReuse has its own freshness clause, already handled upstream, and targetCoverBound itself is neither improved nor weakened here. Nothing here bears on whether the injectivity hypotheses of the neighbouring bounds can be dropped."
+}
