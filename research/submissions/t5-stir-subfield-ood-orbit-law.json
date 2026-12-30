@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "STIR out-of-domain sampling over subfield data: Galois-orbit bound with simultaneous attainment for large balls",
+  "claim": "Let K and F be finite fields with [Algebra K F], let iota be a finite type with DecidableEq, let d : iota -> K be an embedding, and let D = d.trans (algebraMapDomain K F). Fix natural numbers k and a with 0 < k <= a <= |iota| such that domainComplement D is nonempty, and set delta = 1 - a / |iota|. For any base-field word f : iota -> K and sample count s : Nat, let P(f, s) = listDecodingCollisionProbability D (algebraMap K F . f) delta s k hc, and let B(s) be the fraction of s-tuples r : Fin s -> domainComplement D whose union of Gal(F/K)-orbits { sigma((r i).val) : i in Fin s, sigma in (F equiv_a[K] F) } has ncard strictly less than k. Theorem StirSubfieldOodOrbit.result proves two claims: (1) For every f : iota -> K and every s : Nat, P(f, s) <= B(s), independent of the F-list size. (2) Whenever |K|^(|iota| - 1) < hammingBallVolume |K| delta |iota|, there exists one fixed centre f : iota -> K such that P(f, s) = B(s) holds simultaneously for all s : Nat (with the colliding pair of close codewords possibly depending on the sample tuple r).",
+  "novelty": "ArkLib OutOfDomSmpl.out_of_dom_smpl_1 bounds listDecodingCollisionProbability by (l * (l - 1) / 2) * ((k - 1) / (|F| - |iota|))^s, which degrades with the extension-field list size l. A provisionally accepted STIR in-domain root-budget frontier report tightens the per-sample factor to R / m using Hamming triangle inequality and attains equality at two codewords when 1 <= k <= n, n + 2 <= 2 * e + k, and e + 2 * k <= n + 1, but remains list-size dependent over arbitrary extension fields. Credited pq-theory work covers Mathlib-only OOD disambiguation and end-to-end RS-IOPP soundness without Galois orbits, subfield list collapse without OOD sampling, correlated agreement on subfield cosets via mask subspaces, and KKH26 multiplicative m-orbit families without OOD sample orbits, while a rejected fixed-list OOD report characterizes pairwise-disjoint d-point agreement for a fixed polynomial list rather than Hamming-ball centers. Here, base-field agreement on at least k <= a points forces every close degree-<k codeword over F to commute with all K-automorphisms of F, so agreement at any OOD point propagates across its entire Gal(F/K)-orbit. Two distinct close codewords can therefore collide on r only when the orbit union has size below k, giving the list-size-independent bound P(f, s) <= B(s). Conversely, when the K-Hamming ball exceeds |K|^(|iota| - 1), double counting yields a fixed word f with base-field list L larger than |K|^(k - 1). For any r with orbit union size below k, the nodal polynomial of the orbit union descends to a nonzero K-polynomial p of degree below k, and a secant pigeonhole argument along p in L x K produces distinct close codewords lifting to an F-collision on r for every sample count s from the same centre f.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Stir/OutOfDomSmpl.lean#L40-L159",
+      "relationship": "Defines domainComplement, listDecodingCollisionProbability, and out_of_dom_smpl_1 via a list-dependent union bound over codeword pairs, without Galois-orbit descent or attainment."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Stir/MainThm.lean#L28-L41",
+      "relationship": "Identifies the STIR per-round out-of-domain sampling error target using the pair-counting bound rather than a subfield-data orbit envelope."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ed0f26b2cbd6f7061666a7c79ab9cc84f0565d12/reports/pr-4545-50a20245c65f-5f73e18c4010.json",
+      "relationship": "Provisionally accepted STIR in-domain root-budget frontier for OutOfDomSmpl.listDecodingCollisionProbability over arbitrary extension-field words, keeping a choose(floor(l), 2) factor and attaining for 1 <= k <= n, n + 2 <= 2 * e + k, and e + 2 * k <= n + 1 without Galois-orbit descent."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/t5-rs-ood-disambiguation-end-to-end-iopp-soundness.json",
+      "relationship": "Credited Summit T5 Mathlib-only OOD disambiguation and end-to-end RS-IOPP soundness theorem using pair-counting bounds over arbitrary fields without ArkLib OutOfDomSmpl or subfield Galois-orbit compression."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ed0f26b2cbd6f7061666a7c79ab9cc84f0565d12/reports/pr-465-a3c20f88bf70-cc5fc79f967a.json",
+      "relationship": "Rejected fixed-list OOD collision bound characterizing pairwise-disjoint d-point agreement sets for a fixed polynomial list rather than Hamming-ball list-decoding centers over subfield data."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/rs-subfield-centre-list-collapse.json",
+      "relationship": "Proves extension-field Reed-Solomon list collapse at agreement >= k and exact excess at k - 1 for subfield centres, without OOD collision probability or simultaneous attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/t5-subfield-domain-rs-hypergeometric-ca-lower.json",
+      "relationship": "Establishes correlated agreement lower bounds on subfield cosets via mask subspaces, rather than STIR OOD sampling collision probabilities."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/t5-kkh26-m-orbit-useful-family-rs-list-ca.json",
+      "relationship": "Constructs KKH26 multiplicative m-orbit useful families for list-size and CA lower bounds, distinct from Gal(F/K) sample orbits in OOD sampling."
+    }
+  ],
+  "research_direction": "Summit T5: out-of-domain sampling collision bounds for Reed-Solomon codes over subfield data",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the Galois-orbit OOD upper bound and simultaneous large-ball extremizer from pinned ArkLib OutOfDomSmpl, ReedSolomon, and Mathlib Galois/Lagrange lemmas, after checking pq-theory research submissions and ArkLib Stir modules."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-stir-subfield-ood-orbit-law.json",
+    "reproduce": "Run pnp check research/submissions/t5-stir-subfield-ood-orbit-law.json --lean with Policy v7 (Lean 4.36.0) and pinned Docker image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c targeting StirSubfieldOodOrbit.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the Galois-orbit out-of-domain collision bound and simultaneous attainment construction, and formalized StirSubfieldOodOrbit.result in Lean 4.36.0 with AI assistance."
+  },
+  "limitations": "Both claims restrict the evaluation domain d and received word f to the base field K, and do not cover arbitrary extension-field domains or words. The upper bound B(s) equals 1 whenever s * [F : K] < k, because s Galois orbits contain at most s * [F : K] elements. Simultaneous attainment requires the K-Hamming ball volume to exceed |K|^(|iota| - 1), which forces small agreement a relative to |iota| for large |K| since d : iota -> K implies |iota| <= |K|. In particular, this large-ball attainment premise lies outside the documented STIR soundness radius regime (requiring a > k + 1 and a^2 > k * |iota| in ArkLib MainThm.lean, where the Hamming ball volume is at most |K|^(|iota| - 1)), so attainment serves as an extremal tightness result outside STIR's operational parameters. Finally, the colliding pair witnessing equality may vary with the sampled points r, and the theorem bounds single-round OOD collision probability rather than full multi-round STIR IOPP soundness."
+}
