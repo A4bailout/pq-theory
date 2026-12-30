@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: at three errors every scalar code of length n < τ and redundancy ≤ 4 passes line-to-flat CA transfer, any field, no line-error-0 hypothesis; τ ≤ 3q+1",
+  "claim": "Selected theorem LowRed.result (Lean 4.36.0, pinned ArkLib@08dd9464 with its Mathlib; dependencies #4598 and #2688; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations: ProximityGap.caError, CoreDefinitions.AffineLineGenerator, CoreDefinitions.AffineSpaceGenerator F s, Submodule.span, Module.finrank of the quotient (ι → F) ⧸ C, IsLeast. F is a finite field, q = |F|, C ⊆ ι → F a scalar linear code of length n = |ι| and redundancy r = dim (ι → F)/C, both radii at three errors (⌊δ_fld·n⌋ = ⌊δ_int·n⌋ = 3). For every F there is τ, the threshold of #4598, with: (1) τ is the least size of a pair-covering set S ⊆ F⁴ (every two vectors lie in the span of at most three points of S); (2) τ ≤ 3q + 1; (3) if n < τ, every code of length n with r ≤ 4 has caError(affine space, s) = caError(affine line) for every s ≥ 1, with no hypothesis on the line error. As class statements: every code with r ≤ 4 and n < τ passes (this root); for each n ≥ τ some code of length n fails (#4598 (5), not restated in the root, to keep the canonical statement under the size cap). Proof of (3). By #2688 (A) a failure needs (i) every pair whose affine line is entirely close is jointly close, and (ii) a stack that is not jointly close with an entirely close flat. In the syndrome space Q = F⁴ (r ≤ 3 is trivial) let U be the union of the spans of three columns and W the span of the flat; W ⊆ U and W lies in no 3-column span. If W = Q, (i) makes the columns pair covering, so n ≥ τ. Otherwise dim W = 3 (a 2-dimensional W would lie in one 3-column span, by (i)) and U = Q, which again gives pair covering: for y ∉ U, every 2-dimensional R ⊆ W lies in a 3-column span; it leaves W, or adding a column outside W gives three columns spanning a 3-space through R that leaves W. That 3-space meets y + W in y + {v : λ_R φ_R(v) = 1}. Lemma T (second moment over F³): for any nonzero multiples λ_φ φ of the nonzero functionals of F³, some d ≠ 0 sees every nonzero value. So every y + t d (t ≠ 0) is in U, the line d + F y lies in U, and (i) puts y in a span: contradiction. Proof of (2): the apex e₄ and the 3q points of the triangle x₁x₂x₃ = 0 in the plane x₄ = 0. Every pair lies in a hyperplane through e₄; its trace on x₄ = 0 is a line meeting the triangle in two independent points, and e₄ with these two spans the hyperplane.",
+  "novelty": "New idea in one sentence: a second-moment transversal lemma over F³ shows that a 3-dimensional subspace of the three-error union lying in no 3-column span forces the whole 4-dimensional syndrome space into the union; this removes #4598's line-error-0 hypothesis for every code of redundancy ≤ 4 over every finite field. #4598 (credited, another wallet) states as limitation (1): 'whether every scalar code of length n < τ passes the transfer at three errors is open (it reduces to a direction-set statement in AG(3,q); exhaustive at q = 2, n = 4 and random searches at q = 3 found no counterexample)', and as limitation (2): 'τ is not given in closed form: the root proves 5 ≤ τ ≤ 4q and τ = 5 at q = 2 only.' This record settles (1) for all codes of redundancy ≤ 4 and every q (formal), and for all codes when q ≤ 5 (paper proof, not formalised; q = 5 uses one exhaustive computation; see limitations). It improves (2) to τ ≤ 3q + 1 for every q (formal; the triangle cone), below 4q for every q ≥ 2. Not new: (1) restates τ as the least pair-covering set, which is immediate from #4598's lemma that Mode B implies pair covering; the failure for n ≥ τ is #4598's (5). Remark (external, not formalised): cutting blocking sets of PG(3,q) have at least 3(q+1) points (Alfarano–Borello–Neri–Ravagnani 2022), so with (2) no Mode B set attains τ for any q. Consumer: (3) lets a bound on ArkLib's affine-line caError of such a code be used unchanged for s-dimensional affine-space batching (AffineSpaceGenerator), the T5 correlated-agreement quantity of #2688 and #4598. Lemma T, the complete-space lemma and the triangle cone appear in none of #4598, #2688 or #3929 (the two-error analogue, which uses double blocking sets of PG(2,q)).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4598 (credited)",
+      "relationship": "Another wallet. Three-error threshold τ on the class of codes with line error 0 (transfer iff n < τ), 5 ≤ τ ≤ 4q, τ = 5 at q = 2. Declared dependency: its root gives τ and its IsLeast property, and its (5) is the converse; its lemmas JC, jp_iff, close_iff, caError_congr_fld, caError_eq_one_of_bad, jc_span, psi_mem_span_of_agree, exists_small_cover, ker_vec and pairCov_of_modeB are used. This record closes its limitation (1) at redundancy ≤ 4 and improves its bound 4q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2688 (credited)",
+      "relationship": "Another wallet. Affine-flat CA of every module code is the line CA or 1; equality under a far-point hypothesis. Declared dependency: its root (far-point case) gives the equality once our argument shows every stack that is not jointly close has a far point."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3929 (credited)",
+      "relationship": "Another wallet. Two-error analogue: all scalar codes of length n pass iff n < the double blocking number of PG(2,q). Our span_close3 and the bad-pair case split of transfer_low follow its span_close and transfer_of_no_db, rewritten for three errors (CC0). Its core argument (double blocking, Jamison) is not used; ours is Lemma T and the complete-space lemma."
+    },
+    {
+      "reference": "G. N. Alfarano, M. Borello, A. Neri, A. Ravagnani, Three combinatorial perspectives on minimal codes, SIAM J. Discrete Math. 36 (2022)",
+      "relationship": "Lower bound (k−1)(q+1) for cutting (strong) blocking sets of PG(k−1,q); quoted only in the remark that Mode B sets of PG(3,q) are larger than 3q+1. Not used in the proof, not formalised."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Pinned definitions of caError and of the affine line and affine space generators, used verbatim in the root."
+    }
+  ],
+  "research_direction": "Summit T5 correlated agreement bounds: exact three-error line-to-flat transfer for scalar codes (#4598 open item)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4598",
+        "title": "T5: three-error line-to-flat CA threshold for scalar codes with line error 0: transfer iff n < τ, a 4-space configuration number, 5 ≤ τ ≤ 4q (formal)",
+        "authors": [
+          "author of PR #4598 (another wallet)"
+        ],
+        "relationship": "Gave the question (its limitations (1) and (2), quoted in the novelty), the threshold τ and the failing code. Lemma T, the complete-space lemma, the reduction for redundancy ≤ 4 and the triangle cone are ours.",
+        "priority_evidence": "Credited and merged; checked 2026-12-30."
+      }
+    ],
+    "discovery_basis": "Started on 29 Dec 2026 from #4598's limitations. A scout reduced the failure to dim W = 3 and found τ(3) = τ(4) = 8 by exhaustive computation; a maths pass then found Lemma T, the complete-space lemma, the triangle cone and the q ≤ 5 counting; an independent review re-derived each step and re-ran M(3), M(4), M(5), the triangle cone for q ≤ 5 and τ(3), τ(4) with its own code (not evidence). The redundancy ≤ 4 theorem and τ ≤ 3q + 1 were then proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/three-error-transfer-low-redundancy.json",
+    "reproduce": "Run pnp check research/submissions/three-error-transfer-low-redundancy.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2, ArkLib@08dd9464). Dependencies pr-4598-cbaca9b356a8-768d8c931941 and pr-2688-870cb90cfb38-4fe219239948 (manifest from research); proof_body_uses lists both. Selected theorem LowRed.result; no bundle definitions in the canonical statement. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4598-cbaca9b356a8-768d8c931941",
+      "use": "LowRed.result first applies TripleMode.result of #4598 to get τ, and its IsLeast property over Mode A or Mode B sets of F⁴ (turned into (1) with pairCov_of_modeB). Its lemmas JC, jp_iff, close_iff, caError_congr_fld, caError_eq_one_of_bad, jc_span, psi_mem_span_of_agree, exists_small_cover and ker_vec are used in transfer_low, the syndrome bridge and the triangle cone.",
+      "importance": "It supplies the threshold τ whose meaning (3) extends (its (5) is the converse) and the code-to-syndrome lemmas. The new parts, Lemma T, the complete-space lemma, core and the triangle cone, do not use it beyond these lemmas."
+    },
+    {
+      "id": "pr-2688-870cb90cfb38-4fe219239948",
+      "use": "In part (3), LowRed.result applies conjunct 1 of CaFlat.ca_line_to_flat_transfer_and_full_flat_obstruction with its far-point disjunct (part (A) of #2688), after transfer_low has shown that every stack that is not jointly close has a far point on its flat.",
+      "importance": "It supplies the exact equality caError(space_s) = caError(line) in the far-point case. Parts (1) and (2) do not use it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: τ, its IsLeast property, the failing code (#4598 (5)) and the code lemmas (#4598, through the dependency); the far-point transfer (#2688, through the dependency); the shape of span_close3 and of the bad-pair case split (#3929, rewritten for three errors); the ABNR22 bound in the remark. Ours: Lemma T (transversal), the complete-space lemma, the reduction core for redundancy four with the syndrome bridge, the triangle cone and τ ≤ 3q + 1, the q ≤ 5 paper proof, and the Lean formalization. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "(1) Formal only for redundancy ≤ 4. For redundancy ≥ 5 there is a paper proof (not formalised) only for q ≤ 5: q = 2 is immediate (n < τ(2) = 5 forces redundancy ≤ 4); dim W ≥ 4 and a class 4-space inside U are handled for every q as in (3); the remaining 'split' case (dim W = 3 and every class 4-space W + ⟨u⟩ meets the complement of U) is excluded by counting the q²+q+1 lines of PG(W) the classes must cover. If n₀ ≥ 2 columns lie in W they span one line ℓ₀, covered for free, and a class covers at most M(q) − 1 other lines; if n₀ ≤ 1 no line is free and a class covers at most M(q); a class with two columns covers at most n₀ lines. M(q) is the largest partial transversal of the dual of F³ missing a value at every point: M(3) = 1, M(4) ≤ 5 on paper, M(5) = 6 by exhaustive computation (re-run independently, not formal). This gives n ≥ 27, 14, 17 > 3q+1 for q = 3, 4, 5. (2) For q ≥ 7 and redundancy ≥ 5 the question stays open. It would follow from our closed-set conjecture (a proper subset of AG(3,q) closed under lines with q−1 points inside contains affine planes of at most q+1 directions; ours, not Ball's cylinder conjecture), supported only by random experiments; M(7) ≥ 12 is from a search stopped at 500 s (unaudited). (3) τ has no closed form: τ(2) = 5 (#4598); τ(3) = τ(4) = 8 by exhaustive computation with a fixed frame (independently re-checked, not formal); τ(5) ≥ 9 is an unaudited computation. (4) The converse is #4598's (5) for all codes and is not restated in our root; no converse restricted to redundancy ≤ 4 is formalised. (5) Three errors and scalar codes only; caError is ArkLib's worst case over stacks; no protocol statement and no milestone."
+}
