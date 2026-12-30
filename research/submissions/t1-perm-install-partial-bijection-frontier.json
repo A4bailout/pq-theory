@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 permutation-programming install exact frontier: sequential swaps realize a program iff it is a partial bijection, FreshProgram nodup not necessary",
+  "claim": "For every type alpha with decidable equality, every starting permutation p of alpha, and every finite program (list of edges) in pinned VCVio@27feb655 OracleComp.PermutationConditioning.install, three exact facts: (1) install p program maps every programmed source to its target if and only if the program is a partial bijection, meaning equal sources have equal targets and equal targets have equal sources; (2) under that condition the installed values on programmed sources are independent of the starting permutation; (3) a repeated edge [(a,b),(a,b)] is always realized although it never satisfies FreshProgram with empty trace, so the upstream FreshProgram distinctness hypothesis is sufficient but not necessary for deterministic realization. No finiteness hypothesis on alpha is needed.",
+  "novelty": "Pinned VCVio proves map_install_uniformPermutations only under FreshProgram (pairwise distinct sources and targets, fresh against a trace) and only as a statement about uniform extension laws; ArkLib install_preserves_normal preserves one safe edge. Neither determines when deterministic sequential swap installation realizes an arbitrary program. This settles that boundary exactly for every starting permutation and every (possibly infinite) alpha: partial bijection is necessary and sufficient, repeated edges are harmless, conflicts are fatal by the iff, and FreshProgram nodup is strictly stronger than needed. It is the deterministic programming frontier underneath the T1 QRPM permutation-programming and duplex-sponge state-restoration bounds, not a counting bound, not a threshold installment, and not a specialization of the credited trace-compatibility card, which classifies existence of some extension rather than what the named install algorithm computes.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 OracleComp.PermutationConditioning.install and FreshProgram (VCVio/OracleComp/Constructions/RandomPermutation/Conditioning.lean)",
+      "relationship": "The pinned definitions whose exact realization boundary this settles; upstream assumes FreshProgram distinctness for the uniform-law install theorem and never characterizes deterministic realization of arbitrary programs."
+    },
+    {
+      "reference": "VCVio@27feb655 OracleComp.PermutationConditioning.map_install_uniformPermutations",
+      "relationship": "Shows install sends a uniform extension law to the extended trace law under FreshProgram; it does not state which programs install realizes pointwise, nor that repeated edges work, nor that conflicts fail for every starting permutation."
+    },
+    {
+      "reference": "ArkLib@08dd9464 OracleComp.DualTable.install_preserves_normal",
+      "relationship": "Preserves a single already-correct edge whose endpoints avoid the program (NormalSafe); the duplicate-edge case is excluded there, while the preservation lemma here allows compatible repetitions and yields the full iff."
+    },
+    {
+      "reference": "pq-theory PR #4194 (merged): exact random-permutation trace compatibility frontier, slug random-permutation-trace-compatibility",
+      "relationship": "Closest credited card: classifies when some permutation extension of a trace exists (partial bijection) and one-edge programming. Distinct from this result, which characterizes the named multi-edge install algorithm itself for every starting permutation and shows FreshProgram nodup is not necessary; no slug, brick, or PR mentions install or FreshProgram."
+    }
+  ],
+  "research_direction": "T1 QRPM permutation programming: exact deterministic install realization frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Triple dedupe 2026-12-30: 1197 pq-theory research submission slugs scanned, no install or FreshProgram slug (nearest random-permutation-trace-compatibility, distinguished in prior_art); GitHub PR search in MuncleUscles/pq-theory for FreshProgram returned 0 hits, install returned 5 hits on unrelated topics (Merkle leaf support, XMSS key cover, QROM programmability), PermutationConditioning returned only #4194; code search in pq-theory for PermutationConditioning.install, FreshProgram and install_realizes each returned 0 hits, so no credited card or brick carries this install frontier. Fresh angle per brief: T1 duplex-sponge cursor frontier already occupied (PRs #2487/#2697), capacity bounds occupied (#4181), private coins occupied (#4016), no Keccak definitions exist in the pinned libraries for T2, so the target is the ArkLib/VCVio permutation-programming layer feeding duplex-sponge Fiat-Shamir."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-perm-install-partial-bijection-frontier.json",
+    "reproduce": "Bundle imports VCVio.OracleComp.Constructions.RandomPermutation.Conditioning and Mathlib.Tactic at VCVio@27feb655, Lean 4.36.0; theorem Contribution.result. Mirror-verified with pinned install/FreshProgram definitions copied verbatim as stubs, lean --trust=0 -DmaxHeartbeats=20000 exit 0, axioms only propext, Classical.choice, Quot.sound. Triviality probe (trivial/omega/decide/simp on each of the 3 conjuncts at 400000 heartbeats): 0 of 3 parts closable. No bare simp, no generated match or splitter names; statement references only pinned upstream declarations."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8904c297421c32d38B3035061a5aC55d69a866ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection with triple dedupe across T1/T2 and ArkLib non-CodingTheory surfaces, exact partial-bijection frontier statement design including the repeated-edge FreshProgram separation, preservation-under-compatible-repetition induction, Lean formalization and mirror verification."
+  },
+  "limitations": "The result characterizes deterministic realization by install alone; it does not reprove the uniform extension law under FreshProgram, does not determine install values off the programmed sources, and says nothing about quantum (QROM) programming or duplex-sponge concentration bounds that consume permutation programming downstream."
+}
