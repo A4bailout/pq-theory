@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon list size at radius c/n is at least C(n,c) for every codimension 1<=c<n, explicit centre x^(n-c)",
+  "claim": "Summit T5 (list decoding capacity), stated over pinned ArkLib ReedSolomon.code, Code.closeCodewordsRel, Code.Lambda. For every finite field F, evaluation domain of length n and every codimension 1<=c<n, the explicit centre w_i=(domain i)^(n-c) has at least C(n,c) codewords of the codimension-c Reed-Solomon code within relative radius c/n, and Lambda at radius c/n is likewise at least C(n,c). Words are Lagrange interpolants of w on complements of c-subsets; distinct subsets give distinct words by degree-versus-roots (X^(n-c) minus an interpolant has degree n-c, leading coefficient 1, cannot vanish on n-c+1 points). Example: n=5,c=3 over ZMod 7 gives list size at least C(5,3)=10 at radius 3/5. Downstream: ArkLib ListDecodability Bounds maintenance (JH01/ABF26 Thm 3.14 high-rate coverage gap) and FRI/RS list-decoding parameter checks at rate (n-c)/n, radius c/n.",
+  "novelty": "For every Reed-Solomon evaluation domain of length n and every codimension\n1 <= c < n, the explicit centre w_i = (domain i)^(n-c) has at least C(n,c)\ncodewords of the codimension-c code within relative radius c/n, and the\nsame C(n,c) bound holds for Code.Lambda. The words are Lagrange\ninterpolants of w on complements of c-subsets. Distinct subsets give\ndistinct words by a degree-versus-roots argument: two interpolants agree\nwith w on at least n-c+1 points, but X^(n-c) minus an interpolant has\ndegree n-c and leading coefficient 1, so it cannot vanish that often.\n\nThis closes the gap left open by the codimension-one upstream lemma\n(rs_codimension_one_list_size, linear bound, centre outside the code) and\nby the merged codimension-two bound, whose limitations state that\ncodimensions above two would need a word outside a larger enlargement;\nthat separation mechanism has no analogue for c >= 3, and the present\nexplicit centre plus root-count separation replaces it, changing the count\nfrom linear to the exact binomial C(n,c) (cubic already at c = 3). The\nElias volume bound (lambda_ge_elias_volume) does not subsume this: at\nq ~ n and radius c/n its main term is about C(n,c)(1-1/q)^c, strictly\nweaker, and it is an averaging existence statement with no explicit\ncentre and no Reed-Solomon structure. Downstream users are the ArkLib\nListDecodability Bounds maintenance surface (the JH01/ABF26 Thm 3.14\nhigh-rate coverage gap) and FRI/Reed-Solomon list-decoding parameter\nchecks at rate (n-c)/n, radius c/n. Example: n = 5, c = 3 over ZMod 7\ngives list size at least 10 at radius 3/5.",
+  "limitations": "Lower bound only: no exact list size, no matching upper bound, radius exactly c/n and centre exactly x^(n-c); other radii/centres and folded RS not covered. Lambda bound is the same-statement consequence of the closeCodewordsRel count, not an independent classification.",
+  "research_direction": "Summit T5: Reed-Solomon list-size lower bounds at high rate over pinned ArkLib, closing the codimension-above-two gap left by the merged codimension-two bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4445",
+      "relationship": "Merged codimension-two RS list bound; its limitations leave codimension above two open (enlargement-word separation has no c>=3 analogue). This piece closes that gap for every 1<=c<n with explicit centre x^(n-c) and degree-root separation, count C(n,c)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4358",
+      "relationship": "Merged printed-profile list-size upper bound, opposite direction and different parameter shape; not a lower bound at radius c/n for arbitrary codimension."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations mining 2026-12-29 over merged #4445 (codimension above two explicitly open) and upstream rs_codimension_one_list_size (c=1 linear bound); closest-5 plus closed double-check live via gh 2026-12-29, no arbitrary-codimension C(n,c) lower bound found.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4445",
+        "title": "Summit T5: the codimension-two Reed-Solomon list bound at the rate ArkLib prints, for the coverage its own docstring records as open",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Merged codimension-two RS list bound; its limitations leave codimension above two open (enlargement-word separation has no c>=3 analogue). This piece closes that gap for every 1<=c<n with explicit centre x^(n-c) and degree-root separation, count C(n,c).",
+        "priority_evidence": "Merged 2026-12-29T03:26:54Z; state/title re-read live via gh 2026-12-29 18:52 CST window."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4358",
+        "title": "T5: printed profile list size 3 at rate (n-2m)/n forces m(s+3) <= 2n",
+        "authors": [
+          "halihalibt"
+        ],
+        "relationship": "Merged printed-profile list-size upper bound, opposite direction and different parameter shape; not a lower bound at radius c/n for arbitrary codimension.",
+        "priority_evidence": "Merged 2026-12-28T15:00:26Z; state/title re-read live via gh 2026-12-29 18:52 CST window."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-codimension-choose-list.json",
+    "reproduce": "pnp check research/submissions/t5-rs-codimension-choose-list.json --lean (Policy v7, Lean 4.36.0; import ArkLib.Data.CodingTheory.ListDecodability.Bounds.ReedSolomon)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: limitations mining over merged #4445, explicit-centre construction and degree-root separation design, Lean formalization, submission packaging."
+  }
+}
