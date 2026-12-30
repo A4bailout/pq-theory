@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact StrongLineDecodable frontier of pinned ArkLib FRS line decoding - whole space caps at b = min(a,2), zero code at b = a (formal)",
+  "claim": "Proves Contribution.result over pinned ArkLib@08dd9464 CodingTheory.FrsInternal.StrongLineDecodable and lineCloseSeeds (import ArkLib.Data.CodingTheory.ProximityGap.CapacityBounds.Frs.LineDecoding): for nonempty block index and folding width s>0, StrongLineDecodable univ 1 a b iff b<=min(a,2) or |F|<a, and for every radius delta, StrongLineDecodable {0} delta a b iff b<=a or |F|<a. The b=3 cliff for the whole space is witnessed by quadratic seeds gamma^2*w, which no affine codeword line matches at three seeds; b<=2 is attained by interpolating the line through one or two seeds.",
+  "novelty": "Rechecked 2026-12-30 with single-word GitHub PR search of pq-theory (open, merged and closed): StrongLineDecodable only own #4680 closed pre-merit (isolated OfNat annotation failure, merit not judged), lineCloseSeeds 0, lineDecodable 0, sharpSubspaceProfile 0, cs25OverlapSum 0. Neighbouring subspace-design results #4585 (open), #3863/#3610/#4109 (merged) concern the printed profile list size, not the exact (a,b) frontier of StrongLineDecodable itself. Upstream ArkLib at the pin proves strongLineDecodable_of_subspaceDesign and boosting lemmas but no exact frontier for the whole space or zero code.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Frs/LineDecoding.lean",
+      "relationship": "Pinned definitions lineCloseSeeds and StrongLineDecodable, and upstream boosting/subspace-design implications; no exact (a,b) frontier for the whole space or zero code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4585",
+      "relationship": "Open subspace-design profile list-size result; different substance, not the exact StrongLineDecodable frontier."
+    }
+  ],
+  "research_direction": "Summit T5 folded Reed-Solomon proximity gaps: exact parameters of the strong line-decoding predicate that subspace-design bounds feed into.",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Enumerated pinned ArkLib@08dd9464 CodingTheory definitions not screened in earlier hunts; StrongLineDecodable and lineCloseSeeds had zero single-word PR hits including synonyms, and the exact (a,b) frontier has a sharp quadratic-seed obstruction at b=3.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Frs/LineDecoding.lean",
+        "title": "FRS line decoding for proximity gaps",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "Supplies the pinned StrongLineDecodable and lineCloseSeeds definitions whose exact frontier is proved here.",
+        "priority_evidence": "strongLineDecodable_of_subspaceDesign and boosting lemmas give sufficient conditions only, with no exact frontier"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-strong-line-decodable-exact-frontier.json",
+    "reproduce": "Run pnp check --lean on this submission (Policy v7, Lean 4.36.0, ArkLib@08dd9464). Re-anchor of #4680, whose isolated run failed pre-merit on an unannotated {0} code set (OfNat metavariable); the code sets and zero codewords now carry explicit Set (ι → Fin s → F) / codeword type annotations, statement substance unchanged. Triviality on the exact root 0/6 (rfl/simp/decide/omega/tauto/constructor+simp)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted pinned-definition enumeration, novelty screening, proof and local verification."
+  },
+  "limitations": "Exact frontier is for the two extreme codes (whole space at radius 1, zero code at any radius); intermediate codes and radii below 1, where seed closeness restricts the quadratic witness, are not classified."
+}
