@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: ArkLib Reed-Solomon affine-combiner MCA error at loss zero and full agreement is exactly 1/q for n = d+2 and n = d+3, every d, field and domain (formal)",
+  "claim": "Selected theorem AffineExact.result (Lean 4.36.0, pinned ArkLib; no dependencies; axioms propext, Classical.choice, Quot.sound). For every finite field F (q = |F|), every injective domain ι ↪ F, every d, if |ι| = d + 2 or |ι| = d + 3 then ReedSolomon.affineMcaError domain d |ι| 0 = 1/q: with full agreement (A = n) and no lost agreement (s = 0), the worst-case fraction of affine challenges (α, β) that admit a degree <= d candidate for f + (α + βX)g on all n points but no witness pair (deg F0 <= d, deg G0 < d) is exactly 1/q.",
+  "novelty": "The case of loss s = 0, which #3284 excludes (its exact value 1/q needs s >= 1). New proof step: at full agreement a candidate forces linear equations on the top interpolation coefficients of f and g, so the challenges admitting a candidate form an affine subspace of F^2; when it is all of F^2 the coefficient equations force deg F0 <= d and deg G0 < d, i.e. a loss-0 witness, so no challenge is exceptional; otherwise at most q of the q^2 challenges are exceptional. The asymmetric witness degree (deg G0 < d) is exactly what makes the bound attained: f = X^(d+1), g = X^d gives q exceptional challenges. Covers the two columns n = d + 2 and n = d + 3 in one root.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3284",
+      "relationship": "Credited (another wallet): affine-combiner error exactly 1/q for loss s >= 1 below the line condition 3e + d + 2 <= n; loss s = 0 is excluded there and is the case treated here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3583",
+      "relationship": "Credited: scalar combiner error (1 + floor(e/(s+1)))/q; different combiner (scalar challenge)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3534",
+      "relationship": "Credited: Reed-Muller affine-combiner error vanishes iff loss reaches covering radius; different code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4753",
+      "relationship": "Ours, pending: general-r diagonal foldingMcaError; different quantity; not a dependency."
+    }
+  ],
+  "research_direction": "Summit T5 exact mutual correlated agreement errors of ArkLib Reed-Solomon combiners",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Brute force of the IsAffineExceptional definition over all word pairs, challenges, candidates and witnesses for small q and d gave maximum q in every case; the affine-subspace argument and the attaining pair were then found by hand and proved in Lean.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-affine-mca-error-loss-zero-full-agreement-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-affine-mca-error-loss-zero-full-agreement-exact.json --lean. Selected theorem: AffineExact.result (no dependencies). Checked axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Argument and Lean formalisation by AI agents (Claude Code and teammate agents) operated by the account holder; one self-contained file."
+  },
+  "limitations": "(1) Loss s = 0 and full agreement A = n only, for n = d + 2 and n = d + 3; larger n at loss zero is not treated. (2) One row; the interleaved affine combiner is not treated. (3) No correlated-agreement or proximity-gap consequence and no enrolled milestone is claimed."
+}
