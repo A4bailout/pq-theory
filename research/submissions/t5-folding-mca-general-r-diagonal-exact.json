@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib foldingMcaError = 1 − (1 − 1/q)^(2r) on the diagonal n = d + r + 2, A = d + 2, for every round count r ≥ 1, every d, field and domain (formal)",
+  "claim": "Selected theorem FoldGenR.result (Lean 4.36.0, pinned ArkLib@08dd9464 with its Mathlib fc4f59e5, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only the pinned ReedSolomon.foldingMcaError domain r d A. For every r ≥ 1, every d ≥ 0, every finite field F with q = |F| and every (d + r + 2)-point domain ι ↪ F (no other hypothesis, every characteristic): foldingMcaError domain r d (d + 2) = 1 − (q − 1)^(2r)/q^(2r); equivalently the minimum number of good challenges over all families is exactly q^r (q − 1)^(2r) of q^(3r).",
+  "novelty": "New idea in one sentence: after folding, a candidate on all d + r + 2 points exists exactly when one divided-difference functional F of the folded word vanishes, and F is a multilinear polynomial in the 3r challenges of total degree ≤ r in θ and ≤ r in (α, β) for fixed θ; a multilinear Schwartz–Zippel-type count (a nonzero multilinear polynomial of total degree ≤ D in N variables has ≥ (q − 1)^D q^(N − D) nonzeros) then gives ≥ q^r (q − 1)^(2r) good challenges for every family and every r, attained by the family x_i^(d+1)·J. This replaces the round-specific case analyses and handles all r uniformly.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4687 and https://github.com/MuncleUscles/pq-theory/pull/4688",
+      "relationship": "Our pending records for r = 2 (n = d + 4) and r = 3 (n = d + 5) on the same diagonal. They are the special cases r = 2, 3 of this theorem; this record uses a uniform argument for all r and is not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914",
+      "relationship": "Exact strip n ≤ d + r; this record treats the diagonal n = d + r + 2 outside it."
+    }
+  ],
+  "research_direction": "Summit T5 exact values of the CWYZ26 Reed-Solomon folding MCA error at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914",
+        "title": "Summit T5: ArkLib foldingMcaError is exactly 1-(1-1/q)^r (or 0 below threshold) on the whole strip n <= d + r",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Exact strip n ≤ d + r; this record treats the diagonal n = d + r + 2 outside it, for every r.",
+        "priority_evidence": "Credited and merged; checked 2026-12-30."
+      }
+    ],
+    "discovery_basis": "The r = 2 and r = 3 values q^r (q − 1)^(2r) of q^(3r) suggested a pattern; numerics for r = 4, 5 and exhaustive small cases supported it, and the divided-difference characterisation with the multilinear nonzero-count lemma was then found by hand and proved in Lean for every r and d."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folding-mca-general-r-diagonal-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-folding-mca-general-r-diagonal-exact.json --lean. Selected theorem: FoldGenR.result (no dependencies). Checked axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the divided-difference characterisation, the multilinear nonzero-count lemma and the extremal family for every round count, and proved the exact value for every r and d in Lean in one self-contained file."
+  },
+  "limitations": "(1) Only the diagonal n = d + r + 2, A = d + 2; other cells are not treated. (2) foldingMcaError is ArkLib's worst case over families of a probability over the challenges; no protocol soundness statement is derived and no enrolled milestone is claimed."
+}
