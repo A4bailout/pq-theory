@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact two-round ArkLib foldingMcaError on the whole diagonal n = d + 4, A = d + 2: 1 − (1 − 1/q)⁴ for every d, field and domain (formal)",
+  "claim": "Selected theorem FoldDiag.result (Lean 4.36.0, pinned ArkLib@08dd9464 with its Mathlib fc4f59e5, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only the pinned ReedSolomon.foldingMcaError domain r d A. For every d ≥ 0, every finite field F with q = |F| and every (d + 4)-point domain ι ↪ F (no other hypothesis, every characteristic): foldingMcaError domain 2 d (d + 2) = 1 − (q − 1)⁴/q⁴, i.e. the minimum number of good challenges is exactly q²(q − 1)⁴ of q⁶ on every cell of the diagonal n = d + 4, A = d + 2. The d = 0 cell is our pending #4674; every d ≥ 1 is new.",
+  "novelty": "New idea in one sentence: on this diagonal the excess dimension is 3 for every d, so a degree-≤ d + 2 candidate on all d + 4 points exists exactly when the fourth-order divided difference (Lagrange weights only, characteristic-free) of the folded word vanishes; splitting the families by the top coefficients into three strata and using a bilinear nonvanishing count in the challenges gives at least q²(q − 1)⁴ good challenges for every family and every d, attained by f = (0, 0, 0, x^(d+2)). One uniform argument replaces cell-by-cell work: the whole diagonal is settled at once.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4674",
+      "relationship": "Our pending exact value at d = 0 (n = 4, A = 2). It is the d = 0 instance of this theorem; not a dependency. This record extends it to every d with a uniform argument."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914 (research/submissions/arklib-folding-mca-error-exact-whole-strip.json, credited)",
+      "relationship": "Exact value 1 − (1 − 1/q)^r on the whole strip n ≤ d + r. The cell here (n = 4 = d + r + 2) is outside it; its value has exponent 4, not r = 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4105 (research/submissions/folding-mca-column-r2-exact-n3.json, credited)",
+      "relationship": "Exact two-round value on the column n = d + 3 at n = 3. Different column and different method."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4666",
+      "relationship": "Our pending exact value at d = 0, n = 3, A = 0. Disjoint cell, different mechanism; not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4452",
+      "relationship": "Exact multi-round error at high agreement; its condition 2n + d + r + 2 ≤ 3A fails here (12 > 6). Disjoint regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2141 (research/submissions/cwyz26-folding-mca-bound.json, credited milestone)",
+      "relationship": "The general CWYZ26 upper bound foldingMcaError_le. No enrolled milestone is claimed."
+    }
+  ],
+  "research_direction": "Summit T5 exact values of the CWYZ26 Reed-Solomon folding MCA error at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3914",
+        "title": "Summit T5: ArkLib foldingMcaError is exactly 1-(1-1/q)^r (or 0 below threshold) on the whole strip n <= d + r",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Exact strip; this record treats a cell two steps outside it.",
+        "priority_evidence": "Credited and merged; checked 2026-12-29."
+      }
+    ],
+    "discovery_basis": "Small-field exact counts at d = 2 (q = 7, 8, 9, 11, 13, 16) and spot checks at other d suggested that the value does not depend on d; the divided-difference and top-coefficient stratification were then found by hand and proved in Lean for every d."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folding-mca-two-round-diagonal-n-d4-a-d2-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-folding-mca-two-round-diagonal-n-d4-a-d2-exact.json --lean. Selected theorem: FoldDiag.result (no dependencies). Compiled locally with Lean 4.36.0 against ArkLib@08dd9464 (Mathlib fc4f59e5): no errors, no warnings; #print axioms gives [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found that the diagonal has constant excess dimension, the divided-difference stratification and the extremal family, and proved the exact value for every d in Lean in one self-contained file. Work done by AI agents (Claude and assistants) operated by the account holder."
+  },
+  "limitations": "(1) Only r = 2 and the diagonal n = d + 4, A = d + 2. Other cells of the columns, and r ≥ 3, are not treated. (2) foldingMcaError is ArkLib's worst case over families of a probability over the challenges; no protocol soundness statement is derived and no enrolled milestone is claimed."
+}
