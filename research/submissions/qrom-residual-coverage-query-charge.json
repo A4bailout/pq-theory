@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Adaptive multi-target QROM recording by residual coverage cost without a query cap",
+  "claim": "Let X be a finite address space and Y a finite additive abelian answer group of size N. Assign each pair (x,y) a finite set T(x,y) of labels. Assume decidable equality on addresses, answers and labels. Let v be a real score on finite label sets, monotone under inclusion and zero on the empty set. Write hit(D) for the union of T(x,y) over all pairs recorded in database D. For each x and D, let B be hit(D) after clearing the entry at x. Set c(x,D) = sqrt((6/N) * sum_y (v(B union T(x,y)) - v(B))^2), summing over all of Y. For any local interpretation I, program P over qromSpec X Y and input substate rho, run R = compressedRuntime X Y from the product of rho and the empty database state. The expected final score v(hit(D)), summed over all outputs without renormalization, is at most R.totalWeight for the following query charge. On each call input sigma the charge is ENNReal.ofReal(Re(trace(C * sigma))). The diagonal matrix C has entry c(x,D) at ((x,a),D) for every response register value a. The left side sums QuantumRuntime.potential K over the jointPost matrices at all outputs p, with K diagonal and K(D,D) = sqrt(v(hit(D))). There is no query bound premise.",
+  "novelty": "The charge uses the full vector of marginal gains for the current address and the records outside it. One answer can add several labels, and the score need not be additive or have unit increments. For example, if each of M distinct target answers contributes its own label at every address and other answers contribute none, counting labels gives sqrt(6*(M-r)/N) when r labels remain elsewhere. The proof bounds the change in the score itself rather than combining bounds for separate threshold events. In a phase cell, let V be the score diagonal and U the query matrix. Transpose symmetry of U makes VU - UV skew-symmetric. Pairing opposite entries before applying Cauchy-Schwarz saves a factor of two in the squared estimate. Nonnegative gains and the phase-cell row bound then give a positive semidefinite drop with charge c. The charge is independent of the response character, so it survives the Fourier change of basis. Induction on the program sums the drops over the actual branches, without padding them to a common depth.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/ProjectorEvent.lean#L108-L179",
+      "relationship": "Bounds the mass of one database label after q steps with a truncated oracle using global instability and query mass. Here the full compressed runtime charges a real score using the records outside each queried address."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a5212478a18eee5d086fb4bbb7f44dd443b21fc6/research/submissions/qrom-target-rank-depletion.json",
+      "relationship": "Bounds the event of reaching k distinct labels in q queries by a direct product. Its rank argument uses unit insertion increments. Here each pair contributes a set, and the conclusion controls a monotone real score in expectation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a5212478a18eee5d086fb4bbb7f44dd443b21fc6/research/submissions/qrom-graph-collision-profile.json",
+      "relationship": "Also prices a query using the database with one cell cleared. That result counts answers that flip a binary graph collision event and squares a sum of leakage amplitudes. Here the square root of a sum of squared score gains is taken inside each input weight."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CommutatorSharp.lean#L180-L190",
+      "relationship": "Supplies the 6/N bound on squared phase-cell row error for a nontrivial character. The proof weights off-diagonal entries by squared gains relative to an empty cell."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CollisionBlocks.lean#L84-L366",
+      "relationship": "Provides the block decomposition, chargedDrop and Fourier identities. The proof lifts a score inequality through these blocks and transports a different scalar charge for each address and cleared database."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Potential.lean#L301-L474",
+      "relationship": "Defines the trace potential and converts a positive semidefinite drop into a one-step inequality. The proof discharges that operator condition for the coverage score and shows its initial potential vanishes."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Emulated.lean#L130-L165",
+      "relationship": "Defines totalWeight and its recursion over local operations and calls. These rules sum the state-dependent charges without assuming a uniform bound on the number of calls."
+    }
+  ],
+  "research_direction": "Summit T1.4: Reusable compressed-oracle bounds for adaptive QROM programs with overlapping recording targets.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the residual charge by subtracting the score of the cleared database in each phase cell and exploiting transpose symmetry. The proof uses the pinned libraries directly, without importing any research artifact. The search covered the pinned compressed-oracle files, local merged and archived records, related worktrees and open contribution titles. It was not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-residual-coverage-query-charge.json",
+    "reproduce": "open-agent check research/submissions/qrom-residual-coverage-query-charge.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the coverage charge, formalized the phase-cell estimate and adaptive runtime bound, and checked the Lean proof and prior work with AI assistance."
+  },
+  "limitations": "The bound concerns the final compressed database in the ideal quantum random oracle model. It does not compare recorded targets with unrecorded output guesses or assert security for a concrete hash function. The right side uses the actual query states and may be infinite."
+}
