@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Batched FRI with one challenge for batching and the first fold recovers whole blocks",
+  "claim": "Fix a finite field F with decidable equality and a smooth coset FFT domain omega of size N = 2^n. Let s_0,...,s_k be positive fold exponents summing to S <= n, d >= 1 a final degree bound, and m,t >= 0. Set a_j = 2^s_j, N_j = N/(a_0...a_j), b_0 = m+1, b_j = 1 for j > 0, D = 2^S d, R = sqrt(D/N), M = t+3, tau = (1 + 1/(2M)) R, and B = sum_j (b_j a_j - 1) (M + 1/2)^7 N_j^2 / (3 R^3). Fix m+1 input words u_i : F -> F and adaptive prover maps choosing word j (1 <= j <= k) from the first j challenges. For challenge alpha in F^(k+1), word 0 is sum_i (alpha_0^a_0)^i u_i and fold 0 uses alpha_0. FriSharedBatchFold.result gives E of size <= |F|^k B such that for all alpha not in E and terminal polynomials q, letting A be the positions passing all folds and p_i interpolate u_i on omega(A), either the p_i satisfy the batched proximity relation at distance max(0,1-tau) with p_i(omega(y)) = u_i(omega(y)) whenever omega(y)^a_0 = omega(z)^a_0 for some z in A, or for all l >= 0 the degree and l uniform query checks pass with probability <= tau^l.",
+  "novelty": "Scalar fold bounds fix the input before the fold challenge. Here word 0 depends on the first fold challenge alpha_0, so conditioning on an independent batching seed fails. For first arity a_0, weights x^(a_0 i) shift row i's a_0 block coefficients into disjoint exponents a_0 i through a_0 i + a_0 - 1. Linearity of block interpolation turns the fold into one powers combination of (m+1)a_0 fixed coefficient words. The finite Johnson and constant-code agreement bounds charge degree (m+1)a_0 - 1 on the folded domain with one exceptional set for all candidate polynomials and agreement subsets. Regrouping coefficients yields degree-below-D polynomials matching every row on all passing blocks, so the row interpolants satisfy the degree bound and joint proximity despite the challenge-dependent first word. Fixing the other k challenges keeps each later word constant as its own challenge varies, giving the |F|^k factor without independence. For example, n = 16, s = (2,1,2), d = 128, m = 7, t = 0 gives tau = 7/24 and B = 3459370983620608/3.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Fri/Batched/Knowledge.lean",
+      "relationship": "Defines the batched proximity relation. The batching round samples a separate seed and chooses a witness by classical choice. Here the first fold challenge also determines the weights, and the witness consists of specified row interpolants."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Fri/Extraction.lean",
+      "relationship": "Defines the passing set and interpolates one input on selected passing positions. Here every original row is interpolated on the entire common passing set."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Fri/FoldingSoundness.lean",
+      "relationship": "Provides whole-block reconstruction from coefficient projections for a single word. We apply it row by row after separating the coefficients of the shared challenge fold."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/BCIKS20/CurveExplicit.lean",
+      "relationship": "Gives the explicit budget for a fixed powers curve. We use the underlying finite Johnson and constant-code bounds directly at the common rate D/N, then apply the budget to packed block coefficients on each smaller domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1a085443c1e8eac3f7a69e5305e490fe78abb8af/research/submissions/t5-fri-folding-agreement-failure-mca-exact-equivalence.json",
+      "relationship": "Identifies failure for one fixed input with a powers agreement event on its block coefficients. The first fold here acts on a challenge-dependent combination of several inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/d071efdcae9d5ec36ed0d7ac46812a919837fdcb/research/submissions/t5-rs-coset-folding-multiround-iopp-soundness.json",
+      "relationship": "Proves coset lifting and adaptive multiround soundness for scalar folding. The new step is the shared first challenge and recovery of the original rows, not the reverse induction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/04b901d2bee010d7e91fa0fe6b17ff78074acd37/research/submissions/t5-fri-foldtrace-query-soundness-exact-frontier.json",
+      "relationship": "Counts complete fibers of passing positions in scalar fold traces. Here each recovered row must agree on every such fiber despite the challenge-dependent first word."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/7a8a77aba9b1d5687b1f7f409f543f131d10a2bb/research/submissions/t5-cwyz26-shared-folding-survival.json",
+      "relationship": "Shares a fresh affine challenge triple across row pairs in each round. Here one field element controls both powers batching and the first coset fold."
+    }
+  ],
+  "research_direction": "Summit T5: Johnson-regime Reed-Solomon correlated agreement for batched FRI",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the shared challenge reduction by indexing block coefficients by row and coefficient number. Combined the pinned exact agreement and reconstruction lemmas with a direct count over challenge vectors."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fri-shared-challenge-batch-fold-block-extraction.json",
+    "reproduce": "Replay FriSharedBatchFold.result from the v2 artifact with the Policy v7 Lean 4.36.0 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the shared-challenge bound and block recovery proof in Lean with AI assistance."
+  },
+  "limitations": "The theorem covers the stated shared-challenge words and ArkLib query checks, not the stock independently seeded batching protocol or a full verifier reduction. Queries are ideal uniform samples with replacement. The bound |F|^k B becomes trivial when B >= |F|, and the query bound is trivial when tau >= 1 or l = 0. When m = 0 there is one input word, and when k = 0 there is only the shared fold. Interpolation uses the full passing set A, not sampled answers. No tightness, efficient extraction from sampled queries, or beyond-Johnson guarantee is claimed."
+}
