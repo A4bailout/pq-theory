@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact line MCA error n/q of ArkLib multiplicity codes umCode at k = s(n − 1) − 1, radius 1/n, every s ≤ char, field and domain (formal)",
+  "claim": "Selected theorem UmExact.result (Lean 4.36.0, pinned ArkLib@08dd9464 with its Mathlib fc4f59e5, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned ArkLib objects. For every finite field F with q = |F|, every injective domain ι ↪ F with n = |ι| ≥ 2 and every s ≥ 1 with ringChar F = 0 or s ≤ ringChar F: mcaError (univariatePowersGenerator F 1) (ReedSolomon.Multiplicity.umCode domain (s(n − 1) − 1) s) (1/n) = n/q. No small-q exception and no condition on the domain.",
+  "novelty": "New idea in one sentence: at k + 1 = s(n − 1) and radius 1/n the bad seeds of any line are covered by n affine witness sets (one per omitted domain point), giving at most n bad seeds for every family, and the monomial pair U1 = jets of X^k, U0 = jets of X^(k+t) (t = 1 if char ∤ s, t = s if char = s) attains n bad seeds; so the error is exactly n/q, uniformly in s, domain and characteristic.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4163",
+      "relationship": "Exact one-error MCA (3/q or 4/q, decided by a quartic square test) for two-jet codes umCode D (2n − 4) 2. We treat the next dimension k = s(n − 1) − 1 (k = 2n − 3 when s = 2) for every s, where the value is uniformly n/q; different cell, no overlap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4249 and https://github.com/MuncleUscles/pq-theory/pull/3222",
+      "relationship": "Lower bounds on UM line mcaError (≥ 3/p at s = 2 < p, Frobenius bound in characteristic p). They give bounds, not exact values, and not at this boundary dimension."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2154",
+      "relationship": "Curve MCA upper bound for UM codes at radius 1 − k/(sn) − 2/t (LXYYZ26 regime). Our cell lies outside that regime; we give an exact value."
+    }
+  ],
+  "research_direction": "Summit T5 exact mutual correlated agreement errors of ArkLib univariate multiplicity codes",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Exhaustive small-field counts at the Singleton boundary showed the value n/q independent of s and domain; the affine witness-set bound and the monomial attaining pair were then found by hand and proved in Lean.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-um-code-singleton-boundary-radius-one-over-n-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-um-code-singleton-boundary-radius-one-over-n-exact.json --lean. Selected theorem: UmExact.result (no dependencies). Checked axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the witness-set upper bound and the monomial attaining pair, and proved the exact value in Lean in one self-contained file."
+  },
+  "limitations": "(1) Only the boundary dimension k = s(n − 1) − 1 at radius 1/n and the line generator univariatePowersGenerator F 1; other radii, dimensions and curve degrees are not treated. (2) In characteristic p > 0 the hypothesis s ≤ p is required. (3) No protocol soundness statement is derived and no enrolled milestone is claimed."
+}
