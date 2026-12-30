@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: general-m printed-profile sufficiency fails over every finite field for m>=2 (sphere-packing obstruction)",
+  "research_direction": "Summit T5: printed subspace-design profile general-m finite-field obstruction",
+  "claim": "Over pinned ArkLib CodingTheory.IsSubspaceDesign and LinearCode.alphabetRate, rate R=(n-2m)/n, printed profile tau r=s*R/(s-r+1) on 1<=r<=s (1 outside): (1) Finite-field sphere-packing obstruction: for every finite field F, m>=1, s>=1, n>=2m, any printed subspace design C<=(Fin n->Fin s->F) of rate (n-2m)/n forces sum_{j<m} C(n-1,j)*(|F|^s-1)^j <= |F|^{s(2m-1)} (r=1 gives minimum distance >=2m; disjoint radius-(m-1) balls in the punctured code). (2) Hence universal general-m sufficiency is false for every m>=2: for every finite field F and s>=1 there exists n with 3m<=n and m(s+3)<=2n (both #4358 necessary conditions) admitting no printed subspace design of rate (n-2m)/n at all.",
+  "novelty": "Merged #4358 proved necessity (Lambda>=3 at rate (n-2m)/n forces m(s+3)<=2n and 3m<=n) and merged #4516 proved universal-field sufficiency at m=1, both naming general-m sufficiency (m>=2) open. New here: universal-field general-m sufficiency is refuted for every m>=2 over every finite field via the punctured sphere-packing bound, with an explicit n satisfying both #4358 conditions but admitting no printed design.",
+  "limitations": "Over infinite or sufficiently large finite fields (above the sphere-packing bound), whether printed subspace designs of rate (n-2m)/n with Lambda>=3 exist for m>=3 remains open. The sphere-packing bound is necessary and may not be tight for general (q,s,m); existence/realization cases and coordinate-wise codes are not claimed in this record.",
+  "dependencies": [],
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #4516 printed-profile-sufficiency-lambda-n-minus-2 (merged 2026-12-29)",
+      "relationship": "Proved universal-field printed-profile sufficiency at m = 1 using a coordinate-wise kernel code and named general-m sufficiency (m >= 2) open. This record refutes universal-field sufficiency for all m >= 2 over every finite field, with an explicit n meeting both #4358 conditions."
+    },
+    {
+      "reference": "pq-theory PR #4358 t5-printed-profile-list3-codim2m-threshold (merged 2026-12-28)",
+      "relationship": "Proved necessity: a printed subspace design of rate (n-2m)/n with Lambda >= 3 forces m(s+3) <= 2n and 3m <= n, leaving general-m sufficiency open. This record shows those conditions are not sufficient over finite fields for any m >= 2."
+    },
+    {
+      "reference": "pq-theory PR #4109 t5-printed-profile-s1-sufficiency-realization (merged 2026-12-27)",
+      "relationship": "Realized printed-profile sufficiency at m = 1, s = 1 with Lambda >= 2. This record addresses m >= 2: the general-m finite-field obstruction."
+    },
+    {
+      "reference": "ArkLib ArkLib/Data/CodingTheory/SubspaceDesign.lean (pinned 08dd9464): CodingTheory.IsSubspaceDesign",
+      "relationship": "Pinned consumer definitions CodingTheory.IsSubspaceDesign and LinearCode.alphabetRate over which both conjuncts of Contribution.result are stated directly with zero custom definitions."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-printed-profile-general-m-obstructions-and-m2-threshold.json",
+    "reproduce": "Run pnp check research/submissions/t5-printed-profile-general-m-obstructions-and-m2-threshold.json and local Lean 4.36.0 compilation against pinned Mathlib@fc4f59e5 and ArkLib@08dd9464: lake env lean --trust=0 Contribution.lean exits 0 with zero warnings, zero sorry, and axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "attribution": {
+    "wallet": "0x03799f7f0536222Cbbad2C861135a46553e3601f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted research and Lean 4 formalization: analyzed general-m printed-profile sufficiency left open by #4358 and #4516 and proved the finite-field punctured sphere-packing obstruction refuting universal sufficiency for every m>=2; verified with Lean 4.36.0 against pinned ArkLib@08dd9464."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Investigated general-m printed-profile sufficiency named open in merged #4358 and #4516. r=1 forces minimum distance >=2m, so punctured sphere-packing rules out some n satisfying both #4358 necessary conditions over every finite field for every m>=2.",
+    "sources": [
+      {
+        "title": "ArkLib.Data.CodingTheory.SubspaceDesign (pinned ArkLib@08dd9464)",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+        "relationship": "Pinned consumer definition of CodingTheory.IsSubspaceDesign and LinearCode.alphabetRate.",
+        "priority_evidence": "ArkLib/Data/CodingTheory/SubspaceDesign.lean at 08dd9464 defines CodingTheory.IsSubspaceDesign without general-m printed-profile obstructions."
+      }
+    ]
+  }
+}
