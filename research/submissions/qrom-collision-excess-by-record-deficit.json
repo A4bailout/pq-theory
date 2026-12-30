@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Adaptive compressed QROM: a Stirling bound for repeated answers by final database size",
+  "claim": "Let X be a finite address set, Y a finite abelian answer group of size N, and E a finite workspace basis, with decidable equality on X and Y. Start with the empty database and any complex vector on (X x AddChar Y C) x E of squared norm M. For each n with 0 <= n < q in increasing order, apply the VCVio phaseOracle to the query and database with the workspace fixed, then apply mix n to the query and workspace separately for each database. Each mix n is a matrix that does not increase the squared norm of any vector. For all natural q, k and s, sum the final squared amplitudes over all coordinates whose database has m occupied addresses and r distinct stored answers with q <= m+s and r+k <= m. This mass is at most M * S(q,q-k) * F(s,k) / N^k, where S is the Stirling number of the second kind, subtraction stops at zero and F(s,k) is the sum of choose(s,i) * choose(k,i) * 6^i over i from 0 through k.",
+  "novelty": "A check that needs at least q-s records can bound repeated answers on that same event without assuming fresh queries. A triple and two disjoint pairs each contribute two units of excess. Adding a third copy at an empty address increases excess without adding a distinct target, a new repeated value or a passing test on a separate user table. For k=1 the multiplier on M is (1+6s) * choose(q,2) / N for q>0, quadratic in q at fixed s. For q=256, s=1, k=2 and N=2^32 it is 6852838720/2^64. The proof divides mass at excess at least k by F(n-m,k) after n calls. Remove the queried cell. If the remaining c records have excess k-1, precisely c-k+1 answers cross the threshold. At zero deficit only the empty column can contribute. At positive deficit d, the retained projection costs F(d-1,k) and the commutator costs F(d,k-1)+5F(d-1,k-1). Two applications of the Pascal identity give F(d,k) for their sum. This leaves a transition coefficient (n+1-k)/N from level k-1 for 1 <= k <= n, giving the Stirling recurrence despite coherent revisits.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/bd4bb943b2b127dbd8a6619f92c2eb3ab5a6eefb/research/artifacts/qrom-collision-multiplicity-hierarchy.json",
+      "relationship": "Bounds distinct repeated values and a separate triple event. Here every copy after the first counts, with a simultaneous lower bound on the final record count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/bd4bb943b2b127dbd8a6619f92c2eb3ab5a6eefb/research/artifacts/qrom-target-rank-depletion.json",
+      "relationship": "Charges new labels from a fixed catalogue. A repeat here adds no new label and the marked set depends on the other records."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/bd4bb943b2b127dbd8a6619f92c2eb3ab5a6eefb/research/artifacts/t1-phase-drop-collision-potential-sub-167.json",
+      "relationship": "Sharpens a single collision bound using phase information. It does not track excess levels together with terminal size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/bd4bb943b2b127dbd8a6619f92c2eb3ab5a6eefb/research/artifacts/causal-kfold-prefix.json",
+      "relationship": "Bounds a common answer at fresh addresses in a causal tree. This circuit allows revisits and counts repeats across different answers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/14e3bfeeff4de830c14fb5156b1033328d7aaadc/reports/pr-2530-f09750c68807-48adc06243d4.json",
+      "relationship": "The archived result counts occupied addresses by answer fibres. It identifies the statistic but gives no transition or measured mass bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CollisionPotential.lean",
+      "relationship": "The binary event certificate spends its population potential by the last query. The new weights retain the final deficit."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/LocalPotential.lean",
+      "relationship": "Supplies the phase cell isometry and two source weights for the commutator estimate. The proof chooses these weights from adjacent deficit levels."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CollisionBlocks.lean",
+      "relationship": "Supplies the phase oracle decomposition into cell blocks. The proof sums the weighted excess inequality over those blocks and the workspace."
+    }
+  ],
+  "research_direction": "T1.4: Reusable compressed quantum random oracle bounds for extraction checks that require a minimum number of records.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The joint bound comes from matching the empty and filled cell costs to a recurrence in missing records and excess. The comparison covered the cited project artifacts, archived evaluation and pinned compressed oracle library, not an exhaustive literature search. No external proof was ported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-collision-excess-by-record-deficit.json",
+    "reproduce": "Run pnp check research/submissions/qrom-collision-excess-by-record-deficit.json --lean with the pq-theory Policy v7 configuration and its pinned Lean 4.36.0 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the weighted excess argument, formalized the cell and circuit estimates in Lean, and prepared the comparisons and verification with AI assistance."
+  },
+  "limitations": "This is joint squared mass in an ideal compressed phase circuit, not a probability conditioned on database size. With a unit initial vector and unitary mixing it is a measurement probability. General contractions need not preserve total mass. At k=0 the bound is M. For q>0 and k>=q it is zero. With q=0 and k>0 the selected databases have zero final mass, but the displayed bound uses S(0,0)=1. The bound can exceed M. At k=1 and s=q the multiplier has leading term 3q^3/N, so the gain at small slack is not an improvement to the unrestricted single-collision constant. It does not cover unrecorded guesses, extraction ports or a concrete hash or signature scheme."
+}
