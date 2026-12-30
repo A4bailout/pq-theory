@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: exact identification frontier for pinned VCVio compressed read translations",
+  "claim": "For the pinned VCVio@27feb655 compressed read translation, with finite address set X and finite additive answer group Y, Lean proves Contribution.result: for any two response encodings f g : Option Y -> Y x ZMod 2, Quantum.compressedReadTranslation f = Quantum.compressedReadTranslation g if and only if IsEmpty X or f = g. In words, once one query address exists, the compressed-oracle dilation determines its response encoding exactly: no two distinct encodings of the empty-versus-filled cell outcome induce the same operator, so in particular the checked-read validity bit cannot be dropped or replaced by any other encoding without changing the dilation, and the ordinary read with a spectator bit is a genuinely different operator from the checked read. The proof cancels the compression conjugation (an involution) to recover the underlying table oracle, then reads the encoding off the constant-database entry at one address. Pinned upstream proves that compressed translations compose by adding encodings and that the checked and ordinary reads are unitary, but never characterizes when two encodings give the same translation.",
+  "novelty": "First exact identification classification for pinned Quantum.compressedReadTranslation: upstream CheckedRead proves compressedReadTranslation_mul (composition adds encodings), unitarity, fresh-response projector extraction, and the checked/ordinary/validity factorization, but no injectivity or equality classification in the encoding. Screening 2026-12-30: slug absent from credited slugs (1243, research head e706dee1) and 404/404 on research submissions/artifacts; bricks index (4010) has VCVio.Quantum.Oracle.Compressed.CheckedRead imported by 2 credited pq-theory bricks (#2576,#2255), so its olean is in the isolated verifier bundle; GitHub PR search slug zero, compressed read translation identification zero, compressedReadTranslation only credited #2576 (validity erasure), own open theory PRs zero. The encoding-identification iff (empty address set or equal encodings) is new in pinned upstream vocabulary.",
+  "limitations": "Operator equality of exactly the pinned Quantum.compressedReadTranslation dilations for finite X and finite additive Y and encodings into Y x ZMod 2; it does not treat equality of induced outcome laws after measurement, approximate equality or norm distance between distinct encodings, encodings into other response registers, or the checked-read projector algebra.",
+  "research_direction": "Summit T1 QROM compressed-oracle checked reads: exact identification of the response encoding from its compressed translation dilation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CheckedRead.lean",
+      "relationship": "Pinned upstream defining Quantum.compressedReadTranslation, checkedReadUnitary, ordinaryReadWithBit and checkedReadValidity, proving composition by adding encodings, unitarity and fresh-response projector formulas. This submission classifies exactly when two encodings induce the same translation; no identification statement is upstream."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2576",
+      "relationship": "Credited: checked-read validity erasure frontier, the second checked pass cancels the validity bit. Powers of the single checked encoding; here arbitrary pairs of encodings and exactly when their dilations coincide, which shows the validity bit cannot be simulated by a different encoding at all."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2255",
+      "relationship": "Credited: exact outcome resolution of compressed checked reads, orthogonal commuting complete faithful projectors. Projector algebra for the checked outcomes; here operator-level identification of the encoding itself, with no projector formula claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4673",
+      "relationship": "Credited: exact equality frontier between the compressed and standard query oracles. Two fixed query operators; here the family of compressed read translations parametrized by response encodings, classified by emptiness of the address set or equality of encodings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4130",
+      "relationship": "Open: checked-read Fourier diagonal commutant frontier. Commutant of diagonal operators in the checked-read picture; here equality of two translation dilations and recovery of the encoding, a different quantity."
+    }
+  ],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-qrom-compressed-read-translation-identification-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-qrom-compressed-read-translation-identification-frontier.json --lean."
+  },
+  "dependencies": [],
+  "provenance": {
+    "discovery_basis": "Screening 2026-12-30: credited slugs 1243 (research head e706dee1) slug absent; slug 404/404; bricks 4010, VCVio.Quantum.Oracle.Compressed.CheckedRead imported by 2 credited pq-theory bricks (#2576,#2255) so its olean is in the isolated verifier bundle; GitHub open 235 + closed 4000 titles screened, PR search slug zero, identification terms zero, compressedReadTranslation only credited #2576, own open theory PRs zero. Compression conjugation is an involution, so equality of dilations recovers equality of table oracles; the constant-database entry at one address then reads off the encoding value at every cell outcome, giving the iff.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "attribution": {
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "contributions": "Derived the exact identification classification for pinned Quantum.compressedReadTranslation (equal dilations iff empty address set or equal encodings, via cancelling compression conjugation and reading the constant-database table entry); wrote Lean proof; verified lean --trust=0 and axioms; prior-art search."
+  }
+}
