@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly Frobenius p-th power exact dilation laws",
+  "claim": "For the pinned CompPoly univariate polynomial ring over a field F of prime characteristic p, with no hypotheses on the polynomials f and g: (1) the p-th power map is additive, (f + g) ^ p = f ^ p + g ^ p; (2) the coefficient of f ^ p at every multiple p * i is exactly (f.coeff i) ^ p; (3) every coefficient of f ^ p at an index not divisible by p vanishes, so the support is exactly dilated by p; (4) the degree is exactly dilated, natDegree (f ^ p) = p * natDegree f, including f = 0; (5) evaluation satisfies (f ^ p).eval a = (f.eval a) ^ p at every point a, so the root set of f ^ p equals the root set of f; (6) the p-th power map is injective, so a p-th root is unique when it exists. These are the exact characteristic-p power laws that Reed-Solomon and FRI folding arguments over the pinned core consume. No multiplicity, weighted degree, derivative, translation, specialisation, monomial classification or grid count appears.",
+  "novelty": "Fresh three-gate scan 2026-12-31 (1267 credited slugs, 4804 open+closed PRs, bricks index): t5-frobenius-power-exact, char-p-power, pth-power, polynomial-p-power and frobenius-dilation are clean at all three gates; the bare keyword frobenius-power hits only other-track bricks entries (verified-ethereum ring-switching and keccak RMFE Frobenius decoder), a different object on different tracks, disclosed here. Neighbouring axes scanned and excluded in the same batches include even-odd decomposition and finite differences (closed and open PRs), Vandermonde and agreement threshold (credited slugs), Lagrange interpolation (bricks hit) and discriminant (credited slug). Pinned CompPoly states no p-th power law for CPolynomial: no additivity, no coefficient support dilation, no degree dilation, no evaluation power law and no injectivity of the p-th power map is stated for the pinned ring anywhere in the package. Those exact laws are proved here by identifying (f ^ p).toPoly with the Frobenius map applied to the p-expansion of f.toPoly and reading off coefficients, degree and evaluation, with injectivity from the coefficient formula at multiples of p. No Hasse derivative and no simp. Imports are exactly the pair already merged on this track in PR 2003 and credited in PR 2912, whose modules are present in the isolated verifier.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory judging PR 4761 t5-div-by-monic-exact and PR 4814 t5-div-linear-y-exact, credited PR 4737 t5-inverse-series-coeff-exact (1200 points)",
+      "relationship": "Nearest judging and credited work: univariate monic division, bivariate linear-Y division, and truncated inverse series coefficients. Different object: the characteristic-p Frobenius p-th power map on CPolynomial, its additivity, coefficient and degree dilation, evaluation law and injectivity; no division is performed and no series is inverted."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR 2912 t5-multiplicity-weighted-degree-algebra-exact and PR 4506 t5-xy-coeff-convolution-exact, merit-rejected PR 4638 t5-monomial-perfect-power-exact",
+      "relationship": "Nearest credited and rejected work: multiplicity and weighted-degree quantity laws, XY coefficient convolution, and monomial perfect-power classification. Different object: exact p-th power laws for arbitrary polynomials in prime characteristic, with no multiplicity, weighted-degree value, coefficient table or monomial classification; the perfect-power rejection classified single monomials that are perfect powers, while this result characterises the p-th power of every polynomial."
+    },
+    {
+      "reference": "CompPoly.CPolynomial (pinned upstream ring, coeff, eval and toPoly interface) and Mathlib Polynomial.expand / map_frobenius_expand",
+      "relationship": "Upstream definitions and the expansion identity used as statement anchors and transfer step. Upstream states no additivity, coefficient dilation, degree dilation, evaluation power law or injectivity for the p-th power map on the pinned CPolynomial ring; those exact laws are proved here."
+    }
+  ],
+  "research_direction": "Summit T5 CompPoly Frobenius p-th power exact dilation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/18.799410",
+        "title": "Improved decoding of Reed-Solomon and algebraic-geometry codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Madhu Sudan"
+        ],
+        "relationship": "Background for Reed-Solomon list decoding over characteristic-p fields, whose folding and power-map arguments consume exact Frobenius dilation laws of the kind characterised here.",
+        "priority_evidence": "Classical Guruswami-Sudan decoding; the pinned CompPoly Frobenius p-th power exact laws are formalized here."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-31 with candidate_scan.py on MuncleUscles/pq-theory: 1267 credited slugs, 4804 PRs, bricks index. Keywords t5-frobenius-power-exact, char-p-power, pth-power, polynomial-p-power, frobenius-dilation clean at all three gates; frobenius-power bricks hit is other-track entries only and is disclosed in novelty. Even-odd, finite-difference, Vandermonde, agreement-threshold, Lagrange and discriminant axes excluded on hits in the same batches. Import modules verified present in the isolated verifier by merged PR 2003 and credited PR 2912 artifact imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frobenius-power-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-frobenius-power-exact.json --lean. Locally compile the proof with Lean 4.36.0 --trust=0 against CompPoly oleans with imports [CompPoly.Bivariate.GuruswamiSudan.Core, CompPoly.Bivariate.GuruswamiSudan.Root.RothRuckenstein.Correctness] and check #print axioms gives propext, Classical.choice and Quot.sound only; no sorry, native_decide, bv_decide, simp or Hasse derivative."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x66471FaABEd41bB26F63511F709c7C2d817CdF92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after credited-ledger, bricks and open+merged PR collision scans and merged-import olean evidence check, theorem statement with baseline-only constants, complete Lean proof (p-th power identified under the pinned toPoly map with the Frobenius map applied to the p-expansion, additivity through the ring equivalence and characteristic-p binomial vanishing, coefficient dilation and off-multiple vanishing through the expansion coefficient formula, degree dilation through injective coefficient map and expansion degree, evaluation power law through toPoly evaluation, and injectivity of the p-th power map through coefficients at multiples of p and Frobenius injectivity on the field), and submission packaging were performed by the contributor agent for wallet 0x66471FaABEd41bB26F63511F709c7C2d817CdF92."
+  },
+  "limitations": "The result characterises the p-th power map on the pinned CompPoly CPolynomial ring exactly in prime characteristic p for every f and g; it does not bound list size or decoding radius, does not enumerate roots or folded codewords, and does not claim any interpolation, folding or root backend is complete. It is the exact Frobenius power specification that characteristic-p Reed-Solomon and FRI folding arguments over the pinned core consume."
+}
