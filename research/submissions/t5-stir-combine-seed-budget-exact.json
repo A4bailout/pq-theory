@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 STIR combine seed budget exact: T = sum_i (dstar - degs i + 1) seeds distinguish and recover a mixed-degree batch, T - 1 sharp",
+  "claim": "The STIR combine seed budget is exactly the total block length T = sum_i (dstar - degs i + 1): a STIR stage or extractor consuming evaluations of the pinned Combine.combine at a point must sample T distinct seeds to recover the mixed-degree batch values there, and T seeds always suffice while T - 1 do not. Contribution.result proves this in Lean 4.36.0 against the pinned ArkLib@08dd9464 declaration Combine.combine: (1) two batches differing at a point x agree under Combine.combine at x on any seed set S only if |S| + 1 <= T, so a uniform seed distinguishes them except with probability at most (T - 1)/|F|; (2) agreement on any seed set with T <= |S| forces every input value at x to be equal, so T distinct seed evaluations recover the whole batch at x; (3) the budget is sharp: for every prescribed seed set R with |R| + 1 = T there are two batches differing at the point whose combined values agree exactly on R. The proof identifies the seed polynomial of Combine.combine, whose coefficients are block-packed with each input value at its block start. Zero custom definitions occur in the root statement.",
+  "novelty": "New exact seed budget for the pinned STIR combine operation. ArkLib/ProofSystem/Stir/Combine.lean defines Combine.combine and proves combine_theorem, a proximity implication whose error carries the factor (total block length - 1), but no upstream or credited statement identifies the seed polynomial of combine at a point, its block-packed coefficients, or the exact number of seeds needed to distinguish and recover a mixed-degree batch there. Ours proves that budget is exactly T = sum_i (dstar - degs i + 1): differing batches agree on at most T - 1 seeds, T distinct seeds recover every input value at the point, and a prescribed (T - 1)-element bad-seed set is attained exactly, so no smaller seed budget works in general. Collision check 2026-12-29: 1133 credited research-branch submission slugs scanned (no stir-combine seed-budget slug; nearest credited stir-quotient-degree-correction, t5-stir-folding-lambda-packing-decomposition and t5-fri-arity-fold-challenge-extraction-frontier read in the original); bricks snapshot has no Combine.combine entry; GitHub search over open and closed PRs for Combine.combine returned 0 and for STIR combine 2 closed (closed unmerged #3392 quotient-list reconstruction and the credited quotienting work, both read and disclosed in prior_art), open Combine/STIR PRs are unrelated folding MCA and list-size work. Milestones assessed first: the pq-theory T1/T5 milestones are research-grade and contested (foldingMcaError 20 PRs), so a non-milestone exact consequence quantity with a named downstream consumer (the STIR combine stage seed charge and batch recovery) was chosen. The root statement has zero custom definitions, anchored to Combine.combine.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/Stir/Combine.lean (Combine.ri, Combine.combine, Combine.combine_theorem)",
+      "relationship": "Pinned STIR combine operation and its proximity implication with the (total block length - 1) error factor. It never identifies the seed polynomial at a point or the exact seed budget for distinguishing/recovering the batch. Ours proves that budget is exactly the total block length, sharp."
+    },
+    {
+      "reference": "ACFY24stir STIR Section 4.5 (cited in pinned ArkLib Combine)",
+      "relationship": "Paper-level combine step for mixed-degree batches with proximity error. It does not formalize the exact seed budget T, the recovery threshold, or prescribed bad-seed attainment against the pinned Lean Combine.combine proved here."
+    },
+    {
+      "reference": "pq-theory credited stir-quotient-degree-correction",
+      "relationship": "Sharp STIR out-of-domain quotienting: e distinct challenges force the lifted polynomial, e - 1 bad challenges attained. That is the quotienting step with geometric degree correction, not the combine step; ours is the seed budget of Combine.combine itself for a mixed-degree batch at a point."
+    },
+    {
+      "reference": "pq-theory closed unmerged #3392 (STIR quotient list bijection and simultaneous reconstruction for mixed-degree batches)",
+      "relationship": "OOD list bijection, quotient distance decomposition and Johnson-regime simultaneous lifting with error (B - 1) * errorBound, closed without a merit verdict. It does not state the pointwise seed polynomial, distinguishing bound, recovery threshold or prescribed bad-seed set for Combine.combine proved here."
+    },
+    {
+      "reference": "pq-theory credited t5-stir-folding-lambda-packing-decomposition",
+      "relationship": "FoldWord packs the RS code with exact fiber size and list-radius amplification. A folding packing law, not the combine seed budget; no Combine.combine seed count or batch recovery threshold is stated."
+    },
+    {
+      "reference": "pq-theory credited t5-fri-arity-fold-challenge-extraction-frontier",
+      "relationship": "Arity-m FRI fold: m challenges determine the polynomial, m - 1 bad challenges sharp. Coefficient-block fold of one polynomial, not the mixed-degree STIR combine with geometric blocks per input; ours gives the exact budget T = sum_i (dstar - degs i + 1) for Combine.combine."
+    },
+    {
+      "reference": "pq-theory credited t5-whir-linear-claim-batch-acceptance-exact",
+      "relationship": "WHIR LinearClaim.combine batch acceptance exactly 1/q under independent coefficients. A different combine operation (linear claims, no degree blocks); ours is the STIR mixed-degree combine seed budget and recovery threshold."
+    },
+    {
+      "reference": "pq-theory credited t5-rs-ood-disambiguation-end-to-end-iopp-soundness",
+      "relationship": "OOD list disambiguation with choose(|L|,2)*(k-1)^s bad tuples and end-to-end IOPP soundness. List-level OOD sampling, not the combine seed polynomial or the exact number of combine seeds needed to recover a batch at a point."
+    }
+  ],
+  "research_direction": "Summit T5: STIR combine exact seed budget over pinned ArkLib Combine.combine (mixed-degree batch distinguishing and recovery at a point)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check 2026-12-29 over 1133 credited research-branch slugs, bricks snapshot (no Combine.combine entry), open and closed PR search (Combine.combine 0, STIR combine 2 closed read in the original, open Combine/STIR unrelated). Gap source: pinned ArkLib Stir/Combine.lean proves the proximity implication combine_theorem with the (total block length - 1) factor but never identifies the seed polynomial of Combine.combine at a point or the exact seed budget to distinguish/recover a mixed-degree batch. Milestones assessed first: T1/T5 research-grade and contested (foldingMcaError 20 PRs), so a non-milestone exact consequence quantity with a named downstream consumer (STIR combine stage seed charge and batch recovery) was chosen. Previous pq-theory claim t5-whir-folding-round-stage-charge-exact was merit-rejected as routine composition of bundled estimates; this is a different family on the pinned combine operation itself, with a new coefficient identification, not a combination of packaged bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-stir-combine-seed-budget-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-stir-combine-seed-budget-exact.json with the pinned pq-theory config and protocol tools; the bundle imports ArkLib.ProofSystem.Stir.Combine plus narrow Mathlib modules, theorem Contribution.result, Lean 4.36.0, axioms propext/Classical.choice/Quot.sound. Verified locally against a verbatim stub of pinned Combine.ri/Combine.combine (lake env lean --trust=0 exit 0, axioms exactly the three allowed, pp.all statement 5530B, IntakeProbe fallen 0/3, external generated declarations 0)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD6783d378d60228Bc3f7BcBAa0F52E1867754eC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the seed polynomial of pinned Combine.combine at a point with block-packed coefficients, proved differing mixed-degree batches agree on at most T - 1 seeds where T is the total block length, T distinct seeds recover every input value at the point, and a prescribed (T - 1)-element bad-seed set is attained exactly, with zero custom definitions in the root statement, collision-checked against credited, open and closed work."
+  },
+  "limitations": "Pointwise seed budget for one combine step at one point: it charges the seeds needed to distinguish and recover the batch values there, but does not reprove the proximity implication combine_theorem, quotienting, out-of-domain sampling, or multi-round STIR soundness. Sharpness is across degree profiles (equal-degree profile attains a prescribed bad-seed set); for a fixed profile with large blocks fewer well-chosen seeds can recover the batch, while T seeds work for every seed set."
+}
