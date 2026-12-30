@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact non-rejection frontier of pinned VCVio canonical wire signature wrapper",
+  "claim": "Exact non-rejection frontier of the pinned VCVio canonical wire signature wrapper: for every oracle spec, signature algorithm alg, message map, canonical encodings pk and sig of public keys and signatures, and wire key, message and signature with no hypotheses, (SignatureAlg.Wire.scheme alg message pk sig).verify key msg raw differs from pure false iff there exist an underlying public key k and signature s with key = pk.encode k, raw = sig.encode s, and alg.verify k (message msg) s differing from pure false. No noncanonical wire value reaches the underlying verifier, and every non-rejecting wire input comes from exactly one underlying pair.",
+  "novelty": "Fresh dedupe 2026-12-30: GitHub PR search in MuncleUscles/pq-theory for Wire.scheme and CanonicalEncoding returns 0, the research slug tree (1208 submissions) has no wire/canonical/signaturealg entry, the slug is free (404 in both kinds), and the evidence index has 0 occurrences of CanonicalEncoding or Wire.scheme. Pinned VCVio@27feb655 SignatureAlg/Wire defines CanonicalEncoding and Wire.scheme and proves the two one-way malformed-input rejection lemmas and the SUF-CMA advantage bound, but no characterization of the non-rejecting inputs. This adds the exact converse frontier: non-rejection is equivalent to being the canonical encodings of a non-rejecting underlying key/signature pair, for arbitrary message maps with no injectivity hypothesis.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/SignatureAlg/Wire.lean: CanonicalEncoding, Wire.scheme, scheme_verify_of_publicKey_decode_none, scheme_verify_of_signature_decode_none, strongUnforgeableAdvantage_le",
+      "relationship": "Upstream defines the canonical wire wrapper, proves rejection of malformed keys/signatures one-way, and bounds the SUF-CMA advantage. It does not characterize exactly which wire inputs are not rejected outright; this result is that iff frontier."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/SignatureAlg.lean: SignatureAlg structure",
+      "relationship": "The underlying scheme interface whose verify field the wrapper calls only on parsed canonical values. No wire-encoding statement there."
+    }
+  ],
+  "research_direction": "Summit T1 VCVio signature SUF-CMA wire wrapper: exact canonical non-rejection frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct analysis of pinned VCVio@27feb655 SignatureAlg/Wire (CanonicalEncoding.decode_eq_some_iff, Wire.scheme verify match) after fresh dedupe 2026-12-30. Forward: case on pk.decode key and sig.decode raw; any none branch makes the wire verify definitionally pure false, contradicting non-rejection, and the some/some branch gives key and raw as canonical encodings via decode_eq_some_iff with the underlying verify inheriting non-rejection. Backward: decode_encode reduces the match on encoded values to the underlying verify. No injectivity hypothesis on the message map and no hypothesis on alg."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-wire-signature-canonical-acceptance-exact.json",
+    "reproduce": "Lean 4.36.0 with pinned imports ['VCVio.CryptoFoundations.SignatureAlg.Wire']: lean --trust=0 on the artifact source; exit 0 locally against a same-definition stub transcribed from VCVio@27feb655 (SignatureAlg, CanonicalEncoding, Wire.scheme verify match and decode_encode verbatim, OracleComp specialized to the identity computation since the local toolchain is core Lean only), axioms within propext/Classical.choice/Quot.sound; pnp check for static diagnostics and statement estimate."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEa638907C9eC408546aE074B2E933b08268D7f27",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean 4.36.0 proof over pinned upstream VCVio@27feb655 definitions with an AI coding assistant; verified locally with lean --trust=0 against identical definitions, axioms within propext/Classical.choice/Quot.sound."
+  },
+  "limitations": "Non-rejection frontier only: it characterizes when the wire verifier output differs from pure false, without any probability, advantage, or freshness bound. The SUF-CMA security of the wrapper still rests on the upstream advantage bound and injectivity of the message map."
+}
