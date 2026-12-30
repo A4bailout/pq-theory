@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: RS Boolean batching below distance 4t at any length n >= 4t: maximum joint radius min(3t, d-1) for two words, d-1 for every m if d <= 3t+1",
+  "claim": "Root RSBelow4t.result (Lean 4.36.0, Mathlib only, no dependencies; the statement uses only Mathlib constants). Setting of #2896, #3258 and #3799: the RS code of polynomials of degree < k on a finite D in a field F, d = |D| - k + 1. A word is t-close if a codeword differs from it on at most t points of D. Words are jointly J-close if codewords exist whose disagreement sets have a union of at most J points. The Boolean challenges are u_0 + sum_{i in S} u_{i+1}.\nTheorem. (1) Let F be any linearly ordered field (Q, R, ...), n >= 4t, x_0 < ... < x_{n-1} points of F, D = {x_j}, n - 4t + 1 <= k <= n (so 1 <= d <= 4t) and m >= 2. Split x_0..x_{4t-1} into consecutive blocks A, B, C, Z of t points; the padding E = {x_{4t}, ..., x_{n-1}} lies to their right. Put V(y) = prod_{4t <= j < n} (y - x_j) (V = 1 if n = 4t), u_0 = -V 1_A, u_1 = V (1_A + 1_B), u_2 = V (1_A + 1_C) and u_i = 0 for i >= 3. Then every Boolean combination is t-close (to V times 0, 0, 0 or 1). The joint radius is exactly n - max(k, n - 3t) = min(3t, d - 1): it is attained, and no codewords do better. At n = 4t this is the length-4t statement.\n(2) Over any field and any D, if k <= |D| then any m + 1 words are jointly (|D| - k)-close (interpolation). (3) Over any field and any D, if m = 2 and all four challenges are t-close, the three words are jointly 3t-close (only three challenges are used; a union bound).\nConsequences of the conjuncts. For m = 2, every length n >= 4t and every d <= 4t, the maximum joint radius over RS codes of length n and distance d and their all-good tuples is exactly min(3t, d - 1). Equivalently, no field-uniform bound below min(3t, d - 1) holds. For t >= 2 this exceeds #2896's d - t whenever d < 4t. A corollary, by padding with zero words as #2896 does (conjuncts (1) and (2) are stated for every m): for every m >= 2, n >= 4t and d <= 3t + 1, the maximum is d - 1, the interpolation bound. So below distance 3t + 2, all-good Boolean batching of RS codes certifies nothing beyond interpolation.\nProof of the lower bound (formalized). Let all three codewords agree with the words on T, |T| > max(k, n - 3t). The words vanish on E, so dividing the s roots in T meet E out of each codeword leaves degree < k - s; on T' = T \\ E the quotients are +-g times -1_A, 1_A + 1_B, 1_A + 1_C, g(y) = prod_{l in E \\ T} (x_l - y). As |T'| > max(k - s, t), one of T' meet A, T' meet (A u B), T' meet C is a proper nonempty prefix of T'. Weighted prefix lemma: on nodes y_0 < ... < y_N and p < N points z_l > y_N, g = prod_l (z_l - y), no polynomial of degree < N is kappa g (kappa != 0) on y_0..y_r and 0 on y_{r+1}..y_N (r < N). Proof: with w_i = prod_{j != i} (y_i - y_j), the functional sum_i P(y_i)/w_i kills degree < N and equals kappa S_r on the step, S_r = sum_{i <= r} g(y_i)/w_i. S_r has sign (-1)^(N-r): for p = 0 by the divided-difference recursion (y_N - y_0) S_r = S'_{r-1} - S''_r, for p > 0 by induction on p, splitting z - y_i = (z - y_N) + (y_N - y_i) (at r = N - 1 the remainder is 0).",
+  "novelty": "New: the maximum joint radius of all-good RS Boolean batching below distance 4t. #2896 leaves this open: 'It does not determine the maximum joint radius over all tuples for d < 4t: there it lies between d - t and the trivial (m+1)t, and for m = 2 between d - t and 3t'. #3258 and #3799 say 'Distances d < 4t are not treated'. Here the maximum is min(3t, d - 1) for m = 2 at every d <= 4t and every length n >= 4t. For every m it is d - 1 when d <= 3t + 1 (a padding corollary).\nThe words are #2896's four-block pattern (-Z on B0, Z on B0 u B1, Z on B0 u B2) with Z = V (Z = 1 at n = 4t). #2896's Z vanishes on k - 1 points, which caps its radius at d - t; V vanishes only on the n - 4t < k padding points, and the blocks fill the rest. The new part is the lower bound alone, and it is not root counting: over F_13 (t = 3, k = 3) the same words have joint radius 8 < 3t. It uses the order of the domain: a sign rule for (padding-weighted) prefix sums of Lagrange weights, proved over every ordered field by divided-difference induction.\nFor RS codes this also answers the attainability question of rejected #2580 ('whether Reed-Solomon codes of distance in (2t, 4t] also reach (m+1)t'). For m = 2 and 3t + 1 <= d <= 4t, an RS code of length n >= 4t reaches 3t = (m+1)t. For d <= 3t no code does (d - 1 < 3t), and for m >= 3 and d <= 4t none does (d - 1 < (m+1)t). d = 4t was settled by #2896 and #3799; new is 3t + 1 <= d < 4t.\nSame lane as our #4377, #4386 and #4424 and Mojtabaa09's #4395, all at d = 4t. Here d = 4t is only the endpoint, where 3t is #2896's value.\nConsumer: T5.1 Boolean batching soundness (#1970, #2913, #3799). Their distance hypotheses (d > 4t, d = 4t) cannot be relaxed to any d <= 3t + 1 with a bound better than interpolation.\nSearch, 29 Dec 2026, of all pq-theory PRs through #4495, titles and bodies ('d < 4t', 'below 4t', 'joint radius', 'Boolean', 'batching', 'interpolation', 'ordered field', 'divided difference', '2896', '2580', '3258', '3799'): no PR treats d < 4t.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2896 (credited, Mojtabaa09): RS subset-sum batching at distance d <= 4t has joint radius exactly d - t (specific tuples)",
+      "relationship": "Same setting and closeness notions. Its words, with Z = 1 at n = 4t and Z = V (vanishing on the padding) for n > 4t, are the words here. Its limitation (the maximum over all tuples for d < 4t, between d - t and 3t for m = 2) is settled here for m = 2 at every d <= 4t, and for every m when d <= 3t + 1. Its root counting gives only d - t; the order-based lower bound is new. Nothing is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3799 (credited, brilliantnodes): RS Boolean batching at distance 4t has joint radius 3t for every number of batched words",
+      "relationship": "Its limitation 'Distances d < 4t are not treated' is the gap closed here for m = 2, and for every m when d <= 3t + 1. Its 3t at d = 4t is the endpoint of min(3t, d - 1). Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 and #3260 (credited, Mojtabaa09): RS batching at distance exactly 4t, three words: face dichotomy; exactly 3t for n < 8t",
+      "relationship": "#3258 states 'Distances d < 4t are not treated'; answered here below 4t. Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2580 (rejected, Mojtabaa09): Boolean batching joint radius (m+1)t for general codes",
+      "relationship": "Its open question, whether RS codes of distance in (2t, 4t] reach (m+1)t, was part of the judge's zero reason. d = 4t was settled by #2896 (yes, m = 2) and #3799 (no, m >= 3). Here, for RS codes: yes for m = 2 when 3t + 1 <= d < 4t, no for d <= 3t or m >= 3 (trivial cases)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970 (credited, filipmm) and #2913 (credited, Mojtabaa09): all-good Boolean batching above distance 4t gives 2t; with bad challenges, Nt/(N - 2^(m-1))",
+      "relationship": "The soundness rungs whose distance hypotheses this record shows cannot be relaxed below 3t + 2 with any gain over interpolation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4377 and #4386 (credited, filipmm) and open #4424 (filipmm): at d = 4t, at most six and at most seven Boolean challenges do not force joint radius 3t (t = 2); seven suffice when char F = 2 or t is odd",
+      "relationship": "The same lane at d = 4t only; this record treats d < 4t. Nothing is reused."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4395 (credited, Mojtabaa09): RS Boolean batching at distance 4t, six or seven good challenges (one or two bad)",
+      "relationship": "Also at d = 4t only, with bad challenges. Disjoint from the d < 4t all-good question here."
+    }
+  ],
+  "research_direction": "Summit T5.1: Reed-Solomon Boolean batching soundness below the unique-decoding boundary d = 4t",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout read the open limitations of #2896, #3258 and #3799 and checked the four-block construction exactly over Q for t <= 4 and every k. An independent review re-derived the proof, found the small-field failures (F_13 at t = 3), and proposed the divided-difference sign rule, which is what the Lean proof uses. A second scout tested lengths n > 4t (right padding keeps the value; an interior padding point does not); the weighted sign rule was then proved on paper and checked exactly over Q on random non-equispaced domains before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-boolean-batching-below-four-t.json",
+    "reproduce": "Run pnp check research/submissions/rs-boolean-batching-below-four-t.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only, no dependencies). Selected theorem RSBelow4t.result; canonical statement 31627 B, no bundle definitions in it. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Formalized the theorem from scratch: the Lagrange weights and their divided-difference recursion, the vanishing full sum, the Lagrange functional killing low degree, the prefix sign rule over ordered fields and its weighted form for right padding, peeling the agreement points in the padding off each codeword, the block case analysis, closeness, attainment, and the interpolation and 3t upper bounds. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "The exact value is a maximum over RS codes of distance d: every increasing domain of length n >= 4t in an ordered field attains it for each (t, k) with n - 4t + 1 <= k. It is not a value for every field or domain. Over small finite fields the construction fails for D = {1..4t}. Over F_13 with t = 3 and k = 3, T = {1, 2, 7, 9} fits all three words, so the joint radius is 8 < 9. At t = 3 it fails for p = 13, 17 and 19, and at t = 4 for 15 primes up to 199 (computed, not formal). The theorem covers linearly ordered fields only; over finite fields only the upper bound min(3t, d - 1) is proved. No finite-field instance is formalized, and neither is a paper transfer to large characteristic. E must lie on one side of D (the proof uses the right side). With E in the middle the value drops: for t = 2, n = 9, E = {4.5} inside {1, ..., 8} and k = 3 (d = 7), the joint radius is 5 < 6 = min(3t, d - 1) (computed, not formal). k <= n - 4t (d > 4t) is not covered: there the padded combinations have no codeword of degree < k vanishing on E. At t = 1 the value equals #2896's d - t, so the improvement is for t >= 2. For m >= 3 and 3t + 2 <= d <= 4t - 1, the maximum lies in [3t, d - 1] and is open (T2). For m >= 3 the 3t cap fails at d = 4t - 1 (see the companion record). The upper bounds (interpolation and 3t) are elementary; they are included only to state the exact value. Deterministic all-good batching only: no bad challenges, no sampled soundness, no list decoding. Polynomials over Mathlib stand in for ArkLib's code definitions, as in #2896 and #3799. Not an enrolled milestone."
+}
