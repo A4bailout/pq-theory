@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "QROM one-way-to-hiding from operator bounds on correlated advice with an attained batch schedule cost",
+  "claim": "Let X be finite and Y a finite additive abelian group, both with decidable equality. For each label w in a finite set, the table G(w) agrees with a fixed H outside S(w) in X. Both runs for w start from the same substate rho(w), which may depend on w and include its prior weight. Fix a common local interpretation and an adaptive parallel quantum program with at most q calls and at most Q queried points on each path. Let g be a nonnegative real profile and tau a complex matrix on the input register. For every width 1 <= k <= Q and every k-tuple of addresses, sum rho(w) over labels whose S(w) meets the tuple, counting each label once. Assume g(k)^2 times tau minus this sum is positive semidefinite. No separate positivity assumption on tau is needed. There is a greatest cost C among schedules of q nonnegative integer widths with sum at most Q. A positive width k costs g(k) and width zero costs zero regardless of g(0). For each w and each output leaf p there is a positive semidefinite two-branch matrix Z(w,p). Its false and true diagonal blocks are exactly the joint output substates for H and G(w), respectively, including the remaining quantum registers. The sum of Hybrid.branchDist(Z(w,p)) over labels and leaves is at most max(0, 4*C^2*Re(trace(tau))). The maximum defining C is attained by a schedule, not necessarily by the program or by a distinguishing test.",
+  "novelty": "The incidence test is on the initial advice, not on states reached during execution. Even the reference states can differ across labels. The proof propagates every tuple inequality through the same positive reference map on each branch. At a call it sums over labels separately at each query basis tuple. This bounds the total union weight by g(k)^2 times the current reference matrix trace, without counting repeated hits or assuming independent advice. The induction bounds the square root of total leaf distance by the incoming root distance plus twice the remaining schedule budget times the square root of that trace. Local outcomes combine by Minkowski and trace nonincrease. Prepending the current width to every allowed continuation pays for the query even when later widths depend on measurements. For example, with N distinct uniformly weighted singleton changes, each label can carry a different pure qubit state divided by N. Each matrix is bounded by I/N, so tau = I/2 and g(k) = sqrt(2*k/N) suffice even for noncommuting advice. More generally, for g(k) = sqrt(k*delta), q = 2 and Q = 3, the exact C is (1 + sqrt(2))*sqrt(delta). A fair choice between (1,2) and (2,1) gives the larger sum sqrt(6*delta) if one takes roots of mean widths instead, for delta > 0. This compares scalar budgets, not achievable advantages.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/0596c6d14877845f32bb0657f1a76c9e902f405a/research/artifacts/parallel-qrom-search-round-root-sum.json",
+      "relationship": "Bounds search with a common input by summing square roots of expected reference widths. Here the cost is a maximum over integer schedules under two pathwise caps, and the advice operators can vary across labels. Neither cost always improves on the other."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/0596c6d14877845f32bb0657f1a76c9e902f405a/research/artifacts/parallel-qrom-qrpm-semiclassical-o2h-tight.json",
+      "relationship": "Uses controlled output blocks and proves a constant-two random-subset comparison for lossless runs with common input and scalar incidence. This bound permits loss and transports a tuple bound on sums of distinct input matrices."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/0596c6d14877845f32bb0657f1a76c9e902f405a/research/artifacts/t1-vcvio-adaptive-hybrid-least-one-sided-charge.json",
+      "relationship": "Characterizes additive one-sided charges for squared leaf distance from arbitrary joint inputs. Here the charges add at the square-root level and depend on a common bound for selected sums of reference blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/0596c6d14877845f32bb0657f1a76c9e902f405a/research/artifacts/qrom-entangled-advice-multi-target.json",
+      "relationship": "Controls oracle-dependent advice in multi-target search by marginal domination, dimension and coloring. Here the assumption concerns exactly the labels hit by each tuple and the conclusion preserves both joint output states."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelFinding.lean",
+      "relationship": "Already allows label-dependent observations. Its averaged event comparison starts with a label-independent input and uses 2*sqrt(q*Q*delta). The new bound allows label-dependent inputs and a width profile that need not come from a pointwise union bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelHybrid.lean",
+      "relationship": "Supplies the parallel oracle branches. Its weighted union estimate fixes a single query state. Here the proof uses the trace comparison for complete Kraus families on each projected state, then controls their sum through tuple incidence."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/OracleDisagreement.lean",
+      "relationship": "The single-query estimate for key-dependent inputs uses individual domination and disjoint supports. A batch here may meet overlapping supports, with the sum over all hit labels bounded as an operator."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Hybrid.lean",
+      "relationship": "Provides the controlled runtime, simulations and one-call square-root comparison. Its run bound sums roots at each call index. The new induction instead carries a residual schedule budget and a matrix bounding the ensemble on each branch."
+    }
+  ],
+  "research_direction": "T1.2 and T1.3: hidden-set reprogramming for parallel QROM preimage and target second-preimage security reductions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Developed the operator incidence invariant and remaining-budget induction from the pinned hybrid API. The open work on multi-target QROM preimage bound from expected clipped square-root costs on batches actually reached (https://github.com/playfaculty/pq-theory/blob/39aec701f2b5cc2d1ac0fda84ea559bddaf24187/research/artifacts/t1-qrom-preimage-real-run-expected-batch-cost.json) uses a common reference block and prices a returned-address event on the actual run. The open work on two-run one-way-to-hiding for adaptive parallel QROM queries with a minimum at each round (https://github.com/playfaculty/pq-theory/blob/93c5f5d0ef6f179a55eb7def31a9efde27cba99d/research/artifacts/qrom-bilateral-disagreement-o2h.json) compares two fixed tables using weights from both runs. Neither is the input-only ensemble condition or the attained integer schedule bound here. Comparisons cover the cited research tree, pinned sources and these related proposals, not an exhaustive literature search or a claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-cq-o2h-sharp-adaptive-batch-profile.json",
+    "reproduce": "From the research checkout with the pinned pq-theory verifier, run pnp check research/submissions/qrom-cq-o2h-sharp-adaptive-batch-profile.json --lean to verify result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the adaptive operator bound, formalized the schedule and joint-state proof in Lean, and checked the submission with AI assistance."
+  },
+  "limitations": "This is a conditional comparison of ideal additive oracle runs, not a concrete hash or signature guarantee. The advice need not have total trace one. The sum is not conditioned on reaching a leaf. The caller must justify agreement, the two pathwise budgets and the input matrix inequalities. Optimality concerns C for the supplied profile only, not the best profile, the constant four or attainable distinguishing advantage. If q = 0, Q = 0 or g = 0 on all allowed positive widths, C and the distance bound are zero. A k = 0 call still uses a round but costs zero and needs no incidence test. With empty X the two tables coincide and the distance is zero even when C is positive. If no admissible tuple has a positive charge, the proof can use the zero matrix in place of tau."
+}
