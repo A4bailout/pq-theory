@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: AHIV22 Lemma 4.3 holds for all linear codes of distance d inside unique decoding iff 3e < d, at every field size; fails for every e < q, 2e < d ≤ 3e",
+  "claim": "ArkLib's AHIV22 Lemma 4.3 needs 3e < d for linear codes at every field size: inside unique decoding (2e < d) and with |F| > e, the lemma holds for every linear code of minimum distance d iff 3e < d. Theorem Lemma43Window.result (Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGap.AHIV22Support at the pinned ArkLib 08dd9464; no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned declarations: LinearCode, WordStack, Matrix.rowSpan, Code.dist (‖·‖₀), Code.distFromCode (Δ₀), interleaving ⋈| and L^⋈κ. Target: dist_interleaved_code_to_code_lb (ProximityGap/AHIV22Support.lean:226), which from |F| > e, e < ‖L‖₀/3 and e < Δ₀(⋈|U, L^⋈κ) concludes that some word of rowSpan U is more than e from L.\nStatement: for every finite field F, every e < |F| and every d with 2e < d: [for all finite ι, κ, every linear code L ≤ F^ι with ‖L‖₀ = d and every stack U with e < Δ₀(⋈|U, L^⋈κ), some row-span word is more than e from L] iff 3e < d.\nThe ← side is ArkLib's lemma. The → side is a family of counterexamples, one for every field size q = |F|, every 1 ≤ e < q and every d with 2e < d ≤ 3e: the [q+1, q−1, 3] code whose parity-check columns are all q+1 points of the projective line P¹(F), each symbol repeated e times (minimum distance 3e), plus one codeword of weight d on d new positions; the stack is the two repetition blocks of the points (1:0) and (0:1). Each word a·u + b·v is within e of a codeword (it differs only on the block of the point (a:b)), while the two rows need 2e > e common errors.\nCredited #3911 says of one row-span word with 2e < d ≤ 3e: \"e < q is not sufficient, the true condition is not determined\". For linear codes this settles it: no field size helps, and 3e < d is the exact condition. Summit T5.",
+  "novelty": "New:\n1. The exact condition for Lemma 4.3 on linear codes inside unique decoding, at every field size: it holds iff 3e < d. Before, only single instances showed that 3e < d is needed: credited #3827 (q = 3, e = 2, d = 5) and the third_needed lemma of credited #3911 (q = 2, e = 1, d = 3); #3911's general witness covers only e ≥ q, where |F| > e fails.\n2. A counterexample for every (q, e, d) with e < q and 2e < d ≤ 3e, with minimum distance exactly d: each point of P¹(F) is a check column repeated e times, so every row-span word has the syndrome of one point and is close, and any two points are independent, so the core distance is 3e.\nReused: the ← side is ArkLib's lemma, applied unchanged. At e = 1 and length q + 1 the core code is the code of clause (4) of credited #4702, which does not state its distance; at q = 3 it is the ternary tetracode. Credited #4473 proves the lemma under 2e < d for Reed-Solomon codes; the codes here have length e(q+1) + d > q, so they are not Reed-Solomon codes and do not contradict it.",
+  "limitations": "Linear codes over a field only (ArkLib's LinearCode); module alphabets are not treated. The counterexamples have length e(q+1) + d and dimension q; which shorter codes, or codes of a given length or dimension, fail in the window is not determined (Reed-Solomon codes never do, by #4473). The radius is the integer e with |F| > e and 2e < d, as in the pinned lemma; d ≤ 2e is not covered. Nothing is claimed about caError, mcaError or prob_of_bad_pts.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464, ArkLib/Data/CodingTheory/ProximityGap/AHIV22Support.lean:226, dist_interleaved_code_to_code_lb (AHIV22 Lemma 4.3)",
+      "relationship": "The pinned lemma whose hypothesis e < d/3 is shown exact for linear codes. Its statement is imported unchanged and it gives the ← side of the iff."
+    },
+    {
+      "reference": "S. Ames, C. Hazay, Y. Ishai, M. Venkitasubramaniam, Ligero: lightweight sublinear arguments without a trusted setup, ACM CCS 2017, Lemma 4.3",
+      "relationship": "The source of the lemma, stated with e < d/3. Cited, not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3827 (credited, filipmm): AHIV22 Lemma 4.3 needs e < d/3 inside unique decoding, a ternary [5,1,5] stack at e = 2",
+      "relationship": "One counterexample at (q, e, d) = (3, 2, 5); its limitations say 'Two finite instances, not a family'. The family here covers every cell of the window at every q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3911 (credited, brilliantnodes): below half the distance h ≥ 2 row-span words decide joint proximity iff e+1 < 1+q+…+q^h",
+      "relationship": "Leaves h = 1 with 2e < d ≤ 3e open ('the true condition is not determined'), with one instance at (2, 1, 3) and a witness for e ≥ q only. This record answers that case for linear codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4473 (credited, filipmm): AHIV22 Lemma 4.3 holds for every Reed-Solomon code under 2e < d",
+      "relationship": "The Reed-Solomon side: there 2e < d suffices. Its limitations say 'Nothing is claimed for general linear codes in 2e < d ≤ 3e'; this record gives that case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4702 (credited, filipmm): e row-span words decide joint proximity for every linear code of length n iff n < β_e(q)",
+      "relationship": "At e = 1 its clause (4) uses the code whose parity checks are all points of P¹(F), the core code here at e = 1 without the repetition; its distance is not stated there. Cited, not used."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the construction, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T5 proximity gaps: exact hypotheses of the deterministic row-span lemma (AHIV22 Lemma 4.3) behind ArkLib's prob_of_bad_pts, for linear codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3911",
+        "title": "T5.3: below half the distance h ≥ 2 row-span words decide joint proximity iff e+1 < 1+q+…+q^h (affine: q+…+q^h), any module code; flat CA error = line CA error",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Credited record whose limitation for h = 1 with 2e < d ≤ 3e ('the true condition is not determined') is answered for linear codes.",
+        "priority_evidence": "Merged into pq-theory research and credited before 2026-12-30."
+      }
+    ],
+    "discovery_basis": "On 2026-12-30 searched the titles and bodies of all pq-theory PRs of every state (to #4845) and the credited records for Lemma 4.3, AHIV22, dist_interleaved_code_to_code_lb, tetracode, doubly extended, 2e < d and unique decoding: no family of counterexamples. The family was checked by brute force in plain Python for q = 2 to 5, every e < q and every 2e < d ≤ 3e before the proof; nothing rests on it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ahiv22-lemma43-needs-3e-below-d-for-linear-codes-every-field.json",
+    "reproduce": "pnp check research/submissions/ahiv22-lemma43-needs-3e-below-d-for-linear-codes-every-field.json --lean"
+  }
+}
