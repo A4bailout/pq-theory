@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Recovering affine evaluation sets from near-maximal Reed–Solomon lists for scattered maps",
+  "claim": "On any n-point domain D in a finite field of characteristic three, let L count affine polynomials agreeing at least three times with an additive map whose nonzero equal-slope inputs differ only by sign. Put B = n(n−1) − 6L. Then B ≥ 0. When 16B < n², the number of y in D with −x−y in D is either below n/4 or above 3n/4 at every x. The upper class P is nonempty and closed under −x−y. Each of the two differences between D and P has size at most 4B/(3n+1). For n > 24 and 2B < 3n, D is P with deficit zero or P minus one point with deficit n.",
+  "novelty": "A failed reflection through any center is charged to one of three steps through centers in D. Summing over representations forces an overlap gap even outside D and recovers the affine set without a prior domain model.",
+  "limitations": "Dimension two and scattered additive received words in characteristic three. Agreement three is below the Johnson agreement threshold for n > 9. No claim about arbitrary received words, an efficient algorithm or a milestone.",
+  "research_direction": "Summit T5.2 beyond-Johnson Reed–Solomon list bounds and inverse structure",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/916",
+      "relationship": "Balanced three-label words give a different deficit and a full-row criterion. Scattered maps can be injective and have no full rows after one puncture."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4230",
+      "relationship": "Counts cubic agreements on squares by character sums. Here the domain is unknown and recovered from reflection counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1980",
+      "relationship": "Studies fixed swaps of a prescribed binary coset. Here no reference flat is given."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1913",
+      "relationship": "The packing count alone gives no estimate of support recovery."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2009.11537",
+      "relationship": "Background on the scattered condition."
+    },
+    {
+      "reference": "https://mathpicture.fas.harvard.edu/sites/g/files/omnuum6611/files/mathpicture/files/freddie_manners.pdf",
+      "relationship": "Background on inverse principles for almost closed sets."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent reflection-composition proof and exact sixfold count for scattered maps. No research-bundle dependencies."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/scattered-list-recovery.json",
+    "reproduce": "Use the pinned policy v7 Lean verifier on ScatteredListRecovery.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction, bound and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
