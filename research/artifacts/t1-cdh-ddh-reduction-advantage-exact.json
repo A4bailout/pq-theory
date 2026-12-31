@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.CryptoFoundations.HardnessAssumptions.DiffieHellman"
+  ],
+  "source": "/-!\n# CDH-to-DDH reduction: advantage is exactly the CDH success gap\n\nSPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n-/\n\nopen OracleComp OracleSpec ENNReal\n\nnamespace Contribution\n\ntheorem t1_cdh_ddh_reduction_advantage_exact\n    {F G : Type} [Field F] [Fintype F] [DecidableEq F] [SampleableType F]\n    [AddCommGroup G] [Module F G] [DecidableEq G]\n    (g : G) (hg : Function.Bijective (· • g : F → G))\n    (adversary : DiffieHellman.CDHAdversary F G) :\n    DiffieHellman.ddhAdvantage g\n        (DiffieHellman.cdhToDDHReduction (F := F) adversary) =\n      ENNReal.absDiff (𝒟[DiffieHellman.cdhExperiment g adversary] {true})\n        ((Fintype.card F : ℝ≥0∞)⁻¹) := by\n  unfold DiffieHellman.ddhAdvantage MeasureTheory.Measure.boolDist\n  rw [DiffieHellman.ddhRealExperiment_cdhToDDHReduction_eq_cdhExperiment,\n    DiffieHellman.evalDist_ddhRandomExperiment_cdhToDDHReduction_true g hg adversary]\n\nend Contribution\n\n",
+  "theorem": "Contribution.t1_cdh_ddh_reduction_advantage_exact",
+  "dependencies": []
+}

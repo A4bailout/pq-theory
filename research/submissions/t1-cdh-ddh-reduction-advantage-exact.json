@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: CDH-to-DDH reduction advantage is exactly the CDH success gap over the 1/|F| guessing baseline",
+  "claim": "Exact tightness of the pinned Wave 2 CDH-to-DDH reduction (VCVio@27feb655, module VCVio.CryptoFoundations.HardnessAssumptions.DiffieHellman: cdhExperiment, ddhAdvantage and cdhToDDHReduction, the reduction that runs a CDH solver on (g, a • g, b • g) and answers whether its output equals the challenge element). The pinned module proves only the one-sided bound cdhSuccess ≤ 1/|F| + ddhAdvantage of the reduction. Selected theorem Contribution.t1_cdh_ddh_reduction_advantage_exact proves the exact identity behind that bound: whenever the orbit map a ↦ a • g from the finite field F to the module G is bijective, for every CDH adversary, ddhAdvantage g (cdhToDDHReduction adversary) equals ENNReal.absDiff of the CDH success probability Pr[cdhExperiment g adversary = true] and the guessing baseline (|F| : ℝ≥∞)⁻¹. Hence the reduction loses nothing and gains nothing: its DDH distinguishing advantage is precisely how far the solver's success sits from blind guessing, in either direction, so a solver beating the baseline by ε yields a distinguisher of advantage exactly ε and a solver below the baseline is equally visible. This is the sharp concrete boundary of the DDH-implies-CDH implication in the pinned stack.",
+  "novelty": "Searched fresh on 2026-12-31: GitHub search over pq-theory PR titles and bodies for cdhToDDHReduction, ddhAdvantage, cdhExperiment, DiffieHellman, CDH DDH reduction exact and the slug all return zero hits, and the local ledger slugs, bricks index and open/closed PR lists likewise have zero hits for these pinned symbols. Neighbouring families screened and rejected this round include MAC UF/SUF (open #4535), commitment perfect hiding/binding (closed #4035/#4624, open #4807), aggregate signatures (closed #4481), deterministic encryption (closed #4723), deterministic KEM (closed #4712) and entropy smoothing (in flight #4856). New here is the exact advantage identity for the pinned CDH-to-DDH reduction, sharpening the pinned one-sided bound to an equality for every adversary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/DiffieHellman.lean",
+      "relationship": "Pinned cdhExperiment, ddhAdvantage, cdhToDDHReduction and the one-sided bound cdhSuccess_le_uniform_add_ddhAdvantage. The module states no exact advantage identity; the equality with the guessing-baseline gap is proved here."
+    }
+  ],
+  "research_direction": "Summit T1 CDH-to-DDH reduction tightness: advantage exactly equals the CDH success gap over 1/|F| for every solver",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/DiffieHellman.lean",
+        "title": "VCVio Diffie-Hellman hardness assumptions pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned cdhExperiment, ddhAdvantage and cdhToDDHReduction; the root theorem imports this module and proves the reduction advantage is exactly the absolute gap between CDH success and the 1/|F| guessing baseline.",
+        "priority_evidence": "Pinned commit 27feb655 in the pq-theory Policy v7 Wave 2 stack, read on 2026-12-31."
+      }
+    ],
+    "discovery_basis": "Fresh dedup on 2026-12-31: GitHub search over pq-theory PR titles and bodies (cdhToDDHReduction, ddhAdvantage, cdhExperiment, DiffieHellman, slug all 0 hits), local ledger slugs, bricks index and open/closed PR lists (0 hits for these symbols). The pinned module carried the reduction and a one-sided bound but no exact identity; screened neighbours MAC open #4535, commitment closed #4035/#4624, aggregate closed #4481, deterministic encryption closed #4723 were all rejected as occupied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-cdh-ddh-reduction-advantage-exact.json",
+    "reproduce": "pnp check research/submissions/t1-cdh-ddh-reduction-advantage-exact.json --lean with the track-pinned tools (Policy v7 Wave 2, pq protocol 569772d0). Selected theorem Contribution.t1_cdh_ddh_reduction_advantage_exact, imports [VCVio.CryptoFoundations.HardnessAssumptions.DiffieHellman]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned DiffieHellman module and its pinned import closure (VCVio@27feb655 over Mathlib fc4f59e5 oleans, only meta lint imports stripped locally); axioms propext, Classical.choice and Quot.sound only; assembled form (imports + namespace + source, source import lines 0) also exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after fresh three-gate dedup, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: exact advantage identity for the pinned cdhToDDHReduction under a bijective orbit map a ↦ a • g. No claim is made for non-bijective orbits, where the random-branch mass need not be 1/|F|, and no hardness of CDH or DDH itself is asserted; the identity is a tightness statement about the reduction, not a lower bound."
+}
