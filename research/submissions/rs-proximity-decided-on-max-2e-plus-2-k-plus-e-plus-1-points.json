@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS proximity is decided on max(2e+2, k+e+1) points: on long domains a word is e-close iff it is e-close on every such subset; optimal; fails at n = 6",
+  "claim": "Selected theorem LocalHelly.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations. Setting: F any field, D any finite subset of F (the evaluation domain, n = |D|), k and e natural numbers, u : F -> F a word. For a subset S of D, the word is e-close on S when some polynomial p of degree < k differs from u on at most e points of S; S = D is e-closeness to the Reed-Solomon code RS[D, k]. Put h = max(2e + 2, k + e + 1) and N = h + (h + k C(h, k)) C(h, k). (1) Local-to-global. For every D with N <= n and every word u: u is e-close on D if and only if u is e-close on every subset S of D with exactly h points. Equivalently, a word that is not e-close has h points on which it is not e-close; the proof gives this for every h' >= h in place of h (bundle theorem far_subset). (2) Optimality of h, on every domain. If 1 <= k and k + 2e + 1 <= n, there is a word u that is not e-close on D but is e-close on every subset S of D with fewer than h points. So on domains with N <= n the least number of points that decides e-closeness is exactly max(2e + 2, k + e + 1). (3) Short domains are different. For any a, b, c in F with a != -a, b != -b, c != -c and a^2, b^2, c^2 pairwise different, on the six-point domain {a, -a, b, -b, c, -c} with k = 3 and e = 1 (so h = 5 and k + 2e + 1 = 6) there is a word that is not 1-close but is 1-close on every subset of five points. So some lower bound on n is needed in (1). Reading as a test. The h-point restriction test (choose h points, accept iff the word is e-close on them) accepts every e-close word; by (1) it rejects every other word on at least one choice of points, and by (2) no test of this form with fewer points does so. For e = 0 this is the k + 1 point interpolation test; for e >= 1 the count is below the k + 2e + 1 points that unique decoding suggests, as soon as k >= 2. Examples: (k, e) = (2, 1): 4 points, not 5; (3, 1): 5, not 6; (2, 2): 6, not 7; (16, 4): 21, not 25; (4, 16): 34, not 37.",
+  "novelty": "Question: how many points of the domain must be inspected to decide that a word is e-close to RS[k]? Unique decoding gives k + 2e + 1 by gluing local decoders (two decoders that are e-close on k + 2e common points coincide), and that is the number one would use. This record shows it is not the answer on long domains: h = max(2e + 2, k + e + 1) points decide, and no smaller number does. For k >= 2 and e >= 1 this is strictly below k + 2e + 1; the two terms are the two obstructions (a word that follows two codewords on two large parts; interpolation through any k points). Part (3) shows the length hypothesis cannot be dropped: on six points +-a, +-b, +-c (k = 3, e = 1) the number is 6 = k + 2e + 1 and not 5, because three quadratics of one pencil fit four points each. Nothing of this kind is in the track as far as we could find. The credited Helly-number records (#2688, #3202, #3586, #3911, #4562, #4702) are about how many words of the row span decide joint proximity of a stack; here the Helly number is over coordinates, for one word. The local-test records (#2262 Rubinfeld-Sudan, #3241 adjacent views) test membership in the code (e = 0), where the number is k + 1 by interpolation; that case is also the rejected #3106 and is not what is claimed. The rejected #2218 glues exact local decoders with overlap k; no error is allowed there. Checked by exhaustive search over all words (script sim.py in the PR description): F_5, n = 5, (k, e) = (1,1), (2,1); F_7, n = 7, (k, e) = (2,1), (3,1), (4,1), (2,2): the least deciding number is h in each case; F_7 on D = {0..5}, k = 3, e = 1: it is 6; F_7, n = 7, k = 3, e = 2 (n < k + 2e + 1): it is 7. Checked on 2026-12-30 against PR titles up to #4841 and the judge reports (searches: Helly, local-to-global, every subset, subdomain, restriction, tester, query).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3586",
+      "relationship": "Credited (not ours, ArkLib). Joint proximity of a stack has Helly number at most m e + 1 over words of its row span (e + 1 for RS). A Helly number over linear combinations of several words; here it is over the coordinates of one word. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4562",
+      "relationship": "Credited (not ours, ArkLib). The row-span Helly number of joint proximity is at most e for every RS code and exactly 3 for RS[23,19] over F_23. Same remark: words of the span, not points of the domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2262",
+      "relationship": "Credited (not ours). Rubinfeld-Sudan arithmetic-progression low-degree test over F_p with d + 2 queries, completeness, soundness and optimal query count. A test of membership (e = 0) on the full prime field with a rejection bound; this record is about deciding e-closeness for e >= 1 on any domain and gives no rejection probability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3241",
+      "relationship": "Credited (not ours). Adjacent-pair test on (k+1)-point local views of an RS word, exact rejection count. Also a membership test built on k + 1 points; no error budget inside the local view."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3106",
+      "relationship": "Rejected (not ours). (k+1)-point consistency tester: accepts on every (k+1)-subset iff the word is a codeword. That is the case e = 0 of (1), which is interpolation and holds for every n; it is not claimed here. The content of this record is e >= 1, where the count is not k + 2e + 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2218",
+      "relationship": "Rejected (not ours). Gluing of exact local RS decoders whose masks overlap in k sites. With errors allowed, the same gluing through unique decoding needs k + 2e common points and gives k + 2e + 1; this record shows that number is not optimal on long domains and is attained on a short one."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity): how many points of the domain decide e-closeness of a word; tolerant local tests with perfect completeness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Started from the unique-decoding gluing bound k + 2e + 1 and asked whether it is sharp. The two-codeword word gives 2e + 2 and interpolation gives k + e + 1; for k = 2, e = 1 a count of three-point lines among five points shows 4 suffices. For k = 3, e = 1 on six points three quadratics through four points each must lie in one pencil, which gave the +-a, +-b, +-c example and showed that length matters. The proof for long domains is a greedy choice of points in general position; exhaustive search over F_5 and F_7 agreed with the formula."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-proximity-decided-on-max-2e-plus-2-k-plus-e-plus-1-points.json",
+    "reproduce": "pnp check research/submissions/rs-proximity-decided-on-max-2e-plus-2-k-plus-e-plus-1-points.json --lean with the track-pinned tools. Selected theorem LocalHelly.result; no dependencies; Mathlib only. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace LocalHelly; no recursive definitions, no kernel-bypassing tactics. The selected statement references no bundle-defined declaration. Estimated canonical statement size about 26015 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "Statement and Lean development. greedy: pick m points of a pool one at a time, each outside the agreement set of every relevant polynomial that already agrees with the word on k chosen points; such a polynomial is determined by those k points, so the pool is not exhausted when m + beta C(|S0| + m, k) <= |P|; afterwards a relevant polynomial misses all new points or agrees on at most k chosen points. far_subset: if some p agrees with the word on at least h + k C(h, k) points, take e + 1 points where the word differs from p and h - e - 1 points of the agreement set chosen greedily against the polynomials other than p; p errs on the e + 1 points, any other polynomial errs on all h - e - 1 added points or on at least h - k points. Otherwise choose all h points greedily from D: every polynomial agrees on at most k of them. sharp: the word 1 on a set B of e + 1 points and 0 elsewhere; a nonzero polynomial agrees on at most (k - 1) + (e + 1) points; a set of fewer than h points has at most e points in B (use 0), or at most e outside B (use 1), or contains B and at most k - 1 other points, the roots of a polynomial scaled to be 1 at one point of B. small: the word 1 on +-b and 0 on +-a, +-c; the quadratics (x^2 - c^2)/(b^2 - c^2), 0, (x^2 - a^2)/(b^2 - a^2) fit four points each, and five points miss one point of one pair; a polynomial with at most one error would vanish at three of +-a, +-c. Work done by an AI agent (Claude Fable 5.2, Claude Code) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Elementary: polynomial uniqueness and a greedy choice of points in general position. The length bound N in (1) is crude and not optimized: N = 100 for (k, e) = (2, 1) and 355 for (3, 1). Exhaustive search suggests that (1) already holds from n = k + 2e + 2 in the cases tried (F_5 and F_7, listed in the novelty field), and fails at shorter lengths on some domains: F_7, D = {0..5}, k = 3, e = 1 needs 6 points; F_7, n = 7, k = 3, e = 2 needs 7. The exact length from which h decides is open; between k + 2e + 1 and N nothing is proved. Part (3) is one family at k = 3, e = 1 with n = 6 = k + 2e + 1, where the only 6-subset is D itself; it shows that h is not enough at that length, and is not a statement about longer domains. The upper bound k + 2e + 1 valid for every length (gluing by unique decoding) is standard and is not formalized here. For k = 0 the number h = 2e + 2 in (1) is not optimal (e + 1 points decide), which is why (2) assumes 1 <= k; (2) also assumes k + 2e + 1 <= n. Qualitative only: (1) says that a far word is rejected on at least one h-subset; the number of rejecting subsets, hence the rejection probability of the restriction test, is not estimated, and nothing is claimed about the soundness of any protocol. One word only: no statement for stacks of words or correlated agreement. The argument uses only that two codewords agreeing on k points are equal, so it holds for MDS codes; that is not stated."
+}
