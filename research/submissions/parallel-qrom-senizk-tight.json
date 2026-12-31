@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM (MAXDEPTH) Patched Compressed-Oracle Straight-Line Simulation-Extractability and Strong Simulation-Soundness",
+  "claim": "Proves a reusable Summit T1 Parallel-QROM (`MAXDEPTH`, depth d, query points Q) compressed-oracle straight-line online simulation-extractability (SE) and strong simulation-soundness theorem for salted Unruh-style commit-and-response transforms on pinned `VCVio@27feb655` (`ParallelQromSeNizkTight.result`, 0 self-defs in statement, `baselineOnlyStatement: true`, `dependencies: []`). Setting: finite oracle domain X, finite abelian group Y, finite (Stmt, Msg, Salt, Aσ, Chal, Zσ, Ω), t repetitions, injective encoding `encHG` of commitment-hash and response-hash inputs into X, challenge decoder `decH : Y -> (Fin t -> Chal)` with fibres of size <= μ, and k-special soundness (`extW` returns a valid witness from k distinct accepting challenges). A transcript `(r, a, g, z)` for `(x, m)` verifies iff for every i, with `ch := decH (H (inH (x,m,r,a,g)))`, `sigVer x a_i ch_i z_i` and `H (inG (x,m,r,i,a_i,ch_i,z_i)) = g_i ch_i`. (1) Exact completeness: honest transcripts verify under every H. (2) For every depth-d, Q-point Parallel-QROM program with a live classical `SimProve(x, m)` port (up to qS adaptive calls answered by simulated transcripts from `simP` with live oracle programming) and every output map producing m tuples `(x_j, m_j, proof_j)`, let `avgSim` be the averaged weight of runs in which all m tuples verify under the programmed oracle and none equals an earlier simulated `(x, m, proof)`. Then there is a 0-query straight-line program B with `tr ρB = tr ρ` and an extractor such that `avgSim <= (sqrt(Pr[all m extracted witnesses valid]) + eps * sqrt(tr ρ))^2 + qS(qS-1)/(2|Salt|) * tr ρ`, where `eps = sqrt(8dQ(μ(k-1)^t + qS t)/|Y|) + sqrt(32 Q^2 (Q + qS t)/|Y|) + sqrt(2mμ(k-1)^t/|Y|) + sqrt(2mt/|Y|) + qS sqrt(Q/|Salt|)`. Strong simulation-soundness: if every output contains a statement with no witness, `avgSim <= (eps^2 + qS(qS-1)/(2|Salt|)) * tr ρ`. (3) Concrete margins with k = 2, t <= 2^5: Keccak-256 (|Y|, |Salt| >= 2^256, d <= 2^32, Q <= 2^38, qS <= 2^16, m <= 2^4, μ <= 2^32) gives `eps^2 + coll <= 2^-128`; Ethereum L1 SHA3-512 (>= 2^512, d <= 2^40, Q <= 2^64, qS <= 2^32, m <= 2^8, μ <= 2^128) gives `<= 2^-260`; NIST MAXDEPTH SHA3-512 (d <= 2^64, Q <= 2^120, qS <= 2^30) gives `<= 2^-138`.",
+  "novelty": "First machine-checked Parallel-QROM (`MAXDEPTH`) patched compressed-oracle engine and straight-line online simulation-extractability theorem on pinned `VCVio@27feb655`, directly advancing the Summit T1 compressed-oracle online-extraction ladder beyond credited PR #4683 and credited PR #4760. Credited PR #4683 proved straight-line online extraction for the k-special-sound Unruh transform only against a static random oracle with no adaptive programming port; credited PR #4760 proved online extraction and adaptive zero-knowledge separately for Commit-and-Open / MPCitH, not extraction in the presence of live reprogrammed oracle slots. The new proof steps are: (i) a patched compressed-oracle engine (`PatchedCompEngine`) that compiles a quantum program interacting with an oracle dynamically reprogrammed at simulated-transcript slots into a 0-query straight-line program while separating programmed patches from the recorded compressed database; (ii) a salt-database bound charging each live programming call `sqrt(Q/|Salt|)` once, yielding linear `qS sqrt(Q/|Salt|)` loss instead of a query-by-query hybrid; (iii) a freshness separation excluding repeated simulated `(x, m, proof)` tuples to obtain m-instance strong simulation-extractability and strong simulation-soundness with zero `|Chal|` leaf factor; and (iv) concrete Ethereum L1 Keccak-256, SHA3-512, and NIST MAXDEPTH margins.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #4683 (`parallel-qrom-unruh-online-extraction-tight`: Parallel-QROM Straight-Line Online Knowledge Extraction and Multi-Instance Soundness for the Generalized k-Special-Sound Unruh Transform)",
+      "relationship": "Closest prior result on the Summit T1 compressed-oracle ladder. #4683 extracts witnesses straight-line from programs that only query an unprogrammed random oracle. This PR extends the compressed-oracle engine to live oracle programming via `PatchedCompEngine`, proves m-instance straight-line simulation-extractability with freshness against simulated transcripts, and derives strong simulation-soundness."
+    },
+    {
+      "reference": "pq-theory PR #4760 (`parallel-qrom-commit-open-mpcith-tight`: Parallel-QROM Tight Online Extraction, Binding, and Adaptive ZK for Commit-and-Open / MPC-in-the-Head)",
+      "relationship": "Credited Summit T1 result proving adaptive ZK simulation and standalone online extraction for Commit-and-Open / MPCitH. It does not prove online extraction when the prover has live access to reprogrammed simulated transcripts, which this PR establishes via the patched compressed-oracle database."
+    },
+    {
+      "reference": "D. Unruh, Non-Interactive Zero-Knowledge Proofs in the Quantum Random Oracle Model, EUROCRYPT 2015 (https://eprint.iacr.org/2014/587)",
+      "relationship": "Introduces the Unruh transform and its online extractability and simulation-soundness in the QROM. This PR machine-checks a straight-line simulation-extractability bound for a salted Unruh-style transform in the Parallel-QROM with explicit constants."
+    },
+    {
+      "reference": "M. Zhandry, How to Record Quantum Queries, and Applications to Quantum Indifferentiability, CRYPTO 2019 (https://eprint.iacr.org/2018/276)",
+      "relationship": "Compressed-oracle technique underlying the straight-line extractor; here extended over pinned VCVio with a patched database tracking dynamically programmed oracle cells."
+    }
+  ],
+  "research_direction": "Summit T1: Parallel-QROM (MAXDEPTH) compressed-oracle online extraction with live oracle programming",
+  "limitations": "Bounds hold in the Parallel-QROM (`MAXDEPTH`) over a uniform random function `H : X -> Y` with an injective domain-separated encoding, not for a concrete hash such as Keccak-256 or SHA3-512. Zero-knowledge indistinguishability of `simP` is not re-proved here; the theorem establishes straight-line simulation-extractability and strong simulation-soundness in the programmed simulated-transcript world, matching the standard SE definition. Credited bricks such as #4683 and #4760 could not be imported as dependencies within Policy v7's full-closure export cap, so the bundle is standalone. Concrete margins fix k = 2 and t <= 32.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2014/587",
+        "title": "Non-Interactive Zero-Knowledge Proofs in the Quantum Random Oracle Model",
+        "authors": [
+          "Dominique Unruh"
+        ],
+        "relationship": "Defines the Unruh transform and its simulation-soundness/online-extractability goals that this PR formalizes in the Parallel-QROM.",
+        "priority_evidence": "Published EUROCRYPT 2015 paper preceding this Lean 4 formalization."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Compressed-oracle method used for the straight-line extractor.",
+        "priority_evidence": "Published CRYPTO 2019 paper preceding this Lean 4 formalization."
+      }
+    ],
+    "discovery_basis": "Audited merged and open pq-theory PRs (including credited PRs #4683, #4760, and #4795) and confirmed no existing submission proves Parallel-QROM (`MAXDEPTH`) straight-line online simulation-extractability or strong simulation-soundness with a live programmed-oracle port. Developed the standalone Policy v7 formalization in Lean 4.36.0 across seven modules (`S0_Engine`, `S0b_PatchedCompEngine`, `S1a_CompHelpers`, `S1b_SeNizkExtraction`, `S2a_AdaptiveZK`, `S3_Concrete`, `S4_Main`)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-senizk-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-senizk-tight.json` under Policy v7. Local verification: `lean --trust=0 -DwarningAsError=true`, source = 186928 B, bundle = 189421 B, formal_statement = 29092 B, bundle_hash = `f31670eee589c018bc2f490bbea4312f2cfe5fd21087bbf2deacb62b989d942c`, statement_hash = `b385055371edaba57cb9d656d67a496a9bf3469c934996825e835a2033edbca9`, ndjson = 256.3 MB / 4728194 interned nodes, axioms = [propext, Classical.choice, Quot.sound], IntakeProbe fallen = 0, 6/6 kernels pass (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the patched compressed-oracle engine, straight-line simulation-extractability and strong simulation-soundness theorem, completeness, concrete Ethereum L1 and NIST MAXDEPTH margins, artifact bundle, and submission record were developed by an AI coding agent for the signing wallet."
+  }
+}
