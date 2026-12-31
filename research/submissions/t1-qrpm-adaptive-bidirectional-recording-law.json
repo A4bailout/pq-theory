@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: Exact recorded transcript mass for adaptive two-sided compressed permutation queries",
+  "claim": "QrpmBidirRecording.result gives the joint probability of seeing a prescribed answer list and finding exactly its pairs in the final compressed permutation database. Let S be a finite additive abelian group with decidable equality. Fix any policy next : List S -> PermutationPort x S and answers ys : List S. At each step next chooses both the port and the address from earlier answers. Form es by mapping each entry of adaptiveTranscript next ys in order: a query at x with answer y gives (x, y) for a forward call and (y, x) for an inverse call. Assume es.Nodup.\n\nAt the chosen port, call uses QComp.callBasis for qrpmSpec S with a Unit register, basis input (x, 0) and readout of the second output coordinate. Let M be the matrix obtained by applying the true branch of the two-outcome instruments execution (run_2) of compressedPermRuntime S on checkMixedTranscript call next ys to the basis state at ((), PermDatabase.empty). Sum the real diagonal entries of M at ((), D) over all D : PermDatabase S satisfying for all e in S x S, D.apply e.1 = some e.2 iff e is in es. With N = Fintype.card S and q = ys.length, this sum equals ((N - q) / N)^2 * |Extensions es| / |Equiv.Perm S|. The subtraction is in the natural numbers before conversion to the reals. The last ratio is the fraction of permutations of S satisfying every pair in es.",
+  "novelty": "The two-query consistency and adaptive strategy laws sum over final databases. The one-query size law sums over answers. Neither gives the probability of a particular answer history together with its exact record. The classical conditioning result counts compatible permutations, while the mixed extraction and coherent batch results bound commutation and reordering errors. Here the history can have any length, and the policy can switch directions after each answer. The same recording factor applies to every such history of a given length with distinct normalized pairs.\n\nIn VCVio, Compressed.lean bounds growth by one pair per call and proves distributional equality at zero calls. Database.lean supplies erasure and inversion. Conditioning.lean splits classical extensions into equal answer fibers. The proof writes the accepting branch as conjugation by an ordered product of measured oracle blocks, without commuting them. To reach q distinct pairs in q calls, every contributing path must add one pair per call. Erasing the last pair leaves the only possible predecessor. If it has u unused outputs, the transition amplitude is (1 - 1/u)/sqrt(u). This also holds for answer zero because compression from a missing cell to a missing cell has zero amplitude. Inverting the database gives the inverse case. The squared amplitude contains the 1/u factor from card_extensions_eq_mul. The remaining factors telescope to ((N - q)/N)^2. If no database has the prescribed graph, no permutation extends it either, so both sides vanish.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/60ceac56e0d3e113d52c9f7182ab42102f337bf6/VCVio/Quantum/Oracle/Permutation/Compressed.lean",
+      "relationship": "Defines compressedPermRuntime using the partial permutations of Database.lean. The one-step support bound restricts reachable sizes but does not compute the mass of an exact graph on an accepting branch."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/Constructions/RandomPermutation/Conditioning.lean",
+      "relationship": "Defines Extensions and proves card_extensions_eq_mul for a fresh input and unused output. The new law relates that count to measured calls in the compressed runtime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4e716e58f3deffc0610a6246838b4337f5e0fe86/research/submissions/cm26-compressed-permutation-forward-inverse-consistency.json",
+      "relationship": "Computes two-call round-trip success and distinct-input collision probabilities. A successful round trip repeats a normalized pair and is outside the distinct-pair hypothesis here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4e716e58f3deffc0610a6246838b4337f5e0fe86/research/submissions/cm26-adaptive-exact-law.json",
+      "relationship": "Lets the first answer determine the inverse address and optimizes the chance of returning the original input. Here both address and port can vary at each step, and the event includes the final database."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4e716e58f3deffc0610a6246838b4337f5e0fe86/research/submissions/qrpm-cpperm-database-size-transition-exact-frontier.json",
+      "relationship": "Computes both size probabilities for one query from an arbitrary basis database. It sums over the response register and does not require the added pair to match a measured answer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4e716e58f3deffc0610a6246838b4337f5e0fe86/research/submissions/t1-qrpm-transcript-conditioning-exact-frontier.json",
+      "relationship": "Counts classical extensions of a trace and gives the fresh-answer law. That count alone does not determine the probability of recording the trace in the compressed database."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4e716e58f3deffc0610a6246838b4337f5e0fe86/research/submissions/qrpm-mixed-extraction-fiber-variance.json",
+      "relationship": "Bounds the error of moving extraction past either query port or an adaptive digest read. Here the calls stay in order and the final measurement selects an exact graph."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4e716e58f3deffc0610a6246838b4337f5e0fe86/research/artifacts/qrpm-perm-sponge-extract-binding-counterexample.json",
+      "relationship": "SpongeObstruction.record_lb, two_lb, and adv_run establish matching-record amplitude lower bounds for two inverse queries in a one-block sponge extraction counterexample. Here we prove an exact joint recording-mass equality for arbitrary-length adaptive forward and inverse basis histories with distinct normalized pairs."
+    }
+  ],
+  "research_direction": "Summit T1.4: reusable compressed-oracle library theorems for the quantum random permutation model (QRPM)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the recording factor by comparing maximal database growth in the pinned compressed runtime with the equal answer fibers of uniform permutations. Checked the merged pq-theory artifacts for checkMixedTranscript and adaptiveTranscript and compared the six related results listed above. This comparison concerns the repository, not literature priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrpm-adaptive-bidirectional-recording-law.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrpm-adaptive-bidirectional-recording-law.json --lean with the pinned pq-theory Policy v7 verifier and Lean 4.36.0 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the joint recording law, developed the Lean proof and checked the statement against VCVio and the related submissions with AI assistance."
+  },
+  "limitations": "The theorem assumes Fintype S, DecidableEq S and AddCommGroup S. It starts with an empty database and uses measured QComp.callBasis calls through checkMixedTranscript. The es.Nodup hypothesis concerns only the normalized pairs of the realized adaptiveTranscript, not all possible histories of the policy. It excludes repeated pairs even across opposite directions, but does not assume consistency or q <= N. The probability is joint, not conditional on seeing the answers. It does not establish SimulatesQRPM for arbitrary coherent quantum programs."
+}
