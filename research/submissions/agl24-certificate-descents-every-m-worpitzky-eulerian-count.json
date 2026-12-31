@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: AGL24 certificate tuples by descents for every m: Worpitzky identity, exact Eulerian count, when the bound is attained, sharper rank loss",
+  "claim": "Closes the open case m >= 2 of credited #4829 (its limitation: \"for m >= 2 the upstream bound (card alpha).choose r * m ^ r is not claimed sharp here\"): Worpitzky's identity and the exact Eulerian count for the descents of injective tuples, the counting step of the AGL24 certificate bound. Theorem DescentsAll.result (Lean 4.36.0, Mathlib and ArkLib@08dd9464, no dependencies) is stated over ArkLib's Tuple.descents, imported unchanged (ToMathlib/Combinatorics/Enumerative/Descents.lean), whose card_filter_card_descents_lt_le (lines 87-124) bounds the number of embeddings c : Fin r -> alpha with fewer than m descents by N.choose r * m^r, N = |alpha|. For every finite linear order alpha and all r, m:\n(1) Worpitzky: the sum over all embeddings c of multichoose(m - des c, r) is N.choose r * m^r. This is the exact slack of upstream's proof: of the N.choose r * m^r pairs (image, labels below m) it counts, multichoose(m - d, r) = C(m - d + r - 1, r) sort into each embedding with d descents.\n(2) The number of embeddings with fewer than m descents is N.choose r * sum_{i<m} (-1)^i C(r, i) (m - i)^r, that is N.choose r times the sum of the Eulerian numbers A(r, j), j < m.\n(3) For r >= 1 it lies between N.choose r * (m^r - r (m-1)^r) and N.choose r * (m^r - (m-1)^r).\n(4) The bound N.choose r * m^r is attained iff r = 0 < m, or r >= 1 and m <= 1, or N < r.\n(5) For r >= 1, upstream's AGL24 rank-loss count card_filter_not_isRigid_mul_pow_le (Bounds/ReedSolomon/RankLoss.lean lines 131-150) holds with (2^(s+1))^r - (2^(s+1) - 1)^r in place of (2^(s+1))^r, for every finite field F, every n, s, k and every hypergraph H that is (k + 2r)-weakly partition-connected. Summit T5.",
+  "novelty": "New:\n1. Worpitzky's identity (1), the exact slack of the AGL24 descent count.\n2. The exact count (2) for every m, through a Lean proof of the finite-difference inversion that gives the cumulative Eulerian numbers; neither Mathlib nor the pinned libraries have Eulerian numbers.\n3. The gap (3) and the attainment criterion (4), which settle #4829's open case: for r >= 1, m >= 2 and N >= r the bound is never attained, and it is short by at least N.choose r (m-1)^r, yet it is within a factor 1 - r(1 - 1/m)^r of the truth, which tends to 1 for long certificates.\n4. The rank-loss count (5) with the sharper certificate count.\nThe obstacle absent at m = 1: for m >= 2 the encoding is not one-to-one, so the count needs (1) and its inversion. Reused: ArkLib's Tuple.descents and bound; (5) follows upstream's own proof with its count step replaced, through upstream's public exists_embedding_isCertificate_of_not_isRigid and card_filter_isCertificate_mul_pow_le. #4829 proved m = 1; none of its proofs is used. The mathematics of (1) and (2) is classical (Euler; Worpitzky 1883); new on the track is its formalisation and its use for the AGL24 count.",
+  "limitations": "Only the descent-counting step of AGL24 is sharpened: (5) improves upstream's rank-loss bound by the factor 1 - (1 - 2^-(s+1))^r, which is close to 1 for the long certificates (r much larger than 2^(s+1)) that the AGL24 argument uses, so list-size consequences change little. Credited #4241 and #4697 sharpen the degree factor of the r = 1 bound; here it is upstream's. The Eulerian numbers appear only through the closed alternating sum; their recurrence and symmetry are not stated. The lower bound in (3) is the first inclusion-exclusion term, not exact.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ToMathlib/Combinatorics/Enumerative/Descents.lean: Tuple.descents, Tuple.card_filter_card_descents_lt_le",
+      "relationship": "Pinned definition and the AGL24 counting upper bound N.choose r * m^r, imported unchanged; this record gives the exact count and the exact slack of that bound."
+    },
+    {
+      "reference": "ArkLib@08dd9464 Data/CodingTheory/ListDecodability/Bounds/ReedSolomon/RankLoss.lean (card_filter_not_isRigid_mul_pow_le, card_filter_isCertificate_mul_pow_le) and Certificate.lean (exists_embedding_isCertificate_of_not_isRigid)",
+      "relationship": "The T5 consumer of the descent count. Part (5) repeats upstream's rank-loss calculation with the sharper certificate count, calling its two public lemmas."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4829 (credited, ujfbeohmtahl): tuple descents exact frontier, zero iff strictly monotone, zero-descent count is choose",
+      "relationship": "Proved the m = 1 endpoint of the upstream bound and left m >= 2 open; this record settles every m. None of its proofs is used."
+    },
+    {
+      "reference": "J. Worpitzky, Studien ueber die Bernoullischen und Eulerschen Zahlen, J. reine angew. Math. 94 (1883) 203-232; L. Euler, Institutiones calculi differentialis (1755)",
+      "relationship": "Classical sources of the Eulerian numbers and of Worpitzky's identity, here formalised in the form of upstream's run-label encoding."
+    },
+    {
+      "reference": "O. Alrabiah, V. Guruswami, R. Li, Randomly punctured Reed-Solomon codes achieve list-decoding capacity over linear-sized fields (AGL24)",
+      "relationship": "The certificate counting argument whose descent count is made exact here; cited by upstream as [AGL24]."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proofs and the Lean formalization."
+  },
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: the AGL24 certificate count behind the rank loss of randomly punctured Reed-Solomon codes",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1515/crll.1883.94.203",
+        "title": "Studien ueber die Bernoullischen und Eulerschen Zahlen",
+        "authors": [
+          "J. Worpitzky"
+        ],
+        "relationship": "Worpitzky's identity, formalised as part (1) in the form of the AGL24 run-label encoding; the count (2) is its inversion.",
+        "priority_evidence": "Published 1883; the Eulerian numbers go back to Euler (1755)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib tuple descents and AGL24 rank loss",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned definitions and the upper bound and rank-loss count that are sharpened here.",
+        "priority_evidence": "Pinned library of pq-theory Policy v7 at commit 08dd9464."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4829",
+        "title": "Summit T5: tuple descents exact frontier - zero iff strictly monotone, maximum r-1 iff strictly antitone, zero-descent count is choose",
+        "authors": [
+          "ujfbeohmtahl"
+        ],
+        "relationship": "Credited record whose limitation 'for m >= 2 the upstream bound is not claimed sharp here' is settled.",
+        "priority_evidence": "Merged into pq-theory research and credited 475 points on 2026-12-31."
+      }
+    ],
+    "discovery_basis": "On 2026-12-31 searched the titles and bodies of pq-theory PRs of every state (#4551 to #4950, and GitHub search over the whole history) and every credited record for descents, Eulerian, Worpitzky, AGL24, increasing runs and #4829: only #4829 treats tuple descents. Every part was checked by brute force in plain Python for N <= 6, r <= 5, m <= 8 before the proof; nothing rests on it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/agl24-certificate-descents-every-m-worpitzky-eulerian-count.json",
+    "reproduce": "pnp check research/submissions/agl24-certificate-descents-every-m-worpitzky-eulerian-count.json --lean"
+  }
+}
