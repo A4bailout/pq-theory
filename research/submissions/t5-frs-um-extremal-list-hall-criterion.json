@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2: A Hall criterion for every extremal agreement pattern in folded RS and multiplicity lists",
+  "claim": "ExtremalListHall.result proves in Lean 4.36.0 for any finite field F, injective domain D : iota -> F of size n = Fintype.card iota, and natural numbers m, a, w, s, k satisfying a < n, n + w = (m + 1) * a, Nat.Coprime m w, s * w < m * k, and m * (m + 1) * (k - 1) < ((m + 1) * w + 1) * (s - m), together with any code C : Submodule F (iota -> Fin s -> F) that is either Multiplicity.umCode D k s with k <= ringChar F or Folded.frsCode D k s omega with orderOf omega = Fintype.card F - 1 and Folded.Admissible (Finset.univ.map D) s omega, and any pattern S : Fin (m + 1) -> Finset iota of sets of card a: defining delta = 1 - a / n, CSet = (C : Set (iota -> Fin s -> F)), expands as forall J : Finset (Fin (m + 1)), m * (J.card * a) <= m * (J.biUnion S).card + (J.card - 1) * w, and fits y c as forall j, c j in CSet and forall i in S j, c j i = y i, we have: (1) expands holds if and only if there exist y and an injective tuple c : Fin (m + 1) -> iota -> Fin s -> F satisfying fits y c, and (2) whenever expands holds, Code.Lambda CSet delta = (m + 1 : ENat), and for every y and c satisfying fits y c with at least two distinct entries (exists u v, c u != c v), geometricAffineRank (Finset.univ.image c) = m, Code.closeCodewordsRel CSet y delta = Set.range c, and c j i = y i <-> i in S j for all j and i.",
+  "novelty": "ArkLib@08dd9464aa25 bounds list sizes and ranks without characterizing realizable site patterns S : Fin (m + 1) -> Finset iota. We prove a two-way Hall expansion criterion and rigidity theorem for FRS and UM codes. For existence, the anchored map with c 0 = 0 has nullity >= m * k - s * w > 0 by s * w < m * k (versus >= (m + 1) * k - s * w > k unanchored), and full expansion forces Finset.univ.biUnion S = Finset.univ, ruling out constant c. For any nonconstant fit under expands, pulling a GeometricRankPartition of Finset.univ.image c back to blocks Q b and summing expansion matches the kernel-sum ceiling m * n + m * B <= m * n + r * w. Equality forces m | r * w, so Nat.Coprime m w forces affine rank r = m, injectivity of c, zero extra agreements, Code.Lambda = m + 1, and Code.closeCodewordsRel = Set.range c.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/t5-um-kernel-cycle-exact-list-rank.json",
+      "relationship": "Constructs one cycle family for UM codes with w = 1 mod m and gets affine rank L - 1. We handle arbitrary S j for both FRS and UM, prove a Hall iff criterion, and force full rank for all coprime (m, w)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/t5-ragged-frs-packing-singleton.json",
+      "relationship": "Separates an unrestricted weighted FRS packing bound from common-core attainment inside n. Here n + w = (m + 1) * a can forbid common cores, and Hall expansion characterizes exact realizability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/prescribed-agreement-blocks.json",
+      "relationship": "Realizes disjoint agreement blocks above k for scalar RS probabilistically. Here S j overlap arbitrarily for FRS or UM (covering beyond-Johnson regimes) via a deterministic Hall criterion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/t5-frs-partial-orbit-list-saturation-threshold.json",
+      "relationship": "Determines saturation thresholds for FRS on short cyclic multiplier orbits. We fix an admissible primitive multiplier and characterize arbitrary overlapping S j."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/0017ddd9baa5982ea62e534782a662860e3846dd/research/submissions/frs-prescribed-one-block-list-incidence.json",
+      "relationship": "Counts centres realizing radius-1 FRS corrections at arbitrary sites T (distance 2, allowing extra hits). We cover arbitrary radius 1 - a / n, overlapping S j, UM codes, and full rank/list rigidity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/74d047ed25d9cdd80a8bda9bbb4d0dac844b5430/research/submissions/t5-um-third-word-frobenius-pencil-criterion.json",
+      "relationship": "Characterizes 3-word UM lists with equal-complement overlaps via a Frobenius pencil. We characterize arbitrary m + 1 equal-size S j for both FRS and UM via Hall expansion."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean",
+      "relationship": "Supplies subspaceDesign_lambda_le_of_radius_lt to upper-bound Code.Lambda, which we pair with Hall existence and rank-partition rigidity."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/AgreementHypergraph.lean",
+      "relationship": "Supplies agreementWeight_lt_of_subspaceDesign, exists_geometricRankPartition, and subspaceDesign_kernelSum_le_profile for our pullback rigidity proof."
+    }
+  ],
+  "research_direction": "Summit T5.2: beyond-Johnson list-size and inverse agreement-pattern characterization for folded Reed-Solomon and univariate multiplicity codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Pulled an ArkLib GeometricRankPartition back through a possibly noninjective fit to match Hall expansion sums against the integral subspace-design kernel-sum ceiling, forcing rank r = m via Nat.Coprime m w. Checked against merged PQT at 74d047ed25d9, open PRs, and ArkLib@08dd9464aa25."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frs-um-extremal-list-hall-criterion.json",
+    "reproduce": "Run pnp check research/submissions/t5-frs-um-extremal-list-hall-criterion.json --lean with the pinned pq-theory Policy v7 Docker image ghcr.io/muncleuscles/open-math-pq-theory-v7@sha256:f6831fe20870b17f374e9cab73a66cb295d28f0c515f34cb009074186186530c."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the Hall expansion criterion and coprimality rank-partition rigidity proof, formalized ExtremalListHall.result in Lean 4.36.0, and checked hypotheses with AI assistance."
+  },
+  "limitations": "Applies to finite fields F under a < n, n + w = (m + 1) * a, Nat.Coprime m w, s * w < m * k, and m * (m + 1) * (k - 1) < ((m + 1) * w + 1) * (s - m) for Multiplicity.umCode D k s (k <= ringChar F) or Folded.frsCode D k s omega (orderOf omega = Fintype.card F - 1, Folded.Admissible (Finset.univ.map D) s omega). Characterizes equal-size site patterns S : Fin (m + 1) -> Finset iota rather than unequal sizes, non-coprime (m, w), MCA bounds, or decoding algorithms. Dropping s * w < m * k can leave only constant fits, dropping Nat.Coprime m w permits rank r < m with m * B = r * w, and relaxing the upper budget allows lists > m + 1 or extra agreements."
+}
