@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS proximity on max(2e+2, k+e+1) points can fail at length k+2e+2 and beyond: x^(k+1) witnesses; for e >= 2 every odd field up to 2k+3 elements",
+  "claim": "Answer to the open length item of credited #4843: the h = max(2e + 2, k + e + 1) points that decide e-closeness to Reed-Solomon codes on long domains do not decide on all domains of length k + 2e + 2 or more, and for e >= 2 not below a length that grows like 2k. Theorem HellyLength.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). e-closeness is #4843's own formula, restated inline: u is e-close on S when some polynomial p of degree < k has u(x) != p(x) at most e points of S. The word is u(x) = x^(k+1). F is any field, D a finite subset of F, n = |D|.\n(1) Criterion. If e + 1 <= k (so h = k + e + 1) and k + e + 2 <= n: u is not e-close on D, and u is e-close on every h-subset of D iff every (k + e + 1)-subset of D contains k + 1 points with sum 0.\n(2) Odd fields. If F is finite with characteristic not 2 and |F| <= 2k + 3, 2 <= e and e + 1 <= k, then on every D with k + e + 2 <= n the word u is not e-close but is e-close on every h-subset. Examples: F_11 with D = F_11 and (k, e) = (5, 2), n = 11 = k + 2e + 2; F_13 with (5, 2), n = 13 = k + 2e + 4; F_9 with (3, 2), n = 9 = k + 2e + 2.\n(3) e = 1. If F is finite of characteristic 2 and k = |F| - 5 >= 2, the same holds on D = F (n = k + 5) and on D = F minus 0 (n = k + 4 = k + 2e + 2; for |F| = 8 the Fano plane). If F is finite of characteristic 3 and k = |F| - 4 >= 2, it holds on D = F (n = k + 4).\nSo the length from which h decides on every domain of every field is larger than every odd prime power q with k + e + 2 <= q <= 2k + 3 (e >= 2); for (k, e) = (5, 2) it is at least 14, not 11. This agrees with #4843's length bound N, which exceeds 2k + 3. Summit T5.",
+  "novelty": "#4843's limitations: \"Exhaustive search suggests that (1) already holds from n = k + 2e + 2 in the cases tried (F_5 and F_7 ...). The exact length from which h decides is open; between k + 2e + 1 and N nothing is proved.\" This record shows that the suggested length k + 2e + 2 is wrong in general.\nNew:\n1. An exact criterion for the word x^(k+1): it defeats the h-point test on D iff every (k + e + 1)-subset of D has a zero-sum (k + 1)-subset (k >= e + 1, n >= k + e + 2). The mechanism: x^(k+1) agrees with a polynomial of degree < k on a (k + 1)-set iff the set sums to 0.\n2. For e >= 2, every domain of at least k + e + 2 points of every odd field with at most 2k + 3 elements meets it (a pair count), prime fields included: failures at and beyond k + 2e + 2, at lengths that grow with k.\n3. Families for e = 1 in characteristic 2 and 3 at length k+2e+2 (char 2 on the whole field: k+2e+3), where #4843's search over F_5 and F_7 found none.\nReused: #4843's definition of e-closeness and its h, restated inline; none of its proofs is used, so it is not a dependency. #4843's part (3) is one six-point family at n = k + 2e + 1; the failures that bear on #4843's open item are at n >= k + 2e + 2; clause (2) also gives failures on shorter domains, from n = k + e + 2. The Vieta step (the second coefficient of a product of linear factors) is standard.",
+  "limitations": "One word, x^(k+1), and only k >= e + 1, where h = k + e + 1; in the range k <= e (h = 2e + 2) nothing is shown. The exact length is still not determined: no upper bound better than #4843's N is proved. Open: e = 1 over fields of characteristic 5 or more, and (k, e) = (3, 2) at n = 9 over prime fields; a search in plain Python found no x^(k+1) counterexample there (e = 1, n = k + 4: F_7, F_11, F_13 for k = 3 and F_11, F_13 for k = 5; (3, 2): F_11, F_13, F_17), which is not a proof that h decides. Clause (2) needs the whole field to have at most 2k + 3 elements; for a domain inside a larger field the criterion (1) must be checked directly. Nothing is claimed about stacks of words or the rejection probability of the test.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4843 (credited, instasamer): RS proximity is decided on max(2e+2, k+e+1) points on long domains; optimal; fails at n = 6",
+      "relationship": "The record whose open length item is answered. Its e-closeness formula and h are restated inline, unchanged. Its length bound N is consistent with the failures here (all at n <= 2k + 3 < N); none of its proofs is used."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the counterexamples, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T5 proximity gaps: how many evaluation points decide Reed-Solomon proximity of one word, and from which domain length",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4843",
+        "title": "Summit T5: RS proximity is decided on max(2e+2, k+e+1) points: on long domains a word is e-close iff it is e-close on every such subset; optimal; fails at n = 6",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record whose limitation 'The exact length from which h decides is open' is answered negatively for the suggested length k + 2e + 2.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2026-12-31 (merge 0aac1c877f)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-31 searched the titles and bodies of pq-theory PRs of every state from #4753 to #4903 and the text of every credited record for Helly, #4843, local-to-global, every subset, restriction test, k + 2e + 2 and zero-sum: no other result on the length of #4843's point count. Every family was checked by brute force over all polynomials in plain Python (F_8, F_9, F_11, F_13) before the proof; nothing rests on it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-proximity-point-count-fails-on-long-domains-x-pow-k-plus-1.json",
+    "reproduce": "pnp check research/submissions/rs-proximity-point-count-fails-on-long-domains-x-pow-k-plus-1.json --lean"
+  }
+}
