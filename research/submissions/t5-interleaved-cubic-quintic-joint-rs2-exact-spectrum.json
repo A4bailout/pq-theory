@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved cubic-quintic (x^3,x^5) vs RS(q,2)^2 exact joint agreement spectrum, all characteristics (formal)",
+  "claim": "For every finite field F with q=|F|, Contribution.result gives the exact joint agreement spectrum of the interleaved Reed-Solomon code RS(q,2)^2 (pairs of affine lines l1,l2 on the full domain F) against the received pair (x^3,x^5). Writing k(l1,l2)=#{x : l1(x)=x^3 and l2(x)=x^5} and c_i=#{line pairs : k=i}, every pair has k<=3 and c_i=0 for i>=4. A pair with k=3 has joint agreement set exactly {0,a,-a} for some a!=0. In odd characteristic 2*c_3=q-1, while in characteristic 2 c_3=0. The remaining levels are exact in all characteristics: 2*c_2+6*c_3=q*(q-1), c_1+q*q=q*q*q+q+3*c_3 and c_0+c_1+c_2+c_3=q*q*q*q. Thus the joint list at agreement 3 has size (q-1)/2 in odd characteristic and is empty in characteristic 2, although each row separately admits agreement 3, and c_2=q-1 in odd characteristic versus q*(q-1)/2 in characteristic 2.",
+  "novelty": "Summit T5 interleaved Reed-Solomon proximity: exact joint list sizes at every agreement level for a concrete received pair, rather than a generic interleaved bound. The quantitative obstacle is the interaction of the two rows on a joint triple {a,b,c}: the cubic row forces a+b+c=0 through its slope identity, and the quintic row forces a*b*c=0 through the divided-difference identity h4(a,b)-h4(a,c)=(b-c)*a*b*c+(a+b+c)*(b-c)*(a^2+b^2+c^2), so joint triples are exactly the antipodal triples {0,a,-a}. Characteristic 2 therefore annihilates the top joint level while c_2 jumps from q-1 to q*(q-1)/2, a parity dichotomy invisible to either row alone and to distance-only interleaved decoding frontiers.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #4469 (closed, unmerged), interleaved x^5/x^6/x^9 rows vs RS dimension three: joint agreement 5 iff e1=e2=e3=e5=0",
+      "relationship": "Closest interleaved record: three rows, dimension 3, joint agreement 5 characterised by elementary-symmetric vanishing. Here two rows (x^3,x^5) against RS(q,2)^2, joint agreement at most 3, and the full joint spectrum c_0..c_3 exact in both parities of characteristic, with agreement-3 sets exactly {0,a,-a}; no dimension-3 or three-row claim is made."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4081 (merged), joint trace pair (Tr_3 x, Tr_3 theta x) vs RS(r^3,2)^2 exact spectrum {0,1,r}",
+      "relationship": "Merged interleaved RS(q,2)^2 spectrum, but the received pair is a trace pair over an extension field and joint agreement values are {0,1,r}. Here the pair is the monomial pair (x^3,x^5) over the base field itself, joint agreement is at most 3, and c_3=(q-1)/2 in odd characteristic collapses to 0 in characteristic 2."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4464 (closed, unmerged), quintic x^5+r*x^3 and biquadratic x^4+s*x^2 lines vs RS dim two: joint exceptional challenges at agreement 4 force r=s",
+      "relationship": "Quintic monomials in a two-parameter pencil with exceptional challenges at agreement 4. Here there is no pencil parameter: the fixed interleaved pair (x^3,x^5) is counted over all line pairs, joint agreement 4 is impossible, and every level c_0..c_3 is exact rather than an exceptional-seed condition."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2561 (closed, unmerged), pole-quadratic RS line exact bad-seed frontier: no joint agreement at 3",
+      "relationship": "A pole centre where joint agreement at 3 is absent. Here joint agreement 3 does occur, exactly (q-1)/2 times in odd characteristic on antipodal triples {0,a,-a} through the origin, and vanishes only in characteristic 2; the full spectrum, not a bad-seed frontier, is computed."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #784 (merged), quintic centre x^5 vs RS(q,2): agreement four iff a quartic splits, list q-1 or 0",
+      "relationship": "Single-row quintic centre spectrum: one line against x^5 can agree at 4 or 5 points. Here a second row x^3 is imposed simultaneously; the cubic row forces any joint triple to sum to zero and the quintic row then forces its product to vanish, collapsing the joint list at agreement 3 to (q-1)/2 and capping joint agreement at 3."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1634 (merged), exact full-rank decoding frontier for interleaved Reed-Solomon/linear codes: unique up to weight d-2",
+      "relationship": "General interleaved unique-decoding frontier in terms of minimum distance. Here one concrete received pair (x^3,x^5) for RS(q,2)^2 is enumerated exactly at every joint agreement level, including the characteristic-2 collapse of the top level, which the distance-only frontier does not determine."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4842 (closed, own, checker-limit 0, canonical statement over 32KB, merit not judged), quartic-jet multiplicity RS(q,3) exact joint value/derivative profile",
+      "relationship": "Own in-flight multiplicity-code record: quadratics against a quartic 2-jet, joint (value,derivative) cells. This record is interleaved rather than multiplicity: two independent lines against (x^3,x^5), no derivative row, and the governing identities are triple sum and triple product vanishing."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4580 (closed, merit-rejected 0), linear-split-Cauchy centre vs RS(n,2) exact agreement spectrum, centre-spectrum template routine",
+      "relationship": "Single-centre agreement spectrum rejected as template routine. This record is not a centre spectrum: the counted objects are line pairs for the interleaved code RS(q,2)^2, the top joint level is governed by antipodal triples through zero, and characteristic 2 annihilates it while c_2 jumps to q(q-1)/2."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: interleaved RS(q,2)^2 joint agreement spectra and exact joint list sizes",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction; here two dimension-2 instances on the full field are interleaved against (x^3,x^5).",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; interleaving pairs two such codewords coordinatewise."
+      }
+    ],
+    "discovery_basis": "Joint-triple analysis: a line agreeing with x^3 at three distinct points forces their sum to vanish, and a line agreeing with x^5 at the same three points forces their product to vanish via the h4 divided-difference identity, leaving exactly antipodal triples {0,a,-a}. The first two joint moments (one- and two-point incidences, where line pairs are free or unique) plus the ordered-triple count 3*(q-1) in odd characteristic and 0 in characteristic 2 then determine the whole spectrum; small fields GF(2), GF(3), GF(5), GF(7), GF(11) were brute-force checked."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-cubic-quintic-joint-rs2-exact-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0 and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the interleaved cubic-quintic joint-spectrum proof: slope identities for both rows, triple sum and triple product vanishing via the h4 divided-difference identity, antipodal-triple classification of joint agreement 3, ordered-triple count with characteristic-2 collapse, and the one- and two-point incidence moments determining c_0..c_3 in all characteristics."
+  },
+  "limitations": "Dimension 2 in each of two rows and the specific received pair (x^3,x^5) on the full domain only; the spectrum is stated through c_3 with its characteristic dichotomy rather than as separate closed forms, and no claim is made for higher interleaving depth, higher dimension, folded codes, or worst-case received pairs. Joint agreement 3 is below the Johnson agreement sqrt(q) only for q>9, so no capacity-regime list-decoding claim is made."
+}
