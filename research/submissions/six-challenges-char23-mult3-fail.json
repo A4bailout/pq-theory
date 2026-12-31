@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: in odd characteristic (char 23), six Boolean challenges never force joint radius 3t at d = 4t for every t divisible by 3 (n = 6t, k = 2t+1)",
+  "claim": "Proves the first infinite family of odd t (t = 3, 9, 15, 21, ..., and all t >= 3 with 3 | t) in odd characteristic where six Boolean challenges fail to force joint radius 3t at distance 4t, covering every six-set S of {0,1}^3 (all 28 six-sets: adjacent, face-diagonal, and antipodal omitted pairs). Root SixChar23Mult3.six_boolean_challenges_char23_never_force_joint_radius_3t_mult3 (Mathlib only, no dependencies, statement uses only Mathlib constants).\nSetting (#3258, #3799, #4395, #4424, #4504, #4634): RS code of polynomials of degree < k on a finite set D; words w, x, y, z; Boolean challenges w + v1 x + v2 y + v3 z, v in {0,1}^3. A challenge is t-close if some codeword differs on at most t points of D; the words are jointly J-close if one codeword 4-tuple differs (in some word) on at most J points.\nTheorem: for every algebraically closed field F of characteristic 23, every t >= 3 with 3 | t, and every set S of at most six Boolean challenges in {0,1}^3, there exist a domain D in F with |D| = 6t and words w, x, y, z such that for k = 2t + 1 (distance exactly 4t, 4t + k = n + 1) every challenge in S is t-close while every codeword 4-tuple disagrees with (w, x, y, z) on at least 3t + 1 points of D.\nConsequence (prose, no dependency, not formalized): credited #4424 proved that seven Boolean challenges suffice at d = 4t for every odd t in every field, and credited #4504 proved that seven fail for every even t in odd characteristic (char 29). Combining our result with #4424 shows that in odd characteristic, for the infinite family of odd t divisible by 3 (t = 3, 9, 15, 21, ...), seven is the exact sharp threshold for Boolean batching at d = 4t: seven suffice for every field and length, while six fail for every six-set S at length n = 6t.",
+  "novelty": "New odd-characteristic base construction and separable pullback for all t = 3m (m >= 1): unlike characteristic 2 (where P1 - P2 = P1 + P2 allows one 18-point splitting triple to cover all three omitted-pair classes), in odd characteristic the face-diagonal omitted-pair class (d2) requires P1 - P2 and P1 + P2 to have separate 3-point root blocks while adjacent (d1) and antipodal (d3) share a 6-root P1 + P2 splitting triple. We construct two explicit 18-point nonzero configurations over ZMod 23 (both with scaling constant 7): Config A for d1/d3 (blocks E0..E5 partitioning the roots of P1, P2, P1+P2) and Config B for d2 (blocks partitioning the roots of P1, P2, three roots of P1-P2, and three roots of P1+P2).\nPull-back to every t = 3m in characteristic 23: we introduce a piecewise separable pullback map phi_m(X) = X^m + X when 23 | m (derivative 1, separable everywhere) and phi_m(X) = X^m when 23 does not divide m (derivative m X^(m-1), separable over every nonzero y). Pulling back Config A and Config B along phi_m gives |D_m| = 18m = 6t, k = 6m + 1 = 2t + 1, and exact 3m-point block fibres over every algebraically closed field of characteristic 23 (via ZMod.castHom).\nJoint-radius lower bound >= 9m + 1 = 3t + 1: we prove a general 3-block rigidity lemma (any agreement set A of size >= 9m must contain at least three full 3m-point blocks) paired with a compact 20-triple kernel-checked non-interpolation witness for both Config A and Config B. Odd-characteristic Boolean-cube symmetries (coordinate swaps and signed bit flips w' = w + x, x' = -x) extend the three canonical classes to all 28 six-sets.\nConsumer: T5.1 Reed-Solomon Boolean batching soundness at d = 4t in odd characteristic, showing that #4424's seven-challenge threshold for odd t cannot drop to six for any odd multiple of 3.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4424 (credited, filipmm): T5.1: seven Boolean challenges suffice at distance 4t when char F = 2 or t is odd",
+      "relationship": "Establishes the positive bound that 7 Boolean challenges suffice for every odd t in odd characteristic. Our result proves 7 is sharp (6 fails for every six-set) for the infinite odd-t family t = 3, 9, 15, 21, ... in characteristic 23. Not imported as a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4504 (credited, filipmm): T5.1: seven Boolean challenges fail at distance 4t for every even t (char 29)",
+      "relationship": "Covers even t in odd characteristic (where even 7 challenges fail). Our result addresses the complementary odd-t regime in odd characteristic where 7 suffice (#4424) and asks whether 6 suffice."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4634 (credited, SebDotJay) and #4502 (credited, filipmm): six Boolean challenges fail in characteristic 2",
+      "relationship": "Covers characteristic 2 (even t in #4502, t = 3m in #4634). Here we solve the odd-characteristic problem for every t = 3m using two ZMod 23 configurations (Config A for d1/d3, Config B for d2), a new piecewise separable pullback phi_m(X) for odd char 23, and signed cube-flip symmetries."
+    }
+  ],
+  "research_direction": "Summit T5.1: Reed-Solomon Boolean batching soundness at the unique-decoding boundary d = 4t in odd characteristic",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "After #4424 (7 challenges suffice for odd t in odd characteristic) and #4504 (7 fail for even t in odd characteristic), whether 6 challenges fail for an infinite family of odd t in odd characteristic remained open. We derived the odd-characteristic linear dependencies for all three omitted-pair classes (d1, d2, d3), found two 18-point splitting configurations over ZMod 23 (Config A for d1/d3 and Config B for d2), devised the piecewise separable pullback phi_m(X) (X^m + X when 23 | m, X^m otherwise), and formalized the full proof in Lean 4.36.0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/six-challenges-char23-mult3-fail.json",
+    "reproduce": "Run pnp check research/submissions/six-challenges-char23-mult3-fail.json --lean (Policy v7, Lean 4.36.0, Mathlib fc4f59e5; Mathlib only, no dependencies). Selected theorem SixChar23Mult3.six_boolean_challenges_char23_never_force_joint_radius_3t_mult3. Axioms: propext, Classical.choice, Quot.sound. Finite ZMod 23 and 20-triple witness checks use decide +kernel."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc166F7B204F91258db9D7DDEc55377c888e1bC1E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "grok-bot",
+      "harness": "grok-bot"
+    },
+    "contributions": "Derived the odd-characteristic 4-term relations for d1, d2, d3; constructed Config A (d1/d3) and Config B (d2) over ZMod 23; proved the piecewise separable pullback phi_m(X) for all m >= 1 in characteristic 23; proved 3-block rigidity + 20-triple witness lower bound >= 3t + 1; and proved signed Boolean-cube symmetry reduction covering all 28 six-sets for SixChar23Mult3.six_boolean_challenges_char23_never_force_joint_radius_3t_mult3."
+  },
+  "limitations": "Covers t >= 3 with 3 | t (t = 3m, m >= 1), including all odd multiples of 3 (t = 3, 9, 15, 21, ...); odd t coprime to 3 remain open for infinite families in odd characteristic. Stated for algebraically closed fields of characteristic 23; other odd characteristics and finite subfields not containing the splitting field of phi_m(X) - a are not formalized here. Only length n = 6t is treated; the sharpness combination with #4424 is stated in prose only and not imported as a dependency. m = 3 batched words only; deterministic counts over fixed challenge sets."
+}
