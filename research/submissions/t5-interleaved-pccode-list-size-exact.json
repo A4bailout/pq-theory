@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact list size of t-fold interleaved ArkLib single parity-check codes at every radius, t >= 1 and functional H; the winner flips with a sign (formal)",
+  "claim": "Selected theorem InterPcExact.result (Lean 4.36.0, pinned ArkLib; no dependencies; axioms propext, Classical.choice, Quot.sound). For every finite field F (q = |F|), finite ι with n = |ι| >= 1, every t >= 1, every functional H : Fin 1 -> Module.Dual F (ι -> F), every e and the set s of coordinates where H vanishes on the unit vector (z = |s|, m = n - z), Code.Lambda of the t-fold interleaved code moduleInterleavedCode F F (Fin t) ι (pcCode 1 H) at radius e/n equals max(T0, T1) with Q = q^t: T1 = sum over a <= e of C(m,a) ((Q-1)^a - (-1)^a)/Q times sum over b <= e-a of C(z,b) (Q-1)^b (centres with nonzero syndrome), and T0 the same with ((Q-1)^a + (Q-1)(-1)^a)/Q (centres with zero syndrome). Both quotients are exact integers.",
+  "novelty": "Our open #4779 settles t = 1. For t >= 2 the codewords are t-row matrices whose columns satisfy one linear constraint jointly, so a ball count must track which columns of the difference are nonzero. Counting by the exact nonzero-column support of the difference reduces the interleaved count to two closed sums whose difference is (1 - 1/Q) times S = sum C(m,a)(-1)^a sum C(z,b)(Q-1)^b; the maximising centre therefore switches between the zero-syndrome and nonzero-syndrome classes with the sign of S, and neither class wins for all parameters. The result covers every t, every radius and every functional, including H = 0 (z = n) and z = 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4779",
+      "relationship": "Ours, pending: exact list size of single parity-check codes, the case t = 1. Not a dependency; this result is the interleaved family for every t."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-filtered-interleaved-list.json",
+      "relationship": "Credited: interleaved Reed-Solomon list sizes; different code family (RS), no parity-check syndrome dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-interleaved-list-ggr11-sharp-frontier.json",
+      "relationship": "Credited: sharp GGR11 frontier for interleaved lists; general bound, not the exact value for interleaved parity-check codes."
+    }
+  ],
+  "research_direction": "Summit T5 exact list sizes Code.Lambda of ArkLib codes and their interleavings",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Exhaustive small-parameter enumeration of interleaved single parity-check balls suggested the two-class formula and the sign switch; the column-support count was then found by hand and proved in Lean.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-pccode-list-size-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-interleaved-pccode-list-size-exact.json --lean. Selected theorem: InterPcExact.result (no dependencies). Checked axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Argument and Lean formalisation by AI agents (Claude Code and teammate agents) operated by the account holder; one self-contained file."
+  },
+  "limitations": "(1) One parity check (pcCode 1 H); several checks are not treated. (2) The value is the maximum ball size; the list structure beyond its size is not described. (3) No correlated-agreement or proximity-gap consequence and no enrolled milestone is claimed."
+}
