@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: A QROM recording bound for overlapping groups of users with different instabilities",
+  "claim": "Let U, X and E be finite, Y a finite additive abelian group, and F any family of k-element subsets of U. For each user u, let pi_u(D) be a Boolean test of the slice x -> D(u,x). Let I_u be Database.instability of pi_u on the full table at r+q with uniform answers. Start with any complex state vector supported on databases of size at most r where every test is false. Each of q steps applies the full VCVio compressed oracle on U x X with answers in Y and the identity on workspace E, then a linear map of operator norm at most one with zero entries between different databases. The sum of squared final amplitudes over basis states where all tests in some S in F are true is at most (choose(q,k) * max_{S in F} prod_{u in S} sqrt(6 * I_u))^2 times the initial sum of squared amplitudes. The maximum is zero for empty F.",
+  "novelty": "The maximum keeps costs from the same eligible group. For example, if every eligible pair has instabilities a and b and at least one pair exists, the multiplier is 36 * choose(q,2)^2 * a * b, with no factor for the number of pairs. For hit set H, layer j maximizes the product of c_u = sqrt(6 * I_u) over j-element sets T with T contained in S and S contained in H union T for some S in F. If inserting u raises this maximum, the new witness needs u outside T. Adjoining u to T bounds c_u times the increase by the next layer, even for zero costs. Splitting the oracle commutator by queried user lets squared norms add over disjoint register blocks rather than overlapping groups. Pascal induction gives the binomial factor. Single-cell growth makes truncation at r+q exact on the run.",
+  "limitations": "The event concerns the final compressed database. Each test reads only one user slice, and every eligible group has the same size. The bound is for sequential calls, not parallel depth, unrecorded output guesses or the security of a concrete hash or signature.",
+  "research_direction": "Summit T1.4: Reusable compressed-oracle bounds for simultaneous recording across users in the QROM.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/ProjectorEvent.lean and https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Instability.lean",
+      "relationship": "Defines Database.instability for uniform answers and supplies the truncated oracle contraction and squared commutator bound of six times instability for one label projector. Here separate slice tests define per-user labels whose bounds control a joint recording event."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6dee7dc2ac1692ba7358515f7fd5ffe800398491/research/submissions/qrom-target-rank-depletion.json",
+      "relationship": "Multiplies bounds on rank-increasing answers indexed by the current rank. Here the weights depend on which users can complete the same group, not just how many tests hold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4223164e0c29a6a52c205902a209f7715297b2dd/research/submissions/tagged-merkle-recording-product.json and https://github.com/MuncleUscles/pq-theory/blob/5b57493b45e53698de73cb73accc57e7f433328f/research/submissions/qrom-tagged-merkle-binding.json",
+      "relationship": "Tagged-merkle-recording-product uses a common collision cost for k tags with conflicting Merkle openings from an empty start, and qrom-tagged-merkle-binding bounds Merkle path outputs. Here slice tests and instabilities can differ, and F specifies which groups count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1a96f23febefdf7191c3abb0da5f8e5b5cd90b89/research/artifacts/qrom-distinct-recorded-preimages.json",
+      "relationship": "Bounds k distinct recorded preimages with address-dependent target lists of uniform max size m from an empty start by choose(q,k)^2 * (6m/|Y|)^k. Here slice tests have heterogeneous instabilities, start from size at most r, and keep each group product separate over F."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/c85fd91df7ff11b24585eead27140b024336f04f/research/submissions/parallel-qrom-direct-product-threshold-tight.json",
+      "relationship": "Treats output thresholds for a common target set and simultaneous target inversion with parallel queries. Here success means covering an eligible group of local database events."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/9c417f4de0f3868d7d83ffed968a4292436fa348/research/submissions/t1-qrom-shifted-collision-potential-initial-db.json",
+      "relationship": "Handles one collision event from a bounded collision-free initial database. Here the initial support must avoid every slice event, and the size bound enters each instability at r+q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/9266fead87b270145de20bb5ffd201436fe0c3a5/research/submissions/xmss-canopy.json",
+      "relationship": "Proves a homogeneous fixed-target Pascal bound Canopy.binomial for simultaneous user-separated XMSS paths with common cost. Here overlapping user groups in F can have distinct per-user slice tests and different instabilities."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/3363f2da6d94d604a334534f448c57f2570d667e/research/submissions/salted-fors-recording.json",
+      "relationship": "Proves a homogeneous multi-hit Pascal bound without a union factor over eligible salted FORS addresses using a single instability p. Here F selects k-user groups with heterogeneous per-user instabilities and keeps each group product separate."
+    }
+  ],
+  "evidence": {
+    "artifact_path": "research/artifacts/qrom-heterogeneous-user-instability-product.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/qrom-heterogeneous-user-instability-product.json --lean with the Policy v7 pq-theory image."
+  },
+  "dependencies": [],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The partial completion maximum was developed for this recording problem. The comparison covered pinned VCVio and related pq-theory submissions on rank, tagged recording, output thresholds and collision potentials. It was not an exhaustive literature search."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the weighted completion argument and formalized the recording bound in Lean with AI assistance. Checked the proof and compared the result with prior work."
+  }
+}
