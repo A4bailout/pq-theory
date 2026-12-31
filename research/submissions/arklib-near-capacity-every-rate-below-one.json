@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the ArkLib near-capacity CA lower bound holds at every rate below one - the 1/2 ceiling is not load-bearing",
+  "research_direction": "Summit T5: rate frontier of the ArkLib near-capacity correlated-agreement lower bound.",
+  "claim": "Theorem NearCapacityEveryRate.nearCapacityCaLowerBound_of_primes_lt_one (Lean 4.36.0, ArkLib@08dd9464, axioms propext, Classical.choice, Quot.sound): for every c and every rate rho with 0 < rho < 1, the pinned hypothesis CodingTheory.NearCapacityPrimeSupply c implies CodingTheory.NearCapacityCaLowerBound c rho. ArkLib's own transfer exists_rs_epsCa_large_near_capacity_of_primes proves exactly this for rho in (0, 1/2); the upper bound 1/2 on the rate is not load-bearing and is removed here, with no change to the prime-supply hypothesis and no new analytic input. Mechanism: rho < 1/2 is consumed in one step of the private parameter construction, mul_lt_mul_of_pos_right applied to the rate bound, and its only role is to keep the constructed dimension khat = floor(rho * 2^b) + 2 inside its range, which needs exactly 2 < (1 - rho) * 2^b. Since the construction already forces 2^b > K / (2 kappa), that inequality holds for every fixed rho < 1 once the length threshold also demands 8 kappa / (1 - rho) <= K, so the generalisation is a threshold enlargement rather than a new argument. Everything below tolerates high rate unchanged: the epsCa core rs_epsCa_large_of_smooth asks khat <= 2^b, not 2 * khat <= 2^b; its list budget C(2^b, khat) = C(2^b, 2^b - khat) stays exponential for fixed rho < 1; and the public core_ineq already takes 0 < rho with the side condition 2 <= (1 - rho) * 2^b, carrying no rate ceiling of its own. The companion second theorem epsCa_large_near_capacity_of_prime_lt_one gives the prime-field family form at every rho in (0, 1) with the same constants 2 kappa, kappa, 4 kappa.",
+  "novelty": "The content is the removal of a hypothesis from a pinned library theorem, together with the measurement of where that hypothesis is actually used -- not the extension of a special case. ArkLib's transfer carries NearCapacityPrimeSupply c to NearCapacityCaLowerBound c rho only for rho in (0, 1/2), and the 1/2 reads as a capacity-style boundary. It is not one: rho < 1/2 is consumed exactly once in the private parameter construction, by mul_lt_mul_of_pos_right, and its sole job is to keep the constructed dimension khat = floor(rho * 2^b) + 2 in range, which needs precisely 2 < (1 - rho) * 2^b. Since the construction already forces 2^b > K/(2*kappa), adding 8*kappa/(1 - rho) <= K to the length threshold supplies that for every fixed rho < 1. The diagnosis is checkable and is the reusable part: everything below the wrapper already tolerates high rate, since rs_epsCa_large_of_smooth asks khat <= 2^b rather than 2*khat <= 2^b, its list budget C(2^b, khat) = C(2^b, 2^b - khat) stays exponential for fixed rho < 1, and the public core_ineq carries no rate ceiling of its own -- a public core without the ceiling is the tell that the restriction lives in the wrapper. Note that the rate is pinned in the conclusion by |k/n - rho| <= Krho/logb 2 n, so the statements at different rates do not imply one another and the result is not absorbable into the rho < 1/2 case. Credited #2525 independently measured the frontier of the same two predicates and recorded rho in [1/2, 1) as carrying no verdict; with its unconditional failure at rho >= 1 the picture is now complete on (0, 1). No merged or open pq-theory PR mentions NearCapacityCaLowerBound apart from #2525, and none addresses the ceiling.",
+  "limitations": "NearCapacityPrimeSupply is still assumed, not proved: it remains an open analytic-number-theory hypothesis, so this strengthens the conclusion of a conditional statement and nothing more. The rate rho = 0 is NOT covered and no verdict is stated for it: it fails the strict positivity 0 < rho that the constant kappa = rho * log(1/rho) / (4 * cp * log 2) needs, and it is in any case the degenerate corner, where khat = 2 with b growing puts the rate inside the O(1/log n) window automatically. Nothing here bears on rho >= 1, which #2525 already settles unconditionally. The three helper lemmas of ArkLib that this proof needs are private in the library, so they are restated verbatim here rather than imported; only the parameter construction is changed, and the change is the stated threshold. No claim is made that the length threshold is optimal, nor that 8 kappa / (1 - rho) is the least one that works. Single fold of the rate interval only: no statement about epsPg, epsMca, or any other proximity error at these rates.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Source of NearCapacityPrimeSupply, NearCapacityCaLowerBound, epsCa, ReedSolomon.Smooth, rs_epsCa_large_of_smooth, core_ineq and choose_ge_div_pow, and of the transfer theorem whose rate hypothesis this record weakens; the statement uses only these pinned definitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2525",
+      "relationship": "Credited exact frontier of the same two predicates, whose limitations field names the rho in [1/2, 1) gap this record closes and whose unconditional half supplies the failure at rho >= 1."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Mined the limitations fields of our own credited pq-theory records for gaps they name, screened the lane for rivals by identifier and in prose across merged and closed PRs, then traced the rate hypothesis through the pinned source to the single step that consumes it and measured what that step actually needs."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, located the hypothesis use, derived the threshold that replaces it, and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-near-capacity-every-rate-below-one.json",
+    "reproduce": "pnp check research/submissions/arklib-near-capacity-every-rate-below-one.json --lean"
+  }
+}
