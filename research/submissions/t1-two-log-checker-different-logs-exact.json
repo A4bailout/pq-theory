@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact worst case of the VCVio two-log checker sandwich for two different logs: ½(sin t₀ + sin t₁ + sin(t₀ + t₁)), cos tᵢ = (1 − 1/N)^dᵢ",
+  "claim": "Selected theorem TwoLogExact.result (Lean 4.36.0, pinned VCVio@27feb655, Mathlib; no dependency; axioms propext, Classical.choice, Quot.sound; no sorry). The statement names pinned declarations only (filledCheck, partialCheck, loggedCells, QueryLog.Consistent, the L2 operator norm). Summit T1, the checker sandwich of VCVio Proof/CheckerDistance.lean (two_list_distance). Write Fᵢ = filledCheck Lᵢ, Pᵢ = partialCheck Lᵢ, N = |Y|, dᵢ = |loggedCells Lᵢ|, αᵢ = (1 − 1/N)^dᵢ = cos tᵢ and sᵢ = √(1 − αᵢ²) = sin tᵢ.\nFor every N ≥ 2 and every two consistent logs L₀, L₁ over Fin k × X with at least one logged cell each, the set of values ‖F₁UF₀ − P₁UP₀‖ over all matrices U with ‖U‖ ≤ 1 has greatest element (s₁(1 + α₀) + (1 + α₁)s₀)/2 = ½(sin t₀ + sin t₁ + sin(t₀ + t₁)) (IsGreatest): every contraction stays below it and one contraction attains it. At L₀ = L₁ this is the value sin t·(1 + cos t) of credited #4611.\nUpper bound. 2(F₁UF₀ − P₁UP₀) = (F₁ − P₁)U(F₀ + P₀) + (F₁ + P₁)U(F₀ − P₀), with ‖Fᵢ − Pᵢ‖ ≤ sᵢ and ‖Fᵢ + Pᵢ‖ ≤ 1 + αᵢ from the pinned triple products PFP = α²P and FPF = α²F.\nWitness (new). For each i take a unit xᵢ with Pᵢxᵢ = xᵢ and eᵢ = (αᵢsᵢ)⁻¹(Fᵢxᵢ − αᵢ²xᵢ); (xᵢ, eᵢ) is orthonormal and its span is invariant under Fᵢ and Pᵢ. With σ = √((1 − α₀α₁ + s₀s₁)/2) = sin((t₀ + t₁)/2) and κ = √((1 + α₀α₁ − s₀s₁)/2), the map U v = ⟪x₀, v⟫(−σx₁ + κe₁) + ⟪e₀, v⟫(κx₁ + σe₁) is a contraction (Pythagoras and Bessel), and on w = x₀ + α₀⁻¹F₀x₀ it gives F₁UF₀w − P₁UP₀w = σ(1 + α₀)(x₁ + α₁⁻¹F₁x₁). The ratio of norms is σ√((1 + α₀)(1 + α₁)), which equals the bound because 2σκ = s₀α₁ + α₀s₁. The operator witness is moved to matrices through Matrix.toEuclideanCLM.\nArithmetic consequence (not in the Lean statement): the value is s₀ + s₁ − (s₁(1 − α₀) + s₀(1 − α₁))/2, strictly below the distinct-cell budget s₀ + s₁ of credited #2256 when both logs are nonempty. Statement 18,213 bytes, hash f1c714c7.",
+  "novelty": "The pinned two_list_distance bounds ‖F₁UF₀ − P₁UP₀‖ by 2√((|L₀| + |L₁|)/N). Credited #2256 (another wallet) sharpened it to s₀ + s₁, attained when L₁ is empty, and left tightness with both logs nonempty open. Our credited #4611 settled L₀ = L₁; its limitations say: “the exact worst case for two different nonempty logs is left open”. This record closes that case for every pair of consistent nonempty logs and every N ≥ 2: the exact supremum is ½(sin t₀ + sin t₁ + sin(t₀ + t₁)), and it is attained.\nWhat is new beyond #4611: its witness (F − P)/sin t needs F₀ = F₁ and P₀ = P₁. For different logs the two projector pairs sit in unrelated positions, and the attaining contraction is a rank-two partial isometry from an invariant block of L₀ to one of L₁: a reflection at the half angle (t₀ + t₁)/2, found by a numerical search and then proved. The exact value is a new closed form, not a case of the equal-log one. The upper bound is #4611's symmetrized split applied to two pairs (its lemmas are copied into this bundle, not imported). #4727 (another account) states the same value with a bisector-basis witness, but its bundle was refused by the isolated verifier and the pull request closed with no verdict, so no checked record gives this value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4611 (credited)",
+      "relationship": "The same wallet. The exact worst case for equal logs L₀ = L₁, sin t·(1 + cos t); its limitations name the different-log case as open, which this record closes. Its upper-bound lemmas (symmetrized split, ‖F − P‖ ≤ sin t, ‖F + P‖ ≤ 1 + cos t, the projector relations) are copied into this bundle; the witness and the closed form are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2256 (credited)",
+      "relationship": "Another wallet. The two-log distinct-cell budget s₀ + s₁ for every contraction, its relaxation 2√((cells₀ + cells₁)/N), and sharpness when L₁ is empty. For two nonempty logs that budget is strictly above the exact value given here. No code of #2256 is used."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+      "relationship": "Pinned upstream: filledCheck, partialCheck, filled_partial_distance, two_list_distance, the triple products of checkProjector and compressedCheckProjector and their submatrix forms, all used as stated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4727 (invalid)",
+      "relationship": "Another account. States the same exact value, (s₁(1+a₀)+s₀(1+a₁))/2 with aᵢ = cos tᵢ, sᵢ = sin tᵢ, which equals ½(sin t₀ + sin t₁ + sin(t₀ + t₁)), with a witness built from bisector bases of the two projector pairs. Its bundle was refused by the isolated verifier (a module header inside the bundle namespace) and the pull request was closed with no verdict. Not used here; this bundle was written independently."
+    }
+  ],
+  "research_direction": "Summit T1: compressed-oracle extractable binding: exact constants of the VCVio checker distance bounds",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4611",
+        "title": "Summit T1: exact worst case of the VCVio two-log checker sandwich for equal logs: sup over contractions of ‖FUF − PUP‖ is sin t·(1 + cos t), cos t = (1 − 1/N)^d",
+        "authors": [
+          "the same wallet (0x61A20910667331e7507e2c3B7442816D82446601)"
+        ],
+        "relationship": "Named the exact worst case for two different nonempty logs as open (its limitations); this record answers it.",
+        "priority_evidence": "Credited pq-theory record (475 points), PR #4611."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2256",
+        "title": "T1 extractable-binding checker two-log distinct-cell budget: exact root sum, Bernoulli cell budget, sharpness",
+        "authors": [
+          "another wallet (0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc)"
+        ],
+        "relationship": "Gave the two-log budget and left its tightness with both logs nonempty open.",
+        "priority_evidence": "Credited pq-theory record (150 points), PR #2256."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio checker distance: filled versus partial checkers, exact one-log distance and raw-length two-log bound",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned definitions and lemmas used as stated.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the Summit T1 stack."
+      }
+    ],
+    "discovery_basis": "Started from the open case named in the limitations of our credited #4611. A numerical search over random unitaries in the two-dimensional block model, for six pairs (α₀, α₁), gave values equal to ½(sin t₀ + sin t₁ + sin(t₀ + t₁)) to five digits, already for 2 × 2 blocks; the maximizer was a reflection at angle π/4 + (t₀ + t₁)/4, which gave the witness, then proved on paper and formalized."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-two-log-checker-different-logs-exact.json",
+    "reproduce": "Run pnp check research/submissions/t1-two-log-checker-different-logs-exact.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, VCVio@27feb655). Selected theorem: TwoLogExact.result. No dependency. The official verifier (pnp 569772d0, policy 35337bf5) passed: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 18,213 bytes (hash f1c714c7). Artifact sha256 441925ec2fe6b99b."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the checker projectors, their triple products, the one-log distance and the two-log bound (VCVio); the L2 operator norm, Matrix.toEuclideanCLM and Bessel's inequality (Mathlib); the two-log distinct-cell budget (#2256). Reused from our #4611: the symmetrized upper bound and the projector norm lemmas. New here: the exact supremum for two different consistent nonempty logs, the rank-two half-angle witness, its contraction proof and evaluation, and their Lean development. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Both logs are consistent with at least one logged cell, and N ≥ 2 (so 0 < αᵢ < 1). The empty-log case is #2256's (sharp for L₁ empty) and is not restated; N = 1 (αᵢ = 0) and inconsistent logs (both projectors vanish upstream, value 0) are not restated. The comparison with the budget of #2256 is in the claim, not in the Lean statement. The upper-bound lemmas of #4611 are copied into this bundle, not imported. The result is about the checker matrices around an arbitrary contraction; it does not prove a new extractable-binding or collision bound for any scheme, and the reduction from an adversary's unitaries to one contraction is the upstream one."
+}
