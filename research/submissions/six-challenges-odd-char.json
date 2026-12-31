@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: six Boolean challenges never force joint radius 3t at d = 4t in every characteristic other than 2 (char 0 included), every t >= 2 with char not dividing t",
+  "claim": "Six Boolean challenges never force joint radius 3t at d = 4t, over every algebraically closed field of characteristic other than 2 (characteristic 0 included) and every t >= 2 with char F not dividing t. It closes the limitations of the credited #4864 (\"odd t coprime to 3 remain open for infinite families in odd characteristic\") and #4834 (\"Witness covers the antipodal six-set type at t=5 in characteristic 31 only; the adjacent and diagonal six-set types are not settled by this submission, and no claim is made for other odd t coprime to 6 or other odd characteristics.\"), and our own #4424 (\"that six fail for odd t >= 3 is not formalized (#4377 is t = 2)\") and #4377 (\"no general-t value is claimed\"). Root SixOddChar.six_boolean_challenges_odd_char_never_force_joint_radius_3t (Mathlib only).\nSetting as in #3258, #3799, #4395, #4377 (RS code of degree < k on D; words w, x, y, z; challenges w + v1 x + v2 y + v3 z, v in {0,1}^3).\nTheorem: for every algebraically closed field F with 2 != 0, every t >= 2 with (t : F) != 0, and every set S of at most six Boolean challenges, there are D in F with |D| = 6t and words such that, for k = 2t + 1 (distance exactly 4t), every challenge in S is t-close while every codeword 4-tuple disagrees on at least 3t + 1 points. All 28 six-sets (edge, antipodal, face-diagonal types) are covered; as in #4864, D is chosen per six-set. In characteristic 3, t = 3 (and every multiple of 3) is excluded by (t : F) != 0; the t = 3 step needs only 3 != 0.\nConstruction. phi = X^(2t) - X^t. Blocks: two Fermat pairs (#4802's mixed halves {a} u b(mu_t \\ 1) and {b} u a(mu_t \\ 1) with a^t + b^t = 1) and cosets {x : x^t = s}, whose fibres are phi = -(s(1-s)). Edge and antipodal six-sets use the two Fermat pairs plus a coset pair {x^t = u} u {x^t = 1-u}. The face-diagonal six-set uses a new layout: the two Fermat pairs plus two single cosets u, u' whose partner cosets 1-u, 1-u' lie outside D, tied by the consistency equation c3 = -((c0+c1)c2 - 2c0c1)/(c0+c1-2c2) on the four fibre levels.\nProof (outline). A generalised characteristic-free farness lemma (partners W_i and a class map in place of #4802's fibre pairs) reduces farness to non-collinearity of the block polynomials. That holds by coefficient arguments: two top coefficients for triples with a coset; for two halves of one fibre and a half of another, a Vandermonde system at t >= 4, the quadric 2w^2 + (a+b)w + 2ab at t = 3, and distinct fibre levels at t = 2. The rest are finitely many exclusions on the parameters.\nConsequence (prose, not formalized): with our #4424 (seven suffice when t is odd), seven is the exact challenge count at d = 4t for every odd t >= 3 over algebraically closed fields of characteristic other than 2 not dividing t; together with #4502 and #4802 (characteristic 2, every t >= 2), six fail over algebraically closed fields of every characteristic p: for every t >= 2 when p = 2, and for every t >= 2 not divisible by p otherwise.\n",
+  "novelty": "New: one argument for every characteristic other than 2 at once, including characteristic 0, for every t >= 2 not divisible by the characteristic. #4864 treats one field characteristic (23) and t = 3m by a fixed base; #4834 one antipodal witness at t = 5 in characteristic 31.\n(1) The face-diagonal layout. Two Fermat pairs plus two single cosets at fibre levels c2, c3 related by a Moebius map, with the partner cosets outside D. When 2 != 0 the diagonal type cannot sit on three fibre pairs (the consistency equation would read 2(c2 - c0)(c2 - c1) = 0), so this layout is what makes the diagonal type uniform.\n(2) Coset pairs {x^t = u} u {x^t = 1 - u} as blocks, mixed with #4802's Fermat halves in one pencil of a common phi = X^(2t) - X^t.\n(3) The generalised farness lemma: an abstract pencil with partner polynomials W_i (V_i W_i = phi - c(cl i)) and a class map with at most two blocks per class, so blocks whose partners lie outside D are allowed. Farness reduces to: V_y is never an affine combination of V_x and W_z when z's class differs from those of x and y.\n(4) Characteristic-free non-collinearity: explicit coefficient formulas for the half and coset polynomials below degree t, a Vandermonde certificate at t >= 4, the elimination identity (a+b-2w)(w^3 + w^2(a-b) - ab^2) - (b-w)(a-b)(2w^2+ab) = -(a-w)(b-w)(2ab+aw+bw+2w^2) at t = 3 (one cube root alpha of a fixed value avoids two linear conditions since 3 != 0), and a hit-value exclusion at t = 2.\nConsumer: T5.1 Boolean batching soundness at d = 4t over prime and odd-characteristic fields (#3258, #3799, #4395, #4424), as used by proof systems over such fields.\nSearch, 31 Dec 2026, over all PRs up to #4911 (titles and bodies) for six Boolean challenges, odd characteristic, joint radius 3t, 4864, 4834, 4424: the only odd-characteristic six-failure records are #4834 (char 31, t = 5, antipodal) and #4864 (char 23, t = 3m); no open PR treats general characteristic.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4864 (credited, SebDotJay): T5.1: in odd characteristic (char 23), six Boolean challenges never force joint radius 3t at d = 4t for every t divisible by 3",
+      "relationship": "Same statement form (D per six-set). Its limitations \"odd t coprime to 3 remain open for infinite families in odd characteristic\" and \"other odd characteristics and finite subfields not containing the splitting field of phi_m(X) - a are not formalized here\" are answered here for algebraically closed fields: every characteristic other than 2 (characteristic 0 included), every t >= 2 not divisible by the characteristic. Characteristic 23 with 23 | t (e.g. t = 69) remains covered only by #4864. Its char-23 base and pull-back are not used. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4834 (credited, YFiN99): T5.1: six Boolean challenges fail at t = 5 in odd characteristic (antipodal, ZMod 31)",
+      "relationship": "Its limitation \"Witness covers the antipodal six-set type at t=5 in characteristic 31 only; the adjacent and diagonal six-set types are not settled by this submission, and no claim is made for other odd t coprime to 6 or other odd characteristics.\" is removed here: all three six-set types, every t and every odd characteristic. Not used. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4802 (credited, filipmm, our own): T5.1: in characteristic 2, six Boolean challenges never force joint radius 3t at d = 4t for every odd t >= 3",
+      "relationship": "Its Fermat mixed halves (Gp, Vh, roots of unity, Eh and their card, disjointness and root lemmas), the pencil structure with kl and tfar, the edge words, the Good predicate and the relabelling cover are copied with disclosure and generalised (partners W_i, class map, (t : F) != 0 instead of odd t). Copied rather than imported so the Mathlib-only statement stays self-contained and the generalised pencil can replace #4802's structure. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4502 (credited, filipmm, our own): T5.1: in characteristic 2, six Boolean challenges never force joint radius 3t at d = 4t, for every even t",
+      "relationship": "Root form and Good predicate reused via #4802. The characteristic-2 counterpart of this record. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4395 (credited, Mojtabaa09): RS Boolean batching at distance 4t, six or seven good challenges",
+      "relationship": "The word shape (indicator constants on blocks plus the fibre indicator) and the structure of the farness proof come from it via #4802, with credit. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4424 (credited, filipmm, our own): seven Boolean challenges suffice at distance 4t when char F = 2 or t is odd",
+      "relationship": "Its limitation \"that six fail for odd t >= 3 is not formalized (#4377 is t = 2)\" is closed here outside characteristic 2 (and by #4802 inside it). With it, seven is the exact count for odd t (prose). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4377 (credited, filipmm, our own): no six Boolean challenges force joint radius 3t at distance 4t (t = 2, ZMod 17)",
+      "relationship": "Its limitation \"no general-t value is claimed\" is answered here for every t >= 2 in the D-per-six-set form. The relabellings sw12, sw23 and fl1 come from it (via #4502). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 (credited, Mojtabaa09) and https://github.com/MuncleUscles/pq-theory/pull/3799 (credited, brilliantnodes): RS Boolean batching at distance 4t",
+      "relationship": "The setting and the encoding of closeness and joint closeness."
+    }
+  ],
+  "research_direction": "T5.1 Boolean batching at d = 4t in every characteristic other than 2: the limitations of #4864 (char 23 only) and #4834 (char 31, t = 5)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout read #4864's and #4834's limitations and proposed a field-uniform version. The builder found that the diagonal type needs its own layout (two single cosets tied by a Moebius consistency equation), wrote the paper proof, checked non-collinearity against the joint far test numerically over GF(p) (t = 2, 3) and formalized the family."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/six-challenges-odd-char.json",
+    "reproduce": "Run pnp check research/submissions/six-challenges-odd-char.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only, no dependencies). Selected theorem SixOddChar.six_boolean_challenges_odd_char_never_force_joint_radius_3t; canonical statement 15714 B. Axioms: propext, Classical.choice, Quot.sound. The six-set cover uses decide +kernel."
+  },
+  "limitations": "The root has the form 'for every six-set S there is D' (as #4864): D depends on the bad-pair type of S. This is weaker than the single-D characteristic-2 records #4502 and #4802. With a common phi one D cannot serve all three types (the diagonal type needs two single cosets, the other types three fibre pairs); a single D for odd characteristic is open beyond t = 2 (#4377, ZMod 17). Algebraically closed fields with 2 != 0 and char F not dividing t only. The configuration lives in a finite extension containing the chosen roots (prose); failure over a given finite field GF(q) is not claimed. Characteristic p dividing t (for example p = 3, t = 3) is not covered. #4864 covers characteristic 23 with 23 | t; other cases with p | t are open. Only the least failing length n = 6t is treated; the formal bound is joint radius > 3t, not an exact value. m = 3 batched words only. Deterministic counts over fixed challenge sets; no sampled-protocol soundness error is formalized. The seven-is-exact consequence with #4424 is prose (no dependency declared).",
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Formalized the generalised pencil (partners, class map) with the farness lemma, the words for the edge, antipodal and new face-diagonal layouts, coset blocks next to #4802's Fermat halves, the coefficient formulas and non-collinearity arguments (t >= 4, t = 3, t = 2), the uniform parameter choice in any algebraically closed field of characteristic other than 2, the cover of all 28 six-sets and the root theorem. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  }
+}
