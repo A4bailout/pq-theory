@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Two complementary pairs determine the entire Reed–Solomon half-agreement list",
+  "claim": "On 4s distinct sites over any field, s positive, suppose two pairs (a,b) and (c,d) of polynomials of degree at most s each cover the received word, with no polynomial shared across pairs. A polynomial g of degree at most s agrees on at least 2s sites iff P = u(P − Q) identically for a field scalar u, where P = (g − a)(g − b) and Q = (g − c)(g − d). Every such g has exactly 2s agreements and another decoder of degree at most s agreeing exactly on the complementary sites.",
+  "novelty": "Two covers force a single quadratic pencil to describe every decoder at the distance-based Johnson boundary. Equal products on all misses would identify the pair sums and then the pairs themselves. A separating miss gives the extra interpolation point and the other root completes every decoder.",
+  "limitations": "Requires both covers. No unconditional list maximum, algorithmic cost or milestone is claimed.",
+  "research_direction": "Summit T5.2 Reed–Solomon list structure at the Johnson boundary",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2852",
+      "relationship": "Two allowed symbols and full agreement. Parent subtraction there does not supply the unknown off-word values at half agreement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3091",
+      "relationship": "Two-parent recovery with a fixed parent sum on 2d sites. Here the hit set varies with the decoder and a separating miss determines a variable sum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4841",
+      "relationship": "Binary full-field list bound at degree strictly below a quarter of the length. Here equality of the degree with that quarter is essential."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4607",
+      "relationship": "The strict pairwise overlap budget excludes our two covers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2936",
+      "relationship": "Strict Johnson equality gives incidence conditions rather than a polynomial equation for every decoder."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3715",
+      "relationship": "Fisher comparison for uniform intersections. No constant-intersection assumption here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4910",
+      "relationship": "Earlier author work on scattered additive words and three hits. Reused only the elementary subtype-count bijection for Code.agree, adapted to polynomials. No reflection or recovery argument used."
+    },
+    {
+      "reference": "https://www.math.toronto.edu/swastik/courses/rutgers/codes-S16/lec9.pdf",
+      "relationship": "Background on Reed–Solomon list decoding by interpolation."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived independently by comparing products on the hit and miss sets and interpolating at a separating miss."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/complementary-list-pencil.json",
+    "reproduce": "Use the pinned policy v7 Lean verifier on ComplementaryListPencil.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the characterization and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
