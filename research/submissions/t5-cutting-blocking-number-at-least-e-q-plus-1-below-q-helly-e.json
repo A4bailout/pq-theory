@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: β_e of #4702 is at least e(q+1) for e < q and eq+1 always, so linear codes of length n < e(q+1) (e < q) or n <= eq have Helly number at most e",
+  "claim": "Lower bounds for the Helly threshold β_e(q) of credited #4702, the least size of a cutting (strong) blocking set of PG(e,q): β_e ≥ e(q+1) for e < q and β_e ≥ eq + 1 for every e (#4702 proves q + e), hence every linear code of length n < e(q+1) (e < q), or n ≤ eq, has joint-proximity Helly number at most e at e errors. Theorem BetaCut.result (Lean 4.36.0; imports ArkLib.Data.CodingTheory.InterleavedCode and ArkLib.Data.CodingTheory.ReedSolomon at the pinned ArkLib 08dd9464 and Mathlib.FieldTheory.Finite.Basic, as #4702; one dependency, credited #4702) states, for every finite field F, q = |F|, and every e ≥ 1:\n(1) in every (e+1)-dimensional F-space V, every finite S such that span(S ∩ H) = H for every hyperplane H (a cutting, or strong, blocking set of PG(e,q); #4702's predicate, written out as in its clause (1)) has |S| ≥ eq + 1, and |S| ≥ e(q+1) when e < q; more generally, for every c ≥ 1, q^c ≤ |S| or e(q^c − 1) ≤ |S|(q^(c−1) − 1);\n(2) the same two bounds hold for every β that is least (IsLeast) among the sizes of such sets, hence for #4702's Helly threshold β_e(q);\n(3) through #4702's clause (3): for every length n = |ι| and radius δ with ⌊δn⌋ = e, if n ≤ eq, or e < q and n < e(q+1), then for every linear code C ≤ F^ι and every stack U, U is jointly δ-close to C (ArkLib's Code.jointProximity) as soon as every stack of e words from the row span of U is.\n#4702 proves only q + e ≤ β_e; its limitations say: \"The literature lower bound e(q+1) (ABNR22) ... cited, not formalized; the q + e bound is weak for e ≥ 2.\" This bundle proves e(q+1) for e < q and eq + 1 for every e.\nSummit T5: Helly numbers of joint proximity, the consequent of correlated agreement.",
+  "novelty": "New in this bundle:\n1. β_e ≥ e(q+1) for e < q, the first formal proof on the track for e ≥ 3. Credited #3929 proves 2q + 2 ≤ β_2 at e = 2 (its double blocking number); credited #4709 mentions 3(q+1) at e = 3 as an external remark, not formalized.\n2. β_e ≥ eq + 1 for every e by the plain hyperplane count; the averaging over tuples of linear functionals, with a double count over their span, gives e(q+1) and the bound of (1) for every c.\n3. The length condition for joint proximity in (3): every linear code of length n < e(q+1) (e < q), or n ≤ eq (any e), has Helly number at most e at e errors. #4702 gives explicit lengths only up to n < q + e; credited #4562 gives Helly number at most e under C(n,e) < q^e.\nReused: #4702's selected theorem HellyCut.result (existence of β_e, IsLeast in every space, the iff of its clause (3)), used by name as the only dependency; its predicate is restated inline unchanged. The bound e(q+1) is known (Alfarano, Borello, Neri, Ravagnani 2022); new is its formal proof in this range and its consequence for codes.",
+  "limitations": "For e ≥ q only eq + 1 is proved, below the e(q+1) that #4702 cites from ABNR22 for every e; at q = 2 this gives only 2e + 1. No upper bound beyond #4702's and no exact value: at e = 2, #3929 has β_2 = 3q for q ≤ 5, above 2(q+1) for 3 ≤ q ≤ 5. Part (3) gives the positive direction at these lengths only; which codes fail at greater lengths is #4702's clause (4). The case c = e + 1 of (1) is the plain count of hyperplanes, each holding e points of S. Scalar codes only, as in #4702.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4702 (credited, filipmm): e row-span words decide joint proximity for every linear code of length n iff n < β_e(q), the least cutting blocking set of PG(e,q)",
+      "relationship": "The dependency. Its β_e, IsLeast property and clause (3) are used by name; it proves q + e ≤ β_e and cites e(q+1) as not formalized, which this bundle proves for e < q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3929 (credited, brilliantnodes): two-error line-to-flat CA transfer threshold, the double blocking number τ of PG(2,q)",
+      "relationship": "At e = 2 its τ equals β_2 and it proves 2q + 2 ≤ τ ≤ 3q, sharper than this bundle at e = 2. Cited, not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4709 (credited, filipmm): three-error line-to-flat CA transfer at low redundancy",
+      "relationship": "Remarks, as an external fact not formalized, that cutting blocking sets of PG(3,q) have at least 3(q+1) points; this bundle proves it for q ≥ 4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4562 (credited, misaka-eth): joint-proximity Helly number at most e for short codes (C(n,e) < q^e) and every RS code at e ≥ 2",
+      "relationship": "Another explicit length condition for Helly number at most e; part (3) here gives n < e(q+1) for e < q and n ≤ eq for every e."
+    },
+    {
+      "reference": "G. N. Alfarano, M. Borello, A. Neri, A. Ravagnani, Three combinatorial perspectives on minimal codes, SIAM J. Discrete Math. 36 (2022), Thm 2.14",
+      "relationship": "Source of the lower bound e(q+1) on cutting blocking sets of PG(e,q) (length of minimal codes of dimension e+1); proved here for e < q by our own averaging argument."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pr-4702-e6eff325d2bd-c874fc48b535",
+      "use": "Part (3) takes β from HellyCut.result, applies part (2) of this bundle to its IsLeast clause in Fin (e+1) → F, and then the 'if' direction of its clause (3).",
+      "importance": "It supplies the link from cutting blocking sets to joint proximity used in part (3). Parts (1) and (2) do not use it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T5: Helly numbers of joint proximity (the consequent of correlated agreement): explicit bounds on the cutting-blocking-set threshold",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4702",
+        "title": "T5: e row-span words decide joint proximity for every linear code of length n iff n < β_e(q), the least cutting blocking set of PG(e,q); every e ≥ 1",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Credited record whose stated limitation (e(q+1) cited, not formalized; q + e weak for e ≥ 2) is addressed for e < q.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2026-12-30."
+      }
+    ],
+    "discovery_basis": "On 2026-12-30 searched the 1,258 credited pq-theory records and their sources, and PRs of every state up to #4798, for cutting and strong blocking sets, minimal codes, beta_e and ABNR: only #4702 (q + e), #3929 (e = 2) and a remark in #4709. Random minimal cutting sets for q = 2, 3, 5 in dimensions 3 to 5 were checked against the bounds in plain Python before the proof; nothing rests on them."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cutting-blocking-number-at-least-e-q-plus-1-below-q-helly-e.json",
+    "reproduce": "pnp check research/submissions/t5-cutting-blocking-number-at-least-e-q-plus-1-below-q-helly-e.json --lean"
+  }
+}
