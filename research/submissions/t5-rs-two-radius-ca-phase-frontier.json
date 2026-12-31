@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 RS two-radius CA phase: epsCa=0 iff mi>=n-k, =1 plateau, MCA gap at capacity",
+  "claim": "Two-radius correlated-agreement phase diagram for Reed-Solomon codes on the T5 ladder (RS proximity gaps and correlated agreement, Wave 2 ArkLib MCA error terms), anchored to pinned ProximityGap.epsCa, ProximityGap.epsPg, CoreDefinitions.mcaError/AffineLineGenerator and ReedSolomon.code (ArkLib@08dd9464). For length n, dimension 0<k, q=|F|, write mf=floor(delta_f n), mi=floor(delta_i n) for the fold and interleaved radii of epsCa. (1) mi>=n-k implies epsCa=0 for every fold radius, by interpolation on an agreement set of size at most k. (2) If k<n and mi<n-k then epsCa>=1/q for every fold radius, witnessed by the stack (0,x^k). (3) Hence for k<n, epsCa=0 iff mi>=n-k: the zero set is exactly the capacity-side interleaved threshold, independent of delta_f. (4) If k<n, mi<n-k and mf>=n-k then epsCa=1 exactly, the same x^k stack being fold-close at every seed. (5) In the interior regime mi<min(mf+1,q)<=n-k-mi, epsCa>=min(mf+1,q)/q by an indicator/locator stack whose bad seeds are exactly the planted challenges. (6) At equal radius with floor(delta n)=n-k, epsCa=epsPg=0 while affine-line mcaError is at least min((n-k)/q,1): MCA and CA separate at the capacity radius. (7) One grid step below, floor(delta n)=n-k-1, epsCa and epsPg are both at least 1/q and mcaError at least min((n-k-1)/q,1), so the cliff in (6) is sharp on the 1/n grid.",
+  "novelty": "Pinned ArkLib defines epsCa with two independent radii but only compares it at equal radii (epsPg<=epsCa<=mcaError, equality below half distance) and never evaluates its zero set or saturation. Credited neighbours are equal-radius or unique-decoding statements: pr-4438 winning-set density at delta=delta, pr-4573 mcaError=caError in the UD regime, pr-4598/pr-4709 three-error configurations, and the tensor-of-lines sandwich #4271. Deleting those formulas leaves this phase diagram untouched: it lives at and beyond the capacity radius where agreement sets have size at most k, the opposite end from unique decoding. The obstacles are interpolation forcing joint proximity exactly when mi>=n-k, the x^k stack blocking joint proximity and saturating fold-closeness on the other side, and a planted-challenge indicator stack in the interior whose non-jointness is forced by a degree-<k polynomial vanishing on at least k coordinates while taking value 1 at a planted coordinate. The capacity-radius separation epsCa=epsPg=0<mcaError and its one-step sharpness are not stated upstream or in the credited neighbours.",
+  "prior_art": [
+    {
+      "reference": "ArkLib upstream ProximityGap.epsCa/epsPg, epsCa_eq, epsPg_le_epsCa, linear_mcaError_ge_information_set (ArkLib@08dd9464)",
+      "relationship": "Anchors and proof infrastructure: two-radius caError definition, equal-radius comparisons and the information-set MCA lower bound. Upstream never states the epsCa zero set, one plateau, interior planted-challenge bound or capacity-radius separation proved here."
+    },
+    {
+      "reference": "pq-theory pr-4438 epsCa/epsMca winning-set density and pr-4573 mcaError=caError in unique decoding (credited)",
+      "relationship": "Nearest credited epsCa/caError results, both at equal radii and (for pr-4573) below half distance. This bundle is two-radius and at/beyond capacity; neither implies the phase diagram."
+    },
+    {
+      "reference": "pq-theory pr-4598 and pr-4709 three-error caError configurations (credited)",
+      "relationship": "Exact caError analysis only when both radius floors equal 3. This bundle covers all floors with a zero iff, one plateau and interior lower bound; no three-error configuration classification is claimed."
+    },
+    {
+      "reference": "pq-theory pr-4562/pr-4702 joint-proximity Helly number and #4271 tensor-of-lines MCA sandwich (credited)",
+      "relationship": "Helly results characterize joint proximity via combinations; the sandwich bounds a tensor generator by the affine error. Neither evaluates epsCa as a function of its two radii or separates MCA from CA at capacity."
+    },
+    {
+      "reference": "pq-theory t5-rs-errorbound-johnson-collapse and rs-unique-decoding sharp seed threshold (credited family)",
+      "relationship": "Johnson/UD-regime error-bound and seed-count frontiers. This bundle is the complementary capacity-side frontier for the caError quantity itself, with no errorBound or UD seed count statement."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: two-radius correlated agreement epsCa phase frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Wave-2 Policy v7 pin ArkLib@08dd9464 predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "relationship": "Pinned declarations ProximityGap.epsCa, ProximityGap.epsPg, CoreDefinitions.mcaError, AffineLineGenerator and ReedSolomon.code are the anchors; the phase diagram is new.",
+        "title": "ArkLib ProximityGap Errors and ReedSolomon at 08dd9464"
+      }
+    ],
+    "discovery_basis": "GitHub dedup completed 2026-12-31 pre-sign (quota recovered): epsCa search 36 hits incl open #4788 near-capacity CA lower bound rate ceiling and #4040 errorBound Johnson (different mechanisms, disclosed), jointProximity 8 hits Helly/blocking-set family (different), two-radius no two-radius epsCa phase diagram; laneL joint-instability abandoned as #3632 same mechanism. Completed 2026-12-31: credited slug lists (405+354) grep two-radius/epsCa/caError/unequal/jointProximity only rs-bilinear-unequal (different generator); bricks.json pq-theory titles grep same terms 0; Studio ledger offsets 2600-2800 claim grep neighbours disclosed in prior_art (pr-4438 equal-radius epsCa, pr-4573 UD mcaError=caError, pr-4598/pr-4709 three-error caError, pr-4562/pr-4702 Helly), none states two-radius phase/zero-iff/one-plateau/capacity separation. Local specs grep epsCa only laneA/D/F/G/I, errorbound-johnson, mca-ca-separation (repetition, abandoned), wave2a/b. Triviality strong probe: 10 statement fragments x 9 tactics (omega/simp/simp_all/decide/rfl/trivial/aesop/tauto/grind after intros) all fail. pnp-tools-569772d check syntax-pass: estimatedStatementBytes 235, estimatedEvidenceBytes 21236/65536, sourceBytes 17859, bundleBytes 18501. Canonical 20659B by Lean meta replicating export.py semantics() render, no candidate def in statement. Total expr nodes all Contribution decls 15869 without sharing. 7 conjuncts/12 verifier parts, automation expected 0/12. lean --trust=0 assembled verified, axioms propext/Classical.choice/Quot.sound, source zero imports, no match/if-let/self-def in statement. Build only, not claimed, no PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-two-radius-ca-phase-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-two-radius-ca-phase-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the RS two-radius epsCa phase diagram (zero iff at interleaved floor n-k, one plateau, interior planted-challenge lower bound, capacity-radius MCA/CA separation and one-step sharpness) for pinned ArkLib. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Affine-line generator only; exact values are the zero region, the one plateau and the capacity grid points, while the interior regime gives a lower bound min(mf+1,q)/q, not an exact epsCa value. Separation parts need k<n; no claim for curve/affine-space generators or beyond-Johnson list sizes."
+}
