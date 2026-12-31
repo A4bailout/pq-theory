@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: rate-1/4 binary RS lists at the Johnson radius have at most q/4 codewords (#4607's q/4+1 never attained) and some have 2^floor((m-1)/2)+[m even]",
+  "claim": "Selected theorem JohnsonQuarter.result (Lean 4.36.0, pinned ArkLib@08dd9464, the same four imports as #4607; no dependency; axioms propext, Classical.choice, Quot.sound; no sorry). Pinned declarations only in the statement. Summit T5 (\"Johnson-regime and beyond-Johnson list-size bounds\").\nSetting, exactly #4607's: m >= 3, a finite field F with |F| = q = 2^m, k = 2^(m-2) = q/4, and C = ReedSolomon.code (Function.Embedding.refl F) k, the evaluations on all of F of polynomials of degree < k (rate 1/4). Code.Lambda C (1/2) is the largest number of codewords within relative distance 1/2 of one word, i.e. agreeing with it on at least q/2 points; 1/2 = 1 - sqrtRate is the Johnson radius.\n(A) Code.Lambda C (1/2) <= k = q/4. So #4607's bound k + 1 (the pinned pairwise Johnson bound) is never attained, for every m >= 3.\n(B) 2^floor((m-1)/2) + [m even] <= Code.Lambda C (1/2): lists of size about sqrt(q/2) exist for every m >= 3.\n(C) For m = 3, Code.Lambda C (1/2) = 2 exactly.\nProof of (A). Suppose k + 1 codewords have agreement sets A_i with |A_i| >= 2k. Distinct codewords agree on at most k - 1 points (pinned agree_lt_of_mem_code). Let d_x count the sets containing x and S = sum |A_i| >= 2k(k+1). Double counting gives sum d_x^2 <= S + (k+1)k(k-1), hence sum_x (2 d_x - (k+1))^2 = 4 sum d_x^2 - 4(k+1)S + 4k(k+1)^2 <= 4k(2k(k+1) - S) <= 0. But k is even, so every 2 d_x - (k+1) is odd and each of the 4k terms is at least 1. Contradiction. The pairwise Johnson count is exactly tight at k + 1; the parity of k is what it misses.\nProof of (B). For s != 0 the pinned trace quotient Q_s = binaryTraceQuotient m s has degree < k and Q_s(0) = s, and by pinned eval_binaryNormalizedTracePoly x^(q/2) + x Q_s(x) = s^-1 Tr(s^2 x). So Q_s(x) = x^(q/2-1) on the q/2 - 1 nonzero points with Tr(s^2 x) = 0. Take an F_2-basis b of F and its dual basis d for the trace form (Mathlib traceForm_nondegenerate, dualBasis); with u = floor(m/2), S = b_0 + span(b_1..b_u) and X = {t^2 : t in d_0 + span(d_(u+1)..d_(m-1))} satisfy Tr(s^2 x) = 1 for all s in S, x in X, with |S| = 2^u and |X| = 2^(m-1-u). Pick n = 2^floor((m-1)/2) + [m even] parameters s_1..s_n in S and n - 1 extra points x_2..x_n in X. The word w equals Q_(s_1)(0) at 0, Q_(s_j)(x_j) at x_j, and x^(q/2-1) elsewhere. Each Q_(s_j) agrees with w on its q/2 - 1 trace-zero points (none of them is an extra point, since Tr(s_j^2 x_i) = 1) plus its own extra point: q/2 points. The Q_(s_j) are distinct (distinct constant terms).\nPaper remark, not in the theorem: among the trace quotients no word has more than 2^floor((m-1)/2) + [m even] of them in its list, so (B) is optimal for this family; m = 4 has lists of size 4 = k by an exhaustive computer check over GF(16) (not formalized).\nSearch, 30 Dec 2026 (all open PR titles and bodies; every PR state for 4607, binaryTraceQuotient, Johnson radius binary, rate 1/4 Johnson, q/4 list): only #4607 bounds lists in this family.",
+  "novelty": "New: (A) the bound k = q/4, one below the pairwise Johnson value k + 1 that #4607 proves; it answers #4607's limitation verbatim, \"The list bound k + 1 is an upper bound; it is not shown attained, and no exact list size is claimed.\": k + 1 is never attained, for every m >= 3. (B) the first lower bound on this list size that grows with q, 2^floor((m-1)/2) + [m even], so the exact value lies in [about sqrt(q/2), q/4]; (C) the exact value 2 at m = 3.\nThe new steps: for (A), the integer sum of squares sum (2 d_x - (k+1))^2 <= 0, which is negative of the parity of k (no rounding of the real Johnson bound gives it, since that bound is exactly k + 1). For (B), the trace-orthogonal rectangle: a coset of basis vectors against the squares of a coset of trace-dual vectors, which places one private extra agreement point for each trace quotient. Not new: the trace quotients and their agreement with x^(q/2-1) on a trace fibre (pinned ArkLib, after DKTZ26), the pairwise agreement bound of RS codes, and the trace dual basis (Mathlib). Just outside the radius, at agreement q/2 - 1, the pure power x^(q/2-1) already has all q - 1 trace quotients in its list (for s != 0, Q_s = x^(q/2-1) on the q/2 - 1 nonzero points with Tr(s^2 x) = 0, by the pinned identity), so the Johnson radius is exactly where the list collapses to at most q/4.\nConsumer: #4607 (credited, brilliantnodes) pairs CA = MCA = 1 at the Johnson radius 1/2 with lists of size at most k + 1. With this record the list size there is at most q/4 and at least about sqrt(q/2), and exactly 2 at q = 8; the separation between list decoding and correlated agreement is sharper on both sides.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4607 (credited, brilliantnodes): binary Reed-Solomon CA and MCA error exactly 1 at the Johnson radius 1 - sqrtRate = 1/2, lists at most q/4 + 1",
+      "relationship": "The setting, the radius and the code are exactly its claim (2), with the same imports. It proves Code.Lambda C (1/2) <= q/4 + 1 through the pinned pairwise Johnson bound and states \"The list bound k + 1 is an upper bound; it is not shown attained, and no exact list size is claimed.\" Part (A) shows k + 1 is never attained and (B), (C) give lower bounds. Nothing from its source is used; not a dependency (its root BinJohnson.result is not cited)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/BinaryTraceQuotient.lean and https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Binary/TraceAgreement.lean",
+      "relationship": "Pinned trace quotients binaryTraceQuotient m s (degree < q/4, constant term s) and eval_binaryNormalizedTracePoly (x^(q/2) + x Q_s(x) = s^-1 Tr(s^2 x)), used unchanged for (B). TraceAgreement.lean counts their agreement with x^(q/2-1) + s^-1/x and, at s = 1, with the pure power; the lists of several quotients and the rectangle of extra points are ours."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/2424",
+      "relationship": "Dao, Kominers, Thaler, Zheng (DKTZ26), Counterexamples to Beyond-Johnson Proximity Gaps over Binary Fields: origin of the trace-quotient polynomials that pinned ArkLib formalizes. Read only through the pinned module; whether it contains list-size bounds for this code was not checked."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/JohnsonBound/Pairwise.lean",
+      "relationship": "Pinned Lambda_le_pairwiseJohnson gives k + 1 here (used by #4607). Part (A) does not use it: it is a direct integer double count with a parity step, and the pinned ReedSolomon.agree_lt_of_mem_code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2936 (credited, wushang77): interleaved RS pair-list Johnson equality rigidity, attained iff constant agreement/intersection/replication",
+      "relationship": "Another wallet. Equality in the pairwise Johnson count for interleaved RS pair lists holds iff the agreement sets have constant size and intersection and the replication is constant. Here, in the scalar RS list at the Johnson radius, the same count at k + 1 codewords would need replication (k+1)/2 at every point, which is not an integer since k is even; the integer form of the count gives Lambda <= k for every m. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3753 (credited, another wallet): exact distance q/2 of the binary power word from the rate-1/4 full-field code",
+      "relationship": "Same code family, a distance statement for one word, no list sizes. Not used."
+    }
+  ],
+  "research_direction": "T5 Johnson list size; answers #4607 (consumer): \"The list bound k + 1 is an upper bound; it is not shown attained, and no exact list size is claimed.\"",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4607",
+        "title": "T5: binary Reed-Solomon CA and MCA error exactly 1 at the Johnson radius 1 - sqrtRate = 1/2, lists at most q/4 + 1",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Its claim (2) and its limitation on attainment are the question answered here.",
+        "priority_evidence": "Merged and credited; its research submission t5-binary-trace-line-ca-fails-at-johnson-radius is on the research branch."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/BinaryTraceQuotient.lean",
+        "title": "ArkLib, Data/Polynomial/BinaryTraceQuotient.lean: binaryTraceQuotient, eval_binaryNormalizedTracePoly",
+        "authors": [
+          "Quang Dao (file header)",
+          "ArkLib contributors"
+        ],
+        "relationship": "The codewords of the lower bound (B).",
+        "priority_evidence": "Present at the pinned commit 08dd9464aa25b80202f3877103676d59f24aa013 of Verified-zkEVM/ArkLib."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/2424",
+        "title": "Counterexamples to Beyond-Johnson Proximity Gaps over Binary Fields",
+        "authors": [
+          "Quang Dao",
+          "Scott Duke Kominers",
+          "Justin Thaler",
+          "Kai Zhe Zheng"
+        ],
+        "relationship": "Origin of the trace-quotient construction that the pinned module formalizes. Not read here.",
+        "priority_evidence": "IACR ePrint 2026/2424, cited as DKTZ26 in pinned ArkLib."
+      }
+    ],
+    "discovery_basis": "Our scout read #4607's limitation and saw that the pairwise Johnson count is exactly tight at k + 1 with k even; a paper run proved (A) by the parity step and (B) by placing private extra points for the trace quotients on a trace-orthogonal rectangle, with script checks for m = 3..10 and exhaustive list decoding for m = 3, 4, 5. Then the Lean proof (about 470 lines) over pinned ArkLib and Mathlib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/johnson-list-rate-quarter-binary-every-m.json",
+    "reproduce": "Run pnp check research/submissions/johnson-list-rate-quarter-binary-every-m.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, ArkLib@08dd9464; same imports as #4607, no dependency). Selected theorem JohnsonQuarter.result. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the code, Code.Lambda and every definition (ArkLib, Mathlib), the trace quotients and their evaluation identity (ArkLib, after DKTZ26), the RS pairwise agreement bound, the trace dual basis (Mathlib), and the question (#4607's limitation). Ours: the parity bound (A), the rectangle construction (B), the exact value at m = 3, and their Lean proof (parity_count, lambda_le, rect, le_lambda_of_rect, le_lambda, result). Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "One family, #4607's: the whole field as domain (n = q = 2^m), degree < q/4, radius exactly 1/2 (closed ball). The exact value of Code.Lambda C (1/2) is proved only for m = 3. For m = 4 it is 4 = k by an exhaustive computer check over GF(16) that is not part of the theorem; for m = 5 a search found 5 <= Lambda <= 8; for m >= 5 whether k is attained is open, and a heuristic dimension count suggests it is not for m >= 6 (not a proof). The lower bound 2^floor((m-1)/2) + [m even] is about sqrt(q/2), far below k for large m; the paper argument that it is optimal among trace quotients is not formalized. Other rates, smaller domains and other radii are not treated. No proximity-gap or correlated-agreement statement is made beyond #4607's. Not an enrolled milestone."
+}
