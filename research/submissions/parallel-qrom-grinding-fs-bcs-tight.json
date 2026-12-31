@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM (MAXDEPTH) Tight Soundness, Dual-Oracle Decoupling, Merkle-BCS Extraction, Completeness, and Calibration for PoW Grinding",
+  "claim": "Proves unified Parallel-QROM (`MAXDEPTH`) security, completeness, and calibration for Proof-of-Work (PoW) grinding in Fiat-Shamir and Merkle-BCS interactive oracle proofs (FRI, STIR, WHIR, Plonky3, ethSTARK) on pinned `VCVio@27feb655` and `QuantumFoundations@5ecbeec2` (`ParallelQromGrindingFsBcsTight.result`, 0 self-defs in statement, `baselineOnlyStatement: true`, `dependencies: []`). Over a live stateful `QuantumRuntime` supporting parallel hash batches of arbitrary width with depth bound `d` (`MAXDEPTH`) and total query point bound `Q`, define `fSum y d Q b := sqrt(8*d*Q*b/y) + sqrt(2*b/y)`, `mBindErr d Q h := (sqrt(32*d*Q^2/|Y|) + sqrt(16*h^2/|Y|))^2`, and `bcsErr d Q bMax t h := (fSum |Y| d Q bMax + sqrt(16*Q^3/|Y|) + sqrt(8*t*h^2/|Y|))^2`. The theorem establishes six results simultaneously: (1) Multi-Round Heterogeneous Grinded Fiat-Shamir Soundness: for any `r`-round public-coin protocol with prefix-injective transcript-plus-nonce encoding `inRnd`, per-round grinding predicate `gPass`, and grinded round-by-round bad-event cap `bMax`, outputting `m` transcripts with at least one false statement occurs with probability `<= (fSum |Y| d Q bMax)^2 * tr(rho)` (zero `Q^(2r)` or `m` blowup) and `<= (bMax/|Y|) * tr(rho)` at `d = Q = 0`; (2) Exact Zero-Overhead Dual-Oracle `(H1, H2)` Decoupling: for two independent oracles `(H1 : X -> Y1, H2 : X -> Y2)` over a dual-port runtime where `H1` checks grinding (`<= kPow` passing outputs) and `H2` evaluates the underlying event (`<= bQ` bad outputs per input), joint success is bounded by `(fSum (|Y1|*|Y2|) d Q (kPow*bQ))^2 * tr(rho)` (and `(kPow*bQ)/(|Y1|*|Y2|) * tr(rho)` at `d = Q = 0`) with zero coupling overhead; (3) Height-`h` Merkle Multi-Opening Extraction, Binding, and Grinded Merkle-BCS Soundness: proves zero-query straight-line `t`-opening online extraction `(sqrt(Pr[extract]) + (sqrt(32*d*Q^2/|Y|) + sqrt(8*t*h^2/|Y|))*sqrt(tr rho))^2`, height-`h` Merkle binding `<= mBindErr d Q h * tr(rho)`, and grinded Merkle-BCS soundness `<= bcsErr d Q bMax t h * tr(rho)`; (4) Multi-Round Honest Prover PoW Grinding Completeness & Exact Predicate Calibration: exact success probability `prod_i (1 - (1 - k_i/|Y|)^(T_i))` and failure bound `<= sum_i (1 - k_i/|Y|)^(T_i)`, plus exact counts for `b`-bit zero-prefix (`1/2^b`), threshold (`t/N`), and prime-modulus residue grinding (`(p-1)/2^b + 1`, exact bias in `[0, 1/p)`, zero bias iff `2^b | p`); (5) Grinding-vs-Query Tradeoff Law (`(2^b)^(-1) <= rho_q^(Delta t) -> (2^b)^(-1) * rho_q^(t - Delta t) <= rho_q^t`) and `MAXDEPTH` Depth-Suppression Law (`8*d*Q*bMax/|Y| = (d/Q)*(8*Q^2*bMax/|Y|)` and `(fSum |Y| d Q bMax)^2 <= (fSum |Y| Q Q bMax)^2`); (6) Concrete Verified Margins: Keccak-256 (`<= 2^-132` FS/BCS, `<= 2^-140` Merkle binding), NIST `MAXDEPTH` SHA3-512 (`d <= 2^64, Q <= 2^120`: `<= 2^-142` FS/BCS, `<= 2^-200` binding), and exact 20-bit Plonky3 KoalaBear (`2033`, bias in `(0, 2^-30)`) and Goldilocks (`17592186040321`, bias in `(0, 2^-63)`) residue calibrations.",
+  "novelty": "Establishes the first machine-checked Lean 4 unified Parallel-QROM (`MAXDEPTH`) theory of Proof-of-Work (PoW) grinding for Fiat-Shamir and Merkle-BCS IOPs combining depth-aware compressed-oracle soundness, zero-overhead dual-oracle `(H1, H2)` decoupling, height-`h` Merkle multi-opening extraction and binding, multi-round honest prover completeness, exact prime-field residue bias calibration, grinding-vs-query tradeoffs, and concrete Ethereum/Plonky3 margins in one theorem with zero self-definitions. Prior Summit T1 formalizations did not treat PoW grinding, dual-oracle decoupling, honest grinding completeness, or prime-field residue bias: PR #4215 proved ungrinded Merkle-committed RBR soundness; PR #4616 proved duplex-sponge Fiat-Shamir and Sponge-Merkle BCS without grinding or `MAXDEPTH` `d*Q` scaling; PR #4683 proved Unruh extraction; PR #4760 proved Commit-and-Open / MPCitH security. New proof steps include: (i) a `MAXDEPTH` standard-basis compressed-oracle engine (`G0_Engine`/`G0b_CompEngine`) handling arbitrary parallel query widths with explicit `(d, Q)` depth/point charge bounds; (ii) an exact `DualOracleDecoupling` lifting via `Equiv.piArrowProd` (`(X -> Y1) * (X -> Y2) ~= X -> Y1 * Y2`) compiling dual-port programs to a single product-oracle program with identical depth `d` and query count `Q`; (iii) height-`h` Merkle database tracking (`G2_MerkleBcsGrinding`) combining `O(d*Q^2/|Y|)` node-collision avoidance with `O(t*h^2/|Y|)` multi-path extraction and `O(d*Q*bMax/|Y|)` grinded BCS soundness; (iv) exact finite-product probability counting for multi-round sequential nonce grinding (`honest_grind_completeness_exact`) and prime-modulus residue bias characterization (`grind_residue_exact_and_bias`); and (v) verified symbolic margins for Keccak-256, NIST `MAXDEPTH` SHA3-512, Plonky3 KoalaBear, and Goldilocks.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #4215 (`qrom-merkle-rbr-state-restoration-tight`) & PR #4616 (`qrom-duplex-sponge-merkle-bcs-tight`)",
+      "relationship": "Formalized ungrinded Merkle-committed RBR soundness and duplex-sponge Fiat-Shamir / Sponge-Merkle BCS without PoW grinding predicates, `MAXDEPTH` `(d, Q)` depth suppression, dual-oracle `(H1, H2)` decoupling, honest prover grinding completeness, or prime-field residue bias calibration."
+    },
+    {
+      "reference": "pq-theory PR #4683 (`parallel-qrom-unruh-online-extraction-tight`) & PR #4760 (`parallel-qrom-commit-open-mpcith-tight`)",
+      "relationship": "Formalized Unruh online extraction and Commit-and-Open / MPCitH security in Parallel-QROM. Neither treats PoW-grinded Fiat-Shamir or Merkle-BCS IOPs, dual-oracle grinding decoupling, multi-round honest grinding completeness, prime-field residue bias, or grinding-vs-query tradeoff laws."
+    },
+    {
+      "reference": "A. Chiesa, E. Yogev (CRYPTO 2024 / ePrint 2024/1394) & Q. Liu, M. Zhandry (CRYPTO 2019 / ePrint 2018/1070)",
+      "relationship": "Chiesa-Yogev analyze Fiat-Shamir and BCS with Proof-of-Work grinding for FRI/STIR/WHIR IOPs, and Liu-Zhandry establish `MAXDEPTH` Parallel-QROM compressed-oracle bounds (`O(d*Q*b/|Y|)` and `O(d*Q^2/|Y|)`). This PR machine-checks the unified `MAXDEPTH` Parallel-QROM grinding theorem in Lean 4 on pinned `VCVio@27feb655`."
+    },
+    {
+      "reference": "Plonky3 `p3-challenger` PoW grinding & ArkLib `Grind.lean`",
+      "relationship": "Production STARK provers (Plonky3 on KoalaBear `p = 2^31 - 2^24 + 1` and Goldilocks `p = 2^64 - 2^32 + 1`) implement prime-field residue PoW grinding (`w % 2^b = 0`). This PR proves the exact passing count `(p-1)/2^b + 1`, exact `[0, 1/p)` bias bound, zero-bias iff `2^b | p` characterization, and exact 20-bit KoalaBear and Goldilocks margins."
+    }
+  ],
+  "research_direction": "Summit T1: Parallel-QROM (MAXDEPTH) tight soundness, dual-oracle decoupling, Merkle-BCS extraction, completeness, and calibration for PoW grinding",
+  "limitations": "Soundness and extraction bounds hold in the idealized Parallel-QROM (`MAXDEPTH` depth `d` and total query points `Q`) over uniform random functions `H : X -> Y` (and independent `(H1, H2)` for dual-oracle decoupling) with injective domain-separated encodings, rather than concrete hash functions such as Keccak-256 or SHA3-512. The standard-basis rank-1 `cellCompress` commutator engine uses constant 8 (yielding `sqrt(8*d*Q*bMax/|Y|)`, `sqrt(32*d*Q^2/|Y|)`, and `sqrt(16*Q^3/|Y|)`) to stay well under Policy v7's 6M-node export limit without finite-group Pontryagin duality. Honest prover completeness assumes uniform random oracle outputs with injective domain-separated round/nonce queries.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2024/1394",
+        "title": "Barriers for Succinct Arguments in the Random Oracle Model (and BCS/Fiat-Shamir Proof-of-Work Grinding Analysis)",
+        "authors": [
+          "Alessandro Chiesa",
+          "Eylon Yogev"
+        ],
+        "relationship": "Analyzes Proof-of-Work grinding in Fiat-Shamir and Merkle-BCS interactive oracle proofs (FRI, STIR, WHIR). This PR formalizes the full `MAXDEPTH` Parallel-QROM soundness, dual-oracle decoupling, height-`h` Merkle-BCS extraction and binding, multi-round honest completeness, and prime-field calibration in Lean 4 on pinned `VCVio@27feb655`.",
+        "priority_evidence": "Published cryptographic literature preceding this Lean 4 formalization."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/1070",
+        "title": "Revisiting Post-Quantum Fiat-Shamir",
+        "authors": [
+          "Qipeng Liu",
+          "Mark Zhandry"
+        ],
+        "relationship": "Establishes `MAXDEPTH` Parallel-QROM compressed-oracle bounds scaling with depth `d` and total query count `Q`. This PR formalizes depth-suppressed `O(d*Q*bMax/|Y|)` grinded soundness and `O(d*Q^2/|Y|)` Merkle binding on a live parallel-width `QuantumRuntime`.",
+        "priority_evidence": "Published CRYPTO 2019 paper preceding this Lean 4 formalization."
+      },
+      {
+        "reference": "https://github.com/Plonky3/Plonky3",
+        "title": "Plonky3 Prime-Field PoW Grinding (`KoalaBear` & `Goldilocks`)",
+        "authors": [
+          "Plonky3 Contributors"
+        ],
+        "relationship": "Implements prime-field residue grinding (`w mod 2^b = 0`) over KoalaBear (`2^31 - 2^24 + 1`) and Goldilocks (`2^64 - 2^32 + 1`). This PR proves exact passing counts, exact `[0, 1/p)` modulo bias bounds, zero-bias divisibility characterization, and verified 20-bit KoalaBear and Goldilocks margins.",
+        "priority_evidence": "Open-source STARK prover implementation preceding this Lean 4 formalization."
+      }
+    ],
+    "discovery_basis": "Audited all merged and open pq-theory PRs (including PRs #4215, #4616, #4683, #4760) and confirmed no existing submission formalizes `MAXDEPTH` Parallel-QROM Proof-of-Work grinding soundness, dual-oracle decoupling, grinded Merkle-BCS extraction and binding, multi-round honest grinding completeness, or prime-field residue bias calibration. Developed the standalone Policy v7 formalization in Lean 4.36.0 across seven modules (`G0_Engine`, `G0b_CompEngine`, `G1a_CompHelpers`, `G1b_GrindAndDualOracle`, `G2_MerkleBcsGrinding`, `G3_CompletenessAndConcrete`, `G4_Main`)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-grinding-fs-bcs-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-grinding-fs-bcs-tight.json` under Policy v7. Local verification passed: `lean --trust=0 -DwarningAsError=true` (53.2s), `source` = 249,817 B (<= 250,000 B), `bundle` = 253,538 B (<= 262,144 B), `bundle_hash` = `bf7113eab401222304dedfd1af41afcc32ab0f467ab1eead7240b021f0b7ed3b`, `statement_hash` = `92e98e1ce26f7b2464b8f92812f7552978953ac7ba318b747a5994173a046f71`, `formal_statement` = 32,656 B (<= 32,768 B, 0 self-defs, baseline-only), `ndjson` = 259.68 MB / 4,792,952 interned nodes (< 6M), axioms = `[Classical.choice, Quot.sound, propext]`, `IntakeProbe` (82.9s: `Init`: 63, `Mathlib`: 47, `PolyFun`: 3, `QuantumFoundations`: 10, `VCVio`: 15, `truncated: false`, `fallen: 0`), and 6/6 kernels PASS (`leanchecker` 43.5s, `leanchecker-paranoid` 50.7s, `lean4lean` 52.0s, `nanoda_bin` 13.3s, `con-leche` 34.3s, `con-ron` 42.8s; total 236.6s)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the `MAXDEPTH` Parallel-QROM compressed-oracle engine, multi-round grinded Fiat-Shamir soundness, zero-overhead dual-oracle decoupling, height-`h` Merkle multi-opening extraction and binding, grinded Merkle-BCS soundness, multi-round honest prover grinding completeness, prime-field residue bias calibration, grinding-vs-query tradeoff laws, concrete Keccak-256 / SHA3-512 / Plonky3 margins, artifact bundle, and submission record were developed by an AI coding agent for the signing wallet."
+  }
+}
