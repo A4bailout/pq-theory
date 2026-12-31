@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved cubic-denominator pair (1/(1+x^3), x/(1+x^3)) vs RS(F,2)^2 joint frontier at 3, maximisers collapse to (b,b*x) (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity / mutual correlated agreement frontier, dimension two). Over any field F, with no characteristic restriction, consider the two-row interleaved centre u(x)=1/(1+x^3), v(x)=x/(1+x^3) on the whole field, poles x^3=-1 retained with u=v=0 by the division convention, against pairs of affine lines a*x+b and c*x+d (RS(F,2) in each row). The root proves three things. (1) Any duplicate-free list of joint agreement points, where both rows agree at the same positions, has length at most 3. (2) Joint agreement at three distinct points x,y,z forces the decoder pair to collapse: a=0, c=b, d=0, the three points lie in one cube fibre x^3=y^3=z^3, and b=1/(1+x^3); so the only maximisers are the constant decoder b in the first row and the through-origin decoder b*x in the second, on a cube-root orbit (the pole orbit x^3=-1 with b=0 included). (3) Conversely every distinct triple in one cube fibre with b=1/(1+x^3) is attained by exactly those decoders at all three points. Hence joint agreement 3 is the exact sharp correlated-agreement frontier for this interleaved pair, with maximisers classified completely, even though each row separately is a rational centre whose agreement equation is cubic.",
+  "novelty": "Checked 2027-01-01 (GitHub API, owner MuncleUscles/pq-theory): research tree has 1337 artifacts; slug t5-interleaved-cubic-denominator-pair-rs2-joint-frontier is 404 on research for both artifact and submission; open PR titles (191) contain no interleaved rational/cubic-denominator pair and no 1+x^3 centre; code search for 1+x*x*x, x/(1+x, interleaved rational centre and cubic denominator in pq-theory each returns 0. Closest merged work is the interleaved monomial pairs (x^3,x^4) and (x^3,x^5) and single-row rational centres (Eisenstein 1/(x^2+x+1), cyclotomic x/(x^2+x+1), Cayley, sine); no merged or open result treats this two-row rational pair or its joint-agreement collapse.",
+  "prior_art": [
+    {
+      "reference": "pq-theory interleaved cubic/quartic and cubic/quintic joint agreement (merged artifacts t5-interleaved-cubic-quartic-joint-agreement-exact-frontier, t5-interleaved-cubic-quintic-joint-rs2-exact-spectrum)",
+      "relationship": "Those are monomial row pairs (x^3,x^4) and (x^3,x^5) against RS dimension two, with cube-root-orbit extremal triples. Here both rows are rational with common cubic denominator 1+x^3, poles retained; the mechanism is the exact relation v=x*u forcing a quadratic a*x^2+(b-c)*x-d=0 at every joint point, and the extremal decoders collapse to (b,b*x) on one cube fibre. No monomial-pair statement implies this rational-pair frontier."
+    },
+    {
+      "reference": "pq-theory Eisenstein centre 1/(x^2+x+1) and cyclotomic centre x/(x^2+x+1) vs RS(n,2) (merged artifacts t5-eisenstein-centre-rs2-exact-spectrum, t5-cyclotomic-centre-rs2-exact-spectrum)",
+      "relationship": "Those are single-row centres with quadratic denominator on punctured domains, counting spectra of one line. Here the two rows share the cubic denominator 1+x^3 on the whole field including poles, and the result is about joint (correlated) agreement of a pair of lines at the same positions, not either row's spectrum."
+    }
+  ],
+  "research_direction": "Summit T5 interleaved rational pair vs RS(F,2)^2: exact joint-agreement frontier at 3 and decoder-collapse classification.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact frontier verified by exact Python enumeration before formalising: for primes p in {5,7,11,13,17,19,23,31}, the pair u(x)=1/(1+x^3), v(x)=x/(1+x^3) (u=v=0 at poles x^3=-1) against all p^4 line pairs (a,b,c,d) has joint-agreement spectra {0:510,1:105,2:10} at p=5, {0:2077,1:307,2:15,3:2} at p=7, {0:13365,1:1221,2:55} at p=11, {0:26438,1:2053,2:66,3:4} at p=13, {0:78744,1:4641,2:136} at p=17, {0:123627,1:6535,2:153,3:6} at p=19, {0:267927,1:11661,2:253} at p=23 and {0:894185,1:28891,2:435,3:10} at p=31; every joint-agreement-3 pair satisfies a=0, c=b, d=0 with the three points in one cube fibre, and such maximisers exist exactly when p=1 mod 3 in this range (including the pole orbit with b=0). Proof mechanism: v=x*u at every point, so joint agreement gives a*x^2+(b-c)*x-d=0; three distinct joint points force a=0, c=b, d=0, then u=b constant forces one cube fibre, and four points in one cube fibre are impossible by the quadratic factor t^2+t*w+w^2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-cubic-denominator-pair-rs2-joint-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [Mathlib.Data.Finset.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.ZMod.Basic, Mathlib.Algebra.Field.ZMod, Mathlib.Tactic.Ring] (same Mathlib submodule set as the credited Cayley centre bundle, policy v7): root Contribution.result is baseline-only (abstract field F, List, arithmetic and division; no self-defined constants, no match/if-let in the root; helper facts are have-bound inside the proof). Full assembled source (declared imports + source) compiled locally with lean --trust=0 against real Mathlib v4.36.0 oleans (tools/mathlib-436-adj), exit 0, axioms exactly propext, Classical.choice, Quot.sound; statement 538 bytes, canonical pp.all expansion 30140 bytes (<32768)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x064155D1fAAb3c353B975bAFB5CC8a6012F2ce23",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Discovered and formalised the interleaved cubic-denominator pair joint-agreement frontier against RS(F,2)^2: joint agreement lists have length at most 3, triple joint agreement forces a=0, c=b, d=0 with the points in one cube fibre and b=1/(1+x^3), and every such cube-fibre triple is attained by the decoders b and b*x."
+  },
+  "limitations": "Frontier and classification over an abstract field with no characteristic restriction, centre written 1/(1+x*x*x) and x/(1+x*x*x) so poles x^3=-1 are included with value 0. The root does not formalise the full counting spectrum over finite fields (enumerated in discovery_basis: joint agreement 3 occurs exactly for p=1 mod 3 in the tested range), nor single-row spectra of either row."
+}
