@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact in-domain root-budget frontier, zero-collision boundary, and attainment for ArkLib STIR out-of-domain sampling",
+  "claim": "Let F be a finite field with decidable equality, iota a finite type with decidable equality, phi : iota -> F an injective domain map with nonempty complement domainComplement phi = F \\ phi(iota), d : Nat, and delta : NNReal. Write n = |iota|, m = |F| - n, e = floor(delta * n), and R = min((d - 1) - (n - 2 * e), m) using truncated natural-number subtraction. Then: (1) For every received word f : iota -> F, sample count s : Nat, and list-size bound l : NNReal such that IsListDecodable (ReedSolomon.code phi d) delta l, OutOfDomSmpl.listDecodingCollisionProbability phi f delta s d h_nonempty <= choose(floor(l), 2) * (R / m)^s. (2) Whenever 1 <= s, 2 <= d, 2 <= l, and 2 * e < n (i.e. delta < 1/2), this upper bound is strictly smaller than ArkLib's OutOfDomSmpl.out_of_dom_smpl_1 bound (l * (l - 1) / 2) * ((d - 1) / (|F| - n))^s. (3) Exact zero-collision frontier: if 2 * e + d <= n (unique decoding), then listDecodingCollisionProbability phi f delta s d h_nonempty = 0 for all f and all s : Nat; if 2 * e + d = n + 1 (the first list-decoding boundary), then listDecodingCollisionProbability phi f delta s d h_nonempty = 0 for all f and every s >= 1, whereas whenever 1 <= d <= n there exists f with listDecodingCollisionProbability phi f delta 0 d h_nonempty = 1. (4) Exact attainment past the boundary: whenever 1 <= d <= n and n + 2 <= 2 * e + d, there exists f : iota -> F such that (R / m)^s <= listDecodingCollisionProbability phi f delta s d h_nonempty for every s : Nat, and whenever additionally e + 2 * d <= n + 1 (so no third codeword lies in the delta-ball around f), exact equality listDecodingCollisionProbability phi f delta s d h_nonempty = (R / m)^s holds for every s : Nat.",
+  "novelty": "ArkLib's OutOfDomSmpl.out_of_dom_smpl_1 (formalizing Lemma 4.5 of [ACFY24stir]) bounds the out-of-domain agreement probability of any distinct pair u, u' in the delta-ball around f by ((d - 1) / (|F| - |iota|))^s, treating all d - 1 potential roots of toPolynomial u - toPolynomial u' as available outside the domain. Here we establish the exact in-domain root-budget frontier directly on ArkLib's pinned OutOfDomSmpl.listDecodingCollisionProbability: (a) by the Hamming triangle inequality, any distinct u, u' in closeCodewordsRel (code phi d) f delta agree on at least n - 2 * e in-domain points, forcing at least n - 2 * e distinct roots of toPolynomial u - toPolynomial u' inside phi(iota) (disjoint from domainComplement phi) and cutting the available out-of-domain root budget to R = min((d - 1) - (n - 2 * e), m); (b) this strictly improves out_of_dom_smpl_1 throughout delta < 1/2 (including the entire Johnson regime for rate > 1/4) and sharpens the pair-count factor from l * (l - 1) / 2 to choose(floor(l), 2); (c) at the exact first list-decoding radius 2 * e + d = n + 1, non-unique delta-balls exist (giving collision probability 1 at s = 0 and a positive out_of_dom_smpl_1 bound), yet every s >= 1 gives exact zero collision probability because all d - 1 roots are exhausted in-domain; (d) explicit vanishing-product polynomials prod_{x in A} (X - phi x) * prod_{b in B} (X - b) paired with midpoint received words f attain (R / m)^s for every 1 <= d <= n with n + 2 <= 2 * e + d, and achieve exact equality in the low-rate regime e + 2 * d <= n + 1 where the delta-ball has cardinality exactly 2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Stir/OutOfDomSmpl.lean",
+      "relationship": "Defines domainComplement, listDecodingCollisionProbability, single_coord_bound, pair_agree_bound, out_of_dom_smpl_1, and out_of_dom_smpl_2. Our theorem strictly strengthens out_of_dom_smpl_1 via in-domain root subtraction, establishes the exact zero-collision boundary at 2 * e + d = n + 1, and proves sharpness and exact attainment."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/390",
+      "relationship": "Arnon, Chiesa, Fenzi, and Yogev, STIR: Reed-Solomon Proximity Testing with Fewer Queries ([ACFY24stir]), Lemma 4.5 states the baseline (l * (l - 1) / 2) * ((d - 1) / (|F| - |iota|))^s out-of-domain collision bound formalized by ArkLib. Our result gives the sharp in-domain root-budget refinement and exact attainment frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-rs-ood-disambiguation-end-to-end-iopp-soundness.json",
+      "relationship": "PR #49 proves an OOD list-disambiguation bound using the standard (k - 1)^s per-pair root count and composes it into end-to-end RS-IOPP soundness. Our contribution operates directly on ArkLib's pinned OutOfDomSmpl.listDecodingCollisionProbability and tightens the per-pair root count from d - 1 to R = min((d - 1) - (n - 2 * e), m) with exact zero-collision boundary and attainment witnesses."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and exact out-of-domain sampling soundness frontier for STIR",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Analyzing ArkLib's OutOfDomSmpl.single_coord_bound and out_of_dom_smpl_1 revealed that the difference polynomial of two distinct codewords in the same delta-ball around f must vanish on at least n - 2 * floor(delta * n) points inside phi(iota), which is disjoint from domainComplement phi; accounting for these forced in-domain roots yields the exact out-of-domain root budget R, the zero-collision boundary at 2 * e + d = n + 1, and explicit extremal witnesses."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-stir-ood-collision-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-stir-ood-collision-exact-frontier.json --lean with the pinned pq-theory configuration to verify theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x471c63860a2071328056035e1a810ef6ea82bd56",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and formalized in Lean 4.36.0 the in-domain root-budget collision bound, strict improvement over ArkLib's out_of_dom_smpl_1 for delta < 1/2, exact zero-collision threshold at 2 * e + d = n + 1, and extremal vanishing-product attainment witnesses for ArkLib's OutOfDomSmpl.listDecodingCollisionProbability."
+  },
+  "limitations": "Part (4) proves exact equality listDecodingCollisionProbability = (R / m)^s for the two-codeword ball regime e + 2 * d <= n + 1 (matching choose(2, 2) = 1); simultaneous attainment of the multi-pair union-bound factor choose(floor(l), 2) for floor(l) >= 3 is not claimed. Following ArkLib's pinned definition of OutOfDomSmpl.listDecodingCollisionProbability, the s out-of-domain points are sampled independently and uniformly with replacement from domainComplement phi rather than without replacement."
+}
