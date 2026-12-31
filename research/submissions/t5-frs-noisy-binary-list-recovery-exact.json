@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sharp noisy two-choice list recovery for folded Reed-Solomon codes via common clean positions",
+  "claim": "Let F be a finite field with decidable equality. Let D embed a finite index set of size n into F. Take w in F of multiplicative order |F|-1 and natural numbers k, s, r, e with k positive. Assume ReedSolomon.Folded.Admissible on the image of D for s and w. With natural number arithmetic, put d = n - floor((k-1)/s). Assume r*d <= n and (r+1)*(k-1) < r*(s-r)*(n-(r+2)*e). For any two tables a and b of blocks in F^s on the index set, let L(a,b) consist of all words x in ReedSolomon.Folded.frsCode D k s w for which at most e positions i satisfy both x(i) != a(i) and x(i) != b(i). For every a and b there is a set I of at most r positions such that each word in L(a,b) matches a or b at each position in I, and restriction to I is injective on L(a,b). For each such code the greatest value of |L(a,b)| over all pairs of tables is 2^r.",
+  "novelty": "A small affine rank does not identify positions where every candidate hits. Fix a candidate o and write v = x-o in the difference span V. After the rank reduction, the anchored quadratic tensor lift (1,v) tensor v lies in a space of dimension at most (1+r)*r. Select candidates whose lifts form a basis of the span of all lifts. At any position i where they and o hit, translate the two choices to 0 and z. For each component j, the vector (v(i)[j]-z[j])*v(i) is linear in the lift. It vanishes on the selected lifts, hence on every lift. A nonzero v(i) must therefore equal z as a whole block. This bounds the union of all candidate misses by (1+r*(r+1))*e independently of list size. Packing and the strict gap put that union below d. Intersecting with clean projection kernels then drops dimension until the remaining space is zero.\n\nFor attainment on every admissible domain in range, pack r disjoint sets of d positions. Restriction off each set has fewer than k scalar outputs, so a nonzero codeword is supported there. All 2^r subset sums hit the zero and total tables without a miss.\n\nFor (n,s,k,r,e) = (384,128,36865,4,2), the two-choice Johnson test fails since 382^2 < 2*384*288. The total-budget entropy estimate at its first feasible rank 5 gives floor((384/191)^(23875/5443)) = 21, versus exactly 16 here. At (770,1024,675841,7,1) even charging e for each of 2^r words costs 128, above d = 110. The lift costs just 57.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/cb925116bcbeef107b75dc1c4ffdc93ce1d91919/research/submissions/t5-frs-total-list-budget-entropy-recovery.json",
+      "relationship": "The total-budget FRS list-recovery result already gives the affine rank reduction with rank parameter r+1, at least n-e hits and total budget at most 2n. We reprove this step using the common hits of r+2 words. Its entropy estimate does not supply common clean positions or matching attainment."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "The proof uses isSubspaceDesign_frsCode_sub_one at dimension r+1. At a common hit the projected differences span at most a line, so the projection kernel contributes at least r dimensions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Folded.lean",
+      "relationship": "The native dimension, alphabet rate and minimum block distance formulas give the support construction, the numerical design budget and separation after removing all misses."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean",
+      "relationship": "The capacity bound frs_lambda_le_capacity treats a ball about one word. Here candidates can choose between two blocks separately at each position."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/c3020777be89f49366f04330a9341d2d95884b51/research/submissions/folded-rs-list-recovery-johnson-exact.json",
+      "relationship": "The pair count uses folding width two and exact hit counts. Here two is the number of offered blocks, not the folding width, and the hit counts can differ."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/c3020777be89f49366f04330a9341d2d95884b51/research/submissions/binary-list-parity.json",
+      "relationship": "Proves a sharp noiseless four-word maximum for unfolded Reed-Solomon two-parent lists on 2d sites for odd degree bound d (both parents are codewords), using a complementary-support construction analogous to our disjoint-support attainment at r = 2 and e = 0 (not a literal specialization, since our gap requires r < s so s >= 3). Our theorem handles arbitrary rank r and noise e for folded Reed-Solomon codes with arbitrary non-codeword block tables, establishing the quadratic lift miss-union bound, common clean separating projection of size at most r, and 2^r disjoint-support attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/c3020777be89f49366f04330a9341d2d95884b51/research/submissions/t5-rs-two-parent-list-six.json",
+      "relationship": "Treats the same noiseless unfolded Reed-Solomon two-parent setting on 2d sites in characteristic different from 2, proving at most six solutions for every positive d and exact attainment of six on four-fibre domains for even d. Our theorem instead treats folded Reed-Solomon codes over arbitrary finite fields with arbitrary rank r, error budget e, and non-codeword block tables."
+    }
+  ],
+  "research_direction": "T5.2: Exact two-choice list sizes beyond the Johnson regime for folded Reed-Solomon codes",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The starting point was the known affine rank reduction for subspace designs. The new step was to linearize the two-choice condition relative to a candidate, so that a basis of lifts controls all missed positions. The matching family comes from the dimension of restrictions to complements of disjoint supports. The Lean proof uses only the pinned libraries. The comparison covers pinned ArkLib and related pq-theory records, not an exhaustive search of the literature. No priority claim is made for the rank argument."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frs-noisy-binary-list-recovery-exact.json",
+    "reproduce": "Run pnp check research/submissions/t5-frs-noisy-binary-list-recovery-exact.json --lean with the pinned pq-theory v7 image. For the two numerical comparisons use prime fields of orders 65537 and 998244353 respectively, with w = 3 and D(i) = w^(s*i) for 0 <= i < n. Check that 3 has order p-1 and n*s <= p-1 in each case. The gap tests are 184320 < 184512 and 5406720 < 5417559. For the first entropy comparison the least R in [2,128] with (768-382*(R+1))*(129-R)+36864*R < 0 is 5. Check 21^5443 * 191^23875 < 384^23875 < 22^5443 * 191^23875 by integer arithmetic."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the common clean projection argument and the disjoint-support construction, formalized the theorem in Lean and checked the numerical comparisons with AI assistance."
+  },
+  "limitations": "Each choice is a whole folded block. The tables can coincide and need not be codewords. The strict gap forces 0 < r < s and n > (r+2)*e. The result allows e = 0 and the attaining tables need no noise. Sharpness concerns the maximum over pairs of tables, not the size for every pair or the necessity of the parameter bounds. The numerical comparisons illustrate the range and are not separate Lean claims. The proof gives no decoding algorithm or correlated agreement bound."
+}
