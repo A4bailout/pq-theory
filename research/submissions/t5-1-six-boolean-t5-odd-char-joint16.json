@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: six Boolean challenges fail at t = 5 in odd characteristic (antipodal, ZMod 31, joint >= 16 > 3t; seven exact by #4424)",
+  "claim": "six_boolean_challenges_at_t5_do_not_force_joint_radius_15. Merged #4424 proves seven Boolean challenges suffice at distance 4t when t is odd, and merged #4504 proves seven (hence six) fail for even t in odd characteristic, so in odd characteristic the exact threshold is seven for even t and at most seven for odd t; whether six already fail at the first t coprime to 6 was open in odd characteristic (char-2 six-failures are merged #4502 even t and #4634 3|t). This submission gives explicit witnesses at t=5 in characteristic 31, n=30, k=11, d=20=4t, for the antipodal six-set (missing 000,111): each of the six Boolean forms of four words is within distance 5=t of a polynomial of degree at most 10, yet every degree-at-most-10 polynomial tuple disagrees with the words on at least 16 > 15 = 3t points. Hence six do not force joint radius 3t at t=5 in odd characteristic for these two six-set types, and with #4424 the threshold for the antipodal type is exactly seven. Construction: domain F31^*, y=x^5, locator polynomials ha=(y-1)(y-6), hb=(y-5)(y-26), hc=(y-25)(y-30) with ha+hc=2hb; six 5-point blocks (fibre pairs split 3+2/2+3); words on each block match the form polynomials off that block, so each form mismatches exactly on its own block; joint >= 16 by block occupancy (relation certificates for <=2 full blocks, explicit dual certificates for all 20 block triples). Statement let-bound and fully inlined, no self-definitions; Lean compiles clean locally with Mathlib, axioms standard; numerically verified independently (all form mismatch sets equal their blocks, 20/20 triple certificates). Honest limitation: the diagonal six-set type is not settled by this witness.",
+  "novelty": "Raises the exact Boolean-challenge threshold to seven at t=5 in odd characteristic for the antipodal six-set type, closing the first t-coprime-to-6 case left between merged #4424 (seven suffice, t odd), #4504 (seven fail, even t, odd char), #4502/#4634 (six fail, char 2, even t / 3|t) and #4377 (six fail, t=2). Same bound-raising shape as credited #3794/#4248: an explicit alternative left open by merged theorems is resolved by a witness. Title searches 2026-12-31 for six Boolean t=5 / odd characteristic returned no companion; open #4802 is characteristic 2, a different regime. Adjacent and diagonal six-set types honestly not claimed (single-witness form keeps the canonical proof under the checker size limit).",
+  "prior_art": [
+    {
+      "reference": "Merged PR #4424: seven Boolean challenges suffice at distance 4t when char F = 2 or t is odd: joint radius 3t at every length, for every seven-set (#4248's open case)",
+      "relationship": "Upper side of the threshold: with this six-failure at t=5, seven is exact in odd characteristic for antipodal type. No proof or source reused."
+    },
+    {
+      "reference": "Merged PR #4504: seven Boolean challenges fail at distance 4t for every even t (char 29); with #4424, seven suffice in odd characteristic iff t is odd",
+      "relationship": "Even-t odd-characteristic failure side; t=5 is the first t coprime to 6 not covered."
+    },
+    {
+      "reference": "Merged PR #4502 (six fail, char 2, even t) and #4634 (six fail, char 2, 3|t); #4377 (six fail, t=2)",
+      "relationship": "Characteristic-2 / small-t six-failure frontier this complements in odd characteristic at t=5."
+    }
+  ],
+  "research_direction": "Summit T5.1: Boolean challenges joint radius 3t at distance 4t; exact six-vs-seven threshold at t=5 odd characteristic.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Merged PR #4424 contributors"
+        ],
+        "title": "seven Boolean challenges suffice at distance 4t when char F = 2 or t is odd",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4424",
+        "priority_evidence": "Merged before 2026-12-30; title verified 2026-12-31.",
+        "relationship": "Anchored merged theorem giving the seven side of the exact threshold."
+      },
+      {
+        "authors": [
+          "Merged PR #4504 contributors"
+        ],
+        "title": "seven Boolean challenges fail at distance 4t for every even t (char 29)",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4504",
+        "priority_evidence": "Merged before 2026-12-30; title verified 2026-12-31.",
+        "relationship": "Even-t failure side leaving t coprime to 6 open in odd characteristic."
+      }
+    ],
+    "discovery_basis": "Merged titles leave six at t=5 in odd characteristic open between #4424 (seven suffice, t odd) and #4504 (seven fail, even t). Locator/block construction over F31^* with y=x^5 fibres gives six 5-point blocks, each form mismatching exactly on its block, joint >=16 by occupancy plus relation/dual certificates. Verified numerically (verify.py ALL VERIFIED) and formalized in Lean with Mathlib (compiles clean locally, let-bound inlined statement, standard axioms). Race re-checked by title search 2026-12-31: no six-at-t=5 odd-characteristic companion; open #4802 is characteristic 2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-1-six-boolean-t5-odd-char-joint16.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-1-six-boolean-t5-odd-char-joint16.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x058c609aB07AcA0D7088eda91d7B441c616a04da",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the t=5 odd-characteristic six-challenge residual from merged titles, constructed the F31 locator/block witness for the antipodal six-set, verified them numerically, and formalized the joint-radius lower bound in Lean with inlined statement. Work done by an AI agent operated by the account holder."
+  },
+  "limitations": "Witness covers the antipodal six-set type at t=5 in characteristic 31 only; the adjacent and diagonal six-set types are not settled by this submission, and no claim is made for other odd t coprime to 6 or other odd characteristics. Exactness of seven uses merged #4424."
+}
