@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Single-seed WHIR disambiguation of product-encoding FRS local subspace spans",
+  "claim": "Over a finite field F and finite index set I, let E be a WHIR product encoding of message length k = 2^c on E.dom : I -> F, w in F have order |F|-1, and ReedSolomon.Folded.Admissible hold on the image of E.dom for width s and w. For linear subspaces V_i <= F^s with B = sum_i dim(V_i), assume B*(s-r) + (r+1)*(k-1) < (r+1)*a*(s-r). Let L be the exact set of messages m in F^k with (E.evalAt m (E.dom i * w^j))_{0 <= j < s} in V_i at >= a indices i, U = span_F(L), d = dim(U). A seed z in F is bad if z avoids all E.dom i * w^j (0 <= j < s) and distinct m, m' in U agree on all weights of (Whir.OutOfDomainSample.ofProductEncoding E).block r at (z*w^j)_{0 <= j < r}. With e = |bad|, theorem result proves d <= r, e + (s+1-d)*max(d*a-B,0) <= d*(k-1), and a*e <= B*(k-1).",
+  "novelty": "Charging dim(V_i) instead of |F|^dim(V_i) bounds d <= r and exterior geometric collisions for all of U from one seed, avoiding pair union bounds.\n\nThe proof lifts E injectively to degree-<k polynomials even for |I| < k by inverting bit matrices. For d > 0 and h = min(d, r+1) basis messages in L, t_i hits on V_i force a block-evaluation kernel of dim >= t_i - dim(V_i), adding that multiplicity at s+1-h folded-Wronskian starts. The budget rules out h = r+1, and at h = d each bad start adds a disjoint root. At n = s = 64, k = 1024, a = 30, r = 11, dim(V_i) = 2 (rate 1/4, agreement < 1/2), 19060 < 19080 gives <= 4092 bad starts (< 2^-52 over 2^64-2^32+1).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/OutOfDomainSample.lean",
+      "relationship": "Defines AgreeOnWeights and block samples. Counts full tuples per pair or list, not single-seed span starts."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "Proves folded-code root multiplicity via adapted bases. Here that method charges message spans plus exterior starts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/cb925116bcbeef107b75dc1c4ffdc93ce1d91919/research/submissions/t5-frs-total-list-budget-entropy-recovery.json",
+      "relationship": "Uses symbol counts (costing |F|^u per u-dimensional space) with no exterior seed bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/cf0c743c95a007f9b55860855672e8d61f8406ae/research/submissions/t5-frs-um-sharp-subspace-design-frontier.json",
+      "relationship": "Sharpens internal subspace-design profiles without retaining degree for exterior seed collisions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2d47eda662747d699c185bcefbe813615af26fb0/research/submissions/t5-whir-list-free-johnson-ood.json",
+      "relationship": "Bounds independent full-field tuples around one word under Johnson, not single-seed subspace-span shifts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/6c0f00e800177f097c7192917d6b32a97ec0be78/research/submissions/t5-whir-ood-residual-row-list-isometry.json",
+      "relationship": "Bounds residual row codes after fixing answers under Johnson, not pre-answer span separation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/b77a5bfee6ce2e4a4c5886ccd8c363ac351b2873/research/submissions/t5-frs-um-extremal-list-hall-criterion.json",
+      "relationship": "Characterizes extremal agreement patterns around one word, without local subspace lists or exterior geometric sampling."
+    }
+  ],
+  "research_direction": "T5.2: Beyond-Johnson FRS subspace list recovery and single-seed WHIR separation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Jointly counts local subspace hits and exterior collisions in one folded Wronskian over ArkLib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-single-seed-frs-subspace-recovery.json",
+    "reproduce": "Replay theorem result with the pq-theory Policy v7 Lean 4.36.0 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the joint root count, formalized the proof, and checked the example with AI assistance."
+  },
+  "limitations": "Spaces V_i are linear and fixed before sampling, and hits require full blocks. The strict budget forces r < s and a > 0. For a > |I|, L is empty, and d = 0 gives no collisions. Only start z must avoid the folded domain, and the bound may cover every eligible start. The numerical example is unformalized, and this gives no decoder or full WHIR soundness."
+}
