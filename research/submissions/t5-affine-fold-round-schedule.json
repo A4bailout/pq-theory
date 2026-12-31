@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact affine fold round schedule - block length, degree bound and threshold frontier, with passing-level inheritance (formal)",
+  "claim": "Over pinned ArkLib@08dd9464 RoundCheck (ReedSolomon.roundBlockLength, roundDegreeBound, roundAgreementThreshold, checkAffineFoldRound, checkAffineFoldLevel): the round schedule is classified exactly - block length 2^(kappa+R) is positive, doubles under either parameter step, is monotone in both, and equals 1 iff kappa+R=0; degree bound 2^kappa-1+k lies in [k,k+2^kappa), rises by exactly 1 per extra round, is monotone in kappa, and equals k iff kappa=0; threshold Aend-(k-j) never exceeds Aend, equals Aend at the final round, satisfies threshold+(k-j)=max Aend (k-j) for j<=k, is monotone in j, antitone in k, and climbs by exactly 1 per round once k-j<=Aend. Composing with pinned level soundness: a passing level at 0<q has exactly k witnesses, every witness persistence threshold lies below its round threshold and hence below Aend, every round threshold is at most the block length, and every round Johnson gap is inherited at the final threshold n*d<(Aend-1)^2.",
+  "novelty": "Upstream-extension composition, foundation disclosed: merged #4440 (level soundness at fixed parameters), credited #4715 (budget/field-size slack of the same checks) and open #4801/#4809 (admissible domain interval / interpolation unknowns) none classify the round schedule itself or compose it with level soundness. The schedule boundaries (unit block length iff kappa+R=0, degree bound equals k iff kappa=0, exact threshold identity with truncated subtraction) and the passing-level inheritance (witness thresholds below Aend, gap at final threshold) are new laws past the foundation, not a clone or enlargement of any of them. Upstream credit split applies to the foundation work.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR 4440 merged (level soundness of the ArkLib relative fold round check)",
+      "relationship": "Foundation composed here: level/round soundness at fixed parameters; no schedule classification."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR 4715 merged credited 475 (affine fold round/level checks slack-monotone in budget and field size)",
+      "relationship": "Own credited sibling family: budget/q slack; this result moves kappa/R/k/j schedule parameters instead."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR 4801 open and PR 4809 open (admissible domain interval; interpolation unknowns repricing)",
+      "relationship": "Own active siblings on IntegerAffineParams/interpolationUnknowns; different invariant (round schedule) and consumer (passing level)."
+    },
+    {
+      "reference": "ArkLib@08dd9464 RoundCheck.lean (pinned)",
+      "relationship": "Foundation definitions roundBlockLength/roundDegreeBound/roundAgreementThreshold/checkAffineFoldRound/checkAffineFoldLevel and pinned theorems checkAffineFoldRound_sound/checkAffineFoldLevel_round."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/MCA: CWYZ26 affine combiner fold round schedule",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audit of overtaking theory accounts 2026-12-29..31 (merged+open+closed): series of exact-frontier compositions over pinned ArkLib/CompPoly/VCVio anchors. Own CWYZ26 affine family credited #4715; schedule parameters kappa/R/k/j were the unclassified invariant. Plain-phrase scout 2026-12-31 merged+open+closed: roundBlockLength/roundDegreeBound only #4440 merged, roundAgreementThreshold only #4440/#4541, affine fold round schedule no schedule classification, slug free at research tip e855acba."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-fold-round-schedule.json",
+    "reproduce": "Run pnp check research/submissions/t5-affine-fold-round-schedule.json --lean; locally Lean 4.36 --trust=0 -DwarningAsError=true against hard stub with verbatim pinned RoundCheck definitions and verbatim signatures of checkAffineFoldRound_sound/checkAffineFoldLevel_round, axioms propext/Classical.choice/Quot.sound plus those two pinned theorems, triviality simp/decide/omega/rfl all fail, pp.all 5713B."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact schedule classification and passing-level inheritance composition, proof, scout and packaging by contributor agent; foundation level soundness #4440 and slack #4715 disclosed for upstream split."
+  },
+  "limitations": "Schedule laws and level inheritance only: no new escape bound, no budget repricing (that is #4715), no admissibility classification in m/D/B, and the gap inheritance needs an existing round and 0<q."
+}
