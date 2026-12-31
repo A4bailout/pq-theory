@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: encoding target-collision reduction to SM-rTCR loses no advantage",
+  "claim": "Over the pinned VCVio target-collision reduction for incomparable encodings (VCVio@27feb655, DKKW25 Lemmas 6 and 8), the reduction from the encoding target-collision game (Definition 15) to SM-DT-RTCR with random sampling is exact: for every bridge between an incomparable encoding and a tweakable hash, every record cap p and retry cap K (including zero), and every source adversary, the source target-collision advantage equals the SM-rTCR advantage of the reduced adversary, with no loss factor and no additive term. Upstream proves only the one-sided bound advantage_le_hash, via a coupled run in which every source win is a hash win at the first witnessing record. This submission proves the reverse inequality on the same coupled run: a hash win at the witness index forces a witnessing record to exist, since with no witnessing record the witness index is the transcript length and the indexed target slot is empty, so the two win observations agree on every coupled outcome and the advantages are equal. The Winternitz and target-sum encodings are the two bridges of the paper, so both inherit the exact tightness. Stated directly over the pinned Bridge, encodingProblem, hashProblem, reduction and advantage declarations with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio IncomparableEncoding.TargetCollisionReduction module defines Bridge, encodingProblem, hashProblem, witnessIndex and reduction, proves valid_implies_hash_collision and the one-sided advantage_le_hash (DKKW25 Lemmas 6 and 8), but states no equality or reverse bound: whether the reduction loses advantage was open in the pinned stack. This submission proves exact equality of the two advantages for all bridges, caps and adversaries. No merged or open pq-theory PR mentions TargetCollisionReduction, advantage_le_hash, valid_implies_hash_collision or witnessIndex (live GitHub search 2026-12-31, zero hits), no research-branch slug mentions target-collision reduction (1286 slugs), and the bricks index has zero hits for those declarations. Distinct from the SM-rTCR resample support frontier (#4060, closed merit-rejected), which classified resampling outcomes rather than the reduction advantage; from the SM-rTCR separation witness (#4472, closed merit-rejected), which compared two hash games at a randomness-ignoring hash; from the Winternitz checksum gate (#4783, merged credited), a membership characterization of one encoding; and from the Merkle extraction, observer and recording families (#4701, #4591, #4518, merit rejected, not retried), which concern Merkle transcript extraction rather than the encoding-to-hash reduction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/IncomparableEncoding/TargetCollisionReduction.lean",
+      "relationship": "Pinned upstream defines the bridge and reduction and proves the one-sided advantage bound. It states no equality; this submission proves the advantages are exactly equal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4060",
+      "relationship": "SM-rTCR resample support exact frontier, closed merit-rejected. Different family: support classification of the resampling loop, not the encoding-to-hash reduction advantage; not retried."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4472",
+      "relationship": "SM-rTCR versus SM-DT-TCR separation at a randomness-ignoring hash, closed merit-rejected. Different family: comparison of two hash games, not tightness of the encoding reduction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4783",
+      "relationship": "Winternitz checksum-gate membership frontier, merged credited. Different family: code membership for one encoding, not the general bridge reduction advantage."
+    }
+  ],
+  "research_direction": "Summit T1 WOTS+C target-collision resistance: exact tightness of the encoding-to-SM-rTCR reduction",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/IncomparableEncoding/TargetCollisionReduction.lean",
+        "title": "VCVio CryptoFoundations IncomparableEncoding TargetCollisionReduction (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines the bridge reduction and proves its one-sided advantage bound; exact equality is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its TargetCollisionReduction module states only advantage_le_hash, no equality."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-31 live: research-branch slugs 1286 with no target-collision-reduction slug; bricks index zero TargetCollisionReduction, advantage_le_hash, valid_implies_hash_collision and witnessIndex hits; GitHub searches for those declarations zero hits in pq-theory; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-target-collision-reduction-advantage-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.IncomparableEncoding.TargetCollisionReduction at VCVio@27feb655) and audit Contribution.t1_target_collision_reduction_advantage_exact_frontier; local assembled lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact tightness of the incomparable-encoding target-collision reduction to SM-DT-RTCR: source advantage equals reduced SM-rTCR advantage for every bridge, record cap, retry cap and adversary, proved by the reverse inequality on the upstream coupled run, where a hash win at the witness index forces a witnessing record because the no-witness index is out of range.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The equality is between the source advantage and the advantage of the specific upstream reduction adversary at the same caps; it does not bound either advantage, does not treat quantum adversaries, and makes no concrete signature unforgeability claim."
+}
