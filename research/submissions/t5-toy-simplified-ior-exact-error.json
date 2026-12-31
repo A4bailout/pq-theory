@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the ABF26 C6.9 toy IOR's least knowledge, soundness and rbr-knowledge errors equal the winning-set density exactly (Def 6.11 lower coupling, formal)",
+  "claim": "Selected theorem ToyLowerCoupling.result (Lean 4.36.0, pinned ArkLib@08dd9464 with VCVio and Mathlib; no dependency; axioms propext, Classical.choice, Quot.sound; no sorry; statement 17,495 canonical bytes). The statement names only pinned declarations. For every finite index type ι, finite field F (any SampleableType F), F-module alphabet A (finite or not), k, linear encoder encode : (Fin k → F) →ₗ[F] (ι → A) (injective or not), radius δ : ℝ≥0, initial state sampler init : ProbComp σ and shared-oracle implementation impl : QueryImpl []ₒ (StateT σ ProbComp), with relIn = Spec.outputRelationFor k encode δ (the relaxed two-row relation), relOut = SimplifiedIOR.outputRelationFor k encode δ (the relaxed one-row relation) and V = SimplifiedIOR.oracleVerifier k (ABF26 Construction 6.9):\n(1) IsLeast {ε | V.knowledgeSoundness init impl relIn relOut ε} (winningSetDensity encode δ);\n(2) IsLeast {ε | V.soundness init impl relIn.language relOut.language ε} (winningSetDensity encode δ);\n(3) IsLeast {ε | V.rbrKnowledgeSoundness init impl relIn relOut (fun _ => ε)} (winningSetDensity encode δ).\nSo the Definition 6.11 supremum is the exact minimal protocol-game error of C6.9 under three ArkLib notions (OracleVerifier.knowledgeSoundness, .soundness, .rbrKnowledgeSoundness of ArkLib/OracleReduction/Security).\nLower coupling (new). For a violating instance x, the statement ((v, μ₁, μ₂), ![f₁, f₂]) is outside the input language. A cheating prover answers the challenge γ with the derived instance and a witness picked by Classical.epsilon. Its game is evaluated exactly through the pinned execution semantics (Reduction.run, Prover.run_of_verifier_first, simulateQ under impl.addLift challengeQueryImpl, StateT.run', OptionT.mk; the init draw drops out because ProbComp loses no mass): the related-output probability is |Ω(x)|/|F| = winningSetRatio x. Every straightline extractor is removed by the pinned Verifier.relationSoundness_of_knowledgeSoundnessWith, language soundness by relationSoundness_of_soundness; the supremum over x gives winningSetDensity ≤ ε. For (3), the pinned rbrSoundness_iff_rbrKnowledgeSoundness reduces to round-by-round soundness; for every state function S, toFun_empty makes S false on the violating statement before the challenge, and toFun_full with an exact evaluation of the verifier run (probability 1 on the derived instance) forces S true after every winning γ, so the bad-transition probability is at least |Ω(x)|/|F|.\nUpper bounds. (1) is the pinned simplifiedOracleVerifier_knowledgeSoundnessWith_choiceTransition. (2) is new: the pinned master bound prEvent_optionT_simulateQ_addLift_getChallenge_bind_some_le applied to an arbitrary prover, whose output statement is the derived instance. (3) is new: an explicit state function (input language before γ, output language of the derived instance after γ) with bad-transition probability |Ω(x)|/|F|.",
+  "novelty": "Closes the gap that the pinned library names in three places. SoundnessBounds.lean, winningSetDensity: \"the matching optimal-adversary/lower-coupling theorem needed to identify it with a minimal game error is not asserted here\". Spec/KnowledgeSoundness.lean, simplifiedOracleVerifier_knowledgeSoundnessWith_choiceTransition: \"It does not assert the separate optimal-adversary/lower-coupling result that would identify this quantity as the minimal achievable game error.\" The pinned audit (docs/kb/audits/open-problems-list-decoding-and-correlated-agreement.md) marks Definition 6.11 'partial': \"A matching optimal-adversary/lower-coupling theorem identifying it with a minimal protocol-game error is not proved, so the paper's word “exactly” is not claimed machine-checked.\" Credited #4438 (another wallet) computed winningSetDensity combinatorially and names this direction as open in its limitations: \"The ABF26 Def 6.11 'exactly' also needs a lower coupling showing a protocol adversary achieves this acceptance probability, and that is not proved here.\" This record proves that lower coupling against every straightline extractor and every round-by-round extractor and state function, for every init/impl, encoder and radius, and adds the two upper bounds the pin lacks for C6.9 at winningSetDensity: language soundness, and round-by-round knowledge soundness (the pin has C6.9 rbr only for interleaved RS, at certifiedGammaError ≥ the density). Consumers: composed with #4438's identity the minimal C6.9 error is max(1/|F|, sup_v ε_ca(enc '' ker⟨·,v⟩)); with the pinned listDecoding_le_winningSetDensity and epsCa_le_winningSetDensity, the prose 'protocol-level reading' of Lemma 6.12 in SoundnessBounds.lean (the soundness error of the simplified IOR is at least |Λ|/(|F| + 2|Λ|)) and its Lemma 6.13 analogue become theorems by composition (left out of the root for the statement size). The pin has no other exact (IsLeast) protocol-error theorem; the extractor-removal bridges are pinned.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/SoundnessBounds.lean",
+      "relationship": "Defines ViolatingInstance, winningSetRatio and winningSetDensity (Definition 6.11) and states that the lower coupling is not asserted. Used unchanged; winningSetRatio_le_winningSetDensity is used for the upper bounds."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/Spec/KnowledgeSoundness.lean",
+      "relationship": "simplifiedOracleVerifier_knowledgeSoundnessWith_choiceTransition: the C6.9 knowledge-soundness upper bound at winningSetDensity, used as the upper half of (1). Its docstring names the missing lower coupling."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/Spec/SimplifiedIOR.lean",
+      "relationship": "Construction 6.9 (oracleVerifier, pSpec, derivedOutput, outputRelationFor, oracleVerifier_toVerifier_run_eq_pure, relaxedRelationFor_iff_exists_outputRelationFor), used unchanged."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/OracleReduction/Security/UnboundedExtraction.lean",
+      "relationship": "relationSoundness, relationSoundness_of_knowledgeSoundnessWith and relationSoundness_of_soundness remove the extractor; with rbrSoundness_iff_rbrKnowledgeSoundness (Security/Implications.lean) and the master bound prEvent_optionT_simulateQ_addLift_getChallenge_bind_some_le (Security/RbrGame.lean) these pinned lemmas are used, not re-proved."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/docs/kb/audits/open-problems-list-decoding-and-correlated-agreement.md",
+      "relationship": "Row Definition 6.11 ('partial'): the optimal-adversary/lower-coupling identification is not proved. This record proves it for C6.9."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4438 (credited)",
+      "relationship": "Credited, another wallet: winningSetDensity enc δ = max(1/|F|, sup_v ε_ca(enc '' ker⟨·,v⟩)) and an F₃ code where it exceeds ε_mca. Combinatorial only; its limitations name the protocol lower coupling as open. Nothing from its source is used; this record is the protocol-level direction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2519 (credited)",
+      "relationship": "Credited, another wallet: the constrained-code MCA bound of the toy reduction can exceed the split bound; credited #3254 (same wallet) shows it is dominated when budgets match. Both concern ε_mca of the appended-coordinate code, not a game statement."
+    },
+    {
+      "reference": "ABF26: Open Problems in List Decoding and Correlated Agreement, Section 6 (Construction 6.9, Lemma 6.10, Definition 6.11, Lemmas 6.12-6.13)",
+      "relationship": "Definition 6.11 says the winning-set density is exactly the soundness of the simplified IOR; this record machine-checks that identification against the pinned formalization. The paper itself was not re-read for this record."
+    }
+  ],
+  "research_direction": "Summit T5: ABF26 §6 toy problem, exact protocol-level soundness of the simplified IOR (Definition 6.11)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/Spec/KnowledgeSoundness.lean",
+        "title": "ArkLib toy problem: exact-extractor knowledge soundness and the Definition 6.11 upper coupling",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Gives the C6.9 upper coupling at winningSetDensity and names the missing optimal-adversary lower coupling, which this record proves.",
+        "priority_evidence": "Pinned at ArkLib 08dd9464; the docstring and the audit row state the gap."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4438",
+        "title": "Summit T5: exact ABF26 toy-problem winning-set density (credited)",
+        "authors": [
+          "another wallet (0xE4077390fc54DE126a64F57aEFDcCDC36646893d)"
+        ],
+        "relationship": "Its limitations name the protocol-level lower coupling as open; this record supplies it. No code reused.",
+        "priority_evidence": "Merged record research/submissions/t5-toy-winning-set-density-exact.json (credited #4438)."
+      }
+    ],
+    "discovery_basis": "Read the pinned toy-problem files, the security-notion files and the audit row; built the cheating prover and the state-function argument; searched pq-theory open heads (to #4888), merged records and the decided index for ToyProblem, winningSet, Definition 6.11, lower coupling, optimal adversary, Construction 6.9 and SimplifiedIOR and found no overlap besides #4438."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-toy-simplified-ior-exact-error.json",
+    "reproduce": "Run pnp check research/submissions/t5-toy-simplified-ior-exact-error.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, ArkLib@08dd9464). Selected theorem: ToyLowerCoupling.result. No dependency. The official verifier (pnp 569772d0, policy 35337bf5) passed: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 17,495 bytes (hash 70726827). Artifact sha256 bc0e01fa48d21d2d."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: Construction 6.9, the winning-set density, the knowledge-soundness upper bound, the extractor-removal bridges, the round-by-round equivalence and the master challenge bound (ArkLib); the combinatorial value of the density (#4438, not used). Ours: the cheating prover and the exact evaluation of its game, the state-function argument, the soundness and round-by-round upper bounds at the density, and their Lean development. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Only Construction 6.9 (the one-round simplified IOR) is identified exactly. For the three-round Construction 6.2 the pinned bound winningSetUpperBound = (1−δ)^t + D·(1−(1−δ)^t) is, as its docstring says, not claimed optimal, and no lower bound for C6.2 is proved here. winningSetDensity stays the pinned supremum: its coding-theoretic value is credited #4438 and is neither re-proved nor imported (no dependency). The optimal adversary is the natural one (it answers each winning challenge with a witness of the folded instance); the work is the exact evaluation of the pinned game semantics and the state-function argument. Everything is information-theoretic: the cheating prover uses classical choice, extractors are unbounded, and no efficiency statement is made, as in the pinned notions. The verifier's upstream-source excerpt for rbrKnowledgeSoundness shows the same-named Interactive.OracleVerifier.rbrKnowledgeSoundness; the statement uses the root OracleVerifier.rbrKnowledgeSoundness of ArkLib/OracleReduction/Security/RoundByRound.lean."
+}
