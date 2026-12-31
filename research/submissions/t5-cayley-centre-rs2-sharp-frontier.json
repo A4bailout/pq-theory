@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Cayley centre (x-1)/(x+1) vs RS(F,2) sharp frontier, maximisers iff b=a and 1-8a nonzero square (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity/list frontier, dimension two). Over any field F with (2:F) != 0, consider the Cayley centre f(x)=(x-1)/(x+1) on the whole field, pole included with f(-1)=0, against affine lines a*x+b (RS(F,2)). Agreement at x is encoded without division as ((a*x+b)*(x+1)=x-1) or (x=-1 and b=a), which is exactly a*x+b=f(x) including at the pole. The root proves two things. (1) Any duplicate-free list of agreement points has length at most 3, and length exactly 3 forces b=a, a != 0, and 1-8*a a nonzero square: the only possible third point beyond the two roots of a*x^2+(2*a-1)*x+(a+1)=0 is the pole x=-1, which forces b=a, and then the discriminant is 1-8*a. (2) Conversely every such maximiser condition is attained by a duplicate-free length-3 agreement list, namely the pole together with the two roots (-(2*a-1)+-d)/(2*a) where d^2=1-8*a, d != 0. Hence agreement 3 is the exact sharp list frontier above agreement 2, maximisers are classified by the single discriminant condition, and no line agrees at 4 or more points.",
+  "novelty": "Checked 2026-12-30 (GitHub API, owner MuncleUscles/pq-theory): research tree has 1215 artifacts and 1215 submissions; slug t5-cayley-centre-rs2-sharp-frontier is 404 on research; open PR titles (246) contain no cayley/tangent centre; issue search for cayley and tangent centre returns no centre item. Centre families already present include monomial, cubic/quartic/sextic, inverse, Legendre, trace/norm, Frobenius, Dickson/Chebyshev, sine/cosine/golden, two-pole, quadratic-pole, hyperbola, subset-indicator and few-valued centres, but no Cayley/Mobius centre (x-1)/(x+1) with the pole retained in the domain. The discriminant-thirteen rational centre open PR #4685 has centre (x-1)/(x^2+x-3), a different denominator and agreement equation. Prior PR #4707 with the same core classification reached a terminal triviality verdict (2/4 root parts closed by fixed tactics) because two degenerate example parts were included in the root; this revision removes those parts, leaving only the two substantive parts, as the tracker instructed (fix and open a new PR).",
+  "prior_art": [
+    {
+      "reference": "pq-theory inverse centre x^-1 vs RS(q,2) exact spectrum (merged artifact inverse-centre-rs2-spectrum)",
+      "relationship": "Different centre and maximiser frontier: inverse centre agreement-3 lines are b=0 with a a nonzero square, count (q-1)/2. Cayley centre (x-1)/(x+1) has zero at x=1 and pole at x=-1 retained in the domain; agreement-3 lines are exactly b=a, a!=0, 1-8a a nonzero square, and the zero line agrees exactly at {1,-1} while constant line 1 agrees nowhere. The pole point toggles with b=a, not b=0."
+    },
+    {
+      "reference": "pq-theory two-pole centre x^-1+(x-1)^-1 vs RS(q-2,2) and quadratic-pole centre 1/(x^2+a*x+b) list classification (merged artifacts)",
+      "relationship": "Those centres are studied on punctured domains or as reciprocal quadratics. Here the domain is the whole field including the pole x=-1 with f(-1)=0, encoded cross-multiplied; the extra pole agreement point is exactly what creates the agreement-3 maximisers classified by 1-8a being a nonzero square."
+    },
+    {
+      "reference": "pq-theory discriminant-thirteen centre (x-1)/(x^2+x-3) vs RS(n,2) (open PR #4685)",
+      "relationship": "Same numerator shape but quadratic denominator x^2+x-3 and a different agreement equation/spectrum. This root is the linear-denominator Cayley centre, whose agreement equation is the quadratic a*x^2+(a+b-1)*x+(b+1)=0 away from the pole, giving the closed maximiser classification b=a and disc=1-8a."
+    }
+  ],
+  "research_direction": "Summit T5 Cayley centre vs RS(F,2): exact agreement-3 frontier and discriminant maximiser classification.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact frontier verified by exact Python enumeration before formalising: for primes p in {5,7,11,13,17,19,23} the Cayley centre f(x)=(x-1)/(x+1), f(-1)=0, against all p^2 affine lines has agreement spectrum {0:(p^2-2p+3)/2, 1:(5p-9)/2, 2:(p^2-4p+9)/2, 3:(p-3)/2}, and every agreement-3 line satisfies b=a with 1-8a a nonzero square. Proof mechanism: away from the pole agreement is the quadratic a*x^2+(a+b-1)*x+(b+1)=0, which has at most two roots by pairwise subtraction; a third agreement point must be the pole, forcing b=a, and then a*(x1-x2) squares to the discriminant 1-8a. The root formalises the classification and attainment, not the counting spectrum."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cayley-centre-rs2-sharp-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [Mathlib.Data.Finset.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.ZMod.Basic, Mathlib.Algebra.Field.ZMod, Mathlib.Tactic.Ring] (same Mathlib submodule set as the pq-theory Elligator2/Falcon bundles, policy v7): root Contribution.result is baseline-only (abstract field F, List, arithmetic; no self-defined constants, no match/if-let in the root; helper facts are have-bound inside the proof). Full assembled source (declared imports + source + #print axioms) compiled locally with lake env lean --trust=0 in the Mathlib 4.36 environment, exit 0, no warnings; axioms exactly propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide/decide. Root has exactly two substantive parts (bound+classification, attainment); degenerate zero/constant-line examples are not root parts. Canonical pp.all measured locally at 16154 bytes total output, below the 32768 limit; assembled compile exit 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x064155D1fAAb3c353B975bAFB5CC8a6012F2ce23",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Discovered and formalised the sharp Cayley-centre agreement frontier against RS(F,2): agreement lists have length at most 3, length 3 forces b=a, a!=0 and 1-8a a nonzero square, and every such condition is attained by the pole plus the two quadratic roots."
+  },
+  "limitations": "Classification and attainment frontier over an abstract field of characteristic not 2, with agreement encoded cross-multiplied so the pole x=-1 is included with f(-1)=0. The root does not formalise the full counting spectrum over finite fields (enumerated in discovery_basis: agreement-3 lines (p-3)/2 for prime p), nor characteristic 2, where the Cayley centre degenerates since -1=1 and 2=0."
+}
