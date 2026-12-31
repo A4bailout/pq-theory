@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: dense punctured-domain lower bound for arbitrary-round ArkLib folding MCA",
+  "research_direction": "Summit T5: Reed-Solomon correlated agreement and affine-combiner multi-round folding frontier (CWYZ26)",
+  "claim": "For every finite field of size q, every embedded domain of size n=d+R+3, and every positive round count R, the pinned ArkLib ReedSolomon.foldingMcaError at agreement A=d+2 is at least (n/q)((q-1)/q)^(2R). The binder r in OffDiagonal.result is R-1. The constructive proof alternates degree-(d+1) and degree-(d+2) powers as input rows. For each choice of nondegenerate theta and beta coordinates, arbitrary later alpha coordinates, and omitted domain point z, there is a unique first alpha value giving a degree-at-most-(d+R) polynomial agreeing on all n-1 retained points. Distinct omitted points give distinct challenges: two candidate polynomials agreeing on the intersection would be equal by degree, contradicting the nonzero omitted-point evaluation of the monic puncture polynomial. Any putative backward witnesses would have to match the even row at d+2 points, impossible for degree <=d. The injection into exceptional challenges has n*(q-1)^(2R)*q^(R-1) elements, yielding the asserted lower bound.",
+  "novelty": "The exact all-round diagonal n=d+R+2, A=d+2 is the subject of pending PR #4753 (two- and three-round instances #4687/#4688); its argument requires the full domain. Our contribution changes the number of points to n=d+R+3 so witnesses may omit one position, and counts that position injectively rather than recycling a full-domain argument. #4401 gives the one-round table; this proof is uniform in arbitrary R, not a finite one-round specialization. #4452 studies a stronger agreement regime; the conditions there exclude this punctured diagonal for R>=1. The bound is especially substantive at n=q: for fixed R, it tends to one as q grows, whereas the previous full-domain diagonal has value 1-((q-1)/q)^(2R), tending to zero. No exact global worst-case equality is claimed.",
+  "limitations": "Lower bound only, not an exact general worst-case probability or a new enrolled milestone. Numerical validation of the explicit alternating family involved 459,812 exact modular comparisons in prime fields, including full challenge enumeration for small one- and two-round cases and deterministic samples for higher rounds. The Lean theorem proves the injective subset lower bound, not the experimentally counted full-family formula. No deployed protocol parameters or implementation safety are asserted.",
+  "dependencies": [],
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4753",
+      "relationship": "Pending general-round full-domain diagonal n=d+R+2; different parameter regime and proof method, no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4401",
+      "relationship": "Exact one-round values on n=d+3 and d+4; the present result is uniform over arbitrary round counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4452",
+      "relationship": "Shared folding upper/lower exactness at a stronger agreement threshold, which does not cover our punctured domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2141",
+      "relationship": "Enrolled CWYZ26 folding MCA bound; our result provides a different parameter-regime lower bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean",
+      "relationship": "Pinned native definition and structural lemmas; target theorem directly mentions foldingMcaError."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folding-mca-punctured-domain.json",
+    "reproduce": "Run pnp check research/submissions/t5-folding-mca-punctured-domain.json --lean with pinned policy v7, Lean 4.36.0 and ArkLib@08dd9464."
+  },
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted independent construction, exact modular validation, and Lean formalization of the punctured-domain counting injection."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Extend the explicit challenge counting approach beyond the full-agreement diagonal using a monic puncture polynomial and first-alpha injection.",
+    "sources": [
+      {
+        "title": "ArkLib, Folding many received words with shared equal-degree challenges",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean",
+        "relationship": "Pinned native definitions of foldWords and foldingMcaError used directly in the selected theorem.",
+        "priority_evidence": "Defines foldWords, IsFoldingExceptional and foldingMcaError, but not the punctured-diagonal injection lower bound."
+      },
+      {
+        "title": "PQ Theory prior diagonal and one-round results",
+        "authors": [
+          "ETHPQ contributors"
+        ],
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4753",
+        "relationship": "Closest general-round full-domain diagonal",
+        "priority_evidence": "Explicitly leaves other cells untreated."
+      },
+      {
+        "title": "Exact one-round folding MCA values",
+        "authors": [
+          "ETHPQ contributors"
+        ],
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4401",
+        "relationship": "Closest overlapping one-round cell",
+        "priority_evidence": "Only r=1; does not claim higher rounds."
+      }
+    ]
+  }
+}
