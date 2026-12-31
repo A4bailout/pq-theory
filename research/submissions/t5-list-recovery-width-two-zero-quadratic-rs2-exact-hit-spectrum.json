@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: width-2 list recovery {0,x^2} vs RS(q,2) exact hit spectrum and agreement-4 cliff, all characteristics (formal)",
+  "claim": "For every finite field F with q=|F|>=5, Contribution.result gives the exact hit spectrum of width-2 list recovery for RS(q,2) on the full domain F with input lists S_x={0,x^2}: writing h(l)=#{x : l(x)=0 or l(x)=x^2} for affine lines l and c_i=#{l : h(l)=i}, every line has h(l)<=3 or h(l)=q, c_q=1, c_i=0 for 4<=i<q, the agreement-4 list has size exactly 1 and the agreement-3 list has size c_3+1. In odd characteristic 2*c_0+1=q, 2*c_1+2*q=q*q+1, 2*c_2+5=5*q and 2*c_3+4*q=q*q+3. In characteristic 2, c_0=0, 2*c_1+2=q*q+q, c_2+1=q and 2*c_3+3*q=q*q+2. Thus the only line hitting the lists at 4 or more positions is the zero parent itself, while c_3=(q-1)(q-3)/2 in odd characteristic jumps to (q-1)(q-2)/2 in characteristic 2, where the zero-hit level c_0 collapses entirely.",
+  "novelty": "Summit T5 list recovery: an exact spectrum at every hit level for a concrete width-2 input, rather than a generic Johnson or packing bound. The quantitative obstacle is the interaction of the two parents: a hit-3 line must meet the quadratic parent in a secant pair {u,v} of nonzero points with u+v!=0 and meet the zero parent at a third, distinct point, so 2*c_3 counts ordered secant pairs, (q-1)(q-3) in odd characteristic versus (q-1)(q-2) in characteristic 2 where -u=u removes one exclusion. The first two hit moments, where one- and two-position incidences are free or unique because |S_x| is 1 at x=0 and 2 elsewhere, then determine c_0,c_1,c_2 exactly and force the characteristic-2 collapse c_0=0.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #4776 (closed, own, proof-invalid 0, root statement referenced an own definition), three-parent list recovery {0,x,x^2} vs RS(q,2) exact hit spectrum and agreement-5 cliff",
+      "relationship": "Closest own record: width-3 lists with two codeword parents 0 and x plus the quadratic parent, hit levels up to 4 plus the two parents at level q. Here the lists are width 2, {0,x^2}, with a single codeword parent; hit levels cap at 3 plus the zero parent alone at level q, the cliff sits at agreement 4 rather than 5, and the top secant count has the characteristic-2 jump (q-1)(q-2)/2 with c_0=0."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1143 (merged), square-root fibre list recovery for RS codes, agreement <=2k-2 and exact line spectrum",
+      "relationship": "Merged list-recovery line spectrum, but the input lists are square-root fibres {y : y^2=x}, not parent values {0,x^2}, and the spectrum is governed by the discriminant 1-4ab in odd characteristic only. Here both parents are explicit functions, all characteristics with q>=5 are covered, and the governing count is ordered secant pairs of the quadratic parent."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1144 (merged), Reed-Solomon list-recovery exact frontier: binomial moments to order k, packing bound with equality classification",
+      "relationship": "General factorial-moment and packing frontier for arbitrary candidate lists. Here one concrete width-2 input for RS(q,2) is enumerated at every level, including the exact c_3 secant count and characteristic-2 collapse, which the general moment frontier does not determine."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #109 (open), exact list-recovery dichotomy for Reed-Solomon codeword options, extremal mixer classification and stability",
+      "relationship": "List recovery where every option is a codeword, with collapse-or-mixer dichotomy. Here only one parent, 0, is a codeword of RS(q,2); the quadratic parent x^2 is not, so the dichotomy does not apply and the full spectrum is computed directly."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2852 (closed, unmerged), two-parent list recovery at the Johnson boundary: two or four solutions for odd d on 2d sites",
+      "relationship": "Two-parent list recovery at the Johnson boundary on restricted domains of size 2d, counting solutions at boundary agreement. Here the domain is the full field, agreement ranges over all hit levels 0..3 plus q, and every level count is exact in both parities of characteristic."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3741 (open), two-parent list recovery at n=2d in characteristic 2: maximum exactly 2^(r+2)",
+      "relationship": "Characteristic-2 two-parent maximum list size at boundary agreement on 2d sites. Here characteristic 2 is one branch of a full-field exact spectrum for RS(q,2) with lists {0,x^2}; no boundary maximum over domains is claimed."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4904 (merged, own, credited 475), interleaved cubic-quintic (x^3,x^5) vs RS(q,2)^2 exact joint agreement spectrum",
+      "relationship": "Own interleaved record: pairs of lines against two received rows. Here a single line is counted against width-2 input lists {0,x^2}; the counted objects, top-level secant classification and characteristic-2 behaviour (c_0 collapse, c_3 jump) are different."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4842 (closed, own, checker-limit 0, canonical statement over 32KB, merit not judged), quartic-jet multiplicity RS(q,3) exact joint value/derivative profile",
+      "relationship": "Own multiplicity record: quadratics against a quartic 2-jet. This record is list recovery rather than multiplicity: lines against the two-valued lists {0,x^2}, no derivative row, and the root statement is kept small (478B raw) to stay under the checker limit that stopped the jet record."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: exact list-recovery spectra and list sizes at every agreement level.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction; here RS(q,2) on the full field is tested against width-2 input lists {0,x^2}.",
+        "priority_evidence": "Reed and Solomon (1960) define codes by evaluating polynomials of bounded degree at distinct field points; list recovery replaces each received symbol by a candidate list."
+      }
+    ],
+    "discovery_basis": "Secant analysis: a line hitting {0,x^2} at 3 positions must meet the quadratic parent in two distinct nonzero points u,v with u+v!=0 and the zero parent at a third distinct point, so ordered secant pairs count 2*c_3=(q-1)(q-3) in odd characteristic and (q-1)(q-2) in characteristic 2. The first two hit moments use |S_x|=1 at x=0 and 2 elsewhere, with one-position incidences free and two-position incidences unique, determining c_0,c_1,c_2; small fields GF(5), GF(7), GF(11), GF(13), GF(4), GF(8), GF(9), GF(16) were brute-force checked."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-list-recovery-width-two-zero-quadratic-rs2-exact-hit-spectrum.json",
+    "reproduce": "Extract artifact source, prepend import Init and the artifact imports (Mathlib only), wrap in a fresh namespace, run lake env lean --trust=0 in the pinned Mathlib tree; exit code 0, no warnings, and #print axioms Contribution.result lists exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the width-2 list-recovery hit-spectrum proof: degree budget h<=3 or h=q, secant-pair classification and ordered count of hit-3 lines with the characteristic-2 jump, and the one- and two-position incidence moments determining c_0..c_3 in all characteristics."
+  },
+  "limitations": "Full domain F and dimension 2 only, with q>=5 so the level-q parent does not merge with level 3; the input lists are the specific parents {0,x^2}, one of which is a codeword. No claim is made for width above 2, higher dimension, punctured domains, or list sizes at agreement above 3 beyond the exact cliff (agreement-4 list size 1). The exact c_3 is quadratic in q, as expected below the Johnson radius; the content is the exact spectrum and characteristic dichotomy, not a new Johnson-type bound."
+}
