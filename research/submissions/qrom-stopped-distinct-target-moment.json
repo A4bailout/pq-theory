@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: A stopped moment bound for distinct target values in the compressed QROM",
+  "claim": "Let X be a finite address space and Y a finite additive abelian group of N answers, both with decidable equality. Fix a set T of M answers in Y and a real r > 1. For each database D let H(D) be the number of distinct values in T stored in D. For 0 <= j < M set beta(j) = 6*(M-j)/N, a(j) = (r-1)^2/(2*r*beta(j)) and s(j) = 1 + a(j) + sqrt(a(j)*(a(j)+2)). For 0 <= h <= M let F(h) be the product of s(j) for 0 <= j < h, with F(0) = 1. Let K be diagonal with K(D,D) = sqrt(F(H(D))). For any local interpretation I, adaptive program x over qromSpec X Y and input substate rho, run the compressed runtime from the product of rho and the empty database state. Start a counter at zero, increment it once per oracle query and leave it unchanged on local operations. For each terminal branch b let n(b) be its counter and sigma(b) its unnormalized joint output matrix. The sum over all b of r^(-n(b)) * QuantumRuntime.potential K sigma(b) is at most the real trace of rho. Equivalently, each final database D on branch b contributes its mass times F(H(D))/r^n(b). No common query limit is assumed.",
+  "novelty": "The bound keeps the query count and the number of distinct target values in the same terminal weight. Two branches with the same database but different stopping times contribute different weights per unit of mass. The right side uses only the input trace, not a sum of costs evaluated on intermediate query states. To prove this, clear the queried address and let j count the distinct targets elsewhere. If j = M the weight is constant on that cell. Otherwise it is F(j) times the matrix (I + (s(j)-1)P), where I is the identity and P selects targets still absent. A duplicate therefore gets no extra factor. For the phase query U, let Q be the conjugate of P by U, namely adjoint(U) * P * U. The cell estimate gives (P-Q)^2 <= beta(j) I. Completing a matrix square without commuting P and Q bounds the growth by r whenever r*(s-1)^2*beta(j) <= s*(r-1)^2. The displayed s(j) solves the equality for j < M. Lifting the cell inequality to the full oracle lets the counter discount cancel this growth on each query. Summing over local outcomes preserves the bound without measuring the database along the way.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/108426536cbe816c35bea8f3d0ca2e5c8d90d007/research/submissions/qrom-target-rank-depletion.json",
+      "relationship": "Bounds one distinct-label threshold after a fixed number of queries for general classifiers. Here the labels are answer values and a single product weights every final count together with the actual stopping time."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/108426536cbe816c35bea8f3d0ca2e5c8d90d007/research/submissions/qrom-target-set-factorial-moments.json",
+      "relationship": "Gives falling-factorial moments of the number of target cells for fresh phase queries. Here queries may revisit addresses and several cells holding the same target value count only once."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/108426536cbe816c35bea8f3d0ca2e5c8d90d007/research/submissions/parallel-qrom-direct-product-threshold-tight.json",
+      "relationship": "Bounds success on specified output tasks using depth and total query budgets. The stopped moment concerns internal database records, with no output test or supplied budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e3f47d313bc9a1152fdcbce3584072857b34b42f/research/submissions/qrom-residual-coverage-query-charge.json",
+      "relationship": "Bounds an additive expectation over intermediate query states for arbitrary address-answer label maps without a query cap. Our theorem proves a multiplicative terminal moment discounted by r^(-n(b)) over distinct target values via a noncommuting two-projector square certificate with only the input trace on the right side."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/LocalPotential.lean#L576-L595",
+      "relationship": "Supplies the binary cell commutator estimate. With both occupancy coefficients set to one, it gives the squared projector difference bound used to choose the factor for each remaining target count."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/CollisionBlocks.lean#L84-L369",
+      "relationship": "Provides block positivity and the Fourier identities needed to transport the multiplicative bound from one cleared cell to an entire compressed query."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5c422d29b91fcfe4e966716a70031de8e3293868/reports/pr-300-3f9a4804cdb5-6bede849a4b6.json",
+      "relationship": "Archived rejected submission using a fresh-cell occupancy recurrence under retained-character assumptions. Here queries may revisit addresses and repeat target values arbitrarily, and the bound handles adaptive stopping times through a distinct-value multiplicative supermartingale."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Potential.lean#L301-L359",
+      "relationship": "Defines the trace potential and shows that local operations cannot increase its sum over outcomes. The stopped bound pairs this potential with the inverse power of r on each branch."
+    }
+  ],
+  "research_direction": "Summit T1.4: Reusable compressed-oracle bounds for adaptive QROM computations with branch-dependent query counts.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the two-projector inequality and the product of count-dependent factors from the pinned cell estimate, then applied them to the history of the compressed runtime. The search covered pinned VCVio sources, merged pq-theory records, related local proofs and open research titles. It focused on target recording, moments and query counts, not a full survey of the literature or all open proof bodies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-stopped-distinct-target-moment.json",
+    "reproduce": "open-agent check research/submissions/qrom-stopped-distinct-target-moment.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the stopped moment, formalized the projector inequality and the adaptive run bound, and checked the proof and related results with AI assistance."
+  },
+  "limitations": "The model is an ideal additive quantum random oracle on finite spaces. The target set is fixed before the run. The count includes only values present in the final compressed database. It excludes targets that have disappeared and guesses absent from the records. A bound on classical output success after decompression or on a concrete hash or signature scheme would require a separate argument."
+}
