@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: in characteristic 2, six Boolean challenges never force joint radius 3t at d = 4t for every odd t >= 3 (#4634's open t = 5, 7, 11, 13, ...)",
+  "claim": "Settles the open item of the credited #4634 (SebDotJay), quoted verbatim: \"Together with #4502 (even t), odd t coprime to 3 (t = 5, 7, 11, 13, ...) remain open in characteristic 2.\" Here every odd t >= 3 is covered, by one construction with no pull-back (t <= 13 use explicit points of the same pencil). With our credited #4502 (even t), six Boolean challenges fail at d = 4t in characteristic 2 for every t >= 2. Root SixChar2Odd.six_boolean_challenges_char2_never_force_joint_radius_3t_odd_t (Mathlib only, no dependencies, statement uses only Mathlib constants).\nSetting (#3258, #3799, #4395, #4502): RS code of polynomials of degree < k on a finite set D; words w, x, y, z; Boolean challenges w + v1 x + v2 y + v3 z, v in {0,1}^3. A challenge is t-close if some codeword differs on at most t points of D; the words are jointly J-close if one codeword 4-tuple differs (in some word) on at most J points.\nTheorem: for every algebraically closed field F of characteristic 2 and every odd t >= 3 there is D in F with |D| = 6t such that, for k = 2t + 1 (distance exactly 4t, 4t + k = n + 1) and every set S of at most six Boolean challenges, there are words with every challenge in S t-close while every codeword 4-tuple disagrees on at least 3t + 1 points. All 28 six-sets (all three bad-pair types) are covered; the root has #4502's form with odd t >= 3 for even t >= 2.\nConstruction. phi = X^(2t) - X^t. A Fermat point a^t + b^t = 1 gives the fibre phi = -(ab)^t, which is a mu_t together with b mu_t. It is split into the mixed halves {a} u b(mu_t \\ 1) and {b} u a(mu_t \\ 1). Three such points give n = 6t. The words are #4395's (one indicator constant per half plus the fibre indicator), so each of the six good challenges has error set exactly one half.\nProof (outline; details in the novelty). A characteristic-free form of #4395's farness lemma reduces farness to affine independence of the six half polynomials. For the Fermat halves this becomes a collinearity condition on their two top coefficients. Fermat triples meeting it exist for every odd t >= 15, by rotating two points through t-th roots of unity, and for t <= 13 by explicit GF(32) data checked with decide. The char-2 shear v1 -> v1 + v2 extends the cube relabellings to AGL(3,2), so one bad-pair type covers all 28 six-sets.\nConsequence (prose, not formalized): with #4502, six Boolean challenges fail at n = 6t, d = 4t for every t >= 2 over every algebraically closed field of characteristic 2; with #4395's sufficiency below 6t the least failing length is exactly 6t; with our #4424 (seven suffice when char F = 2) seven is the exact challenge count at d = 4t in characteristic 2 for every t >= 2. For t = 1 six cannot fail (joint radius <= n - k = 3t).\nSearch, 30 Dec 2026, over all PRs (titles and bodies) for characteristic 2 six, odd t, 4634, 4502, Fermat, six Boolean challenges, joint radius 3t, and SebDotJay's PRs: the only char-2 six-challenge records are #4502 and #4634; no open PR treats odd t.",
+  "novelty": "New: failure for every odd t at once, including the primes t = 5, 7, 11, 13, ... that #4634's pull-back cannot reach. #4502 and #4634 pull a fixed base (t = 2 over GF(16), t = 3 over GF(32)) back through X^m + X^(m-1), which only multiplies t. Here there is no pull-back; the small cases are points of the same pencil.\n(1) The characteristic-free farness criterion. #4395's lemma kl is proved with a coefficient identity that needs a primitive 2t-th root of unity and 2 != 0. Here it is restated for any pencil of six halves with monic half polynomials V_i, V_(l,0) V_(l,1) = phi - c_l. Farness then holds whenever no V_y is an affine combination of a V_x and a V_z from another fibre. The proof goes by a root count: delta = kappa V_y V_z, and on E_x V_z V_z' = c_x - c_z.\n(2) The Fermat-curve pencil with mixed halves {a} u b(mu_t \\ 1). It is new on the ledger. It exists in characteristic 2 for odd t, where #4395's half fibres zeta^j beta do not. Its half polynomials have explicit top coefficients, so affine independence becomes a finite collinearity condition.\n(3) The existence argument for every odd t >= 15. Two Fermat points are rotated by mu_t, which leaves the t-th powers fixed, and the bad rotations are counted: at most 14. Six explicit GF(32) triples cover t <= 13.\n(4) The shear relabelling v -> (v1 + v2, v2, v3) with words (w, x, x + y, z). It completes #4377's swaps and flip to the affine group AGL(3,2), so one bad-pair type suffices in characteristic 2.\nConsumer: T5.1 Boolean batching soundness at d = 4t over binary fields (#3258, #3799, #4395, #4424), as used by binary-field proof systems. With #4502 and #4424 the challenge count in characteristic 2 at d = 4t is settled for every t: six fail, seven suffice.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4634 (credited, SebDotJay): T5.1: in characteristic 2, six Boolean challenges never force joint radius 3t at d = 4t, for every t divisible by 3",
+      "relationship": "Its open item \"Together with #4502 (even t), odd t coprime to 3 (t = 5, 7, 11, 13, ...) remain open in characteristic 2.\" is settled here for every odd t (the multiples of 3 are covered again by the same uniform argument; the new content is t coprime to 3). Its computable GF(32) field (F32: field axioms by decide via a discrete-log table, CC0) is copied with credit and used only to check the six small-t triples. Its pull-back and 3-block rigidity argument are not used. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4502 (credited, filipmm, our own): T5.1: in characteristic 2, six Boolean challenges never force joint radius 3t at d = 4t, for every even t",
+      "relationship": "The even-t half. Its limitation 'Odd t in characteristic 2 is open: the pull-back multiplies t, the base is t = 2' is answered here. The root has the same form, and the Good predicate, relabellings and cover style are reused. Its pull-back lemma is not used. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4395 (credited, Mojtabaa09): RS Boolean batching at distance 4t, six or seven good challenges",
+      "relationship": "The word shape (Wd, Cw: indicator constants on halves plus the fibre indicator, codewords (phi - c_l)/(c_0 - c_l)) and the structure of the farness proof (tfar, pick) are adapted from its Lean source, with credit. Its kl is restated for an abstract pencil, and its zeta-specific coefficient identity is replaced by the affine-independence hypothesis. Its open characteristic-2 item ('in characteristic 2 the threshold between n < 6t and failure is unknown'; 'other fields are not covered') is now settled for every t >= 2 together with #4502. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4377 (credited, filipmm, our own): no six Boolean challenges force joint radius 3t at distance 4t (t = 2, ZMod 17)",
+      "relationship": "The relabellings sw12, sw23 and fl1 come from it (via #4502). The shear added here is new. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4424 (credited, filipmm, our own): seven Boolean challenges suffice at distance 4t when char F = 2 or t is odd",
+      "relationship": "The sufficiency side used in the prose consequence (seven is the exact count in characteristic 2 for every t >= 2). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 (credited, Mojtabaa09) and https://github.com/MuncleUscles/pq-theory/pull/3799 (credited, brilliantnodes): RS Boolean batching at distance 4t",
+      "relationship": "The setting and the encoding of closeness and joint closeness."
+    }
+  ],
+  "research_direction": "T5.1 batching at d = 4t, binary fields; #4634: \"Together with #4502 (even t), odd t coprime to 3 (t = 5, 7, 11, 13, ...) remain open in characteristic 2.\"",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout read #4634's open item and found the Fermat mixed-halves pencil, with a characteristic-free reading of #4395's farness lemma, and checked affine independence numerically. The builder wrote the paper proof, checked the actual words (exhaustive at t = 3, Berlekamp-Welch certificates at t = 5 to 15), found the GF(32) triples and formalized the family."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/six-challenges-char2-odd-t.json",
+    "reproduce": "Run pnp check research/submissions/six-challenges-char2-odd-t.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only, no dependencies). Selected theorem SixChar2Odd.six_boolean_challenges_char2_never_force_joint_radius_3t_odd_t; canonical statement 14632 B. Axioms: propext, Classical.choice, Quot.sound. The finite GF(32) checks use decide +kernel."
+  },
+  "limitations": "Odd t >= 3 only; the combination with #4502 into 'every t >= 2', and the least-failing-length threshold with #4395's sufficiency below 6t, are prose only (no dependency declared). t = 1 cannot fail (joint radius <= n - k = 3t). The root is stated for algebraically closed fields of characteristic 2. The configuration lives in a finite subfield that contains mu_t and the Fermat points (prose). Failure over every field of characteristic 2 is not claimed; over GF(2^r) without such a subfield it is not known. Only the least failing length n = 6t is treated; n > 6t is not. The formal bound is joint radius > 3t, not an exact value. m = 3 batched words only. Deterministic counts over fixed challenge sets; no sampled-protocol soundness error is formalized. The numerical checks in the run (exhaustive at t = 3, a Berlekamp-Welch rank certificate at t = 5, 7, 9, 13, 15 over GF(2^12)) are not part of the theorem.",
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Formalized the abstract six-half pencil with the characteristic-free farness lemma (kl, tfar), #4395's words on it, the Fermat pencil with mixed halves (roots of unity, half polynomials and their top coefficients), the rotation existence argument for every odd t >= 15, the GF(32) triples for t <= 13, the shear relabelling and cover of all 28 six-sets, and the root theorem. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  }
+}
