@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Winternitz checksum code detects every single-coordinate error - checksum part determines payload digit sum exactly",
+  "claim": "Over the pinned VCVio Winternitz incomparable encoding (VCVio@27feb655, Construction 5 of DKKW25 for WOTS+C), for every payload length n0 and positive digit width w, three exact facts about Winternitz.word and Winternitz.checksumWordCode: (1) two payloads have identical checksum parts if and only if their payload digit sums are equal; (2) two checksum words that agree at every coordinate except possibly one are equal, so distinct checksum words differ in at least two coordinates; (3) the same single-coordinate rigidity holds for arbitrary members of checksumWordCode, i.e. no single-coordinate change of a codeword is another codeword. Upstream proves incomparability and domination rigidity (word_eq_of_le) and the merged gate characterization #4783 identifies membership, but neither determines the checksum-part/digit-sum correspondence nor the minimum-distance-two error-detection property. Stated directly over pinned Winternitz.word, Winternitz.checksumWidth, Winternitz.checksumWordCode and Codeword.digitSum with no candidate definitions.",
+  "novelty": "Extension of merged #4783 (exact checksum-gate membership iff), disclosed for upstream split: this submission proves the checksum-part equality iff payload digit-sum equality classification and single-coordinate rigidity (minimum distance at least two) of the checksum code, which #4783 does not state. Live scout 2026-12-31: checksumWordCode hits only #4783 merged; 'Winternitz checksum distance', 'checksum single coordinate', 'Winternitz error detection', 'checksumWordCode distance', 'single-coordinate rigidity' all zero hits in pq-theory merged+open+closed. Distinct from upstream word_eq_of_le (coordinatewise domination, not agreement off one coordinate) and incomparableCode_checksumWordCode (strict coordinates both directions, not distance).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4783",
+      "relationship": "Merged foundation: exact checksum-gate membership iff for checksumWordCode. This submission extends it with the checksum-part/digit-sum iff and single-coordinate rigidity; the digitSum_le_maximum helper shape is adapted from its proof."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/IncomparableEncoding/Winternitz.lean",
+      "relationship": "Pinned upstream defines maximum, checksumWidth, complement, checksum, word, checksumWordCode and proves ofDigits_checksum, word_eq_of_le, incomparability and zero encoding error. It states no checksum-part/digit-sum correspondence and no minimum-distance property."
+    }
+  ],
+  "research_direction": "Summit T1 WOTS+C Winternitz encoding: error-detection and checksum-part classification of the incomparable checksum code",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4783",
+        "title": "Summit T1: Winternitz checksum gate accepts exactly the checksum words (merged)",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Merged foundation whose gate characterization this extends; disclosed for the upstream 80/20 split.",
+        "priority_evidence": "PR #4783 merged 2026-12-30 on pq-theory research before this submission."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/IncomparableEncoding/Winternitz.lean",
+        "title": "VCVio CryptoFoundations IncomparableEncoding Winternitz (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library defining the checksum code; the classification and rigidity laws are new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission."
+      }
+    ],
+    "discovery_basis": "Scout 2026-12-31 merged+open+closed plain phrases: checksumWordCode only #4783; distance/single-coordinate/error-detection phrases zero hits. Statement uses only upstream pinned declarations, zero candidate definitions, no match in statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-winternitz-checksum-single-coordinate-rigidity.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.IncomparableEncoding.Winternitz at VCVio@27feb655) and audit Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Checksum-part/digit-sum exact iff and single-coordinate rigidity (minimum distance two) for the pinned Winternitz checksum code, extending merged #4783."
+  },
+  "limitations": "The rigidity is exact agreement off one coordinate (minimum distance at least two); it does not bound forgery probability, does not treat the message hash or chain inversion, and makes no concrete signature unforgeability claim. Positive digit width w is assumed."
+}
