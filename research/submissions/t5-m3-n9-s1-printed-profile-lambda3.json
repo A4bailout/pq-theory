@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: printed-profile Lambda >= 3 realized at m=3, n=9, s=1 over every field of characteristic 0 or >= 7",
+  "research_direction": "Summit T5: m=3 printed-profile subspace design with Lambda >= 3 over infinite and large fields",
+  "claim": "Over pinned ArkLib CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate, with the printed profile tau r = s*R/(s-r+1) on 1<=r<=s (1 outside) and R = alphabetRate C: for every field F with ringChar F = 0 or 7 <= ringChar F, there exists a linear code C <= (Fin 9 -> Fin 1 -> F) (parameters m=3, n=9, s=1) with alphabetRate C = (9 - 6)/9 = 1/3, which is a printed subspace design at s = 1 and satisfies Code.Lambda(C, (1 - R)/2) >= 3. The explicit witness is the 3x9 integer generator matrix with rows [1,2,2,0,1,0,2,0,1], [2,1,-1,1,2,2,-1,2,-2], [0,-1,0,-1,2,2,-1,-2,0]: every 4-column subset has a 3x3 minor dividing 720 = 2^4 * 3^2 * 5, giving rank 3 and minimum distance >= 6 (which implies the s=1 printed subspace design property), while at centre y = (0,-1,0,-1,0,0,0,-2,0) the three codewords for messages (0,0,0), (0,0,1) and (0,-1/2,1/2) each lie at Hamming distance <= 3 = n*(1-R)/2.",
+  "novelty": "Merged #4590 (finite-field sphere-packing obstruction for m>=2) and merged #4758 (exact binary m=2, s=1 threshold and universal-field m=2, n=6 realization) both explicitly state in their limitations that whether printed subspace designs with Lambda >= 3 exist for m >= 3 over infinite or large finite fields remains open. Merged #4358 proved only necessity (m(s+3) <= 2n and 3m <= n); #4516 proved universal-field sufficiency at m=1; #4109 and #4585 realized only Lambda >= 2. This submission settles the m=3 existence question affirmatively at the sharp #4358 length boundary n = 3m = 9 (with s = 1) over every field of characteristic 0 or >= 7 via an explicit 3x9 integer generator matrix.",
+  "limitations": "This realization covers m = 3, n = 9, s = 1 over fields of characteristic 0 or >= 7. It does not determine existence for characteristic in {2, 3, 5} (where this specific matrix drops minimum distance below 6), for s >= 2, for n > 9, or for m >= 4. The Lean theorem proves Lambda >= 3 rather than exact list size equality Lambda = 3.",
+  "dependencies": [],
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #4758 (merged 2026-12-30)",
+      "relationship": "Proved the exact binary m=2, s=1 threshold and the universal-field m=2, n=6 realization, and stated in its limitations that m >= 3 over infinite or large finite fields remains open. This record resolves m=3, n=9, s=1 over every field of characteristic 0 or >= 7."
+    },
+    {
+      "reference": "pq-theory PR #4590 (merged 2026-12-30)",
+      "relationship": "Proved the finite-field sphere-packing obstruction for m>=2 and left existence of printed designs with Lambda >= 3 for m >= 3 over infinite or large finite fields open. This record supplies an explicit m=3 realization."
+    },
+    {
+      "reference": "pq-theory PR #4358 (merged 2026-12-28)",
+      "relationship": "Proved necessity: Lambda >= 3 at rate (n-2m)/n forces m(s+3) <= 2n and 3m <= n. This record realizes m=3, s=1 at the sharp length bound n = 3m = 9 (where m(s+3) = 12 <= 18 = 2n)."
+    },
+    {
+      "reference": "pq-theory PR #4516 (merged 2026-12-29)",
+      "relationship": "Proved universal-field sufficiency at m=1. It did not construct realizations for m >= 3."
+    },
+    {
+      "reference": "pq-theory PR #4109 (merged 2026-12-27)",
+      "relationship": "Realized printed-profile sufficiency at m=1, s=1 with Lambda >= 2. This record realizes Lambda >= 3 at m=3, n=9, s=1."
+    },
+    {
+      "reference": "pq-theory PR #4585 (merged 2026-12-29)",
+      "relationship": "Realized the printed profile with Lambda >= 2 over large fields without claiming Lambda >= 3. This record realizes Lambda >= 3 at m=3 over all fields of characteristic 0 or >= 7."
+    },
+    {
+      "reference": "ArkLib ArkLib/Data/CodingTheory/SubspaceDesign.lean (pinned 08dd9464)",
+      "relationship": "Pinned declarations CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate, used directly in Contribution.result with zero custom definitions."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-m3-n9-s1-printed-profile-lambda3.json",
+    "reproduce": "Run pnp check --lean on research/submissions/t5-m3-n9-s1-printed-profile-lambda3.json with the pinned pq-theory Policy v7 Docker image. Local Lean 4.36.0 compilation against ArkLib@08dd9464 exits 0 with standard axioms propext, Classical.choice, Quot.sound."
+  },
+  "attribution": {
+    "wallet": "0x318845423d544183fC850B8b5186A5595DD0671F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted research and Lean 4 formalization of the m=3, n=9, s=1 printed-profile subspace design with Lambda >= 3 over every field of characteristic 0 or >= 7 over pinned ArkLib@08dd9464."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Merged #4590 and #4758 explicitly left open whether printed subspace designs with Lambda >= 3 exist for m >= 3 over infinite or large finite fields. Searching 3x9 integer generator matrices yielded an explicit matrix whose 4-column subsets each contain a 3x3 minor dividing 720 = 2^4 * 3^2 * 5 (giving minimum distance >= 6 and the s=1 printed design property over every field of char 0 or >= 7) and three distinct codewords at distance 3 from (0,-1,0,-1,0,0,0,-2,0).",
+    "sources": [
+      {
+        "title": "ArkLib.Data.CodingTheory.SubspaceDesign (pinned ArkLib@08dd9464)",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+        "relationship": "Pinned consumer definitions of CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate.",
+        "priority_evidence": "ArkLib at 08dd9464 defines the subspace-design predicate without this m=3, n=9, s=1 printed-profile realization."
+      }
+    ]
+  }
+}
