@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: two disjoint Baer subplanes give τ = β_2 ≤ 2(q+√q+1) for every square q, so #3929's two-error transfer threshold is below 3q for q ≥ 9",
+  "claim": "Selected theorem BaerDB.result (Lean 4.36.0, pinned ArkLib@08dd9464 and Mathlib; imports = those of #3929; declared dependency credited #3929, pr-3929-789073c23891-c2a1d8b79781; axioms propext, Classical.choice, Quot.sound; no sorry). The statement uses only pinned declarations (caError, AffineSpaceGenerator, AffineLineGenerator, dotProduct, LinearIndependent, IsLeast); no bundle definition occurs in it. Ladder: Summit T5, step T5.3 (small-field thresholds).\nSetting (that of #3929). F a finite field, q = |F|. τ is the double blocking number of PG(2,q): the least size of a finite S ⊆ F³ such that every plane φ^⊥ (φ ≠ 0) contains two linearly independent vectors of S. #3929 proves 2q + 2 ≤ τ ≤ 3q and that at two errors all scalar codes of length n pass line-to-flat CA transfer iff n < τ. By #4702 (ours) τ = β_2, the least cutting blocking set of PG(2,q).\nFor every F and every r with q = r² there is τ with:\n(1) τ is #3929's number: the IsLeast property above, and for every finite ι, n = |ι|, and radii with ⌊δ_fld·n⌋ = ⌊δ_int·n⌋ = 2: [caError(AffineSpaceGenerator F s, C) = caError(AffineLineGenerator F, C) for every scalar linear code C ≤ ι → F and every s ≥ 1] iff n < τ (restated from #3929).\n(2) τ ≤ 2(q + r + 1) = 2q + 2√q + 2.\n(3) If r ≥ 3, then τ < 3q.\n(4) If n ≥ 2(q + r + 1), some scalar code C on ι has caError(line) = 0 and caError(AffineSpaceGenerator F s) = 1 for every s ≥ 2, at these radii.\nSo for q = 9, 16, 25, 49, ... the threshold is at most 26, 42, 62, 114, below 3q = 27, 48, 75, 147.\nProof. E = {x : x^r = x} is a subfield (r is a power of the characteristic since r² = p^n) of order exactly r: at most r roots of X^r − X, and at least r because x ↦ x^(r+1) maps F into E with fibres of size ≤ r + 1. For ω ∉ E, (a, b) ↦ a + ωb is a bijection E² → F (injective, equal sizes). A monic cubic over E without roots exists: (t, u, v) ↦ the coefficients of (X − t)(X² + uX + v) is a self-map of E³ that is not injective ((0, −1, 0) and (1, 0, 0) give X²(X − 1)), hence not surjective, and a cubic with a root is in its image. Let C be its companion matrix; C has no eigenvector in E³. Take one representative ρ ∈ E³ of each of the r² + r + 1 points of PG(2,E) and the two sets V = {ρ}, W = {ρ + ωCρ}. Blocking: write ψ = ψ₁ + ωψ₂ with ψᵢ ∈ E³; two linear equations over E in three unknowns have a nonzero solution, so some ρ has ρ·ψ = 0; for W apply this to ψ = φ + ωCᵀφ. Independence: if ρ' + ωCρ' = λy with y ∈ E³ and λ = l₁ + ωl₂, comparing E-parts gives ρ' = l₁y, Cρ' = l₂y, so Cρ' = (l₂/l₁)ρ', impossible. Hence V ∪ W is double blocking with at most 2(r² + r + 1) vectors, and #3929's IsLeast gives (2); (3) is arithmetic, (4) is #3929's failing code at length ≥ τ.\nSearch, 31 Dec 2026 (pq-theory PRs, all states, titles and bodies: Baer, subplane, β_2, e = 2, 3q, q+√q+1, square q, blocking set, double blocking, Ball–Blokhuis, √q; every PR opened since #4840): no sub-3q bound for e = 2 is posted.",
+  "novelty": "New as a formal result: the first proof, on the pinned definitions, that the two-error transfer threshold τ = β_2 is below 3q, for every square q ≥ 9. Gaps quoted from records: #3929 (credited, another wallet, proves 2q + 2 ≤ τ ≤ 3q): \"For q ≥ 7 the value of τ rests on the literature values given in the prior art: cited, not formalized\". #4702 (ours, credited): \"better constructions (higgledy-piggledy line sets, the β_2 values of #3929) are cited, not formalized\". Open #4840 (another wallet, β_e ≤ (2e−1)q + 1): \"At e = 2 the bound 3q + 1 is one above #4702's 3q, so the gain starts at e = 3\". Here e = 2 gets the bound 2q + 2√q + 2 for every square q, and (4) shows that the pattern τ = 3q of q ≤ 5 stops at q = 9: scalar codes of length 26 over GF(9) already fail the transfer.\nNot new: the mathematics of the construction. Two disjoint Baer subplanes form a double blocking set of PG(2,q), a classical fact (Ball–Blokhuis 1996 and later papers; papers not re-read). Our formal route avoids the usual Singer-cycle or GF(q³) argument, which needs field extensions not available under #3929's imports: an order-r subfield by counting, a rootless cubic from a non-injective map on E³, and the companion-matrix twist ρ ↦ ρ + ωCρ, whose disjointness from PG(2,E) is the absence of eigenvectors.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3929 (credited, 780): at two errors all scalar codes of length n pass line-to-flat CA transfer iff n < τ, the double blocking number of PG(2,q); 2q+2 ≤ τ ≤ 3q, = 3q for q ≤ 5",
+      "relationship": "Declared dependency (another wallet). Its root theorem gives τ, its IsLeast property, the transfer threshold and the failing code; this record lowers its upper bound 3q to 2q + 2√q + 2 for square q and carries the consequence to the codes. Its imports are used unchanged. Its own dependency #2688 enters only through it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4702 (ours, credited, 1200): e row-span words decide joint proximity iff n < β_e(q), the least cutting blocking set of PG(e,q)",
+      "relationship": "Same wallet. At e = 2 its β_2 equals τ (stated there), so (2) also bounds the Helly threshold β_2; not cited in the Lean proof. Its limitation names the β_2 values as cited, not formalized."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4840 (open, another wallet): moment-curve chords form a cutting set, so β_e ≤ (2e−1)q+1 for q ≥ 2e",
+      "relationship": "Linear upper bounds for e ≥ 3; at e = 2 it gives 3q + 1 and says so. This record treats only e = 2 and square q. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4824 and https://github.com/MuncleUscles/pq-theory/pull/4799 (open, other wallets): β_e ≥ e(q+1)",
+      "relationship": "Lower bounds on β_e (at e = 2 weaker than #3929's 2q + 2). This record gives an upper bound. Not used."
+    },
+    {
+      "reference": "S. Ball, A. Blokhuis, On the size of a double blocking set in PG(2,q), Finite Fields Appl. 2 (1996) 125-137",
+      "relationship": "Lower bound 2q + 2√q + 2 for double blocking sets when q ≥ 9 is a square, attained by two disjoint Baer subplanes, as cited in #3929 (papers not re-read). The construction is formalized here by another route; the lower bound is not."
+    },
+    {
+      "reference": "A. A. Bruen, Baer subplanes and blocking sets, Bull. Amer. Math. Soc. 76 (1970) 342-344",
+      "relationship": "A nontrivial blocking set of PG(2,q) has at least q + √q + 1 points, with equality for Baer subplanes. Each of the two sets V and W here is a Baer subplane, a blocking set of this size. Not re-read; not formalized."
+    }
+  ],
+  "research_direction": "Summit T5, step T5.3: two-error line-to-flat transfer threshold τ = β_2 below 3q for square q (gap of #3929, #4702, #4840)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3929",
+        "title": "T5.3: at two errors all scalar codes of length n pass line-to-flat CA transfer iff n < τ, the double blocking number of PG(2,q); 2q+2 ≤ τ ≤ 3q, = 3q for q ≤ 5",
+        "authors": [
+          "author of PR #3929 (another wallet)"
+        ],
+        "relationship": "Gave τ, its meaning as the transfer threshold, the failing code and the bound 3q that this record lowers for square q.",
+        "priority_evidence": "Credited and merged; checked 2026-12-31."
+      }
+    ],
+    "discovery_basis": "Our scout (30 Dec 2026) read the e = 2 gap in #3929 and open #4840 and checked two disjoint Baer subplanes in the Singer model of PG(2,q) by brute force (minimum line intersection 2 at q = 9 and 16; sizes 26 and 42). The builder replaced the Singer-cycle argument by the companion-matrix twist, which needs no field extension, and proved it in Lean against #3929's root theorem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/beta2-baer-subplane.json",
+    "reproduce": "Run pnp check research/submissions/beta2-baer-subplane.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, ArkLib@08dd9464; imports equal to #3929's). Dependency pr-3929-789073c23891-c2a1d8b79781 (manifest from research, closure with pr-2688-870cb90cfb38-4fe219239948); proof_body_uses lists pr-3929-789073c23891-c2a1d8b79781. Selected theorem BaerDB.result. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3929-789073c23891-c2a1d8b79781",
+      "use": "BaerDB.result first applies DoubleBlocking.two_error_scalar_transfer_threshold of #3929 to F and takes τ with its IsLeast property and its transfer equivalence (restated as (1)). The IsLeast lower bound applied to the Baer set of baer_db gives (2); its failing-code part (τ ≤ n gives line error 0 and space error 1) gives (4) from length 2(q + r + 1) on.",
+      "importance": "It supplies τ, the meaning of τ as the two-error transfer threshold and the failing code. The construction (exists_subfield, decomp, exists_cubic, comp_no_eig, exists_rep_orth, w_not_prop, db, baer_db) does not use it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: τ, its characterization as the two-error transfer threshold and the failing code (#3929, used as a dependency); the fact that two disjoint Baer subplanes form a double blocking set, and the value 2q + 2√q + 2 for square q (classical; Ball–Blokhuis). Ours: the statement on #3929's pinned setting, the elementary formal route (order-r subfield by counting, rootless cubic from a non-injective map, companion-matrix twist) and its Lean proof (exists_subfield, decomp, exists_cubic, comp_no_eig, exists_orth2, reps, exists_rep_orth, w_not_prop, db, baer_db, result). Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "An upper bound only. τ is not determined for square q: the matching lower bound τ ≥ 2q + 2√q + 2 for square q ≥ 9 (Ball–Blokhuis 1996, a polynomial method) is not formalized, so 2q + 2 ≤ τ ≤ 2q + 2√q + 2 is what is proved. Non-square q are not treated: #3929's τ ≤ 3q stays the formal bound there (the literature has smaller values for some q, cited in #3929, not formalized). At q = 4 the bound 14 exceeds 3q = 12, so nothing improves; the strict improvement starts at q = 9. Two errors only: β_e for e ≥ 3 (#4702, open #4840) is not touched. The identification τ = β_2 is from #4702's record (prose, not a Lean conjunct here). (1) restates #3929's characterization and threshold, which are #3929's results; (4) is #3929's failing code applied at length ≥ 2q + 2√q + 2 and, like (3) of #3929, is worst case over the codes of one length. The construction is classical: this is a formalization of a known double blocking set, with a new elementary formal route. Not an enrolled milestone."
+}
