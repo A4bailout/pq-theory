@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 UM epsPg exact min(f+1,q-1)/q below third capacity radius",
+  "claim": "Exact proximity-gap error of the univariate multiplicity code on the T5 ladder (Reed-Solomon proximity gaps and correlated agreement, Wave 2 ArkLib univariate-multiplicity MCA), anchored to pinned ProximityGap.epsPg, ProximityGap.epsCa, CoreDefinitions.mcaError and ReedSolomon.Multiplicity.umCode (ArkLib@08dd9464). For domain D of n points, message degree bound k, multiplicity s and effective multiplicity t (0<t<=s, t at most the characteristic when positive, so t=min(s,char) is allowed), let f=floor(delta*n) and q=|F|. In the regime 3f<=n and k<=t*(n-3f): (1) epsPg<=min(f+1,q-1)/q; with also k<=t*(n-1): (2) min(f+1,q-1)/q<=epsPg, (3) epsPg=min(f+1,q-1)/q exactly, (4) if f+1<=q-1 then epsPg=(f+1)/q<1, (5) if q-1<=f+1 then epsPg=(q-1)/q (field-size plateau), (6) the same value lower-bounds epsCa(delta,delta) and affine-line mcaError, (7) epsPg increases by exactly one quantum 1/q when f increments by one below the plateau. The radius reaches f about (n-k/t)/3, i.e. a third of the capacity radius n-k/t, with the multiplicity gain t in place of the Reed-Solomon k.",
+  "novelty": "Pinned ArkLib defines umCode and epsPg/epsCa but never evaluates epsPg for UM codes; credited neighbours evaluate epsPg for plain Reed-Solomon (min(q-1,e+1)/q at n>=3e+k), the UM characteristic cap and generalized Hamming spectrum, and a local UM two-radius epsCa phase reserve. None states the UM proximity-gap exact value. The new obstacles are: triple-intersection block agreement forcing equality of jet codewords via t-fold root multiplicity per block (characteristic-capped), incidence counting that each non-joint coordinate is bad for all but at most one challenge, and an indicator-jet line attaining min(f+1,q-1) bad challenges with a surjection onto the bad set when the field is small. This gives the exact value up to f about (n-k/t)/3, beyond the Reed-Solomon third-distance regime when t>1.",
+  "prior_art": [
+    {
+      "reference": "ArkLib upstream ProximityGap.epsPg/epsCa, epsPg_le_epsCa, epsCa_le_mcaError_affineLine, ReedSolomon.Multiplicity.umCode/umEvalOnPoints (ArkLib@08dd9464)",
+      "relationship": "Anchors and proof infrastructure. Upstream never evaluates epsPg for umCode or states an exact proximity-gap value for multiplicity codes."
+    },
+    {
+      "reference": "pq-theory Reed-Solomon epsPg exact frontier min(q-1,e+1)/q at n>=3e+d (closed #3587) and RS epsPg top slice (closed #4176)",
+      "relationship": "Plain Reed-Solomon (multiplicity one). This bundle is the UM code where block agreement carries t-fold root multiplicity, so the regime is k<=t*(n-3f) with characteristic cap; deleting the RS formula leaves the jet-multiplicity counting and indicator-jet attainment."
+    },
+    {
+      "reference": "pq-theory univariate multiplicity characteristic cap (closed #3569/#3568) and generalized Hamming spectrum (closed #4052)",
+      "relationship": "Effective multiplicity and distance spectrum of UM codes. This bundle uses the cap only as the hypothesis t<=char and proves a proximity-gap error value, not a dimension/distance spectrum."
+    },
+    {
+      "reference": "pq-theory t5-rs-two-radius-ca-phase-frontier (credited #4827) and local UM two-radius epsCa phase reserve (laneN, unclaimed)",
+      "relationship": "Two-radius epsCa phase diagrams (zero iff, one plateau). This bundle is the single-radius proximity-gap functional epsPg exact value below third capacity, a different functional and regime; no two-radius phase statement is claimed."
+    },
+    {
+      "reference": "pq-theory t5-4-rs-proximity-gap-sharpness-counterexamples and rs-smooth-domain-lists-proximity-gap-failure (credited)",
+      "relationship": "Proximity-gap failure/sharpness beyond Johnson for RS lists. This bundle is an exact epsPg value in the low-radius regime for UM codes, not a failure construction."
+    }
+  ],
+  "research_direction": "T5 UM proximity gap: exact epsPg below third capacity radius",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Wave-2 Policy v7 pin ArkLib@08dd9464 predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "relationship": "Pinned declarations ProximityGap.epsPg/epsCa and ReedSolomon.Multiplicity.umCode are the anchors; the exact UM epsPg value is new.",
+        "title": "ArkLib ProximityGap Errors and ReedSolomon Multiplicity at 08dd9464"
+      }
+    ],
+    "discovery_basis": "Dedup 2027-01-01: credited slug lists (405 fresh+354) grep epsPg/umCode 0, multiplicity only GS/Hermite-census/delta-centre (different), proximity-gap only t5-4 sharpness + smooth-domain failure (disclosed). Bricks.json pq-theory 71 titles (2026-12-11, stale disclosed): epsPg/umCode 0, multiplicity 1 (pr-87 OOD, different), proximity 3 (different). GitHub pq-theory PR search: epsPg 14 incl closed #3587 RS epsPg exact min(q-1,e+1)/q and #4176 RS top slice (disclosed, multiplicity-one), umCode+epsPg 0, univariate-multiplicity epsPg/epsCa exact 34 incl #3569 char cap/#4052 spectrum (disclosed), frsCode+epsPg 0. Ladder T5 UM MCA/proximity; claim has epsPg/umCode terms. pnp-tools-569772d check syntax-pass: est 625B, evidence 26330/65536, source 22593B, bundle 23205B, reachableDefinitions []. Canonical 26486B by Lean meta replicating export.py semantics() render of result type (all statement consts upstream/trusted, ownConsts 0; level params rendered by name so verifier index form no larger), statementNodes 3352, distinct subterms with sharing 3726 across all 33 Contribution decls (incl _proof aux), totalDeclNodesNoSharing 59465. 7 conjuncts/9 verifier parts, triviality probe (omega/simp_all/aesop/decide/rfl/trivial/grind/tauto) closes 0/3 representative parts (upper/lower/plateau), manual 0, automation expected 0/9. Assembled lean --trust=0 verified, axioms propext/Classical.choice/Quot.sound, source zero imports, statement no match/if-let/self-def (UC abbrev only in helpers, result states umCode directly). Build only, not claimed, no PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-um-epspg-exact-third-capacity-frontier.json",
+    "reproduce": "Assemble imports ArkLib.Data.CodingTheory.ProximityGap.Errors and ArkLib.Data.CodingTheory.ReedSolomon.Multiplicity with the artifact source and check with Lean 4.36.0 --trust=0; axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact epsPg value min(f+1,q-1)/q for pinned ArkLib univariate multiplicity codes below a third of the capacity radius, with effective-multiplicity characteristic cap, field-size plateau, epsCa/mcaError consequences and exact 1/q step. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Exact value only in the regime 3f<=n, k<=t*(n-3f) and k<=t*(n-1) for attainment; above a third of the capacity radius only the upper bound in part (1) is claimed in-regime and no value is asserted outside. Effective multiplicity t must satisfy t<=s and t<=char when char>0. Affine-line generator only for the mcaError consequence."
+}
