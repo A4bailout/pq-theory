@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS distance under the FRI pull-back x -> x^2 doubles exactly while 3 delta + 3k <= 2n + 4, past unique decoding; cyclotomic words fail just beyond",
+  "claim": "Selected theorem PullBack.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations. Setting: F any field with 2 != 0, E a finite subset of F with 0 not in E and -x in E for every x in E (an antipodal domain, as in FRI), D the set of squares of E (so |E| = 2n with n = |D|), k a natural number, u : F -> F a word on D. The pull-back of u is the word x -> u(x^2) on E. Write dD(u, p) for the number of points of D where u differs from a polynomial p, and dE(u, q) for the number of points of E where the pull-back of u differs from q; in the statement dD and dE are bound variables with these defining equations. Polynomials p have degree < k (the code RS[D, k]) and polynomials q, P have degree < 2k - 1 (the code RS[E, 2k - 1], spanned by the pull-backs of RS[D, k]). (1) Pull-backs double. For every u and p there is P with dE(u, P) = 2 dD(u, p). So the distance of the pull-back is at most twice the distance delta of u. (2) Other codewords are far. For every u, p and q: either some p' has 2 dD(u, p') <= dE(u, q), or |E| + 4 <= dE(u, q) + dD(u, p) + 3k. In the proof the first case is exactly the case that q is a pull-back. Hence the distance of the pull-back is at least min(2 delta, 2n + 4 - 3k - delta). (3) Exact doubling below the frontier. If p is a nearest codeword of u (dD(u, p) <= dD(u, p') for all p') and 3 dD(u, p) + 3k <= |E| + 4, then 2 dD(u, p) <= dE(u, q) for every q. With (1): the distance of the pull-back is exactly 2 delta whenever 3 delta + 3k <= 2n + 4. (4) The frontier is exact. Let 2 <= k, let zeta be a primitive (2k - 1)-th root of unity and eta a primitive (k - 1)-th root of unity in F, and suppose E contains the powers of zeta other than 1 and a square root of each power of eta other than 1. Then for every delta with k - 2 <= delta and delta + 3k - 3 <= n there is a word u at distance exactly delta from RS[D, k] (some p has dD(u, p) <= delta and every p has delta <= dD(u, p)) whose pull-back is within 2n + 4 - 3k - delta of some q. This is the bound of (2), and it is smaller than 2 delta exactly when 3 delta + 3k > 2n + 4. So on such domains, for delta <= n - 3k + 3: the pull-back doubles the distance of every word at distance delta if and only if 3 delta + 3k <= 2n + 4, and the least distance of a pull-back is min(2 delta, 2n + 4 - 3k - delta). Reading for folding. The pull-back f of u is even, so each fold of f equals u. By (3) the relative distance of f to the long code equals that of its fold to the short code up to relative radius about 2/3 - k/n, which is beyond the unique decoding radius of both codes when k/n < 1/3; by (4), past that radius an even word can be strictly closer to the long code, in relative distance, than its fold is to the short one. Example: n = 30, k = 2: doubling holds up to delta = 19 (unique decoding of the short code stops at 14); at delta = 20 some pull-back is at distance 38, not 40.",
+  "novelty": "Question: FRI-type protocols move between a domain E = -E and its image D under x -> x^2. A word u on D pulls back to the even word f(x) = u(x^2) on E, every fold of f is u, and the pull-backs of RS[D, k] span RS[E, 2k - 1]. Is the distance of f to RS[E, 2k - 1] twice the distance delta of u to RS[D, k]? Inside unique decoding of the long code this is immediate. This record gives the exact range beyond it: doubling holds for every word as long as 3 delta + 3k <= 2n + 4 (relative radius about 2/3 - rate, above (1 - rate)/2 when the rate is below 1/3), and one step past that it fails on every domain that contains the needed roots of unity, with the loss computed exactly. The mechanism: a codeword of the long code that is not a pull-back is far from every even word (part 2), so below the frontier the list of an even word consists of pull-backs only. We found nothing of this kind in the track. Credited #3390 is the algebraic extraction layer of the fold and declares the domain analysis of distances open. Credited #4167 and #4339 are about lists under folding on smooth domains over ArkLib (fibre counts and reflection at large radii), not about the distance of a pulled-back word. Rejected #3172, #4503 and #2321 are membership, counting or intersection statements with no distance beyond unique decoding. Here the degree bound is used in full: the three root counts (k - 2 full fibres, 2k - 2 half agreements inside the agreement set, one per fibre outside) are what the frontier is made of. Checked by computer (script sim.py in the PR description): exhaustive over all words for F_7 (n = 3, k = 2, 3) and F_11 (n = 5, k = 2), where the least distance of the pull-back at delta = 3 is 5 = 2n + 4 - 3k - delta and not 6; random words over F_13; the extremal words over F_19, F_31 (k = 2) and F_61 (k = 3) have the predicted distances. Checked on 2026-12-31 against PR titles up to #4843 and the judge reports.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3390",
+      "relationship": "Credited (not ours). Arity-m FRI fold: m challenges determine the polynomial, m - 1 do not. Its limitations say it does not bound proximity on an evaluation domain, which needs the domain folding analysis. This record is a statement of that kind for the antipodal 2-to-1 map, for even words. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4167",
+      "relationship": "Credited (not ours, ArkLib). STIR folding packs RS exactly, with list radius amplified by the block factor on smooth domains. A statement about lists of the folded code at the amplified radius; it does not give the distance of a pulled-back word or a range where it is exactly doubled."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4339",
+      "relationship": "Credited (not ours, ArkLib). WHIR folding reflects RS lists at large radii through an equivalence with folded RS on smooth coset domains. Block distance on folded symbols; here Hamming distance on the unfolded domain, on any antipodal domain, with the exact range of validity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3172",
+      "relationship": "Rejected (not ours). Antipodal 2-to-1 fold: two challenges characterize membership in RS of degree < 2k. Exact membership (distance 0) by even-odd decomposition; the verdict asked for quantitative proximity statements. This record is one, beyond unique decoding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4503",
+      "relationship": "Rejected (not ours). Counting identity a = 2b + c for agreements on cosets of an involution, over Q; the degree bound is not used. Here the degree bound gives the three root counts that make the frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2321",
+      "relationship": "Rejected (not ours). Common words of an RS code and a pull-back code. A code intersection, no distances."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/787",
+      "relationship": "Closed (not ours). Dimension and minimum distance of the power-map pull-back code. Parameters of the code; the minimum distance gives doubling only inside unique decoding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4502",
+      "relationship": "Credited (not ours). Uses x -> x^m pull-backs to transport configurations of Boolean batching. A different use of pull-backs; no statement about distances of pulled-back words."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity): exact behaviour of the distance to RS under the FRI domain map x -> x^2, beyond unique decoding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Started from the pull-back technique used in the track and asked whether the distance of a pulled-back word is multiplied. Writing a codeword of the long code as q0(x^2) + x q1(x^2), a fibre is fully matched only at a root of q1 and half matched otherwise, which gave the bound; for k = 2 a word following a branch of the square root shows failure. Matching the bound needs a polynomial of degree 2k - 2 with all roots of distinct squares whose odd part also splits: the cyclotomic sum does it. Exhaustive search over F_7 and F_11 agreed with the formula before the proof was written."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-distance-under-squaring-pull-back-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/rs-distance-under-squaring-pull-back-exact-frontier.json --lean with the track-pinned tools. Selected theorem PullBack.result; no dependencies; Mathlib only. Axioms: propext, Classical.choice, Quot.sound. All declarations are inside namespace PullBack; no recursive definitions, no kernel-bypassing tactics. The selected statement references no bundle-defined declaration. Estimated canonical statement size about 25023 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "Statement and Lean development. fib_card: every fibre of squaring on E has two points. split: q = q0(x^2) + x q1(x^2) with q0, q1 the contractions of q and of its shift; for deg q < 2k - 1, deg q0 < k and deg q1 < k - 1. dich: if q1 = 0 then q is the pull-back of q0. Otherwise let A be the agreement set of u with p. A point x with -x also matched has q1(x^2) = 0: at most 2(k - 2) such points. Matched points over A are roots of q - p(x^2), nonzero of degree at most 2k - 2. Matched points outside A: counting a set with its negative gives at most (number of fibres outside A) + k - 2. Total at most 3k - 4 + dD(u, p). exact_below: from dich and minimality of p. sharp: q = 1 + x + ... + x^(2k-2). It vanishes at the 2k - 2 powers of zeta other than 1, and q(x) = q(-x) when x^2 is a (k-1)-th root of unity other than 1 (even-odd split of the geometric sum). Choose A of n - delta points of D containing all y with y^(2k-1) = 1 and avoiding those k - 2 roots of unity; u = 0 on A and u(y) = q(s(y)) elsewhere, s(y) a chosen square root. A nonzero p agrees with u on at most (k - 1) + (2k - 2) points, and u has no zero outside A, so the distance is exactly delta; q misses at most 2(n - delta) - (2k - 2) points over A and one point of each of the other fibres not over the k - 2 roots. Part sharp was written by a sub-agent from this plan. Work done by an AI agent (Claude Fable 5.2, Claude Code) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Elementary: even-odd decomposition and root counting. The long code is RS[E, 2k - 1], the span of the pull-backs (degree at most 2(k - 1)); FRI folds RS[E, 2k] to RS[D, k], and for that code the same method gives a frontier with shifted constants, which is not proved here. Only the 2-to-1 map x -> x^2; for x -> x^m with m >= 3 a short computation suggests the analogous bound is not attained on long domains, and nothing is claimed. Part (4) needs 2 <= k (for k = 1 the long code is the constants and doubling always holds), the roots of unity of orders 2k - 1 and k - 1 in F with the stated points in E (for example E the group of N-th roots of unity with N a multiple of 2(2k - 1)(k - 1), or any antipodal set containing it), and delta between k - 2 and n - 3k + 3; so the if-and-only-if is for these domains and this range of delta, which forces n >= 4k - 5 and is the low-rate regime. For delta below k - 2 the bound of (2) can be improved (the count of full fibres outside A is at most delta) and for n - delta < 3k - 3 it need not be attained: over F_11 with n = 5, k = 3 the least pull-back distance at delta = 2 is 4, not 3 (sampled). On domains without these roots of unity exactness of (2) is not claimed; exhaustive search finds it attained over F_11 (n = 5, k = 2) and sampling over F_13 (n = 6, k = 2). The statement is about one word and its pull-back: no folding challenge, no correlated agreement, and no protocol soundness bound is claimed; the reading for folding in the claim concerns even words only, for which every fold is the same word. Characteristic 2 is excluded (2 != 0)."
+}
