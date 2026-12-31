@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: the 2e−1 chords v(λ^k)v(λ^(k+1)) of the moment curve form a cutting blocking set, so β_e of #4702 is at most (2e−1)q+1 for q ≥ 2e",
+  "claim": "Upper bound for the Helly threshold β_e(q) of credited #4702, the least size of a cutting (strong) blocking set of PG(e,q): β_e ≤ (2e−1)q + 1 whenever q ≥ 2e, linear in e (#4702's tetrahedron gives C(e+1,2)(q−1) + e + 1), by an explicit set: the 2e−1 chords of the moment curve v(t) = (1, t, …, t^e) joining v(λ^k) and v(λ^(k+1)). Theorem ChordCut.result (Lean 4.36.0; imports ArkLib.Data.CodingTheory.InterleavedCode and ArkLib.Data.CodingTheory.ReedSolomon at the pinned ArkLib 08dd9464 and Mathlib.FieldTheory.Finite.Basic, as #4702; one dependency, credited #4702) states, for every finite field F, q = |F|, and every e ≥ 2, in F^(e+1):\n(1) for every λ ∈ F of multiplicative order at least 2e−1, the set S of v(λ^(2e−1)) and the vectors v(λ^k) + c·v(λ^(k+1)) (k < 2e−1, c ∈ F), one vector for each point of the 2e−1 lines, has |S| ≤ (2e−1)q + 1 and span(S ∩ H) = H for every hyperplane H (#4702's predicate, written out as in its clause (1));\n(2) if q ≥ 2e (then such a λ exists), every β that is least (IsLeast) among the sizes of such sets satisfies β ≤ (2e−1)q + 1, hence so does #4702's β_e, the same in every (e+1)-dimensional space;\n(3) through #4702's clause (4): if q ≥ 2e, for every length n = |ι| ≥ (2e−1)q + 1 and radius δ with ⌊δn⌋ = e, some linear code C ≤ F^ι has a stack of e+1 words that is not jointly δ-close (ArkLib's Code.jointProximity) while every stack of e words is.\n#4702's limitations say that \"better constructions (higgledy-piggledy line sets, ...) are cited, not formalized\". Summit T5: Helly numbers of joint proximity, the consequent of correlated agreement.",
+  "novelty": "New in this bundle:\n1. The first cutting blocking set on the track whose size is linear in e: (2e−1)q + 1 points for every e ≥ 2 and q ≥ 2e, in every characteristic. It is smaller than #4702's tetrahedron for every e ≥ 3 (e = 3: 5q + 1 against 6q − 2; e = 4: 7q + 1 against 10q − 5).\n2. The mechanism: two independent functionals that vanish together at a point of every chord give coefficient polynomials f, g with B(X) = f(X)g(λX) − f(λX)g(X) of degree at most 2e − 1 vanishing at 0 and at λ^0, …, λ^(2e−2), so B = 0; for degrees a ≠ b the coefficient of X^(a+b) in B is f_a g_b(λ^b − λ^a) ≠ 0, a contradiction.\n3. For codes, (3): the length from which some linear code needs e + 1 words to detect joint proximity at e errors is at most (2e−1)q + 1, against #4702's quadratic bound.\nReused: #4702's HellyCut.result (its IsLeast clause and clause (4)), by name, as the only dependency; its predicate is restated inline unchanged. Known: higgledy-piggledy line sets give cutting sets, and 2e − 1 such lines exist in PG(e,q) for large q (Fancsali–Sziklai 2014; ABNR22). These constructions are cited, not used; the family and proof here are self-contained.",
+  "limitations": "β_e is not determined: with the literature lower bound e(q+1) (ABNR22; formalized in open PRs #4799 for e < q and #4824) a gap of (e−1)(q−1) remains. Needs an element of order at least 2e − 1, so q ≥ 2e; for q < 2e only #4702's bound applies. At e = 2 the bound 3q + 1 is one above #4702's 3q, so the gain starts at e = 3; e = 1 is excluded (#4702 has β_1 = q + 1). Part (2) is stated in F^(e+1); #4702's clause (1) carries β to every (e+1)-dimensional space. Part (3) is worst case over the codes of one length: it names no explicit failing code family. Scalar codes only, as in #4702.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4702 (credited, filipmm): e row-span words decide joint proximity for every linear code of length n iff n < β_e(q), the least cutting blocking set of PG(e,q)",
+      "relationship": "The dependency. Its IsLeast clause and clause (4) are used by name; it proves β_e ≤ C(e+1,2)(q−1) + e + 1 by the tetrahedron and cites higgledy-piggledy constructions as not formalized."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4799 (open, ours) and https://github.com/MuncleUscles/pq-theory/pull/4824 (open, brilliantnodes): lower bounds e(q+1) for cutting blocking sets of PG(e,q)",
+      "relationship": "Lower bounds on the same β_e (ours for e < q, #4824 for every e). Together with this upper bound they place β_e between e(q+1) and (2e−1)q + 1 for q ≥ 2e. Cited, not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3929 (credited, brilliantnodes): two-error line-to-flat CA transfer threshold, the double blocking number of PG(2,q)",
+      "relationship": "At e = 2 its threshold equals β_2 and it gives 2q + 2 ≤ β_2 ≤ 3q; this bundle's gain starts at e = 3. Cited, not used."
+    },
+    {
+      "reference": "S. L. Fancsali, P. Sziklai, Lines in higgledy-piggledy arrangement, Electronic Journal of Combinatorics 21(2) (2014), P2.56",
+      "relationship": "Higgledy-piggledy line sets, whose union is a cutting blocking set, and the existence of 2e − 1 such lines in PG(e,q) for large q. Cited, not used; the proof here is self-contained."
+    },
+    {
+      "reference": "G. N. Alfarano, M. Borello, A. Neri, A. Ravagnani, Three combinatorial perspectives on minimal codes, SIAM J. Discrete Math. 36 (2022)",
+      "relationship": "Cutting blocking sets as the column sets of minimal codes, and the lower bound e(q+1) on their size. Cited, not used."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pr-4702-e6eff325d2bd-c874fc48b535",
+      "use": "Part (3) takes β from HellyCut.result, bounds it by part (2) through its IsLeast clause in F^(e+1), and then applies its clause (4) to lengths n ≥ (2e−1)q + 1.",
+      "importance": "It supplies the link from cutting blocking sets to joint proximity used in part (3). Parts (1) and (2) do not use it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T5: Helly numbers of joint proximity (the consequent of correlated agreement): explicit bounds on the cutting-blocking-set threshold",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4702",
+        "title": "T5: e row-span words decide joint proximity for every linear code of length n iff n < β_e(q), the least cutting blocking set of PG(e,q); every e ≥ 1",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Credited record whose stated limitation (better constructions cited, not formalized; upper bound quadratic in e) is addressed for q ≥ 2e.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2026-12-30."
+      }
+    ],
+    "discovery_basis": "On 2026-12-30 searched the credited pq-theory records and their sources, and PRs of every state up to #4838, for moment and normal rational curves, chords, cutting and strong blocking sets, higgledy-piggledy lines, minimal codes and beta_e: no construction beyond #4702's tetrahedron. The chord family was checked by brute force over F_4, F_5, F_7, F_8, F_11 and F_16 for e = 2 to 4 in plain Python before the proof; nothing rests on it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-moment-curve-chords-cutting-set-beta-e-at-most-2e-1-q-plus-1.json",
+    "reproduce": "pnp check research/submissions/t5-moment-curve-chords-cutting-set-beta-e-at-most-2e-1-q-plus-1.json --lean"
+  }
+}
