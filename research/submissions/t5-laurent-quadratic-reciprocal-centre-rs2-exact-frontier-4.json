@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Laurent centre x^2+1/x vs RS(F,2) exact frontier 4, triple classification xyz=-1 (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity frontier, dimension two). Over any field F, with no characteristic restriction, consider the Laurent centre f(x)=x^2+1/x on the whole field, the pole x=0 retained with f(0)=0 by the division convention, against affine lines a*x+b (RS(F,2)). The root proves three things. (1) Any duplicate-free list of agreement points has length at most 4. (2) Agreement at three distinct nonzero points x,y,z forces the complete Vieta classification a=x+y+z, b=-(x*y+y*z+z*x) and x*y*z=-1. (3) Conversely every distinct nonzero triple with x*y*z=-1 is attained at all three points by exactly that line. Hence agreement 4 is the exact sharp frontier: it can only occur as the pole x=0 together with a nonzero triple as in (2) (so then b=0 and x*y+y*z+z*x=0), because four distinct nonzero agreement points would give two incompatible triple classifications. The mechanism is that nonzero agreement points are roots of the cubic x^3-a*x^2-b*x+1=0, while the pole contributes one extra possible agreement point beyond the cubic's three roots.",
+  "novelty": "Checked 2027-01-01 (GitHub API, owner MuncleUscles/pq-theory): slug t5-laurent-quadratic-reciprocal-centre-rs2-exact-frontier-4 is 404 on research for both artifact and submission; open PR titles (194) contain no Laurent centre and no x^2+1/x centre (the closest, Joukowski x+1/x vs RS(q,3) in open PRs #1713/#2339 and the interleaved inverse pair (x^-1,(x^-1)^2) vs RS(q,3)^2 in char 2 in open PR #3619, are disclosed in prior_art); code search in pq-theory for Laurent, 1/x, reciprocal, x*x+1/x and Joukowski each returns 0. No merged or open result treats this centre against RS(F,2) or its pole-plus-cubic-roots frontier at 4.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open PRs #1713/#2339: Joukowski centre x+1/x exact spectrum vs RS(q,3) (characteristics 2 and 3 variants)",
+      "relationship": "That centre is x+1/x against quadratic decoders RS(q,3), where nonzero agreement points satisfy a quadratic. Here the centre is x^2+1/x against affine lines RS(F,2) over an abstract field with no characteristic restriction; nonzero agreement points satisfy the cubic x^3-a*x^2-b*x+1=0, the frontier is 4 (pole plus three cubic roots), and triple classification gives x*y*z=-1. Neither statement implies the other."
+    },
+    {
+      "reference": "pq-theory open PR #3619: interleaved inverse pair (x^-1,(x^-1)^2) vs RS(q,3)^2 in char 2; merged single-row rational centres (Eisenstein 1/(x^2+x+1), Cayley) and interleaved cubic-denominator pair (1/(1+x^3),x/(1+x^3)) vs RS(F,2)^2",
+      "relationship": "Those are two-row joint-agreement results or single-row rational centres with polynomial denominators. Here there is one Laurent row x^2+1/x with a genuine pole at 0 retained in the domain; the extra frontier point comes from the pole, not from a second row or a denominator fibre, and the classification is the Vieta system of the cubic above."
+    }
+  ],
+  "research_direction": "Summit T5 Laurent centre x^2+1/x vs RS(F,2): exact agreement frontier 4 (pole plus cubic roots) and Vieta triple classification.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact frontier verified by exact Python enumeration before formalising: for primes p in {2,3,5,7,11,13,17,19,23,29,31}, the centre f(x)=x^2+1/x (f(0)=0) against all p^2 lines (a,b) has agreement spectra {0:1,1:2,2:1} at p=2, {0:3,1:3,2:3} at p=3, {0:8,1:11,2:4,3:2} at p=5, {0:15,1:24,2:6,3:3,4:1} at p=7, {0:40,1:55,2:13,3:12,4:1} at p=11, {0:57,1:75,2:18,3:18,4:1} at p=13, {0:96,1:135,2:22,3:34,4:2} at p=17, {0:117,1:177,2:21,3:42,4:4} at p=19, {0:176,1:251,2:31,3:68,4:3} at p=23, {0:280,1:403,2:40,3:114,4:4} at p=29 and {0:318,1:468,2:36,3:135,4:4} at p=31; every agreement-4 line has b=0 with points {0} plus a nonzero triple satisfying a=x+y+z, x*y+y*z+z*x=0, x*y*z=-1 (e.g. a=b=0, points 0,3,5,6 at p=7; a=2,b=0, points 0,1,4,8 at p=11), and every nonzero agreement triple satisfies the Vieta classification of part (2). Proof mechanism: nonzero agreement gives x^3-a*x^2-b*x+1=0; pairwise subtraction gives x^2+x*y+y^2-a*(x+y)-b=0, whence the classification; five distinct points contain four distinct nonzero points, impossible by two triple classifications."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-laurent-quadratic-reciprocal-centre-rs2-exact-frontier-4.json",
+    "reproduce": "Lean 4.36.0, imports [Mathlib.Data.Finset.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.ZMod.Basic, Mathlib.Algebra.Field.ZMod, Mathlib.Tactic.Ring] (same Mathlib submodule set as the credited interleaved cubic-denominator bundle, policy v7): root Contribution.result is baseline-only (abstract field F, List, arithmetic and division; no self-defined constants, no match/if-let in the root; helper facts are have-bound inside the proof). Full assembled source (declared imports + source) compiled locally with lean --trust=0 against real Mathlib v4.36.0 oleans (tools/mathlib-436-adj), exit 0, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x064155D1fAAb3c353B975bAFB5CC8a6012F2ce23",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Discovered and formalised the Laurent centre x^2+1/x agreement frontier against RS(F,2): agreement lists have length at most 4, nonzero agreement triples satisfy a=x+y+z, b=-(x*y+y*z+z*x), x*y*z=-1, and every distinct nonzero triple with x*y*z=-1 is attained by that line."
+  },
+  "limitations": "Frontier and classification over an abstract field with no characteristic restriction, centre written x*x+1/x so the pole x=0 is included with value 0. The root does not formalise the full counting spectrum over finite fields (enumerated in discovery_basis: agreement 4 first occurs at p=7 in the tested range), nor centres x^k+1/x for other k."
+}
