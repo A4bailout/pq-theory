@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: XDH advantage exact frontier - at most 1 - 1/|F| for every adversary, attained iff g1 nonzero (formal)",
+  "claim": "One theorem, Contribution.xdh_advantage_exact_frontier, over the pinned VCVio external Diffie-Hellman game (Wave 2 VCVio@27feb655). For a finite field F, an F-module G1, generators g1 in G1 and g2 in G2, every XDH adversary has advantage at most 1 - 1/|F|: the random experiment's third component c*g1 hits the Diffie-Hellman value (a*b)*g1 for exactly one of the |F| choices of c, which caps the distinguishing gap. The bound is exact in both directions: if g1 = 0 every adversary has advantage exactly 0, and if g1 != 0 the bound is attained by the adversary that accepts exactly the tuples (x, y, z) of the form (a*g1, b*g1, (a*b)*g1), which accepts the real experiment with probability 1 and the random experiment with probability exactly 1/|F| because a -> a*g1 is injective for nonzero g1. So the unbounded-adversary value of the XDH game is exactly 1 - 1/|F| for nonzero g1 and exactly 0 for g1 = 0, with no slack.",
+  "novelty": "GitHub search on pq-theory for XDH, XDH.advantage and TSDH each return zero PRs, and SDH returns zero; the pinned VCVio XDH game is untouched on this track. Upstream HardnessAssumptions/XDH.lean defines Adversary, realExperiment, randomExperiment and advantage and proves nothing about them. The new step is the exact value of the game: a universal upper bound 1 - 1/|F| for every adversary, proved by averaging the acceptance probability over the uniform third scalar, together with the matching dichotomy that the advantage is identically 0 when g1 = 0 and the bound is attained when g1 != 0 via injectivity of a -> a*g1. Earlier results on this track concern IDS impersonation, time-lock delay, Fiat-Shamir-with-aborts, uber, ARSDH, KEM, commitment, Merkle, DEM and tweakable-hash games, not the XDH distinguishing value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/XDH.lean",
+      "relationship": "Pinned Wave 2 VCVio XDH file: XDH.Adversary, realExperiment, randomExperiment and advantage used directly in the root statement. It proves no advantage bound; the exact 1 - 1/|F| frontier is proved here."
+    }
+  ],
+  "research_direction": "Summit T1 building blocks: exact unbounded-adversary value of the pinned VCVio XDH game.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Read pq-theory Wave 2 policy (T1 ladder; noSelfDefsInStatement, baselineOnlyStatement; VCVio import prefix whitelisted, pin VCVio@27feb655). Searched pq-theory PRs for XDH (0), XDH.advantage (0), TSDH (0) and SDH (0), avoiding the already-submitted or merit-rejected IDS-abort, FS-abort, uber, ARSDH, KEM, commitment, DEM, noisy-learning, binary-merkle, ITSR, indexed-chain, first-success and opening-queries families. Upstream XDH.lean leaves the game value open; the pinned definitions of Adversary, realExperiment, randomExperiment and advantage were verified to match the local copy used for compilation (documentation differs only).",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "title": "VCVio XDH.lean: external Diffie-Hellman",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/XDH.lean",
+        "relationship": "XDH adversary, real and random experiments and advantage used directly; exact frontier proved here.",
+        "priority_evidence": "VCVio@27feb655 is the pq-theory Wave 2 Policy v7 pin; XDH.Adversary, XDH.realExperiment, XDH.randomExperiment and XDH.advantage are the pinned upstream declarations used in the root statement."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xdh-advantage-exact-frontier.json",
+    "reproduce": "Lean 4.36.0; compile the bundle source with imports VCVio.CryptoFoundations.HardnessAssumptions.XDH and VCVio.OracleComp.Constructions.SampleableType.Measure, lake env lean --trust=0 exits 0 and #print axioms Contribution.xdh_advantage_exact_frontier reports only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I checked the Wave 2 pq-theory policy and open/merged work, found the pinned VCVio XDH game untouched on this track, and proved its exact value: every adversary has advantage at most 1 - 1/|F|, the advantage is identically 0 if g1 = 0, and the bound is attained if g1 != 0."
+  },
+  "limitations": "This is the exact value against unbounded adversaries for a finite field and an F-module first group; it is not a hardness result and says nothing about efficient adversaries, generic-group bounds, or the SXDH assumption in a concrete pairing group, where the whole point is that no efficient adversary approaches the unbounded optimum."
+}
