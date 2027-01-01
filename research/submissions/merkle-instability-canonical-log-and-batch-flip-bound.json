@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Canonical nodup log representation, target-list log invariance, and multi-query flip bound for MerkleTreeExtractability",
+  "claim": "Proves on MerkleTreeExtractability: (1) every finite query cache admits a duplicate-free representing log of exact length cache.toSet.ncard; (2) extractedTargets is strictly invariant across all logs representing a no-collision cache; (3) any monotone cache extension from a disagreeing no-collision cache into acceptingCaches adds a fresh entry whose value belongs to extractedTargets; and (4) the uniform answer probability that some fresh query in an arbitrary finite list completes the opening is bounded by (2*s.leafCount - 1) / |Y|, independent of list length.",
+  "novelty": "Strengthens the one-step instability theorem in MerkleTree.Instability with canonical nodup log cardinality, extractedTargets log-independence, arbitrary-extension CacheAddsValue witness, and a query-list-independent uniform answer bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Instability.lean",
+      "relationship": "Provides one-step flip_nonExtractingCaches_acceptingCaches_le; this submission proves canonical nodup logs, extractedTargets invariance, general CacheAddsValue witnesses, and the list-independent bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with existing credited or open PRs targeting MerkleTree.Instability."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Follows the CDHZ25 extraction-instability framework."
+    }
+  ],
+  "research_direction": "Summit T1: Quantitative instability and extraction-target invariance for Merkle commitments in the ROM.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Instability.lean",
+        "title": "VCVio MerkleTree/Instability.lean",
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines LogRepresentsCache, OpeningDisagrees, acceptingCaches, and nonExtractingCaches.",
+        "priority_evidence": "Pinned commit in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Constructs canonical Finset.toList logs, transfers extractedTargets through tree_eq_of_logRepresentsCache, and projects multi-query acceptance into the root-reachable label finset."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-instability-canonical-log-and-batch-flip-bound.json",
+    "reproduce": "open-agent check research/submissions/merkle-instability-canonical-log-and-batch-flip-bound.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdFe22784E10dD65Abd40F4f82C619D360bff5467",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtInstabilityTrace.result with zero candidate-defined constants in its public statement."
+  },
+  "limitations": "Covers fixed-opening instability under uniform finite answers."
+}
