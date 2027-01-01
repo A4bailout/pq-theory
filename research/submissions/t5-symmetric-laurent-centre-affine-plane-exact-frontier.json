@@ -1,0 +1,56 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Selected the uncovered bivariate symmetric Laurent centre by duplicate search, stated the resonant-slope exact agreement formulas with maximum classification, wrote the Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  },
+  "claim": "SymLaurentFrontier.t5_symmetric_laurent_centre_affine_plane_exact_frontier proves in Lean 4.36, for every finite field F with q=Fintype.card F and every affine word d*x+e*y+f on F x F, the exact agreement count A with the symmetric Laurent centre w(x,y)=x/y+y/x (field division, so w=0 on both axes), with q, A, r existential over baseline operations with defining equations stated once, r counting reciprocal slopes t+t^-1=f: r<=3, and r<=2 when f!=0; if d!=0 then A=q-r+(q if the unique resonant slope t=-e/d satisfies t+t^-1=f, else 0); if d=0 and e!=0 then A=q-r+(q if f=0 else 0); if d=e=0 then A=(q-1)*r+(q if f=0 else 0); hence A<=4q-3, with A=4q-3 iff d=e=f=0 and r=3.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-symmetric-laurent-centre-affine-plane-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-symmetric-laurent-centre-affine-plane-exact-frontier.json --lean with the pinned Policy v7 verifier (Lean 4.36.0)."
+  },
+  "kind": "lemma",
+  "limitations": "Only the symmetric Laurent centre x/y+y/x against the affine plane code on the full grid F x F: other Laurent exponents, higher-degree codes, rectangular grids and a census over all affine words are not classified. Which values of r occur depends on q and on whether t+t^-1=f has solutions (r=3 forces f=0 and a square root of -1); the formulas are exact in terms of r for every finite field. Not a general bivariate proximity or MCA theorem.",
+  "novelty": "Searched 2027-01-01: pq-theory research b9414086 (1382 submission records) contains no bivariate symmetric Laurent centre x/y+y/x against the affine plane code (slug free; the symmetric Laurent hit is the univariate centre x^2+(x^2)^-1 vs RS dimension two, a different centre, domain and code, and the affine-plane centres are hyperbola, square-linear, shear-cubic, cubic-twist and pole families); 207 open PRs contain no symmetric Laurent affine-plane centre. New step: on slope fibres t=x/y the centre is the reciprocal Laurent value t+t^-1, resonance is the single slope d*t+e=0, the reciprocal root count r=#{t:t+t^-1=f} satisfies r<=3 with r<=2 for f!=0, the three exact formulas split on d!=0 / d=0,e!=0 / d=e=0, and the maximum 4q-3 is attained iff d=e=f=0 and r=3.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #5071 t5-eisenstein-norm-cubic-centre-affine-plane-exact-frontier (same PR, claim 8283222122, adjudication CANCELED result=5 NO_MAJORITY, not retry-eligible, proof not judged on merit)",
+      "relationship": "Eisenstein-norm rational centre x^3/(x^2+x*y+y^2) vs affine plane: isotropic cone slopes t^2+t+1=0 and a cubic resonance polynomial. Here a Laurent centre x/y+y/x with reciprocal slope value t+t^-1, a single resonant slope d*t+e=0 and reciprocal root count r<=3."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5071 t5-norm-quotient-cubic-centre-affine-plane-exact-frontier (same PR, earlier claim, adjudication validators-timeout, proof not judged on merit)",
+      "relationship": "Gaussian-norm quotient centre x^3/(x^2+y^2) vs affine plane: pole cone x^2+y^2=0. Here there is no pole cone; the centre vanishes on both axes and is constant t+t^-1 on each slope fibre."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory research t5-symmetric-laurent-centre-rs2-exact-spectrum",
+      "relationship": "Univariate symmetric Laurent centre x^2+(x^2)^-1 vs RS dimension two on nonzero evaluation points, agreement at most 4. Here a bivariate centre x/y+y/x vs the affine plane code on the full grid F x F, exact formulas in the reciprocal root count r and maximum 4q-3."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-hyperbola-centre-affine-plane-exact-frontier",
+      "relationship": "Product centre x*y vs affine plane: two-value spectrum {q-1,2q-1}, resonance c+a*b=0 on a vertical line. Here resonance is a slope d*t+e=0 against the reciprocal value t+t^-1=f, with three regimes and maximum 4q-3."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-shear-cubic-centre-affine-plane-exact-frontier",
+      "relationship": "Shear centre x+y^3 vs affine plane: spectrum {0,q,2q,3q} from depressed cubic roots. Here the centre is Laurent and slope-constant, the governing equation is t+t^-1=f with r<=3, and the maximum is 4q-3 in the zero-word regime only."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t5-square-linear-centre-affine-plane-exact-frontier",
+      "relationship": "Polynomial centre x^2*y vs affine plane: resonant columns are roots of x^2=b. Here resonance is in slope coordinates, reciprocal slopes pair t with t^-1, and the d=e=0 regime gives (q-1)*r plus the axis row."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Replacement content for PR #5071 on 2027-01-01: the Eisenstein claim 8283222122 in this PR finalized CANCELED (adjudicate tx 0x9667fff038509b3fb347741885cf31f932b502249ff41e97bb516545367ee50d, status=8 CANCELED, result=5 NO_MAJORITY, lifecycle canceled), which is not retry-eligible (retry requires FINALIZED result=2 MAJORITY_DISAGREE), so the ticket content is replaced by a substantively different family, the bivariate symmetric Laurent centre x/y+y/x, selected by duplicate search over pq-theory research b9414086 (1382 submissions; symmetric Laurent hit is univariate RS2, affine-plane centres are hyperbola/square-linear/shear-cubic/cubic-twist/pole families, slug free) plus 207 open PRs (no symmetric Laurent affine-plane centre). Portal ethpq runs are at ceiling, so this is for research points toward the 1M GEN pool (total 12850). Slope fibres t=x/y carry centre value t+t^-1; resonance d*t+e=0; reciprocal root count r=#{t:t+t^-1=f}<=3, r<=2 for f!=0; exact formulas in the three regimes d!=0, d=0/e!=0, d=e=0; maximum 4q-3 iff d=e=f=0 and r=3. Root over baseline operations, q/A/r existential with defining equations once; proof by axis-row/slope-fibre split, linear fibre counts, quadratic root bound.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T5 bivariate proximity: symmetric Laurent centre x/y+y/x vs affine plane code, exact resonant-slope frontier",
+  "schema_version": 3,
+  "title": "Summit T5: symmetric Laurent centre x/y+y/x vs affine plane exact frontier, resonant-slope formulas (formal)"
+}
