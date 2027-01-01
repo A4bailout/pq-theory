@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 tensor-line CA cross-seed frontier: exact phase, (2rq-r^2)/q^2 bound",
+  "claim": "Two-radius correlated-agreement error of the tensor product of two affine lines for Reed-Solomon codes on the T5 ladder (RS proximity gaps and correlated agreement), anchored to pinned ProximityGap.caError, ProximityGap.epsCa, CoreDefinitions.TensorGenerator_Explicit, AffineLineGenerator and ReedSolomon.code (ArkLib@08dd9464). For length n, dimension k, q=|F|, write mf=floor(delta_f n), mi=floor(delta_i n) for the fold and interleaved radii of caError of the tensor generator (seed (x,y), coefficients 1,y,x,xy). (1) mi>=n-k implies the tensor caError is 0 for every fold radius, by interpolation on an agreement set of size at most k. (2) If k<n and mi<n-k then it is at least (2q-1)/q^2 for every fold radius, witnessed by the x^k word in the xy row, bad exactly on the two seed axes. (3) Hence for k<n it is 0 iff mi>=n-k. (4) If k<n, mi<n-k<=mf then it is 1 exactly. (5) Cross-seed incidence: for mi<r<=mf+1, r<=q and r<=n-k-mi, it is at least (2rq-r^2)/q^2, witnessed by a stack whose combination is (x-a_i)(y-b_i) on r planted coordinates and 0 elsewhere, bad on the union of r vertical and r horizontal seed lines. (6) It dominates the affine-line epsCa at the same radii. (7) In the cross regime with 0<r<q it strictly exceeds the affine-line indicator quantum r/q.",
+  "novelty": "Pinned ArkLib defines caError for arbitrary generators and TensorGenerator_Explicit, and credited neighbours give the affine-line two-radius epsCa phase and tensor MCA-error sandwiches. None evaluates the two-radius caError of the tensor generator. The new obstacles are: the xy row alone forces the exact axes mass (2q-1)/q^2 below the capacity interleaved threshold; a planted stack with combination (x-a_i)(y-b_i) is fold-close on the union of r vertical and r horizontal seed lines, giving (2rq-r^2)/q^2, while its indicator row cannot jointly agree once mi<r<=n-k-mi because a degree<k polynomial equal to 1 at a planted coordinate has at most k-1 roots off the planted set; and the tensor error dominates affine-line epsCa by embedding a line stack in the y=0 rows. This yields the exact zero/1 phase plus a strict separation from the line quantum r/q.",
+  "prior_art": [
+    {
+      "reference": "ArkLib upstream ProximityGap.caError, epsCa, epsCa_eq and CoreDefinitions.TensorGenerator_Explicit, AffineLineGenerator, ReedSolomon.code (pinned ArkLib@08dd9464)",
+      "relationship": "Anchors and proof infrastructure. Upstream defines caError for arbitrary generators but never evaluates it for the tensor-of-lines generator or states a phase diagram or cross-seed bound."
+    },
+    {
+      "reference": "pq-theory RS two-radius epsCa phase (credited #4827, laneM)",
+      "relationship": "Affine-line generator only: zero iff, 1/q and indicator r/q bounds, exact 1. This bundle is the tensor generator with seed (x,y): axes mass (2q-1)/q^2 and cross-seed union bound (2rq-r^2)/q^2 strictly above r/q; deleting the line phase leaves the (x-a_i)(y-b_i) incidence obstacle."
+    },
+    {
+      "reference": "pq-theory tensor-of-two-lines MCA sandwich and tensor line-by-curve MCA saturation (credited laneA/laneG slugs)",
+      "relationship": "mcaError at a single radius, sandwich/saturation between line, curve and tensor MCA errors. This bundle is caError with separate fold/interleaved radii, exact zero/1 phase in mi, and seed-line incidence lower bounds; no MCA sandwich is claimed."
+    },
+    {
+      "reference": "pq-theory UM epsPg exact third-capacity (credited #4963) and FRS epsPg exact reserve (laneR)",
+      "relationship": "Different codes (multiplicity/folded) and epsPg, not tensor-generator caError for plain Reed-Solomon. The cross-seed stack and indicator-row joint obstruction are not implied by those formulas."
+    },
+    {
+      "reference": "pq-theory RS tensor batching / tensor interleaved / Johnson tensor MCA credited slugs",
+      "relationship": "Tensor batching thresholds and mutual correlated agreement at Johnson/interleaved settings. None is the two-radius caError phase or the vertical/horizontal seed-line union bound for the tensor generator."
+    }
+  ],
+  "research_direction": "T5 RS correlated agreement: tensor-of-lines caError cross-seed phase",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "priority_evidence": "Pinned ArkLib caError and TensorGenerator_Explicit declarations predate this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "relationship": "Pinned declarations ProximityGap.caError, epsCa, TensorGenerator_Explicit, AffineLineGenerator and ReedSolomon.code are the anchors; the tensor caError phase and cross-seed bound are new.",
+        "title": "ArkLib Coding Theory Proximity Gap Errors"
+      }
+    ],
+    "discovery_basis": "Dedup 2027-01-01: credited slugs 405 fresh+354 grep caError/cross-seed/two-radius/ca-phase 0; tensor 7 credited (Johnson MCA, padding, square shared-factor, batching, fourth-contact, interleaved) and incidence 5, all different mechanism, disclosed. Live research tree 1361 submission slugs: tensor neighbours incl rs-tensor-batching/interleaved/Johnson, t5-rs-tensor-line-mca-sandwich, tensor-mca-product-rule, t5-rs-two-radius-ca-phase (laneM); no tensor caError/cross-seed slug. Bricks.json pq-theory 71 titles 2026-12-11 stale disclosed: tensor/caError/cross-seed/two-radius/TensorGenerator 0, correlated 5 different. GitHub PR search complete: 403 API rate limit on TensorGenerator_Explicit/caError queries, open+merged title/theorem/key-function rescan required before signing, not zero hits. Ladder T5 RS correlated agreement; claim has caError/epsCa error terms. pnp-tools-569772d check syntax-pass: est 165B, evidence 26024/65536, source 22685B, bundle 23359B, reachableDefinitions []. Canonical semantics render of result type 17968B, statementNodes 2028, ownConsts 0. Serialized decl-type distinct subterms 3033, total no-sharing 20332 over 43 Contribution decls (method reproduces laneS 1356/10495). 7 conjuncts (8 verifier parts), triviality probe 0/7, manual 0, automation expected 0/8. Assembled lean --trust=0 rc0, axioms propext/Classical.choice/Quot.sound, source zero imports, statement no match/if-let/self-def. Build only, not claimed, no PR. GitHub rescan 2027-01-01: tensor caError 2 closed (#3983/#4207 disclosed), cross-seed open #5034 different, TensorGenerator 6 closed disclosed, slug 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-tensor-line-ca-cross-seed-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-tensor-line-ca-cross-seed-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the tensor-of-two-affine-lines two-radius caError phase diagram for Reed-Solomon codes: exact zero iff, axes bound (2q-1)/q^2, exact 1 regime, cross-seed incidence bound (2rq-r^2)/q^2 from the (x-a_i)(y-b_i) stack, domination of affine-line epsCa, and strict separation from r/q. Anchored to pinned caError/TensorGenerator_Explicit/ReedSolomon.code. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Exact phase (zero iff, exact 1) and lower bounds for the tensor-of-two-lines caError only; no upper bound beyond 1 and no exact value in the interior regime is claimed. The cross-seed bound needs mi<r<=mf+1, r<=q and r<=n-k-mi; strict separation from r/q needs 0<r<q. Radii enter only through their floors mf, mi."
+}
