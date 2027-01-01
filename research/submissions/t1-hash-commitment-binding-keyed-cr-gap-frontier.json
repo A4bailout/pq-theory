@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: hash-commitment binding reduction to keyed collision resistance has an exact two-arm gap",
+  "claim": "Over the pinned VCVio hash-commitment interface (VCVio@27feb655), for every keyed hash family H on message-opening pairs and every binding adversary A, the keyed collision-resistance advantage of the upstream reduction bindingAdversary_toKeyedCRAdversary A equals the binding advantage of A against H.toCommitment plus exactly the probability mass of the two non-binding collision arms: the adversary outputs the same message with two distinct openings whose hashes collide, or two distinct messages whose hashes collide while the output commitment differs from that common hash. Upstream proves only the one-sided bound bindingAdvantage H.toCommitment A <= keyedCRAdvantage H (bindingAdversary_toKeyedCRAdversary A); this submission identifies the exact slack of that reduction as a disjoint two-arm event, so the reduction is tight exactly when both arms have zero mass. Stated directly over the pinned keyedCRAdvantage, bindingAdvantage, bindingAdversary_toKeyedCRAdversary and KeyedHashFamily.toCommitment declarations with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio HashCommitment module defines the hash-based commitment scheme H.toCommitment and proves only bindingAdvantage_toCommitment_le: binding advantage is at most the keyed collision-resistance advantage of the reduced adversary. It never computes the slack. This submission proves the exact equality: keyed-CR advantage of the reduction equals binding advantage plus the mass of precisely two arms, same-message distinct-opening collisions and distinct-message collisions whose commitment misses the common hash, giving the exact tightness boundary of the binding-to-collision-resistance reduction that underlies hash-based commitment security in the T1 ladder. Live dedupe 2027-01-01: research-branch slugs (1350) contain no hash-commitment binding-gap slug, only the trapdoor-extraction hiding-sum card; bricks index zero bindingAdvantage_toCommitment hits and eight HashCommitment hits; GitHub searches in pq-theory for bindingAdvantage_toCommitment and keyedCRAdvantage zero hits. Distinct from the commitment perfect-binding exact iff (#4035) and trapdoor-extraction hiding frontier (#4624), which concern perfect binding/hiding rather than the computational reduction slack; from Merkle/vector-commitment position binding (#3374, #4655), a different scheme; and from the encoding target-collision reduction equality (#4851), a different game and reduction, not retried.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HashCommitment.lean",
+      "relationship": "Pinned upstream defines H.toCommitment and proves only the one-sided bound bindingAdvantage_toCommitment_le. It states no exact gap; this submission proves keyed-CR advantage equals binding advantage plus exactly the two non-binding collision arms."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4035",
+      "relationship": "CommitmentScheme perfect-binding exact iff and zero binding advantage. Perfect binding characterization, not the computational binding-to-keyed-CR reduction slack proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4624",
+      "relationship": "Perfectly hiding correct commitment is perfectly breakable, trapdoor extraction frontier. Hiding side, not the binding reduction gap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4851",
+      "relationship": "Encoding target-collision reduction advantage equality, credited. Different scheme and game (target collision for encodings); this is the hash-commitment binding reduction to keyed collision resistance with its exact two-arm gap, not a retry of that family."
+    }
+  ],
+  "research_direction": "Summit T1 hash-based commitment security boundary: exact slack of the binding to keyed collision-resistance reduction",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HashCommitment.lean",
+        "title": "VCVio CryptoFoundations HashCommitment (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines the hash commitment scheme and the binding-to-keyed-CR reduction and proves only the one-sided advantage bound; the exact two-arm gap equality is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its HashCommitment module proves only bindingAdvantage_toCommitment_le, no exact slack decomposition."
+      }
+    ],
+    "discovery_basis": "Dedupe 2027-01-01 live: research-branch slugs 1350 with no hash-commitment binding-gap slug (only t1-commitment-trapdoor-extraction-hiding-sum-exact-frontier); bricks index zero bindingAdvantage_toCommitment hits; GitHub searches for bindingAdvantage_toCommitment and keyedCRAdvantage zero hits in pq-theory; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-hash-commitment-binding-keyed-cr-gap-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (imports VCVio.CryptoFoundations.HashCommitment and VCVio.EvalDist.ProbabilityBounds at VCVio@27feb655) and audit Contribution.t1_hash_commitment_binding_keyed_cr_exact_gap_frontier; local assembled lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact gap decomposition of the pinned hash-commitment binding reduction: keyed collision-resistance advantage of bindingAdversary_toKeyedCRAdversary A equals binding advantage against H.toCommitment plus exactly the mass of the same-message distinct-opening collision arm and the distinct-message collision arm whose commitment misses the common hash, proved as a single equality over the pinned declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The equality is for the pinned ProbComp keyed hash family and binding adversary interface with decidable message, opening and commitment equality; it does not prove collision resistance of any concrete hash, does not bound either advantage absolutely, and makes no quantum-query claim."
+}
