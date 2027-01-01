@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Lemma A.1 vanishing counts exact over every finite field, both weight regimes, with attainment iff divisibility",
+  "claim": "Selected theorem LemmaA1Sharp.result (Lean 4.36.0, pinned ArkLib@08dd9464 and Mathlib; no dependencies; axioms propext, Classical.choice, Quot.sound; no sorry). The statement names only pinned declarations: RationalFunctions.regularWeight, RationalFunctions.rationalVanishingSet, RationalFunctions.𝒪, Polynomial.Bivariate.totalDegree, Set.ncard, Nat.gcd and Fintype.card. Setting: F a finite field with q elements, d at least 2, D at least d, H = Y^d - X irreducible of Y-degree d and total degree at most D. (1) Above the Lemma A.1 threshold, for w at least D+1-d, the regular element beta = Y - X^w has weight exactly w and vanishes under exactly 1 + gcd(wd-1, q-1) substitutions over every finite field; this equals the Lemma A.1 bound wd if and only if wd-1 divides q-1. (2) Below the threshold, for w at least 2 and w below D+1-d, the constant regular element beta = X^w - X has weight exactly w and vanishes under exactly 1 + gcd(w-1, (q-1)/gcd(d, q-1)) substitutions; this equals w, the small-weight bound of merged #4985, if and only if w-1 divides (q-1)/gcd(d, q-1). The second formula is strictly stronger than the divisibility condition of part (1): a constant beta can only vanish at a substitution z where a rational root t with t^d = z exists, and the d-th-power obstruction gcd(d, q-1) is exact. Together the two parts give the exact vanishing count of both extremal witnesses over every finite field, not only over fields where the bound is attained, and the exact attainment criterion in each weight regime.",
+  "novelty": "Merged #4985 (today) proved the Lemma A.1 threshold exact when (wd-1) divides q-1 and the small-weight bound of at most w substitutions, with limitations verbatim: 'other fields are not treated' and 'Attainment of the small-weight bound (2) is not formalized'. This record closes both: exact counts 1 + gcd(wd-1, q-1) and 1 + gcd(w-1, (q-1)/gcd(d, q-1)) over every finite field, with attainment if and only if the stated divisibility holds. New steps absent from #4985: the gcd root count for z^N = z over an arbitrary finite field, the constant witness X^w - X with its exact weight, and the exact d-th-power root-existence criterion z^((q-1)/gcd(d,q-1)) = 1, proved through a primitive root and Bezout, which quantifies why small-weight attainment needs more than (w-1) dividing q-1 when gcd(d, q-1) exceeds 1. Copied with disclosure from #4985, not imported: the Eisenstein irreducibility of Y^d - X, the weight of Y - X^w, and its vanishing-set identification; no dependency is declared. Whole-track novelty search 2027-01-01: rationalVanishingSet, regularWeight and rationalVanishingSet attainment each return only #4985; no open PR occupies this family.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4985",
+      "relationship": "Merged today: Lemma A.1 threshold exact under (wd-1) dividing q-1 plus the small-weight bound w; its limitations leave other fields untreated and small-weight attainment unformalized, which this record closes with exact gcd counts in both regimes."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Pinned upstream Appendix-A package: regularWeight, rationalVanishingSet, the ring of regular elements and Lemma A.1 embedding_eq_zero_of_many_rational_roots, used exactly as stated."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps: tightness of the vanishing criterion in the list-decoding half of the pinned proof",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4985",
+        "title": "The vanishing threshold of ArkLib Appendix-A Lemma A.1 is exact in every Y-degree",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Parent result merged 2027-01-01; its stated limitations are the gap closed here.",
+        "priority_evidence": "Merged 2027-01-01T02:38:52Z; limitations verbatim in its submission record."
+      }
+    ],
+    "discovery_basis": "Read the fresh merged limitation first: other fields untreated and small-weight attainment unformalized. The above-threshold witness vanishes exactly at fixed points of z to z^(wd), whose count over any finite field is 1 + gcd(wd-1, q-1). For the small-weight regime the constant witness X^w - X has weight w, but vanishing also needs a rational root t^d = z; that d-th-power condition is exactly z^((q-1)/gcd(d,q-1)) = 1, giving 1 + gcd(w-1, (q-1)/gcd(d,q-1)) and a strictly stronger attainment criterion."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-lemma-a1-vanishing-counts-exact-all-fields.json",
+    "reproduce": "Run pnp check research/submissions/t5-lemma-a1-vanishing-counts-exact-all-fields.json for static diagnostics; hosted Lean verification of LemmaA1Sharp.result. Local isolated bundle (imports exactly as merged #4985 plus Mathlib.FieldTheory.Finite.Basic, as merged #5038) Lean 4.36.0 -DwarningAsError=true clean, zero sorry, axioms propext/Classical.choice/Quot.sound; grind/aesop/omega/simp_all probes all fail."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Not ours: Lemma A.1 and every definition in the statement (ArkLib); Eisenstein, roots of unity, cyclic groups (Mathlib); the parent witnesses and three helper lemmas copied with disclosure from merged #4985. Ours: the gcd root counts over every finite field, the constant small-weight witness, the exact d-th-power root-existence criterion, both attainment iffs, and their Lean development. Work done by an AI coding agent operated by the account holder."
+  },
+  "limitations": "Exact counts are for the two explicit witnesses on H = Y^d - X, d at least 2; no maximum over all H and beta of weight w is claimed in either regime, and other irreducible H may vanish more often below the threshold. Part (2) needs w at least 2 and w below D+1-d. No new proximity-gap, list-size or correlated-agreement bound for Reed-Solomon codes is proved, and the Hensel-numerator weight bounds of the same Appendix-A package are not addressed."
+}
