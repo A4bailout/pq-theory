@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: three-row quartic-quintic-septic centre (x^4,x^5,x^7) vs RS(q,2)^3 exact joint spectrum capped at two, all characteristics (formal)",
+  "claim": "For every finite field F with q=|F|, Contribution.result gives: (1) for the three-row interleaved Reed-Solomon code RS(q,2)^3 against the received triple (x^4,x^5,x^7), writing k for the joint agreement count of a triple of affine lines, every line triple has k<=2, and k=2 forces the agreement set to be exactly a pair {x,y} with x!=y; (2) sharpness with uniqueness: for every pair x!=y there is exactly one line triple whose agreement set is exactly {x,y}; (3) writing c_i for the number of line triples with k=i, c_0+c_1+c_2=q^6, c_1+2*c_2=q^4 and 2*c_2=q*(q-1), so c_2=q*(q-1)/2. Hence the joint list at agreement three or more is empty in every characteristic, although dropping any one row leaves a two-row centre whose joint frontier is three or four (quartic-quintic and quartic-septic attain four, quintic-septic attains three): the cap at two is a genuinely three-row phenomenon, and no row is redundant.",
+  "novelty": "Summit T5 interleaved Reed-Solomon proximity, a non-consecutive three-row exact joint spectrum: the received triple (x^4,x^5,x^7) against RS(q,2)^3 has joint agreement at most two in every characteristic, with exact census and a unique extremal line triple for every agreement pair. The obstacle is new relative to the consecutive triple: three joint positions x,y,z force the complete homogeneous symmetric sums h2, h3 and h5 of {x,y,z} all to vanish (quartic, quintic and septic slope equalities), and the identity h5-(x+y+z)^5=A*h2+B*h3 (A=-5*sum_{sym}x^2y-12xyz, B=xy+xz+yz) then forces x+y+z=0, hence xy+xz+yz=xyz=0 and two positions coincide. Unlike the consecutive case no h1 vanishing is available from any row, and unlike odd triples (where the septic row is redundant given the cubic-quintic pair) every row here is essential: each two-row sub-centre attains joint agreement at least three for suitable q. Census relations come from the first two moments: each position lies on exactly q^3 line triples and two distinct positions on exactly one. Brute-force census verified for q=2,3,5,7,11,13 (e.g. q=11: (c_0,c_1,c_2)=(1756975,14531,55)) before formalizing.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #5062 (merged, credited), three-row consecutive monomial centre (x^3,x^4,x^5) vs RS(q,2)^3 capped at two; PR #5029 (merged) interleaved quartic-quintic (x^4,x^5) and PR #5061 (merged) interleaved quartic-septic (x^4,x^7) vs RS(q,2)^2",
+      "relationship": "Closest neighbours and our own prior work. #5062 is the consecutive triple, proved via h1=h2=h3=0 where the cubic row supplies h1=x+y+z=0 directly. Here the centre is the non-consecutive triple (x^4,x^5,x^7): no row supplies h1, the vanishing sums are h2=h3=h5=0, and x+y+z=0 must be extracted from the quintic-degree identity h5-(x+y+z)^5=A*h2+B*h3, an obstruction with no analogue in #5062. The two-row sub-centres (x^4,x^5) and (x^4,x^7) are #5029/#5061 with joint frontier four, so neither implies the three-row cap, census or uniqueness. No claim from those PRs is repeated."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4904 (merged), interleaved cubic-quintic (x^3,x^5) vs RS(q,2)^2; PR #5083 (closed, merit-rejected), cubic centre x^2*y vs affine-linear RM(1,2)",
+      "relationship": "#4904 is why odd triples such as (x^3,x^5,x^7) were rejected as candidates during this hunt: its antipodal triple classification makes the septic row redundant. The present centre avoids that redundancy (every row essential, verified by two-row frontiers). #5083 was a bivariate centre companion of credited pr-3440; the present result is univariate interleaved with a distinct divided-difference obstacle and does not revisit that root."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4469 (closed), interleaved x^5/x^6/x^9 rows vs RS dimension three; PR #75 (merged), RS pencil x^(n+1)+z*x^n joint agreement max(2,gcd(n,q-1))",
+      "relationship": "Three-row and pencil neighbours in different models: dimension three per row with agreement five, and two-row pencil joint agreement. Neither treats the (x^4,x^5,x^7) centre against RS(q,2)^3, its cap at two, census or extremal uniqueness."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and correlated agreement (interleaved RS joint agreement)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Fresh duplicate sweep 2027-01-01 via gh search prs on MuncleUscles/pq-theory, no 403: control query epsPg returned merged #3587/#5008 (and #4963/#4827); queries quartic-quintic-septic, x^4,x^5,x^7, three-row quartic, three-row monomial, antipodal triple agreement returned no (4,5,7) root (nearest #4469 closed dimension-three, #5062 merged consecutive triple, #5029/#5061 merged two-row sub-centres). Candidate found by computational spectrum search over three-row exponent triples: (4,5,7) spectrum {0,1,2} with c_2=q(q-1)/2 at q=2,3,5,7,11,13, while odd triples (3,5,7) were killed as redundant-row companions of merged #4904 and consecutive triples as companions of credited #5062."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-three-row-quartic-quintic-septic-joint-rs2-exact-spectrum.json",
+    "reproduce": "Bundle imports Mathlib tactic/Finset/polynomial-root modules only; theorem Contribution.result. Compiled locally with Lean 4.36.0 against the pinned Mathlib closure, standard axioms only (propext, Classical.choice, Quot.sound), wrapper compile clean, no sorry/native_decide. Automation self-test: simp leaves all three statement parts unsolved."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2d488ad69619dbd68061f8C7130F242387AA2c1b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Brute-force spectrum search over three-row centre families, redundancy analysis killing odd/consecutive triples, three-row cap via h2=h3=h5=0 and the identity h5-(x+y+z)^5=A*h2+B*h3, extremal uniqueness per agreement pair, and census moment relations; formalized in Lean."
+  },
+  "limitations": "Full domain F, dimension two per row, and the specific triple (4,5,7) only. Census is stated as exact moment relations, from which c_2=q*(q-1)/2 follows. Two-row frontier attainments quoted in the claim are for suitable q (as in the merged two-row neighbours), not every q."
+}
