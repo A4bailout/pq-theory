@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: zero-error RS list recovery with k = l = 2: a five-point domain needs all five points iff |F| >= 5 and x^2 = x + 1 has a root, every field",
+  "claim": "Over every field F, zero-error Reed-Solomon list recovery with k = 2 (lines) and lists of size at most 2 needs five points on some domain exactly when x^2 = x + 1 has a root in F and F has at least five elements; otherwise four points decide on every domain. Theorem GoldenPent.result (Lean 4.36.0, Mathlib only, the six imports of credited #5031; one dependency, #5031; axioms propext, Classical.choice, Quot.sound); the statement mentions only Mathlib declarations. Setting of #5031: D a finite subset of F, an input list L x (a finite set) at each point, and S ⊆ D is consistent when some polynomial p of degree < 2 has p(x) ∈ L x for every x in S.\n(1) For every field F: there are a domain D of 5 points and lists of size at most 2 on D such that every proper subset of D is consistent and D is not, if and only if some t in F has t^2 = t + 1 and F has at least five elements.\n(2) For every field F: [for every domain D and lists of size at most 2 on D, D is consistent iff every subset of at most 4 points is] if and only if not (such a root and five elements).\nReading. The number k l + 1 = 5 of #5031 (1) is needed over F exactly when F contains a root of x^2 - x - 1 (the golden ratio); otherwise 4 points suffice on every domain. In the proof, every five-point extremal configuration is a pentagon of lines with a cyclic pattern of agreements, and the root is the cross-ratio t = -(x0 - x3)(x1 - x2)/((x0 - x2)(x1 - x3)) of four of its points. Examples with a root: F_5, F_9, F_11, F_16, F_19, F_29, the reals; without: F_7, F_8, F_13, F_17. In characteristic 5 the root 3 always exists; a finite field of characteristic 2 has one iff it contains F_4. Summit T5.",
+  "novelty": "New:\n1. Necessity: a five-point configuration forces a root of x^2 - x - 1, over every field. #5031's limitations: \"for k = l = 2 an exhaustive search over prime fields ... finds five positions that are all needed ... exactly when x^2 = x + 1 has a root ...; that criterion is an observation, not proved\". The proof counts agreements (at every point the four other fits split 2+2, every pair of fits agrees exactly once, so the pattern is cyclic up to relabelling) and then uses a cross-ratio identity.\n2. Sufficiency beyond #5031 (3), which needs an element of order 5: an explicit pentagon from any root, so also F_19, F_29, F_25, F_64 and infinite fields with a root, such as the reals.\n3. Part (2): four points decide on every domain over every field without a root. The open #5075 (filipmm) proves 4 over every field on domains of at least six points; here every domain is covered, for these fields.\nReused: part (2) applies #5031 (1) (k l + 1 points decide) as a declared dependency. Nothing else of #5031 is used.",
+  "limitations": "Only k = l = 2. The extremal configurations for k = 2 and larger l (the (2l+1)-gons named in #5075) are not treated, nor any k >= 3. For fields without a root, part (2) shows that 4 points suffice; whether 3 suffice over some field is not determined. Fields with fewer than five elements have no five-point domain (F_4 has a root), which is why the second condition appears. Zero errors only. Existence only: no count of codewords meeting the lists and no algorithm. Specific to Reed-Solomon codes; no claim about any protocol.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031 (credited, instasamer): zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain",
+      "relationship": "Declared dependency: its part (1) at k = l = 2 gives part (2) here. Its limitations call the golden-ratio criterion at k = l = 2 an observation, not proved; part (1) here proves it. Its part (3) covers fields with an element of order 5."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5075 (open, filipmm): zero-error RS list recovery on long domains: k l points decide on domains of at least k l + 2 points iff k, l >= 2",
+      "relationship": "At (2, 2) it gives 4 points on domains of at least six points over every field, and says the golden-ratio observation is not treated. Part (2) here covers five-point domains too, for fields without a root. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055 (credited, instasamer): RS list recovery with e errors is decided on l(k+e)+e+1 points",
+      "relationship": "At e = 0 it is #5031's bound; its attainment condition e+1 | k-1 says nothing at e = 0. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4843 (credited, ours): RS proximity is decided on max(2e+2, k+e+1) points",
+      "relationship": "The same local-to-global question for a single received word with errors, no lists; it meets this record only at l = 1. Not used."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pr-5031-6f7ad5cb6ade-6add23facda9",
+      "use": "result applies ListHelly.result conjunct 1 with k = l = 2: a domain is consistent iff every subset of at most five points is. Part (2) then needs only five-point subsets, which part (1) settles.",
+      "importance": "Gives the reduction to five points in part (2), so #5031's double count is not proved again. Part (1) does not use it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the counting and cross-ratio proof, the explicit pentagon, and the Lean formalization."
+  },
+  "research_direction": "Summit T5 list recovery of Reed-Solomon codes: exact number of positions that decide zero-error list recovery, per field",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031",
+        "title": "zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record whose limitation ('that criterion is an observation, not proved') is proved here.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      }
+    ],
+    "discovery_basis": "On 2027-01-01 searched the titles and bodies of pq-theory PRs of every state (to #5081) and the credited records and bundle sources for golden, pentagon, x^2 = x + 1, x^2 - x - 1, list recovery, k = l = 2 and zero-error: the criterion is named as open in #5031 and #5075 only. A brute-force search in plain Python over F_5, F_7, F_8, F_9, F_11, F_13, F_16, F_17 and F_19 matched the criterion before the proof; nothing rests on it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-list-recovery-k2-l2-five-points-needed-iff-golden-root.json",
+    "reproduce": "pnp check research/submissions/rs-list-recovery-k2-l2-five-points-needed-iff-golden-root.json --lean"
+  }
+}
