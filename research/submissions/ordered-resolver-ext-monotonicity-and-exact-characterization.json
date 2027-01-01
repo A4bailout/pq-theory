@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Exact leastness iff, order-lowering monotonicity, and multi-insert stability for OrderedResolver.resolvePair",
+  "claim": "For any finite linearly ordered pair types A, B, encoding encode : A × B → X with RoleDecoder decoder, target digest u, and partial-table extension D₁ ≤ D₂ (every defined entry of D₁ persists in D₂): (1) characterizes resolvePair encode D₁ u = some p exactly as D₁ (encode p) = some u and toLex p ≤ toLex q for all q with D₁ (encode q) = some u; (2) proves unconditional order-lowering monotonicity: if resolvePair encode D₁ u = some p₁, then resolvePair encode D₂ u = some p₂ for some p₂ with toLex p₂ ≤ toLex p₁ (never dropping to none or moving upward, even under arbitrary new duplicate outputs); and (3) proves multi-insert stability: whenever newly inserted entries in D₂ avoid u, resolvePair encode D₂ u = resolvePair encode D₁ u and every selected pair remains decoded from a supported entry in D₂.",
+  "novelty": "VCVio.CryptoFoundations.MerkleTree.OrderedResolver proves only one-way soundness (resolvePair_spec), uniqueness (resolvePair_eq_some), and single-entry update stability (resolvePair_update). This establishes the exact iff characterization, unconditional lexicographic monotonicity under arbitrary table extensions, and multi-insert stability preserving RoleDecoder witnesses.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/OrderedResolver.lean",
+      "relationship": "Defines leastOf, leastPre, resolvePair, and proves single-entry resolvePair_update; this adds exact iff characterization, arbitrary table-extension monotonicity, and multi-insert stability with RoleDecoder recovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with open PRs or credited PRs targeting OrderedResolver."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Canonical table-based Merkle transcript extraction used in QROM/QRPM extractability proofs."
+    }
+  ],
+  "research_direction": "Summit T1 ordered Merkle extractor resolver stability and monotonicity under table extensions (OrderedResolver).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/OrderedResolver.lean",
+        "title": "VCVio OrderedResolver.lean",
+        "authors": [
+          "Quang Dao",
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines resolvePair, leastPre, leastOf, and RoleDecoder anchored directly in PqtOrderedResolver.result.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 (incl. VCVio#1547) in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Establishes leastOf_iff using Finset.mem_of_min, Finset.min_le, and Finset.le_min, lifts it to leastPre_iff and resolvePair_iff, proves order-lowering monotonicity via Finset.min_of_nonempty on the enlarged filter set, and proves multi-insert stability via filter_congr plus RoleDecoder.decode_encode."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ordered-resolver-ext-monotonicity-and-exact-characterization.json",
+    "reproduce": "open-agent check research/submissions/ordered-resolver-ext-monotonicity-and-exact-characterization.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7106D7698fFeee0eC40F1368ac957295AFF713A1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtOrderedResolver.result with zero candidate-defined constants in its public statement and private lemmas leastOf_iff, leastPre_iff, resolvePair_iff, resolvePair_mono_ext, resolvePair_ext_stable, and leastPre_roleDecoder_ext."
+  },
+  "limitations": "Assumes finite linearly ordered domains A and B so the minimum element of every nonempty candidate set exists."
+}
