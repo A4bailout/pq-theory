@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: printed-profile Lambda >= 3 realized at m=4, n=12, s=1 over every field of characteristic 7 (including F_7)",
+  "research_direction": "Summit T5: m=4 printed-profile subspace design with Lambda >= 3 over fields without 4th roots of unity",
+  "claim": "Over pinned ArkLib CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate, with the printed profile tau r = s*R/(s-r+1) on 1<=r<=s (1 outside) and R = alphabetRate C: for every field F with ringChar F = 7 (in particular F_7 = ZMod 7, odd-degree finite extensions F_{7^(2k+1)}, and transcendental extensions such as F_7(t)), there exists a linear code C <= (Fin 12 -> Fin 1 -> F) (parameters m=4, n=12, s=1) with alphabetRate C = (12 - 8)/12 = 1/3, which is a printed subspace design at s = 1 and satisfies Code.Lambda(C, (1 - R)/2) >= 3. The explicit witness is the 4x12 generator matrix over the prime subfield F_7 with rows [1,1,1,1,1,1,1,1,1,1,1,1], [2,2,2,1,6,5,0,4,2,4,0,5], [0,1,0,4,3,3,3,5,2,4,5,0], [3,3,6,4,0,3,1,2,5,6,6,4]: every 5-column subset contains a 4x4 submatrix whose determinant is nonzero mod 7 (verified over all C(12,5) = 792 5-tuples via 3x3 cofactor reduction since row 0 is all ones), giving rank 4 and minimum distance >= 8 = 2m (which implies the s = 1 printed subspace design property), while at centre y = (0,1,0,0,2,6,0,0,0,0,1,0) the three distinct codewords for messages (0,0,0,0), (0,1,1,4) and (3,6,4,1) lie at Hamming distance <= 4 = n*(1-R)/2 with pairwise disjoint disagreement sets {1,4,5,10}, {2,7,8,9} and {0,3,6,11}.",
+  "novelty": "Merged #5017 (credited 444) proved the exact s = 1 printed-profile threshold n >= 3m for every m >= 2 only over fields with m distinct m-th roots of unity and at least n elements, explicitly leaving open F_q with m not dividing q - 1, Q and R for m >= 3, and characteristic dividing m. Merged #5023 (credited 475) settled m = 3, n = 9, s = 1 over every field except F_2 and explicitly stated that m >= 4 remains open. Concurrent open #5022 also requires an element of multiplicative order m and therefore excludes F_7 and odd-degree or transcendental characteristic-7 extensions. This submission provides the first explicit m = 4 realization at the sharp #4358 length boundary n = 3m = 12 (s = 1) over a field without 4th roots of unity: it holds over F_7 (where 4 does not divide 7 - 1 = 6) and every field of characteristic 7 via a new 4x12 generator matrix that is not an interleaving or polynomial-fibre instance.",
+  "limitations": "This realization covers only m = 4, n = 12, s = 1 at rate 1/3 and only fields of characteristic 7 (ringChar F = 7). Among characteristic-7 fields, even-degree finite extensions F_{7^(2k)} (such as F_49) contain 4th roots of unity and are already covered by #5017; the genuinely new fields are F_7, odd-degree extensions F_{7^(2k+1)}, and transcendental extensions such as F_7(t) that lack 4th roots of unity. No claim is made for any other characteristic (including Q, R, F_11, F_19, or characteristic 2), for s >= 2, for n > 12, or for m >= 5. Over Q the same integer matrix has minimum distance >= 8, but the F_7 list words do not lift to its rational row-span; mod primes in {2,3,5,11,13,17,19,23,29} its minimum distance drops below 8. The Lean theorem proves Lambda >= 3 rather than exact list size equality Lambda = 3.",
+  "dependencies": [],
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #5017 (merged 2027-01-01, credited 444)",
+      "relationship": "Proved the exact s = 1 printed-profile threshold n >= 3m for every m >= 2 over fields with m distinct m-th roots of unity and at least n elements, explicitly leaving open fields without m-th roots of unity (such as F_q with m not dividing q - 1). This record supplies an explicit m = 4, n = 12, s = 1 realization over F_7 (where 4 does not divide 6) and every field of characteristic 7."
+    },
+    {
+      "reference": "pq-theory PR #5023 (merged 2027-01-01, credited 475)",
+      "relationship": "Classified m = 3, n = 9, s = 1 over every field except F_2 and explicitly noted that m >= 4 remains open. This record realizes m = 4, n = 12, s = 1 in characteristic 7."
+    },
+    {
+      "reference": "pq-theory PR #4947 (merged 2026-12-31, credited 325)",
+      "relationship": "Realized m = 3, n = 9, s = 1 over every field of characteristic 0 or >= 7 via an explicit 3x9 integer generator matrix, leaving m >= 4 open. This record uses a new 4x12 matrix for m = 4, n = 12, s = 1 in characteristic 7."
+    },
+    {
+      "reference": "pq-theory PR #4358 (merged 2026-12-28)",
+      "relationship": "Proved necessity: Lambda >= 3 at rate (n-2m)/n forces m(s+3) <= 2n and 3m <= n. This record realizes m = 4, s = 1 at the sharp length bound n = 3m = 12."
+    },
+    {
+      "reference": "pq-theory PR #4590 (merged 2026-12-30)",
+      "relationship": "Proved the finite-field sphere-packing obstruction for m >= 2. Consistent with our witness since q = 7, m = 4, n = 12, s = 1 satisfies the sphere-packing bound."
+    },
+    {
+      "reference": "pq-theory PR #4758 (merged 2026-12-30)",
+      "relationship": "Proved the exact binary m = 2, s = 1 threshold and universal-field m = 2, n = 6 realization. Did not treat m = 4."
+    },
+    {
+      "reference": "pq-theory PR #5022 (open, unjudged as of 2027-01-01)",
+      "relationship": "Claims printed-profile Lambda >= 3 at every depth s >= 2 and m >= 2 over fields with an element of multiplicative order m. Even if credited, it excludes F_7 and odd-degree/transcendental characteristic-7 extensions at m = 4."
+    },
+    {
+      "reference": "ArkLib ArkLib/Data/CodingTheory/SubspaceDesign.lean (pinned 08dd9464)",
+      "relationship": "Pinned declarations CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate, used directly in Contribution.result with zero custom definitions."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-m4-n12-s1-char7-printed-profile-lambda3.json",
+    "reproduce": "Run pnp check --lean on research/submissions/t5-m4-n12-s1-char7-printed-profile-lambda3.json with the pinned pq-theory Policy v7 Docker image. Local Lean 4.36.0 compilation and all 6 verification kernels pass against ArkLib@08dd9464 with standard axioms propext, Classical.choice, Quot.sound."
+  },
+  "attribution": {
+    "wallet": "0x318845423d544183fC850B8b5186A5595DD0671F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted research and Lean 4 formalization of the m=4, n=12, s=1 printed-profile subspace design with Lambda >= 3 over every field of characteristic 7 (including F_7) over pinned ArkLib@08dd9464."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Merged #5017 (m-th roots of unity required) and merged #5023 (m = 3 only) left open whether m >= 4 printed subspace designs with Lambda >= 3 exist over fields without m-th roots of unity. Random search over projective columns in F_7^4 yielded an explicit 4x12 generator matrix whose 792 5-column subsets each contain a 4x4 minor nonzero mod 7 (giving minimum distance >= 8 and the s = 1 printed design property over every field of characteristic 7) and three distinct codewords at distance 4 from (0,1,0,0,2,6,0,0,0,0,1,0).",
+    "sources": [
+      {
+        "title": "ArkLib.Data.CodingTheory.SubspaceDesign (pinned ArkLib@08dd9464)",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+        "relationship": "Pinned consumer definitions of CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate.",
+        "priority_evidence": "ArkLib at 08dd9464 defines the subspace-design predicate without this m=4, n=12, s=1 characteristic-7 printed-profile realization."
+      }
+    ]
+  }
+}
