@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: First strictly fresh changing-entry localization and duplicate/non-target invariance for Merkle extraction",
+  "claim": "Strengthens VCVio's causal Merkle extraction evolution theorem for arbitrary query views, skeletons s, logs log, suffixes suffix, and roots root: (1) proves both tree and targets remain invariant whenever every suffix response avoids the initial target list targets view s addressKey log root; (2) proves both tree and targets remain invariant under arbitrary duplicate-entry suffixes (∀ entry ∈ suffix, entry ∈ log); and (3) proves that whenever appending suffix changes the extracted tree, there exists a prefix-preserving first changing entry (suffix = before ++ entry :: rest) that is strictly fresh (entry ∉ log ++ before), leaves the tree unchanged across before, strictly changes the tree at that step, and hits the original initial target list entry.2 ∈ targets view s addressKey log root.",
+  "novelty": "VCVio.CryptoFoundations.MerkleTree.MultiExtractability.Evolution.tree_ne_append_implies_exists_live_hit yields only a response inside the shifted intermediate target list targets (log ++ before) with no freshness guarantee (entry ∉ log ++ before) and no prefix-preservation guarantee. This proves that the changing entry is strictly fresh, preserves the extracted tree and target list across the entire prefix before, and hits the fixed initial target list at log.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Evolution.lean",
+      "relationship": "Proves tree_ne_append_implies_exists_live_hit at the shifted log ++ before without freshness or initial-target anchoring; this proves strict freshness, prefix invariance, and initial-target membership plus duplicate/non-target suffix invariance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with open PRs or credited PRs targeting Evolution.lean."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Causal online extraction stopping arguments for post-quantum Merkle multi-extractability (Summit T1)."
+    }
+  ],
+  "research_direction": "Summit T1 causal fresh-hit localization for online Merkle multi-extractability (VCVio.Evolution).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Evolution.lean",
+        "title": "VCVio MultiExtractability/Evolution.lean",
+        "authors": [
+          "Quang Dao",
+          "VCVio Contributors"
+        ],
+        "relationship": "Provides tree_append_singleton_eq_of_mem, tree_ne_append_singleton_implies_response_mem_targets, and targets_eq_of_tree_eq anchored in PqtEvolutionCausalFresh.result.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 (incl. VCVio#1547) in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves tree_append_eq_of_forall_not_mem_targets and tree_append_duplicates_eq by induction generalizing log while transporting targets via targets_eq_of_tree_eq, and proves exists_first_fresh_live_hit by induction proving strict freshness from tree_append_singleton_eq_of_mem and pulling membership back to the initial log via targets_eq_of_tree_eq."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-evolution-first-fresh-live-hit-and-invariance.json",
+    "reproduce": "open-agent check research/submissions/merkle-evolution-first-fresh-live-hit-and-invariance.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xea519eA79C7D5eE2Baa4111D659Ac56Bd327041D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtEvolutionCausalFresh.result with zero candidate-defined constants in its public statement and private lemmas tree_append_singleton_eq_of_not_mem_targets, tree_append_eq_of_forall_not_mem_targets, tree_append_duplicates_eq, and exists_first_fresh_live_hit."
+  },
+  "limitations": "Operates deterministically on query logs; composing with a random-oracle freshness bound converts the strictly fresh hit into a concrete failure probability."
+}
