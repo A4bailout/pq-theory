@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: univariate multiplicity code epsPg exact one multiplicity step past a third of capacity: min(f+1,q-1)/q for f >= 2, 3/q at radius 1/n",
+  "claim": "Exact proximity-gap error epsPg of ArkLib's univariate multiplicity code past a third of the capacity radius, on the Summit T5 ladder (proximity gaps of Reed-Solomon-type codes). Selected theorem Epb.result (Lean 4.36.0, Mathlib, pinned ArkLib@08dd9464: ProximityGap.epsPg and epsCa, CoreDefinitions.mcaError, ReedSolomon.Multiplicity.umCode, all imported unchanged; no dependencies). For a domain D : ι ↪ F of n points, multiplicity s >= 2, degree bound k with ringChar F = 0 or k <= ringChar F, q = |F| and f = floor(delta n):\n(1) if f >= 2, 3f <= n and k < s(n-3f+1), then epsPg(umCode D k s, delta) = min(f+1, q-1)/q;\n(2) if f = 1, q >= 4 and s(n-3) < k < s(n-2), then epsPg = 3/q, strictly above 2/q, and 3/q is a lower bound for epsCa(delta, delta) and for the affine-line mcaError.\nCredited #4963 proved epsPg = min(f+1, q-1)/q for k <= t(n-3f), i.e. up to a third of the capacity radius n - k/s, and its limitations assert no value above it. This record extends the exact value by s-1 dimensions, to every k < s(n-3f+1): for f >= 2 #4963's value persists, while at radius 1/n it fails and the value is 3/q. In words: on a line u0 + γ u1 that is not entirely within f blocks of the code, at most min(f+1, q-1) points (f >= 2), or 3 points (f = 1), are within f blocks, and lines attaining these counts exist. Every finite field and every domain meeting the hypotheses is covered.",
+  "novelty": "New:\n1. A pencil lemma: a two-dimensional space of polynomials of degree at most s(f+1)-2, below the characteristic, has no four pairwise non-proportional members with roots of order s on four pairwise disjoint f-point sets (a Wronskian degree count, s >= 2).\n2. A four-point lemma: past a third of capacity, a nonzero second difference of three closest codewords forces their error sets to be disjoint of size f, and then a fourth close challenge contradicts 1. So a line has at most 3 close challenges or all its closest codewords lie on one line.\n3. The value 3/q at radius 1/n, attained by a new line on three blocks (close at exactly three challenges, far elsewhere by 1), which shows that #4963's formula does not extend there.\nReused or proved again: #4963's incidence count for collinear closest codewords, its indicator-jet line and its closeness helpers, copied from #4963 and adapted to the new range (its own lemmas assume k <= t(n-3f) and are not called); part (1) contains #4963's range with t = s. Pinned ArkLib's root-multiplicity lemma and its chain epsPg <= epsCa <= mcaError.",
+  "limitations": "Exact values only for k < s(n-3f+1) when f >= 2 and for s(n-3) < k < s(n-2) when f = 1; the next dimension is not treated, and at f = 1, k = s(n-2) small cases give 3 or 4 depending on the domain (in line with credited #4163). Needs s >= 2 and characteristic 0 or at least k; #4963's weaker condition (effective multiplicity t at most the characteristic) is not covered. Part (2) assumes q >= 4. The bundle (47 KB) is above 32,768 B, so its source is not shown to the reader; it consists of the pencil lemma, the four-point lemma, the upper bound and the two lower bounds.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 Data/CodingTheory/ProximityGap/Errors.lean (epsPg, epsCa, epsPg_le_epsCa, epsCa_le_mcaError_affineLine) and ReedSolomon/Multiplicity.lean (umCode, pow_dvd_of_eval_iterate_derivative_eq_zero)",
+      "relationship": "Pinned definitions of the code and the error functionals, imported unchanged; upstream never evaluates epsPg for umCode."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4963 (credited, hiramoni54644995-hue): UM epsPg exact min(f+1,q-1)/q below third capacity radius",
+      "relationship": "Exact value for k <= t(n-3f) and only an upper bound above; this record gives the exact value for s-1 further dimensions and finds the value 3/q at f = 1. Its incidence count and indicator line are copied from it and adapted."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3587 (credited): Reed-Solomon epsPg exact frontier min(q-1,e+1)/q for n >= 3e+d",
+      "relationship": "The Reed-Solomon case (s = 1), where the band treated here is empty; its witness shows the Reed-Solomon value changes just past the threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4163 (credited, playfaculty): a quartic square test for exact one-error MCA of two-jet multiplicity codes",
+      "relationship": "Line mcaError at s = 2, k = 2n-4, radius 1/n: 3/q or 4/q by a square condition. That is the boundary k = s(n-2) just above our f = 1 range; different functional and dimension."
+    },
+    {
+      "reference": "Mathlib Mathlib/RingTheory/Polynomial/Wronskian.lean (Polynomial.wronskian, natDegree_wronskian_lt_add, IsCoprime.wronskian_eq_zero_iff)",
+      "relationship": "The Wronskian and its degree bound, used in the pencil lemma."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proofs and the Lean formalization."
+  },
+  "research_direction": "Summit T5 proximity gaps: exact line errors of univariate multiplicity codes beyond the third-of-capacity radius",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "On 2027-01-01 the exact epsPg numerator was computed by brute force in plain Python (syndrome space, all lines) for multiplicity codes with s = 2, 3 over fields of 5 to 23 elements and several domains; the value 3 at radius 1/n appeared in every case of the range above, and the proof followed. The titles and bodies of all pq-theory PRs up to #4996 and all credited records were searched for epsPg, proximity-gap error and multiplicity-code line errors: only #4963 treats epsPg for this code.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4963",
+        "title": "T5 UM epsPg exact min(f+1,q-1)/q below third capacity radius",
+        "authors": [
+          "hiramoni54644995-hue"
+        ],
+        "relationship": "The credited result below a third of capacity that this record extends; parts of its proof are copied from it and adapted.",
+        "priority_evidence": "Merged into pq-theory research on 2026-12-31."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib proximity-gap errors and univariate multiplicity codes",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned definitions of epsPg, epsCa, mcaError and umCode.",
+        "priority_evidence": "Pinned library of pq-theory Policy v7 at commit 08dd9464."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/um-epspg-exact-one-multiplicity-step-past-third-capacity.json",
+    "reproduce": "pnp check research/submissions/um-epspg-exact-one-multiplicity-step-past-third-capacity.json --lean"
+  }
+}
