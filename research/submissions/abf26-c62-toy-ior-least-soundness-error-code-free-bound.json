@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: least soundness and knowledge error of the ABF26 C6.2 toy IOR, a code-free bound, and winningSetUpperBound strictly loose (formal)",
+  "claim": "A code-free bound 1/|F| + (1 - 1/|F|)(1 - 1/n)^t on the least soundness and knowledge error of ABF26 Construction 6.2, the three-round toy-problem IOR of ArkLib (the error computed exactly), and the pinned winningSetUpperBound shown strictly loose. Theorem ToyC62.result (Lean 4.36.0, ArkLib@08dd9464 with VCVio@27feb655 and Mathlib; no dependency), stated over pinned declarations only: Spec.oracleVerifier (ToyProblem/Spec/General.lean line 508), Spec.outputRelationFor (line 286), ViolatingInstance, winningSetDensity and winningSetUpperBound (SoundnessBounds.lean lines 1107, 1145, 1355). For every finite index type ι (n = |ι|), finite field F (q = |F|), F-module alphabet A, k, t, linear encoder encode, radius δ >= 0 and every init and impl, with V the C6.2 verifier, R the relaxed input relation at δ, D = winningSetDensity, U = winningSetUpperBound = (1-δ)^t + D(1 - (1-δ)^t) and\nε = the supremum over violating instances (v, μ1, μ2, f1, f2) of (1/q) Σ_γ max over messages g with g·v = μ1 + γμ2 of (#{i : encode g i = f1 i + γ f2 i}/n)^t (0 if no such g):\n(1) ε is the least e with V.knowledgeSoundness init impl R Set.univ e (the notion of upstream's own C6.2 theorem), and (2) the least e with V.soundness init impl R.language Set.univ e;\n(3) ε <= 1/q + (1 - 1/q)(1 - 1/n)^t, for every code and radius;\n(4) 1/q <= ε and D(1-δ)^t <= ε;\n(5) ε + (D - 1/q)(1 - (1 - 1/n)^t) <= U, and ε < U whenever t >= 1 and δ < 1.\nIn words: the best prover answers each challenge γ with the constraint-satisfying message that agrees with f1 + γf2 on the most positions, and then passes t independent uniform spot checks; no prover does better. On a violating instance at most one γ has a perfectly agreeing answer, which gives (3). Where D = 1 (for example credited #4438's F3 code at δ = 1/5) U = 1, while ε < 1 for t >= 1. Summit T5: protocol-level soundness of the ABF26 toy reduction.",
+  "novelty": "New:\n1. The lower bound for C6.2: an optimal prover whose acceptance equals the instance's value, against every straightline extractor, so ε is the minimal error. Upstream proves only the upper bound U and says it is \"not claimed to equal the optimal full-protocol adversarial acceptance probability\" (SoundnessBounds.lean lines 1347-1354).\n2. The matching upper bound for every prover, through a per-challenge average over the first challenge; upstream splits the challenges only into winning and non-winning, which is why its bound is U.\n3. The code-free bound (3), the gap (5) and the strict looseness of U for every code, radius δ < 1 and t >= 1.\nReused: ArkLib's protocol, relations, game lemmas (OracleReduction/Security/RbrGame.lean) and extractor bridges (knowledgeSoundness_iff_relationSoundness, relationSoundness_of_soundness); the prover-run unfolding follows upstream's private prover_run_map_eq. Credited #4955 proved the exact error of the one-round Construction 6.9 and left C6.2 open; none of its proofs is used.",
+  "limitations": "ε is the supremum of the optimal prover's acceptance over violating instances; it is not reduced to a coding-theoretic quantity, as #4438 did for D. The bound (3) is not claimed sharp for a given code, and at small D and δ >= 1/n the pinned U can be below it; (5) gives the improvement over U that always holds. Round-by-round knowledge soundness of C6.2 is not treated. Everything is information-theoretic: provers and extractors are unbounded, as in the pinned notions. The bundle is above 32,768 B, so the evidence carries a summary of its source.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/ToyProblem/Spec/General.lean and Spec/KnowledgeSoundness.lean (oracleVerifier, outputRelationFor, oracleVerifier_knowledgeSoundness_winningSetUpperBound)",
+      "relationship": "Pinned Construction 6.2 and its knowledge-soundness upper bound U, imported unchanged; this record gives the exact least error and shows U strictly loose."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/ToyProblem/SoundnessBounds.lean (ViolatingInstance, winningSetDensity, winningSetUpperBound)",
+      "relationship": "Pinned quantities of the statement; the docstring of winningSetUpperBound says it is not claimed optimal, which this record settles."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4955 (credited): the ABF26 C6.9 toy IOR's least knowledge, soundness and rbr-knowledge errors equal the winning-set density",
+      "relationship": "Exact errors of the one-round Construction 6.9; its limitations say no lower bound for C6.2 is proved. This record does C6.2; none of its proofs is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4438 (credited): exact ABF26 toy-problem winning-set density, and an F3 code where it is 1",
+      "relationship": "Computes D coding-theoretically; its F3 code is an example where U = 1. Not used as a dependency."
+    },
+    {
+      "reference": "G. Arnon, D. Boneh, G. Fenzi, Open Problems in List Decoding and Correlated Agreement (ABF26), Section 6",
+      "relationship": "Source of Construction 6.2, Lemma 6.6 and Definition 6.11, formalised in ArkLib."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proofs and the Lean formalization."
+  },
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: protocol-level soundness errors of the ABF26 toy reduction built on correlated agreement",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/SoundnessBounds.lean",
+        "title": "ArkLib toy problem: winning-set density and winningSetUpperBound",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Gives the C6.2 upper bound U and states it is not claimed optimal; this record proves the least error and its bounds.",
+        "priority_evidence": "Pinned at ArkLib 08dd9464 in pq-theory Policy v7; the docstring states the gap."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4955",
+        "title": "Summit T5: the ABF26 C6.9 toy IOR's least errors equal the winning-set density (credited)",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Credited record whose limitation 'no lower bound for C6.2 is proved here' is settled by this record.",
+        "priority_evidence": "Merged into pq-theory research on 2026-12-31 and credited."
+      }
+    ],
+    "discovery_basis": "On 2027-01-01 searched the titles and bodies of pq-theory PRs of every state (up to #4996) and every credited record for winningSetUpperBound, Construction 6.2, C6.2, toy problem, ToyProblem, spot-check, optimal adversary, lower coupling and winning set: only #4955, #4438 and #2519, none on the C6.2 lower bound. Every bound was checked by brute force in plain Python over F2 and F3 before the proof; nothing rests on it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/abf26-c62-toy-ior-least-soundness-error-code-free-bound.json",
+    "reproduce": "pnp check research/submissions/abf26-c62-toy-ior-least-soundness-error-code-free-bound.json --lean"
+  }
+}
