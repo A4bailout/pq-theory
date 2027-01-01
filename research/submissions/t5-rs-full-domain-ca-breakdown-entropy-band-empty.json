@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: full-domain RS[q,q-2] CA and MCA breakdown epsCa=mcaError=1 at radius 1/q for q>=3, and entropy band empty for Q<=16",
+  "claim": "For a finite field F with q=|F|>=3, C=ReedSolomon.code (Embedding.refl F) (q-2) (full domain, dimension q-2, distance 3), delta=1/q: ProximityGap.epsCa C delta delta = 1 and CoreDefinitions.mcaError (AffineLineGenerator F) C delta = 1. Moreover for all Q n f with 2<=Q<=16, n<=Q, 0<n and all real rho, rho is not in the Q-ary entropy band 1-qEntropy Q (f/n)+2/n+((qEntropy Q (f/n)-f/n)/n)^(1/2) <= rho <= 1-f/n-2/n.",
+  "novelty": "Exact alphabet threshold q>=3 for complete CA/MCA breakdown at the unique-decoding boundary 3e=d, n=q, rate 1-2/q strictly above the entropy-band upper endpoint 1-3/q, via a two-point-support witness whose folds are interpolated by -gamma(1-gamma) prod_{y notin {0,1,gamma}}(X-y) and whose second row is far by vanishing zeroth/first codeword moments. This shows the n<|F| exclusion of the value-1 alternative in the merged spectrum-gap classification (#3866, 3e<d) and the BCIKS20 n/|F| unique-decoding bound are sharp at n=q. Bundled exact residual closure for merged #4730 / pinned rs_epsCa_eq_one_of_entropy_rate: their entropy band is empty for Q<=16 under n<=Q (entropy gap H_Q(x)-x<=log2/logQ<=4/Q), so the Q>=10 hypothesis cannot be lowered to gain instances below 17 and the q^s<10 regime has no band instances at all; breakdown above occurs entirely outside the band. q=2 forces dimension 0 (degenerate zero code; brute force epsCa<=1/2 for k>=1 over F2).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #4730 (merged) t5-frs-um-entropy-epsca-one: CA/MCA breakdown=1 in q^s-ary entropy band for s-MDS/FRS/UM/interleaved, q^s>=10",
+      "relationship": "Band breakdown above alphabet 10. This submission proves the band is empty for Q<=16 (n<=Q), closing its q^s<10 residual, and gives breakdown outside the band at q>=3."
+    },
+    {
+      "reference": "ArkLib@08dd9464 CapacityBounds/Entropy.lean rs_epsCa_eq_one_of_entropy_rate (CS25 Cor 1), q>=10",
+      "relationship": "Pinned scalar entropy-band breakdown. Band shown empty below Q=17 under n<=Q; new breakdown is at radius 1/q, rate above band upper endpoint."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3866 (merged) RS epsCa spectrum gap below third distance: 3e<d implies epsCa<=d/|F| or =1, value 1 excluded when n<|F|",
+      "relationship": "Here 3e=d and n=q, exactly the excluded boundary, and epsCa=1 is attained, proving that exclusion sharp."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4827 (merged) RS two-radius CA phase: epsCa=1 when floor(delta_i n)<n-k<=floor(delta_f n)",
+      "relationship": "Here n-k=2>1=floor(delta_f n), outside that plateau; breakdown at equal radius 1/q is new."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #65 (merged) sharp radius-two correlated agreement for full-domain RS(q,q-4)",
+      "relationship": "Radius-two/redundancy-four sibling with max q-1 or q close folds by characteristic; this is radius-one/redundancy-two with all q folds close in every characteristic q>=3, plus MCA=1 and entropy-band emptiness."
+    },
+    {
+      "reference": "Crites and Stewart, On Reed-Solomon Proximity Gaps Conjectures, IACR ePrint 2025/2046; Diamond and Gruen, On the distribution of the distances of random words, IACR ePrint 2025/2010",
+      "relationship": "Literature CA breakdown beyond list-decoding capacity via Cantelli/second moment; formalized in pinned ArkLib and #4730 inside the entropy band, whose small-alphabet emptiness is proved here."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and correlated agreement (ArkLib epsCa/mcaError, entropy-band breakdown)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Residual decomposition of merged #4730 limitations (q^s<10) plus computational search: brute-force epsCa per pinned definition exhaustive over F2/F3 (F3 n=3 k=1 f=1 epsCa=1; F2 k>=1 cap 1/2), band-nonemptiness scan (empty Q<=16 under n<=Q, first plain-RS instance q=37), then syndrome/moment generalization to full-domain RS[q,q-2] for all q>=3. Duplicate sweep gh search prs MuncleUscles/pq-theory with control epsPg -> merged #3587/#4963; queries epsCa sharp, unique decoding epsCa, full domain epsCa, entropy band empty, qEntropy band: 0 hits; neighbours #4730/#3866/#4827/#2465/#4607/#65 distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-full-domain-ca-breakdown-entropy-band-empty.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-full-domain-ca-breakdown-entropy-band-empty.json --lean. Bundle imports ArkLib ProximityGap.Errors, ReedSolomon, Basic.Entropy and Mathlib.FieldTheory.Finite.Basic at ArkLib@08dd9464, Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2d488ad69619dbd68061f8C7130F242387AA2c1b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved full-domain RS[q,q-2] epsCa=mcaError=1 for q>=3 via two-point witness, fold interpolant and moment argument, and Q-ary entropy-band emptiness for Q<=16 via entropy-gap bound, in Lean 4.36.0 with AI assistance."
+  },
+  "limitations": "Breakdown is for full-domain RS dimension q-2 at radius exactly 1/q (distance 3, unique-decoding boundary); q=2 is the degenerate dimension-0 case. Band emptiness is for n<=Q and Q<=16; first band instances occur at larger Q (computationally q=37 plain RS, Q=49 block), not determined exactly here. Affine-line generator only, not curve generators."
+}
