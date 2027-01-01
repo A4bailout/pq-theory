@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact parity-ceiling single-repetition query soundness frontier and single-block attainment for ArkLib Binary Basefold",
+  "claim": "Let r, ell, R, theta : Nat with NeZero r, NeZero ell, NeZero R, NeZero theta, ell + R < r, and Fact (theta | ell). Let Fq be a finite field of cardinality 2 with decidable equality and Fact (Nat.Prime (ringChar Fq)) (automatic for every finite field via CharP.prime_ringChar), L a finite field algebra over Fq with decidable equality, and beta : Fin r -> L an Fq-linearly independent family with beta 0 = 1. Define bound : ENNReal := if theta = ell then ((1 / 2 : NNReal) : ENNReal) else (((1 / 2 : NNReal) + ((1 : NNReal) / (2 * 2 ^ R) - (1 : NNReal) / (2 ^ (ell + R - theta))) : NNReal) : ENNReal). For any FinalSumcheckStatementOut stmtIn and OracleStatement oStmtIn at Fin.last ell, write badInst stmtIn oStmtIn for (not FinalSumcheckOracleConsistent Fq beta stmtIn oStmtIn) and (not HasBlockBadEvent Fq beta (Fin.last ell) (OracleFrontierIndex.mkFromStmtIdx (Fin.last ell)) oStmtIn stmtIn.challenges), and accProb stmtIn oStmtIn for Pr{ let v <-$ sDomain Fq beta h 0 }[LogicalCheckSingleRepetition Fq beta oStmtIn v stmtIn stmtIn.finalConstant]. Then: (1) For every stmtIn and oStmtIn satisfying badInst stmtIn oStmtIn, accProb stmtIn oStmtIn <= bound. (2) In every parameter regime (ell, R, theta) with NeZero ell, NeZero R, NeZero theta, and theta | ell, bound < queryRbrKnowledgeErrorSingleRepetition (R := R) = 1 / 2 + 1 / (2 * 2 ^ R) (strictly improving ArkLib's prob_logicalCheckSingleRepetition_le by 1 / (2 * 2 ^ R) when theta = ell and by 1 / 2 ^ (ell + R - theta) when theta < ell). (3) Whenever theta = ell (single-block Binary Basefold), there exist explicit stmtIn and oStmtIn satisfying badInst stmtIn oStmtIn with accProb stmtIn oStmtIn = 1 / 2, establishing 1 / 2 as the exact sharp single-repetition soundness frontier in the single-block regime.",
+  "novelty": "ArkLib's Binius.BinaryBasefold.prob_logicalCheckSingleRepetition_le (formalizing [DP24] Proposition 4.24) bounds the single-repetition query acceptance probability by queryRbrKnowledgeErrorSingleRepetition = 1 / 2 + 1 / (2 * 2 ^ R) via the coarse inequality 2 * n - d <= n + n / 2 ^ R, discarding both the +1 in the MDS minimum distance d = n - n / 2 ^ R + 1 and the integer parity of 2 * |D^c|. We establish the exact integer-ceiling parity frontier directly on ArkLib's pinned LogicalCheckSingleRepetition surface: (a) at the terminal block destIdx = ell, d = n = 2 ^ R forces 2 * |D^c| <= n, collapsing the bound to 1 / 2 (strictly better than upstream by 1 / (2 * 2 ^ R)); (b) at every intermediate block destIdx < ell, both n = 2 ^ (ell + R - destIdx) and n / 2 ^ R = 2 ^ (ell - destIdx) are even, so n + n / 2 ^ R - 1 is odd and 2 * |D^c| <= n + n / 2 ^ R - 2, yielding 1 / 2 + 1 / (2 * 2 ^ R) - 1 / 2 ^ (ell + R - destIdx) <= 1 / 2 + 1 / (2 * 2 ^ R) - 1 / 2 ^ (ell + R - theta); (c) consequently, the upstream bound 1 / 2 + 1 / (2 * 2 ^ R) is strictly unattainable in every parameter regime; (d) we prove surjectivity of all-ones iterated folding iteratedFold _ _ (fun _ => 1) onto sDomain destIdx -> L and construct an explicit non-compliant, bad-event-free single-block instance attaining 1 / 2 exactly for every (r, L, Fq, beta, ell, R) with theta = ell.",
+  "prior_art": [
+    {
+      "reference": "ArkLib.ProofSystem.Binius.BinaryBasefold.Soundness.QueryPhaseSoundness.prob_logicalCheckSingleRepetition_le (ArkLib@08dd9464, formalizing [DP24] Proposition 4.24)",
+      "relationship": "Upstream proves only the coarse upper bound queryRbrKnowledgeErrorSingleRepetition = 1 / 2 + 1 / (2 * 2 ^ R); our theorem strictly improves it in every parameter regime and proves exact 1 / 2 attainment for theta = ell."
+    },
+    {
+      "reference": "merged pq-theory submission t5-binary-basefold-fiberwise-udr-separation",
+      "relationship": "Separates FiberwiseClose vs UniqueDecodingClose on BinaryBasefold/Code.lean; does not touch QueryPhaseSoundness, LogicalCheckSingleRepetition, or single-repetition query acceptance probability."
+    },
+    {
+      "reference": "merged pq-theory PR #4378 t5-fri-foldtrace-query-soundness-exact-frontier",
+      "relationship": "Studies ArkLib.ProofSystem.Fri.QuerySoundness (Fri.FoldTrace coset-fibre quantization over multiplicative smooth coset FFT domains); completely different protocol and proof system from Binary Basefold over additive NTT binary towers."
+    },
+    {
+      "reference": "merged pq-theory PR #4923 t5-stir-ood-collision-exact-frontier",
+      "relationship": "Studies ArkLib.ProofSystem.Stir.OutOfDomSmpl out-of-domain polynomial root-budget collision bounds; unrelated to Binary Basefold query-phase soundness."
+    }
+  ],
+  "research_direction": "Summit T5: Exact query-phase soundness frontiers for Binary Basefold over additive NTT domains",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Inspecting ArkLib's Binius.BinaryBasefold.prob_logicalCheckSingleRepetition_le revealed that its final step relaxes 2 * n - d = n + n / 2 ^ R - 1 to n + n / 2 ^ R, discarding the +1 in codeDistance and the parity constraint on 2 * |D^c|. Accounting for both yields a strict improvement across all parameter regimes (ell, R, theta), and proving surjectivity of all-ones iterated folding yields an explicit single-block attainment witness at 1 / 2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-binary-basefold-query-repetition-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-binary-basefold-query-repetition-exact-frontier.json --lean with the pinned pq-theory configuration to verify theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x471c63860a2071328056035e1a810ef6ea82bd56",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and formalized in Lean 4.36.0 the parity-ceiling strengthening of ArkLib's Binary Basefold single-repetition query soundness bound, its universal strict improvement over queryRbrKnowledgeErrorSingleRepetition across all (ell, R, theta), and explicit single-block exact attainment at 1 / 2 via surjectivity of all-ones iterated folding."
+  },
+  "limitations": "Part (3) proves exact attainment of 1 / 2 for every single-block instance (theta = ell). Exact attainment of the multi-block bound 1 / 2 + 1 / (2 * 2 ^ R) - 1 / 2 ^ (ell + R - theta) for theta < ell is not claimed; in particular, when ell = 2 and theta = 1 the multi-block bound also simplifies to 1 / 2."
+}
