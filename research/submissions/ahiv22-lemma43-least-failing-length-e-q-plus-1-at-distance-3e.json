@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the shortest linear code of distance 3e failing AHIV22 Lemma 4.3 has length e(q+1), for every q and 1 ≤ e < q",
+  "claim": "The shortest linear code of minimum distance 3e for which ArkLib's AHIV22 Lemma 4.3 fails has length exactly e(q+1), for every finite field F (q = |F|) and every 1 ≤ e < q. Theorem Lemma43Length.result (Lean 4.36.0; imports ArkLib.Data.CodingTheory.ProximityGap.AHIV22Support at the pinned ArkLib 08dd9464; no dependencies; axioms propext, Classical.choice, Quot.sound). The statement uses only pinned names: LinearCode, WordStack, Matrix.rowSpan, Code.dist (‖·‖₀), Code.distFromCode (Δ₀), interleaving ⋈| and L^⋈κ. Target: dist_interleaved_code_to_code_lb (ProximityGap/AHIV22Support.lean:226), which from |F| > e, e < ‖L‖₀/3 and e < Δ₀(⋈|U, L^⋈κ) concludes that some word of rowSpan U is more than e from L.\nStatement: for every finite field F, every 0 < e < |F| and every n: [there are finite types ι, κ with |ι| = n, a linear code L ≤ F^ι with ‖L‖₀ = 3e and a stack U of κ rows with e < Δ₀(⋈|U, L^⋈κ), while every word of rowSpan U is within e of L] iff e(q+1) ≤ n.\nLower bound (new): take the codeword within e of each row-span word (unique, as 2e < 3e). If this decoding were additive on the row span, the error rows would share a support of at most e positions (as q > e) and the stack would be jointly e-close. So two span words u, v have decodings that do not add; their errors fill two disjoint blocks of e positions, and for each of the q − 1 directions u + a·v (a ≠ 0) the nearest codeword needs its own block of e further positions, disjoint from the others: n ≥ 2e + (q − 1)e. Upper bound: the [q+1, q−1, 3] code whose parity-check columns are all points of the projective line P¹(F), each symbol repeated e times (distance exactly 3e), with zero positions added for longer n, and the two-row stack of #4848. Summit T5.",
+  "novelty": "New:\n1. The least failing length at distance 3e, e(q+1) for every q and 1 ≤ e < q, as a threshold: failing codes exist exactly at the lengths n ≥ e(q+1), with stacks of any number of rows covered by the lower bound. Credited #4848 (ours) built failing codes of length e(q+1) + d and says \"which shorter codes ... fail in the window is not determined\".\n2. The lower bound: the reduction to two span words whose decodings do not add, and the count of disjoint e-blocks over the q+1 directions. At e = 1 the bound follows from credited #4702 (single words decide below length q + 1, at any distance); the new range is e ≥ 2. Credited #4799 and #4824 prove β_e ≥ e(q+1), so e words decide below that length; here one word decides, at distance 3e. The number is the same, the count is different.\nReused or proved again: the construction is #4848's core code without its padding codeword, with #4848's proofs copied and adapted. The common-support step is the argument of ArkLib's private lemma exists_common_support_of_wt_le (AHIV22Support.lean:80), proved again because it is not exported. ArkLib's Lemma 4.3 itself is not used.",
+  "limitations": "Distance 3e only. For d > 3e no linear code fails (ArkLib's lemma); for 2e < d < 3e shorter codes can fail (credited #3827's ternary [5,1,5] code at e = 2 has length 5 < 8), and the least length there is not determined. The range e < q is the pinned lemma's field-size hypothesis; e ≥ q is not treated. Linear codes over a field only; module alphabets are not treated. The codes of least length are not classified. Nothing is claimed about caError, mcaError or prob_of_bad_pts.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464, ArkLib/Data/CodingTheory/ProximityGap/AHIV22Support.lean:226, dist_interleaved_code_to_code_lb (AHIV22 Lemma 4.3), and its private lemma exists_common_support_of_wt_le (line 80)",
+      "relationship": "The pinned lemma whose failing codes are measured; its names are imported unchanged. The averaging argument of its private lemma is proved again in the bundle; the lemma itself is not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4848 (credited, ours): AHIV22 Lemma 4.3 needs 3e < d for linear codes at every field size",
+      "relationship": "Failing codes of length e(q+1) + d for every 2e < d ≤ 3e; lengths left open in its limitations. Its core code, without the padding codeword, gives the upper bound here; its proofs are copied and adapted."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4702 (credited, filipmm): e row-span words decide joint proximity for every linear code of length n iff n < β_e(q)",
+      "relationship": "β_1 = q + 1 gives the lower bound at e = 1 for every distance; cited, not used. The new range here is e ≥ 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4799 (credited, ours) and https://github.com/MuncleUscles/pq-theory/pull/4824 (credited, brilliantnodes): β_e(q) ≥ e(q+1)",
+      "relationship": "Below length e(q+1), e row-span words decide joint proximity for every linear code. Here, at distance 3e, a single word decides below that length, by a different count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3911 (credited, brilliantnodes): below half the distance h ≥ 2 row-span words decide joint proximity iff e+1 < 1+q+…+q^h",
+      "relationship": "Pairs decide for e < q inside unique decoding, and for one word with 2e < d ≤ 3e it says the true condition is not determined. Its pair reduction rests on the same common-support fact as step one here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3827 (credited, filipmm): AHIV22 Lemma 4.3 needs e < d/3 inside unique decoding, a ternary [5,1,5] stack at e = 2",
+      "relationship": "A failing code of length 5 at (q, e, d) = (3, 2, 5), so below distance 3e shorter codes fail; cited in the limitations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4473 (credited, filipmm): AHIV22 Lemma 4.3 holds for every Reed-Solomon code under 2e < d",
+      "relationship": "Reed-Solomon codes (length at most q) never fail; consistent with the bound here, since e(q+1) > q."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the lower-bound argument, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T5 proximity gaps: exact hypotheses of the deterministic row-span lemma (AHIV22 Lemma 4.3) behind ArkLib's prob_of_bad_pts, for linear codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4848",
+        "title": "AHIV22 Lemma 4.3 needs 3e < d for linear codes at every field size",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Credited record whose limitation ('which shorter codes ... fail in the window is not determined') is answered at distance 3e.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2026-12-31."
+      }
+    ],
+    "discovery_basis": "On 2027-01-01 searched the titles and bodies of pq-theory PRs of every state (to #5042) and the credited records and bundle sources for Lemma 4.3, AHIV22, dist_interleaved_code_to_code_lb, e(q+1), least, minimum and shortest length: no length threshold for the lemma. A brute-force search over two-row stacks in plain Python gave least lengths 3, 4, 8 and 6 at (q, e) = (2, 1), (3, 1), (3, 2), (5, 1) before the proof; nothing rests on it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ahiv22-lemma43-least-failing-length-e-q-plus-1-at-distance-3e.json",
+    "reproduce": "pnp check research/submissions/ahiv22-lemma43-least-failing-length-e-q-plus-1-at-distance-3e.json --lean"
+  }
+}
