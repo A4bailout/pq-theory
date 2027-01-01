@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: End-to-end scheduled query-budget bound and uniform-envelope corollary for runFromEmptyThen",
+  "claim": "For any SequentialCommitter with per-round query bounds phaseBudget r, terminal computation finish with query bound finishBudget, configuration node cap perCheckpoint, and rounds commitment phases starting from the empty cache: (1) proves the directly instantiable multi-extractability bound on committer.runFromEmptyThen config rounds finish with numerator multiCheckpointROMErrorNumerator (rounds * perCheckpoint) rounds verifierOverhead (commitmentQueryBudget phaseBudget rounds 0 + finishBudget), discharging the proof-only accounting runner automatically; and (2) derives the uniform-phase-budget relaxation replacing commitmentQueryBudget phaseBudget rounds 0 by rounds * maxPhase whenever phaseBudget r ≤ maxPhase for all r.",
+  "novelty": "VCVio's InitializedBound.prEvent_runFromEmptyThen_logged_le requires callers to construct a separate log-dependent accountingFinish and manually supply a whole-run IsTotalQueryBound proof. This discharges both obligations from natural per-round and terminal query bounds and establishes full four-parameter monotonicity of multiCheckpointROMErrorNumerator.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/InitializedBound.lean",
+      "relationship": "Provides prEvent_runFromEmptyThen_logged_le with manual accountingFinish and global query bound; this discharges both from per-round schedules and adds the uniform-cap corollary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with open PRs or credited PRs targeting InitializedBound."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Multi-checkpoint Merkle extractability game bounds in QROM/QRPM (Summit T1)."
+    }
+  ],
+  "research_direction": "Summit T1 end-to-end instantiable bounds for multi-checkpoint Merkle extractability (VCVio.CryptoFoundations.MerkleTree.MultiExtractability.InitializedBound).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/InitializedBound.lean",
+        "title": "VCVio InitializedBound.lean",
+        "authors": [
+          "Quang Dao",
+          "VCVio Contributors"
+        ],
+        "relationship": "Provides runFromEmptyThen and prEvent_runFromEmptyThen_logged_le anchored directly in PqtInitializedSchedule.result.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 (incl. VCVio#1547) in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Instantiates accountingFinish with finish via runCommitmentsThenAccounting_eq_runCommitmentsThen, derives the whole-run bound via runCommitments_isTotalQueryBound_schedule and isTotalQueryBound_bind, and proves four-parameter monotonicity of multiCheckpointROMErrorNumerator via Finset.sup_le and sharedExtractedLabelCountBound_mono_budget."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/initialized-merkle-schedule-bound-and-uniform-envelope.json",
+    "reproduce": "open-agent check research/submissions/initialized-merkle-schedule-bound-and-uniform-envelope.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8714523a9EcB470d45ca5d470D089BFa44271068",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtInitializedSchedule.result with zero candidate-defined constants in its public statement and private lemmas commitmentQueryBudget_le_mul, runCommitmentsThen_isTotalQueryBound, multiCheckpointErrorNumerator_mono_rem, and multiCheckpointROMErrorNumerator_mono_budget."
+  },
+  "limitations": "Uses the uniform terminal bound finishBudget across all states; branch-dependent terminal budgets still benefit from the raw logged accounting interface."
+}
