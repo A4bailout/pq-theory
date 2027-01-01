@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Multi-step trace cardinality growth, half-preimage monotonicity, and first-hit localization for SaltedMerkle.extract",
+  "claim": "Proves for arbitrary finite-update traces over SaltedMerkle databases: (1) the reached root-plus-half-preimage set after updates.length insertions has ncard at most 2*(|supp(D)| + updates.length) + 1; (2) fresh-key update traces preserve halfPreimages monotonically; and (3) whenever a fresh update trace alters SaltedMerkle.extract, there exists a first step index i where extraction stays equal through take i, diverges at take (i+1), and the inserted value belongs to insert rt (halfPreimages enc D_i).",
+  "novelty": "Extends single-insertion Lemma 8.6 stability in Salted.HalfPreimage to arbitrary multi-step fresh update traces with explicit growth bound, monotonicity, and minimal-index first-hit localization.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Salted/HalfPreimage.lean",
+      "relationship": "Provides single-step ncard_halfPreimages_le and mem_of_extract_ne; this submission generalizes them to arbitrary fresh update traces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with existing credited or open PRs targeting Salted.HalfPreimage."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Follows the CDHZ25 Definition 8.5 / Lemma 8.6 half-preimage extraction framework."
+    }
+  ],
+  "research_direction": "Summit T1: Salted Merkle extraction stability under adaptive multi-query database growth.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Salted/HalfPreimage.lean",
+        "title": "VCVio Salted/HalfPreimage.lean",
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "relationship": "Supplies SaltedMerkle.halfPreimages and SaltedMerkle.extract definitions.",
+        "priority_evidence": "Pinned commit in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves foldl support growth, halfPreimages subset preservation, and first-divergence induction over fresh-key database update lists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/salted-merkle-trace-half-preimage-growth-and-first-hit.json",
+    "reproduce": "open-agent check research/submissions/salted-merkle-trace-half-preimage-growth-and-first-hit.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xea519eA79C7D5eE2Baa4111D659Ac56Bd327041D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtSaltedHalfPreimageTrace.result with zero candidate-defined constants in its public statement."
+  },
+  "limitations": "Covers deterministic fresh-key update traces over a single salted database instance."
+}
