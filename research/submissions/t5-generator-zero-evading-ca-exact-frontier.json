@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 generator CA exact frontier: caError equals zero-evading sup in extraction regime",
+  "claim": "Correlated-agreement error of an arbitrary proximity generator for Reed-Solomon codes on the T5 ladder (RS proximity gaps and correlated agreement), anchored to pinned ProximityGap.caError, CoreDefinitions.Generator, CoreDefinitions.IsZeroEvadingGenerator and ReedSolomon.code (ArkLib@08dd9464). For length n, dimension k, seed type S, row type l with m=|l|, generator G, write mf=floor(delta_f n), mi=floor(delta_i n), E for caError G (RS code) and Z for the zero-evading supremum sup over nonzero v of Pr[dotProduct (G x) v=0]. (1) mi>=n-k implies E=0 for every fold radius. (2) If k<n, l nonempty, mi<n-k<=mf then E=1 exactly. (3) If k<n and mi,mf<n-k then every nonzero v gives Pr[dotProduct (G x) v=0]<=E, witnessed by the stack v_j x^k. (4) In the extraction regime m*mf<=mi, E<=Z: the bad seeds of any non-jointly-close stack lie in one coefficient hyperplane, since a spanning bad-seed set extracts all rows on an agreement set of size at least n-m*mf. (5) Hence in the extraction regime with k<n and mi,mf<n-k, E=Z exactly for every generator. (6) In the extraction regime IsZeroEvadingGenerator G eps implies E<=ofReal eps. (7) In the same exact regime E=0 iff dotProduct (G x) v is nonzero for every nonzero v and every seed x.",
+  "novelty": "Pinned ArkLib defines caError for arbitrary generators and IsZeroEvadingGenerator separately, and credited neighbours identify zero-evading suprema only for codimension-one codes (#3983) or evaluate specific generators (affine line, tensor, affine space, curve, multilinear). None identifies caError of an arbitrary generator over RS[n,k] of general dimension with the zero-evading supremum. The new obstacle is bad-seed hyperplane collapse: in the regime m*mf<=mi, if the coefficient vectors G x at bad seeds spanned the row space, a basis extracted from bad seeds would recover every stack row as a linear combination of fold-close combinations on the intersection of m agreement sets, of size at least n-m*mf>=n-mi, forcing joint proximity. Hence every non-jointly-close stack has all bad seeds in one hyperplane dotProduct (G x) v=0, giving E<=Z, while the stack v_j x^k attains each hyperplane mass, giving E=Z exactly.",
+  "prior_art": [
+    {
+      "reference": "ArkLib upstream ProximityGap.caError, CoreDefinitions.Generator, CoreDefinitions.IsZeroEvadingGenerator, ReedSolomon.code (pinned ArkLib@08dd9464)",
+      "relationship": "Anchors and proof infrastructure. Upstream defines caError and zero evasion separately but never identifies them for Reed-Solomon codes of general dimension or states the extraction regime m*mf<=mi."
+    },
+    {
+      "reference": "pq-theory codimension-one arbitrary-generator zero-evading identification (credited #3983)",
+      "relationship": "Code is ker phi (codimension one): mcaError equals zero-evading sup at every radius, caError only at origin and past one interleaved error. This bundle is RS[n,k] of arbitrary dimension with two radii: exact E=Z throughout the extraction regime m*mf<=mi below capacity, via basis extraction from spanning bad seeds; deleting #3983 leaves that obstacle."
+    },
+    {
+      "reference": "pq-theory RS two-radius epsCa phase (credited #4827, laneM) and tensor-line CA cross-seed (credited #5063, laneT)",
+      "relationship": "Specific generators (affine line, tensor of lines) with exact phases and incidence bounds. This bundle is generator-uniform: it prices every generator by its zero-evading supremum in the extraction regime and recovers line/tensor values only as instances; no phase or cross-seed bound is claimed."
+    },
+    {
+      "reference": "pq-theory affine-space caError exact with proximity loss (credited #3158) and multilinear MCA exact frontier (credited #2230)",
+      "relationship": "Single-generator exact errors (affine space, multilinear monomials). This bundle proves the generator-uniform identification behind such values in the extraction regime for arbitrary G over RS[n,k]; the hyperplane-collapse extraction is not implied by those evaluations."
+    },
+    {
+      "reference": "pq-theory UM epsPg exact (credited #4963) and covering-label instability (credited #5033)",
+      "relationship": "Different code/error (multiplicity epsPg) and T1 instability. Neither bounds arbitrary-generator caError by zero evasion nor extracts rows from spanning bad seeds."
+    }
+  ],
+  "research_direction": "T5 RS correlated agreement: arbitrary-generator caError equals zero-evading sup",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "priority_evidence": "Pinned ArkLib caError, Generator and IsZeroEvadingGenerator declarations predate this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "relationship": "Pinned declarations ProximityGap.caError, CoreDefinitions.Generator, CoreDefinitions.IsZeroEvadingGenerator and ReedSolomon.code are the anchors; the extraction-regime identification is new.",
+        "title": "ArkLib Coding Theory Proximity Gap Errors"
+      }
+    ],
+    "discovery_basis": "Dedup 2027-01-01: credited slugs 405 fresh grep zero-evading/hyperplane/extraction 0; bricks ethpq.org/bricks.json 2027-01-01T07:21Z pq-theory 1355: caError+zero-evading only #2493/#3033/#2708/#2230 different, #3983 codim-one disclosed. GitHub complete: slug 0, zero-evading caError 1 (#3983 merged disclosed), IsZeroEvadingGenerator caError 0, dotProduct hyperplane 0. Ladder T5 RS correlated agreement; claim carries caError and zero-evading supremum. pnp-tools-569772d check syntax-pass: est 165B, evidence 28334/65536, source 24928B, bundle 25669B, reachableDefinitions []. Canonical semantics render of result type 23264B, statementNodes 2523, ownConsts 0. Serialized decl-type distinct 3665, total 20131 over 51 Contribution decls. 7 conjuncts (8 verifier parts), triviality probe 0/7, manual 0, automation expected 0/8. Assembled lean --trust=0 rc0, axioms propext/Classical.choice/Quot.sound, source zero imports, statement no match/if-let/self-def. Build only, not claimed, no PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-generator-zero-evading-ca-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-generator-zero-evading-ca-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact identification of arbitrary-generator Reed-Solomon caError with the zero-evading supremum in the extraction regime m*mf<=mi, via bad-seed hyperplane collapse and basis extraction on agreement intersections, plus exact 0/1 endpoints, the IsZeroEvadingGenerator bridge, and the zero characterization. Anchored to pinned caError/Generator/IsZeroEvadingGenerator/ReedSolomon.code. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Exact identification E=Z only in the extraction regime m*mf<=mi with mi,mf<n-k; outside it only the per-v lower bound, exact 0 for mi>=n-k and exact 1 for mi<n-k<=mf are claimed. No exact value in the interior regime m*mf>mi is claimed. Radii enter only through their floors mf, mi."
+}
