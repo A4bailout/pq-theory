@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact round-by-round knowledge-soundness error pairs of the ABF26 C6.2 toy IOR, no least pair, code-free pair and least uniform error (formal)",
+  "claim": "The exact set of round-by-round (rbr) knowledge-soundness error pairs of ABF26 Construction 6.2, the three-round toy-problem IOR of ArkLib (challenge γ, message g, t spot checks): no least pair exists, a code-free pair (1/q, (1-1/n)^t) holds, and the least uniform rbr error is found. Theorem C62Rbr.result (Lean 4.36.0, ArkLib@08dd9464 with VCVio@27feb655 and Mathlib; no dependency), stated over pinned declarations only: Spec.oracleVerifier (ToyProblem/Spec/General.lean line 508), Spec.outputRelationFor (line 286), Verifier.rbrKnowledgeSoundness (OracleReduction/Security/RoundByRound.lean line 487), ViolatingInstance and winningSetDensity (SoundnessBounds.lean lines 1107, 1145). For every finite ι (n = |ι|), finite field F (q = |F|), F-module A, k, t, linear encoder, radius δ >= 0, init and impl, with RBR(a, b) the rbr knowledge soundness of the C6.2 verifier for the relaxed relation at δ, error a on the combination round and b on the spot-check round (the exact form of upstream's oracleVerifier_rbrKnowledgeSoundness, General.lean line 1369), P(x, γ) = max over messages g with g·v = μ1 + γμ2 of (#{i : encode g i = f1 i + γ f2 i}/n)^t (0 if none), and G(b) = sup over violating instances x of #{γ : P(x, γ) > b}/q:\n(1) RBR(a, b) holds iff G(b) <= a, for all a, b;\n(2) no error vector ε0 has RBR(ε) iff ε0 <= ε;\n(3) RBR(1/q, (1-1/n)^t) and RBR(D, (1-δ)^t) with D = winningSetDensity;\n(4) u = inf over b of max(b, G(b)) is the least u with RBR(u, u), and 1/q <= u <= max(1/q, (1-1/n)^t).\nIn words: the combination round is charged by the number of challenges whose best answer passes the spot checks with probability above b, so the two rounds trade against each other. Upstream's pair (certifiedGammaError, (1-δ)^t) needs an injective encoder, a module code and δ below its minimum distance; (3) needs none. Summit T5: protocol-level soundness of the ABF26 toy reduction.",
+  "novelty": "New:\n1. The exact feasible set (1) of rbr error pairs of C6.2, with both directions: a threshold state function, and the argument that every state function must be true after each challenge γ with P(x, γ) > b (the final state on accepting transcripts, carried back through the message round).\n2. That no least error vector exists (2), the code-free pair and the hypothesis-free pair at D (3), and the least uniform error with its bounds (4).\nReused: ArkLib's protocol, the notions and the bridge rbrSoundness_iff_rbrKnowledgeSoundness. From our credited #5000 (same construction, the game errors): the per-challenge optimum P and its helper lemmas (spot-check probability, verifier-run evaluation, winning-set membership, uniqueness of a perfect challenge), copied into this bundle. #5000 gives no rbr bound; its least error is an average of P over γ, not a count. Credited #4955 did rbr for the one-round Construction 6.9, where no trade-off arises.",
+  "limitations": "G(b) and u are stated through P, the per-challenge optimum; they are not reduced to coding-theoretic quantities, and the pair (1/q, (1-1/n)^t) is not claimed to lie on the boundary for a given code. Only the rbr knowledge soundness of upstream's C6.2 theorem (relaxed input relation, output relation everything) is treated. Everything is information-theoretic: extractors are unbounded, as in the pinned notions. The bundle is above 32,768 B, so the evidence carries a summary of its source.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/ToyProblem/Spec/General.lean (oracleVerifier, outputRelationFor, oracleVerifier_rbrKnowledgeSoundness)",
+      "relationship": "Pinned Construction 6.2 and its rbr bound (certifiedGammaError, (1-δ)^t) under code hypotheses, imported unchanged; this record gives the exact set of rbr error pairs without those hypotheses."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/OracleReduction/Security/RoundByRound.lean and Implications.lean (rbrSoundness, rbrKnowledgeSoundness, rbrSoundness_iff_rbrKnowledgeSoundness)",
+      "relationship": "Pinned rbr notions and the bridge between them, used unchanged."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5000 (credited): ABF26 C6.2 toy IOR, least soundness and knowledge error and a code-free bound",
+      "relationship": "Same construction, game notions only; its limitations say rbr knowledge soundness of C6.2 is not treated. Its per-challenge optimum and helper lemmas are copied here (same account)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4955 (credited): the ABF26 C6.9 toy IOR's least knowledge, soundness and rbr-knowledge errors equal the winning-set density",
+      "relationship": "Least uniform rbr error of the one-round Construction 6.9 by a state-function argument; none of its proofs is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4311 (credited): round-by-round extraction has an exact least per-round error vector",
+      "relationship": "A least error vector for VCVio's generic ExtractionCondition, a different notion; for ArkLib's rbr notion on C6.2 this record shows that none exists."
+    },
+    {
+      "reference": "G. Arnon, D. Boneh, G. Fenzi, Open Problems in List Decoding and Correlated Agreement (ABF26), Section 6",
+      "relationship": "Source of Construction 6.2 and Lemma 6.8 (its rbr knowledge soundness), formalised in ArkLib."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proofs and the Lean formalization."
+  },
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: protocol-level soundness errors of the ABF26 toy reduction built on correlated agreement",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ToyProblem/Spec/General.lean",
+        "title": "ArkLib toy problem: Construction 6.2 and its round-by-round knowledge soundness",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Gives an rbr error pair for C6.2 under code hypotheses with no optimality claim; this record gives the exact set of pairs.",
+        "priority_evidence": "Pinned at ArkLib 08dd9464 in pq-theory Policy v7."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5000",
+        "title": "ABF26 C6.2 toy IOR: least soundness error and a code-free bound (credited)",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Credited record whose limitation 'Round-by-round knowledge soundness of C6.2 is not treated' is settled by this record.",
+        "priority_evidence": "Merged into pq-theory research on 2027-01-01 and credited."
+      }
+    ],
+    "discovery_basis": "On 2027-01-01 searched the titles and bodies of pq-theory PRs of every state (up to #5044) and every credited record and bundle source for round-by-round, rbr, rbrKnowledgeSoundness, state function, Construction 6.2, C6.2, toy IOR and toy problem: only #4955 (C6.9), #5000 (C6.2 game errors), #4438 and #4311 (a different notion)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/abf26-c62-toy-ior-rbr-knowledge-error-feasible-set.json",
+    "reproduce": "pnp check research/submissions/abf26-c62-toy-ior-rbr-knowledge-error-feasible-set.json --lean"
+  }
+}
