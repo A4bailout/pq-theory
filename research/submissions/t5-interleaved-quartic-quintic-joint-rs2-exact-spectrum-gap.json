@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved quartic-quintic (x^4,x^5) vs RS(q,2)^2 exact joint spectrum with gap at three, all characteristics (formal)",
+  "claim": "For every finite field F with q=|F|, Contribution.result gives: (1) for every m and every pair of affine lines a+b*x, c+d*x, if the consecutive monomial pair (x^m,x^(m+1)) jointly agrees with the lines at three or more positions then b=0, c=0 and d=a; (2) for the interleaved Reed-Solomon code RS(q,2)^2 against the received pair (x^4,x^5), writing k for the joint agreement count of a line pair, every pair has k<=4 and k!=3, and k>=3 forces b=0, c=0, d=a and k=4, so the agreement set is exactly the fourth-root set of a; (3) writing c_i for the number of line pairs with k=i, c_3=0, c_0+c_1+c_2+c_4=q^4, c_1+2*c_2+4*c_4=q^3 and 2*c_2+12*c_4=q*(q-1). Hence the joint list at agreement three is empty in every characteristic while agreement four does occur (e.g. a=1,b=c=0,d=1 over F_5), a gap invisible to either row alone: x^4 alone and x^5 alone each admit lines agreeing at three positions over suitable fields.",
+  "novelty": "Summit T5 interleaved Reed-Solomon proximity: exact joint agreement spectrum relations for the received pair (x^4,x^5) against RS(q,2)^2, bundled with the classification for every consecutive monomial pair (x^m,x^(m+1)). The obstacle is the interaction of the two rows: at a joint agreement position x, x^(m+1)=x*x^m forces b*x^2+(a-d)*x-c=0, so three joint positions collapse the line pair to the extremal form (a,0,0,a); for m=4 the agreement set is then a fourth-root set, whose cardinality is never three (negation pairing, with characteristic two collapsing roots), giving the gap c_3=0 below the top level four. The census relations come from the first two moments: each position lies on exactly q^2 line pairs and two distinct positions on exactly one.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #4904 (merged), interleaved cubic-quintic (x^3,x^5) vs RS(q,2)^2 exact joint agreement spectrum",
+      "relationship": "Closest merged interleaved monomial pair: cubic row caps joint agreement at three with antipodal triples. Here the pair is (x^4,x^5), joint agreement reaches four, level three is empty in all characteristics, and a general consecutive-monomial classification for every m is proved; no cubic row or antipodal-triple claim is made."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3654 (merged), interleaved cubic/quartic centre (x^3,x^4) vs RS dimension two exact joint-agreement frontier at three positions",
+      "relationship": "Merged cubic/quartic pair with frontier at three. Here neither row is cubic, the frontier is four with a gap at three, and the full census moment relations are exact."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4998 (open), interleaved cubic-sextic (x^3,x^6), and PR #4994 (open), interleaved cubic-septic (x^3,x^7)",
+      "relationship": "Open cubic-row pairs, joint frontier at three. This submission has no cubic row, does not race those roots, and its general-m classification is a different statement from either cubic spectrum."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #4464 (closed, unmerged), quintic x^5+r*x^3 and biquadratic x^4+s*x^2 lines vs RS dim two: joint exceptional challenges at agreement 4 force r=s",
+      "relationship": "Two-parameter pencil of mixed monomials with exceptional challenges. Here the fixed pair (x^4,x^5) is counted over all line pairs, with exact census relations and a characteristic-free gap at three; no pencil parameter or exceptional-seed condition."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1078 (merged), every monomial centre x^e vs RS(q,2) exact free-orbit reduction",
+      "relationship": "Single-row monomial centres. Here two rows are imposed simultaneously; the joint gap at three is not determined by either single-row spectrum."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and correlated agreement (interleaved RS joint agreement)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Fresh duplicate sweep 2027-01-01 via gh search prs on MuncleUscles/pq-theory, no 403: control query epsPg returned merged #3587 (ours) and open #5008; queries 'quartic quintic interleaved', 'interleaved quartic', 'quartic sextic', 'consecutive monomial interleaved', 'monomial pair joint', 'adjacent monomial' returned no matching root (nearest: merged #4904 cubic-quintic, merged #3654 cubic/quartic, open #4998/#4994 cubic-sextic/septic, closed #4464 quintic/biquadratic pencil). Census formulas verified by brute force over F_q for q=2,3,5,7,11,13,17 before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-interleaved-quartic-quintic-joint-rs2-exact-spectrum-gap.json",
+    "reproduce": "Bundle imports Mathlib.Tactic.Ring, Mathlib.Tactic.LinearCombination, Mathlib.Data.Finset.Card, Mathlib.Algebra.Polynomial.Roots and Mathlib.Algebra.BigOperators.Group.Finset.Basic at Lean 4.36.0, Mathlib fc4f59e; compiles clean with axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2d488ad69619dbd68061f8C7130F242387AA2c1b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Consecutive-monomial joint-agreement classification for every m, quartic-quintic gap at three via fourth-root negation pairing, and exact census moment relations for RS(q,2)^2 against (x^4,x^5)."
+  },
+  "limitations": "Full domain F and dimension two only. The top census count c_4 is characterised through the extremal line pairs (a,0,0,a) with four fourth roots of a and the exact moment relations, rather than evaluated in closed form in q; the elementary evaluation c_4=(q-1)/4 when 4 divides q-1 and c_4=0 otherwise is not part of the formal statement."
+}
