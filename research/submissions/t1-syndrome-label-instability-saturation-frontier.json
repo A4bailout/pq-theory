@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 syndrome-label instability saturation: exact (N-1)/N vs 1/N phase",
+  "claim": "Exact instability of the additive syndrome label on the T1 compressed-oracle QROM ladder (reusable compressed-oracle library rung behind the T1.1 collision, T1.2 preimage and T1.3 target second-preimage bounds), anchored to pinned Quantum.Database.instability and Database.lookup (VCVio, Definition 5.3 of ePrint 2025/2166). For finite query domain X with m=|X|, finite additive group Y with N=|Y|, target s in Y and query bound t, let a be the instability of the labelling D |-> decide (sum of recorded answers = s), empty cells contributing 0 via Database.lookup. (1) a<=(N-1)/N always. (2) Saturation: if s=0 and 1<=min(t,m), or s<>0 and 2<=min(t,m), then a=(N-1)/N exactly, since from a database already at syndrome s every fresh answer except 0 leaves the class. (3) Entry-only regime: if s<>0, 1<=min(t,m) and t=1 or m=1, then a=1/N exactly, since no admissible database has reached s and exactly one fresh answer enters. (4) a=0 iff min(t,m)=0 or N<=1. (5) 0<a iff 1<=min(t,m) and 2<=N.",
+  "novelty": "Pinned VCVio defines Database.instability, Database.lookup and generic endpoints, coarsening and the iSup spelling, and credited neighbours evaluate instability for covering, collision, distinct-values and multicollision labels, where the labelled class is entered rarely. None evaluates a thin additive class that is left almost surely. The new obstacles are: one fresh answer shifts the recorded-answer sum by exactly that answer, so the flip set is all answers except 0 from inside the syndrome class and a singleton from outside; and whether the class is reachable at all below the query bound depends on s=0 (empty database) versus s<>0 (needs a stored answer and a second fresh cell), giving saturation (N-1)/N, entry-only 1/N at t=1 or |X|=1, and the zero iff t=0, |X|=0 or |Y|<=1. This is a boundary for the instability method: syndrome/checksum partitions saturate it, unlike covering-type partitions.",
+  "prior_art": [
+    {
+      "reference": "VCVio upstream Quantum.Database.instability, instability_eq_iSup, Database.lookup, Database.size (pinned VCVio, Definition 5.3 of ePrint 2025/2166)",
+      "relationship": "Anchors and proof infrastructure. Upstream defines instability for arbitrary labellings and proves generic endpoints and coarsening, but never evaluates it for the additive syndrome label or states a saturation/entry phase diagram."
+    },
+    {
+      "reference": "pq-theory covering-label instability exact threshold (credited #5033, laneS)",
+      "relationship": "Covering label (every target answer recorded): instability 1/|Y| versus 0, entered by exactly one fresh answer and never left. This bundle is the opposite thin-class geometry: the syndrome class is left by all but one fresh answer, giving saturation (N-1)/N, with reachability of s deciding the phase; deleting the covering formula leaves the sum-shift flip sets and the s=0 versus s<>0 threshold."
+    },
+    {
+      "reference": "pq-theory two-sided hitting instability exact frontier (local reserve laneU, not claimed)",
+      "relationship": "Two disjoint answer classes both hit: max(|A|,|B|)/|Y| versus 0. Different label and mechanism (class hitting, monotone) from the additive syndrome sum, whose flip sets are co-singleton inside and singleton outside; not used here."
+    },
+    {
+      "reference": "pq-theory distinct-values and k-of-s recorded-target instability (open neighbours #1417/#1409 in local open list) and credited sharp-adaptive-multicollision / md-adaptive-reachable instability slugs",
+      "relationship": "Distinct-count, recorded-target count and multicollision labels. None is an additive syndrome/checksum partition, none has a co-singleton exit flip set or (N-1)/N saturation, and none has the s=0 versus s<>0 reachability threshold."
+    },
+    {
+      "reference": "pq-theory UM epsPg exact (credited #4963), RS two-radius CA phase (credited #4827), tensor-line CA cross-seed (credited #5063)",
+      "relationship": "T5 proximity-gap error terms for multiplicity/Reed-Solomon codes, not T1 compressed-oracle instability. No syndrome label, sum shift or saturation value is implied by those formulas."
+    }
+  ],
+  "research_direction": "T1 compressed-oracle QROM: syndrome partition instability saturation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "priority_evidence": "Pinned VCVio Database.instability and Database.lookup declarations predate this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "relationship": "Pinned declarations Quantum.Database.instability, instability_eq_iSup and Database.lookup are the anchors; the syndrome-label phase diagram is new.",
+        "title": "VCVio Compressed Oracle Instability"
+      }
+    ],
+    "discovery_basis": "Dedup complete 2027-01-01 laneX review: credited slugs 405 fresh+354 grep syndrome/checksum 0, instability only md-adaptive-reachable/sharp-adaptive-multicollision plus covering #5033, all different labels disclosed. Bricks ethpq.org/bricks.json generated 2027-01-01T10:13Z pq-theory 1368: syndrome 3 (RS decoding/Johnson, unrelated), checksum 3 Winternitz, additive syndrome 0, sum instability 0, Database.instability 17 incl #5033 covering/#1787 k-of-s disclosed, none additive-sum label. GitHub MuncleUscles/pq-theory open+merged+all: syndrome instability 0, checksum instability 0, slug 0, Database.lookup instability 0, Database.instability syndrome 0, additive instability 4 generic commutator/recording disclosed, syndrome label 1 closed #2922 unrelated. Ladder T1 compressed-oracle instability; claim carries Database.instability/Database.lookup oracle terms. pnp-tools-569772d syntax-pass est1855B evidence16462/65536 source11680B bundle12107B. Canonical pp.all 6716B, serialized distinct1195 total5452 (calibrated exact on credited laneS). Parts5/verifier7 triviality probe+manual 0 automation 0/7. Assembled lean --trust=0 rc0 re-verified laneX, axioms propext/Classical.choice/Quot.sound, source zero imports, statement no match/if-let/self-def. Build only, not claimed, no PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-syndrome-label-instability-saturation-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-syndrome-label-instability-saturation-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact syndrome-label instability phase diagram (N-1)/N saturation versus 1/N entry-only versus 0, with zero/positive iff classifications, anchored to pinned Quantum.Database.instability and Database.lookup. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Exact value for the unweighted additive syndrome label only, for a finite additive group answer alphabet, uniform answers and the pinned instability convention (databases of size below t, one fresh cell). No commutator, pinch or security bound is claimed; composing the exact instability into those bounds is the separate upstream step. Weighted syndromes and non-uniform answers are not covered."
+}
