@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Two-sided delayed-observer measure bound, target-hit drift, and fresh-cache equivalence",
+  "claim": "Bridges DelayedObservation and OnlineInvariant for Merkle multi-extractability transcripts: (1) proves Drift view tr is exactly equivalent to ¬ tr.extractorState.StableAt view (tr.extractorState.terminalLog tr.terminalSuffix); (2) proves exact set equality {tr | OpeningOrEqualRootDisagreement ∧ ¬ Drift} = {tr | LateOpeningFailure ∧ ¬ Drift}; (3) proves any drifting transcript has a canonical first drifting checkpoint with all preceding checkpoints stable at the terminal log; (4) proves any drift from a stable cumulative log forces some terminal-suffix entry response into tr.extractorState.targetSet view; (5) proves that for any monotone cache extension initialCache ≤ finalCache covering the initial log and terminal suffix with no fresh target added (¬ CacheAddsValue), OpeningOrEqualRootDisagreement ↔ LateOpeningFailure holds unconditionally; and (6) proves the matching reverse measure inequality μ LateOpeningFailure ≤ μ OpeningOrEqualRootDisagreement + μ Drift alongside the forward delayedObserver_bound.",
+  "novelty": "VCVio's DelayedObservation proves only the one-sided upper bound μ OpeningOrEqualRootDisagreement ≤ μ LateOpeningFailure + μ Drift and keeps Drift unrelated to OnlineInvariant.StableAt, targetSet, or cache freshness. This establishes the exact equivalence with ¬ StableAt, the target-hit suffix condition, the fresh-cache-free event equivalence via CacheAddsValue, and the matching two-sided measure bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/DelayedObservation.lean",
+      "relationship": "Proves only the one-sided delayedObserver_bound; this adds the reverse bound, exact ¬ StableAt equivalence, target-hit drift, and fresh-cache-free equivalence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with open PRs or credited PRs targeting DelayedObservation or OnlineInvariant."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Delayed checkpoint extraction drift bounds for post-quantum succinct reductions."
+    }
+  ],
+  "research_direction": "Summit T1 two-sided delayed-observer bounds and target-hit drift reduction (DelayedObservation + OnlineInvariant).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/DelayedObservation.lean",
+        "title": "VCVio DelayedObservation.lean",
+        "authors": [
+          "Devon Tuma",
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines Drift, LateOpeningFailure, and delayedObserver_bound anchored directly in PqtDelayedObserverExact.result.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 (incl. VCVio#1547) in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves drift_iff_not_stable directly without deprecated tactics, connects it to OnlineInvariant.exists_target_of_not_stable_append and exists_freshTarget_of_not_stable_append (CacheAddsValue), and proves the reverse inclusion lateOpening_subset_public_union_drift for the two-sided measure bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/delayed-observer-two-sided-bound-and-target-hit-drift.json",
+    "reproduce": "open-agent check research/submissions/delayed-observer-two-sided-bound-and-target-hit-drift.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x795756554a2D15a8FF4D414160b192462C4453a0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtDelayedObserverExact.result with zero candidate-defined constants in its public statement and private lemmas drift_iff_not_stable, lateOpening_subset_public_union_drift, delayedObserver_two_sided, drift_subset_suffix_target_hit, drift_implies_fresh_cache_target, and public_iff_late_of_no_fresh_cache_target."
+  },
+  "limitations": "Target-hit drift and CacheAddsValue are deterministic necessary conditions; bounding their probability requires a random-oracle freshness bound such as PhaseBound."
+}
