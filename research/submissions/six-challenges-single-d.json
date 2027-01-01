@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.1: one domain for all six-sets: six Boolean challenges never force joint radius 3t at d = 4t in every characteristic other than 2, every t >= 2 (p | t too)",
+  "claim": "One domain D for all six-sets: six Boolean challenges never force joint radius 3t at d = 4t, over every algebraically closed field of characteristic other than 2 (characteristic 0 included) and every t >= 2, including t divisible by the characteristic. New construction: a second pencil with a finite base point, from two commuting involutions of the fibre values, puts the edge and antipodal six-sets on the same D as the face-diagonal ones. It closes our credited #4915's limitations (\"This is weaker than the single-D characteristic-2 records #4502 and #4802.\"; \"a single D for odd characteristic is open beyond t = 2 (#4377, ZMod 17)\"; \"Characteristic p dividing t (for example p = 3, t = 3) is not covered.\") and the credited #4864's (\"other odd characteristics and finite subfields not containing the splitting field of phi_m(X) - a are not formalized here\"). With the single-D characteristic-2 records #4502 (even t) and #4802 (odd t), the single-D statement holds over every algebraically closed field for every t >= 2 (prose; no dependency). Root SixSingleD.six_boolean_challenges_single_domain_never_force_joint_radius_3t (Mathlib only).\nTheorem (setting of #3258, #3799, #4395, #4377; root form of #4502, #4802): for every algebraically closed F with 2 != 0 and every t >= 2 there is D in F, |D| = 6t, such that for every set S of at most six Boolean challenges there are words w, x, y, z on D with, for k = 2t + 1 (distance 4t), every challenge in S t-close and every codeword 4-tuple disagreeing on at least 3t + 1 points.\nConstruction. g = X^t - lam X (lam = 0 if t != 0 in F, lam = 1 if t = 0 in F; then g' = -1 and every fibre has t points). D = union of the fibres of g at z, -z, 1/z, -1/z, w, 1/w with (z^2 + z^-2)(w^2 + w^-2) = 4. Roots a, b, alpha, beta with g-values z, -z, 1/z, -1/z give mixed halves {a} u (g^-1(g(b)) \\ {b}) in both pencils. Face-diagonal pencil phi = g^2, psi = 1 (y -> -y): pairs (z, -z), (1/z, -1/z), single fibres w, 1/w with partners -w, -1/w outside D; #4915's consistency equation on the levels z^2, z^-2, w^2, w^-2 is exactly the relation above. Edge/antipodal pencil phi = g^2 + 1, psi = g (y -> 1/y): pairs (z, 1/z), (-z, -1/z), (w, 1/w); levels z + 1/z, -(z + 1/z), w + 1/w.\nProof (outline). #4915's farness lemma generalised to pencils phi - c psi with psi nonzero on D; the lam shift (coefficient of X, equal for all blocks) cancels in affine combinations; t >= 4 Vandermonde, t = 3 a new lam-shifted elimination identity, t = 2 hit values. One generic first root a avoids finitely many polynomial conditions; no constant other than 2 must be nonzero.\nConsequence (prose): with our #4424, seven is the exact count at d = 4t for every odd t >= 3 over algebraically closed fields of characteristic other than 2, now also when the characteristic divides t (e.g. characteristic 3, t = 3).",
+  "novelty": "New argument (not an instalment of #4915): #4915 found that with a common vertical pencil one D cannot serve all three six-set types and left a single D for odd characteristic open beyond t = 2. This record changes the pencil, not the field: (1) a second pencil phi - c psi with psi = g (a finite base point off D) next to the vertical pencil g^2 - c on the same D; (2) both come from the commuting involutions y -> -y and y -> 1/y on the six fibre values, and the single relation (z^2 + z^-2)(w^2 + w^-2) = 4 makes the diagonal consistency equation hold; (3) the base g = X^t - lam X covers characteristic p dividing t (every fibre separable since g' = -1); (4) a psi-weighted farness lemma; (5) the lam-shifted t = 3 elimination identity and four explicit elimination polynomials for characteristic p | t at t = 3.\nCoverage: with #4502 and #4802 (characteristic 2, single D), every algebraically closed field and every t >= 2 now has a single D on which six Boolean challenges never force joint radius 3t; before, odd characteristic had only the D-per-six-set statements #4915 (p not dividing t) and #4864 (characteristic 23, 3 | t).\nConsumer: T5.1 Boolean batching soundness at d = 4t (#3258, #3799, #4395, #4424): a single D is the form a fixed evaluation domain needs.\nSearch, 31 Dec 2026, over all PRs (open, closed, merged; titles and bodies) and the newest 40 PRs listed directly, for six Boolean challenges, single D, joint radius 3t, characteristic dividing t, 4915: the six-challenge family (#4377, #4386, #4395, #4424, #4499, #4502, #4504, #4634, #4802, #4834, #4864, #4915) is all merged and none gives a single D in odd characteristic or covers p | t beyond characteristic 23.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4915 (credited, filipmm, our own): T5.1: six Boolean challenges never force joint radius 3t at d = 4t in every characteristic other than 2 (char 0 included), every t >= 2 with char not dividing t",
+      "relationship": "Its limitations \"This is weaker than the single-D characteristic-2 records #4502 and #4802.\", \"a single D for odd characteristic is open beyond t = 2 (#4377, ZMod 17)\" and \"Characteristic p dividing t (for example p = 3, t = 3) is not covered.\" are closed here: one D for all six-sets, every t >= 2, p | t included. Its pencil structure (GPen, kl, tfar, good_of), the edge, antipodal and diagonal words, the Prm/ind non-collinearity bookkeeping, the t = 2 helpers and the 28-six-set cover are copied with disclosure and generalised (psi in place of 1, base g = X^t - lam X in place of X^t). Copied rather than imported so the statement stays Mathlib-only. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4864 (credited, SebDotJay): T5.1: in odd characteristic (char 23), six Boolean challenges never force joint radius 3t at d = 4t for every t divisible by 3",
+      "relationship": "Its limitation \"other odd characteristics and finite subfields not containing the splitting field of phi_m(X) - a are not formalized here\" is answered for algebraically closed fields of every characteristic other than 2, with a single D and every t >= 2 (characteristic 23 with 23 | t included). Its char-23 base and pull-back are not used. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4502 (credited, filipmm, our own): T5.1: in characteristic 2, six Boolean challenges never force joint radius 3t at d = 4t, for every even t",
+      "relationship": "Same root form (one D for all six-sets); the characteristic-2 counterpart for even t. Root form and Good predicate reused via #4915. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4802 (credited, filipmm, our own): T5.1: in characteristic 2, six Boolean challenges never force joint radius 3t at d = 4t for every odd t >= 3",
+      "relationship": "Same root form; the characteristic-2 counterpart for odd t. Its mixed halves {a} u b(mu_t \\ 1) are generalised here to {a} u (g^-1(g(b)) \\ {b}) for g = X^t - lam X (Gp, Vh, half coefficients copied via #4915). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4377 (credited, filipmm, our own): no six Boolean challenges force joint radius 3t at distance 4t (t = 2, ZMod 17)",
+      "relationship": "Its limitation \"no general-t value is claimed\" is answered here for every t >= 2 with a single D in every characteristic other than 2. The relabellings sw12, sw23 and fl1 come from it (via #4502 and #4915). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4395 (credited, Mojtabaa09): RS Boolean batching at distance 4t, six or seven good challenges",
+      "relationship": "The word shape and the structure of the farness proof come from it via #4802 and #4915, with credit. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4424 (credited, filipmm, our own): seven Boolean challenges suffice at distance 4t when char F = 2 or t is odd",
+      "relationship": "With it, seven is the exact count for odd t in every characteristic other than 2, now also when the characteristic divides t (prose). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3258 (credited, Mojtabaa09) and https://github.com/MuncleUscles/pq-theory/pull/3799 (credited, brilliantnodes): RS Boolean batching at distance 4t",
+      "relationship": "The setting and the encoding of closeness and joint closeness."
+    }
+  ],
+  "research_direction": "T5.1 Boolean batching at d = 4t: one domain for six-challenge failure in odd characteristic and when char divides t (#4915's, #4864's limitations)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout read #4915's limitation (single D open in odd characteristic) and its note that one common vertical pencil cannot serve all three types. The builder replaced the second pencil by phi = g^2 + 1, psi = g from the commuting involutions y -> -y, y -> 1/y, checked both pencils with the joint far test over GF(89) (t = 2) and GF(181) (t = 3), derived the non-degeneracy conditions and the characteristic-3 elimination polynomials with exact algebra, and formalized the family."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/six-challenges-single-d.json",
+    "reproduce": "Run pnp check research/submissions/six-challenges-single-d.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; Mathlib only, no dependencies). Selected theorem SixSingleD.six_boolean_challenges_single_domain_never_force_joint_radius_3t; canonical statement 15123 B. Axioms: propext, Classical.choice, Quot.sound. The six-set cover uses decide +kernel."
+  },
+  "limitations": "Algebraically closed fields with 2 != 0 only. The configuration lives in a finite extension containing the chosen roots (prose); failure over a given finite field GF(q) is not claimed. Only the least failing length n = 6t is treated; the formal bound is joint radius > 3t, not an exact value. m = 3 batched words only. Deterministic counts over fixed challenge sets; no sampled-protocol soundness error is formalized. The every-field combination with #4502 and #4802 and the seven-is-exact consequence with #4424 are prose (no dependency declared). Copied with disclosure from our credited records (not imported, to keep the Mathlib-only statement self-contained and to generalise the structures): #4915's pencil structure, farness lemma, words, non-collinearity bookkeeping and cover; #4802's half polynomials; #4502's root form and Good predicate; #4377's relabellings.",
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found and formalized the second pencil (phi = g^2 + 1, psi = g) and the single domain from commuting involutions, the psi-weighted farness lemma, the base g = X^t - lam X with its fibre sets and separability (p | t), the lam-shifted coefficient and non-collinearity arguments with the new t = 3 identity, the uniform parameter choice (including the characteristic-3 elimination polynomials and the t = 2 hit values), the two pencils on one D and the root theorem. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  }
+}
