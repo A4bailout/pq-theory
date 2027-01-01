@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: zero-error RS list recovery with k = 2: all 2l+1 points are needed over F_q with q > 2l+1, q = ±1 mod 2l+1, in characteristic 2l+1 and over the reals",
+  "claim": "For k = 2 (lines) and every l, zero-error Reed-Solomon list recovery with lists of size at most l needs all 2l+1 points of some domain over every finite field F_q with q > 2l+1 and q ≡ ±1 (mod 2l+1), over every field of characteristic 2l+1, and over the reals; so #5031's bound k l + 1 is exact for k = 2 over these fields. Theorem KGon.result (Lean 4.36.0, Mathlib only, the six imports of credited #5031; one dependency, #5031; axioms propext, Classical.choice, Quot.sound); the statement mentions only Mathlib declarations. Setting of #5031: D a finite subset of F, an input list L x (a finite set) at each point, and S ⊆ D consistent when some polynomial p of degree < 2 has p(x) ∈ L x for every x in S. E(F, l) says: some D of 2l+1 points and lists with |L x| ≤ l have every proper subset of D consistent and D not.\n(1) E(F, l) for every field F with more than 2l+1 elements that contains z + z⁻¹ for some z of multiplicative order 2l+1 in a field extension of F.\n(2) E(F, l) for every field F with 2l+1 < |F| < ∞ and 2l+1 dividing |F| - 1 or |F| + 1, and for every field of characteristic 2l+1.\n(3) E(ℝ, l) for every l.\nReading. The domain and lines form an affinely regular (2l+1)-gon in the dual plane built from c = z + z⁻¹ alone, with no root of unity in F: with the Chebyshev and Dickson sequences S_d, C_d of c, points x_t = -C_t / (C_{t+1} + ρ C_t) and lines S_m + (S_{m+1} + ρ S_m) X. In characteristic 2l+1 the domain is 0, ..., 2l with lists {x^2 - j^2 : 1 ≤ j ≤ l}. New examples for l = 3: F_13, F_27, F_41 (q ≡ -1 mod 7) and the reals. Summit T5.",
+  "novelty": "New:\n1. A uniform construction for every l from the Chebyshev and Dickson sequences of c = z + z⁻¹: it needs only c in F, not z, in every characteristic (2 included). #5031 (3) needs an element of order 2l+1 in F (for finite fields, q ≡ 1 mod 2l+1). So for every l ≥ 3 this adds q ≡ -1 (mod 2l+1) (l = 3: F_13, F_27, F_41), the reals (where #5031 (3) gives nothing) and every field containing 2cos(2π/(2l+1)). l = 2, with q ≡ -1 mod 5 and the reals, is our credited #5087, whose limitations say the (2l+1)-gons for larger l \"are not treated\".\nStated, not new: every field of characteristic 2l+1 (lines 2mX - m^2) follows from #5031 (2) through the prime field; #5031's limitations say that this is \"not stated\".\nReused: #5031's criterion ListHelly.witness (one fit per point, missing only its own list) closes every part; nothing else of #5031 or #5087 is used.",
+  "limitations": "Sufficient conditions only; no necessary condition is proved for l ≥ 3 (for l = 2 it is #5087). A plain-Python search for l = 3 finds configurations over F_13 and none over F_9, F_11, F_17, F_19 or F_23, but it also finds one over F_16, where 16 ≡ 2 (mod 7): the condition q ≡ 0, ±1 (mod 2l+1) is not necessary in characteristic 2. When 2l+1 is composite, fields whose characteristic divides it are not covered (no element of order 2l+1 exists there). The size hypotheses exclude only F_q with q = 2l, which has no domain of 2l+1 points. k = 2 and zero errors only; the structure of all extremal configurations is not treated. Existence only: no count of codewords meeting the lists and no algorithm. Specific to Reed-Solomon codes; no claim about any protocol.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031 (credited, instasamer): zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain",
+      "relationship": "Declared dependency: its criterion ListHelly.witness closes every part. Its part (3) gives k = 2 over fields with an element of order 2l+1; part (1) here extends it. The characteristic case here follows from its part (2) through the prime field."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5087 (credited, ours): RS list recovery with k = l = 2 needs five points iff |F| >= 5 and x^2 = x + 1 has a root",
+      "relationship": "Exact criterion for l = 2; its sufficiency half is the case l = 2 of part (1) here, and its limitations name the (2l+1)-gons for larger l as not treated. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5075 (open, filipmm): zero-error RS list recovery on long domains: k l points decide on domains of at least k l + 2 points iff k, l >= 2",
+      "relationship": "Says the extremal configurations for k = 2 (affinely regular (2l+1)-gons in the dual plane) are not treated; part (1) here constructs them over the fields above. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055 (credited, instasamer): RS list recovery with e errors is decided on l(k+e)+e+1 points",
+      "relationship": "Its part (4) (k = e + 2, an element of order (2l+1)(e+1)) is #5031 (3) at e = 0; this record concerns e = 0 only. Not used."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pr-5031-6f7ad5cb6ade-6add23facda9",
+      "use": "The proof calls ListHelly.witness with k = 2: 2l+1 points, each with a line meeting every other point's list and missing its own, give every proper subset consistent and the domain not. ListHelly.result is named once for the dependency audit.",
+      "importance": "Gives the inconsistency of the whole domain by #5031's double count, so the count is not proved again; the constructions are new."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the Chebyshev-Dickson construction, the finite-field and characteristic cases, and the Lean formalization."
+  },
+  "research_direction": "Summit T5 list recovery of Reed-Solomon codes: exact number of positions that decide zero-error list recovery, per field",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031",
+        "title": "zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record whose part (3) (an element of order 2l+1 in F) is extended here.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      }
+    ],
+    "discovery_basis": "On 2027-01-01 searched the titles and bodies of pq-theory PRs of every state (to #5111) and the credited records and bundle sources for polygon, gon, order 2l+1, roots of unity, hyperbola_witness, Chebyshev, Dickson, parabola, list recovery and zero-error: the (2l+1)-gons for k = 2 are named as untreated in #5075 and #5087 only. The construction was checked in plain Python over twenty finite fields before the proof; nothing rests on it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-list-recovery-k2-2l-plus-1-points-needed-q-pm1-char-and-reals.json",
+    "reproduce": "pnp check research/submissions/rs-list-recovery-k2-2l-plus-1-points-needed-q-pm1-char-and-reals.json --lean"
+  }
+}
