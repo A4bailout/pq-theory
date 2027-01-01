@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 covering-label instability exact: 1/|Y| iff 0<|T|<=min(t,|X|), else 0",
+  "claim": "Exact instability of the target-covering label on the T1 compressed-oracle QROM ladder (reusable compressed-oracle library rung behind the T1.1 collision, T1.2 preimage and T1.3 target second-preimage bounds), anchored to pinned Quantum.Database.instability and Database.size (VCVio, Definition 5.3 of ePrint 2025/2166). For finite query domain X, answer alphabet Y, target set T of answers and query bound t, let a be the instability of the labelling D |-> decide (every y in T is stored somewhere in D): (1) a<=1/|Y| always, since one fresh answer can complete the covering in at most one way; (2) if 0<|T|<=t and |T|<=|X| then a=1/|Y| exactly, attained by a database storing all but one target answer with one empty cell; (3) if T is empty, t<|T| or |X|<|T| then a=0; (4) a=0 iff T is empty or t<|T| or |X|<|T|; (5) 0<a iff 0<|T|<=t and |T|<=|X|; (6) the complementary non-covering label has exactly the same instability a. The covering label therefore enters the commutator and pinch bounds with error term exactly 1/|Y| past the sharp threshold |T|<=min(t,|X|), and is exactly stable below it.",
+  "novelty": "Pinned VCVio defines Database.instability and proves generic endpoints, coarsening and the iSup spelling, and credited neighbours evaluate instability for collision, distinct-values, one-cell and joint labels. None evaluates the covering label. The new obstacles are: a fresh answer flips the covering label in at most one way (two distinct completing answers would already cover in the old database), witness injection into filled cells forces |T|-1<=size for any flip so the label is exactly stable when t<|T| or |X|<|T| or T is empty, and an all-but-one-target database with one empty cell attains exactly 1/|Y| once |T|<=min(t,|X|). This gives a sharp threshold dichotomy with no intermediate value, plus exact complement-label symmetry.",
+  "prior_art": [
+    {
+      "reference": "VCVio upstream Quantum.Database.instability, instability_eq_iSup, instability_comp_le, Database.size, size_update_le (pinned VCVio, Definition 5.3 of ePrint 2025/2166)",
+      "relationship": "Anchors and proof infrastructure. Upstream never evaluates instability for a covering label or states a threshold dichotomy."
+    },
+    {
+      "reference": "pq-theory collision instability exactly (t-1)/|Y| (closed #4751) and distinct-values instability exactly (|Y|-k+1)/|Y| (closed #1803)",
+      "relationship": "Different labels (collision existence, distinct-count threshold) with values growing in t or k. The covering label has value at most 1/|Y| for every t and a sharp on/off threshold in |T|; deleting those formulas leaves the one-completing-answer and witness-injection obstacles."
+    },
+    {
+      "reference": "pq-theory one-cell labelling instability exactly 1/|Y| (closed #4749) and Database.instability exact endpoints (closed #2884)",
+      "relationship": "One-cell label and generic 0/1 endpoints. This bundle is a general target set T with threshold |T|<=min(t,|X|), empty-target and domain-size obstructions, and complement equality; the one-cell case is not the statement."
+    },
+    {
+      "reference": "pq-theory joint-labelling instability frontier (closed #3632) and sharp adaptive multicollision instability (credited slug)",
+      "relationship": "Joint/marginal sandwich and multicollision labels. This bundle is a single covering label exact value; no joint, marginal or multicollision statement is claimed."
+    },
+    {
+      "reference": "pq-theory label-preserving approximation / pinch constant 6 (closed #2907) and cross-block constant 6 (closed #4258)",
+      "relationship": "Commutator/pinch bounds consuming instability as an error term. This bundle supplies the exact instability input for the covering label and claims no commutator bound."
+    }
+  ],
+  "research_direction": "T1 compressed oracle: covering-label instability exact threshold",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Pinned VCVio instability module predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "relationship": "Pinned declarations Quantum.Database.instability and Database.size are the anchors; the exact covering-label value is new.",
+        "title": "VCVio Quantum Oracle Compressed Instability"
+      }
+    ],
+    "discovery_basis": "Dedup 2027-01-01: credited slugs 405 fresh+354 grep covering-label/covering-instability 0, covering/coupon 0 (adaptive-binary-chain-coverage different), instability 2 (md-adaptive-reachable, sharp-adaptive-multicollision, different labels). Bricks pq-theory 71 titles 2026-12-11 stale disclosed: instability/covering/coupon 0, target 2 (multi-target second-preimage, different). GitHub pq-theory search: covering-label instability 0, coupon instability 0, covering instability 0, targeted collision instability 0, Database.instability 3 incl #4749 one-cell 1/|Y| and #2884 endpoints (disclosed), instability exact 33 incl #3632 joint labelling, #4751 collision (t-1)/|Y|, #1803 distinct-values (disclosed, different labels), BinaryPartition 0. Ladder T1 compressed-oracle instability; claim has Database.instability oracle term. pnp-tools-569772d check syntax-pass: est 3665B, evidence 18830/65536, source 12213B, bundle 12665B, reachableDefinitions []. Canonical pp.all render of result type 8429B, statementNodes 1023, serialized distinct subterms 1356, total no-sharing 10495 across 19 Contribution decls. 6 conjuncts, triviality probe (omega/simp_all/aesop/decide/rfl/trivial/grind/tauto) closes 0/6, manual 0, automation expected 0. Assembled lean --trust=0 verified, axioms propext/Classical.choice/Quot.sound, source zero imports, statement no match/if-let/self-def. Build only, not claimed, no PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-covering-label-instability-exact-threshold-frontier.json",
+    "reproduce": "Assemble imports VCVio.Quantum.Oracle.Compressed.Instability with the artifact source and run lean --trust=0 (Lean 4.36.0); Contribution.result checks with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact covering-label instability dichotomy 1/|Y| versus 0 with sharp threshold |T|<=min(t,|X|), zero/positive iff classifications and complement-label equality, anchored to pinned Quantum.Database.instability. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Exact value for the covering label only, for uniform answers and the pinned instability convention (databases of size below t, one fresh cell). No commutator, pinch or security bound is claimed; composing the exact instability into those bounds is the separate upstream step. The threshold needs both t and |X| at least |T| and T nonempty for the positive value."
+}
