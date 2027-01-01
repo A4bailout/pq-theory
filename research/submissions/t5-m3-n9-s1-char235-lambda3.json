@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: printed-profile Lambda ≥ 3 at m=3, n=9, s=1 exists over a field iff it is not F2, settling characteristics 2, 3, 5",
+  "research_direction": "Summit T5: m=3, n=9, s=1 printed-profile Lambda ≥ 3 in characteristics 2, 3, 5, closing #4947's limitation.",
+  "claim": "SELECTED THEOREM `PqtM3Char.result`. #4947 (merged 2026-12-31, +325) realizes the printed-profile subspace design with Lambda ≥ 3 at m=3, n=9, s=1, rate 1/3, over every field of characteristic 0 or ≥ 7, and states verbatim in its limitations that it does not determine existence for characteristic in {2, 3, 5}. This theorem settles exactly those three characteristics, at the same entry point (pinned ArkLib CodingTheory.IsSubspaceDesign, Code.Lambda, LinearCode.alphabetRate, printed profile tau r = s*R/(s-r+1) on 1≤r≤s, 1 outside, R = alphabetRate C), in four exact components. (1) Characteristic 3: a code exists, from the explicit 3x9 generator matrix over F3 with rows [0,0,1,1,2,0,1,2,1], [2,0,1,1,0,1,2,1,0], [0,1,0,1,1,1,2,0,1], minimum distance 6, and three codewords at distance exactly 3 from (1,2,0,0,0,1,0,0,0). (2) Characteristic 5: a code exists, from the explicit 3x9 matrix over F5 with rows [1,1,0,1,4,1,3,4,0], [2,1,3,4,3,3,0,4,0], [2,2,2,4,0,3,1,2,1], minimum distance 6, three codewords at distance exactly 3 from (1,0,0,3,0,2,0,0,0). (3) Characteristic 2 with an element t outside {0,1}: a code exists, from a 3x9 matrix whose entries are 0, 1, t and t+1; every four columns contain a 3x3 minor equal to t^a (t+1)^b with a+b ≤ 3, hence nonzero, so minimum distance is 6, and three codewords lie at distance exactly 3 from (t+1,0,0,t+1,0,0,t+1,0,0). (4) Over F2 no such code exists at all: rate 1/3 forces dimension 3 and the s=1 printed design forces minimum weight at least 6, so the seven nonzero codewords have total weight at least 42, while each of the 9 coordinates is 1 in at most 4 of the 8 codewords, total at most 36; the same counting rules out every characteristic-2 field in which every element is 0 or 1. Characteristic 0 or ≥ 7 is #4947's integer matrix, included so the statement is the exact iff: at m=3, n=9, s=1 the printed-profile Lambda ≥ 3 code exists over a field if and only if the field is not F2. Differentiator: no single integer matrix can do this, since characteristic 2 is impossible over F2 itself and the parent matrix drops minimum distance below 6 in characteristics 2, 3 and 5; the characteristic-2 family needs the parameter t with all 3x3 minors avoiding roots other than 0 and 1, plus the counting impossibility.",
+  "novelty": "Rechecked live 2027-01-01 over pq-theory PRs (open and closed) for printed profile (11 hits), Lambda with characteristic, subspace with characteristic, n=9 with Lambda, and IsSubspaceDesign (20 hits): the only family at this entry point is the known one, #4358 necessity, #4516 m=1 sufficiency, #4109 and #4585 Lambda ≥ 2, #4590 finite-field obstruction, #4758 exact binary m=2 threshold, #4272 closed with a different claim, and parent #4947 characteristic 0 or ≥ 7 with characteristics {2,3,5} explicitly undetermined. Nearest open neighbours are #4784, printed conditions above rank one at rate (n-2)/n, a different rate, and #5001, all-profiles zero code. No open or closed record settles m=3, n=9, s=1 in characteristics 2, 3 or 5: open #5017 proves the s=1 threshold n ≥ 3m only over fields with m distinct m-th roots of unity and at least n elements, which excludes characteristic 3, F5 and small characteristic-2 fields at m=3, n=9. None proves the F2 impossibility at rate 1/3. New here: explicit characteristic-3 and characteristic-5 matrices, the t-parametrized characteristic-2 family with minors t^a(t+1)^b, and the exact F2 obstruction, completing the field-by-field classification with #4947.",
+  "limitations": "Only m=3, n=9, s=1 at rate 1/3 is classified, and Lambda ≥ 3 is proved rather than exact list size Lambda = 3; s ≥ 2, n > 9 and m ≥ 4 remain open. The characteristic 0 or ≥ 7 matrix is #4947's, included for the iff; the new content is characteristics 2, 3, 5 and the F2 obstruction, which rules out every rate-1/3 printed s=1 design over F2 with or without the Lambda condition.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4947",
+      "relationship": "Merged m=3, n=9, s=1 printed-profile Lambda ≥ 3 realization over characteristic 0 or ≥ 7; its limitations leave characteristic in {2,3,5} undetermined. This theorem is exactly those characteristics, plus F2 impossibility."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4758",
+      "relationship": "Merged exact binary m=2, s=1 printed-profile threshold and universal-field m=2, n=6 realization; different m, and it does not settle m=3 in small characteristics."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4358",
+      "relationship": "Merged necessity m(s+3) ≤ 2n and 3m ≤ n for printed-profile Lambda ≥ 3; this record realizes m=3, s=1 at the sharp length n=9 in the remaining characteristics."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4784",
+      "relationship": "Open printed subspace-design conditions above rank one at rate (n-2)/n; different rate and no m=3, n=9 small-characteristic realization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5017",
+      "relationship": "Open s=1 threshold n ≥ 3m for list-3 printed designs over fields with m distinct m-th roots of unity and at least n elements; at m=3, n=9 it excludes characteristic 3, F5 and small characteristic-2 fields, and gives no F2 impossibility."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "Pinned CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate, used directly in PqtM3Char.result with no custom definitions in the statement."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+        "title": "ArkLib SubspaceDesign.lean",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "relationship": "Defines the subspace-design predicate, Lambda and alphabetRate.",
+        "priority_evidence": "Pinned ArkLib 08dd9464 in pq-theory Policy v7; merged #4947 states the characteristic {2,3,5} limitation verbatim."
+      }
+    ],
+    "discovery_basis": "Searched explicit 3x9 generator matrices in characteristics 3 and 5 with minimum distance 6 and a radius-3 centre with three codewords; in characteristic 2 searched matrices over {0,1,t,t+1} whose 3x3 minors factor as t^a(t+1)^b, so no root other than 0 or 1 occurs; over F2 the counting bound 7*6=42 > 36=9*4 rules out every such code. Novelty rechecked live 2027-01-01 across open and closed pq-theory PRs."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    },
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): characteristic 3, 5 and t-parametrized characteristic-2 realizations and the F2 counting impossibility at m=3, n=9, s=1, closing #4947's limitation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-m3-n9-s1-char235-lambda3.json",
+    "reproduce": "Run pnp check research/submissions/t5-m3-n9-s1-char235-lambda3.json for static diagnostics; hosted Lean verification of PqtM3Char.result. Local isolated bundle (imports ArkLib.Data.CodingTheory.SubspaceDesign and ArkLib.Data.CodingTheory.ListDecodability, exactly as merged #4947) Lean 4.36.0 -DwarningAsError=true clean, zero sorry, axioms propext/Classical.choice/Quot.sound."
+  }
+}
