@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: printed subspace designs at s = 1 reach list size 3 at rate (n−2m)/n iff n ≥ 3m, for every m ≥ 2 over fields with m-th roots of unity",
+  "claim": "Exact s = 1 threshold for list size 3 of printed subspace designs at rate (n−2m)/n, for every m ≥ 2. Theorem PrintedPencil.result (Lean 4.36.0; stated over the pinned ArkLib 08dd9464 declarations CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate, with the printed profile τ r = s·R/(s−r+1) on 1 ≤ r ≤ s, 1 outside, written at s = 1 verbatim as in #4947; import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign, as #4358; one dependency, credited #4358): for every field F and all m ≥ 2, n ≥ 1 such that F has m distinct m-th roots of unity (nthRootsFinset m 1 has m elements) and at least n elements (n ≤ ENat.card F), some code C ≤ (Fin n → Fin 1 → F) with alphabetRate C = R = (n−2m)/n is a printed subspace design at s = 1 with Code.Lambda(C, (1−R)/2) ≥ 3 if and only if 3m ≤ n.\nThe \"only if\" is #4358's theorem at s = 1; the \"if\" is new. The fields covered include every F_q with m | q−1 and q ≥ n, and every algebraically closed field whose characteristic does not divide m. #4590's limitations: \"Over infinite or sufficiently large finite fields (above the sphere-packing bound), whether printed subspace designs of rate (n-2m)/n with Lambda>=3 exist for m>=3 remains open\"; #4516 leaves \"the general-m sufficiency\" open, \"as in #4358\". Summit T5: list-size bounds for subspace-design codes at the unique-decoding radius (1−R)/2.",
+  "novelty": "New in this bundle:\n1. A construction for every m ≥ 2 and n ≥ 3m (credited so far: m = 1 by #4516, m = 2 at n = 6 over every field and n = 7, 8 over F_2 by #4758, m = 3 at n = 9 by #4947's computer-found matrix). Three fibres P, Q, R of x ↦ x^m over c, a, b, n − 3m further points T, V = ∏_{t∈T}(X − t); the code evaluates span{X^m·V} plus the polynomials of degree below n − 2m − 1: dimension n − 2m, minimum weight at least 2m. The pencil f1 = (X^m − b)V/(c − b), f2 = (X^m − a)V/(c − a) agrees on P, so the word equal to f1 on P and 0 elsewhere is within distance m of 0, f1 and f2.\n2. With #4358, the exact s = 1 answer on these fields: list size 3 at rate (n−2m)/n is reachable if and only if n ≥ 3m.\nReused: #4358's printed_list3_threshold by name for the \"only if\"; three helpers of #4947 (the s = 1 design from minimum weight, the rate from the dimension, closeness from distance) copied unchanged, since they are private there.",
+  "limitations": "Only s = 1; for s ≥ 2 the sufficiency stays open. The field must have m distinct m-th roots of unity and at least n elements: this excludes F_q with m not dividing q − 1, the rationals and the reals for m ≥ 3, and every field whose characteristic divides m, where the question stays open. On those fields this theorem does not cover the credited instances #4947 (m = 3, n = 9, characteristic 0 or at least 7) and #4758 (m = 2, n = 6, every field). Only m ≥ 2 (m = 1 is #4516). The theorem proves list size at least 3, not its exact value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4358 (credited, halihalibt): list size 3 at rate (n-2m)/n forces m(s+3) <= 2n and 3m <= n",
+      "relationship": "The dependency: its theorem at s = 1 gives the \"only if\" direction. Its limitations name the sufficiency as not formalised; this bundle proves it at s = 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4516 (credited, inescz-cyber): m = 1 sufficiency, Lambda = n - 2",
+      "relationship": "The m = 1 case of the sufficiency (every s ≤ 2n − 3). Its limitations leave general m open; this bundle covers every m ≥ 2 at s = 1. Cited, not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4590 (credited, cruzlxyz): sphere-packing obstruction to universal-field sufficiency",
+      "relationship": "Shows that a universal-field answer is false and names large fields open for m ≥ 3; this bundle answers it at s = 1 on the finite fields with m | q − 1 and q ≥ n. Cited, not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4947 (credited, cruzlxyz): Lambda >= 3 at m = 3, n = 9, s = 1",
+      "relationship": "One instance by an integer matrix. Three private helpers of its source are copied unchanged here; its limitations leave n > 9 and m ≥ 4 open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4758 (credited, cruzlxyz): binary m = 2 threshold and the m = 2, n = 6 realization",
+      "relationship": "The m = 2, n = 6 instance over every field and the binary threshold. Cited, not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4585 (credited, filipmm): FRS/UM subcodes as printed designs, list size 2",
+      "relationship": "Reed-Solomon subcodes as printed designs with list size 2; it makes no claim about list size 3. Cited, not used."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "The pinned IsSubspaceDesign definition over which the theorem is stated; imported unchanged."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pr-4358-6122ea3fbfb9-7b56fd21142b",
+      "use": "The \"only if\" direction applies its printed_list3_threshold at s = 1 and takes its conclusion 3m ≤ n.",
+      "importance": "It supplies the necessity half of the iff. The construction does not use it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the construction, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T5: list-size bounds for subspace-design codes; exact threshold for list size 3 of printed designs at s = 1",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4358",
+        "title": "T5: printed profile list size 3 at rate (n-2m)/n forces m(s+3) <= 2n",
+        "authors": [
+          "halihalibt"
+        ],
+        "relationship": "Credited necessity whose limitation (sufficiency not formalised) is closed here at s = 1 for every m ≥ 2.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2026-12-28."
+      }
+    ],
+    "discovery_basis": "On 2027-01-01 searched the credited pq-theory records and bundle sources, and PR titles and bodies of every state up to #5011, for printed designs, list size 3, subspace designs and fibres of x^m: no construction beyond the credited instances. The construction was checked in plain Python over F_7, F_11, F_13 and F_31 for ten (m, n) pairs before the proof; nothing rests on it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-printed-design-list3-s1-every-m-threshold-3m-le-n.json",
+    "reproduce": "pnp check research/submissions/t5-printed-design-list3-s1-every-m-threshold-3m-le-n.json --lean"
+  }
+}
