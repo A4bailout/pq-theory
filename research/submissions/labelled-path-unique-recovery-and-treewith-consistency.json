@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Unique labelled-path recovery and treeWith consistency on injective partial tables",
+  "claim": "For any injective node encoding node : Y × Y → X, any response-injective partial oracle table D, any sound and complete resolver resolve, any skeleton s, leaf index i, and root label root, whenever pathLog node leaf₁ i root p₁ holds in D: (1) any second valid pathLog node leaf₂ i root p₂ must have the identical path vector p₁ = p₂ and leaf input leaf₁ = leaf₂; (2) readPath on treeWith resolve s _ root uniquely recovers p₁; (3) the reconstructed tree stores a leaf label a with D leaf₁ = some a; and (4) the reconstructed tree satisfies PartialTreeConsistent (fun x y => D x = some y) node.",
+  "novelty": "VCVio.CryptoFoundations.MerkleTree.LabelledPath proves only one-way recovery (readPath_treeWith_of_checks) and consistency (partialTreeConsistent_treeWith) separately without proving uniqueness of pathLog solutions or joint uniqueness of the extracted path and leaf input under injective partial tables.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/LabelledPath.lean",
+      "relationship": "Proves readPath_treeWith_of_checks and partialTreeConsistent_treeWith separately; this proves full pathLog uniqueness (p₁ = p₂ ∧ leaf₁ = leaf₂) and unique readPath recovery over treeWith."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with open PRs or credited PRs targeting LabelledPath."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Canonical labelled-path extraction soundness for QROM/QRPM Merkle commitments."
+    }
+  ],
+  "research_direction": "Summit T1 unique labelled-path recovery and extractor consistency (VCVio.LabelledPath).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/LabelledPath.lean",
+        "title": "VCVio LabelledPath.lean",
+        "authors": [
+          "Quang Dao",
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines readPath, pathLog, PartialTreeConsistent, and readPath_treeWith_of_checks anchored directly in PqtLabelledPathExact.result.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 (incl. VCVio#1547) in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves pathLog_determines_path_and_leaf by induction on SkeletonLeafIndex using node injectivity, table response injectivity, and List.Vector.ext, and combines it with readPath_treeWith_of_checks and partialTreeConsistent_treeWith."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/labelled-path-unique-recovery-and-treewith-consistency.json",
+    "reproduce": "open-agent check research/submissions/labelled-path-unique-recovery-and-treewith-consistency.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtLabelledPathExact.result with zero candidate-defined constants in its public statement and private lemmas readPath_get_leaf_eq_head, pathLog_determines_path_and_leaf, and readPath_treeWith_iff_unique."
+  },
+  "limitations": "Assumes response injectivity on the defined entries of the partial table D; composing with a random-oracle collision bound yields probabilistic binding."
+}
