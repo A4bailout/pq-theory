@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the vanishing threshold Λ(β)·deg_Y H of ArkLib's Appendix-A Lemma A.1 is exact in every Y-degree; below weight D+1−deg_Y H only Λ(β) substitutions",
+  "claim": "Selected theorem LemmaA1Exact.result (Lean 4.36.0, pinned ArkLib@08dd9464, Mathlib; no dependency; axioms propext, Classical.choice, Quot.sound; no sorry). The statement names only pinned declarations: RationalFunctions.𝒪, regularWeight and rationalVanishingSet (ArkLib Data/Polynomial/RationalFunctions), Polynomial.Bivariate.totalDegree and natDegreeY (pinned CompPoly), and Mathlib. Summit T5: Lemma A.1 is the vanishing criterion of Appendix A of eprint 2020/654, which the pinned package describes as the algebraic machinery behind the list-decoding half of the Reed–Solomon proximity-gap proof.\nBackground (upstream, not ours): embedding_eq_zero_of_many_rational_roots proves that a regular β ∈ 𝒪 H = F[Z][T]/(H̃), H irreducible, D ≥ totalDegree H, which vanishes under more than Λ(β)·deg_Y H substitutions π_z is zero.\n(1) For every finite field F (q = |F|), every Y-degree d ≥ 2, every D ≥ d and every weight w ≥ D + 1 − d with (w·d − 1) | (q − 1), there are an irreducible H ∈ F[X][Y] with natDegree H = d and totalDegree H ≤ D, and β ∈ 𝒪 H with regularWeight β D = w, such that rationalVanishingSet β has exactly w·natDegree H = Λ(β)·deg_Y H elements. So the threshold of Lemma A.1 is attained and its strict inequality cannot be weakened, in every Y-degree and every weight above D + 1 − d.\n(2) For every field F, every H with 0 < deg_Y H, every D ≥ totalDegree H and every β ∈ 𝒪 H of weight w < D + 1 − deg_Y H: at most w substitutions kill β. Below that weight the pinned threshold w·deg_Y H is loose by the factor deg_Y H.\nProof. (1) H = Y^d − X is Eisenstein at (X) in F[X], hence irreducible; it is monic, so the pinned monicization is H itself. β = Y − X^w has Y-degree 1 < d, so it is its own canonical representative and Λ(β) = max(D + 1 − d, w) = w. A rational root t of H(·, z) with π_z β = 0 is t = z^w with z^(wd) = z, and conversely t = z^w works for every such z; so rationalVanishingSet β = {z : z^(wd) = z} = {0} ∪ μ_(wd−1)(F), of size wd because the unit group is cyclic and wd − 1 divides q − 1 (a primitive (wd − 1)-th root of unity exists). (2) Every monomial T^i c with i ≥ 1 has weight at least D + 1 − deg_Y H > w, so the canonical representative is a constant c(Z) ≠ 0 of degree at most w, π_z β = c(z), and the vanishing set lies in the roots of c. Statement 8,913 bytes, hash f0f52c33.",
+  "novelty": "No record touches the pinned Appendix-A package (function field 𝕃 H, regular elements 𝒪 H, the weight Λ, Lemma A.1 and the Hensel numerators): no merged record, open PR record (up to #4888) or decided entry names rationalVanishingSet, regularWeight or this Lemma A.1 (the CWYZ26 Lemma A.1 of a merged grid record is a different lemma). Credited #17 (another wallet) has its own resultant-vanishing step in a function-field extension inside a Johnson-regime proof; it does not use this package and states no tightness. ArkLib proves only the upper bound of Lemma A.1, through the resultant res_T(β, H̃) and a Sylvester degree count, and says nothing about whether the count Λ(β)·deg_Y H can occur. This record settles that: the threshold is exact for every Y-degree d ≥ 2 and every weight w ≥ D + 1 − d, inside all hypotheses of the pinned lemma (H irreducible, D ≥ totalDegree H). It also shows where the pinned bound is not tight: for weights below D + 1 − deg_Y H only Λ(β) substitutions can vanish, so the factor deg_Y H is lost there.\nThe hard step of (1) is the exact count, not a bound: the pinned quotient construction (monicization, canonical representative by modByMonic, π_z on 𝒪 H) has to be computed for the witness, the vanishing set identified with the fixed points of z ↦ z^(wd), and their number pinned to wd through a primitive root of unity in the cyclic unit group. Without (wd − 1) | (q − 1) the family gives 1 + gcd(wd − 1, q − 1) < wd (computer check).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Pinned upstream: embedding_eq_zero_of_many_rational_roots (Lemma A.1) and its resultant proof, 𝒪 H, 𝕃 H, monicize, canonicalRepOf𝒪, regularWeight, weight, piZ, rationalVanishingSet and their lemmas, used as stated. Mathlib: Eisenstein criterion, primitive roots of unity, cyclic unit groups."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/654",
+      "relationship": "Source of Lemma A.1 (Appendix A.3) and of the weight Λ. The paper proves the upper bound only; tightness and the small-weight sharpening are not discussed there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1815 (credited)",
+      "relationship": "Another wallet. The bivariate low-degree test and divisibility lemma of the same proximity-gap literature; a different algebraic step (divisibility from line restrictions, not vanishing of regular elements under substitutions). No code is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17 (credited)",
+      "relationship": "Another wallet. A self-contained Johnson-regime correlated-agreement proof with its own resultant-vanishing step in a function-field extension (AdjoinRoot); it does not use the pinned Appendix-A package and states no tightness of a vanishing threshold. No code used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3617 (credited)",
+      "relationship": "Another wallet. The equality case of the pinned Polishchuk–Spielman lemma fails: the same kind of result (tightness of a strict threshold of a pinned proximity-gap lemma) for a different lemma. No code used."
+    }
+  ],
+  "research_direction": "Summit T5: Reed–Solomon proximity gaps: tightness of the vanishing criterion in the list-decoding half of the pinned proof",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+        "title": "ArkLib Data/Polynomial/RationalFunctions: function fields, weights, Lemma A.1",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned definitions and the vanishing lemma used as stated; the lemma's threshold is shown exact here.",
+        "priority_evidence": "Pinned ArkLib commit 08dd9464 in the Summit T5 stack."
+      }
+    ],
+    "discovery_basis": "Screened the ArkLib Appendix-A package, which no record covers, for bounds stated as inequalities; found Lemma A.1's strict threshold Λ(β)·deg_Y H with no attainment, computed by hand that Y^d − X and Y − X^w give the fixed points of z ↦ z^(wd), and checked by computer (scripts/num_a1_v1.py) 92 cases over F_p, p < 40, d ≤ 5, w ≤ 5, D ≤ d + 3 with (wd − 1) | (p − 1), all exactly wd, and the exhaustive maxima for d = 2, D = 2 over F_5, F_7, F_11."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-bciks-lemma-a1-vanishing-threshold-exact.json",
+    "reproduce": "Run pnp check research/submissions/t5-bciks-lemma-a1-vanishing-threshold-exact.json --lean and pnp preflight PR_NUMBER --wait (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@sha256:f6831fe2, ArkLib@08dd9464). Selected theorem: LemmaA1Exact.result. No dependency. The official verifier (pnp 569772d0, policy 35337bf5) passed: axioms propext, Classical.choice, Quot.sound, no sorry, statement of 8,913 bytes (hash f0f52c33). Artifact sha256 787402f9a59424e0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: Lemma A.1, its resultant proof and every definition in the statement (ArkLib); Eisenstein, roots of unity and cyclic groups (Mathlib). Ours: the attaining family Y^d − X, Y − X^w with its exact weight and exact vanishing set, the count of fixed points of z ↦ z^(wd), the small-weight bound, and their Lean development. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Attainment needs (wd − 1) | (q − 1); for fixed w, d this holds over infinitely many prime fields (Dirichlet), which is not formalized, and other fields are not treated. The witness family is explicit and simple (one linear factor in Y), d ≥ 2 only, and part (1) is an existence statement whose witnesses are given in the proof. Attainment of the small-weight bound (2) is not formalized. No new proximity-gap, list-size or correlated-agreement bound for Reed–Solomon codes is proved, and the witnesses are not claimed to arise in the pinned proximity-gap argument; the Hensel-numerator weight bounds of the same package are not addressed. Inside the pin, Lemma A.1 is consumed only within the Appendix-A package; no pinned proximity-gap theorem calls it yet."
+}
