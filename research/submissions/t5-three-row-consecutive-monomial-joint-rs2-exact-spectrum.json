@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: three-row consecutive monomial centre (x^3,x^4,x^5) vs RS(q,2)^3 exact joint spectrum capped at two, all characteristics (formal)",
+  "claim": "For every finite field F with q=|F|, Contribution.result gives: (1) for the three-row interleaved Reed-Solomon code RS(q,2)^3 against the received triple (x^3,x^4,x^5), writing k for the joint agreement count of a triple of affine lines, every line triple has k<=2, and k=2 forces the agreement set to be exactly a pair {x,y} with x!=y; (2) sharpness with uniqueness: for every pair x!=y there is exactly one line triple whose agreement set is exactly {x,y}; (3) writing c_i for the number of line triples with k=i, c_0+c_1+c_2=q^6, c_1+2*c_2=q^4 and 2*c_2=q*(q-1), so c_2=q*(q-1)/2. Hence the joint list at agreement three or more is empty in every characteristic, although each row alone (cubic, quartic, quintic centre against RS(q,2)) admits agreement three, four and five respectively: the cap at two is a genuinely three-row phenomenon.",
+  "novelty": "Summit T5 interleaved Reed-Solomon proximity, first three-row exact joint spectrum: the received triple (x^3,x^4,x^5) against RS(q,2)^3 has joint agreement at most two in every characteristic, with exact census and a unique extremal line triple for every agreement pair. The obstacle is the simultaneous vanishing of three divided differences: three joint positions x,y,z force the complete homogeneous symmetric sums h1=x+y+z, h2 and h3 of {x,y,z} all to vanish (cubic, quartic and quintic slope equalities respectively), hence xy+xz+yz=0 and xyz=0, which collapses two of the positions. No two-row result implies this: dropping any row leaves a pair whose joint frontier is three or four. Census relations come from the first two moments: each position lies on exactly q^3 line triples and two distinct positions on exactly one. Brute-force census verified for q=7 (c_0,c_1,c_2)=(115269,2359,21) and triple-emptiness for q=7,11,13,17,19,23 before formalizing.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #5061 (open), interleaved quartic-septic (x^4,x^7) vs RS(q,2)^2 exact joint spectrum with gap at three; PR #5029 (merged), interleaved quartic-quintic (x^4,x^5) vs RS(q,2)^2",
+      "relationship": "Closest two-row neighbours and our own prior work: two rows, joint frontier four with a gap at three, extremal line pairs classified. Here there are three rows (x^3,x^4,x^5) against RS(q,2)^3, the joint frontier drops to two with no gap needed, extremals are unique per agreement pair, and the proof obstruction is the simultaneous h1=h2=h3=0 collapse, which has no two-row analogue. No two-row claim is repeated."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3654 (merged), interleaved cubic/quartic centre (x^3,x^4) vs RS dimension two; PR #4904 (merged), interleaved cubic-quintic (x^3,x^5)",
+      "relationship": "Merged two-row sub-pairs of the present triple, each with joint frontier three. Adding the third row is exactly what forces the frontier down to two; neither merged pair implies the three-row cap, census or uniqueness."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3993 (closed), Reed-Solomon joint proximity Helly number at three errors; PR #2041 (closed), three-row erasure recovery for dimension-two Reed-Solomon tensors",
+      "relationship": "Three-row neighbours in different models: Helly-type joint proximity for error patterns and tensor erasure recovery. Neither treats a monomial centre against RS(q,2)^3, its agreement spectrum, census or extremal uniqueness."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and correlated agreement (interleaved RS joint agreement)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Fresh duplicate sweep 2027-01-01 via gh search prs on MuncleUscles/pq-theory, no 403: control query epsPg returned merged #3587/#4963/#5008; three-row and asymmetric interleaved returned no monomial-centre root (neighbours #3993 Helly, #2041 tensor erasure, open #5061 two-row); consecutive monomial interleaved returned 0. Candidate found by computational search over centre families (Laurent, asymmetric RS2xRS3, three-row, rational): three-row (x^3,x^4,x^5) spectrum at q=7 was {0,1,2} with census (115269,2359,21), and divided-difference triple-emptiness verified q=7,11,13,17,19,23."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-three-row-consecutive-monomial-joint-rs2-exact-spectrum.json",
+    "reproduce": "Bundle imports Mathlib tactic/Finset/polynomial-root modules only; theorem Contribution.result. Compiled locally with Lean 4.36.0 against the pinned Mathlib closure, standard axioms only (propext, Classical.choice, Quot.sound), wrapper compile clean, no sorry/native_decide. Automation self-test: simp leaves all three statement parts unsolved."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2d488ad69619dbd68061f8C7130F242387AA2c1b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Brute-force spectrum search over centre families, three-row cap via simultaneous divided-difference (h1=h2=h3=0) collapse, extremal uniqueness per agreement pair, and census moment relations; formalized in Lean."
+  },
+  "limitations": "Full domain F, dimension two per row, and the specific consecutive triple (3,4,5) only; the analogous cap for general consecutive triples (m,m+1,m+2) with m>=4 is verified by brute force for prime q<=23 but is not part of the formal statement. Census is stated as exact moment relations, from which c_2=q*(q-1)/2 follows."
+}
