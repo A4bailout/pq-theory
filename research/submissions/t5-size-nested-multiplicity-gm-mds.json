@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: size-nested multiplicity GM-MDS at |K| = n and n + 1, exact vanishing orders at arbitrary points",
+  "claim": "Summit T5 (GM-MDS / Reed-Solomon proximity), stated over pinned ArkLib Multiset.IsGenericMultiplicityPattern and Mathlib degreeLT/rootMultiplicity. For a family s : Fin m -> Multiset sigma: (i) if card (s l) <= l then for every embedding alpha : sigma -> K and every extra point a outside its range there are linearly independent g l in degreeLT K m with rootMultiplicity (alpha i) (g l) = count i (s l) exactly and rootMultiplicity a (g l) = m-1-l (the |K| = n+1 regime); (ii) if card (s l) <= m-1 and the multiplicity at one point p is strictly antitone in l then for every embedding alpha such g exist with exact orders (the |K| = n regime, no extra point); (iii) necessity: exact realization by nonzero g l in degreeLT K m forces card (s l) <= m-1; (iv) the tight size-nested family card (s l) = l is not a generic multiplicity pattern for m >= 2, so this family lies outside Lovett Theorem 1.7's hypothesis.",
+  "novelty": "Credited #4605 (Lovett Thm 1.7) needs generic+CountLeOneExcept, |K|=n+m-1, exists-points, LI only; credited #4703 is the set form (zero/nonzero) at |K|=n,n+1. New here: multiplicity form with exact orders including count>=2, arbitrary points, field size lowered by m-2 to n/n+1, necessity clause, and clause (iv) showing the tight size-nested family is not generic, i.e. outside #4605's hypothesis rather than a corollary. Closest-5 (#4605/#4703/#4489/#4341/#4592) full-text and closed double-check 2026-12-30, incremental recheck 2026-12-31: no occupying face.",
+  "limitations": "Size-nested family only (card (s l) <= l), resp. the narrow strictly-antitone-at-one-point family in clause (ii) (for m>=2 this forces s 0 to be concentrated at p); the general multiplicity pattern at |K|=n+1 remains open. No Reed-Solomon basis/code form is included.",
+  "research_direction": "Summit T5: size-nested multiplicity GM-MDS exact vanishing orders at |K| = n and n+1 over pinned ArkLib",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4605",
+      "relationship": "Credited Lovett Thm 1.7 multiplicity patterns at |K|=n+m-1, exists-points, generic+CountLeOneExcept, LI only. This piece: size-nested family excluded by genericity (clause iv), |K|=n and n+1, arbitrary points, exact orders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4703",
+      "relationship": "Credited nested set patterns at |K|=n and n+1, exact zero pattern (zero/nonzero) at arbitrary points. This piece is the multiplicity form: exact rootMultiplicity = count including count >= 2, with necessity clause."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4592",
+      "relationship": "Credited Lovett Cor 1.8 set-pattern iff. Clause (iii) here is the multiplicity-form necessity counterpart (exact realization forces card <= m-1)."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations/next-rung mining 2026-12-30 over credited #4605 (generic multiplicity, |K|=n+m-1) and #4703 (nested set form, |K|=n,n+1); size-nested multiplicity family identified as outside genericity, exact-order form unchecked. Closest-5 + closed double-check same window, incremental recheck 2026-12-31.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4605",
+        "title": "Lovett Theorem 1.7 generic multiplicity patterns (credited #4605)",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "relationship": "Credited Lovett Thm 1.7 multiplicity patterns at |K|=n+m-1, exists-points, generic+CountLeOneExcept, LI only. This piece: size-nested family excluded by genericity (clause iv), |K|=n and n+1, arbitrary points, exact orders.",
+        "priority_evidence": "Closest-5 full-text + closed double-check 2026-12-30, incremental recheck 2026-12-31 (no occupying face)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4703",
+        "title": "Nested GM-MDS exact zero pattern (credited #4703)",
+        "authors": [
+          "xiaoyu7799"
+        ],
+        "relationship": "Credited nested set patterns at |K|=n and n+1, exact zero pattern (zero/nonzero) at arbitrary points. This piece is the multiplicity form: exact rootMultiplicity = count including count >= 2, with necessity clause.",
+        "priority_evidence": "Closest-5 full-text + closed double-check 2026-12-30, incremental recheck 2026-12-31 (no occupying face)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4592",
+        "title": "Lovett Corollary 1.8 set-pattern iff (credited #4592)",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Credited Lovett Cor 1.8 set-pattern iff. Clause (iii) here is the multiplicity-form necessity counterpart (exact realization forces card <= m-1).",
+        "priority_evidence": "Closest-5 full-text + closed double-check 2026-12-30, incremental recheck 2026-12-31 (no occupying face)."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-size-nested-multiplicity-gm-mds.json",
+    "reproduce": "pnp check research/submissions/t5-size-nested-multiplicity-gm-mds.json --lean (Policy v7, Lean 4.36.0; import ArkLib.ToMathlib.RingTheory.Polynomial.GenericZeroPattern)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: limitations/next-rung mining over credited #4605/#4703, size-nested construction and triangularity design, Lean formalization, submission packaging."
+  }
+}
