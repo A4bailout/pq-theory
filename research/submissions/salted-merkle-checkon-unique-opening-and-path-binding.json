@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Unique payload, salt, and labelled-path binding of SaltedMerkle.checkOn on injective tables",
+  "claim": "For any partial oracle table D whose defined answers are injective (no two distinct inputs share the same digest), any QueryEncoding enc, any depth d, and any root rt, whenever two openings (ans₁, pf₁) and (ans₂, pf₂) are both accepted by SaltedMerkle.checkOn enc d D rt: (1) at every position i where both ans₁ i = some a₁ and ans₂ i = some a₂, the payloads agree (a₁ = a₂) and both proofs carry the exact same PathProof (identical salt and labelled path vector); and (2) at every position i where ans₁ i = some a and both pf₁ i = some pp₁ and pf₂ i = some pp₂ are present, ans₂ i = some a and pp₁ = pp₂.",
+  "novelty": "VCVio.CryptoFoundations.MerkleTree.Salted.Defs proves only length bounds (length_pairs_le, length_pairs_opening_le) and perfect completeness (perfectlyComplete). This establishes deterministic binding of the executable table verifier checkOn for payloads, salts, and entire labelled path vectors on arbitrary injective partial tables, supporting the ePrint 2025/2166 Definition 8.2 salted Merkle commitment in Summit T1.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Salted/Defs.lean",
+      "relationship": "Defines checkOn, pairs, PathProof, leafLog, and proves length bounds and completeness; this adds full payload, salt, and path-vector binding on injective partial tables."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with open PRs or credited PRs targeting Salted.Defs or SaltedMerkle.checkOn."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Salted Merkle commitment binding requirement (Definition 8.2, Section 8.3) for post-quantum succinct reductions."
+    }
+  ],
+  "research_direction": "Summit T1 deterministic binding soundness of salted Merkle commitments (VCVio.CryptoFoundations.MerkleTree.Salted.Defs).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Salted/Defs.lean",
+        "title": "VCVio Salted/Defs.lean",
+        "authors": [
+          "Quang Dao",
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines SaltedMerkle.checkOn, pairs, leafLog, PathProof, and QueryEncoding anchored directly in PqtSaltedBinding.result.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 (incl. VCVio#1547) in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Extracts the unrotated pathLog checks from an accepted SaltedMerkle.checkOn run via mem_leafLog_of_checkOn, then proves deterministic equality of the entire PathProof vector and leaf input by induction over SkeletonLeafIndex using node_injective, leaf_injective, and table injectivity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/salted-merkle-checkon-unique-opening-and-path-binding.json",
+    "reproduce": "open-agent check research/submissions/salted-merkle-checkon-unique-opening-and-path-binding.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa600DA528315C15596f8ABc5e6B31a09052fE2c9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtSaltedBinding.result with zero candidate-defined constants in its public statement and private lemmas pathLog_head_det, mem_leafLog_of_checkOn, and checkOn_binding_aux."
+  },
+  "limitations": "Assumes injectivity on the defined entries of the partial table D; extending to probabilistic binding under random-oracle queries composes this deterministic lemma with a table-injectivity failure bound."
+}
